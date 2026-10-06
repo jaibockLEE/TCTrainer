@@ -5,7 +5,18 @@ import { skillsFor, type Exercise } from './exercises'
 import { recordAnswer } from './progress'
 import { STUDY_WORDS } from './vocab'
 
-export const scheduler = fsrs({ enable_fuzz: true, request_retention: 0.9 })
+/**
+ * One short learning step: a new word answered correctly is learned straight
+ * away (next review in about two days); a missed word comes back a minute
+ * later until it's answered correctly. A learned word that's forgotten comes
+ * back after 10 minutes.
+ */
+export const scheduler = fsrs({ enable_fuzz: true, request_retention: 0.9, learning_steps: ['1m'], relearning_steps: ['10m'] })
+
+/** A card answered correctly this many times in one session doesn't come back in it. */
+export const MAX_CORRECT_PER_SESSION = 3
+/** "Keep practising" skips words answered correctly within this long. */
+const RECENTLY_PRACTISED_MS = 60 * 60 * 1000
 
 /** Cards forgotten this many times are flagged as leeches. */
 export const LEECH_LAPSES = 6
@@ -124,9 +135,13 @@ export async function practiceMore(exercise: Exercise, count = 10, now = new Dat
     .map((w) => newCard(w.id, skill, now))
   if (fresh.length) await db.cards.bulkPut(fresh)
 
+  // Then early reviews, most likely to be forgotten first, skipping words
+  // answered correctly in the last hour (still-shaky words stay in).
   const active = new Set(STUDY_WORDS.filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`)).map((w) => w.id))
-  const pool = existing.filter((c) => active.has(c.wordId))
-  const review = (pool.length ? pool : existing)
+  const recentlyRight = (c: StudyCard) =>
+    c.state === State.Review && !!c.last_review && +now - +new Date(c.last_review) < RECENTLY_PRACTISED_MS
+  const pool = existing.filter((c) => active.has(c.wordId) && !recentlyRight(c))
+  const review = pool
     .sort((a, b) => retrievability(a, now) - retrievability(b, now))
     .slice(0, count - fresh.length)
   return [...fresh, ...review]

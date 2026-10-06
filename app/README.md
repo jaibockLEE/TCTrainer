@@ -24,7 +24,12 @@ Other features:
 - **Practise as much as you like.** Each exercise first serves today's plan
   (due reviews plus up to the daily number of new words from the ticked
   lessons). After that, **Keep practising** gives 10 more at a time: new
-  words first, then the words most likely to be forgotten, reviewed early.
+  words first, then the words most likely to be forgotten, reviewed early
+  (skipping words answered correctly in the last hour).
+- **No needless repeats.** A new word answered correctly counts as learned
+  straight away (next review in about two days). A missed word comes back a
+  minute later until it's answered correctly, and a word answered correctly
+  three times in a session doesn't come back in it.
   Each lesson page can drill all of its words in any exercise, as often as
   wanted.
 - **Daily goal and streak.** A bar at the top fills as the student does each

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Grade } from 'ts-fsrs'
+import { Rating, type Grade } from 'ts-fsrs'
 import type { Skill, StudyCard } from '../lib/db'
 import type { Exercise } from '../lib/exercises'
 import { recordFinished } from '../lib/progress'
-import { LEECH_LAPSES, rate, staysInSession } from '../lib/srs'
+import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession } from '../lib/srs'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { Choice } from './exercises/Choice'
 import type { ExerciseProps } from './exercises/common'
@@ -46,6 +46,9 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   const [queue, setQueue] = useState(cards)
   const [done, setDone] = useState(0)
   const [loadingMore, setLoadingMore] = useState(false)
+  const [noMore, setNoMore] = useState(false)
+  /** Correct answers per card in this session. */
+  const correct = useRef(new Map<string, number>())
   const shownAt = useRef(0)
   const card = queue[0]
   const word = card && WORDS_BY_ID.get(card.wordId)!
@@ -61,13 +64,18 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     setLoadingMore(true)
     const next = await onMore()
     setLoadingMore(false)
-    setQueue(next)
+    if (next.length) setQueue(next)
+    else setNoMore(true)
   }
 
   const grade = useCallback(async (g: Grade) => {
     if (!card) return
     const updated = await rate(card, g, Date.now() - shownAt.current)
-    const again = staysInSession(updated)
+    const rightCount = (correct.current.get(card.id) ?? 0) + (g === Rating.Again ? 0 : 1)
+    correct.current.set(card.id, rightCount)
+    // Missed or shaky words come back soon; a word answered correctly
+    // MAX_CORRECT_PER_SESSION times doesn't come back this session.
+    const again = staysInSession(updated) && rightCount < MAX_CORRECT_PER_SESSION
     setQueue((q) => {
       const rest = q.slice(1)
       if (!again) return rest
@@ -82,9 +90,15 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     return (
       <section className="review-done">
         <h2>All done</h2>
-        <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to practise here yet. Tick a lesson on the home screen.'}</p>
+        <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to practise right now.'}</p>
+        {(noMore || !done) && (
+          <p className="note">
+            You've practised every word in your ticked lessons recently. Tick more lessons on the home screen for new
+            words, or come back later for reviews.
+          </p>
+        )}
         <div className="done-actions">
-          {onMore && (
+          {onMore && !noMore && done > 0 && (
             <button className="primary" onClick={more} disabled={loadingMore}>
               {loadingMore ? 'Loading…' : 'Keep practising'}
             </button>
