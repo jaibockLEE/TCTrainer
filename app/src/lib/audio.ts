@@ -32,6 +32,12 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
   return voices.find((v) => v.voiceURI === chosen) ?? voices[0]
 }
 
+/** Stops any word audio that's playing (e.g. before recording, so the microphone doesn't hear it). */
+export function stopAudio() {
+  current?.pause()
+  if ('speechSynthesis' in window) speechSynthesis.cancel()
+}
+
 export function hasRecording(wordId: string): boolean {
   return recorded?.has(wordId) ?? false
 }

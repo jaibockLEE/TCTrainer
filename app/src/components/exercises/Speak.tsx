@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Rating, type Grade } from 'ts-fsrs'
-import { playWord, recordingUrl } from '../../lib/audio'
+import { playWord, recordingUrl, stopAudio } from '../../lib/audio'
 import { useSettings } from '../../lib/settings'
 import { analyzeLearner, analyzeModel, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../lib/tones/analyze'
 import { expectedSyllables } from '../../lib/tones/classify'
@@ -40,17 +40,37 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const recorder = useRef(new Recorder())
   const listener = useRef<{ cancel: () => void } | null>(null)
   const [calibration, setCalibration] = useState(() => loadVoiceProfile()?.recordings ?? 0)
+  const [level, setLevel] = useState(0)
+  const [noSpeech, setNoSpeech] = useState(false)
+  const clipAudio = useRef<HTMLAudioElement | null>(null)
+  const stopping = useRef(false)
 
   useEffect(() => () => {
     recorder.current.cancel()
     listener.current?.cancel()
+    clipAudio.current?.pause()
   }, [])
   useEffect(() => () => { if (clip) URL.revokeObjectURL(clip) }, [clip])
 
+  /** Records until the student stops speaking (or taps Stop). */
   const startRecording = async () => {
     setMicError(null)
+    setNoSpeech(false)
+    // Silence the model voice and any replay so the microphone doesn't pick them up.
+    stopAudio()
+    clipAudio.current?.pause()
+    stopping.current = false
     try {
-      await recorder.current.start()
+      await recorder.current.start({
+        onLevel: setLevel,
+        onSpeechEnd: () => { stopRecording() },
+        onNoSpeech: () => {
+          recorder.current.cancel()
+          setLevel(0)
+          setNoSpeech(true)
+          setPhase('ready')
+        },
+      })
       setPhase('recording')
     } catch {
       setMicError('Could not use the microphone. Check that this site is allowed to use it, or just say the word out loud and tap "Show answer".')
@@ -58,6 +78,9 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   }
 
   const stopRecording = async () => {
+    if (stopping.current || !recorder.current.recording) return
+    stopping.current = true
+    setLevel(0)
     const { blob, url } = await recorder.current.stop()
     setClip(url)
     setPhase('review')
@@ -72,14 +95,21 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
     setCalibration(loadVoiceProfile()?.recordings ?? 0)
   }
 
+  /** Straight back to recording. */
   const tryAgain = () => {
     setClip(null)
     setHeard(null)
     setTones({ status: 'idle' })
-    setPhase('ready')
+    startRecording()
   }
 
-  const playClip = () => { if (clip) new Audio(clip).play() }
+  const playClip = () => {
+    if (!clip) return
+    stopAudio()
+    clipAudio.current?.pause()
+    clipAudio.current = new Audio(clip)
+    clipAudio.current.play()
+  }
 
   const checkWithRecognition = async () => {
     setHeard('listening')
@@ -118,10 +148,17 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
             <span className="record-dot" /> Record
           </button>
         )}
+        {noSpeech && phase === 'ready' && (
+          <p className="note">Didn't hear anything. Tap Record and say the word, a little closer to the microphone.</p>
+        )}
         {phase === 'recording' && (
-          <button className="record recording" onClick={stopRecording} aria-label="Stop recording">
-            <span className="record-dot" /> Stop
-          </button>
+          <div className="recording-panel">
+            <p className="note listening">Listening… it stops by itself when you finish.</p>
+            <div className="mic-level" aria-hidden="true"><span style={{ width: `${Math.round(level * 100)}%` }} /></div>
+            <button className="record recording" onClick={stopRecording} aria-label="Stop recording">
+              <span className="record-dot" /> Stop
+            </button>
+          </div>
         )}
         {micError && <p className="note">{micError}</p>}
         {!canRecord && phase === 'ready' && <p className="note">This browser can't record audio. Say the word out loud, then show the answer.</p>}
