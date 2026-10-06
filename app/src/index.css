@@ -16,10 +16,11 @@
   --hard: #b26a00;
   --good: #2e7d32;
   --easy: #1e5bbf;
-  /* Lesson progress: one blue, light → dark (validated: monotone lightness, light end ≥ 2:1 vs surfaces). */
+  /* Lesson progress: one blue, light → dark. Every segment is at least 3:1 against
+     the bar track and the 2px gaps between segments (WCAG 1.4.11 non-text contrast). */
   --mastered: #0d366b;
-  --learned: #256abf;
-  --started: #6da7ec;
+  --learned: #1c5cab;
+  --started: #3987e5;
   --chart-learner: #b3261e;
   --chart-model: #6b665d;
   --chart-band: rgba(0, 0, 0, 0.035);
@@ -46,10 +47,10 @@
     --hard: #e0a040;
     --good: #6fcf73;
     --easy: #6aa8ff;
-    /* Dark mode flips the ramp: mastered is the brightest. */
-    --mastered: #b7d3f6;
-    --learned: #5598e7;
-    --started: #1c5cab;
+    /* Dark mode flips the ramp: mastered is the brightest (also ≥ 3:1 throughout). */
+    --mastered: #cde2fb;
+    --learned: #6da7ec;
+    --started: #2a78d6;
     --chart-learner: #ff7a70;
     --chart-model: #a39d92;
     --chart-band: rgba(255, 255, 255, 0.05);
