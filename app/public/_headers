@@ -1,0 +1,8 @@
+# Cloudflare Pages headers. The service worker and its registration must
+# always be re-checked so students get new versions of the app.
+/sw.js
+  Cache-Control: no-cache
+/registerSW.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json
