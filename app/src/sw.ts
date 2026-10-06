@@ -28,6 +28,16 @@ const absolute = (url: string) => new URL(url, self.registration.scope).href
 /** Revision of each file, as stored in a cache's index (hashed file names have none). */
 type Index = Record<string, string | null>
 
+/**
+ * A copy of a response without the "redirected" flag. Hosts redirect
+ * /index.html to /, and Chrome refuses to show a page from a stored
+ * redirected response (ERR_FAILED), so never store or serve one as-is.
+ */
+async function unredirected(response: Response): Promise<Response> {
+  if (!response.redirected) return response
+  return new Response(await response.blob(), { status: response.status, statusText: response.statusText, headers: response.headers })
+}
+
 async function post(message: SwMessage) {
   const clients = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })
   for (const c of clients) c.postMessage(message)
@@ -75,11 +85,11 @@ async function precache(update: boolean) {
       const url = absolute(entry.url)
       const previous = await old.get(url)?.match(url)
       if (previous) {
-        await cache.put(url, previous)
+        await cache.put(url, await unredirected(previous))
       } else {
         const response = await fetch(url, { cache: 'reload' })
         if (!response.ok) throw new Error(`${response.status} ${entry.url}`)
-        await cache.put(url, response)
+        await cache.put(url, await unredirected(response))
       }
       done++
       report()
@@ -100,10 +110,16 @@ self.addEventListener('install', (event) => {
       await post({ type: 'failed', update, error: String(error) })
       throw error
     }
-    // The first install, or replacing the previous kind of service worker
-    // (which never shows our update button), takes over straight away.
-    const ours = (await caches.keys()).some((k) => k.startsWith(PREFIX) && k !== CACHE)
-    if (!update || !ours) await self.skipWaiting()
+    // Take over straight away on the first install, when replacing the
+    // previous kind of service worker (which never shows our update button),
+    // or when the current version is broken by a stored redirect and can't
+    // show its page at all.
+    const others = (await caches.keys()).filter((k) => k.startsWith(PREFIX) && k !== CACHE)
+    let broken = false
+    for (const name of others) {
+      if ((await (await caches.open(name)).match(absolute('index.html')))?.redirected) broken = true
+    }
+    if (!update || !others.length || broken) await self.skipWaiting()
     await post({ type: 'installed', update })
   })())
 })
@@ -153,11 +169,15 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return
 
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE)
-    // Pages: always the cached app shell, so the app opens offline.
-    const key = request.mode === 'navigate' ? absolute('index.html') : url.origin + url.pathname
-    const cached = await cache.match(key)
-    if (cached) return request.headers.has('range') ? partial(request, cached) : cached
+    try {
+      const cache = await caches.open(CACHE)
+      // Pages: always the cached app shell, so the app opens offline.
+      const key = request.mode === 'navigate' ? absolute('index.html') : url.origin + url.pathname
+      const cached = await cache.match(key)
+      if (cached) return request.headers.has('range') ? partial(request, cached) : await unredirected(cached)
+    } catch {
+      // Fall through to the network rather than showing an error page.
+    }
     return fetch(request)
   })())
 })
