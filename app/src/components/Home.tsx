@@ -13,6 +13,10 @@ import { OfflineChip } from './OfflineBooks'
 /** Stability (days) after which a word counts as mastered. */
 const MASTERED_DAYS = 21
 
+function progressLabel(mastered: number, learned: number, learning: number, total: number) {
+  return `${mastered} mastered, ${learned} learned, ${learning} learning, of ${total} words`
+}
+
 interface Props {
   onStart: (title: string, cards: StudyCard[], options?: SessionOptions) => void
   onOpenLesson: (book: number, lesson: number) => void
@@ -135,10 +139,16 @@ export function Home({ onStart, onOpenLesson }: Props) {
                       </label>
                       <button className="lesson-open" onClick={() => onOpenLesson(l.book, l.lesson)}>
                         <span className="lesson-name">Lesson {l.lesson}</span>
-                        <span className="progress" aria-label={`${learned} of ${ids.length} learned`}>
-                          <span className="bar mastered" style={{ width: `${(mastered / ids.length) * 100}%` }} />
-                          <span className="bar learned" style={{ width: `${((learned - mastered) / ids.length) * 100}%` }} />
-                          <span className="bar started" style={{ width: `${((started - learned) / ids.length) * 100}%` }} />
+                        <span
+                          className="progress"
+                          role="img"
+                          aria-label={progressLabel(mastered, learned - mastered, started - learned, ids.length)}
+                          title={progressLabel(mastered, learned - mastered, started - learned, ids.length)}
+                        >
+                          {/* Only non-empty segments, so the 2px gaps sit between real ones. */}
+                          {mastered > 0 && <span className="bar mastered" style={{ width: `${(mastered / ids.length) * 100}%` }} />}
+                          {learned > mastered && <span className="bar learned" style={{ width: `${((learned - mastered) / ids.length) * 100}%` }} />}
+                          {started > learned && <span className="bar started" style={{ width: `${((started - learned) / ids.length) * 100}%` }} />}
                         </span>
                         <span className="lesson-count">{learned}/{ids.length}</span>
                       </button>

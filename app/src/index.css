@@ -16,9 +16,10 @@
   --hard: #b26a00;
   --good: #2e7d32;
   --easy: #1e5bbf;
-  --mastered: #2e7d32;
-  --learned: #7cb342;
-  --started: #e0c068;
+  /* Lesson progress: one blue, light → dark (validated: monotone lightness, light end ≥ 2:1 vs surfaces). */
+  --mastered: #0d366b;
+  --learned: #256abf;
+  --started: #6da7ec;
   --chart-learner: #b3261e;
   --chart-model: #6b665d;
   --chart-band: rgba(0, 0, 0, 0.035);
@@ -45,9 +46,10 @@
     --hard: #e0a040;
     --good: #6fcf73;
     --easy: #6aa8ff;
-    --mastered: #6fcf73;
-    --learned: #a5d66b;
-    --started: #c9a94a;
+    /* Dark mode flips the ramp: mastered is the brightest. */
+    --mastered: #b7d3f6;
+    --learned: #5598e7;
+    --started: #1c5cab;
     --chart-learner: #ff7a70;
     --chart-model: #a39d92;
     --chart-band: rgba(255, 255, 255, 0.05);
@@ -110,7 +112,7 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 }
 .lesson-name { width: 76px; flex-shrink: 0; font-weight: 600; }
 .lesson-count { width: 48px; text-align: right; color: var(--muted); font-size: 0.85rem; }
-.progress { flex: 1; height: 8px; border-radius: 4px; background: var(--surface-2); display: flex; overflow: hidden; }
+.progress { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); display: flex; gap: 2px; overflow: hidden; }
 .bar { display: inline-block; height: 100%; }
 .bar.mastered { background: var(--mastered); }
 .bar.learned { background: var(--learned); }
