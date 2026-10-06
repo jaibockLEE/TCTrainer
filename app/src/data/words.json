@@ -1,0 +1,4769 @@
+[
+ {
+  "id": "b1-1-1",
+  "book": 1,
+  "lesson": 1,
+  "order": 1,
+  "hanzi": "您",
+  "pinyin": "nín",
+  "english": "you (polite and respectful to elders)"
+ },
+ {
+  "id": "b1-1-2",
+  "book": 1,
+  "lesson": 1,
+  "order": 2,
+  "hanzi": "好",
+  "pinyin": "hǎo",
+  "english": "good; fine"
+ },
+ {
+  "id": "b1-1-3",
+  "book": 1,
+  "lesson": 1,
+  "order": 3,
+  "hanzi": "我",
+  "pinyin": "wǒ",
+  "english": "I; me"
+ },
+ {
+  "id": "b1-1-4",
+  "book": 1,
+  "lesson": 1,
+  "order": 4,
+  "hanzi": "姓",
+  "pinyin": "xìng",
+  "english": "to be surnamed"
+ },
+ {
+  "id": "b1-1-5",
+  "book": 1,
+  "lesson": 1,
+  "order": 5,
+  "hanzi": "王",
+  "pinyin": "Wáng",
+  "english": "an example of a surname"
+ },
+ {
+  "id": "b1-1-6",
+  "book": 1,
+  "lesson": 1,
+  "order": 6,
+  "hanzi": "叫",
+  "pinyin": "jiào",
+  "english": "to be called"
+ },
+ {
+  "id": "b1-1-7",
+  "book": 1,
+  "lesson": 1,
+  "order": 7,
+  "hanzi": "什麼",
+  "pinyin": "shénme",
+  "english": "what"
+ },
+ {
+  "id": "b1-1-8",
+  "book": 1,
+  "lesson": 1,
+  "order": 8,
+  "hanzi": "名字",
+  "pinyin": "míngzi",
+  "english": "name"
+ },
+ {
+  "id": "b1-1-9",
+  "book": 1,
+  "lesson": 1,
+  "order": 9,
+  "hanzi": "是",
+  "pinyin": "shì",
+  "english": "to be (am; is; are)"
+ },
+ {
+  "id": "b1-1-10",
+  "book": 1,
+  "lesson": 1,
+  "order": 10,
+  "hanzi": "人",
+  "pinyin": "rén",
+  "english": "people; person"
+ },
+ {
+  "id": "b1-1-11",
+  "book": 1,
+  "lesson": 1,
+  "order": 11,
+  "hanzi": "請問",
+  "pinyin": "qǐngwèn",
+  "english": "May I ask you…; Excuse me; …"
+ },
+ {
+  "id": "b1-1-12",
+  "book": 1,
+  "lesson": 1,
+  "order": 12,
+  "hanzi": "貴姓？",
+  "pinyin": "guìxìng?",
+  "english": "Polite way to ask someone's surname"
+ },
+ {
+  "id": "b1-1-13",
+  "book": 1,
+  "lesson": 1,
+  "order": 13,
+  "hanzi": "哪國人？",
+  "pinyin": "nǎ guó rén?",
+  "english": "an interrogative phrase used to ask what someone’s nationality"
+ },
+ {
+  "id": "b1-1-14",
+  "book": 1,
+  "lesson": 1,
+  "order": 14,
+  "hanzi": "美國人",
+  "pinyin": "Měiguórén",
+  "english": "American"
+ },
+ {
+  "id": "b1-1-15",
+  "book": 1,
+  "lesson": 1,
+  "order": 15,
+  "hanzi": "您呢？",
+  "pinyin": "nín ne?",
+  "english": "How about you? And you?"
+ },
+ {
+  "id": "b1-1-16",
+  "book": 1,
+  "lesson": 1,
+  "order": 16,
+  "hanzi": "臺灣人",
+  "pinyin": "Táiwānrén",
+  "english": "Taiwanese"
+ },
+ {
+  "id": "b1-1-17",
+  "book": 1,
+  "lesson": 1,
+  "order": 17,
+  "hanzi": "王明文",
+  "pinyin": "Wáng Míngwén",
+  "english": "an example of a name"
+ },
+ {
+  "id": "b1-1-18",
+  "book": 1,
+  "lesson": 1,
+  "order": 18,
+  "hanzi": "美國",
+  "pinyin": "Měiguó",
+  "english": "America (abbreviated version of USA)"
+ },
+ {
+  "id": "b1-1-19",
+  "book": 1,
+  "lesson": 1,
+  "order": 19,
+  "hanzi": "臺灣 / 台灣",
+  "pinyin": "Táiwān / Táiwān",
+  "english": "Taiwan"
+ },
+ {
+  "id": "b1-1-20",
+  "book": 1,
+  "lesson": 1,
+  "order": 20,
+  "hanzi": "他",
+  "pinyin": "tā",
+  "english": "he; him"
+ },
+ {
+  "id": "b1-1-21",
+  "book": 1,
+  "lesson": 1,
+  "order": 21,
+  "hanzi": "張",
+  "pinyin": "Zhāng",
+  "english": "an example of a surname"
+ },
+ {
+  "id": "b1-2-1",
+  "book": 1,
+  "lesson": 2,
+  "order": 1,
+  "hanzi": "有",
+  "pinyin": "yǒu",
+  "english": "to have; there is / are"
+ },
+ {
+  "id": "b1-2-2",
+  "book": 1,
+  "lesson": 2,
+  "order": 2,
+  "hanzi": "兩",
+  "pinyin": "liǎng",
+  "english": "two (to express for quantity)"
+ },
+ {
+  "id": "b1-2-3",
+  "book": 1,
+  "lesson": 2,
+  "order": 3,
+  "hanzi": "個",
+  "pinyin": "gè",
+  "english": "generic measure word"
+ },
+ {
+  "id": "b1-2-4",
+  "book": 1,
+  "lesson": 2,
+  "order": 4,
+  "hanzi": "弟弟",
+  "pinyin": "dìdi",
+  "english": "younger brother"
+ },
+ {
+  "id": "b1-2-5",
+  "book": 1,
+  "lesson": 2,
+  "order": 5,
+  "hanzi": "你 / 妳",
+  "pinyin": "nǐ / nǐ",
+  "english": "you (male or generic) / you (female only)"
+ },
+ {
+  "id": "b1-2-6",
+  "book": 1,
+  "lesson": 2,
+  "order": 6,
+  "hanzi": "嗎",
+  "pinyin": "ma",
+  "english": "question particle"
+ },
+ {
+  "id": "b1-2-7",
+  "book": 1,
+  "lesson": 2,
+  "order": 7,
+  "hanzi": "一",
+  "pinyin": "yī",
+  "english": "one"
+ },
+ {
+  "id": "b1-2-8",
+  "book": 1,
+  "lesson": 2,
+  "order": 8,
+  "hanzi": "姊姊 / 姐姐",
+  "pinyin": "jiějie / jiějie",
+  "english": "older sister"
+ },
+ {
+  "id": "b1-2-9",
+  "book": 1,
+  "lesson": 2,
+  "order": 9,
+  "hanzi": "也",
+  "pinyin": "yě",
+  "english": "also"
+ },
+ {
+  "id": "b1-2-10",
+  "book": 1,
+  "lesson": 2,
+  "order": 10,
+  "hanzi": "哥哥",
+  "pinyin": "gēge",
+  "english": "older brother"
+ },
+ {
+  "id": "b1-2-11",
+  "book": 1,
+  "lesson": 2,
+  "order": 11,
+  "hanzi": "沒",
+  "pinyin": "méi",
+  "english": "not"
+ },
+ {
+  "id": "b1-2-12",
+  "book": 1,
+  "lesson": 2,
+  "order": 12,
+  "hanzi": "只",
+  "pinyin": "zhǐ",
+  "english": "only"
+ },
+ {
+  "id": "b1-2-13",
+  "book": 1,
+  "lesson": 2,
+  "order": 13,
+  "hanzi": "兄弟姊（姐）妹",
+  "pinyin": "xiōngdì jiěmèi",
+  "english": "siblings"
+ },
+ {
+  "id": "b1-2-14",
+  "book": 1,
+  "lesson": 2,
+  "order": 14,
+  "hanzi": "妹妹",
+  "pinyin": "mèimei",
+  "english": "younger sister"
+ },
+ {
+  "id": "b1-3-1",
+  "book": 1,
+  "lesson": 3,
+  "order": 1,
+  "hanzi": "她 / 他",
+  "pinyin": "tā / tā",
+  "english": "she; her / he; him"
+ },
+ {
+  "id": "b1-3-2",
+  "book": 1,
+  "lesson": 3,
+  "order": 2,
+  "hanzi": "不",
+  "pinyin": "bù",
+  "english": "no; not"
+ },
+ {
+  "id": "b1-3-3",
+  "book": 1,
+  "lesson": 3,
+  "order": 3,
+  "hanzi": "學生",
+  "pinyin": "xuéshēng",
+  "english": "student"
+ },
+ {
+  "id": "b1-3-4",
+  "book": 1,
+  "lesson": 3,
+  "order": 4,
+  "hanzi": "大學",
+  "pinyin": "dàxué",
+  "english": "university; college"
+ },
+ {
+  "id": "b1-3-5",
+  "book": 1,
+  "lesson": 3,
+  "order": 5,
+  "hanzi": "在",
+  "pinyin": "zài",
+  "english": "in; on; at"
+ },
+ {
+  "id": "b1-3-6",
+  "book": 1,
+  "lesson": 3,
+  "order": 6,
+  "hanzi": "哪裡（哪兒）",
+  "pinyin": "nǎlǐ (nǎr)",
+  "english": "where"
+ },
+ {
+  "id": "b1-3-7",
+  "book": 1,
+  "lesson": 3,
+  "order": 7,
+  "hanzi": "工作",
+  "pinyin": "gōngzuò",
+  "english": "to work; work"
+ },
+ {
+  "id": "b1-3-8",
+  "book": 1,
+  "lesson": 3,
+  "order": 8,
+  "hanzi": "銀行",
+  "pinyin": "yínháng",
+  "english": "bank"
+ },
+ {
+  "id": "b1-3-9",
+  "book": 1,
+  "lesson": 3,
+  "order": 9,
+  "hanzi": "先生",
+  "pinyin": "xiānshēng",
+  "english": "husband; Mr."
+ },
+ {
+  "id": "b1-3-10",
+  "book": 1,
+  "lesson": 3,
+  "order": 10,
+  "hanzi": "電腦",
+  "pinyin": "diànnǎo",
+  "english": "computer"
+ },
+ {
+  "id": "b1-3-11",
+  "book": 1,
+  "lesson": 3,
+  "order": 11,
+  "hanzi": "公司",
+  "pinyin": "gōngsī",
+  "english": "company"
+ },
+ {
+  "id": "b1-3-12",
+  "book": 1,
+  "lesson": 3,
+  "order": 12,
+  "hanzi": "孩子",
+  "pinyin": "háizi",
+  "english": "child"
+ },
+ {
+  "id": "b1-3-13",
+  "book": 1,
+  "lesson": 3,
+  "order": 13,
+  "hanzi": "兒子",
+  "pinyin": "érzi",
+  "english": "son"
+ },
+ {
+  "id": "b1-3-14",
+  "book": 1,
+  "lesson": 3,
+  "order": 14,
+  "hanzi": "女兒",
+  "pinyin": "nǚ'ér",
+  "english": "daughter"
+ },
+ {
+  "id": "b1-3-15",
+  "book": 1,
+  "lesson": 3,
+  "order": 15,
+  "hanzi": "小孩",
+  "pinyin": "xiǎohái",
+  "english": "child"
+ },
+ {
+  "id": "b1-3-16",
+  "book": 1,
+  "lesson": 3,
+  "order": 16,
+  "hanzi": "都",
+  "pinyin": "dōu",
+  "english": "both; all"
+ },
+ {
+  "id": "b1-3-17",
+  "book": 1,
+  "lesson": 3,
+  "order": 17,
+  "hanzi": "小學",
+  "pinyin": "xiǎoxué",
+  "english": "elementary school"
+ },
+ {
+  "id": "b1-3-18",
+  "book": 1,
+  "lesson": 3,
+  "order": 18,
+  "hanzi": "畢業了",
+  "pinyin": "bìyè le",
+  "english": "graduated"
+ },
+ {
+  "id": "b1-3-19",
+  "book": 1,
+  "lesson": 3,
+  "order": 19,
+  "hanzi": "結婚了",
+  "pinyin": "jiéhūn le",
+  "english": "married"
+ },
+ {
+  "id": "b1-3-20",
+  "book": 1,
+  "lesson": 3,
+  "order": 20,
+  "hanzi": "他們 / 她們",
+  "pinyin": "tāmen / tāmen",
+  "english": "they (plural of \"he / she\")"
+ },
+ {
+  "id": "b1-3-21",
+  "book": 1,
+  "lesson": 3,
+  "order": 21,
+  "hanzi": "念書",
+  "pinyin": "niànshū",
+  "english": "to study"
+ },
+ {
+  "id": "b1-3-22",
+  "book": 1,
+  "lesson": 3,
+  "order": 22,
+  "hanzi": "法國",
+  "pinyin": "Fǎguó",
+  "english": "France"
+ },
+ {
+  "id": "b1-3-23",
+  "book": 1,
+  "lesson": 3,
+  "order": 23,
+  "hanzi": "和",
+  "pinyin": "hàn / hé",
+  "english": "and"
+ },
+ {
+  "id": "b1-4-1",
+  "book": 1,
+  "lesson": 4,
+  "order": 1,
+  "hanzi": "爸爸",
+  "pinyin": "bàba",
+  "english": "father; dad"
+ },
+ {
+  "id": "b1-4-2",
+  "book": 1,
+  "lesson": 4,
+  "order": 2,
+  "hanzi": "媽媽",
+  "pinyin": "māma",
+  "english": "mother; mom"
+ },
+ {
+  "id": "b1-4-3",
+  "book": 1,
+  "lesson": 4,
+  "order": 3,
+  "hanzi": "老師",
+  "pinyin": "lǎoshī",
+  "english": "teacher"
+ },
+ {
+  "id": "b1-4-4",
+  "book": 1,
+  "lesson": 4,
+  "order": 4,
+  "hanzi": "忙",
+  "pinyin": "máng",
+  "english": "busy"
+ },
+ {
+  "id": "b1-4-5",
+  "book": 1,
+  "lesson": 4,
+  "order": 5,
+  "hanzi": "很",
+  "pinyin": "hěn",
+  "english": "very"
+ },
+ {
+  "id": "b1-4-6",
+  "book": 1,
+  "lesson": 4,
+  "order": 6,
+  "hanzi": "每天",
+  "pinyin": "měitiān",
+  "english": "every day"
+ },
+ {
+  "id": "b1-4-7",
+  "book": 1,
+  "lesson": 4,
+  "order": 7,
+  "hanzi": "累",
+  "pinyin": "lèi",
+  "english": "tired; tiring"
+ },
+ {
+  "id": "b1-4-8",
+  "book": 1,
+  "lesson": 4,
+  "order": 8,
+  "hanzi": "喜歡",
+  "pinyin": "xǐhuān",
+  "english": "to like"
+ },
+ {
+  "id": "b1-4-9",
+  "book": 1,
+  "lesson": 4,
+  "order": 9,
+  "hanzi": "小孩子",
+  "pinyin": "xiǎoháizi",
+  "english": "children; kids"
+ },
+ {
+  "id": "b1-4-10",
+  "book": 1,
+  "lesson": 4,
+  "order": 10,
+  "hanzi": "說",
+  "pinyin": "shuō",
+  "english": "to say"
+ },
+ {
+  "id": "b1-4-11",
+  "book": 1,
+  "lesson": 4,
+  "order": 11,
+  "hanzi": "教",
+  "pinyin": "jiāo",
+  "english": "to teach"
+ },
+ {
+  "id": "b1-4-12",
+  "book": 1,
+  "lesson": 4,
+  "order": 12,
+  "hanzi": "法文",
+  "pinyin": "Fǎwén",
+  "english": "French language"
+ },
+ {
+  "id": "b1-4-13",
+  "book": 1,
+  "lesson": 4,
+  "order": 13,
+  "hanzi": "教書",
+  "pinyin": "jiāoshū",
+  "english": "the job of teaching"
+ },
+ {
+  "id": "b1-4-14",
+  "book": 1,
+  "lesson": 4,
+  "order": 14,
+  "hanzi": "李",
+  "pinyin": "Lǐ",
+  "english": "an example of a surname"
+ },
+ {
+  "id": "b1-4-15",
+  "book": 1,
+  "lesson": 4,
+  "order": 15,
+  "hanzi": "今天",
+  "pinyin": "jīntiān",
+  "english": "today"
+ },
+ {
+  "id": "b1-5-1",
+  "book": 1,
+  "lesson": 5,
+  "order": 1,
+  "hanzi": "這",
+  "pinyin": "zhè",
+  "english": "this"
+ },
+ {
+  "id": "b1-5-2",
+  "book": 1,
+  "lesson": 5,
+  "order": 2,
+  "hanzi": "朋友",
+  "pinyin": "péngyǒu",
+  "english": "friend"
+ },
+ {
+  "id": "b1-5-3",
+  "book": 1,
+  "lesson": 5,
+  "order": 3,
+  "hanzi": "認識",
+  "pinyin": "rènshì",
+  "english": "to know; meet; recognize"
+ },
+ {
+  "id": "b1-5-4",
+  "book": 1,
+  "lesson": 5,
+  "order": 4,
+  "hanzi": "高興",
+  "pinyin": "gāoxìng",
+  "english": "happy; glad"
+ },
+ {
+  "id": "b1-5-5",
+  "book": 1,
+  "lesson": 5,
+  "order": 5,
+  "hanzi": "平常",
+  "pinyin": "píngcháng",
+  "english": "usually; normally"
+ },
+ {
+  "id": "b1-5-6",
+  "book": 1,
+  "lesson": 5,
+  "order": 6,
+  "hanzi": "住在",
+  "pinyin": "zhù zài",
+  "english": "to live in / at"
+ },
+ {
+  "id": "b1-5-7",
+  "book": 1,
+  "lesson": 5,
+  "order": 7,
+  "hanzi": "現在",
+  "pinyin": "xiànzài",
+  "english": "now"
+ },
+ {
+  "id": "b1-5-8",
+  "book": 1,
+  "lesson": 5,
+  "order": 8,
+  "hanzi": "學校",
+  "pinyin": "xuéxiào",
+  "english": "school"
+ },
+ {
+  "id": "b1-5-9",
+  "book": 1,
+  "lesson": 5,
+  "order": 9,
+  "hanzi": "放假",
+  "pinyin": "fàngjià",
+  "english": "to be on school break; to be on vacation"
+ },
+ {
+  "id": "b1-5-10",
+  "book": 1,
+  "lesson": 5,
+  "order": 10,
+  "hanzi": "來",
+  "pinyin": "lái",
+  "english": "to come"
+ },
+ {
+  "id": "b1-5-11",
+  "book": 1,
+  "lesson": 5,
+  "order": 11,
+  "hanzi": "玩",
+  "pinyin": "wán",
+  "english": "to have fun; to play"
+ },
+ {
+  "id": "b1-5-12",
+  "book": 1,
+  "lesson": 5,
+  "order": 12,
+  "hanzi": "歡迎",
+  "pinyin": "huānyíng",
+  "english": "to welcome"
+ },
+ {
+  "id": "b1-5-13",
+  "book": 1,
+  "lesson": 5,
+  "order": 13,
+  "hanzi": "想",
+  "pinyin": "xiǎng",
+  "english": "would like; to want; to have a desire to"
+ },
+ {
+  "id": "b1-5-14",
+  "book": 1,
+  "lesson": 5,
+  "order": 14,
+  "hanzi": "去",
+  "pinyin": "qù",
+  "english": "to go"
+ },
+ {
+  "id": "b1-5-15",
+  "book": 1,
+  "lesson": 5,
+  "order": 15,
+  "hanzi": "國家",
+  "pinyin": "guójiā",
+  "english": "nation; country"
+ },
+ {
+  "id": "b1-5-16",
+  "book": 1,
+  "lesson": 5,
+  "order": 16,
+  "hanzi": "公園",
+  "pinyin": "gōngyuán",
+  "english": "park"
+ },
+ {
+  "id": "b1-5-17",
+  "book": 1,
+  "lesson": 5,
+  "order": 17,
+  "hanzi": "好久不見",
+  "pinyin": "hǎojiǔ bújiàn",
+  "english": "long time no see"
+ },
+ {
+  "id": "b1-5-18",
+  "book": 1,
+  "lesson": 5,
+  "order": 18,
+  "hanzi": "迪士尼樂園",
+  "pinyin": "Díshìní Lèyuán",
+  "english": "Disneyland"
+ },
+ {
+  "id": "b1-5-19",
+  "book": 1,
+  "lesson": 5,
+  "order": 19,
+  "hanzi": "臺北 / 台北",
+  "pinyin": "Táiběi / Táiběi",
+  "english": "Taipei"
+ },
+ {
+  "id": "b1-5-20",
+  "book": 1,
+  "lesson": 5,
+  "order": 20,
+  "hanzi": "加州",
+  "pinyin": "Jiāzhōu",
+  "english": "California"
+ },
+ {
+  "id": "b1-5-21",
+  "book": 1,
+  "lesson": 5,
+  "order": 21,
+  "hanzi": "誰",
+  "pinyin": "shéi",
+  "english": "who; whom"
+ },
+ {
+  "id": "b1-5-22",
+  "book": 1,
+  "lesson": 5,
+  "order": 22,
+  "hanzi": "父母",
+  "pinyin": "fùmǔ",
+  "english": "parents in a formal way"
+ },
+ {
+  "id": "b1-6-1",
+  "book": 1,
+  "lesson": 6,
+  "order": 1,
+  "hanzi": "運動",
+  "pinyin": "yùndòng",
+  "english": "to exercise"
+ },
+ {
+  "id": "b1-6-2",
+  "book": 1,
+  "lesson": 6,
+  "order": 2,
+  "hanzi": "做",
+  "pinyin": "zuò",
+  "english": "to do"
+ },
+ {
+  "id": "b1-6-3",
+  "book": 1,
+  "lesson": 6,
+  "order": 3,
+  "hanzi": "週末",
+  "pinyin": "zhōumò",
+  "english": "weekend"
+ },
+ {
+  "id": "b1-6-4",
+  "book": 1,
+  "lesson": 6,
+  "order": 4,
+  "hanzi": "打",
+  "pinyin": "dǎ",
+  "english": "to play (ball)"
+ },
+ {
+  "id": "b1-6-5",
+  "book": 1,
+  "lesson": 6,
+  "order": 5,
+  "hanzi": "網球",
+  "pinyin": "wǎngqiú",
+  "english": "tennis"
+ },
+ {
+  "id": "b1-6-6",
+  "book": 1,
+  "lesson": 6,
+  "order": 6,
+  "hanzi": "聽",
+  "pinyin": "tīng",
+  "english": "to listen"
+ },
+ {
+  "id": "b1-6-7",
+  "book": 1,
+  "lesson": 6,
+  "order": 7,
+  "hanzi": "音樂",
+  "pinyin": "yīnyuè",
+  "english": "music"
+ },
+ {
+  "id": "b1-6-8",
+  "book": 1,
+  "lesson": 6,
+  "order": 8,
+  "hanzi": "和",
+  "pinyin": "hàn / hé",
+  "english": "and",
+  "repeatOf": "b1-3-23"
+ },
+ {
+  "id": "b1-6-9",
+  "book": 1,
+  "lesson": 6,
+  "order": 9,
+  "hanzi": "可是",
+  "pinyin": "kěshì",
+  "english": "but; however"
+ },
+ {
+  "id": "b1-6-10",
+  "book": 1,
+  "lesson": 6,
+  "order": 10,
+  "hanzi": "還",
+  "pinyin": "hái",
+  "english": "also; in addition; as well"
+ },
+ {
+  "id": "b1-6-11",
+  "book": 1,
+  "lesson": 6,
+  "order": 11,
+  "hanzi": "看",
+  "pinyin": "kàn",
+  "english": "to see; look; watch; read"
+ },
+ {
+  "id": "b1-6-12",
+  "book": 1,
+  "lesson": 6,
+  "order": 12,
+  "hanzi": "電視",
+  "pinyin": "diànshì",
+  "english": "television"
+ },
+ {
+  "id": "b1-6-13",
+  "book": 1,
+  "lesson": 6,
+  "order": 13,
+  "hanzi": "晚上",
+  "pinyin": "wǎnshàng",
+  "english": "night; at night"
+ },
+ {
+  "id": "b1-6-14",
+  "book": 1,
+  "lesson": 6,
+  "order": 14,
+  "hanzi": "常常",
+  "pinyin": "chángcháng",
+  "english": "often"
+ },
+ {
+  "id": "b1-6-15",
+  "book": 1,
+  "lesson": 6,
+  "order": 15,
+  "hanzi": "家",
+  "pinyin": "jiā",
+  "english": "house; home; family"
+ },
+ {
+  "id": "b1-6-16",
+  "book": 1,
+  "lesson": 6,
+  "order": 16,
+  "hanzi": "跑步",
+  "pinyin": "pǎobù",
+  "english": "to run; to jog"
+ },
+ {
+  "id": "b1-6-17",
+  "book": 1,
+  "lesson": 6,
+  "order": 17,
+  "hanzi": "唱歌",
+  "pinyin": "chànggē",
+  "english": "to sing"
+ },
+ {
+  "id": "b1-6-18",
+  "book": 1,
+  "lesson": 6,
+  "order": 18,
+  "hanzi": "跳舞",
+  "pinyin": "tiàowǔ",
+  "english": "to dance"
+ },
+ {
+  "id": "b1-6-19",
+  "book": 1,
+  "lesson": 6,
+  "order": 19,
+  "hanzi": "上午",
+  "pinyin": "shàngwǔ",
+  "english": "later morning"
+ },
+ {
+  "id": "b1-6-20",
+  "book": 1,
+  "lesson": 6,
+  "order": 20,
+  "hanzi": "太太",
+  "pinyin": "tàitai",
+  "english": "wife; Mrs."
+ },
+ {
+  "id": "b1-7-1",
+  "book": 1,
+  "lesson": 7,
+  "order": 1,
+  "hanzi": "哪",
+  "pinyin": "nǎ",
+  "english": "which; who"
+ },
+ {
+  "id": "b1-7-2",
+  "book": 1,
+  "lesson": 7,
+  "order": 2,
+  "hanzi": "位",
+  "pinyin": "wèi",
+  "english": "polite measure word for people"
+ },
+ {
+  "id": "b1-7-3",
+  "book": 1,
+  "lesson": 7,
+  "order": 3,
+  "hanzi": "喂",
+  "pinyin": "wéi",
+  "english": "Hello! (over the phone)"
+ },
+ {
+  "id": "b1-7-4",
+  "book": 1,
+  "lesson": 7,
+  "order": 4,
+  "hanzi": "林",
+  "pinyin": "Lín",
+  "english": "Lin (a surname)"
+ },
+ {
+  "id": "b1-7-5",
+  "book": 1,
+  "lesson": 7,
+  "order": 5,
+  "hanzi": "小姐",
+  "pinyin": "xiǎojiě",
+  "english": "Ms.; Miss"
+ },
+ {
+  "id": "b1-7-6",
+  "book": 1,
+  "lesson": 7,
+  "order": 6,
+  "hanzi": "辦公室",
+  "pinyin": "bàngōngshì",
+  "english": "office"
+ },
+ {
+  "id": "b1-7-7",
+  "book": 1,
+  "lesson": 7,
+  "order": 7,
+  "hanzi": "回來",
+  "pinyin": "huílái",
+  "english": "to return; get back"
+ },
+ {
+  "id": "b1-7-8",
+  "book": 1,
+  "lesson": 7,
+  "order": 8,
+  "hanzi": "下午",
+  "pinyin": "xiàwǔ",
+  "english": "afternoon"
+ },
+ {
+  "id": "b1-7-9",
+  "book": 1,
+  "lesson": 7,
+  "order": 9,
+  "hanzi": "麻煩",
+  "pinyin": "máfán",
+  "english": "please; \"If it's not too much trouble\"; \"can I trouble you to\""
+ },
+ {
+  "id": "b1-7-10",
+  "book": 1,
+  "lesson": 7,
+  "order": 10,
+  "hanzi": "以後",
+  "pinyin": "yǐhòu",
+  "english": "after"
+ },
+ {
+  "id": "b1-7-11",
+  "book": 1,
+  "lesson": 7,
+  "order": 11,
+  "hanzi": "給",
+  "pinyin": "gěi",
+  "english": "to"
+ },
+ {
+  "id": "b1-7-12",
+  "book": 1,
+  "lesson": 7,
+  "order": 12,
+  "hanzi": "電話",
+  "pinyin": "diànhuà",
+  "english": "telephone"
+ },
+ {
+  "id": "b1-7-13",
+  "book": 1,
+  "lesson": 7,
+  "order": 13,
+  "hanzi": "手機",
+  "pinyin": "shǒujī",
+  "english": "cell phone"
+ },
+ {
+  "id": "b1-7-14",
+  "book": 1,
+  "lesson": 7,
+  "order": 14,
+  "hanzi": "號碼",
+  "pinyin": "hàomǎ",
+  "english": "number"
+ },
+ {
+  "id": "b1-7-15",
+  "book": 1,
+  "lesson": 7,
+  "order": 15,
+  "hanzi": "謝謝",
+  "pinyin": "xièxie",
+  "english": "to thank; thanks"
+ },
+ {
+  "id": "b1-7-16",
+  "book": 1,
+  "lesson": 7,
+  "order": 16,
+  "hanzi": "再見",
+  "pinyin": "zàijiàn",
+  "english": "goodbye; see you again"
+ },
+ {
+  "id": "b1-7-17",
+  "book": 1,
+  "lesson": 7,
+  "order": 17,
+  "hanzi": "O / 零",
+  "pinyin": "líng / líng",
+  "english": "0; zero"
+ },
+ {
+  "id": "b1-7-18",
+  "book": 1,
+  "lesson": 7,
+  "order": 18,
+  "hanzi": "二",
+  "pinyin": "èr",
+  "english": "2; two"
+ },
+ {
+  "id": "b1-7-19",
+  "book": 1,
+  "lesson": 7,
+  "order": 19,
+  "hanzi": "三",
+  "pinyin": "sān",
+  "english": "3; three"
+ },
+ {
+  "id": "b1-7-20",
+  "book": 1,
+  "lesson": 7,
+  "order": 20,
+  "hanzi": "四",
+  "pinyin": "sì",
+  "english": "4; four"
+ },
+ {
+  "id": "b1-7-21",
+  "book": 1,
+  "lesson": 7,
+  "order": 21,
+  "hanzi": "五",
+  "pinyin": "wǔ",
+  "english": "5; five"
+ },
+ {
+  "id": "b1-7-22",
+  "book": 1,
+  "lesson": 7,
+  "order": 22,
+  "hanzi": "六",
+  "pinyin": "liù",
+  "english": "6; six"
+ },
+ {
+  "id": "b1-7-23",
+  "book": 1,
+  "lesson": 7,
+  "order": 23,
+  "hanzi": "七",
+  "pinyin": "qī",
+  "english": "7; seven"
+ },
+ {
+  "id": "b1-7-24",
+  "book": 1,
+  "lesson": 7,
+  "order": 24,
+  "hanzi": "八",
+  "pinyin": "bā",
+  "english": "8; eight"
+ },
+ {
+  "id": "b1-7-25",
+  "book": 1,
+  "lesson": 7,
+  "order": 25,
+  "hanzi": "九",
+  "pinyin": "jiǔ",
+  "english": "9; nine"
+ },
+ {
+  "id": "b1-7-26",
+  "book": 1,
+  "lesson": 7,
+  "order": 26,
+  "hanzi": "什麼時候",
+  "pinyin": "shénme shíhòu",
+  "english": "when"
+ },
+ {
+  "id": "b1-7-27",
+  "book": 1,
+  "lesson": 7,
+  "order": 27,
+  "hanzi": "打電話",
+  "pinyin": "dǎ diànhuà",
+  "english": "to make a phone call"
+ },
+ {
+  "id": "b1-7-28",
+  "book": 1,
+  "lesson": 7,
+  "order": 28,
+  "hanzi": "幾號",
+  "pinyin": "jǐ hào",
+  "english": "What is the phone number?"
+ },
+ {
+  "id": "b1-7-29",
+  "book": 1,
+  "lesson": 7,
+  "order": 29,
+  "hanzi": "好的",
+  "pinyin": "hǎo de",
+  "english": "yes; okay"
+ },
+ {
+  "id": "b1-7-30",
+  "book": 1,
+  "lesson": 7,
+  "order": 30,
+  "hanzi": "不客氣",
+  "pinyin": "bú kèqì",
+  "english": "You are welcome."
+ },
+ {
+  "id": "b1-7-31",
+  "book": 1,
+  "lesson": 7,
+  "order": 31,
+  "hanzi": "台一銀行",
+  "pinyin": "Táiyī Yínháng",
+  "english": "Taiyi Bank"
+ },
+ {
+  "id": "b1-7-32",
+  "book": 1,
+  "lesson": 7,
+  "order": 32,
+  "hanzi": "林美美",
+  "pinyin": "Lín Měiměi",
+  "english": "an example of a name"
+ },
+ {
+  "id": "b1-7-33",
+  "book": 1,
+  "lesson": 7,
+  "order": 33,
+  "hanzi": "北電公司",
+  "pinyin": "Běidiàn Gōngsī",
+  "english": "Beidian Company"
+ },
+ {
+  "id": "b1-7-34",
+  "book": 1,
+  "lesson": 7,
+  "order": 34,
+  "hanzi": "十",
+  "pinyin": "shí",
+  "english": "10; ten"
+ },
+ {
+  "id": "b1-7-35",
+  "book": 1,
+  "lesson": 7,
+  "order": 35,
+  "hanzi": "百",
+  "pinyin": "bǎi",
+  "english": "100; hundred"
+ },
+ {
+  "id": "b1-8-1",
+  "book": 1,
+  "lesson": 8,
+  "order": 1,
+  "hanzi": "祝",
+  "pinyin": "zhù",
+  "english": "to wish"
+ },
+ {
+  "id": "b1-8-2",
+  "book": 1,
+  "lesson": 8,
+  "order": 2,
+  "hanzi": "生日",
+  "pinyin": "shēngrì",
+  "english": "birthday"
+ },
+ {
+  "id": "b1-8-3",
+  "book": 1,
+  "lesson": 8,
+  "order": 3,
+  "hanzi": "快樂",
+  "pinyin": "kuàilè",
+  "english": "happy"
+ },
+ {
+  "id": "b1-8-4",
+  "book": 1,
+  "lesson": 8,
+  "order": 4,
+  "hanzi": "大哥",
+  "pinyin": "dàgē",
+  "english": "oldest brother"
+ },
+ {
+  "id": "b1-8-5",
+  "book": 1,
+  "lesson": 8,
+  "order": 5,
+  "hanzi": "明天",
+  "pinyin": "míngtiān",
+  "english": "tomorrow"
+ },
+ {
+  "id": "b1-8-6",
+  "book": 1,
+  "lesson": 8,
+  "order": 6,
+  "hanzi": "月",
+  "pinyin": "yuè",
+  "english": "month"
+ },
+ {
+  "id": "b1-8-7",
+  "book": 1,
+  "lesson": 8,
+  "order": 7,
+  "hanzi": "號",
+  "pinyin": "hào",
+  "english": "days of the month"
+ },
+ {
+  "id": "b1-8-8",
+  "book": 1,
+  "lesson": 8,
+  "order": 8,
+  "hanzi": "噢",
+  "pinyin": "ō",
+  "english": "Oh"
+ },
+ {
+  "id": "b1-8-9",
+  "book": 1,
+  "lesson": 8,
+  "order": 9,
+  "hanzi": "歲",
+  "pinyin": "suì",
+  "english": "year of age"
+ },
+ {
+  "id": "b1-8-10",
+  "book": 1,
+  "lesson": 8,
+  "order": 10,
+  "hanzi": "要",
+  "pinyin": "yào",
+  "english": "to want; to need"
+ },
+ {
+  "id": "b1-8-11",
+  "book": 1,
+  "lesson": 8,
+  "order": 11,
+  "hanzi": "禮物",
+  "pinyin": "lǐwù",
+  "english": "gift; present"
+ },
+ {
+  "id": "b1-8-12",
+  "book": 1,
+  "lesson": 8,
+  "order": 12,
+  "hanzi": "雙",
+  "pinyin": "shuāng",
+  "english": "measure word for a pair"
+ },
+ {
+  "id": "b1-8-13",
+  "book": 1,
+  "lesson": 8,
+  "order": 13,
+  "hanzi": "運動鞋",
+  "pinyin": "yùndòngxié",
+  "english": "sports shoes; sneakers"
+ },
+ {
+  "id": "b1-8-14",
+  "book": 1,
+  "lesson": 8,
+  "order": 14,
+  "hanzi": "今天",
+  "pinyin": "jīntiān",
+  "english": "today",
+  "repeatOf": "b1-4-15"
+ },
+ {
+  "id": "b1-8-15",
+  "book": 1,
+  "lesson": 8,
+  "order": 15,
+  "hanzi": "買",
+  "pinyin": "mǎi",
+  "english": "to buy"
+ },
+ {
+  "id": "b1-8-16",
+  "book": 1,
+  "lesson": 8,
+  "order": 16,
+  "hanzi": "請",
+  "pinyin": "qǐng",
+  "english": "to treat; please (polite form of request)"
+ },
+ {
+  "id": "b1-8-17",
+  "book": 1,
+  "lesson": 8,
+  "order": 17,
+  "hanzi": "吃",
+  "pinyin": "chī",
+  "english": "to eat"
+ },
+ {
+  "id": "b1-8-18",
+  "book": 1,
+  "lesson": 8,
+  "order": 18,
+  "hanzi": "大餐",
+  "pinyin": "dàcān",
+  "english": "a fancy meal"
+ },
+ {
+  "id": "b1-8-19",
+  "book": 1,
+  "lesson": 8,
+  "order": 19,
+  "hanzi": "是啊",
+  "pinyin": "shì a",
+  "english": "That’s right."
+ },
+ {
+  "id": "b1-8-20",
+  "book": 1,
+  "lesson": 8,
+  "order": 20,
+  "hanzi": "可以嗎",
+  "pinyin": "kěyǐ ma",
+  "english": "Could I? Is it okay?"
+ },
+ {
+  "id": "b1-8-21",
+  "book": 1,
+  "lesson": 8,
+  "order": 21,
+  "hanzi": "好不好",
+  "pinyin": "hǎo bù hǎo",
+  "english": "Is it okay? How does that sound?"
+ },
+ {
+  "id": "b1-8-22",
+  "book": 1,
+  "lesson": 8,
+  "order": 22,
+  "hanzi": "沒問題",
+  "pinyin": "méi wèntí",
+  "english": "No problem."
+ },
+ {
+  "id": "b1-8-23",
+  "book": 1,
+  "lesson": 8,
+  "order": 23,
+  "hanzi": "今年",
+  "pinyin": "jīnnián",
+  "english": "this year"
+ },
+ {
+  "id": "b1-8-24",
+  "book": 1,
+  "lesson": 8,
+  "order": 24,
+  "hanzi": "送",
+  "pinyin": "sòng",
+  "english": "to give a gift to someone"
+ },
+ {
+  "id": "b1-8-25",
+  "book": 1,
+  "lesson": 8,
+  "order": 25,
+  "hanzi": "日",
+  "pinyin": "rì",
+  "english": "days of the month (in written)"
+ },
+ {
+  "id": "b1-9-1",
+  "book": 1,
+  "lesson": 9,
+  "order": 1,
+  "hanzi": "星期五",
+  "pinyin": "xīngqíwǔ",
+  "english": "Friday"
+ },
+ {
+  "id": "b1-9-2",
+  "book": 1,
+  "lesson": 9,
+  "order": 2,
+  "hanzi": "時間",
+  "pinyin": "shíjiān",
+  "english": "time"
+ },
+ {
+  "id": "b1-9-3",
+  "book": 1,
+  "lesson": 9,
+  "order": 3,
+  "hanzi": "同事",
+  "pinyin": "tóngshì",
+  "english": "coworker; colleague"
+ },
+ {
+  "id": "b1-9-4",
+  "book": 1,
+  "lesson": 9,
+  "order": 4,
+  "hanzi": "要",
+  "pinyin": "yào",
+  "english": "to want to"
+ },
+ {
+  "id": "b1-9-5",
+  "book": 1,
+  "lesson": 9,
+  "order": 5,
+  "hanzi": "餐廳",
+  "pinyin": "cāntīng",
+  "english": "restaurant"
+ },
+ {
+  "id": "b1-9-6",
+  "book": 1,
+  "lesson": 9,
+  "order": 6,
+  "hanzi": "跟",
+  "pinyin": "gēn",
+  "english": "with"
+ },
+ {
+  "id": "b1-9-7",
+  "book": 1,
+  "lesson": 9,
+  "order": 7,
+  "hanzi": "一起",
+  "pinyin": "yìqǐ",
+  "english": "together"
+ },
+ {
+  "id": "b1-9-8",
+  "book": 1,
+  "lesson": 9,
+  "order": 8,
+  "hanzi": "星期六",
+  "pinyin": "xīngqíliù",
+  "english": "Saturday"
+ },
+ {
+  "id": "b1-9-9",
+  "book": 1,
+  "lesson": 9,
+  "order": 9,
+  "hanzi": "行",
+  "pinyin": "xíng",
+  "english": "okay; all right"
+ },
+ {
+  "id": "b1-9-10",
+  "book": 1,
+  "lesson": 9,
+  "order": 10,
+  "hanzi": "下課",
+  "pinyin": "xiàkè",
+  "english": "to finish class"
+ },
+ {
+  "id": "b1-9-11",
+  "book": 1,
+  "lesson": 9,
+  "order": 11,
+  "hanzi": "點",
+  "pinyin": "diǎn",
+  "english": "o’clock"
+ },
+ {
+  "id": "b1-9-12",
+  "book": 1,
+  "lesson": 9,
+  "order": 12,
+  "hanzi": "半",
+  "pinyin": "bàn",
+  "english": "half"
+ },
+ {
+  "id": "b1-9-13",
+  "book": 1,
+  "lesson": 9,
+  "order": 13,
+  "hanzi": "見",
+  "pinyin": "jiàn",
+  "english": "to see; to meet"
+ },
+ {
+  "id": "b1-9-14",
+  "book": 1,
+  "lesson": 9,
+  "order": 14,
+  "hanzi": "那",
+  "pinyin": "nà",
+  "english": "that"
+ },
+ {
+  "id": "b1-9-15",
+  "book": 1,
+  "lesson": 9,
+  "order": 15,
+  "hanzi": "家",
+  "pinyin": "jiā",
+  "english": "measure word for restaurant; shop"
+ },
+ {
+  "id": "b1-9-16",
+  "book": 1,
+  "lesson": 9,
+  "order": 16,
+  "hanzi": "牛肉麵",
+  "pinyin": "niúròumiàn",
+  "english": "beef noodle soup"
+ },
+ {
+  "id": "b1-9-17",
+  "book": 1,
+  "lesson": 9,
+  "order": 17,
+  "hanzi": "最",
+  "pinyin": "zuì",
+  "english": "most (for a superlative degree)"
+ },
+ {
+  "id": "b1-9-18",
+  "book": 1,
+  "lesson": 9,
+  "order": 18,
+  "hanzi": "好吃",
+  "pinyin": "hǎochī",
+  "english": "delicious"
+ },
+ {
+  "id": "b1-9-19",
+  "book": 1,
+  "lesson": 9,
+  "order": 19,
+  "hanzi": "吃飯",
+  "pinyin": "chīfàn",
+  "english": "to eat; to have a meal"
+ },
+ {
+  "id": "b1-9-20",
+  "book": 1,
+  "lesson": 9,
+  "order": 20,
+  "hanzi": "不行",
+  "pinyin": "bùxíng",
+  "english": "not good; It is not okay."
+ },
+ {
+  "id": "b1-9-21",
+  "book": 1,
+  "lesson": 9,
+  "order": 21,
+  "hanzi": "怎麼樣",
+  "pinyin": "zěnmeyàng",
+  "english": "How about it? How does that sound? What do you think?"
+ },
+ {
+  "id": "b1-9-22",
+  "book": 1,
+  "lesson": 9,
+  "order": 22,
+  "hanzi": "太好了",
+  "pinyin": "tài hǎo le",
+  "english": "Excellent! Great!"
+ },
+ {
+  "id": "b1-9-23",
+  "book": 1,
+  "lesson": 9,
+  "order": 23,
+  "hanzi": "美味餐廳",
+  "pinyin": "Měiwèi Cāntīng",
+  "english": "Tasty Café"
+ },
+ {
+  "id": "b1-9-24",
+  "book": 1,
+  "lesson": 9,
+  "order": 24,
+  "hanzi": "年",
+  "pinyin": "nián",
+  "english": "year"
+ },
+ {
+  "id": "b1-9-25",
+  "book": 1,
+  "lesson": 9,
+  "order": 25,
+  "hanzi": "晚飯",
+  "pinyin": "wǎnfàn",
+  "english": "dinner"
+ },
+ {
+  "id": "b1-10-1",
+  "book": 1,
+  "lesson": 10,
+  "order": 1,
+  "hanzi": "學",
+  "pinyin": "xué",
+  "english": "to learn; to study"
+ },
+ {
+  "id": "b1-10-2",
+  "book": 1,
+  "lesson": 10,
+  "order": 2,
+  "hanzi": "華語",
+  "pinyin": "Huáyǔ",
+  "english": "Chinese"
+ },
+ {
+  "id": "b1-10-3",
+  "book": 1,
+  "lesson": 10,
+  "order": 3,
+  "hanzi": "難",
+  "pinyin": "nán",
+  "english": "hard; difficult"
+ },
+ {
+  "id": "b1-10-4",
+  "book": 1,
+  "lesson": 10,
+  "order": 4,
+  "hanzi": "休息",
+  "pinyin": "xiūxí",
+  "english": "to take a break"
+ },
+ {
+  "id": "b1-10-5",
+  "book": 1,
+  "lesson": 10,
+  "order": 5,
+  "hanzi": "一下",
+  "pinyin": "yíxià",
+  "english": "used after a verb to indicate a quick action; for a short period of time"
+ },
+ {
+  "id": "b1-10-6",
+  "book": 1,
+  "lesson": 10,
+  "order": 6,
+  "hanzi": "喝",
+  "pinyin": "hē",
+  "english": "to drink"
+ },
+ {
+  "id": "b1-10-7",
+  "book": 1,
+  "lesson": 10,
+  "order": 7,
+  "hanzi": "杯",
+  "pinyin": "bēi",
+  "english": "measure word for drinks (cup / glass)"
+ },
+ {
+  "id": "b1-10-8",
+  "book": 1,
+  "lesson": 10,
+  "order": 8,
+  "hanzi": "咖啡",
+  "pinyin": "kāfēi",
+  "english": "coffee"
+ },
+ {
+  "id": "b1-10-9",
+  "book": 1,
+  "lesson": 10,
+  "order": 9,
+  "hanzi": "吧",
+  "pinyin": "ba",
+  "english": "sentence-final particle for suggestion"
+ },
+ {
+  "id": "b1-10-10",
+  "book": 1,
+  "lesson": 10,
+  "order": 10,
+  "hanzi": "得",
+  "pinyin": "de",
+  "english": "complement marker"
+ },
+ {
+  "id": "b1-10-11",
+  "book": 1,
+  "lesson": 10,
+  "order": 11,
+  "hanzi": "覺得",
+  "pinyin": "juéde",
+  "english": "to think; to feel"
+ },
+ {
+  "id": "b1-10-12",
+  "book": 1,
+  "lesson": 10,
+  "order": 12,
+  "hanzi": "自己",
+  "pinyin": "zìjǐ",
+  "english": "self"
+ },
+ {
+  "id": "b1-10-13",
+  "book": 1,
+  "lesson": 10,
+  "order": 13,
+  "hanzi": "不錯",
+  "pinyin": "búcuò",
+  "english": "not bad; pretty good"
+ },
+ {
+  "id": "b1-10-14",
+  "book": 1,
+  "lesson": 10,
+  "order": 14,
+  "hanzi": "會",
+  "pinyin": "huì",
+  "english": "can; know how to"
+ },
+ {
+  "id": "b1-10-15",
+  "book": 1,
+  "lesson": 10,
+  "order": 15,
+  "hanzi": "多少",
+  "pinyin": "duōshǎo",
+  "english": "how much; how many"
+ },
+ {
+  "id": "b1-10-16",
+  "book": 1,
+  "lesson": 10,
+  "order": 16,
+  "hanzi": "差不多",
+  "pinyin": "chābùduō",
+  "english": "approximately"
+ },
+ {
+  "id": "b1-10-17",
+  "book": 1,
+  "lesson": 10,
+  "order": 17,
+  "hanzi": "字",
+  "pinyin": "zì",
+  "english": "Chinese character"
+ },
+ {
+  "id": "b1-10-18",
+  "book": 1,
+  "lesson": 10,
+  "order": 18,
+  "hanzi": "練習",
+  "pinyin": "liànxí",
+  "english": "to practice"
+ },
+ {
+  "id": "b1-10-19",
+  "book": 1,
+  "lesson": 10,
+  "order": 19,
+  "hanzi": "說話",
+  "pinyin": "shuōhuà",
+  "english": "to talk"
+ },
+ {
+  "id": "b1-10-20",
+  "book": 1,
+  "lesson": 10,
+  "order": 20,
+  "hanzi": "寫字",
+  "pinyin": "xiězì",
+  "english": "to write characters"
+ },
+ {
+  "id": "b1-10-21",
+  "book": 1,
+  "lesson": 10,
+  "order": 21,
+  "hanzi": "有一點",
+  "pinyin": "yǒu yìdiǎn",
+  "english": "a little; somewhat"
+ },
+ {
+  "id": "b1-10-22",
+  "book": 1,
+  "lesson": 10,
+  "order": 22,
+  "hanzi": "聊天",
+  "pinyin": "liáotiān",
+  "english": "to chat"
+ },
+ {
+  "id": "b1-10-23",
+  "book": 1,
+  "lesson": 10,
+  "order": 23,
+  "hanzi": "做飯",
+  "pinyin": "zuòfàn",
+  "english": "to cook"
+ },
+ {
+  "id": "b1-10-24",
+  "book": 1,
+  "lesson": 10,
+  "order": 24,
+  "hanzi": "快",
+  "pinyin": "kuài",
+  "english": "fast; quick"
+ },
+ {
+  "id": "b1-10-25",
+  "book": 1,
+  "lesson": 10,
+  "order": 25,
+  "hanzi": "貴",
+  "pinyin": "guì",
+  "english": "expensive"
+ },
+ {
+  "id": "b2-1-1",
+  "book": 2,
+  "lesson": 1,
+  "order": 1,
+  "hanzi": "天氣",
+  "pinyin": "tiānqì",
+  "english": "weather",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-1-2",
+  "book": 2,
+  "lesson": 1,
+  "order": 2,
+  "hanzi": "這裡",
+  "pinyin": "zhèlǐ",
+  "english": "here",
+  "pos": "pronoun"
+ },
+ {
+  "id": "b2-1-3",
+  "book": 2,
+  "lesson": 1,
+  "order": 3,
+  "hanzi": "真",
+  "pinyin": "zhēn",
+  "english": "really",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-1-4",
+  "book": 2,
+  "lesson": 1,
+  "order": 4,
+  "hanzi": "舒服",
+  "pinyin": "shūfú",
+  "english": "comfortable",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-1-5",
+  "book": 2,
+  "lesson": 1,
+  "order": 5,
+  "hanzi": "夏天",
+  "pinyin": "xiàtiān",
+  "english": "summer",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-1-6",
+  "book": 2,
+  "lesson": 1,
+  "order": 6,
+  "hanzi": "比",
+  "pinyin": "bǐ",
+  "english": "comparison marker, (more) than",
+  "pos": "preposition"
+ },
+ {
+  "id": "b2-1-7",
+  "book": 2,
+  "lesson": 1,
+  "order": 7,
+  "hanzi": "春天",
+  "pinyin": "chūntiān",
+  "english": "spring",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-1-8",
+  "book": 2,
+  "lesson": 1,
+  "order": 8,
+  "hanzi": "秋天",
+  "pinyin": "qiūtiān",
+  "english": "fall, autumn",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-1-9",
+  "book": 2,
+  "lesson": 1,
+  "order": 9,
+  "hanzi": "冷",
+  "pinyin": "lěng",
+  "english": "cold",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-1-10",
+  "book": 2,
+  "lesson": 1,
+  "order": 10,
+  "hanzi": "熱",
+  "pinyin": "rè",
+  "english": "hot",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-1-11",
+  "book": 2,
+  "lesson": 1,
+  "order": 11,
+  "hanzi": "冬天",
+  "pinyin": "dōngtiān",
+  "english": "winter",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-1-12",
+  "book": 2,
+  "lesson": 1,
+  "order": 12,
+  "hanzi": "太",
+  "pinyin": "tài",
+  "english": "too",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-1-13",
+  "book": 2,
+  "lesson": 1,
+  "order": 13,
+  "hanzi": "時候",
+  "pinyin": "shíhòu",
+  "english": "(a point of) time, (a duration of) time",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-1-14",
+  "book": 2,
+  "lesson": 1,
+  "order": 14,
+  "hanzi": "麻煩",
+  "pinyin": "máfán",
+  "english": "troublesome",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-1-15",
+  "book": 2,
+  "lesson": 1,
+  "order": 15,
+  "hanzi": "對",
+  "pinyin": "duì",
+  "english": "right, correct",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-1-16",
+  "book": 2,
+  "lesson": 1,
+  "order": 16,
+  "hanzi": "能",
+  "pinyin": "néng",
+  "english": "can",
+  "pos": "auxiliary_verb"
+ },
+ {
+  "id": "b2-1-17",
+  "book": 2,
+  "lesson": 1,
+  "order": 17,
+  "hanzi": "出來",
+  "pinyin": "chūlái",
+  "english": "go out, come out",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-1-18",
+  "book": 2,
+  "lesson": 1,
+  "order": 18,
+  "hanzi": "可能",
+  "pinyin": "kěnéng",
+  "english": "probably",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-1-19",
+  "book": 2,
+  "lesson": 1,
+  "order": 19,
+  "hanzi": "會",
+  "pinyin": "huì",
+  "english": "will",
+  "pos": "auxiliary_verb"
+ },
+ {
+  "id": "b2-1-20",
+  "book": 2,
+  "lesson": 1,
+  "order": 20,
+  "hanzi": "希望",
+  "pinyin": "xīwàng",
+  "english": "to hope",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-1-21",
+  "book": 2,
+  "lesson": 1,
+  "order": 21,
+  "hanzi": "晴天",
+  "pinyin": "qíngtiān",
+  "english": "sunny day",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-1-22",
+  "book": 2,
+  "lesson": 1,
+  "order": 22,
+  "hanzi": "太……了",
+  "pinyin": "tài…le",
+  "english": "too, so",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-1-23",
+  "book": 2,
+  "lesson": 1,
+  "order": 23,
+  "hanzi": "下雪",
+  "pinyin": "xiàxuě",
+  "english": "to snow",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-1-24",
+  "book": 2,
+  "lesson": 1,
+  "order": 24,
+  "hanzi": "下雨",
+  "pinyin": "xiàyǔ",
+  "english": "to rain",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-1-25",
+  "book": 2,
+  "lesson": 1,
+  "order": 25,
+  "hanzi": "天氣預報",
+  "pinyin": "tiānqì yùbào",
+  "english": "weather forecast",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-1-26",
+  "book": 2,
+  "lesson": 1,
+  "order": 26,
+  "hanzi": "……的時候",
+  "pinyin": "…de shíhòu",
+  "english": "when…, during…",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-1-27",
+  "book": 2,
+  "lesson": 1,
+  "order": 27,
+  "hanzi": "昨天",
+  "pinyin": "zuótiān",
+  "english": "yesterday",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-1-28",
+  "book": 2,
+  "lesson": 1,
+  "order": 28,
+  "hanzi": "大",
+  "pinyin": "dà",
+  "english": "old, big, large",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-1-29",
+  "book": 2,
+  "lesson": 1,
+  "order": 29,
+  "hanzi": "給",
+  "pinyin": "gěi",
+  "english": "to give",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-1-30",
+  "book": 2,
+  "lesson": 1,
+  "order": 30,
+  "hanzi": "一定",
+  "pinyin": "yídìng",
+  "english": "definitely",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-2-1",
+  "book": 2,
+  "lesson": 2,
+  "order": 1,
+  "hanzi": "家人",
+  "pinyin": "jiārén",
+  "english": "family (members)",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-2",
+  "book": 2,
+  "lesson": 2,
+  "order": 2,
+  "hanzi": "回",
+  "pinyin": "huí",
+  "english": "to return, (to go back, to come back)",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-2-3",
+  "book": 2,
+  "lesson": 2,
+  "order": 3,
+  "hanzi": "帽子",
+  "pinyin": "màozi",
+  "english": "hat",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-4",
+  "book": 2,
+  "lesson": 2,
+  "order": 4,
+  "hanzi": "件",
+  "pinyin": "jiàn",
+  "english": "measure word for clothes",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-2-5",
+  "book": 2,
+  "lesson": 2,
+  "order": 5,
+  "hanzi": "衣服",
+  "pinyin": "yīfú",
+  "english": "clothes, clothing",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-6",
+  "book": 2,
+  "lesson": 2,
+  "order": 6,
+  "hanzi": "盒",
+  "pinyin": "hé",
+  "english": "measure word, a box of",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-2-7",
+  "book": 2,
+  "lesson": 2,
+  "order": 7,
+  "hanzi": "巧克力",
+  "pinyin": "qiǎokèlì",
+  "english": "chocolate",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-8",
+  "book": 2,
+  "lesson": 2,
+  "order": 8,
+  "hanzi": "網路",
+  "pinyin": "wǎnglù",
+  "english": "internet",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-9",
+  "book": 2,
+  "lesson": 2,
+  "order": 9,
+  "hanzi": "商店",
+  "pinyin": "shāngdiàn",
+  "english": "store, shop",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-10",
+  "book": 2,
+  "lesson": 2,
+  "order": 10,
+  "hanzi": "東西",
+  "pinyin": "dōngxi",
+  "english": "goods, things, stuff",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-11",
+  "book": 2,
+  "lesson": 2,
+  "order": 11,
+  "hanzi": "比較",
+  "pinyin": "bǐjiào",
+  "english": "more, comparatively",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-2-12",
+  "book": 2,
+  "lesson": 2,
+  "order": 12,
+  "hanzi": "方便",
+  "pinyin": "fāngbiàn",
+  "english": "convenient",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-2-13",
+  "book": 2,
+  "lesson": 2,
+  "order": 13,
+  "hanzi": "又",
+  "pinyin": "yòu",
+  "english": "both…and (see grammar 2)",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-2-14",
+  "book": 2,
+  "lesson": 2,
+  "order": 14,
+  "hanzi": "便宜",
+  "pinyin": "piányí",
+  "english": "inexpensive",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-2-15",
+  "book": 2,
+  "lesson": 2,
+  "order": 15,
+  "hanzi": "因為",
+  "pinyin": "yīnwèi",
+  "english": "because",
+  "pos": "conjunction"
+ },
+ {
+  "id": "b2-2-16",
+  "book": 2,
+  "lesson": 2,
+  "order": 16,
+  "hanzi": "所以",
+  "pinyin": "suǒyǐ",
+  "english": "therefore, so",
+  "pos": "conjunction"
+ },
+ {
+  "id": "b2-2-17",
+  "book": 2,
+  "lesson": 2,
+  "order": 17,
+  "hanzi": "百貨公司",
+  "pinyin": "bǎihuò gōngsī",
+  "english": "department store",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-18",
+  "book": 2,
+  "lesson": 2,
+  "order": 18,
+  "hanzi": "背包",
+  "pinyin": "bēibāo",
+  "english": "backpack",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-19",
+  "book": 2,
+  "lesson": 2,
+  "order": 19,
+  "hanzi": "旅行",
+  "pinyin": "lǚxíng",
+  "english": "to travel",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-2-20",
+  "book": 2,
+  "lesson": 2,
+  "order": 20,
+  "hanzi": "有用",
+  "pinyin": "yǒuyòng",
+  "english": "useful",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-2-21",
+  "book": 2,
+  "lesson": 2,
+  "order": 21,
+  "hanzi": "太陽眼鏡",
+  "pinyin": "tàiyáng yǎnjìng",
+  "english": "sunglasses",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-22",
+  "book": 2,
+  "lesson": 2,
+  "order": 22,
+  "hanzi": "上網",
+  "pinyin": "shàngwǎng",
+  "english": "to go online",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-2-23",
+  "book": 2,
+  "lesson": 2,
+  "order": 23,
+  "hanzi": "逛街",
+  "pinyin": "guàngjiē",
+  "english": "to go shopping",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-2-24",
+  "book": 2,
+  "lesson": 2,
+  "order": 24,
+  "hanzi": "有空",
+  "pinyin": "yǒukòng",
+  "english": "to have time, to be free",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-2-25",
+  "book": 2,
+  "lesson": 2,
+  "order": 25,
+  "hanzi": "出門",
+  "pinyin": "chūmén",
+  "english": "to go out, to leave the house",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-2-26",
+  "book": 2,
+  "lesson": 2,
+  "order": 26,
+  "hanzi": "下（個）星期",
+  "pinyin": "xià (ge) xīngqí",
+  "english": "next week",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-2-27",
+  "book": 2,
+  "lesson": 2,
+  "order": 27,
+  "hanzi": "去年",
+  "pinyin": "qùnián",
+  "english": "last year",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-28",
+  "book": 2,
+  "lesson": 2,
+  "order": 28,
+  "hanzi": "明年",
+  "pinyin": "míngnián",
+  "english": "next year",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-2-29",
+  "book": 2,
+  "lesson": 2,
+  "order": 29,
+  "hanzi": "為什麼",
+  "pinyin": "wèishénme",
+  "english": "why",
+  "pos": "question_pronoun"
+ },
+ {
+  "id": "b2-2-30",
+  "book": 2,
+  "lesson": 2,
+  "order": 30,
+  "hanzi": "上（個）星期",
+  "pinyin": "shàng (ge) xīngqí",
+  "english": "last week",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-3-1",
+  "book": 2,
+  "lesson": 3,
+  "order": 1,
+  "hanzi": "紅燒",
+  "pinyin": "hóngshāo",
+  "english": "to braise in soy-sauce",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-3-2",
+  "book": 2,
+  "lesson": 3,
+  "order": 2,
+  "hanzi": "魚",
+  "pinyin": "yú",
+  "english": "fish",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-3",
+  "book": 2,
+  "lesson": 3,
+  "order": 3,
+  "hanzi": "非常",
+  "pinyin": "fēicháng",
+  "english": "very, extremely, exceedingly",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-3-4",
+  "book": 2,
+  "lesson": 3,
+  "order": 4,
+  "hanzi": "愛",
+  "pinyin": "ài",
+  "english": "to love",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-3-5",
+  "book": 2,
+  "lesson": 3,
+  "order": 5,
+  "hanzi": "豆腐",
+  "pinyin": "dòufǔ",
+  "english": "tofu",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-6",
+  "book": 2,
+  "lesson": 3,
+  "order": 6,
+  "hanzi": "還是",
+  "pinyin": "háishì",
+  "english": "or (used in a question)",
+  "pos": "conjunction"
+ },
+ {
+  "id": "b2-3-7",
+  "book": 2,
+  "lesson": 3,
+  "order": 7,
+  "hanzi": "青菜",
+  "pinyin": "qīngcài",
+  "english": "green vegetables",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-8",
+  "book": 2,
+  "lesson": 3,
+  "order": 8,
+  "hanzi": "點",
+  "pinyin": "diǎn",
+  "english": "to order",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-3-9",
+  "book": 2,
+  "lesson": 3,
+  "order": 9,
+  "hanzi": "炸",
+  "pinyin": "zhá",
+  "english": "to fry",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-3-10",
+  "book": 2,
+  "lesson": 3,
+  "order": 10,
+  "hanzi": "盤",
+  "pinyin": "pán",
+  "english": "a plate of",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-3-11",
+  "book": 2,
+  "lesson": 3,
+  "order": 11,
+  "hanzi": "炒",
+  "pinyin": "chǎo",
+  "english": "to stir-fry",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-3-12",
+  "book": 2,
+  "lesson": 3,
+  "order": 12,
+  "hanzi": "碗",
+  "pinyin": "wǎn",
+  "english": "a bowl of",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-3-13",
+  "book": 2,
+  "lesson": 3,
+  "order": 13,
+  "hanzi": "白飯",
+  "pinyin": "báifàn",
+  "english": "steamed rice",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-14",
+  "book": 2,
+  "lesson": 3,
+  "order": 14,
+  "hanzi": "酸",
+  "pinyin": "suān",
+  "english": "sour",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-3-15",
+  "book": 2,
+  "lesson": 3,
+  "order": 15,
+  "hanzi": "辣",
+  "pinyin": "là",
+  "english": "spicy, hot",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-3-16",
+  "book": 2,
+  "lesson": 3,
+  "order": 16,
+  "hanzi": "湯",
+  "pinyin": "tāng",
+  "english": "soup",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-17",
+  "book": 2,
+  "lesson": 3,
+  "order": 17,
+  "hanzi": "好喝",
+  "pinyin": "hǎohē",
+  "english": "tasty (for soup or drinks)",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-3-18",
+  "book": 2,
+  "lesson": 3,
+  "order": 18,
+  "hanzi": "瓶",
+  "pinyin": "píng",
+  "english": "a bottle of",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-3-19",
+  "book": 2,
+  "lesson": 3,
+  "order": 19,
+  "hanzi": "啤酒",
+  "pinyin": "píjiǔ",
+  "english": "beer",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-20",
+  "book": 2,
+  "lesson": 3,
+  "order": 20,
+  "hanzi": "包子",
+  "pinyin": "bāozi",
+  "english": "steamed stuffed bun",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-21",
+  "book": 2,
+  "lesson": 3,
+  "order": 21,
+  "hanzi": "那麼",
+  "pinyin": "nàme",
+  "english": "then",
+  "pos": "particle"
+ },
+ {
+  "id": "b2-3-22",
+  "book": 2,
+  "lesson": 3,
+  "order": 22,
+  "hanzi": "豆沙包",
+  "pinyin": "dòushābāo",
+  "english": "steamed stuffed bun with smashed red bean filling",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-23",
+  "book": 2,
+  "lesson": 3,
+  "order": 23,
+  "hanzi": "服務員",
+  "pinyin": "fúwùyuán",
+  "english": "waiter, waitress",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-3-24",
+  "book": 2,
+  "lesson": 3,
+  "order": 24,
+  "hanzi": "紅燒魚",
+  "pinyin": "hóngshāoyú",
+  "english": "braised fish",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-3-25",
+  "book": 2,
+  "lesson": 3,
+  "order": 25,
+  "hanzi": "酸辣湯",
+  "pinyin": "suānlàtāng",
+  "english": "hot and sour soup",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-3-26",
+  "book": 2,
+  "lesson": 3,
+  "order": 26,
+  "hanzi": "炸豆腐",
+  "pinyin": "zhá dòufǔ",
+  "english": "fried tofu",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-3-27",
+  "book": 2,
+  "lesson": 3,
+  "order": 27,
+  "hanzi": "炒青菜",
+  "pinyin": "chǎo qīngcài",
+  "english": "stir-fried green vegetables",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-3-28",
+  "book": 2,
+  "lesson": 3,
+  "order": 28,
+  "hanzi": "聽說",
+  "pinyin": "tīngshuō",
+  "english": "I hear that",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-3-29",
+  "book": 2,
+  "lesson": 3,
+  "order": 29,
+  "hanzi": "點菜",
+  "pinyin": "diǎncài",
+  "english": "to order dishes in a restaurant",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-4-1",
+  "book": 2,
+  "lesson": 4,
+  "order": 1,
+  "hanzi": "加",
+  "pinyin": "jiā",
+  "english": "to add",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-4-2",
+  "book": 2,
+  "lesson": 4,
+  "order": 2,
+  "hanzi": "牛奶",
+  "pinyin": "niúnǎi",
+  "english": "milk",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-3",
+  "book": 2,
+  "lesson": 4,
+  "order": 3,
+  "hanzi": "糖",
+  "pinyin": "táng",
+  "english": "sugar",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-4",
+  "book": 2,
+  "lesson": 4,
+  "order": 4,
+  "hanzi": "冰",
+  "pinyin": "bīng",
+  "english": "iced",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-4-5",
+  "book": 2,
+  "lesson": 4,
+  "order": 5,
+  "hanzi": "中",
+  "pinyin": "zhōng",
+  "english": "middle, medium",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-4-6",
+  "book": 2,
+  "lesson": 4,
+  "order": 6,
+  "hanzi": "小",
+  "pinyin": "xiǎo",
+  "english": "small",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-4-7",
+  "book": 2,
+  "lesson": 4,
+  "order": 7,
+  "hanzi": "紅茶",
+  "pinyin": "hóngchá",
+  "english": "black tea",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-8",
+  "book": 2,
+  "lesson": 4,
+  "order": 8,
+  "hanzi": "別的",
+  "pinyin": "biéde",
+  "english": "other",
+  "pos": "determiner"
+ },
+ {
+  "id": "b2-4-9",
+  "book": 2,
+  "lesson": 4,
+  "order": 9,
+  "hanzi": "塊",
+  "pinyin": "kuài",
+  "english": "measure word for slice of cake",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-4-10",
+  "book": 2,
+  "lesson": 4,
+  "order": 10,
+  "hanzi": "蛋糕",
+  "pinyin": "dàngāo",
+  "english": "cake",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-11",
+  "book": 2,
+  "lesson": 4,
+  "order": 11,
+  "hanzi": "甜",
+  "pinyin": "tián",
+  "english": "sweet",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-4-12",
+  "book": 2,
+  "lesson": 4,
+  "order": 12,
+  "hanzi": "鹹",
+  "pinyin": "xián",
+  "english": "salty",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-4-13",
+  "book": 2,
+  "lesson": 4,
+  "order": 13,
+  "hanzi": "雞",
+  "pinyin": "jī",
+  "english": "chicken",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-14",
+  "book": 2,
+  "lesson": 4,
+  "order": 14,
+  "hanzi": "肉",
+  "pinyin": "ròu",
+  "english": "meat",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-15",
+  "book": 2,
+  "lesson": 4,
+  "order": 15,
+  "hanzi": "三明治",
+  "pinyin": "sānmíngzhì",
+  "english": "sandwich",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-16",
+  "book": 2,
+  "lesson": 4,
+  "order": 16,
+  "hanzi": "如果",
+  "pinyin": "rúguǒ",
+  "english": "if",
+  "pos": "conjunction"
+ },
+ {
+  "id": "b2-4-17",
+  "book": 2,
+  "lesson": 4,
+  "order": 17,
+  "hanzi": "就",
+  "pinyin": "jiù",
+  "english": "then",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-4-18",
+  "book": 2,
+  "lesson": 4,
+  "order": 18,
+  "hanzi": "飲料",
+  "pinyin": "yǐnliào",
+  "english": "beverage",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-19",
+  "book": 2,
+  "lesson": 4,
+  "order": 19,
+  "hanzi": "一樣",
+  "pinyin": "yíyàng",
+  "english": "same, similar",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-4-20",
+  "book": 2,
+  "lesson": 4,
+  "order": 20,
+  "hanzi": "水",
+  "pinyin": "shuǐ",
+  "english": "water",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-4-21",
+  "book": 2,
+  "lesson": 4,
+  "order": 21,
+  "hanzi": "等",
+  "pinyin": "děng",
+  "english": "to wait",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-4-22",
+  "book": 2,
+  "lesson": 4,
+  "order": 22,
+  "hanzi": "馬上",
+  "pinyin": "mǎshàng",
+  "english": "right away, immediately",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-4-23",
+  "book": 2,
+  "lesson": 4,
+  "order": 23,
+  "hanzi": "咖啡店",
+  "pinyin": "kāfēidiàn",
+  "english": "coffee shop",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-4-24",
+  "book": 2,
+  "lesson": 4,
+  "order": 24,
+  "hanzi": "雞肉三明治",
+  "pinyin": "jīròu sānmíngzhì",
+  "english": "chicken sandwich",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-4-25",
+  "book": 2,
+  "lesson": 4,
+  "order": 25,
+  "hanzi": "冰水",
+  "pinyin": "bīngshuǐ",
+  "english": "iced water",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-5-1",
+  "book": 2,
+  "lesson": 5,
+  "order": 1,
+  "hanzi": "外套",
+  "pinyin": "wàitào",
+  "english": "coat, jacket",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-2",
+  "book": 2,
+  "lesson": 5,
+  "order": 2,
+  "hanzi": "看",
+  "pinyin": "kàn",
+  "english": "to see, to look",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-5-3",
+  "book": 2,
+  "lesson": 5,
+  "order": 3,
+  "hanzi": "樣子",
+  "pinyin": "yàngzi",
+  "english": "style",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-4",
+  "book": 2,
+  "lesson": 5,
+  "order": 4,
+  "hanzi": "顏色",
+  "pinyin": "yánsè",
+  "english": "color",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-5",
+  "book": 2,
+  "lesson": 5,
+  "order": 5,
+  "hanzi": "好看",
+  "pinyin": "hǎokàn",
+  "english": "nice, pretty",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-5-6",
+  "book": 2,
+  "lesson": 5,
+  "order": 6,
+  "hanzi": "藍色",
+  "pinyin": "lánsè",
+  "english": "blue",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-7",
+  "book": 2,
+  "lesson": 5,
+  "order": 7,
+  "hanzi": "黑色",
+  "pinyin": "hēisè",
+  "english": "black",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-8",
+  "book": 2,
+  "lesson": 5,
+  "order": 8,
+  "hanzi": "穿",
+  "pinyin": "chuān",
+  "english": "to wear",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-5-9",
+  "book": 2,
+  "lesson": 5,
+  "order": 9,
+  "hanzi": "最近",
+  "pinyin": "zuìjìn",
+  "english": "recently",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-5-10",
+  "book": 2,
+  "lesson": 5,
+  "order": 10,
+  "hanzi": "胖",
+  "pinyin": "pàng",
+  "english": "fat",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-5-11",
+  "book": 2,
+  "lesson": 5,
+  "order": 11,
+  "hanzi": "了",
+  "pinyin": "le",
+  "english": "sentence final particle indicating a change of status",
+  "pos": "particle"
+ },
+ {
+  "id": "b2-5-12",
+  "book": 2,
+  "lesson": 5,
+  "order": 12,
+  "hanzi": "得",
+  "pinyin": "děi",
+  "english": "to have to, must",
+  "pos": "auxiliary_verb"
+ },
+ {
+  "id": "b2-5-13",
+  "book": 2,
+  "lesson": 5,
+  "order": 13,
+  "hanzi": "條",
+  "pinyin": "tiáo",
+  "english": "measure word for skirts and pants",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-5-14",
+  "book": 2,
+  "lesson": 5,
+  "order": 14,
+  "hanzi": "裙子",
+  "pinyin": "qúnzi",
+  "english": "skirt",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-15",
+  "book": 2,
+  "lesson": 5,
+  "order": 15,
+  "hanzi": "白色",
+  "pinyin": "báisè",
+  "english": "white",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-16",
+  "book": 2,
+  "lesson": 5,
+  "order": 16,
+  "hanzi": "試",
+  "pinyin": "shì",
+  "english": "to try",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-5-17",
+  "book": 2,
+  "lesson": 5,
+  "order": 17,
+  "hanzi": "雖然",
+  "pinyin": "suīrán",
+  "english": "although",
+  "pos": "conjunction"
+ },
+ {
+  "id": "b2-5-18",
+  "book": 2,
+  "lesson": 5,
+  "order": 18,
+  "hanzi": "塊",
+  "pinyin": "kuài",
+  "english": "measure word for monetary unit/dollar",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-5-19",
+  "book": 2,
+  "lesson": 5,
+  "order": 19,
+  "hanzi": "錢",
+  "pinyin": "qián",
+  "english": "money",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-20",
+  "book": 2,
+  "lesson": 5,
+  "order": 20,
+  "hanzi": "長褲",
+  "pinyin": "chángkù",
+  "english": "pants (long)",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-21",
+  "book": 2,
+  "lesson": 5,
+  "order": 21,
+  "hanzi": "一共",
+  "pinyin": "yígòng",
+  "english": "altogether",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-5-22",
+  "book": 2,
+  "lesson": 5,
+  "order": 22,
+  "hanzi": "運動衫",
+  "pinyin": "yùndòngshān",
+  "english": "T-shirt",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-23",
+  "book": 2,
+  "lesson": 5,
+  "order": 23,
+  "hanzi": "毛",
+  "pinyin": "máo",
+  "english": "measure word for monetary unit/ten cents",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-5-24",
+  "book": 2,
+  "lesson": 5,
+  "order": 24,
+  "hanzi": "付",
+  "pinyin": "fù",
+  "english": "to pay",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-5-25",
+  "book": 2,
+  "lesson": 5,
+  "order": 25,
+  "hanzi": "現金",
+  "pinyin": "xiànjīn",
+  "english": "cash",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-26",
+  "book": 2,
+  "lesson": 5,
+  "order": 26,
+  "hanzi": "信用卡",
+  "pinyin": "xìnyòngkǎ",
+  "english": "credit card",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-5-27",
+  "book": 2,
+  "lesson": 5,
+  "order": 27,
+  "hanzi": "再",
+  "pinyin": "zài",
+  "english": "again",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-5-28",
+  "book": 2,
+  "lesson": 5,
+  "order": 28,
+  "hanzi": "付錢",
+  "pinyin": "fùqián",
+  "english": "to pay bills",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-5-29",
+  "book": 2,
+  "lesson": 5,
+  "order": 29,
+  "hanzi": "中號",
+  "pinyin": "zhōnghào",
+  "english": "medium size",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-5-30",
+  "book": 2,
+  "lesson": 5,
+  "order": 30,
+  "hanzi": "大號",
+  "pinyin": "dàhào",
+  "english": "large size",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-5-31",
+  "book": 2,
+  "lesson": 5,
+  "order": 31,
+  "hanzi": "刷卡",
+  "pinyin": "shuākǎ",
+  "english": "to swipe card, to pay with a credit card",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-5-32",
+  "book": 2,
+  "lesson": 5,
+  "order": 32,
+  "hanzi": "分",
+  "pinyin": "fēn",
+  "english": "measure word for monetary unit/cent",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-6-1",
+  "book": 2,
+  "lesson": 6,
+  "order": 1,
+  "hanzi": "南區",
+  "pinyin": "nánqū",
+  "english": "southern district",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-2",
+  "book": 2,
+  "lesson": 6,
+  "order": 2,
+  "hanzi": "離",
+  "pinyin": "lí",
+  "english": "(away) from",
+  "pos": "preposition"
+ },
+ {
+  "id": "b2-6-3",
+  "book": 2,
+  "lesson": 6,
+  "order": 3,
+  "hanzi": "遠",
+  "pinyin": "yuǎn",
+  "english": "far",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-6-4",
+  "book": 2,
+  "lesson": 6,
+  "order": 4,
+  "hanzi": "從",
+  "pinyin": "cóng",
+  "english": "from",
+  "pos": "preposition"
+ },
+ {
+  "id": "b2-6-5",
+  "book": 2,
+  "lesson": 6,
+  "order": 5,
+  "hanzi": "東區",
+  "pinyin": "dōngqū",
+  "english": "eastern district",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-6",
+  "book": 2,
+  "lesson": 6,
+  "order": 6,
+  "hanzi": "城市",
+  "pinyin": "chéngshì",
+  "english": "city",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-7",
+  "book": 2,
+  "lesson": 6,
+  "order": 7,
+  "hanzi": "附近",
+  "pinyin": "fùjìn",
+  "english": "vicinity",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-8",
+  "book": 2,
+  "lesson": 6,
+  "order": 8,
+  "hanzi": "那裡",
+  "pinyin": "nàlǐ",
+  "english": "that place, there",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-9",
+  "book": 2,
+  "lesson": 6,
+  "order": 9,
+  "hanzi": "近",
+  "pinyin": "jìn",
+  "english": "near",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-6-10",
+  "book": 2,
+  "lesson": 6,
+  "order": 10,
+  "hanzi": "到",
+  "pinyin": "dào",
+  "english": "(from)…to",
+  "pos": "preposition"
+ },
+ {
+  "id": "b2-6-11",
+  "book": 2,
+  "lesson": 6,
+  "order": 11,
+  "hanzi": "分鐘",
+  "pinyin": "fēnzhōng",
+  "english": "minute",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-12",
+  "book": 2,
+  "lesson": 6,
+  "order": 12,
+  "hanzi": "超級市場",
+  "pinyin": "chāojí shìchǎng",
+  "english": "supermarket",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-13",
+  "book": 2,
+  "lesson": 6,
+  "order": 13,
+  "hanzi": "社區",
+  "pinyin": "shèqū",
+  "english": "community, neighborhood",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-14",
+  "book": 2,
+  "lesson": 6,
+  "order": 14,
+  "hanzi": "游泳池",
+  "pinyin": "yóuyǒngchí",
+  "english": "swimming pool",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-15",
+  "book": 2,
+  "lesson": 6,
+  "order": 15,
+  "hanzi": "天天",
+  "pinyin": "tiāntiān",
+  "english": "every day",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-16",
+  "book": 2,
+  "lesson": 6,
+  "order": 16,
+  "hanzi": "地方",
+  "pinyin": "dìfāng",
+  "english": "place",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-17",
+  "book": 2,
+  "lesson": 6,
+  "order": 17,
+  "hanzi": "搬家",
+  "pinyin": "bānjiā",
+  "english": "to move (home)",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-6-18",
+  "book": 2,
+  "lesson": 6,
+  "order": 18,
+  "hanzi": "搬到",
+  "pinyin": "bān dào",
+  "english": "to move to (a new place)",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-6-19",
+  "book": 2,
+  "lesson": 6,
+  "order": 19,
+  "hanzi": "開車",
+  "pinyin": "kāichē",
+  "english": "to drive",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-6-20",
+  "book": 2,
+  "lesson": 6,
+  "order": 20,
+  "hanzi": "多久",
+  "pinyin": "duōjiǔ",
+  "english": "how long",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-6-21",
+  "book": 2,
+  "lesson": 6,
+  "order": 21,
+  "hanzi": "買菜",
+  "pinyin": "mǎicài",
+  "english": "to go grocery shopping",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-6-22",
+  "book": 2,
+  "lesson": 6,
+  "order": 22,
+  "hanzi": "游泳",
+  "pinyin": "yóuyǒng",
+  "english": "to swim",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-6-23",
+  "book": 2,
+  "lesson": 6,
+  "order": 23,
+  "hanzi": "走路",
+  "pinyin": "zǒulù",
+  "english": "to walk",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-6-24",
+  "book": 2,
+  "lesson": 6,
+  "order": 24,
+  "hanzi": "鐘頭",
+  "pinyin": "zhōngtóu",
+  "english": "hour",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-25",
+  "book": 2,
+  "lesson": 6,
+  "order": 25,
+  "hanzi": "日本",
+  "pinyin": "Rìběn",
+  "english": "Japan",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-6-26",
+  "book": 2,
+  "lesson": 6,
+  "order": 26,
+  "hanzi": "蘋果",
+  "pinyin": "píngguǒ",
+  "english": "apple",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-1",
+  "book": 2,
+  "lesson": 7,
+  "order": 1,
+  "hanzi": "旁邊",
+  "pinyin": "pángbiān",
+  "english": "(by the) side, next to",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-2",
+  "book": 2,
+  "lesson": 7,
+  "order": 2,
+  "hanzi": "恭喜",
+  "pinyin": "gōngxǐ",
+  "english": "to congratulate",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-7-3",
+  "book": 2,
+  "lesson": 7,
+  "order": 3,
+  "hanzi": "新",
+  "pinyin": "xīn",
+  "english": "new",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-7-4",
+  "book": 2,
+  "lesson": 7,
+  "order": 4,
+  "hanzi": "客氣",
+  "pinyin": "kèqì",
+  "english": "polite",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-7-5",
+  "book": 2,
+  "lesson": 7,
+  "order": 5,
+  "hanzi": "客廳",
+  "pinyin": "kètīng",
+  "english": "living room",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-6",
+  "book": 2,
+  "lesson": 7,
+  "order": 6,
+  "hanzi": "水果",
+  "pinyin": "shuǐguǒ",
+  "english": "fruit",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-7",
+  "book": 2,
+  "lesson": 7,
+  "order": 7,
+  "hanzi": "點心",
+  "pinyin": "diǎnxīn",
+  "english": "dessert, snack",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-8",
+  "book": 2,
+  "lesson": 7,
+  "order": 8,
+  "hanzi": "漂亮",
+  "pinyin": "piàoliàng",
+  "english": "pretty",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-7-9",
+  "book": 2,
+  "lesson": 7,
+  "order": 9,
+  "hanzi": "介紹",
+  "pinyin": "jièshào",
+  "english": "to introduce",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-7-10",
+  "book": 2,
+  "lesson": 7,
+  "order": 10,
+  "hanzi": "房子",
+  "pinyin": "fángzi",
+  "english": "house",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-11",
+  "book": 2,
+  "lesson": 7,
+  "order": 11,
+  "hanzi": "樓下",
+  "pinyin": "lóuxià",
+  "english": "downstairs",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-12",
+  "book": 2,
+  "lesson": 7,
+  "order": 12,
+  "hanzi": "廚房",
+  "pinyin": "chúfáng",
+  "english": "kitchen",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-13",
+  "book": 2,
+  "lesson": 7,
+  "order": 13,
+  "hanzi": "樓上",
+  "pinyin": "lóushàng",
+  "english": "upstairs",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-14",
+  "book": 2,
+  "lesson": 7,
+  "order": 14,
+  "hanzi": "房間",
+  "pinyin": "fángjiān",
+  "english": "room",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-15",
+  "book": 2,
+  "lesson": 7,
+  "order": 15,
+  "hanzi": "間",
+  "pinyin": "jiān",
+  "english": "measure word for houses, rooms, etc",
+  "pos": "measure"
+ },
+ {
+  "id": "b2-7-16",
+  "book": 2,
+  "lesson": 7,
+  "order": 16,
+  "hanzi": "浴室",
+  "pinyin": "yùshì",
+  "english": "bathroom",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-17",
+  "book": 2,
+  "lesson": 7,
+  "order": 17,
+  "hanzi": "後面",
+  "pinyin": "hòumiàn",
+  "english": "back",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-18",
+  "book": 2,
+  "lesson": 7,
+  "order": 18,
+  "hanzi": "對面",
+  "pinyin": "duìmiàn",
+  "english": "opposite, across",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-19",
+  "book": 2,
+  "lesson": 7,
+  "order": 19,
+  "hanzi": "外面",
+  "pinyin": "wàimiàn",
+  "english": "outside",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-20",
+  "book": 2,
+  "lesson": 7,
+  "order": 20,
+  "hanzi": "請進",
+  "pinyin": "qǐng jìn",
+  "english": "Please come in.",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-7-21",
+  "book": 2,
+  "lesson": 7,
+  "order": 21,
+  "hanzi": "散步",
+  "pinyin": "sànbù",
+  "english": "to take a walk, to stroll",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-7-22",
+  "book": 2,
+  "lesson": 7,
+  "order": 22,
+  "hanzi": "前面",
+  "pinyin": "qiánmiàn",
+  "english": "front",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-23",
+  "book": 2,
+  "lesson": 7,
+  "order": 23,
+  "hanzi": "裡面",
+  "pinyin": "lǐmiàn",
+  "english": "inside",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-24",
+  "book": 2,
+  "lesson": 7,
+  "order": 24,
+  "hanzi": "左邊",
+  "pinyin": "zuǒbiān",
+  "english": "left (side)",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-25",
+  "book": 2,
+  "lesson": 7,
+  "order": 25,
+  "hanzi": "右邊",
+  "pinyin": "yòubiān",
+  "english": "right (side)",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-26",
+  "book": 2,
+  "lesson": 7,
+  "order": 26,
+  "hanzi": "上面",
+  "pinyin": "shàngmiàn",
+  "english": "above",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-7-27",
+  "book": 2,
+  "lesson": 7,
+  "order": 27,
+  "hanzi": "下面",
+  "pinyin": "xiàmiàn",
+  "english": "below, under",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-1",
+  "book": 2,
+  "lesson": 8,
+  "order": 1,
+  "hanzi": "賣",
+  "pinyin": "mài",
+  "english": "to sell",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-8-2",
+  "book": 2,
+  "lesson": 8,
+  "order": 2,
+  "hanzi": "早上",
+  "pinyin": "zǎoshàng",
+  "english": "morning",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-3",
+  "book": 2,
+  "lesson": 8,
+  "order": 3,
+  "hanzi": "起床",
+  "pinyin": "qǐchuáng",
+  "english": "to get up (from bed)",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-8-4",
+  "book": 2,
+  "lesson": 8,
+  "order": 4,
+  "hanzi": "先",
+  "pinyin": "xiān",
+  "english": "first",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-8-5",
+  "book": 2,
+  "lesson": 8,
+  "order": 5,
+  "hanzi": "洗",
+  "pinyin": "xǐ",
+  "english": "to wash",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-8-6",
+  "book": 2,
+  "lesson": 8,
+  "order": 6,
+  "hanzi": "頭髮",
+  "pinyin": "tóufǎ",
+  "english": "hair (head)",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-7",
+  "book": 2,
+  "lesson": 8,
+  "order": 7,
+  "hanzi": "然後",
+  "pinyin": "ránhòu",
+  "english": "and then",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-8-8",
+  "book": 2,
+  "lesson": 8,
+  "order": 8,
+  "hanzi": "早飯",
+  "pinyin": "zǎofàn",
+  "english": "breakfast",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-9",
+  "book": 2,
+  "lesson": 8,
+  "order": 9,
+  "hanzi": "蛋",
+  "pinyin": "dàn",
+  "english": "egg",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-10",
+  "book": 2,
+  "lesson": 8,
+  "order": 10,
+  "hanzi": "果汁",
+  "pinyin": "guǒzhī",
+  "english": "juice",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-11",
+  "book": 2,
+  "lesson": 8,
+  "order": 11,
+  "hanzi": "上班",
+  "pinyin": "shàngbān",
+  "english": "to go to work",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-8-12",
+  "book": 2,
+  "lesson": 8,
+  "order": 12,
+  "hanzi": "樓",
+  "pinyin": "lóu",
+  "english": "floor",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-13",
+  "book": 2,
+  "lesson": 8,
+  "order": 13,
+  "hanzi": "漢堡",
+  "pinyin": "hànbǎo",
+  "english": "hamburger",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-14",
+  "book": 2,
+  "lesson": 8,
+  "order": 14,
+  "hanzi": "可樂",
+  "pinyin": "kělè",
+  "english": "cola",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-15",
+  "book": 2,
+  "lesson": 8,
+  "order": 15,
+  "hanzi": "冰淇淋",
+  "pinyin": "bīngqílín",
+  "english": "ice cream",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-16",
+  "book": 2,
+  "lesson": 8,
+  "order": 16,
+  "hanzi": "下班",
+  "pinyin": "xiàbān",
+  "english": "to get off work",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-8-17",
+  "book": 2,
+  "lesson": 8,
+  "order": 17,
+  "hanzi": "離開",
+  "pinyin": "líkāi",
+  "english": "to leave",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-8-18",
+  "book": 2,
+  "lesson": 8,
+  "order": 18,
+  "hanzi": "帶",
+  "pinyin": "dài",
+  "english": "to take, to lead",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-8-19",
+  "book": 2,
+  "lesson": 8,
+  "order": 19,
+  "hanzi": "狗",
+  "pinyin": "gǒu",
+  "english": "dog",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-20",
+  "book": 2,
+  "lesson": 8,
+  "order": 20,
+  "hanzi": "電影",
+  "pinyin": "diànyǐng",
+  "english": "movie",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-21",
+  "book": 2,
+  "lesson": 8,
+  "order": 21,
+  "hanzi": "遊戲",
+  "pinyin": "yóuxì",
+  "english": "game",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-8-22",
+  "book": 2,
+  "lesson": 8,
+  "order": 22,
+  "hanzi": "準備",
+  "pinyin": "zhǔnbèi",
+  "english": "to prepare",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-8-23",
+  "book": 2,
+  "lesson": 8,
+  "order": 23,
+  "hanzi": "一天",
+  "pinyin": "yì tiān",
+  "english": "a typical day, one day",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-8-24",
+  "book": 2,
+  "lesson": 8,
+  "order": 24,
+  "hanzi": "洗澡",
+  "pinyin": "xǐzǎo",
+  "english": "to take a bath/shower",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-8-25",
+  "book": 2,
+  "lesson": 8,
+  "order": 25,
+  "hanzi": "洗頭髮",
+  "pinyin": "xǐ tóufǎ",
+  "english": "to wash hair",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-8-26",
+  "book": 2,
+  "lesson": 8,
+  "order": 26,
+  "hanzi": "一樓",
+  "pinyin": "yī lóu",
+  "english": "first floor",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-8-27",
+  "book": 2,
+  "lesson": 8,
+  "order": 27,
+  "hanzi": "有時候",
+  "pinyin": "yǒushíhòu",
+  "english": "sometimes",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-8-28",
+  "book": 2,
+  "lesson": 8,
+  "order": 28,
+  "hanzi": "看書",
+  "pinyin": "kànshū",
+  "english": "to read books",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-9-1",
+  "book": 2,
+  "lesson": 9,
+  "order": 1,
+  "hanzi": "感冒",
+  "pinyin": "gǎnmào",
+  "english": "to catch/have a cold",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-2",
+  "book": 2,
+  "lesson": 9,
+  "order": 2,
+  "hanzi": "醫院",
+  "pinyin": "yīyuàn",
+  "english": "hospital",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-3",
+  "book": 2,
+  "lesson": 9,
+  "order": 3,
+  "hanzi": "醫生",
+  "pinyin": "yīshēng",
+  "english": "doctor",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-4",
+  "book": 2,
+  "lesson": 9,
+  "order": 4,
+  "hanzi": "頭",
+  "pinyin": "tóu",
+  "english": "head",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-5",
+  "book": 2,
+  "lesson": 9,
+  "order": 5,
+  "hanzi": "痛",
+  "pinyin": "tòng",
+  "english": "painful",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-9-6",
+  "book": 2,
+  "lesson": 9,
+  "order": 6,
+  "hanzi": "肚子",
+  "pinyin": "dùzi",
+  "english": "stomach, abdomen",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-7",
+  "book": 2,
+  "lesson": 9,
+  "order": 7,
+  "hanzi": "流",
+  "pinyin": "liú",
+  "english": "to flow",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-8",
+  "book": 2,
+  "lesson": 9,
+  "order": 8,
+  "hanzi": "鼻水",
+  "pinyin": "bíshuǐ",
+  "english": "snot, nasal mucus, a runny nose",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-9",
+  "book": 2,
+  "lesson": 9,
+  "order": 9,
+  "hanzi": "咳嗽",
+  "pinyin": "késòu",
+  "english": "cough",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-10",
+  "book": 2,
+  "lesson": 9,
+  "order": 10,
+  "hanzi": "但是",
+  "pinyin": "dànshì",
+  "english": "but, however",
+  "pos": "conjunction"
+ },
+ {
+  "id": "b2-9-11",
+  "book": 2,
+  "lesson": 9,
+  "order": 11,
+  "hanzi": "發燒",
+  "pinyin": "fāshāo",
+  "english": "to have a fever",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-12",
+  "book": 2,
+  "lesson": 9,
+  "order": 12,
+  "hanzi": "多",
+  "pinyin": "duō",
+  "english": "more",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-9-13",
+  "book": 2,
+  "lesson": 9,
+  "order": 13,
+  "hanzi": "需要",
+  "pinyin": "xūyào",
+  "english": "to need",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-14",
+  "book": 2,
+  "lesson": 9,
+  "order": 14,
+  "hanzi": "藥",
+  "pinyin": "yào",
+  "english": "medication, medicine",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-15",
+  "book": 2,
+  "lesson": 9,
+  "order": 15,
+  "hanzi": "怎麼",
+  "pinyin": "zěnme",
+  "english": "How come?",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-9-16",
+  "book": 2,
+  "lesson": 9,
+  "order": 16,
+  "hanzi": "又",
+  "pinyin": "yòu",
+  "english": "again",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-9-17",
+  "book": 2,
+  "lesson": 9,
+  "order": 17,
+  "hanzi": "生病",
+  "pinyin": "shēngbìng",
+  "english": "to get sick",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-18",
+  "book": 2,
+  "lesson": 9,
+  "order": 18,
+  "hanzi": "已經",
+  "pinyin": "yǐjīng",
+  "english": "already",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-9-19",
+  "book": 2,
+  "lesson": 9,
+  "order": 19,
+  "hanzi": "健康",
+  "pinyin": "jiànkāng",
+  "english": "health, well-being",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-20",
+  "book": 2,
+  "lesson": 9,
+  "order": 20,
+  "hanzi": "重要",
+  "pinyin": "zhòngyào",
+  "english": "important",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-9-21",
+  "book": 2,
+  "lesson": 9,
+  "order": 21,
+  "hanzi": "以後",
+  "pinyin": "yǐhòu",
+  "english": "later on, in the future",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-22",
+  "book": 2,
+  "lesson": 9,
+  "order": 22,
+  "hanzi": "注意",
+  "pinyin": "zhùyì",
+  "english": "to pay attention to",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-23",
+  "book": 2,
+  "lesson": 9,
+  "order": 23,
+  "hanzi": "身體",
+  "pinyin": "shēntǐ",
+  "english": "body, health",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-9-24",
+  "book": 2,
+  "lesson": 9,
+  "order": 24,
+  "hanzi": "應該",
+  "pinyin": "yīnggāi",
+  "english": "should",
+  "pos": "auxiliary_verb"
+ },
+ {
+  "id": "b2-9-25",
+  "book": 2,
+  "lesson": 9,
+  "order": 25,
+  "hanzi": "打算",
+  "pinyin": "dǎsuàn",
+  "english": "to plan to",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-26",
+  "book": 2,
+  "lesson": 9,
+  "order": 26,
+  "hanzi": "開始",
+  "pinyin": "kāishǐ",
+  "english": "to start, to begin",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-9-27",
+  "book": 2,
+  "lesson": 9,
+  "order": 27,
+  "hanzi": "怎麼了",
+  "pinyin": "zěnme le",
+  "english": "What's wrong? What's the matter?",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-9-28",
+  "book": 2,
+  "lesson": 9,
+  "order": 28,
+  "hanzi": "流鼻水",
+  "pinyin": "liú bíshuǐ",
+  "english": "to have a runny nose",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-9-29",
+  "book": 2,
+  "lesson": 9,
+  "order": 29,
+  "hanzi": "好多了",
+  "pinyin": "hǎo duō le",
+  "english": "to feel much better",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-10-1",
+  "book": 2,
+  "lesson": 10,
+  "order": 1,
+  "hanzi": "在",
+  "pinyin": "zài",
+  "english": "progressive aspect verb, in the process of doing something",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-10-2",
+  "book": 2,
+  "lesson": 10,
+  "order": 2,
+  "hanzi": "快",
+  "pinyin": "kuài",
+  "english": "soon, fast",
+  "pos": "adverb"
+ },
+ {
+  "id": "b2-10-3",
+  "book": 2,
+  "lesson": 10,
+  "order": 3,
+  "hanzi": "論文",
+  "pinyin": "lùnwén",
+  "english": "thesis, dissertation",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-10-4",
+  "book": 2,
+  "lesson": 10,
+  "order": 4,
+  "hanzi": "計畫",
+  "pinyin": "jìhuà",
+  "english": "plan, to plan to",
+  "pos": "noun/verb"
+ },
+ {
+  "id": "b2-10-5",
+  "book": 2,
+  "lesson": 10,
+  "order": 5,
+  "hanzi": "找",
+  "pinyin": "zhǎo",
+  "english": "to look for",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-10-6",
+  "book": 2,
+  "lesson": 10,
+  "order": 6,
+  "hanzi": "休假",
+  "pinyin": "xiūjià",
+  "english": "to take a vacation, to go on leave",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-10-7",
+  "book": 2,
+  "lesson": 10,
+  "order": 7,
+  "hanzi": "出國",
+  "pinyin": "chūguó",
+  "english": "to go abroad",
+  "pos": "verb"
+ },
+ {
+  "id": "b2-10-8",
+  "book": 2,
+  "lesson": 10,
+  "order": 8,
+  "hanzi": "過",
+  "pinyin": "guò",
+  "english": "a particle indicating experience",
+  "pos": "particle"
+ },
+ {
+  "id": "b2-10-9",
+  "book": 2,
+  "lesson": 10,
+  "order": 9,
+  "hanzi": "亞洲",
+  "pinyin": "Yàzhōu",
+  "english": "Asia",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-10-10",
+  "book": 2,
+  "lesson": 10,
+  "order": 10,
+  "hanzi": "有意思",
+  "pinyin": "yǒuyìsi",
+  "english": "interesting",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-10-11",
+  "book": 2,
+  "lesson": 10,
+  "order": 11,
+  "hanzi": "機會",
+  "pinyin": "jīhuì",
+  "english": "chance, opportunity",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-10-12",
+  "book": 2,
+  "lesson": 10,
+  "order": 12,
+  "hanzi": "假期",
+  "pinyin": "jiàqí",
+  "english": "period of leave",
+  "pos": "noun"
+ },
+ {
+  "id": "b2-10-13",
+  "book": 2,
+  "lesson": 10,
+  "order": 13,
+  "hanzi": "長",
+  "pinyin": "cháng",
+  "english": "long",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-10-14",
+  "book": 2,
+  "lesson": 10,
+  "order": 14,
+  "hanzi": "短",
+  "pinyin": "duǎn",
+  "english": "short",
+  "pos": "state_verb"
+ },
+ {
+  "id": "b2-10-15",
+  "book": 2,
+  "lesson": 10,
+  "order": 15,
+  "hanzi": "找到",
+  "pinyin": "zhǎo dào",
+  "english": "to find (something or someone) successfully",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-10-16",
+  "book": 2,
+  "lesson": 10,
+  "order": 16,
+  "hanzi": "一些",
+  "pinyin": "yìxiē",
+  "english": "some, a little bit of",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-10-17",
+  "book": 2,
+  "lesson": 10,
+  "order": 17,
+  "hanzi": "上課",
+  "pinyin": "shàngkè",
+  "english": "to take classes",
+  "pos": "phrase"
+ },
+ {
+  "id": "b2-10-18",
+  "book": 2,
+  "lesson": 10,
+  "order": 18,
+  "hanzi": "英文",
+  "pinyin": "Yīngwén",
+  "english": "English",
+  "pos": "noun"
+ }
+]

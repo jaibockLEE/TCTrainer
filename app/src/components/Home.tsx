@@ -1,0 +1,155 @@
+import { useEffect, useState } from 'react'
+import { State } from 'ts-fsrs'
+import { db, type StudyCard } from '../lib/db'
+import { updateSettings, useSettings } from '../lib/settings'
+import { exerciseSummary, LEECH_LAPSES, startExercise, weakCards, type Exercise, type ExerciseSummary } from '../lib/srs'
+import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
+
+/** Stability (days) after which a word counts as mastered. */
+const MASTERED_DAYS = 21
+
+const EXERCISES: { id: Exercise; name: string; icon: string; description: string }[] = [
+  { id: 'pinyin', name: 'Pinyin quiz', icon: '拼', description: 'Characters → pick the right pinyin' },
+  { id: 'meaning', name: 'Meaning quiz', icon: '意', description: 'Characters → pick the English meaning' },
+  { id: 'speaking', name: 'Speaking', icon: '說', description: 'Characters → say it, then compare' },
+  { id: 'writing', name: 'Writing', icon: '寫', description: 'Pinyin and English → write the characters' },
+  { id: 'flashcards', name: 'Flashcards', icon: '卡', description: 'Mixed recognition, recall and listening' },
+]
+
+interface Props {
+  onStart: (title: string, cards: StudyCard[]) => void
+  onOpenLesson: (book: number, lesson: number) => void
+}
+
+export function Home({ onStart, onOpenLesson }: Props) {
+  const settings = useSettings()
+  const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
+  const [weak, setWeak] = useState<StudyCard[]>([])
+  const [cards, setCards] = useState<StudyCard[]>([])
+
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      const entries = await Promise.all(EXERCISES.map(async (e) => [e.id, await exerciseSummary(e.id)] as const))
+      const [w, all] = await Promise.all([weakCards(), db.cards.toArray()])
+      if (!cancelled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setCards(all) }
+    })()
+    return () => { cancelled = true }
+  }, [settings.newPerDay, settings.activeLessons])
+
+  // A word's progress is its best progress in any exercise.
+  const stability = new Map<string, number>()
+  const learnedWords = new Set<string>()
+  for (const c of cards) {
+    stability.set(c.wordId, Math.max(stability.get(c.wordId) ?? 0, c.stability))
+    if (c.state === State.Review) learnedWords.add(c.wordId)
+  }
+  const leeches = cards.filter((c) => c.lapses >= LEECH_LAPSES).length
+
+  const start = async (e: (typeof EXERCISES)[number]) => onStart(e.name, await startExercise(e.id))
+
+  const setLessons = (keys: string[], on: boolean) => {
+    const rest = settings.activeLessons.filter((k) => !keys.includes(k))
+    updateSettings({ activeLessons: on ? [...rest, ...keys] : rest })
+  }
+
+  return (
+    <section className="home">
+      <div className="today panel">
+        <h2>Study</h2>
+        <ul className="exercise-list">
+          {EXERCISES.map((e) => {
+            const s = summaries[e.id]
+            const total = s ? s.reviews + s.fresh : 0
+            return (
+              <li key={e.id}>
+                <button className="exercise" disabled={!s || !total} onClick={() => start(e)}>
+                  <span className="exercise-icon" lang="zh-TW" aria-hidden="true">{e.icon}</span>
+                  <span className="exercise-text">
+                    <strong>{e.name}</strong>
+                    <small>{e.description}</small>
+                  </span>
+                  <span className="exercise-counts">
+                    {!s ? '…' : total ? (
+                      <>
+                        {s.reviews > 0 && <span className="due">{s.reviews} due</span>}
+                        {s.fresh > 0 && <span className="new">{s.fresh} new</span>}
+                      </>
+                    ) : <span className="caught-up">Done ✓</span>}
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+        <button className="secondary wide" disabled={!weak.length} onClick={() => onStart('Weak words', weak)}>
+          Practise weak words{weak.length ? ` (${weak.length})` : ''}
+        </button>
+        {leeches > 0 && <p className="note">{leeches} tricky card{leeches === 1 ? ' is' : 's are'} in your weak words.</p>}
+      </div>
+
+      <div className="panel">
+        <h2>Lessons</h2>
+        <p className="note">Tick the lessons you want new words from. Tap a lesson to see its words.</p>
+        {BOOKS.map((book) => {
+          const lessons = LESSONS.filter((l) => l.book === book)
+          const keys = lessons.map((l) => lessonKey(l.book, l.lesson))
+          const allOn = keys.every((k) => settings.activeLessons.includes(k))
+          const anyOn = keys.some((k) => settings.activeLessons.includes(k))
+          return (
+            <details key={book} className="book" open={anyOn || book === BOOKS[0]}>
+              <summary>
+                <span className="book-name">Book {book}</span>
+                <span className="book-meta">{lessons.length} lessons</span>
+              </summary>
+              <label className="radio select-all">
+                <input
+                  type="checkbox"
+                  checked={allOn}
+                  ref={(el) => { if (el) el.indeterminate = anyOn && !allOn }}
+                  onChange={() => setLessons(keys, !allOn)}
+                />
+                Study all of Book {book}
+              </label>
+              <ul className="lesson-list">
+                {lessons.map((l) => {
+                  const key = lessonKey(l.book, l.lesson)
+                  const ids = [...new Set(l.words.map((w) => w.repeatOf ?? w.id))]
+                  const started = ids.filter((id) => stability.has(id)).length
+                  const learned = ids.filter((id) => learnedWords.has(id)).length
+                  const mastered = ids.filter((id) => (stability.get(id) ?? 0) >= MASTERED_DAYS).length
+                  return (
+                    <li key={key}>
+                      <label className="check">
+                        <input
+                          type="checkbox"
+                          checked={settings.activeLessons.includes(key)}
+                          onChange={() => setLessons([key], !settings.activeLessons.includes(key))}
+                          aria-label={`Study Book ${l.book} lesson ${l.lesson}`}
+                        />
+                      </label>
+                      <button className="lesson-open" onClick={() => onOpenLesson(l.book, l.lesson)}>
+                        <span className="lesson-name">Lesson {l.lesson}</span>
+                        <span className="progress" aria-label={`${learned} of ${ids.length} learned`}>
+                          <span className="bar mastered" style={{ width: `${(mastered / ids.length) * 100}%` }} />
+                          <span className="bar learned" style={{ width: `${((learned - mastered) / ids.length) * 100}%` }} />
+                          <span className="bar started" style={{ width: `${((started - learned) / ids.length) * 100}%` }} />
+                        </span>
+                        <span className="lesson-count">{learned}/{ids.length}</span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </details>
+          )
+        })}
+        <div className="legend">
+          <span><i className="bar mastered" /> mastered</span>
+          <span><i className="bar learned" /> learned</span>
+          <span><i className="bar started" /> learning</span>
+        </div>
+      </div>
+    </section>
+  )
+}

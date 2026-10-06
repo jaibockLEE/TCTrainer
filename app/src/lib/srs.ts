@@ -1,0 +1,169 @@
+import { createEmptyCard, fsrs, Rating, State, type Grade } from 'ts-fsrs'
+import { db, today, type Skill, type StudyCard } from './db'
+import { getSettings } from './settings'
+import { STUDY_WORDS } from './vocab'
+
+export const scheduler = fsrs({ enable_fuzz: true, request_retention: 0.9 })
+
+/** Cards forgotten this many times are flagged as leeches. */
+export const LEECH_LAPSES = 6
+/** Learning steps due within this window stay in the current session. */
+const SESSION_WINDOW_MS = 20 * 60 * 1000
+
+export type Exercise = 'flashcards' | 'pinyin' | 'meaning' | 'speaking' | 'writing'
+
+const FLASHCARD_SKILLS: Skill[] = ['recognition', 'recall', 'listening']
+
+export function skillsFor(exercise: Exercise): Skill[] {
+  return exercise === 'flashcards' ? FLASHCARD_SKILLS : [exercise]
+}
+
+export function newCard(wordId: string, skill: Skill, now: Date): StudyCard {
+  return { ...createEmptyCard(now), id: `${wordId}:${skill}`, wordId, skill, introduced: today(now) }
+}
+
+/**
+ * Adds today's new flashcards: follow-up skills (recall, listening) for words
+ * the student already recognises, then new words from the active lessons up
+ * to the daily limit.
+ */
+export async function introduceFlashcards(now = new Date()): Promise<void> {
+  const all = await db.cards.toArray()
+  const have = new Set(all.map((c) => c.id))
+  const additions: StudyCard[] = []
+  const { newPerDay, activeLessons } = getSettings()
+  const day = today(now)
+
+  // Follow-up skills start the day after a word is first recognised,
+  // with their own daily limit so they don't crowd out new words.
+  let followUps = newPerDay - all.filter((c) => c.skill !== 'recognition' && c.introduced === day).length
+  for (const c of all) {
+    if (followUps <= 0) break
+    if (c.skill !== 'recognition' || c.state !== State.Review || c.introduced === day) continue
+    for (const skill of ['recall', 'listening'] as const) {
+      if (followUps > 0 && !have.has(`${c.wordId}:${skill}`)) {
+        additions.push(newCard(c.wordId, skill, now))
+        followUps--
+      }
+    }
+  }
+
+  const introducedToday = new Set(
+    all.filter((c) => c.skill === 'recognition' && c.introduced === day).map((c) => c.wordId),
+  ).size
+  let remaining = newPerDay - introducedToday
+  for (const w of STUDY_WORDS) {
+    if (remaining <= 0) break
+    if (!activeLessons.includes(`${w.book}-${w.lesson}`)) continue
+    if (have.has(`${w.id}:recognition`)) continue
+    additions.push(newCard(w.id, 'recognition', now))
+    remaining--
+  }
+
+  if (additions.length) await db.cards.bulkPut(additions)
+}
+
+/** Cards due now: reviews first (most overdue first), then new cards in lesson order. */
+export async function dueCards(skills: Skill[], now = new Date()): Promise<StudyCard[]> {
+  const due = (await db.cards.where('due').belowOrEqual(now).toArray()).filter((c) => skills.includes(c.skill))
+  const reviews = due.filter((c) => c.state !== State.New).sort((a, b) => +a.due - +b.due)
+  const fresh = due.filter((c) => c.state === State.New)
+  const order = new Map(STUDY_WORDS.map((w, i) => [w.id, i]))
+  fresh.sort((a, b) => order.get(a.wordId)! - order.get(b.wordId)! || a.skill.localeCompare(b.skill))
+  return [...reviews, ...fresh]
+}
+
+/** Words from the active lessons that can start this exercise today. */
+async function newWordsFor(skill: Skill, now: Date): Promise<string[]> {
+  const { newPerDay, activeLessons } = getSettings()
+  const cards = await db.cards.where('skill').equals(skill).toArray()
+  const have = new Set(cards.map((c) => c.wordId))
+  const introducedToday = cards.filter((c) => c.introduced === today(now)).length
+  return STUDY_WORDS
+    .filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`) && !have.has(w.id))
+    .slice(0, Math.max(0, newPerDay - introducedToday))
+    .map((w) => w.id)
+}
+
+export interface ExerciseSummary { reviews: number; fresh: number }
+
+/** How many reviews and new words an exercise has waiting. */
+export async function exerciseSummary(exercise: Exercise, now = new Date()): Promise<ExerciseSummary> {
+  if (exercise === 'flashcards') await introduceFlashcards(now)
+  const due = await dueCards(skillsFor(exercise), now)
+  const fresh = due.filter((c) => c.state === State.New).length
+  const waiting = exercise === 'flashcards' ? 0 : (await newWordsFor(exercise, now)).length
+  return { reviews: due.length - fresh, fresh: fresh + waiting }
+}
+
+/** Starts today's session for an exercise, introducing its new words. */
+export async function startExercise(exercise: Exercise, now = new Date()): Promise<StudyCard[]> {
+  if (exercise === 'flashcards') {
+    await introduceFlashcards(now)
+  } else {
+    const ids = await newWordsFor(exercise, now)
+    await db.cards.bulkPut(ids.map((id) => newCard(id, exercise, now)))
+  }
+  return dueCards(skillsFor(exercise), now)
+}
+
+export function retrievability(card: StudyCard, now = new Date()): number {
+  if (card.state === State.New) return 0
+  return scheduler.get_retrievability(card, now, false)
+}
+
+/** How far back a missed answer still marks a card as weak. */
+const RECENT_MISS_MS = 14 * 24 * 60 * 60 * 1000
+
+/**
+ * The student's weakest cards: ones they've forgotten before, missed
+ * recently, or are most likely to forget now. Worst first.
+ */
+export async function weakCards(limit = 20, now = new Date()): Promise<StudyCard[]> {
+  const cards = (await db.cards.toArray()).filter((c) => c.state !== State.New)
+  const recent = await db.reviews.where('reviewedAt').above(new Date(+now - RECENT_MISS_MS)).toArray()
+  const misses = new Map<string, number>()
+  for (const r of recent) if (r.rating === Rating.Again) misses.set(r.cardId, (misses.get(r.cardId) ?? 0) + 1)
+
+  const score = (c: StudyCard) => retrievability(c, now) - 0.1 * (c.lapses + (misses.get(c.id) ?? 0))
+  return cards
+    .filter((c) => c.lapses > 0 || misses.has(c.id) || retrievability(c, now) < 0.85)
+    .sort((a, b) => score(a) - score(b))
+    .slice(0, limit)
+}
+
+export async function rate(card: StudyCard, grade: Grade, durationMs: number, now = new Date()) {
+  const { card: next } = scheduler.next(card, now, grade)
+  const updated: StudyCard = { ...card, ...next }
+  await db.transaction('rw', db.cards, db.reviews, async () => {
+    await db.cards.put(updated)
+    await db.reviews.add({ cardId: card.id, rating: grade, stateBefore: card.state, reviewedAt: now, durationMs })
+  })
+  return updated
+}
+
+/** Whether a just-rated card should come back later in the same session. */
+export function staysInSession(card: StudyCard, now = new Date()): boolean {
+  return +card.due - +now <= SESSION_WINDOW_MS
+}
+
+export function previewIntervals(card: StudyCard, now = new Date()): Record<Grade, string> {
+  const preview = scheduler.repeat(card, now)
+  const out = {} as Record<Grade, string>
+  for (const g of [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy] as Grade[]) {
+    out[g] = formatInterval(+preview[g].card.due - +now)
+  }
+  return out
+}
+
+export function formatInterval(ms: number): string {
+  const min = Math.max(1, Math.round(ms / 60000))
+  if (min < 60) return `${min}m`
+  const h = Math.round(min / 60)
+  if (h < 24) return `${h}h`
+  const d = Math.round(h / 24)
+  if (d < 31) return `${d}d`
+  const mo = Math.round(d / 30)
+  if (mo < 12) return `${mo}mo`
+  return `${(d / 365).toFixed(1)}y`
+}

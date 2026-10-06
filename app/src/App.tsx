@@ -1,0 +1,50 @@
+import { useState } from 'react'
+import { Home } from './components/Home'
+import { Lesson } from './components/Lesson'
+import { Review } from './components/Review'
+import { SettingsView } from './components/SettingsView'
+import type { StudyCard } from './lib/db'
+
+type View =
+  | { name: 'home' }
+  | { name: 'lesson'; book: number; lesson: number }
+  | { name: 'review'; title: string; cards: StudyCard[]; back: View }
+  | { name: 'settings' }
+
+export default function App() {
+  const [view, setView] = useState<View>({ name: 'home' })
+  // Remounting Home after a session refreshes its counts.
+  const [homeKey, setHomeKey] = useState(0)
+
+  const start = (title: string, cards: StudyCard[]) =>
+    setView((back) => ({ name: 'review', title, cards, back }))
+
+  if (view.name === 'review') {
+    return (
+      <main className="app">
+        <Review title={view.title} cards={view.cards} onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
+      </main>
+    )
+  }
+
+  return (
+    <div className="app">
+      <header className="top">
+        <h1><span lang="zh-TW">華語</span> Trainer</h1>
+      </header>
+      <main>
+        {view.name === 'home' && (
+          <Home key={homeKey} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} />
+        )}
+        {view.name === 'lesson' && (
+          <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onBack={() => setView({ name: 'home' })} />
+        )}
+        {view.name === 'settings' && <SettingsView />}
+      </main>
+      <nav className="tabs">
+        <button className={view.name !== 'settings' ? 'active' : ''} onClick={() => setView({ name: 'home' })}>Study</button>
+        <button className={view.name === 'settings' ? 'active' : ''} onClick={() => setView({ name: 'settings' })}>Settings</button>
+      </nav>
+    </div>
+  )
+}

@@ -1,0 +1,47 @@
+{
+  "_about": "Text spoken instead of a word's characters, for audio only. Single characters with several readings are often read wrongly out of context, so a same-sounding character is spoken instead. The screen still shows the real word.",
+  "b1-3-23": {
+    "say": "汗",
+    "reading": "和 hàn"
+  },
+  "b1-6-10": {
+    "say": "孩",
+    "reading": "還 hái"
+  },
+  "b1-3-16": {
+    "say": "兜",
+    "reading": "都 dōu"
+  },
+  "b1-4-11": {
+    "say": "交",
+    "reading": "教 jiāo"
+  },
+  "b1-9-9": {
+    "say": "形",
+    "reading": "行 xíng"
+  },
+  "b1-2-12": {
+    "say": "紙",
+    "reading": "只 zhǐ"
+  },
+  "b1-4-7": {
+    "say": "淚",
+    "reading": "累 lèi"
+  },
+  "b1-7-3": {
+    "say": "維",
+    "reading": "喂 wéi"
+  },
+  "b2-10-13": {
+    "say": "常",
+    "reading": "長 cháng"
+  },
+  "b2-3-9": {
+    "say": "閘",
+    "reading": "炸 zhá"
+  },
+  "b2-8-26": {
+    "say": "衣樓",
+    "reading": "一樓 yī lóu (ordinal: \"first floor\", so no tone change on 一)"
+  }
+}

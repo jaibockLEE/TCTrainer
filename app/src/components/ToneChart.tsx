@@ -1,0 +1,70 @@
+import type { ToneAnalysis } from '../lib/tones/analyze'
+import type { ExpectedSyllable } from '../lib/tones/classify'
+
+const TONE_NAMES: Record<number, string> = { 1: 'high', 2: 'rising', 3: 'low', 4: 'falling', 5: 'neutral' }
+
+const COL = 100
+const TOP = 7
+const BOTTOM = -8
+const HEIGHT = 110
+const y = (st: number) => ((TOP - Math.max(BOTTOM, Math.min(TOP, st))) / (TOP - BOTTOM)) * HEIGHT
+
+/** SVG path through a syllable's pitch points, broken where the voice drops out. */
+function path(points: { x: number; y: number }[], column: number): string {
+  // Points are evenly spaced frames; a jump of several steps means unvoiced frames in between.
+  const step = Math.min(...points.slice(1).map((p, i) => p.x - points[i].x), 1)
+  let d = ''
+  let prev: number | null = null
+  for (const p of points) {
+    const px = column * COL + 8 + p.x * (COL - 16)
+    d += `${prev === null || p.x - prev > step * 3.5 ? 'M' : 'L'}${px.toFixed(1)},${y(p.y).toFixed(1)}`
+    prev = p.x
+  }
+  return d
+}
+
+interface Props {
+  expected: ExpectedSyllable[]
+  learner: ToneAnalysis | null
+  model: ToneAnalysis | null
+}
+
+/**
+ * The learner's pitch (solid) over the model voice's (dashed), one column per
+ * syllable, on a semitone scale centred on each speaker's own mid pitch.
+ */
+export function ToneChart({ expected, learner, model }: Props) {
+  const n = expected.length
+  const width = n * COL
+  return (
+    <figure className="tone-chart">
+      <svg viewBox={`0 0 ${width} ${HEIGHT}`} preserveAspectRatio="none" role="img" aria-label="Your pitch compared with the model voice">
+        <rect className="band-high" x={0} y={0} width={width} height={y(2)} />
+        <rect className="band-low" x={0} y={y(-2)} width={width} height={HEIGHT - y(-2)} />
+        {Array.from({ length: n - 1 }, (_, i) => (
+          <line key={i} className="divider" x1={(i + 1) * COL} x2={(i + 1) * COL} y1={0} y2={HEIGHT} />
+        ))}
+        {model?.contours.map((pts, i) => <path key={`m${i}`} className="contour model" d={path(pts, i)} />)}
+        {learner?.contours.map((pts, i) => <path key={`l${i}`} className="contour learner" d={path(pts, i)} />)}
+      </svg>
+      <div className="tone-verdicts" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
+        {expected.map((e, i) => {
+          const s = learner?.syllables[i]
+          return (
+            <div key={i} className="tone-verdict">
+              <span className={`tone-${e.tone} syl`}>{e.text}</span>
+              {e.written && <small className="sandhi" title="Said with tone 2 before another tone 3">said as tone 2</small>}
+              {!learner ? null
+                : s?.correct === true ? <span className="ok">✓ {TONE_NAMES[e.tone]}</span>
+                  : s?.correct === false ? <span className="bad">✗ sounded {TONE_NAMES[s.heard!]}</span>
+                    : <span className="skip">{e.tone === 5 ? 'not checked' : 'unclear'}</span>}
+            </div>
+          )
+        })}
+      </div>
+      <figcaption>
+        <span className="key learner" /> You <span className="key model" /> Model
+      </figcaption>
+    </figure>
+  )
+}
