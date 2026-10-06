@@ -1,0 +1,11 @@
+// Cloudflare Workers deployment: serves the built PWA (app/dist/) as static assets.
+// Workers Builds runs `npm run build` (see package.json) and then `npx wrangler deploy`
+// from the repository root.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tctrainer",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./app/dist"
+  }
+}
