@@ -1,0 +1,163 @@
+/// <reference lib="webworker" />
+// TC Trainer's service worker: keeps the whole app (code, audio, stroke data)
+// on the device for offline use, reports download progress to the page, and
+// installs new versions only when the page says so (the "Update now" button).
+//
+// The build fills in self.__WB_MANIFEST with every file and its revision.
+
+import type { SwMessage } from './lib/sw-messages'
+
+declare const self: ServiceWorkerGlobalScope & {
+  __WB_MANIFEST: { url: string; revision: string | null }[]
+}
+
+// The build can list a file twice (icons); keep each URL once.
+const MANIFEST = [...new Map(self.__WB_MANIFEST.map((e) => [e.url, e])).values()]
+const PREFIX = 'tct-'
+const INDEX = '/__tct-index__'
+
+/** Short hash of the file list, so each version gets its own cache. */
+function hash(text: string): string {
+  let h = 5381
+  for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) | 0
+  return (h >>> 0).toString(36)
+}
+const CACHE = PREFIX + hash(MANIFEST.map((e) => `${e.url}@${e.revision}`).join('|'))
+
+const absolute = (url: string) => new URL(url, self.registration.scope).href
+/** Revision of each file, as stored in a cache's index (hashed file names have none). */
+type Index = Record<string, string | null>
+
+async function post(message: SwMessage) {
+  const clients = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })
+  for (const c of clients) c.postMessage(message)
+}
+
+/** Files already downloaded by an earlier version, keyed by URL, if their revision still matches. */
+async function reusable(): Promise<Map<string, Cache>> {
+  const found = new Map<string, Cache>()
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(PREFIX) || name === CACHE) continue
+    const cache = await caches.open(name)
+    const index: Index | undefined = await (await cache.match(INDEX))?.json()
+    if (!index) continue
+    for (const e of MANIFEST) {
+      const url = absolute(e.url)
+      if (url in index && index[url] === e.revision && !found.has(url)) found.set(url, cache)
+    }
+  }
+  return found
+}
+
+async function precache(update: boolean) {
+  const cache = await caches.open(CACHE)
+  const old = await reusable()
+  const have = new Set((await cache.keys()).map((r) => r.url))
+  const todo = MANIFEST.filter((e) => !have.has(absolute(e.url)))
+  const total = MANIFEST.length
+  let done = total - todo.length
+  let lastSent = -1
+
+  const report = () => {
+    // About 100 messages for a full download is plenty for a progress bar.
+    if (done === total || done - lastSent >= Math.max(1, Math.floor(total / 100))) {
+      lastSent = done
+      post({ type: 'progress', done, total, update })
+    }
+  }
+  report()
+
+  // Six downloads at a time.
+  let next = 0
+  const worker = async () => {
+    while (next < todo.length) {
+      const entry = todo[next++]
+      const url = absolute(entry.url)
+      const previous = await old.get(url)?.match(url)
+      if (previous) {
+        await cache.put(url, previous)
+      } else {
+        const response = await fetch(url, { cache: 'reload' })
+        if (!response.ok) throw new Error(`${response.status} ${entry.url}`)
+        await cache.put(url, response)
+      }
+      done++
+      report()
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, worker))
+
+  const index: Index = Object.fromEntries(MANIFEST.map((e) => [absolute(e.url), e.revision]))
+  await cache.put(INDEX, new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } }))
+}
+
+self.addEventListener('install', (event) => {
+  const update = !!self.registration.active
+  event.waitUntil((async () => {
+    try {
+      await precache(update)
+    } catch (error) {
+      await post({ type: 'failed', update, error: String(error) })
+      throw error
+    }
+    // The first install, or replacing the previous kind of service worker
+    // (which never shows our update button), takes over straight away.
+    const ours = (await caches.keys()).some((k) => k.startsWith(PREFIX) && k !== CACHE)
+    if (!update || !ours) await self.skipWaiting()
+    await post({ type: 'installed', update })
+  })())
+})
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    // Remove older versions, including caches from the previous service worker.
+    for (const name of await caches.keys()) {
+      if (name !== CACHE && (name.startsWith(PREFIX) || name.startsWith('workbox-'))) await caches.delete(name)
+    }
+    await self.clients.claim()
+  })())
+})
+
+self.addEventListener('message', (event) => {
+  // waitUntil keeps a waiting worker that was woken just for this message
+  // alive until the switch has happened.
+  if (event.data?.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting())
+})
+
+/** Safari asks for audio in byte ranges; answer from the cached file. */
+async function partial(request: Request, response: Response): Promise<Response> {
+  const match = /bytes=(\d*)-(\d*)/.exec(request.headers.get('range') ?? '')
+  const body = await response.arrayBuffer()
+  const size = body.byteLength
+  if (!match || (!match[1] && !match[2])) return new Response(body, response)
+  let start = match[1] ? Number(match[1]) : size - Number(match[2])
+  let end = match[1] && match[2] ? Number(match[2]) : size - 1
+  start = Math.max(0, start)
+  end = Math.min(end, size - 1)
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } })
+  return new Response(body.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') ?? 'application/octet-stream',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  })
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request
+  if (request.method !== 'GET') return
+  const url = new URL(request.url)
+  if (url.origin !== self.location.origin) return
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE)
+    // Pages: always the cached app shell, so the app opens offline.
+    const key = request.mode === 'navigate' ? absolute('index.html') : url.origin + url.pathname
+    const cached = await cache.match(key)
+    if (cached) return request.headers.has('range') ? partial(request, cached) : cached
+    return fetch(request)
+  })())
+})

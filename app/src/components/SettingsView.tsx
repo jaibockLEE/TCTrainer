@@ -113,6 +113,7 @@ export function SettingsView() {
       <fieldset>
         <legend>Your data</legend>
         <p className="note">Progress is saved on this device only. Accounts and syncing come in a later version.</p>
+        <p className="note small">Version {__BUILD_ID__}</p>
         <div className="buttons">
           <button className="secondary" onClick={exportData}>Download a backup</button>
           <button className="danger" onClick={resetProgress}>Reset progress</button>

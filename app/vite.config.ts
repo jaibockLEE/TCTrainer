@@ -3,10 +3,18 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  define: {
+    // Shown in Settings so students can tell which version they have.
+    __BUILD_ID__: JSON.stringify(new Date().toISOString().slice(0, 16).replace('T', ' ')),
+  },
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // Our own service worker (src/sw.ts): download progress and an "Update now" prompt.
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
+      injectRegister: false,
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'TC Trainer',
@@ -23,8 +31,11 @@ export default defineConfig({
           { src: 'pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: {
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,png,svg,json,mp3}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        // A classic script, which every browser accepts as a service worker.
+        rollupFormat: 'iife',
       },
     }),
   ],

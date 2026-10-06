@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
 import { Lesson } from './components/Lesson'
 import { Review } from './components/Review'
@@ -31,6 +32,7 @@ export default function App() {
   if (view.name === 'review') {
     return (
       <main className="app">
+        <AppStatus />
         <Review title={view.title} cards={view.cards} exercise={view.options.exercise} onMore={view.options.onMore} onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
       </main>
     )
@@ -38,6 +40,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <AppStatus />
       <header className="top">
         <h1><span className="brand-mark">TC</span> Trainer</h1>
       </header>

@@ -38,6 +38,12 @@ Other features:
 - **Offline and installable**. Stroke data and audio are bundled. Progress
   stays on the device, with a JSON backup download. Accounts and syncing are
   the next phase.
+- **Download progress and updates.** On the first visit a banner shows
+  "Saving for offline use… 45%, keep this page open" until every file is on
+  the device. New versions download in the background and show
+  **Update now**; tapping it reloads into the new version (no need to
+  re-add the home-screen icon). An update that wasn't applied takes effect
+  the next time the app is opened. Settings shows the version.
 
 ## Tone checking
 
@@ -181,6 +187,8 @@ scripts/generate-audio.mjs  Azure TTS → public/audio/ (official, needs a key)
 src/lib/pinyin.ts           pinyin parsing, tones, pinyin → zhuyin
 src/lib/srs.ts              FSRS scheduling, new-card rules, weak words
 src/lib/db.ts               IndexedDB (Dexie): cards + append-only review log
+src/sw.ts                   service worker: offline files, download progress, updates on request
+src/lib/pwa.ts              registers it; status for the download/update banner
 src/lib/audio.ts            recorded audio with speech-synthesis fallback
 src/lib/voice.ts            microphone recording and speech recognition
 src/lib/tones/              pitch tracking, syllable splitting, tone checking
