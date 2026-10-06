@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { State } from 'ts-fsrs'
 import { playWord } from '../lib/audio'
 import { db, type StudyCard } from '../lib/db'
-import { introduceFlashcards, newCard } from '../lib/srs'
+import type { SessionOptions } from '../App'
+import { EXERCISES, type Exercise } from '../lib/exercises'
+import { lessonPractice } from '../lib/srs'
 import { findLesson } from '../lib/vocab'
 import { Reading } from './Reading'
 
@@ -10,7 +12,7 @@ interface Props {
   book: number
   lesson: number
   onBack: () => void
-  onStart: (title: string, cards: StudyCard[]) => void
+  onStart: (title: string, cards: StudyCard[], options?: SessionOptions) => void
 }
 
 export function Lesson({ book, lesson, onBack, onStart }: Props) {
@@ -22,27 +24,18 @@ export function Lesson({ book, lesson, onBack, onStart }: Props) {
     db.cards.where('wordId').anyOf(ids).toArray().then(setCards)
   }, [l])
 
-  /** Practise every word in the lesson now, introducing any not yet started. */
-  const practise = async () => {
-    const now = new Date()
-    const ids = [...new Set(l.words.map((w) => w.repeatOf ?? w.id))]
-    const existing = new Set(cards.filter((c) => c.skill === 'recognition').map((c) => c.wordId))
-    const missing = ids.filter((id) => !existing.has(id))
-    if (missing.length) {
-      await db.cards.bulkPut(missing.map((wordId) => newCard(wordId, 'recognition', now)))
-      await introduceFlashcards(now)
-    }
-    const all = await db.cards.where('wordId').anyOf(ids).toArray()
-    const order = new Map(ids.map((id, i) => [id, i]))
-    all.sort((a, b) => order.get(a.wordId)! - order.get(b.wordId)! || a.skill.localeCompare(b.skill))
-    onStart(`Book ${book} · Lesson ${lesson}`, all)
+  /** Every word in the lesson in one exercise, as many times as the student likes. */
+  const practise = async (exercise: Exercise, name: string) => {
+    const ids = l.words.map((w) => w.repeatOf ?? w.id)
+    const again = () => lessonPractice(ids, exercise)
+    onStart(`${name} · Book ${book} Lesson ${lesson}`, await again(), { exercise, onMore: again })
   }
 
+  // A word's status is its best progress in any exercise.
   const status = (wordId: string) => {
-    const c = cards.find((x) => x.wordId === wordId && x.skill === 'recognition')
-    if (!c) return null
-    if (c.state === State.Review) return 'learned'
-    return 'learning'
+    const mine = cards.filter((x) => x.wordId === wordId)
+    if (!mine.length) return null
+    return mine.some((c) => c.state === State.Review) ? 'learned' : 'learning'
   }
 
   return (
@@ -51,7 +44,17 @@ export function Lesson({ book, lesson, onBack, onStart }: Props) {
         <button className="ghost" onClick={onBack} aria-label="Back">←</button>
         <h2>Book {l.book} · Lesson {lesson}</h2>
       </header>
-      <button className="primary wide" onClick={practise}>Practise all {l.words.length} words now</button>
+      <div className="panel lesson-practise">
+        <h3>Practise all {l.words.length} words</h3>
+        <div className="lesson-exercises">
+          {EXERCISES.map((e) => (
+            <button key={e.id} className="lesson-exercise" onClick={() => practise(e.id, e.name)}>
+              <span className="exercise-icon" lang="zh-TW" aria-hidden="true">{e.icon}</span>
+              <span>{e.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
       <ul className="word-list">
         {l.words.map((w) => {
           const s = status(w.repeatOf ?? w.id)

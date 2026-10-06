@@ -1,6 +1,8 @@
 import { createEmptyCard, fsrs, Rating, State, type Grade } from 'ts-fsrs'
 import { db, today, type Skill, type StudyCard } from './db'
 import { getSettings } from './settings'
+import { skillsFor, type Exercise } from './exercises'
+import { recordAnswer } from './progress'
 import { STUDY_WORDS } from './vocab'
 
 export const scheduler = fsrs({ enable_fuzz: true, request_retention: 0.9 })
@@ -10,13 +12,7 @@ export const LEECH_LAPSES = 6
 /** Learning steps due within this window stay in the current session. */
 const SESSION_WINDOW_MS = 20 * 60 * 1000
 
-export type Exercise = 'flashcards' | 'pinyin' | 'meaning' | 'speaking' | 'writing'
-
-const FLASHCARD_SKILLS: Skill[] = ['recognition', 'recall', 'listening']
-
-export function skillsFor(exercise: Exercise): Skill[] {
-  return exercise === 'flashcards' ? FLASHCARD_SKILLS : [exercise]
-}
+export type { Exercise } from './exercises'
 
 export function newCard(wordId: string, skill: Skill, now: Date): StudyCard {
   return { ...createEmptyCard(now), id: `${wordId}:${skill}`, wordId, skill, introduced: today(now) }
@@ -107,6 +103,49 @@ export async function startExercise(exercise: Exercise, now = new Date()): Promi
   return dueCards(skillsFor(exercise), now)
 }
 
+/** The card each exercise starts a word on (flashcards start with recognition). */
+const firstSkill = (exercise: Exercise): Skill => (exercise === 'flashcards' ? 'recognition' : exercise)
+
+/**
+ * Extra practice beyond the daily plan: new words from the active lessons
+ * first (ignoring the daily limit), then the cards most likely to be
+ * forgotten, reviewed early. Returns up to `count` cards.
+ */
+export async function practiceMore(exercise: Exercise, count = 10, now = new Date()): Promise<StudyCard[]> {
+  const { activeLessons } = getSettings()
+  const skill = firstSkill(exercise)
+  const skills = skillsFor(exercise)
+  const existing = (await db.cards.toArray()).filter((c) => skills.includes(c.skill))
+  const started = new Set(existing.filter((c) => c.skill === skill).map((c) => c.wordId))
+
+  const fresh = STUDY_WORDS
+    .filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`) && !started.has(w.id))
+    .slice(0, count)
+    .map((w) => newCard(w.id, skill, now))
+  if (fresh.length) await db.cards.bulkPut(fresh)
+
+  const active = new Set(STUDY_WORDS.filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`)).map((w) => w.id))
+  const pool = existing.filter((c) => active.has(c.wordId))
+  const review = (pool.length ? pool : existing)
+    .sort((a, b) => retrievability(a, now) - retrievability(b, now))
+    .slice(0, count - fresh.length)
+  return [...fresh, ...review]
+}
+
+/** Every word of a lesson in one exercise, starting any words not yet begun. */
+export async function lessonPractice(wordIds: string[], exercise: Exercise, now = new Date()): Promise<StudyCard[]> {
+  const skill = firstSkill(exercise)
+  const skills = skillsFor(exercise)
+  const ids = [...new Set(wordIds)]
+  const have = await db.cards.where('wordId').anyOf(ids).toArray()
+  const started = new Set(have.filter((c) => c.skill === skill).map((c) => c.wordId))
+  const fresh = ids.filter((id) => !started.has(id)).map((id) => newCard(id, skill, now))
+  if (fresh.length) await db.cards.bulkPut(fresh)
+  const cards = [...have.filter((c) => skills.includes(c.skill)), ...fresh]
+  const order = new Map(ids.map((id, i) => [id, i]))
+  return cards.sort((a, b) => order.get(a.wordId)! - order.get(b.wordId)! || a.skill.localeCompare(b.skill))
+}
+
 export function retrievability(card: StudyCard, now = new Date()): number {
   if (card.state === State.New) return 0
   return scheduler.get_retrievability(card, now, false)
@@ -135,9 +174,10 @@ export async function weakCards(limit = 20, now = new Date()): Promise<StudyCard
 export async function rate(card: StudyCard, grade: Grade, durationMs: number, now = new Date()) {
   const { card: next } = scheduler.next(card, now, grade)
   const updated: StudyCard = { ...card, ...next }
-  await db.transaction('rw', db.cards, db.reviews, async () => {
+  await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
     await db.cards.put(updated)
     await db.reviews.add({ cardId: card.id, rating: grade, stateBefore: card.state, reviewedAt: now, durationMs })
+    await recordAnswer(card.skill, now)
   })
   return updated
 }

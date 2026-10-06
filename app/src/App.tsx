@@ -1,14 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Home } from './components/Home'
 import { Lesson } from './components/Lesson'
 import { Review } from './components/Review'
 import { SettingsView } from './components/SettingsView'
 import type { StudyCard } from './lib/db'
+import type { Exercise } from './lib/exercises'
+
+export interface SessionOptions {
+  exercise?: Exercise
+  onMore?: () => Promise<StudyCard[]>
+}
 
 type View =
   | { name: 'home' }
   | { name: 'lesson'; book: number; lesson: number }
-  | { name: 'review'; title: string; cards: StudyCard[]; back: View }
+  | { name: 'review'; title: string; cards: StudyCard[]; options: SessionOptions; back: View }
   | { name: 'settings' }
 
 export default function App() {
@@ -16,13 +22,16 @@ export default function App() {
   // Remounting Home after a session refreshes its counts.
   const [homeKey, setHomeKey] = useState(0)
 
-  const start = (title: string, cards: StudyCard[]) =>
-    setView((back) => ({ name: 'review', title, cards, back }))
+  // Each screen opens at the top rather than where the last one was scrolled to.
+  useEffect(() => { window.scrollTo(0, 0) }, [view])
+
+  const start = (title: string, cards: StudyCard[], options: SessionOptions = {}) =>
+    setView((back) => ({ name: 'review', title, cards, options, back }))
 
   if (view.name === 'review') {
     return (
       <main className="app">
-        <Review title={view.title} cards={view.cards} onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
+        <Review title={view.title} cards={view.cards} exercise={view.options.exercise} onMore={view.options.onMore} onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
       </main>
     )
   }
@@ -30,7 +39,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <h1><span lang="zh-TW">華語</span> Trainer</h1>
+        <h1><span className="brand-mark">TC</span> Trainer</h1>
       </header>
       <main>
         {view.name === 'home' && (

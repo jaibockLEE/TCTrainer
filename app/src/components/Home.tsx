@@ -2,22 +2,18 @@ import { useEffect, useState } from 'react'
 import { State } from 'ts-fsrs'
 import { db, type StudyCard } from '../lib/db'
 import { updateSettings, useSettings } from '../lib/settings'
-import { exerciseSummary, LEECH_LAPSES, startExercise, weakCards, type Exercise, type ExerciseSummary } from '../lib/srs'
+import type { SessionOptions } from '../App'
+import { EXERCISES, type Exercise } from '../lib/exercises'
+import { dailyProgress, type DailyProgress } from '../lib/progress'
+import { exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
+import { DailyGoal } from './DailyGoal'
 
 /** Stability (days) after which a word counts as mastered. */
 const MASTERED_DAYS = 21
 
-const EXERCISES: { id: Exercise; name: string; icon: string; description: string }[] = [
-  { id: 'pinyin', name: 'Pinyin quiz', icon: '拼', description: 'Characters → pick the right pinyin' },
-  { id: 'meaning', name: 'Meaning quiz', icon: '意', description: 'Characters → pick the English meaning' },
-  { id: 'speaking', name: 'Speaking', icon: '說', description: 'Characters → say it, then compare' },
-  { id: 'writing', name: 'Writing', icon: '寫', description: 'Pinyin and English → write the characters' },
-  { id: 'flashcards', name: 'Flashcards', icon: '卡', description: 'Mixed recognition, recall and listening' },
-]
-
 interface Props {
-  onStart: (title: string, cards: StudyCard[]) => void
+  onStart: (title: string, cards: StudyCard[], options?: SessionOptions) => void
   onOpenLesson: (book: number, lesson: number) => void
 }
 
@@ -26,13 +22,14 @@ export function Home({ onStart, onOpenLesson }: Props) {
   const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
   const [weak, setWeak] = useState<StudyCard[]>([])
   const [cards, setCards] = useState<StudyCard[]>([])
+  const [progress, setProgress] = useState<DailyProgress | null>(null)
 
   useEffect(() => {
     let cancelled = false
     ;(async () => {
       const entries = await Promise.all(EXERCISES.map(async (e) => [e.id, await exerciseSummary(e.id)] as const))
-      const [w, all] = await Promise.all([weakCards(), db.cards.toArray()])
-      if (!cancelled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setCards(all) }
+      const [w, all, p] = await Promise.all([weakCards(), db.cards.toArray(), dailyProgress()])
+      if (!cancelled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setCards(all); setProgress(p) }
     })()
     return () => { cancelled = true }
   }, [settings.newPerDay, settings.activeLessons])
@@ -46,7 +43,12 @@ export function Home({ onStart, onOpenLesson }: Props) {
   }
   const leeches = cards.filter((c) => c.lapses >= LEECH_LAPSES).length
 
-  const start = async (e: (typeof EXERCISES)[number]) => onStart(e.name, await startExercise(e.id))
+  /** Today's planned cards, or extra practice once those are done. Always more on request. */
+  const start = async (e: (typeof EXERCISES)[number]) => {
+    const planned = await startExercise(e.id)
+    const cards = planned.length ? planned : await practiceMore(e.id)
+    onStart(e.name, cards, { exercise: e.id, onMore: () => practiceMore(e.id) })
+  }
 
   const setLessons = (keys: string[], on: boolean) => {
     const rest = settings.activeLessons.filter((k) => !keys.includes(k))
@@ -55,6 +57,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
 
   return (
     <section className="home">
+      <DailyGoal progress={progress} />
       <div className="today panel">
         <h2>Study</h2>
         <ul className="exercise-list">
@@ -63,7 +66,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
             const total = s ? s.reviews + s.fresh : 0
             return (
               <li key={e.id}>
-                <button className="exercise" disabled={!s || !total} onClick={() => start(e)}>
+                <button className={`exercise${progress?.done.includes(e.id) ? ' done-today' : ''}`} disabled={!s} onClick={() => start(e)}>
                   <span className="exercise-icon" lang="zh-TW" aria-hidden="true">{e.icon}</span>
                   <span className="exercise-text">
                     <strong>{e.name}</strong>
@@ -75,7 +78,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
                         {s.reviews > 0 && <span className="due">{s.reviews} due</span>}
                         {s.fresh > 0 && <span className="new">{s.fresh} new</span>}
                       </>
-                    ) : <span className="caught-up">Done ✓</span>}
+                    ) : <span className="caught-up">Practise more</span>}
                   </span>
                 </button>
               </li>

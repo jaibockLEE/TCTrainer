@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
-        name: '華語 Trainer',
-        short_name: '華語',
-        description: 'Taiwanese Mandarin vocabulary practice with spaced repetition',
+        name: 'TC Trainer',
+        short_name: 'TC Trainer',
+        description: 'Traditional Chinese (Taiwan Mandarin) vocabulary practice with spaced repetition',
         lang: 'en',
         start_url: '.',
         display: 'standalone',

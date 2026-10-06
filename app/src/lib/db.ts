@@ -23,14 +23,42 @@ export interface ReviewEntry {
   durationMs: number
 }
 
+/** What the student did on one day, for the daily goal and the streak. */
+export interface DayRecord {
+  /** Local date, YYYY-MM-DD. */
+  date: string
+  /** Answers given per exercise. */
+  answers: Record<string, number>
+  /** Exercises with at least one session finished. */
+  finished: string[]
+}
+
 export const db = new Dexie('tctrainer') as Dexie & {
   cards: EntityTable<StudyCard, 'id'>
   reviews: EntityTable<ReviewEntry, 'id'>
+  days: EntityTable<DayRecord, 'date'>
 }
 
 db.version(1).stores({
   cards: 'id, wordId, skill, due, state, introduced',
   reviews: '++id, cardId, reviewedAt',
+})
+
+const FLASHCARD_SKILLS = ['recognition', 'recall', 'listening']
+
+// Version 2 adds daily records, backfilled from the review history so
+// existing practice counts towards the streak.
+db.version(2).stores({ days: 'date' }).upgrade(async (tx) => {
+  const days = new Map<string, DayRecord>()
+  await tx.table<ReviewEntry>('reviews').each((r) => {
+    const date = today(new Date(r.reviewedAt))
+    const skill = r.cardId.split(':')[1]
+    const exercise = FLASHCARD_SKILLS.includes(skill) ? 'flashcards' : skill
+    const day = days.get(date) ?? { date, answers: {}, finished: [] }
+    day.answers[exercise] = (day.answers[exercise] ?? 0) + 1
+    days.set(date, day)
+  })
+  await tx.table<DayRecord>('days').bulkPut([...days.values()])
 })
 
 export function today(d = new Date()): string {

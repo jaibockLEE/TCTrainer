@@ -1,4 +1,4 @@
-# 華語 Trainer
+# TC Trainer
 
 A mobile-friendly web app (PWA) for practising Taiwanese Mandarin vocabulary with
 spaced repetition. It works in any modern browser on iPhone, Android and desktop,
@@ -20,7 +20,16 @@ drilled on reading.
 
 Other features:
 
-- **Daily limit** on new words per exercise, from the lessons the student ticks.
+- **Practise as much as you like.** Each exercise first serves today's plan
+  (due reviews plus up to the daily number of new words from the ticked
+  lessons). After that, **Keep practising** gives 10 more at a time: new
+  words first, then the words most likely to be forgotten, reviewed early.
+  Each lesson page can drill all of its words in any exercise, as often as
+  wanted.
+- **Daily goal and streak.** A bar at the top fills as the student does each
+  of the five exercises (an exercise counts after 10 answers or one finished
+  session). A day with at least one exercise done extends the streak, shown
+  with the last seven days. All of this stays on the device.
 - **Weak words**: cards from any exercise that were forgotten, missed in the
   last two weeks, or are most likely to be forgotten now. Words missed 6+
   times are flagged as "tricky".

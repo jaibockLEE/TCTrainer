@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Grade } from 'ts-fsrs'
 import type { Skill, StudyCard } from '../lib/db'
+import type { Exercise } from '../lib/exercises'
+import { recordFinished } from '../lib/progress'
 import { LEECH_LAPSES, rate, staysInSession } from '../lib/srs'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { Choice } from './exercises/Choice'
@@ -32,18 +34,35 @@ const SKILL_LABEL: Record<Skill, string> = {
 interface Props {
   title: string
   cards: StudyCard[]
+  /** The exercise this session is for, so finishing it counts towards today's goal. */
+  exercise?: Exercise
+  /** Fetches another batch for "Keep practising". */
+  onMore?: () => Promise<StudyCard[]>
   onDone: () => void
 }
 
 /** Runs a study session, showing each card with its exercise and scheduling the result. */
-export function Review({ title, cards, onDone }: Props) {
+export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   const [queue, setQueue] = useState(cards)
   const [done, setDone] = useState(0)
+  const [loadingMore, setLoadingMore] = useState(false)
   const shownAt = useRef(0)
   const card = queue[0]
   const word = card && WORDS_BY_ID.get(card.wordId)!
 
   useEffect(() => { shownAt.current = Date.now() }, [card])
+
+  // Finishing a session of an exercise counts it as done for today.
+  const finished = !card && done > 0
+  useEffect(() => { if (finished && exercise) recordFinished(exercise) }, [finished, exercise])
+
+  const more = async () => {
+    if (!onMore) return
+    setLoadingMore(true)
+    const next = await onMore()
+    setLoadingMore(false)
+    setQueue(next)
+  }
 
   const grade = useCallback(async (g: Grade) => {
     if (!card) return
@@ -63,8 +82,15 @@ export function Review({ title, cards, onDone }: Props) {
     return (
       <section className="review-done">
         <h2>All done</h2>
-        <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to review right now.'}</p>
-        <button className="primary" onClick={onDone}>Back to home</button>
+        <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to practise here yet. Tick a lesson on the home screen.'}</p>
+        <div className="done-actions">
+          {onMore && (
+            <button className="primary" onClick={more} disabled={loadingMore}>
+              {loadingMore ? 'Loading…' : 'Keep practising'}
+            </button>
+          )}
+          <button className={onMore ? 'secondary' : 'primary'} onClick={onDone}>Back to home</button>
+        </div>
       </section>
     )
   }
