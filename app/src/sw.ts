@@ -15,6 +15,10 @@ declare const self: ServiceWorkerGlobalScope & {
 const MANIFEST = [...new Map(self.__WB_MANIFEST.map((e) => [e.url, e])).values()]
 const PREFIX = 'tct-'
 const INDEX = '/__tct-index__'
+/** Books saved for offline use (audio and stroke data). Shared with src/lib/books.ts. */
+const MEDIA = 'books-media-v1'
+const MEDIA_INDEX = '/__media-index__'
+const isBookFile = (url: string) => /\/(audio\/[^/]+\.mp3|hanzi\/[^/]+\.json)$/.test(url)
 
 /** Short hash of the file list, so each version gets its own cache. */
 function hash(text: string): string {
@@ -101,10 +105,41 @@ async function precache(update: boolean) {
   await cache.put(INDEX, new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } }))
 }
 
+/**
+ * Earlier versions stored every book's audio and stroke data with the app.
+ * Move those files into the book storage so phones keep the books they had.
+ */
+async function migrateBookFiles() {
+  const media = await caches.open(MEDIA)
+  const index: Index = (await (await media.match(MEDIA_INDEX))?.json()) ?? {}
+  let moved = 0
+  for (const name of await caches.keys()) {
+    const legacy = name.startsWith('workbox-precache')
+    if (!(name.startsWith(PREFIX) && name !== CACHE) && !legacy) continue
+    const cache = await caches.open(name)
+    const revisions: Index = legacy ? {} : (await (await cache.match(INDEX))?.json()) ?? {}
+    for (const request of await cache.keys()) {
+      const url = new URL(request.url)
+      // The older (Workbox) cache keeps the revision in the URL.
+      const revision = url.searchParams.get('__WB_REVISION__')
+      url.search = ''
+      const key = url.href
+      if (!isBookFile(key) || key in index) continue
+      const response = await cache.match(request)
+      if (!response) continue
+      await media.put(key, await unredirected(response))
+      index[key] = revision ?? revisions[key] ?? null
+      moved++
+    }
+  }
+  if (moved) await media.put(MEDIA_INDEX, new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } }))
+}
+
 self.addEventListener('install', (event) => {
   const update = !!self.registration.active
   event.waitUntil((async () => {
     try {
+      await migrateBookFiles()
       await precache(update)
     } catch (error) {
       await post({ type: 'failed', update, error: String(error) })
@@ -173,7 +208,7 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(CACHE)
       // Pages: always the cached app shell, so the app opens offline.
       const key = request.mode === 'navigate' ? absolute('index.html') : url.origin + url.pathname
-      const cached = await cache.match(key)
+      const cached = (await cache.match(key)) ?? (isBookFile(key) ? await (await caches.open(MEDIA)).match(key) : undefined)
       if (cached) return request.headers.has('range') ? partial(request, cached) : await unredirected(cached)
     } catch {
       // Fall through to the network rather than showing an error page.

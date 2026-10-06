@@ -8,6 +8,7 @@ import { dailyProgress, type DailyProgress } from '../lib/progress'
 import { exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
 import { DailyGoal } from './DailyGoal'
+import { OfflineChip } from './OfflineBooks'
 
 /** Stability (days) after which a word counts as mastered. */
 const MASTERED_DAYS = 21
@@ -104,6 +105,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
               <summary>
                 <span className="book-name">Book {book}</span>
                 <span className="book-meta">{lessons.length} lessons</span>
+                <OfflineChip book={book} />
               </summary>
               <label className="radio select-all">
                 <input

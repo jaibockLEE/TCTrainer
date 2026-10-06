@@ -1,0 +1,113 @@
+// Backup files: download everything this device knows about the student,
+// and restore it (replacing the device's progress) on this or another device.
+import { db, daysFromReviews, type DayRecord, type ReviewEntry, type StudyCard } from './db'
+import { getSettings, updateSettings, type Settings } from './settings'
+
+const VOICE_KEY = 'tctrainer.voice'
+export const BACKUP_FORMAT = 2
+
+export interface Backup {
+  app: 'tc-trainer'
+  format: number
+  exportedAt: string
+  cards: StudyCard[]
+  reviews: ReviewEntry[]
+  days: DayRecord[]
+  settings: Partial<Settings>
+  voice?: unknown
+}
+
+export interface BackupSummary {
+  exportedAt: Date | null
+  cards: number
+  answers: number
+  days: number
+  /** Older backups don't include the streak history; it's rebuilt from the answers. */
+  rebuiltDays: boolean
+}
+
+export async function createBackup(now = new Date()): Promise<Backup> {
+  let voice: unknown
+  try { voice = JSON.parse(localStorage.getItem(VOICE_KEY) ?? 'null') ?? undefined } catch { /* none */ }
+  return {
+    app: 'tc-trainer',
+    format: BACKUP_FORMAT,
+    exportedAt: now.toISOString(),
+    cards: await db.cards.toArray(),
+    reviews: await db.reviews.toArray(),
+    days: await db.days.toArray(),
+    settings: getSettings(),
+    voice,
+  }
+}
+
+export function backupFileName(now = new Date()): string {
+  return `tctrainer-progress-${now.toISOString().slice(0, 10)}.json`
+}
+
+const toDate = (v: unknown): Date | null => {
+  if (v === null || v === undefined) return null
+  const d = new Date(v as string)
+  return Number.isNaN(+d) ? null : d
+}
+
+export class BackupError extends Error {}
+
+/**
+ * Checks a parsed backup file and returns it with dates restored. Accepts the
+ * current format and the first version's (cards, reviews and settings only).
+ */
+export function parseBackup(raw: unknown): { backup: Backup; summary: BackupSummary } {
+  const data = raw as Partial<Backup> | null
+  if (!data || typeof data !== 'object' || !Array.isArray(data.cards) || !Array.isArray(data.reviews)) {
+    throw new BackupError("This file isn't a TC Trainer backup.")
+  }
+  if (data.app !== undefined && data.app !== 'tc-trainer') throw new BackupError("This file isn't a TC Trainer backup.")
+  if ((data.format ?? 1) > BACKUP_FORMAT) throw new BackupError('This backup is from a newer version of TC Trainer. Update the app first.')
+
+  const cards = data.cards.map((c, i) => {
+    if (!c || typeof c.id !== 'string' || typeof c.wordId !== 'string' || typeof c.skill !== 'string') {
+      throw new BackupError(`Card ${i + 1} in the backup is damaged.`)
+    }
+    const due = toDate(c.due)
+    if (!due) throw new BackupError(`Card ${i + 1} in the backup is damaged.`)
+    return { ...c, due, last_review: toDate(c.last_review) ?? undefined } as StudyCard
+  })
+  const reviews = data.reviews.map((r, i) => {
+    const reviewedAt = toDate(r?.reviewedAt)
+    if (!r || typeof r.cardId !== 'string' || !reviewedAt) throw new BackupError(`Answer ${i + 1} in the backup is damaged.`)
+    return { ...r, reviewedAt } as ReviewEntry
+  })
+  const rebuiltDays = !Array.isArray(data.days)
+  const days = rebuiltDays ? daysFromReviews(reviews) : (data.days as DayRecord[]).filter((d) => d && typeof d.date === 'string')
+
+  return {
+    backup: {
+      app: 'tc-trainer', format: data.format ?? 1, exportedAt: data.exportedAt ?? '',
+      cards, reviews, days, settings: data.settings ?? {}, voice: data.voice,
+    },
+    summary: { exportedAt: toDate(data.exportedAt), cards: cards.length, answers: reviews.length, days: days.length, rebuiltDays },
+  }
+}
+
+export async function readBackupFile(file: File) {
+  let raw: unknown
+  try { raw = JSON.parse(await file.text()) } catch { throw new BackupError("This file isn't a TC Trainer backup.") }
+  return parseBackup(raw)
+}
+
+/** Replaces all progress on this device with the backup's. */
+export async function restoreBackup(backup: Backup) {
+  await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
+    await Promise.all([db.cards.clear(), db.reviews.clear(), db.days.clear()])
+    await db.cards.bulkPut(backup.cards)
+    await db.reviews.bulkPut(backup.reviews)
+    await db.days.bulkPut(backup.days)
+  })
+  const { activeLessons, ...rest } = backup.settings
+  updateSettings({ ...rest, ...(Array.isArray(activeLessons) ? { activeLessons } : {}) })
+  try {
+    if (backup.voice) localStorage.setItem(VOICE_KEY, JSON.stringify(backup.voice))
+    else localStorage.removeItem(VOICE_KEY)
+  } catch { /* ignore */ }
+}

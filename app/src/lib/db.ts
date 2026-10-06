@@ -46,19 +46,24 @@ db.version(1).stores({
 
 const FLASHCARD_SKILLS = ['recognition', 'recall', 'listening']
 
-// Version 2 adds daily records, backfilled from the review history so
-// existing practice counts towards the streak.
-db.version(2).stores({ days: 'date' }).upgrade(async (tx) => {
+/** Daily records rebuilt from a review history (answers only; finished sessions aren't recorded there). */
+export function daysFromReviews(reviews: Pick<ReviewEntry, 'cardId' | 'reviewedAt'>[]): DayRecord[] {
   const days = new Map<string, DayRecord>()
-  await tx.table<ReviewEntry>('reviews').each((r) => {
+  for (const r of reviews) {
     const date = today(new Date(r.reviewedAt))
     const skill = r.cardId.split(':')[1]
     const exercise = FLASHCARD_SKILLS.includes(skill) ? 'flashcards' : skill
     const day = days.get(date) ?? { date, answers: {}, finished: [] }
     day.answers[exercise] = (day.answers[exercise] ?? 0) + 1
     days.set(date, day)
-  })
-  await tx.table<DayRecord>('days').bulkPut([...days.values()])
+  }
+  return [...days.values()]
+}
+
+// Version 2 adds daily records, backfilled from the review history so
+// existing practice counts towards the streak.
+db.version(2).stores({ days: 'date' }).upgrade(async (tx) => {
+  await tx.table<DayRecord>('days').bulkPut(daysFromReviews(await tx.table<ReviewEntry>('reviews').toArray()))
 })
 
 export function today(d = new Date()): string {

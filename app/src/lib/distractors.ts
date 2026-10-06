@@ -22,8 +22,13 @@ const position = (w: Word) => w.book * 100 + w.lesson
 
 /** Other words, closest lessons first, in random order within a lesson. */
 function neighbours(w: Word): Word[] {
-  return shuffle(STUDY_WORDS.filter((x) => x.id !== w.id && x.hanzi !== w.hanzi))
-    .sort((a, b) => Math.abs(position(a) - position(w)) - Math.abs(position(b) - position(w)))
+  // Widen the search a few lessons at a time; shuffling every word in every book for each card is slow.
+  for (let reach = 2; ; reach *= 2) {
+    const near = STUDY_WORDS.filter((x) => x.id !== w.id && x.hanzi !== w.hanzi && Math.abs(position(x) - position(w)) <= reach)
+    if (near.length >= 40 || reach > 1000) {
+      return shuffle(near).sort((a, b) => Math.abs(position(a) - position(w)) - Math.abs(position(b) - position(w)))
+    }
+  }
 }
 
 const syllableCount = (p: string) => parsePinyin(p).filter((t) => t.kind === 'syllable').length

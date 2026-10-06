@@ -1,7 +1,8 @@
 # TC Trainer
 
 A mobile-friendly web app (PWA) for practising Taiwanese Mandarin vocabulary with
-spaced repetition. It works in any modern browser on iPhone, Android and desktop,
+spaced repetition, covering Books 1–5 of the class's *Let's Learn Mandarin* series
+(1,668 words). It works in any modern browser on iPhone, Android and desktop,
 can be added to the home screen, and works offline.
 
 ## Exercises
@@ -35,8 +36,17 @@ Other features:
   times are flagged as "tricky".
 - **Lesson browser** with every word, audio and progress.
 - **Pinyin, Zhuyin (ㄅㄆㄇ) or both**, with optional tone colours.
-- **Offline and installable**. Stroke data and audio are bundled. Progress
-  stays on the device, with a JSON backup download. Accounts and syncing are
+- **Offline and installable, one book at a time.** The app itself (under 1 MB)
+  is saved automatically. Each book's audio and stroke data (1–4 MB) is saved
+  only when the student taps **⬇ Save offline** on the lesson list or in
+  Settings → Offline books, and can be removed again. Books that aren't saved
+  still work online. Saved books pick up changed files automatically after an
+  update.
+- **Backups.** Settings → Your data downloads a backup file (progress, answer
+  history, streak, settings and tone-check calibration) and restores one on
+  this or another device, after showing what's in it and asking to confirm.
+  Older backup files are accepted; their streak history is rebuilt from the
+  answers. Progress otherwise stays on the device; accounts and syncing are
   the next phase.
 - **Download progress and updates.** On the first visit a banner shows
   "Saving for offline use… 45%, keep this page open" until every file is on
@@ -134,7 +144,8 @@ meaning, e.g. 和 and 今天 in Book 1) shares one set of cards. Book 2's 得 d�
 
 ### Adding a book
 
-1. Put the list in `../sources/BookN.csv` with the columns
+1. Put the list in `../sources/BookN.csv` (Books 1–5 were converted from the
+   class's Anki decks, `../sources/*.apkg`) with the columns
    `Traditional Characters, Pinyin, English, Lesson Number, Lesson, Order`
    (and optionally `Part of Speech`). Books 1 and 2 came from the class's
    Anki decks.
@@ -143,6 +154,8 @@ meaning, e.g. 和 and 今天 in Book 1) shares one set of cards. Book 2's 得 d�
 3. `npm run vocab`, then `npm run audio:edge` to record only the new words.
    Add any single characters a voice might misread to
    `src/data/speech-overrides.json` first.
+4. `npm run build` lists each book's files for the offline downloads
+   (`scripts/book-packs.mjs` → `public/books.json`); nothing else is needed.
 
 ## Audio
 
@@ -162,7 +175,10 @@ character for words it would otherwise misread (e.g. 和 as hàn).
 
 ## Deploying for free
 
-The app is a static site, so any static host works. Settings for both options
+The app is a static site, so any static host works. Cloudflare doesn't
+charge for static files: requests to them are free and unlimited, so a whole
+school downloading every book costs nothing. Per-book downloads keep each
+phone's storage and data use down. Settings for both options
 below: root directory `app`, build command `npm run build`, output directory
 `dist`.
 
@@ -187,7 +203,10 @@ scripts/generate-audio.mjs  Azure TTS → public/audio/ (official, needs a key)
 src/lib/pinyin.ts           pinyin parsing, tones, pinyin → zhuyin
 src/lib/srs.ts              FSRS scheduling, new-card rules, weak words
 src/lib/db.ts               IndexedDB (Dexie): cards + append-only review log
-src/sw.ts                   service worker: offline files, download progress, updates on request
+src/sw.ts                   service worker: offline app, saved books, download progress, updates on request
+src/lib/books.ts            per-book offline downloads (save, remove, refresh changed files)
+src/lib/backup.ts           backup files: create, check, restore
+scripts/book-packs.mjs      each book's files, sizes and hashes → public/books.json
 src/lib/pwa.ts              registers it; status for the download/update banner
 src/lib/audio.ts            recorded audio with speech-synthesis fallback
 src/lib/voice.ts            microphone recording and speech recognition

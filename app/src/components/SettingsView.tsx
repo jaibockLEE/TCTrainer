@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { chineseVoices, speakText } from '../lib/audio'
+import { BackupError, backupFileName, createBackup, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
 import { db } from '../lib/db'
 import { CALIBRATION_RECORDINGS, loadVoiceProfile, resetVoiceProfile } from '../lib/tones/analyze'
 import type { Strictness } from '../lib/tones/classify'
 import { updateSettings, useSettings, type Reading as ReadingMode } from '../lib/settings'
+import { OfflineBooksSettings } from './OfflineBooks'
 import { Reading } from './Reading'
 
 export function SettingsView() {
@@ -19,13 +21,25 @@ export function SettingsView() {
   }, [])
 
   const exportData = async () => {
-    const data = { cards: await db.cards.toArray(), reviews: await db.reviews.toArray(), settings: s }
-    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' })
+    const blob = new Blob([JSON.stringify(await createBackup())], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `tctrainer-progress-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = backupFileName()
     a.click()
-    URL.revokeObjectURL(a.href)
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+  }
+
+  const [restore, setRestore] = useState<{ backup: Backup; summary: BackupSummary } | { error: string } | null>(null)
+  const chooseBackup = async (file: File | undefined) => {
+    if (!file) return
+    try { setRestore(await readBackupFile(file)) } catch (e) {
+      setRestore({ error: e instanceof BackupError ? e.message : "Couldn't read that file." })
+    }
+  }
+  const confirmRestore = async () => {
+    if (!restore || 'error' in restore) return
+    await restoreBackup(restore.backup)
+    location.reload()
   }
 
   const resetProgress = async () => {
@@ -111,13 +125,43 @@ export function SettingsView() {
       </fieldset>
 
       <fieldset>
+        <legend>Offline books</legend>
+        <OfflineBooksSettings />
+      </fieldset>
+
+      <fieldset>
         <legend>Your data</legend>
         <p className="note">Progress is saved on this device only. Accounts and syncing come in a later version.</p>
         <p className="note small">Version {__BUILD_ID__}</p>
+        <p className="note">A backup file holds your progress, answer history, streak and settings. Restore it on this or another device.</p>
         <div className="buttons">
           <button className="secondary" onClick={exportData}>Download a backup</button>
+          <label className="secondary file-button">
+            Restore from a backup
+            <input type="file" accept=".json,application/json" onChange={(e) => { chooseBackup(e.target.files?.[0]); e.target.value = '' }} />
+          </label>
           <button className="danger" onClick={resetProgress}>Reset progress</button>
         </div>
+        {restore && 'error' in restore && (
+          <p className="note error-text" role="alert">{restore.error}</p>
+        )}
+        {restore && 'backup' in restore && (
+          <div className="restore-confirm" role="dialog" aria-label="Restore backup">
+            <strong>Restore this backup?</strong>
+            <p>
+              {restore.summary.exportedAt ? <>Saved {restore.summary.exportedAt.toLocaleString()}. </> : null}
+              {restore.summary.cards.toLocaleString()} cards, {restore.summary.answers.toLocaleString()} answers,
+              {' '}{restore.summary.days.toLocaleString()} practice day{restore.summary.days === 1 ? '' : 's'}.
+            </p>
+            {restore.summary.rebuiltDays && <p className="note small">This older backup has no streak history; it will be rebuilt from the answers.</p>}
+            <p className="note"><strong>This replaces all progress on this device.</strong></p>
+            <div className="buttons">
+              <button className="danger" onClick={confirmRestore}>Replace my progress</button>
+              <button className="secondary" onClick={exportData}>Back up this device first</button>
+              <button className="secondary" onClick={() => setRestore(null)}>Cancel</button>
+            </div>
+          </div>
+        )}
       </fieldset>
     </section>
   )

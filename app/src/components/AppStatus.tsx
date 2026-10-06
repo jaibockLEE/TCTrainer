@@ -36,7 +36,7 @@ export function AppStatus() {
   if (status.kind === 'offline-ready') {
     return (
       <div className="app-status done" role="status" aria-live="polite">
-        <div className="app-status-row"><span>✓ Saved. TC Trainer now works offline.</span></div>
+        <div className="app-status-row"><span>✓ Saved. TC Trainer now works offline. Save books for offline audio with ⬇ on the lesson list.</span></div>
       </div>
     )
   }

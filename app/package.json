@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/book-packs.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "oxlint",
     "vocab": "node scripts/build-vocab.mjs",
     "audio": "node --env-file-if-exists=.env.local scripts/generate-audio.mjs",
-    "audio:edge": "python scripts/generate_audio_edge.py"
+    "audio:edge": "python scripts/generate_audio_edge.py",
+    "packs": "node scripts/book-packs.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.6",

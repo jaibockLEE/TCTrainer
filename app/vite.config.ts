@@ -32,7 +32,9 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,png,svg,json,mp3}'],
+        // The app itself. Each book's audio and stroke data are downloaded
+        // separately, only for the books a student chooses (public/books.json).
+        globPatterns: ['**/*.{js,css,html,png,svg}', '*.json', 'audio/*.json'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // A classic script, which every browser accepts as a service worker.
         rollupFormat: 'iife',

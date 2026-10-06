@@ -30,7 +30,8 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   const [index, setIndex] = useState(0)
   const [mistakes, setMistakes] = useState(0)
   const [helped, setHelped] = useState(false)
-  const [loadError, setLoadError] = useState(false)
+  /** Characters with no stroke data (or not downloaded while offline); shown but not graded. */
+  const [skipped, setSkipped] = useState<string[]>([])
   const box = useRef<HTMLDivElement>(null)
   const writer = useRef<HanziWriter | null>(null)
   const done = index >= chars.length
@@ -52,7 +53,13 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
       drawingColor: css('--text'),
       highlightColor: css('--tone-4'),
       drawingWidth: 24,
-      charDataLoader: (c, onLoad, onError) => { loadStrokes(c).then(onLoad, (e) => { setLoadError(true); onError(e) }) },
+      charDataLoader: (c, onLoad, onError) => {
+        loadStrokes(c).then(onLoad, (e) => {
+          onError(e)
+          setSkipped((s) => [...s, c])
+          setTimeout(() => setIndex((i) => i + 1), 0)
+        })
+      },
     })
     writer.current = w
     w.quiz({
@@ -87,8 +94,9 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   }
 
   // Tracing is for learning, so it's graded gently; from memory it's stricter.
-  const perChar = mistakes / Math.max(1, chars.length)
-  const suggested: Grade = helped ? Rating.Again
+  const graded = chars.length - skipped.length
+  const perChar = mistakes / Math.max(1, graded)
+  const suggested: Grade | undefined = graded === 0 ? undefined : helped ? Rating.Again
     : tracing ? (perChar <= 2 ? Rating.Good : Rating.Hard)
       : perChar === 0 ? Rating.Good : perChar <= 1 ? Rating.Hard : Rating.Again
 
@@ -111,7 +119,6 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
         {!done && (
           <>
             <div className="write-box" ref={box} />
-            {loadError && <p className="note">Stroke data for this character couldn't be loaded.</p>}
             <div className="compare">
               <button className="secondary" onClick={showMe}>Show me the strokes</button>
             </div>
@@ -120,11 +127,20 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
 
         {done && (
           <>
-            <p className={`verdict ${suggested === Rating.Again ? 'wrong' : 'right'}`}>
-              {helped ? 'You used the stroke demo. This word will come back soon.'
-                : mistakes === 0 ? 'Perfect strokes!'
-                  : `${mistakes} stroke mistake${mistakes === 1 ? '' : 's'}.`}
-            </p>
+            {graded > 0 && (
+              <p className={`verdict ${suggested === Rating.Again ? 'wrong' : 'right'}`}>
+                {helped ? 'You used the stroke demo. This word will come back soon.'
+                  : mistakes === 0 ? 'Perfect strokes!'
+                    : `${mistakes} stroke mistake${mistakes === 1 ? '' : 's'}.`}
+              </p>
+            )}
+            {skipped.length > 0 && (
+              <p className="note">
+                {navigator.onLine
+                  ? <>No stroke-order data for <span lang="zh-TW">{skipped.join(' ')}</span>, so {skipped.length === 1 ? "it wasn't" : "they weren't"} checked. Rate yourself.</>
+                  : <>Stroke data for <span lang="zh-TW">{skipped.join(' ')}</span> isn't saved on this device. Save this book for offline use in Settings.</>}
+              </p>
+            )}
             <WordAnswer word={word} />
           </>
         )}
