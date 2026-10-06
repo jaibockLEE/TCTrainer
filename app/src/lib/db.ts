@@ -61,7 +61,7 @@ export function daysFromReviews(reviews: Pick<ReviewEntry, 'cardId' | 'reviewedA
 }
 
 // Version 2 adds daily records, backfilled from the review history so
-// existing practice counts towards the streak.
+// existing practice counts toward the streak.
 db.version(2).stores({ days: 'date' }).upgrade(async (tx) => {
   await tx.table<DayRecord>('days').bulkPut(daysFromReviews(await tx.table<ReviewEntry>('reviews').toArray()))
 })

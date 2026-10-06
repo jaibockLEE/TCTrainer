@@ -1,7 +1,7 @@
 // Dev-only harness: runs the tone checker over every model clip of each voice
 // and reports accuracy against the expected tones. Open /tools/tune.html in
 // `npm run dev`; results are also left on window.tuneResult.
-import { analyseSamples, decodeTo16k } from '../src/lib/tones/analyze'
+import { analyzeSamples, decodeTo16k } from '../src/lib/tones/analyze'
 import { classifyTones, expectedSyllables, shapeOf, syllableContour } from '../src/lib/tones/classify'
 import { segmentSyllables } from '../src/lib/tones/segment'
 import { cleanPitch, medianSemitones, trackPitch } from '../src/lib/tones/pitch'
@@ -34,7 +34,7 @@ async function run() {
     const confusion: Record<string, number> = {}
     const errors: string[] = []
     for (const c of clips) {
-      const r = analyseSamples(c.samples, c.pinyin, { ref, shiftRange: 2, strictness: 'normal' })
+      const r = analyzeSamples(c.samples, c.pinyin, { ref, shiftRange: 2, strictness: 'normal' })
       if (!r) { failed++; errors.push(`${c.id} ${c.pinyin}: no analysis`); continue }
       for (const s of r.syllables) {
         if (s.correct === null) continue
@@ -48,7 +48,7 @@ async function run() {
     // Average shapes per expected tone (for tuning templates).
     const sums: Record<string, { n: number; v: number[] }> = {}
     for (const c of clips) {
-      const r = analyseSamples(c.samples, c.pinyin, { ref, shiftRange: 0 })
+      const r = analyzeSamples(c.samples, c.pinyin, { ref, shiftRange: 0 })
       const exp = expectedSyllables(c.pinyin)
       r?.syllables.forEach((s, i) => {
         if (!s.shape || exp[i].tone === 5) return

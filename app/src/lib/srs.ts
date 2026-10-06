@@ -15,8 +15,8 @@ export const scheduler = fsrs({ enable_fuzz: true, request_retention: 0.9, learn
 
 /** A card answered correctly this many times in one session doesn't come back in it. */
 export const MAX_CORRECT_PER_SESSION = 3
-/** "Keep practising" skips words answered correctly within this long. */
-const RECENTLY_PRACTISED_MS = 60 * 60 * 1000
+/** Extra practice serves words answered correctly within this long after all the others. */
+const RECENTLY_RIGHT_MS = 60 * 60 * 1000
 
 /** Cards forgotten this many times are flagged as leeches. */
 export const LEECH_LAPSES = 6
@@ -31,7 +31,7 @@ export function newCard(wordId: string, skill: Skill, now: Date): StudyCard {
 
 /**
  * Adds today's new flashcards: follow-up skills (recall, listening) for words
- * the student already recognises, then new words from the active lessons up
+ * the student already recognizes, then new words from the active lessons up
  * to the daily limit.
  */
 export async function introduceFlashcards(now = new Date()): Promise<void> {
@@ -41,7 +41,7 @@ export async function introduceFlashcards(now = new Date()): Promise<void> {
   const { newPerDay, activeLessons } = getSettings()
   const day = today(now)
 
-  // Follow-up skills start the day after a word is first recognised,
+  // Follow-up skills start the day after a word is first recognized,
   // with their own daily limit so they don't crowd out new words.
   let followUps = newPerDay - all.filter((c) => c.skill !== 'recognition' && c.introduced === day).length
   for (const c of all) {
@@ -135,15 +135,18 @@ export async function practiceMore(exercise: Exercise, count = 10, now = new Dat
     .map((w) => newCard(w.id, skill, now))
   if (fresh.length) await db.cards.bulkPut(fresh)
 
-  // Then early reviews, most likely to be forgotten first, skipping words
-  // answered correctly in the last hour (still-shaky words stay in).
+  // Then early reviews, so a drill can always be repeated: words most likely
+  // to be forgotten first, and words just answered correctly last (the ones
+  // practiced longest ago first, so repeated drills cycle through the lessons).
   const active = new Set(STUDY_WORDS.filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`)).map((w) => w.id))
-  const recentlyRight = (c: StudyCard) =>
-    c.state === State.Review && !!c.last_review && +now - +new Date(c.last_review) < RECENTLY_PRACTISED_MS
-  const pool = existing.filter((c) => active.has(c.wordId) && !recentlyRight(c))
-  const review = pool
-    .sort((a, b) => retrievability(a, now) - retrievability(b, now))
-    .slice(0, count - fresh.length)
+  const lastSeen = (c: StudyCard) => (c.last_review ? +new Date(c.last_review) : 0)
+  const recentlyRight = (c: StudyCard) => c.state === State.Review && +now - lastSeen(c) < RECENTLY_RIGHT_MS
+  const inLessons = existing.filter((c) => active.has(c.wordId))
+  const pool = inLessons.length ? inLessons : existing
+  const review = [
+    ...pool.filter((c) => !recentlyRight(c)).sort((a, b) => retrievability(a, now) - retrievability(b, now)),
+    ...pool.filter(recentlyRight).sort((a, b) => lastSeen(a) - lastSeen(b)),
+  ].slice(0, count - fresh.length)
   return [...fresh, ...review]
 }
 

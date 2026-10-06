@@ -1,6 +1,6 @@
 # TC Trainer
 
-A mobile-friendly web app (PWA) for practising Taiwanese Mandarin vocabulary with
+A mobile-friendly web app (PWA) for practicing Taiwanese Mandarin vocabulary with
 spaced repetition, covering Books 1–5 of the class's *Let's Learn Mandarin* series
 (1,668 words). It works in any modern browser on iPhone, Android and desktop,
 can be added to the home screen, and works offline.
@@ -21,9 +21,9 @@ drilled on reading.
 
 Other features:
 
-- **Practise as much as you like.** Each exercise first serves today's plan
+- **Practice as much as you like.** Each exercise first serves today's plan
   (due reviews plus up to the daily number of new words from the ticked
-  lessons). After that, **Keep practising** gives 10 more at a time: new
+  lessons). After that, **Keep practicing** gives 10 more at a time: new
   words first, then the words most likely to be forgotten, reviewed early
   (skipping words answered correctly in the last hour).
 - **No needless repeats.** A new word answered correctly counts as learned
@@ -40,7 +40,7 @@ Other features:
   last two weeks, or are most likely to be forgotten now. Words missed 6+
   times are flagged as "tricky".
 - **Lesson browser** with every word, audio and progress.
-- **Pinyin, Zhuyin (ㄅㄆㄇ) or both**, with optional tone colours.
+- **Pinyin, Zhuyin (ㄅㄆㄇ) or both**, with optional tone colors.
 - **Offline and installable, one book at a time.** The app itself (under 1 MB)
   is saved automatically. Each book's audio and stroke data (1–4 MB) is saved
   only when the student taps **⬇ Save offline** on the lesson list or in
@@ -170,7 +170,7 @@ no account needed). A third tone at the end of a word, including every
 single-character third-tone word, is reshaped into the full dip-and-rise
 (214) that textbooks teach: the voice on its own says a short low fall.
 `scripts/tone3.py` does this with Praat (`pip install praat-parselmouth
-lameenc`); it's only a build tool, so Praat's GPL licence doesn't apply to the
+lameenc`); it's only a build tool, so Praat's GPL license doesn't apply to the
 app. A third tone in the middle of a word is left low, as speakers say it. The official Azure route (`npm run audio`) and teacher
 recordings are covered in **[AUDIO_SETUP.md](AUDIO_SETUP.md)**. Words without
 a recording fall back to the device's built-in Chinese voice.

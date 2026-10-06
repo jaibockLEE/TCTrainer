@@ -1,6 +1,6 @@
 // Daily goal and streak. An exercise counts as done for the day once the
 // student answers GOAL_ANSWERS cards in it or finishes a session of it; a day
-// counts towards the streak once any exercise is done.
+// counts toward the streak once any exercise is done.
 import { db, today, type DayRecord, type Skill } from './db'
 import { EXERCISES, exerciseOf, type Exercise } from './exercises'
 
@@ -41,7 +41,7 @@ export function addDays(date: string, n: number): string {
   return today(new Date(y, m - 1, d + n))
 }
 
-/** Current and best streak, given the dates (YYYY-MM-DD) that count as practised. */
+/** Current and best streak, given the dates (YYYY-MM-DD) that count as practiced. */
 export function streaks(counted: Set<string>, date: string): { streak: number; best: number; todayCounts: boolean } {
   const todayCounts = counted.has(date)
   let streak = 0
@@ -65,7 +65,7 @@ export interface DailyProgress {
   /** Consecutive days with practice, including today if done, else up to yesterday. */
   streak: number
   best: number
-  /** Whether today already counts towards the streak. */
+  /** Whether today already counts toward the streak. */
   todayCounts: boolean
   /** The last seven days, oldest first. */
   week: { date: string; counted: boolean }[]

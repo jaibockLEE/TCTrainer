@@ -53,10 +53,10 @@ const Recognition: RecognitionCtor | undefined =
       ?? (window as unknown as { webkitSpeechRecognition?: RecognitionCtor }).webkitSpeechRecognition
 
 /** Not available in Firefox, or in iPhone apps added to the home screen. */
-export const canRecognise = !!Recognition
+export const canRecognize = !!Recognition
 
 /** Listens once in Taiwan Mandarin and returns what the browser heard (several guesses). */
-export function recogniseOnce(): { result: Promise<string[]>; cancel: () => void } {
+export function recognizeOnce(): { result: Promise<string[]>; cancel: () => void } {
   const rec = new Recognition!()
   rec.lang = 'zh-TW'
   rec.interimResults = false
@@ -74,10 +74,10 @@ export function recogniseOnce(): { result: Promise<string[]>; cancel: () => void
   return { result, cancel: () => rec.abort() }
 }
 
-const normalise = (s: string) => s.replace(/[\s，,。.？?！!、]/g, '').replace(/台/g, '臺')
+const normalize = (s: string) => s.replace(/[\s，,。.？?！!、]/g, '').replace(/台/g, '臺')
 
-/** Whether any recognised guess contains the target characters. */
+/** Whether any recognized guess contains the target characters. */
 export function heardMatches(heard: string[], target: string): boolean {
-  const t = normalise(target)
-  return heard.some((h) => normalise(h).includes(t))
+  const t = normalize(target)
+  return heard.some((h) => normalize(h).includes(t))
 }

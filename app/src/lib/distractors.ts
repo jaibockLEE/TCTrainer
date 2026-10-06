@@ -21,7 +21,7 @@ export function displayPinyin(w: Word): string {
 const position = (w: Word) => w.book * 100 + w.lesson
 
 /** Other words, closest lessons first, in random order within a lesson. */
-function neighbours(w: Word): Word[] {
+function neighbors(w: Word): Word[] {
   // Widen the search a few lessons at a time; shuffling every word in every book for each card is slow.
   for (let reach = 2; ; reach *= 2) {
     const near = STUDY_WORDS.filter((x) => x.id !== w.id && x.hanzi !== w.hanzi && Math.abs(position(x) - position(w)) <= reach)
@@ -49,7 +49,7 @@ export function pinyinOptions(w: Word): string[] {
     options.add(withSyllableTone(tokens, i, others[Math.floor(Math.random() * others.length)]))
   }
   const count = syllableCount(answer)
-  const others = neighbours(w).map(displayPinyin)
+  const others = neighbors(w).map(displayPinyin)
   for (const p of [...others.filter((p) => syllableCount(p) === count), ...others]) {
     if (options.size >= 4) break
     if (p.toLowerCase() !== answer.toLowerCase()) options.add(p)
@@ -60,7 +60,7 @@ export function pinyinOptions(w: Word): string[] {
 /** Four English options: the answer and meanings of other words, mostly from nearby lessons. */
 export function meaningOptions(w: Word): string[] {
   const options = new Set([w.english])
-  for (const x of neighbours(w)) {
+  for (const x of neighbors(w)) {
     if (options.size >= 4) break
     options.add(x.english)
   }

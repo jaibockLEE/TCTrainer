@@ -35,3 +35,9 @@ Automated checks passed for every entry: valid pinyin syllables, one syllable pe
 | 4_52 | 水筆仔林區 | Shuǐbǐzǐ Línqū | 仔 as zǐ (deck) or zǎi? |
 | 5_33 | 鑽 | zuān | Correct (to squeeze/crawl through). Check the audio says zuān, not zuàn. |
 | 6_28 | ～季 | ~jì | Pattern entries with ～ (also 9_4, 9_5, 10_12) are shown as written; only the characters are spoken. |
+
+## English
+
+| Lesson_Order | Characters | Before | After | Reason |
+|---|---|---|---|---|
+| 3_33 | 完成 | accomplish, complete, fulfil, finish | accomplish, complete, fulfill, finish | US spelling |

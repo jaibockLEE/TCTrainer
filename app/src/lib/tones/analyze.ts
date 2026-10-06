@@ -12,7 +12,7 @@ export interface ToneAnalysis extends ToneResult {
   median: number
 }
 
-export interface AnalyseOptions {
+export interface AnalyzeOptions {
   /** The speaker's mid pitch if known (semitones re 100 Hz). */
   ref?: number
   /** How far (semitones) the fit may move away from `ref`. */
@@ -22,8 +22,8 @@ export interface AnalyseOptions {
   expectedOverride?: ExpectedSyllable[]
 }
 
-/** Analyses a 16 kHz mono clip of someone saying `pinyin`. Returns null if no voice was found. */
-export function analyseSamples(samples: Float32Array, pinyin: string, opts: AnalyseOptions = {}): ToneAnalysis | null {
+/** Analyzes a 16 kHz mono clip of someone saying `pinyin`. Returns null if no voice was found. */
+export function analyzeSamples(samples: Float32Array, pinyin: string, opts: AnalyzeOptions = {}): ToneAnalysis | null {
   const expected = opts.expectedOverride ?? expectedSyllables(pinyin)
   if (!expected.length) return null
   const frames = cleanPitch(trackPitch(samples))
@@ -38,7 +38,7 @@ export function analyseSamples(samples: Float32Array, pinyin: string, opts: Anal
   const raw = segments.map((s) => syllableContour(frames, s, ref))
   const result = classifyTones(raw.map(shapeOf), expected, { strictness: opts.strictness, shiftRange })
 
-  // Re-centre everything on the fitted mid pitch so contours line up with the templates.
+  // Re-center everything on the fitted mid pitch so contours line up with the templates.
   const contours = raw.map((pts) => pts.map((p) => ({ x: p.x, y: p.y - result.shift })))
   const syllables = result.syllables.map((s) => ({
     ...s,
@@ -98,11 +98,11 @@ export function updateVoiceProfile(recordingMedian: number): VoiceProfile {
   return profile
 }
 
-/** Analyses a learner's recording using (and then updating) their voice profile. */
-export async function analyseLearner(clip: Blob, pinyin: string, strictness: Strictness): Promise<ToneAnalysis | null> {
+/** Analyzes a learner's recording using (and then updating) their voice profile. */
+export async function analyzeLearner(clip: Blob, pinyin: string, strictness: Strictness): Promise<ToneAnalysis | null> {
   const profile = loadVoiceProfile()
   const calibrated = (profile?.recordings ?? 0) >= CALIBRATION_RECORDINGS
-  const result = analyseSamples(await decodeTo16k(clip), pinyin, {
+  const result = analyzeSamples(await decodeTo16k(clip), pinyin, {
     ref: profile?.ref,
     shiftRange: calibrated ? 2 : 4,
     strictness,
@@ -125,12 +125,12 @@ function loadModelRef(): Promise<number | undefined> {
   return modelRef
 }
 
-export function analyseModel(url: string, pinyin: string): Promise<ToneAnalysis | null> {
+export function analyzeModel(url: string, pinyin: string): Promise<ToneAnalysis | null> {
   const key = `${url}|${pinyin}`
   if (!modelCache.has(key)) {
     modelCache.set(key, (async () => {
       const ref = await loadModelRef()
-      return analyseSamples(await decodeTo16k(url), pinyin, { ref, shiftRange: 2, strictness: 'relaxed' })
+      return analyzeSamples(await decodeTo16k(url), pinyin, { ref, shiftRange: 2, strictness: 'relaxed' })
     })().catch(() => null))
   }
   return modelCache.get(key)!

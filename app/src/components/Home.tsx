@@ -26,13 +26,13 @@ export function Home({ onStart, onOpenLesson }: Props) {
   const [progress, setProgress] = useState<DailyProgress | null>(null)
 
   useEffect(() => {
-    let cancelled = false
+    let canceled = false
     ;(async () => {
       const entries = await Promise.all(EXERCISES.map(async (e) => [e.id, await exerciseSummary(e.id)] as const))
       const [w, all, p] = await Promise.all([weakCards(), db.cards.toArray(), dailyProgress()])
-      if (!cancelled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setCards(all); setProgress(p) }
+      if (!canceled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setCards(all); setProgress(p) }
     })()
-    return () => { cancelled = true }
+    return () => { canceled = true }
   }, [settings.newPerDay, settings.activeLessons])
 
   // A word's progress is its best progress in any exercise.
@@ -79,7 +79,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
                         {s.reviews > 0 && <span className="due">{s.reviews} due</span>}
                         {s.fresh > 0 && <span className="new">{s.fresh} new</span>}
                       </>
-                    ) : <span className="caught-up">Practise more</span>}
+                    ) : <span className="caught-up">Practice more</span>}
                   </span>
                 </button>
               </li>
@@ -87,7 +87,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
           })}
         </ul>
         <button className="secondary wide" disabled={!weak.length} onClick={() => onStart('Weak words', weak)}>
-          Practise weak words{weak.length ? ` (${weak.length})` : ''}
+          Practice weak words{weak.length ? ` (${weak.length})` : ''}
         </button>
         {leeches > 0 && <p className="note">{leeches} tricky card{leeches === 1 ? ' is' : 's are'} in your weak words.</p>}
       </div>

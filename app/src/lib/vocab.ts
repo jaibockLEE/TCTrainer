@@ -38,7 +38,7 @@ export function findLesson(book: number, lesson: number) {
 
 const CJK = /[㐀-鿿]/
 
-/** The characters of a word to practise writing or speaking. */
+/** The characters of a word to practice writing or speaking. */
 export function writtenForm(w: Word): string {
   const variants = w.hanzi.split('/').map((v) => v.trim())
   const v = variants.find((x) => CJK.test(x)) ?? variants[0]

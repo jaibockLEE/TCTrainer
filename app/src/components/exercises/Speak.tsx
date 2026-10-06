@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Rating, type Grade } from 'ts-fsrs'
 import { playWord, recordingUrl } from '../../lib/audio'
 import { useSettings } from '../../lib/settings'
-import { analyseLearner, analyseModel, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../lib/tones/analyze'
+import { analyzeLearner, analyzeModel, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../lib/tones/analyze'
 import { expectedSyllables } from '../../lib/tones/classify'
-import { canRecognise, canRecord, heardMatches, recogniseOnce, Recorder } from '../../lib/voice'
+import { canRecognize, canRecord, heardMatches, recognizeOnce, Recorder } from '../../lib/voice'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { ToneChart } from '../ToneChart'
@@ -12,7 +12,7 @@ import { ContinueButton, GradeButtons, WordAnswer, type ExerciseProps } from './
 
 type Phase = 'ready' | 'recording' | 'review'
 type ToneState =
-  | { status: 'idle' | 'analysing' }
+  | { status: 'idle' | 'analyzing' }
   | { status: 'done'; learner: ToneAnalysis | null; model: ToneAnalysis | null }
 
 /** Suggested grade from the tone check: all right → Good, most right → Hard, else Again. */
@@ -61,12 +61,12 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
     const { blob, url } = await recorder.current.stop()
     setClip(url)
     setPhase('review')
-    setTones({ status: 'analysing' })
+    setTones({ status: 'analyzing' })
     playWord(word)
     const modelUrl = await recordingUrl(word)
     const [learner, model] = await Promise.all([
-      analyseLearner(blob, word.pinyin, toneStrictness).catch(() => null),
-      modelUrl ? analyseModel(modelUrl, word.pinyin) : Promise.resolve(null),
+      analyzeLearner(blob, word.pinyin, toneStrictness).catch(() => null),
+      modelUrl ? analyzeModel(modelUrl, word.pinyin) : Promise.resolve(null),
     ])
     setTones({ status: 'done', learner, model })
     setCalibration(loadVoiceProfile()?.recordings ?? 0)
@@ -83,7 +83,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
 
   const checkWithRecognition = async () => {
     setHeard('listening')
-    const job = recogniseOnce()
+    const job = recognizeOnce()
     listener.current = job
     try {
       const text = await job.result
@@ -95,9 +95,9 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
 
   const learner = tones.status === 'done' ? tones.learner : null
   const toneGrade = gradeFromTones(learner)
-  const recognised = heard && heard !== 'listening' ? heard.ok : undefined
-  let suggested = recognised === false ? Rating.Again : toneGrade
-  if (suggested === undefined && recognised) suggested = Rating.Good
+  const recognized = heard && heard !== 'listening' ? heard.ok : undefined
+  let suggested = recognized === false ? Rating.Again : toneGrade
+  if (suggested === undefined && recognized) suggested = Rating.Good
   if (suggested === Rating.Good && hint) suggested = Rating.Hard
   const gradedSyllables = expected.filter((e) => e.tone !== 5).length
 
@@ -130,7 +130,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
           <>
             <WordAnswer word={word} showHanzi={false} showPlay={false} />
 
-            {clip && tones.status === 'analysing' && <p className="note">Checking your tones…</p>}
+            {clip && tones.status === 'analyzing' && <p className="note">Checking your tones…</p>}
             {tones.status === 'done' && (
               tones.learner ? (
                 <>
@@ -153,8 +153,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
               <button className="secondary" onClick={tryAgain}>↺ Try again</button>
             </div>
 
-            {canRecognise && (
-              <div className="recognise">
+            {canRecognize && (
+              <div className="recognize">
                 {heard === null && (
                   <button className="link" onClick={checkWithRecognition}>Check the word with speech recognition</button>
                 )}

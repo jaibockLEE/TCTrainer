@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react'
 import { parsePinyin, syllableToZhuyin } from '../lib/pinyin'
 import { useSettings } from '../lib/settings'
 
-/** Pinyin and/or zhuyin for a word, coloured by tone if enabled. */
+/** Pinyin and/or zhuyin for a word, colored by tone if enabled. */
 export function Reading({ pinyin, className = '' }: { pinyin: string; className?: string }) {
   const { reading, toneColors } = useSettings()
   const tokens = parsePinyin(pinyin)

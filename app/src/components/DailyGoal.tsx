@@ -14,7 +14,7 @@ export function DailyGoal({ progress }: { progress: DailyProgress | null }) {
     : todayCounts
       ? `${EXERCISES.length - done.length} more to finish today's goal.`
       : streak > 0
-        ? `Practise today to keep your ${streak}-day streak.`
+        ? `Practice today to keep your ${streak}-day streak.`
         : 'Do any exercise to start a streak.'
 
   return (

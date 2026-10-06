@@ -63,7 +63,7 @@ export function SettingsView() {
         ))}
         <label className="radio">
           <input type="checkbox" checked={s.toneColors} onChange={(e) => updateSettings({ toneColors: e.target.checked })} />
-          Colour syllables by tone
+          Color syllables by tone
         </label>
         <div className="sample">
           <span lang="zh-TW">媽麻馬罵嗎</span>

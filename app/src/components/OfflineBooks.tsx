@@ -40,7 +40,7 @@ export function OfflineBooksSettings() {
   return (
     <>
       <p className="note">
-        Save the books you're studying to hear audio and practise writing without internet. Books you don't save still
+        Save the books you're studying to hear audio and practice writing without internet. Books you don't save still
         work when you're online.
       </p>
       <ul className="offline-books">

@@ -25,7 +25,7 @@ export function Lesson({ book, lesson, onBack, onStart }: Props) {
   }, [l])
 
   /** Every word in the lesson in one exercise, as many times as the student likes. */
-  const practise = async (exercise: Exercise, name: string) => {
+  const practice = async (exercise: Exercise, name: string) => {
     const ids = l.words.map((w) => w.repeatOf ?? w.id)
     const again = () => lessonPractice(ids, exercise)
     onStart(`${name} · Book ${book} Lesson ${lesson}`, await again(), { exercise, onMore: again })
@@ -44,11 +44,11 @@ export function Lesson({ book, lesson, onBack, onStart }: Props) {
         <button className="ghost" onClick={onBack} aria-label="Back">←</button>
         <h2>Book {l.book} · Lesson {lesson}</h2>
       </header>
-      <div className="panel lesson-practise">
-        <h3>Practise all {l.words.length} words</h3>
+      <div className="panel lesson-practice">
+        <h3>Practice all {l.words.length} words</h3>
         <div className="lesson-exercises">
           {EXERCISES.map((e) => (
-            <button key={e.id} className="lesson-exercise" onClick={() => practise(e.id, e.name)}>
+            <button key={e.id} className="lesson-exercise" onClick={() => practice(e.id, e.name)}>
               <span className="exercise-icon" lang="zh-TW" aria-hidden="true">{e.icon}</span>
               <span>{e.name}</span>
             </button>

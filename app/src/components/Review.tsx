@@ -34,9 +34,9 @@ const SKILL_LABEL: Record<Skill, string> = {
 interface Props {
   title: string
   cards: StudyCard[]
-  /** The exercise this session is for, so finishing it counts towards today's goal. */
+  /** The exercise this session is for, so finishing it counts toward today's goal. */
   exercise?: Exercise
-  /** Fetches another batch for "Keep practising". */
+  /** Fetches another batch for "Keep practicing". */
   onMore?: () => Promise<StudyCard[]>
   onDone: () => void
 }
@@ -90,17 +90,14 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     return (
       <section className="review-done">
         <h2>All done</h2>
-        <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to practise right now.'}</p>
+        <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to practice right now.'}</p>
         {(noMore || !done) && (
-          <p className="note">
-            You've practised every word in your ticked lessons recently. Tick more lessons on the home screen for new
-            words, or come back later for reviews.
-          </p>
+          <p className="note">Tick a lesson on the home screen to choose words to practice.</p>
         )}
         <div className="done-actions">
           {onMore && !noMore && done > 0 && (
             <button className="primary" onClick={more} disabled={loadingMore}>
-              {loadingMore ? 'Loading…' : 'Keep practising'}
+              {loadingMore ? 'Loading…' : 'Keep practicing'}
             </button>
           )}
           <button className={onMore ? 'secondary' : 'primary'} onClick={onDone}>Back to home</button>

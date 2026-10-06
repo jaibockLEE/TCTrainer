@@ -71,7 +71,7 @@ const BINS = 5
 
 /**
  * Five averages across the syllable. The first 10% is skipped because the
- * consonant pulls the pitch around; empty bins borrow from their neighbours.
+ * consonant pulls the pitch around; empty bins borrow from their neighbors.
  */
 export function shapeOf(points: { x: number; y: number }[]): Shape | null {
   const body = points.filter((p) => p.x >= BIN_START)
@@ -128,7 +128,7 @@ export interface ToneResult {
 }
 
 /**
- * Recognises each syllable's tone. `shift` and `scale` absorb how high and how
+ * Recognizes each syllable's tone. `shift` and `scale` absorb how high and how
  * wide this speaker's voice is; `shiftRange` limits the shift (narrow once the
  * speaker's voice is calibrated, wide for a first recording).
  */

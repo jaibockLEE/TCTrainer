@@ -61,7 +61,7 @@ export function yin(frame: Float32Array, sampleRate = SAMPLE_RATE): [number, num
     }
     d[lag] = sum
   }
-  // Cumulative mean normalised difference.
+  // Cumulative mean normalized difference.
   let running = 0
   const cmnd = new Float32Array(MAX_LAG + 1)
   cmnd[0] = 1

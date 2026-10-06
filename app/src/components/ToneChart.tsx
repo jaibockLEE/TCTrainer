@@ -31,7 +31,7 @@ interface Props {
 
 /**
  * The learner's pitch (solid) over the model voice's (dashed), one column per
- * syllable, on a semitone scale centred on each speaker's own mid pitch.
+ * syllable, on a semitone scale centered on each speaker's own mid pitch.
  */
 export function ToneChart({ expected, learner, model }: Props) {
   const n = expected.length

@@ -17,7 +17,7 @@ Scope: on-device pitch tracking + tone classification + optional syllable recogn
 | CREPE ([marl/crepe](https://github.com/marl/crepe)) / ml5 pitchDetection | CNN on raw waveform (tiny...full) | MIT | ml5 bundles a CREPE model; TF.js required | Very robust to noise, but trained on music/synthetic data; needs TF.js (~1 MB+) plus model, and is slower on phones. Overkill for clean close-mic speech. |
 | [SPICE](https://blog.tensorflow.org/2020/06/estimating-pitch-with-spice-and-tensorflow-hub.html) | Self-supervised CNN (TF Hub / TF.js) | Apache-2.0 | Google, not updated since ~2020 | 16 kHz mono input; robust to background noise; same TF.js overhead. Fallback if noisy-room tracking proves bad. |
 
-**Speech-specific requirements you must add regardless of library:** analyse the *whole decoded recording offline* (not real-time) with ~40 ms window / 10 ms hop, F0 range ~60-500 Hz, voicing gate (clarity > ~0.8 and RMS threshold), octave-jump repair (halve/double outliers vs. running median), 5-point median smoothing, gap interpolation inside syllables only. All of this is a few hundred lines of TS and runs in milliseconds on any phone.
+**Speech-specific requirements you must add regardless of library:** analyze the *whole decoded recording offline* (not real-time) with ~40 ms window / 10 ms hop, F0 range ~60-500 Hz, voicing gate (clarity > ~0.8 and RMS threshold), octave-jump repair (halve/double outliers vs. running median), 5-point median smoothing, gap interpolation inside syllables only. All of this is a few hundred lines of TS and runs in milliseconds on any phone.
 
 ## 2. Mandarin tone classification
 
@@ -65,7 +65,7 @@ Realistic per-syllable **initial/final** correctness on a phone in 2026 is not a
 - **Common Voice zh-TW**: **CC0**, ~131 h / 2,291 speakers (77 h validated), Taiwan accent ([Mozilla Data Collective](https://datacollective.mozillafoundation.org/datasets/cmn2g7eaj01fio10769r1m96n)). Sentences only, so derive tone labels via a pinyin dictionary (pypinyin/MOE dictionary) + forced alignment. **Best Taiwan-accent source.**
 - **AISHELL-1** ([SLR33](https://openslr.org/33), Apache-2.0, 170 h, 400 speakers) and **AISHELL-3** ([SLR93](https://openslr.org/93/), Apache-2.0, 85 h, 218 speakers, ships tonal pinyin per character). Mainland accent; good for training a small F0 tone model.
 - **Tone Perfect** (MSU): 6 native speakers × 410 syllables × 4 tones (~9,840 files). Available **by request form**, and [no public license terms](https://tone.lib.msu.edu/cite). Use it internally for testing only and don't redistribute or bundle it.
-- **LATIC** ([IEEE DataPort](https://ieee-dataport.org/open-access/latic-non-native-pre-labelled-mandarin-chinese-validation-corpus-automatic-speech)): 4 h of learner Mandarin (4 speakers, annotated), open access. The only easy learner-speech source; tiny.
+- **LATIC** ([IEEE DataPort](https://ieee-dataport.org/open-access/latic-non-native-pre-labeled-mandarin-chinese-validation-corpus-automatic-speech)): 4 h of learner Mandarin (4 speakers, annotated), open access. The only easy learner-speech source; tiny.
 - **[Griffith L2 errors dataset](https://researchdata.edu.au/audio-recordings-l2-errors-dataset/1465210)**: Australian-English learners, segmental + tonal errors. Check its license.
 - **MATBN** (Taiwan broadcast news): distributed by ACLCLP for a fee, not permissive.
 - **Your own Microsoft zh-TW TTS clips** (several voices) are an immediate Taiwan-accent sanity check for the classifier. Check Azure terms before using TTS output as ML *training* data.

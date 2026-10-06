@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyseSamples } from './analyze'
+import { analyzeSamples } from './analyze'
 import { expectedSyllables, TEMPLATES } from './classify'
 import { SAMPLE_RATE } from './pitch'
 
@@ -49,41 +49,41 @@ describe('expected tones', () => {
 describe('tone recognition on synthetic speech', () => {
   it.each([
     ['mā', T1, 1], ['má', T2, 2], ['mǎ', T3, 3], ['mà', T4, 4],
-  ] as const)('recognises %s', (pinyin, path, tone) => {
-    const r = analyseSamples(word(syllable([...path])), pinyin, { ref, shiftRange: 2 })!
+  ] as const)('recognizes %s', (pinyin, path, tone) => {
+    const r = analyzeSamples(word(syllable([...path])), pinyin, { ref, shiftRange: 2 })!
     expect(r.syllables[0].heard).toBe(tone)
     expect(r.syllables[0].correct).toBe(true)
   })
 
   it('accepts both the dip-and-rise and the low-falling third tone at the end of a word', () => {
     for (const variant of [0, 1]) {
-      const r = analyseSamples(word(syllable(tone(3, 'final', variant))), 'mǎ', { ref, shiftRange: 2 })!
+      const r = analyzeSamples(word(syllable(tone(3, 'final', variant))), 'mǎ', { ref, shiftRange: 2 })!
       expect(r.syllables[0].correct).toBe(true)
     }
   })
 
   it('catches the wrong tone', () => {
-    const r = analyseSamples(word(syllable(T4)), 'má', { ref, shiftRange: 2 })!
+    const r = analyzeSamples(word(syllable(T4)), 'má', { ref, shiftRange: 2 })!
     expect(r.syllables[0].heard).toBe(4)
     expect(r.syllables[0].correct).toBe(false)
   })
 
   it('handles multi-syllable words, joined or separated', () => {
-    const separate = analyseSamples(word(syllable(tone(4, 'medial')), syllable(T1)), 'diànshī', { ref, shiftRange: 2 })!
+    const separate = analyzeSamples(word(syllable(tone(4, 'medial')), syllable(T1)), 'diànshī', { ref, shiftRange: 2 })!
     expect(separate.syllables.map((s) => s.heard)).toEqual([4, 1])
     // Joined: no silence between the syllables (as with voiced initials like m, n, l).
     const joined = syllable([...tone(2, 'medial'), ...tone(4)], 0.7)
-    const r = analyseSamples(word(joined), 'máfàn', { ref, shiftRange: 2 })!
+    const r = analyzeSamples(word(joined), 'máfàn', { ref, shiftRange: 2 })!
     expect(r.syllables).toHaveLength(2)
   })
 
   it('works without a known voice by fitting the register', () => {
     const lowVoice = (path: number[]) => path.map((hz) => hz / 2)
-    const r = analyseSamples(word(syllable(lowVoice(tone(4, 'medial'))), syllable(lowVoice(T2))), 'zàijián')!
+    const r = analyzeSamples(word(syllable(lowVoice(tone(4, 'medial'))), syllable(lowVoice(T2))), 'zàijián')!
     expect(r.syllables.map((s) => s.heard)).toEqual([4, 2])
   })
 
   it('returns null for silence', () => {
-    expect(analyseSamples(new Float32Array(SAMPLE_RATE), 'mā')).toBeNull()
+    expect(analyzeSamples(new Float32Array(SAMPLE_RATE), 'mā')).toBeNull()
   })
 })
