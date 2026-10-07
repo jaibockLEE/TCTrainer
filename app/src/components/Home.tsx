@@ -46,7 +46,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
     stability.set(c.wordId, Math.max(stability.get(c.wordId) ?? 0, c.stability))
     if (c.state === State.Review) learnedWords.add(c.wordId)
   }
-  const leeches = cards.filter((c) => c.lapses >= LEECH_LAPSES).length
+  const leeches = weak.filter((c) => c.lapses >= LEECH_LAPSES).length
 
   /** Today's planned cards, or extra practice once those are done. Always more on request. */
   const start = async (e: (typeof EXERCISES)[number]) => {

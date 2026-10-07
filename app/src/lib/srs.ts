@@ -3,7 +3,7 @@ import { db, today, type Skill, type StudyCard } from './db'
 import { getSettings } from './settings'
 import { skillsFor, type Exercise } from './exercises'
 import { recordAnswer } from './progress'
-import { STUDY_WORDS } from './vocab'
+import { STUDY_WORDS, WORDS } from './vocab'
 
 /**
  * One short learning step: a new word answered correctly is learned straight
@@ -25,6 +25,15 @@ const SESSION_WINDOW_MS = 20 * 60 * 1000
 
 export type { Exercise } from './exercises'
 
+/**
+ * Words in the lessons the student has ticked. A word repeated in a later
+ * lesson (和 in Book 1 Lessons 3 and 6) counts for both, since they share cards.
+ */
+export function activeWordIds(): Set<string> {
+  const { activeLessons } = getSettings()
+  return new Set(WORDS.filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`)).map((w) => w.repeatOf ?? w.id))
+}
+
 export function newCard(wordId: string, skill: Skill, now: Date): StudyCard {
   return { ...createEmptyCard(now), id: `${wordId}:${skill}`, wordId, skill, introduced: today(now) }
 }
@@ -38,7 +47,8 @@ export async function introduceFlashcards(now = new Date()): Promise<void> {
   const all = await db.cards.toArray()
   const have = new Set(all.map((c) => c.id))
   const additions: StudyCard[] = []
-  const { newPerDay, activeLessons } = getSettings()
+  const { newPerDay } = getSettings()
+  const active = activeWordIds()
   const day = today(now)
 
   // Follow-up skills start the day after a word is first recognized,
@@ -46,7 +56,7 @@ export async function introduceFlashcards(now = new Date()): Promise<void> {
   let followUps = newPerDay - all.filter((c) => c.skill !== 'recognition' && c.introduced === day).length
   for (const c of all) {
     if (followUps <= 0) break
-    if (c.skill !== 'recognition' || c.state !== State.Review || c.introduced === day) continue
+    if (c.skill !== 'recognition' || c.state !== State.Review || c.introduced === day || !active.has(c.wordId)) continue
     for (const skill of ['recall', 'listening'] as const) {
       if (followUps > 0 && !have.has(`${c.wordId}:${skill}`)) {
         additions.push(newCard(c.wordId, skill, now))
@@ -61,7 +71,7 @@ export async function introduceFlashcards(now = new Date()): Promise<void> {
   let remaining = newPerDay - introducedToday
   for (const w of STUDY_WORDS) {
     if (remaining <= 0) break
-    if (!activeLessons.includes(`${w.book}-${w.lesson}`)) continue
+    if (!active.has(w.id)) continue
     if (have.has(`${w.id}:recognition`)) continue
     additions.push(newCard(w.id, 'recognition', now))
     remaining--
@@ -70,9 +80,10 @@ export async function introduceFlashcards(now = new Date()): Promise<void> {
   if (additions.length) await db.cards.bulkPut(additions)
 }
 
-/** Cards due now: reviews first (most overdue first), then new cards in lesson order. */
+/** Cards due now in the ticked lessons: reviews first (most overdue first), then new cards in lesson order. */
 export async function dueCards(skills: Skill[], now = new Date()): Promise<StudyCard[]> {
-  const due = (await db.cards.where('due').belowOrEqual(now).toArray()).filter((c) => skills.includes(c.skill))
+  const active = activeWordIds()
+  const due = (await db.cards.where('due').belowOrEqual(now).toArray()).filter((c) => skills.includes(c.skill) && active.has(c.wordId))
   const reviews = due.filter((c) => c.state !== State.New).sort((a, b) => +a.due - +b.due)
   const fresh = due.filter((c) => c.state === State.New)
   const order = new Map(STUDY_WORDS.map((w, i) => [w.id, i]))
@@ -82,12 +93,13 @@ export async function dueCards(skills: Skill[], now = new Date()): Promise<Study
 
 /** Words from the active lessons that can start this exercise today. */
 async function newWordsFor(skill: Skill, now: Date): Promise<string[]> {
-  const { newPerDay, activeLessons } = getSettings()
+  const { newPerDay } = getSettings()
+  const active = activeWordIds()
   const cards = await db.cards.where('skill').equals(skill).toArray()
   const have = new Set(cards.map((c) => c.wordId))
   const introducedToday = cards.filter((c) => c.introduced === today(now)).length
   return STUDY_WORDS
-    .filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`) && !have.has(w.id))
+    .filter((w) => active.has(w.id) && !have.has(w.id))
     .slice(0, Math.max(0, newPerDay - introducedToday))
     .map((w) => w.id)
 }
@@ -123,14 +135,15 @@ const firstSkill = (exercise: Exercise): Skill => (exercise === 'flashcards' ? '
  * forgotten, reviewed early. Returns up to `count` cards.
  */
 export async function practiceMore(exercise: Exercise, count = 10, now = new Date()): Promise<StudyCard[]> {
-  const { activeLessons } = getSettings()
   const skill = firstSkill(exercise)
   const skills = skillsFor(exercise)
-  const existing = (await db.cards.toArray()).filter((c) => skills.includes(c.skill))
+  const active = activeWordIds()
+  // Only the ticked lessons' words.
+  const existing = (await db.cards.toArray()).filter((c) => skills.includes(c.skill) && active.has(c.wordId))
   const started = new Set(existing.filter((c) => c.skill === skill).map((c) => c.wordId))
 
   const fresh = STUDY_WORDS
-    .filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`) && !started.has(w.id))
+    .filter((w) => active.has(w.id) && !started.has(w.id))
     .slice(0, count)
     .map((w) => newCard(w.id, skill, now))
   if (fresh.length) await db.cards.bulkPut(fresh)
@@ -138,11 +151,9 @@ export async function practiceMore(exercise: Exercise, count = 10, now = new Dat
   // Then early reviews, so a drill can always be repeated: words most likely
   // to be forgotten first, and words just answered correctly last (the ones
   // practiced longest ago first, so repeated drills cycle through the lessons).
-  const active = new Set(STUDY_WORDS.filter((w) => activeLessons.includes(`${w.book}-${w.lesson}`)).map((w) => w.id))
   const lastSeen = (c: StudyCard) => (c.last_review ? +new Date(c.last_review) : 0)
   const recentlyRight = (c: StudyCard) => c.state === State.Review && +now - lastSeen(c) < RECENTLY_RIGHT_MS
-  const inLessons = existing.filter((c) => active.has(c.wordId))
-  const pool = inLessons.length ? inLessons : existing
+  const pool = existing
   const review = [
     ...pool.filter((c) => !recentlyRight(c)).sort((a, b) => retrievability(a, now) - retrievability(b, now)),
     ...pool.filter(recentlyRight).sort((a, b) => lastSeen(a) - lastSeen(b)),
@@ -173,11 +184,12 @@ export function retrievability(card: StudyCard, now = new Date()): number {
 const RECENT_MISS_MS = 14 * 24 * 60 * 60 * 1000
 
 /**
- * The student's weakest cards: ones they've forgotten before, missed
+ * The student's weakest cards in the ticked lessons: ones they've forgotten before, missed
  * recently, or are most likely to forget now. Worst first.
  */
 export async function weakCards(limit = 20, now = new Date()): Promise<StudyCard[]> {
-  const cards = (await db.cards.toArray()).filter((c) => c.state !== State.New)
+  const active = activeWordIds()
+  const cards = (await db.cards.toArray()).filter((c) => c.state !== State.New && active.has(c.wordId))
   const recent = await db.reviews.where('reviewedAt').above(new Date(+now - RECENT_MISS_MS)).toArray()
   const misses = new Map<string, number>()
   for (const r of recent) if (r.rating === Rating.Again) misses.set(r.cardId, (misses.get(r.cardId) ?? 0) + 1)

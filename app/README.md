@@ -36,6 +36,11 @@ Other features:
   of the five exercises (an exercise counts after 10 answers or one finished
   session). A day with at least one exercise done extends the streak, shown
   with the last seven days. All of this stays on the device.
+- **Ticked lessons only.** Every drill, Keep practicing and Practice weak
+  words use only words from the lessons ticked on the home screen. Words from
+  unticked lessons keep their schedule and come back when their lesson is
+  ticked again. (The lesson page's "Practice all words" drills that lesson
+  whether or not it's ticked.)
 - **Weak words**: cards from any exercise that were forgotten, missed in the
   last two weeks, or are most likely to be forgotten now. Words missed 6+
   times are flagged as "tricky".
