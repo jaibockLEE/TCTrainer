@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
 import { Lesson } from './components/Lesson'
+import { NotificationPrompt } from './components/NotificationPrompt'
 import { Review } from './components/Review'
 import { SettingsView } from './components/SettingsView'
 import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
+import { syncNotifications } from './lib/notifications'
 
 export interface SessionOptions {
   exercise?: Exercise
@@ -25,6 +27,8 @@ export default function App() {
 
   // Each screen opens at the top rather than where the last one was scrolled to.
   useEffect(() => { window.scrollTo(0, 0) }, [view])
+  // Tell the reminder server this device is still in use (and today's progress).
+  useEffect(() => { syncNotifications() }, [])
 
   const start = (title: string, cards: StudyCard[], options: SessionOptions = {}) =>
     setView((back) => ({ name: 'review', title, cards, options, back }))
@@ -41,6 +45,7 @@ export default function App() {
   return (
     <div className="app">
       <AppStatus />
+      <NotificationPrompt />
       <header className="top">
         <h1><span className="brand-mark">TC</span> Trainer</h1>
       </header>

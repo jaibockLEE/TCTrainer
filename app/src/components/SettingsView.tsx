@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { chineseVoices, speakText } from '../lib/audio'
 import { BackupError, backupFileName, createBackup, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
 import { db } from '../lib/db'
+import { DAILY_GOALS, DEFAULT_GOAL, REVIEW_CAP } from '../lib/goal'
 import { CALIBRATION_RECORDINGS, loadVoiceProfile, resetVoiceProfile } from '../lib/tones/analyze'
 import type { Strictness } from '../lib/tones/classify'
 import { updateSettings, useSettings, type Reading as ReadingMode } from '../lib/settings'
+import { NotificationSettings } from './NotificationSettings'
 import { OfflineBooksSettings } from './OfflineBooks'
 import { Reading } from './Reading'
 
@@ -84,7 +86,19 @@ export function SettingsView() {
           <input type="checkbox" checked={s.autoplay} onChange={(e) => updateSettings({ autoplay: e.target.checked })} />
           Play audio when the answer is shown
         </label>
+        <label className="row">
+          Daily goal
+          <select value={s.dailyGoal ?? DEFAULT_GOAL} onChange={(e) => updateSettings({ dailyGoal: Number(e.target.value) })}>
+            {DAILY_GOALS.map((g) => <option key={g} value={g}>{g} answers a day</option>)}
+          </select>
+        </label>
+        <p className="note small">
+          A day is complete, and counts toward your streak, when you've done the reviews that are due
+          (or {REVIEW_CAP} of them), a Speaking or Writing exercise, and your daily number of answers.
+        </p>
       </fieldset>
+
+      <NotificationSettings />
 
       <fieldset>
         <legend>Voice</legend>

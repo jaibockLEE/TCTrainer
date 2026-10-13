@@ -4,7 +4,7 @@ import { db, type StudyCard } from '../lib/db'
 import { updateSettings, useSettings } from '../lib/settings'
 import type { SessionOptions } from '../App'
 import { EXERCISES, type Exercise } from '../lib/exercises'
-import { dailyProgress, type DailyProgress } from '../lib/progress'
+import { dailyProgress, type DailyProgress } from '../lib/goal'
 import { exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
 import { DailyGoal } from './DailyGoal'
@@ -37,7 +37,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
       if (!canceled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setCards(all); setProgress(p) }
     })()
     return () => { canceled = true }
-  }, [settings.newPerDay, settings.activeLessons])
+  }, [settings.newPerDay, settings.activeLessons, settings.dailyGoal])
 
   // A word's progress is its best progress in any exercise.
   const stability = new Map<string, number>()

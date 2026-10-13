@@ -12,6 +12,14 @@ export interface Settings {
   autoplay: boolean
   voiceURI: string | null
   toneStrictness: Strictness
+  /** Answers per day the student committed to (null until they choose). */
+  dailyGoal: number | null
+  /** Daily reminder and weekly progress notifications (off until the student turns them on). */
+  notifications: boolean
+  /** Local time for the daily reminder, "HH:MM". */
+  reminderTime: string
+  /** Whether the installed app has offered notifications yet. */
+  notifyAsked: boolean
 }
 
 const KEY = 'tctrainer.settings'
@@ -23,6 +31,10 @@ const DEFAULTS: Settings = {
   autoplay: true,
   voiceURI: null,
   toneStrictness: 'normal',
+  dailyGoal: null,
+  notifications: false,
+  reminderTime: '12:00',
+  notifyAsked: false,
 }
 
 function load(): Settings {

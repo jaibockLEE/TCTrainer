@@ -2,9 +2,12 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Rating, type Grade } from 'ts-fsrs'
 import type { Skill, StudyCard } from '../lib/db'
 import type { Exercise } from '../lib/exercises'
+import { checkDayComplete, type Completion } from '../lib/goal'
+import { syncNotifications } from '../lib/notifications'
 import { recordFinished } from '../lib/progress'
 import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession } from '../lib/srs'
 import { WORDS_BY_ID } from '../lib/vocab'
+import { Celebration } from './Celebration'
 import { Choice } from './exercises/Choice'
 import type { ExerciseProps } from './exercises/common'
 import { Flashcard } from './exercises/Flashcard'
@@ -50,14 +53,26 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   /** Correct answers per card in this session. */
   const correct = useRef(new Map<string, number>())
   const shownAt = useRef(0)
+  const [celebration, setCelebration] = useState<Completion | null>(null)
   const card = queue[0]
   const word = card && WORDS_BY_ID.get(card.wordId)!
 
   useEffect(() => { shownAt.current = Date.now() }, [card])
 
+  /** The answer (or finished session) that completes today's goal gets a celebration. */
+  const celebrateIfComplete = useCallback(() => {
+    checkDayComplete().then((c) => {
+      if (!c) return
+      setCelebration(c)
+      syncNotifications() // no reminder needed today
+    }).catch(() => {})
+  }, [])
+
   // Finishing a session of an exercise counts it as done for today.
   const finished = !card && done > 0
-  useEffect(() => { if (finished && exercise) recordFinished(exercise) }, [finished, exercise])
+  useEffect(() => {
+    if (finished && exercise) recordFinished(exercise).then(celebrateIfComplete)
+  }, [finished, exercise, celebrateIfComplete])
 
   const more = async () => {
     if (!onMore) return
@@ -84,11 +99,13 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
       return [...rest.slice(0, at), updated, ...rest.slice(at)]
     })
     if (!again) setDone((d) => d + 1)
-  }, [card])
+    celebrateIfComplete()
+  }, [card, celebrateIfComplete])
 
   if (!card) {
     return (
       <section className="review-done">
+        {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
         <h2>All done</h2>
         <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to practice right now.'}</p>
         {(noMore || !done) && (
@@ -110,6 +127,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
 
   return (
     <section className="review">
+      {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
       <header className="review-head">
         <button className="ghost" onClick={onDone} aria-label="End session">✕</button>
         <span>{title}</span>

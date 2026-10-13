@@ -6,6 +6,8 @@
 // The build fills in self.__WB_MANIFEST with every file and its revision.
 
 import type { SwMessage } from './lib/sw-messages'
+import { db } from './lib/db'
+import { dailyReminder, weeklySummary, type NotificationText } from './lib/digest'
 
 declare const self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: { url: string; revision: string | null }[]
@@ -214,5 +216,51 @@ self.addEventListener('fetch', (event) => {
       // Fall through to the network rather than showing an error page.
     }
     return fetch(request)
+  })())
+})
+
+// --- Reminder notifications ---
+// The server (worker/index.ts) sends a bare "daily" or "weekly" signal; the
+// text comes from this device's own records. Every push must show a
+// notification (browsers cancel subscriptions that don't), so any error
+// falls back to a plain reminder.
+
+async function notificationText(type: string): Promise<NotificationText> {
+  const now = new Date()
+  try {
+    const days = await db.days.toArray()
+    if (type === 'weekly') {
+      const since = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 14)
+      return weeklySummary(await db.reviews.where('reviewedAt').aboveOrEqual(since).toArray(), days, now)
+    }
+    return dailyReminder(days, now)
+  } catch {
+    return { title: 'Time for today’s Mandarin', body: 'A few minutes of practice keeps your words fresh.' }
+  }
+}
+
+self.addEventListener('push', (event) => {
+  event.waitUntil((async () => {
+    let type = 'daily'
+    try { type = (event.data?.json() as { type?: string } | undefined)?.type ?? 'daily' } catch { /* not JSON */ }
+    const { title, body } = await notificationText(type)
+    await self.registration.showNotification(title, {
+      body,
+      icon: absolute('pwa-192.png'),
+      badge: absolute('favicon.png'),
+      tag: type,
+      lang: 'en',
+      data: { url: self.registration.scope },
+    })
+  })())
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    const open = windows.find((w) => w.url.startsWith(self.registration.scope))
+    if (open) await open.focus()
+    else await self.clients.openWindow(self.registration.scope)
   })())
 })

@@ -1,11 +1,24 @@
-// Cloudflare Workers deployment: serves the built PWA (app/dist/) as static assets.
-// Workers Builds runs `npm run build` (see package.json) and then `npx wrangler deploy`
-// from the repository root.
+// Cloudflare Workers deployment. Workers Builds runs `npm run build` (see
+// package.json) and then `npx wrangler deploy` from the repository root.
+// The built PWA (app/dist/) is served as static assets; only /api/* runs the
+// Worker (worker/index.ts), which handles opt-in reminder notifications.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tctrainer",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
   "assets": {
-    "directory": "./app/dist"
-  }
+    "directory": "./app/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // One SQLite-backed Durable Object stores the notification subscriptions
+  // (available on the free plan; created automatically on deploy).
+  "durable_objects": {
+    "bindings": [{ "name": "PUSH", "class_name": "PushStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PushStore"] }],
+  // Every 5 minutes: send reminders whose time has come.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": { "SITE_URL": "https://tctrainer.jaibock.workers.dev" }
 }

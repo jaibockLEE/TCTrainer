@@ -42,10 +42,30 @@ Other features:
   three times in a session doesn't come back in it.
   Each lesson page can drill all of its words in any exercise, as often as
   wanted.
-- **Daily goal and streak.** A bar at the top fills as the student does each
-  of the five exercises (an exercise counts after 10 answers or one finished
-  session). A day with at least one exercise done extends the streak, shown
-  with the last seven days. All of this stays on the device.
+- **Daily goal and streak.** A day is complete, and extends the streak, when
+  the student has (1) done the reviews that are due in the ticked lessons (or
+  50 of them, so a backlog after a break can't block a day), (2) done a
+  Speaking or Writing exercise (10 answers or a finished session), and (3)
+  given their daily number of answers, which they choose the first time
+  (20, 40 or 60; changeable in Settings). Reviewing words when they're due is
+  what makes spaced repetition work, and producing words builds stronger
+  memory than recognizing them. Days recorded before this rule keep the old
+  one (any exercise done), so no streak was lost (`src/lib/goal.ts`,
+  `src/lib/streak.ts`).
+- **Streak freezes.** Every 7 complete days in a row earn a freeze (one can be
+  saved). A missed day uses it and the streak carries on.
+- **Celebration.** Completing the day plays a full-screen celebration once:
+  confetti, the streak ticking up, and the day's answers, accuracy and time,
+  with a bigger version at milestones (7, 30, 100 days…). It's a still screen
+  for students who turn on reduced motion, nothing flashes, and Continue,
+  Enter or Escape closes it.
+- **Reminders (opt-in).** Off by default. The first time the app is opened
+  from the Home Screen it offers them once; they can be turned on or off and
+  the time changed in Settings → Reminders (default noon). A daily reminder
+  comes at that time only if the day isn't complete, and on Sundays a short
+  progress summary instead (days complete, answers, accuracy, new words, and
+  the biggest improvement since last week). On iPhone/iPad this needs iOS
+  16.4+ and the app added to the Home Screen.
 - **Ticked lessons only.** Every drill, Keep practicing and Practice weak
   words use only words from the lessons ticked on the home screen. Words from
   unticked lessons keep their schedule and come back when their lesson is
@@ -195,23 +215,39 @@ character for words it would otherwise misread (e.g. 和 as hàn).
 
 ## Deploying for free
 
-The app is a static site, so any static host works. Cloudflare doesn't
-charge for static files: requests to them are free and unlimited, so a whole
-school downloading every book costs nothing. Per-book downloads keep each
-phone's storage and data use down. Settings for both options
-below: root directory `app`, build command `npm run build`, output directory
-`dist`.
-
-- **Cloudflare Pages** (recommended): free with no usage restrictions that
-  matter here. Workers & Pages → Create → Pages → connect the GitHub
-  repository.
-- **Vercel Hobby**: works the same way (Add New → Project → import the
-  repository; it detects Vite). The free Hobby plan is for personal,
-  non-commercial use. Sharing with classmates fits that; if the school adopts
-  the app officially, Cloudflare Pages avoids the question.
+The app is deployed on Cloudflare Workers (free plan) by Workers Builds from
+the repository root: it runs `npm run build` (root `package.json`) and then
+`npx wrangler deploy` (root `wrangler.jsonc`). Static files are free and
+unlimited, so a whole school downloading every book costs nothing, and
+per-book downloads keep each phone's storage and data use down. The app also
+works on any static host (Cloudflare Pages, Vercel), but without reminders,
+which need the Worker.
 
 Students open the link and use **Share → Add to Home Screen** (iPhone) or
 **Install app** (Android/Chrome). Every push to the main branch redeploys.
+
+### Reminder server
+
+Notifications need a small server, which runs on the same free Cloudflare
+Worker (`../worker/`, configured in `../wrangler.jsonc`). Only `/api/*` runs
+code; everything else is static files. One SQLite-backed Durable Object keeps,
+for each device that turned reminders on: its push subscription, time zone,
+reminder time, the last day it completed its goal and when it last opened the
+app. No names, emails or study data: the server sends a bare "daily" or
+"weekly" signal, and the service worker writes the text from the device's own
+records. The VAPID keys are made by the server on first use and kept in the
+Durable Object, so there are no secrets to configure. A cron runs every 5
+minutes and sends at most 40 messages per run, at most one a day per device,
+within 3 hours after its reminder time, and nothing to devices unused for a
+week. That stays well inside the free plan (100,000 requests and 100,000
+storage writes a day, 5 cron schedules per account).
+
+```sh
+cd ..                # repository root
+npm test             # Worker tests: encryption checked against the reference library, schedule rules
+npm run typecheck
+npx wrangler dev --test-scheduled   # local Worker; GET /__scheduled runs the cron
+```
 
 ## Project layout
 
@@ -222,6 +258,12 @@ scripts/tone3.py            full dip-and-rise for word-final third tones (Praat)
 scripts/generate-audio.mjs  Azure TTS → public/audio/ (official, needs a key)
 src/lib/pinyin.ts           pinyin parsing, tones, pinyin → zhuyin
 src/lib/srs.ts              FSRS scheduling, new-card rules, weak words
+src/lib/goal.ts             what makes a day complete; today's progress
+src/lib/streak.ts           streaks and streak freezes
+src/lib/notifications.ts    opt-in reminders: permission, subscribe, check in with the server
+src/lib/digest.ts           reminder and weekly summary text, written on the device
+src/components/Celebration.tsx  full-screen day-complete celebration
+../worker/                  reminder server (Cloudflare Worker + Durable Object, Web Push)
 src/lib/db.ts               IndexedDB (Dexie): cards + append-only review log
 src/sw.ts                   service worker: offline app, saved books, download progress, updates on request
 src/lib/books.ts            per-book offline downloads (save, remove, refresh changed files)

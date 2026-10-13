@@ -1,0 +1,128 @@
+// The daily goal: what makes a study day complete, so it counts toward the
+// streak. A day is complete when all three are true:
+//  1. Reviews: every review due in the ticked lessons is done (or at least
+//     REVIEW_CAP reviews today, so a backlog after a break can't block a day).
+//     Spaced repetition only keeps words if they're reviewed when due.
+//  2. Recall: a Speaking or Writing exercise is done (GOAL_ANSWERS answers or
+//     a finished session). Producing a word builds stronger memory than
+//     recognizing it.
+//  3. Answers: at least the student's chosen number of answers today.
+import { State } from 'ts-fsrs'
+import { db, today, type DayRecord, type Skill } from './db'
+import { EXERCISES, type Exercise } from './exercises'
+import { emptyDay, exerciseProgress } from './progress'
+import { getSettings } from './settings'
+import { dueCards } from './srs'
+import { addDays, dayCounts, DAY_RULE, streaks, type Streak } from './streak'
+
+export const REVIEW_CAP = 50
+export const DAILY_GOALS = [20, 40, 60] as const
+/** Used until the student picks a goal. */
+export const DEFAULT_GOAL = 20
+const ALL_SKILLS: Skill[] = ['recognition', 'recall', 'listening', 'pinyin', 'meaning', 'speaking', 'writing']
+
+export interface GoalStatus {
+  /** Reviews still due, and reviews answered today. */
+  reviews: { left: number; done: number; ok: boolean }
+  /** The further along of Speaking and Writing, 0–1. */
+  recall: { progress: number; ok: boolean }
+  answers: { count: number; goal: number; ok: boolean }
+  complete: boolean
+}
+
+export function goalStatus(day: DayRecord | undefined, dueReviews: number, reviewsDone: number, goal: number): GoalStatus {
+  const reviews = { left: dueReviews, done: reviewsDone, ok: dueReviews === 0 || reviewsDone >= REVIEW_CAP }
+  const progress = Math.max(exerciseProgress(day, 'speaking'), exerciseProgress(day, 'writing'))
+  const recall = { progress, ok: progress >= 1 }
+  const count = day ? Object.values(day.answers).reduce((a, b) => a + b, 0) : 0
+  const answers = { count, goal, ok: count >= goal }
+  return { reviews, recall, answers, complete: reviews.ok && recall.ok && answers.ok }
+}
+
+const startOfDay = (now: Date) => new Date(now.getFullYear(), now.getMonth(), now.getDate())
+
+/** Today's record and how far along the goal is. */
+async function todayStatus(now: Date): Promise<{ day: DayRecord; status: GoalStatus }> {
+  const date = today(now)
+  const day = (await db.days.get(date)) ?? emptyDay(date)
+  const due = (await dueCards(ALL_SKILLS, now)).filter((c) => c.state !== State.New).length
+  const answered = await db.reviews.where('reviewedAt').between(startOfDay(now), now, true, true).toArray()
+  const reviewsDone = answered.filter((r) => r.stateBefore !== State.New).length
+  const goal = getSettings().dailyGoal ?? DEFAULT_GOAL
+  return { day, status: goalStatus(day, due, reviewsDone, goal) }
+}
+
+export interface DayStats {
+  answers: number
+  /** Share of today's answers that were right, 0–1. */
+  accuracy: number
+  minutes: number
+}
+
+async function dayStats(now: Date): Promise<DayStats> {
+  const answered = await db.reviews.where('reviewedAt').between(startOfDay(now), now, true, true).toArray()
+  const right = answered.filter((r) => r.rating !== 1).length
+  // An answer left open for long (the student walked away) counts as a minute at most.
+  const ms = answered.reduce((t, r) => t + Math.min(r.durationMs, 60_000), 0)
+  return { answers: answered.length, accuracy: answered.length ? right / answered.length : 0, minutes: Math.max(1, Math.round(ms / 60_000)) }
+}
+
+export interface Completion {
+  stats: DayStats
+  streak: Streak
+  /** This completion earned a streak freeze. */
+  earnedFreeze: boolean
+}
+
+/**
+ * Marks today complete once the goal is met. Returns what to celebrate the
+ * first time it happens, otherwise null.
+ */
+export async function checkDayComplete(now = new Date()): Promise<Completion | null> {
+  // Already complete: skip the heavier queries (this runs after every answer).
+  const existing = await db.days.get(today(now))
+  if (existing?.rule === DAY_RULE && existing.complete) return null
+  const { day, status } = await todayStatus(now)
+  if (!status.complete || (day.rule === DAY_RULE && day.complete)) return null
+  const before = await streakNow(now)
+  await db.days.put({ ...day, rule: DAY_RULE, complete: true })
+  const streak = await streakNow(now)
+  return { stats: await dayStats(now), streak, earnedFreeze: streak.freezes > before.freezes }
+}
+
+async function countedDays(): Promise<Set<string>> {
+  return new Set((await db.days.toArray()).filter(dayCounts).map((d) => d.date))
+}
+
+async function streakNow(now: Date): Promise<Streak> {
+  return streaks(await countedDays(), today(now))
+}
+
+export interface DailyProgress extends Streak {
+  today: DayRecord
+  status: GoalStatus
+  /** Whether the student has picked a daily goal yet. */
+  goalChosen: boolean
+  /** Exercises done today (GOAL_ANSWERS answers or a finished session). */
+  done: Exercise[]
+  /** The last seven days, oldest first. */
+  week: { date: string; counted: boolean; frozen: boolean }[]
+}
+
+export async function dailyProgress(now = new Date()): Promise<DailyProgress> {
+  const date = today(now)
+  const { day, status } = await todayStatus(now)
+  const counted = await countedDays()
+  const streak = streaks(counted, date)
+  return {
+    ...streak,
+    today: day,
+    status,
+    goalChosen: getSettings().dailyGoal != null,
+    done: EXERCISES.filter((e) => exerciseProgress(day, e.id) >= 1).map((e) => e.id),
+    week: Array.from({ length: 7 }, (_, i) => {
+      const d = addDays(date, i - 6)
+      return { date: d, counted: counted.has(d), frozen: streak.frozen.has(d) }
+    }),
+  }
+}

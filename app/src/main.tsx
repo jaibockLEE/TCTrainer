@@ -13,3 +13,6 @@ createRoot(document.getElementById('root')!).render(
 
 startPwa()
 startBooks()
+
+// Ask the browser not to evict our data (matters most on iOS).
+navigator.storage?.persist?.().catch(() => {})

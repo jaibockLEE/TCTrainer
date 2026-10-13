@@ -4,9 +4,15 @@
   "description": "Builds and deploys the app in app/ (used by Cloudflare Workers Builds from the repository root).",
   "scripts": {
     "build": "npm ci --prefix app && npm run build --prefix app",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "vitest run --dir worker",
+    "typecheck": "tsc -p worker"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261013.1",
+    "http_ece": "^1.2.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.4",
     "wrangler": "^4.147.0"
   }
 }

@@ -31,6 +31,10 @@ export interface DayRecord {
   answers: Record<string, number>
   /** Exercises with at least one session finished. */
   finished: string[]
+  /** The day-complete rule this record follows (absent: the original rule). */
+  rule?: number
+  /** Whether today's study was completed (rule 2 on). */
+  complete?: boolean
 }
 
 export const db = new Dexie('tctrainer') as Dexie & {
@@ -70,6 +74,3 @@ export function today(d = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
-
-// Ask the browser not to evict our data (matters most on iOS).
-navigator.storage?.persist?.().catch(() => {})
