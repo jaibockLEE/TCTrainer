@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
-import { Rating, type Grade } from 'ts-fsrs'
+import { useCallback, useEffect, type ReactNode } from 'react'
+import type { Grade } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
 import type { StudyCard } from '../../lib/db'
-import { previewIntervals } from '../../lib/srs'
+import { describeInterval } from '../../lib/grading'
+import { nextReviewIn } from '../../lib/srs'
 import type { Word } from '../../lib/vocab'
 import { Reading } from '../Reading'
 
@@ -12,54 +13,77 @@ export interface ExerciseProps {
   onGrade: (grade: Grade) => void
 }
 
-const GRADES: { grade: Grade; label: string; key: string }[] = [
-  { grade: Rating.Again, label: 'Again', key: '1' },
-  { grade: Rating.Hard, label: 'Hard', key: '2' },
-  { grade: Rating.Good, label: 'Good', key: '3' },
-  { grade: Rating.Easy, label: 'Easy', key: '4' },
-]
+/** When the word comes back, in words, for the grade the app gave. */
+export function NextReview({ card, grade }: { card: StudyCard; grade: Grade }) {
+  return <p className="next-review">Comes back in {describeInterval(nextReviewIn(card, grade))}</p>
+}
 
-/** Again / Hard / Good / Easy, each with when the card will come back. Keys 1–4. */
-export function GradeButtons({ card, onGrade, suggested }: { card: StudyCard; onGrade: (g: Grade) => void; suggested?: Grade }) {
-  const intervals = previewIntervals(card)
+/**
+ * The app's grade is final: one Next button (Enter / Space) moves on and
+ * says when the word comes back. While `grade` is unknown (still checking),
+ * the button waits.
+ */
+export function NextButton({ card, grade, onGrade, pendingLabel = 'Checking…', children }: {
+  card: StudyCard
+  grade: Grade | undefined
+  onGrade: (g: Grade) => void
+  pendingLabel?: string
+  /** Shown between the review note and the button (e.g. a correction link). */
+  children?: ReactNode
+}) {
+  const next = useCallback(() => { if (grade !== undefined) onGrade(grade) }, [grade, onGrade])
+  return (
+    <div className="next-area">
+      {grade !== undefined && <NextReview card={card} grade={grade} />}
+      {children}
+      <ContinueButton onClick={next} label={grade === undefined ? pendingLabel : 'Next →'} disabled={grade === undefined} />
+    </div>
+  )
+}
 
+/**
+ * A yes/no answer for when only the student can know (flashcards, or when
+ * nothing could be measured). Keys 1 and 2. Either button moves on.
+ */
+export function AnswerButtons({ question, no, yes, onAnswer }: {
+  question: string
+  no: string
+  yes: string
+  onAnswer: (yes: boolean) => void
+}) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const g = GRADES.find((x) => x.key === e.key)
-      if (g) onGrade(g.grade)
+      if (e.key === '1') onAnswer(false)
+      else if (e.key === '2') onAnswer(true)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onGrade])
-
+  }, [onAnswer])
   return (
-    <div className="grades">
-      {GRADES.map((g) => (
-        <button
-          key={g.grade}
-          className={`grade grade-${g.label.toLowerCase()}${suggested === g.grade ? ' suggested' : ''}`}
-          onClick={() => onGrade(g.grade)}
-        >
-          <span>{g.label}</span>
-          <small>{intervals[g.grade]}</small>
-        </button>
-      ))}
+    <div className="answer-area" role="group" aria-label={question}>
+      <p className="answer-question">{question}</p>
+      <div className="answers">
+        <button className="answer answer-no" onClick={() => onAnswer(false)}><span aria-hidden="true">✗</span> {no}</button>
+        <button className="answer answer-yes" onClick={() => onAnswer(true)}><span aria-hidden="true">✓</span> {yes}</button>
+      </div>
     </div>
   )
 }
 
 /** A single wide button that also responds to Enter / Space. */
-export function ContinueButton({ onClick, label = 'Continue' }: { onClick: () => void; label?: string }) {
+export function ContinueButton({ onClick, label = 'Continue', disabled = false }: { onClick: () => void; label?: string; disabled?: boolean }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() }
+      // Leave Enter / Space to a focused button (e.g. "Try again") or link.
+      if (e.target instanceof HTMLButtonElement && !e.target.classList.contains('show')) return
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!disabled) onClick() }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClick])
+  }, [onClick, disabled])
   return (
-    <div className="grades">
-      <button className="primary show" onClick={onClick}>{label}</button>
+    <div className="continue">
+      <button className="primary show" onClick={onClick} disabled={disabled}>{label}</button>
     </div>
   )
 }

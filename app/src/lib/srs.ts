@@ -226,6 +226,11 @@ export function previewIntervals(card: StudyCard, now = new Date()): Record<Grad
   return out
 }
 
+/** How long until a card comes back if it's graded `grade` now (ms). */
+export function nextReviewIn(card: StudyCard, grade: Grade, now = new Date()): number {
+  return +scheduler.next(card, now, grade).card.due - +now
+}
+
 export function formatInterval(ms: number): string {
   const min = Math.max(1, Math.round(ms / 60000))
   if (min < 60) return `${min}m`

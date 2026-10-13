@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { playWord } from '../../lib/audio'
+import { gradeFlashcard } from '../../lib/grading'
 import { useSettings } from '../../lib/settings'
-import { ContinueButton, GradeButtons, WordAnswer, type ExerciseProps } from './common'
+import { AnswerButtons, ContinueButton, WordAnswer, type ExerciseProps } from './common'
 
 const PROMPTS: Record<string, string> = {
   recognition: 'What does this mean, and how is it pronounced?',
@@ -9,10 +10,16 @@ const PROMPTS: Record<string, string> = {
   listening: 'What did you hear?',
 }
 
-/** Self-graded flip card for the recognition, recall and listening skills. */
+/**
+ * Flip card for the recognition, recall and listening skills. The student
+ * says whether they knew it; the app grades it, counting a long think before
+ * flipping as shaky.
+ */
 export function Flashcard({ card, word, onGrade }: ExerciseProps) {
   const { autoplay } = useSettings()
   const [revealed, setRevealed] = useState(false)
+  const [shownAt] = useState(() => Date.now())
+  const [thinkMs, setThinkMs] = useState(0)
 
   useEffect(() => {
     if (card.skill === 'listening') playWord(word)
@@ -21,8 +28,11 @@ export function Flashcard({ card, word, onGrade }: ExerciseProps) {
   const reveal = useCallback(() => {
     if (revealed) return
     setRevealed(true)
+    setThinkMs(Date.now() - shownAt)
     if (autoplay && card.skill !== 'listening') playWord(word)
-  }, [revealed, autoplay, card.skill, word])
+  }, [revealed, autoplay, card.skill, word, shownAt])
+
+  const answer = useCallback((knew: boolean) => onGrade(gradeFlashcard(knew, thinkMs)), [onGrade, thinkMs])
 
   return (
     <>
@@ -37,7 +47,9 @@ export function Flashcard({ card, word, onGrade }: ExerciseProps) {
         </div>
         {revealed ? <WordAnswer word={word} showHanzi={card.skill !== 'recognition'} /> : <p className="tap-hint">Tap to show the answer</p>}
       </div>
-      {revealed ? <GradeButtons card={card} onGrade={onGrade} /> : <ContinueButton onClick={reveal} label="Show answer" />}
+      {revealed
+        ? <AnswerButtons question="Did you know it?" no="Not yet" yes="Knew it" onAnswer={answer} />
+        : <ContinueButton onClick={reveal} label="Show answer" />}
     </>
   )
 }

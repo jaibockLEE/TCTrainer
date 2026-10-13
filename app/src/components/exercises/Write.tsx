@@ -1,10 +1,11 @@
 import HanziWriter, { type CharacterJson } from 'hanzi-writer'
 import { useEffect, useRef, useState } from 'react'
-import { Rating, State, type Grade } from 'ts-fsrs'
+import { Rating, State } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
+import { gradeWriting } from '../../lib/grading'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
-import { GradeButtons, WordAnswer, type ExerciseProps } from './common'
+import { AnswerButtons, NextButton, WordAnswer, type ExerciseProps } from './common'
 
 const strokeCache = new Map<string, Promise<CharacterJson>>()
 
@@ -93,12 +94,8 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
     })
   }
 
-  // Tracing is for learning, so it's graded gently; from memory it's stricter.
   const graded = chars.length - skipped.length
-  const perChar = mistakes / Math.max(1, graded)
-  const suggested: Grade | undefined = graded === 0 ? undefined : helped ? Rating.Again
-    : tracing ? (perChar <= 2 ? Rating.Good : Rating.Hard)
-      : perChar === 0 ? Rating.Good : perChar <= 1 ? Rating.Hard : Rating.Again
+  const grade = gradeWriting({ checked: graded, mistakes, usedDemo: helped, tracing })
 
   return (
     <>
@@ -128,7 +125,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
         {done && (
           <>
             {graded > 0 && (
-              <p className={`verdict ${suggested === Rating.Again ? 'wrong' : 'right'}`}>
+              <p className={`verdict ${grade === Rating.Again ? 'wrong' : 'right'}`}>
                 {helped ? 'You used the stroke demo. This word will come back soon.'
                   : mistakes === 0 ? 'Perfect strokes!'
                     : `${mistakes} stroke mistake${mistakes === 1 ? '' : 's'}.`}
@@ -137,7 +134,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
             {skipped.length > 0 && (
               <p className="note">
                 {navigator.onLine
-                  ? <>No stroke-order data for <span lang="zh-TW">{skipped.join(' ')}</span>, so {skipped.length === 1 ? "it wasn't" : "they weren't"} checked. Rate yourself.</>
+                  ? <>No stroke-order data for <span lang="zh-TW">{skipped.join(' ')}</span>, so {skipped.length === 1 ? "it wasn't" : "they weren't"} checked.</>
                   : <>Stroke data for <span lang="zh-TW">{skipped.join(' ')}</span> isn't saved on this device. Save this book for offline use in Settings.</>}
               </p>
             )}
@@ -145,7 +142,10 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
           </>
         )}
       </div>
-      {done && <GradeButtons card={card} onGrade={onGrade} suggested={suggested} />}
+      {done && (grade !== undefined
+        ? <NextButton card={card} grade={grade} onGrade={onGrade} />
+        // No character could be checked: only the student knows.
+        : <AnswerButtons question="Did you write it correctly?" no="Not quite" yes="Yes" onAnswer={(yes) => onGrade(yes ? Rating.Good : Rating.Again)} />)}
     </>
   )
 }

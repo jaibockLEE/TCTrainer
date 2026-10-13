@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Rating } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
 import { displayPinyin, meaningOptions, pinyinOptions } from '../../lib/distractors'
+import { gradeChoice } from '../../lib/grading'
 import { Reading } from '../Reading'
-import { ContinueButton, WordAnswer, type ExerciseProps } from './common'
+import { NextButton, WordAnswer, type ExerciseProps } from './common'
 
 /** Multiple choice: characters → pinyin, or characters → English meaning. */
 export function Choice({ card, word, onGrade }: ExerciseProps) {
@@ -12,14 +12,15 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
   const answer = kind === 'pinyin' ? displayPinyin(word) : word.english
   const [picked, setPicked] = useState<string | null>(null)
   const correct = picked === answer
+  const [shownAt] = useState(() => Date.now())
+  const [answerMs, setAnswerMs] = useState(0)
 
   const pick = useCallback((option: string) => {
     if (picked !== null) return
     setPicked(option)
+    setAnswerMs(Date.now() - shownAt)
     playWord(word)
-  }, [picked, word])
-
-  const next = useCallback(() => onGrade(correct ? Rating.Good : Rating.Again), [correct, onGrade])
+  }, [picked, word, shownAt])
 
   useEffect(() => {
     if (picked !== null) return
@@ -56,7 +57,7 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
           </>
         )}
       </div>
-      {picked !== null && <ContinueButton onClick={next} />}
+      {picked !== null && <NextButton card={card} grade={gradeChoice(correct, answerMs)} onGrade={onGrade} />}
     </>
   )
 }

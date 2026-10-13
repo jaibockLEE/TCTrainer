@@ -200,17 +200,28 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .english { font-size: 1.1rem; }
 .english.big { font-size: 1.6rem; }
 .tap-hint { color: var(--muted); margin-top: auto; font-size: 0.85rem; }
-.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px 0; }
-.grades .show { grid-column: 1 / -1; padding: 16px; }
-.grade {
-  display: flex; flex-direction: column; align-items: center;
-  padding: 10px 4px; border-radius: 10px; border: 2px solid; background: var(--surface); font-weight: 600;
+/* The way forward is always on screen, however long the card is. */
+.review > .continue, .review > .next-area, .review > .answer-area {
+  position: sticky; bottom: 0; z-index: 5;
+  background: var(--bg); padding-bottom: calc(12px + env(safe-area-inset-bottom));
 }
-.grade small { font-weight: 400; color: var(--muted); }
-.grade-again { border-color: var(--again); color: var(--again); }
-.grade-hard { border-color: var(--hard); color: var(--hard); }
-.grade-good { border-color: var(--good); color: var(--good); }
-.grade-easy { border-color: var(--easy); color: var(--easy); }
+.continue { padding: 12px 0; }
+.continue .show { width: 100%; padding: 16px; font-size: 1.05rem; }
+.continue .show:disabled { opacity: 0.6; cursor: progress; }
+.next-area { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 4px; }
+.next-area .continue { align-self: stretch; }
+.next-review { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+.correction { font-size: 0.9rem; }
+.correction-note { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.answer-area { padding: 12px 0; }
+.answer-question { text-align: center; font-weight: 600; margin: 0 0 8px; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.answer {
+  padding: 16px 8px; border-radius: 12px; border: 2px solid; background: var(--surface);
+  font-weight: 700; font-size: 1.05rem;
+}
+.answer-no { border-color: var(--again); color: var(--again); }
+.answer-yes { border-color: var(--good); color: var(--good); }
 .review-done { text-align: center; padding-top: 20vh; }
 
 /* Settings */
@@ -292,7 +303,6 @@ legend { font-weight: 600; padding: 0 0 8px; }
 .compare { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .recognize { display: flex; flex-direction: column; align-items: center; }
 .note.small { font-size: 0.75rem; margin: 0; }
-.grade.suggested { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 35%, transparent); }
 
 /* Writing */
 .write-prompt { display: flex; flex-direction: column; align-items: center; gap: 6px; }
