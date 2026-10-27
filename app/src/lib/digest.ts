@@ -16,8 +16,15 @@ export function dailyReminder(days: DayRecord[], now: Date): NotificationText {
   const counted = new Set(days.filter(dayCounts).map((d) => d.date))
   const { streak, freezes } = streaks(counted, date)
   if (counted.has(date)) {
-    // The goal was finished offline, so the server didn't know yet.
-    return { title: 'Goal done ✓', body: `Your ${streak}-day streak is safe. See you tomorrow!` }
+    // The goal is done: nothing to nudge, so cheer instead.
+    return {
+      title: pick([`Goal done ✓ ${plural(streak, 'day')} strong 🔥`, 'Nice work today ✓', 'You showed up today ✓'], date),
+      body: pick([
+        `Your ${streak}-day streak is safe. See you tomorrow!`,
+        'Today’s goal is done, and your words are stickier for it. Rest up!',
+        'Every session adds up. Enjoy the rest of your day!',
+      ], date),
+    }
   }
   if (streak > 0) {
     return {

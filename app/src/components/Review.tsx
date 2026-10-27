@@ -2,12 +2,13 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Rating, type Grade } from 'ts-fsrs'
 import type { Skill, StudyCard } from '../lib/db'
 import type { Exercise } from '../lib/exercises'
-import { checkDayComplete, type Completion } from '../lib/goal'
+import { checkDayComplete, dailyProgress, type Completion, type DailyProgress } from '../lib/goal'
 import { syncNotifications } from '../lib/notifications'
 import { recordFinished } from '../lib/progress'
 import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession } from '../lib/srs'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { Celebration } from './Celebration'
+import { GoalRecap } from './DailyGoal'
 import { Choice } from './exercises/Choice'
 import type { ExerciseProps } from './exercises/common'
 import { Flashcard } from './exercises/Flashcard'
@@ -54,6 +55,8 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   const correct = useRef(new Map<string, number>())
   const shownAt = useRef(0)
   const [celebration, setCelebration] = useState<Completion | null>(null)
+  /** Today's goal after the set, shown on the "All done" screen. */
+  const [recap, setRecap] = useState<DailyProgress | null>(null)
   const card = queue[0]
   const word = card && WORDS_BY_ID.get(card.wordId)!
 
@@ -61,22 +64,31 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
 
   /** The answer (or finished session) that completes today's goal gets a celebration. */
   const celebrateIfComplete = useCallback(() => {
-    checkDayComplete().then((c) => {
+    return checkDayComplete().then((c) => {
       if (!c) return
       setCelebration(c)
-      syncNotifications() // no reminder needed today
+      syncNotifications() // keep the server's record of today up to date
     }).catch(() => {})
   }, [])
 
   // Finishing a session of an exercise counts it as done for today.
   const finished = !card && done > 0
   useEffect(() => {
-    if (finished && exercise) recordFinished(exercise).then(celebrateIfComplete)
+    if (!finished) return
+    let canceled = false
+    ;(async () => {
+      if (exercise) await recordFinished(exercise)
+      await celebrateIfComplete()
+      const progress = await dailyProgress()
+      if (!canceled) setRecap(progress)
+    })().catch(() => {})
+    return () => { canceled = true }
   }, [finished, exercise, celebrateIfComplete])
 
   const more = async () => {
     if (!onMore) return
     setLoadingMore(true)
+    setRecap(null)
     const next = await onMore()
     setLoadingMore(false)
     if (next.length) setQueue(next)
@@ -108,6 +120,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
         {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
         <h2>All done</h2>
         <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to practice right now.'}</p>
+        {recap && !celebration && <GoalRecap progress={recap} />}
         {(noMore || !done) && (
           <p className="note">Tick a lesson on the home screen to choose words to practice.</p>
         )}

@@ -39,6 +39,22 @@ export function goalStatus(day: DayRecord | undefined, dueReviews: number, revie
   return { reviews, recall, answers, complete: reviews.ok && recall.ok && answers.ok }
 }
 
+/** How far along each part of the goal is, 0–1 (can pass 1), for the progress bars. */
+export function goalFractions(status: GoalStatus) {
+  const { reviews, recall, answers } = status
+  return {
+    reviews: reviews.left + reviews.done ? Math.max(reviews.done / (reviews.done + reviews.left), reviews.done / REVIEW_CAP) : 1,
+    recall: recall.progress,
+    answers: answers.count / answers.goal,
+  }
+}
+
+/** The whole goal as one number, 0–1: the average of its three parts, full only when the day is complete. */
+export function overallFraction(status: GoalStatus): number {
+  const parts = Object.values(goalFractions(status)).map((v) => Math.min(1, v))
+  return status.complete ? 1 : Math.min(0.99, parts.reduce((a, c) => a + c, 0) / parts.length)
+}
+
 const startOfDay = (now: Date) => new Date(now.getFullYear(), now.getMonth(), now.getDate())
 
 /** Today's record and how far along the goal is. */

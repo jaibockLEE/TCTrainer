@@ -113,7 +113,8 @@ export class PushStore extends DurableObject<Env> {
       try {
         const status = await sendPush({ endpoint: row.endpoint, p256dh: row.p256dh, auth: row.auth }, payload, keys, this.env.SITE_URL, {
           ttl: kind === 'daily' ? 6 * 3600 : 24 * 3600,
-          topic: kind,
+          // Apple requires a base64url topic: the old 'daily' (5 characters) was rejected with BadWebPushTopic.
+          topic: kind === 'daily' ? 'daily-goal' : 'weekly',
         })
         if (status === 404 || status === 410) {
           // The browser dropped this subscription (notifications turned off, app removed).

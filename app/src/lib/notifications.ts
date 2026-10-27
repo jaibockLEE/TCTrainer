@@ -1,5 +1,6 @@
-// Opt-in reminder notifications: a daily reminder at the student's chosen
-// time if today's goal isn't done, and a weekly progress summary on Sundays.
+// Opt-in notifications: a daily one at the student's chosen time (a reminder
+// if today's goal isn't done, a well-done if it is), and a weekly progress
+// summary on Sundays.
 // The server (worker/index.ts) only stores this device's push subscription,
 // time zone, reminder time and the last date the goal was done; it sends a
 // bare "daily" or "weekly" signal and the service worker writes the text
@@ -43,7 +44,7 @@ async function post(path: string, body: unknown): Promise<Response> {
   return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 }
 
-/** Today's date if today's goal is done, for the server to skip the reminder. */
+/** Today's date if today's goal is done (the server keeps it with the subscription). */
 async function doneDate(): Promise<string | null> {
   const day = await db.days.get(today())
   return day?.rule === DAY_RULE && day.complete ? day.date : null

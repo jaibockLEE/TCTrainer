@@ -60,10 +60,13 @@ describe('notification schedule', () => {
     expect(localTime('Asia/Taipei', wed(12, 30))).toEqual({ date: '2026-10-15', minutes: 30, weekday: 4 })
   })
 
-  it('sends the daily reminder at the reminder time if today isn\'t done', () => {
+  it('sends the daily notification at the reminder time', () => {
     expect(dueNotification(base, wed(11, 55))).toBeNull()
     expect(dueNotification(base, wed(12, 0))).toEqual({ kind: 'daily', date: '2026-10-14' })
-    expect(dueNotification({ ...base, doneDate: '2026-10-14' }, wed(12, 0))).toBeNull()
+  })
+
+  it('still sends it when today\'s goal is done (the device writes a well-done message)', () => {
+    expect(dueNotification({ ...base, doneDate: '2026-10-14' }, wed(12, 0))).toEqual({ kind: 'daily', date: '2026-10-14' })
   })
 
   it('sends at most one a day', () => {

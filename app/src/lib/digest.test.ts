@@ -25,8 +25,10 @@ describe('daily reminder text', () => {
   it('invites a start when there is no streak', () => {
     expect(dailyReminder([], now).body).toBe('Finish today’s goal to start a streak.')
   })
-  it("says the goal is done if it was finished before the server heard", () => {
-    expect(dailyReminder([done('2026-10-17'), done('2026-10-18')], now)).toEqual({ title: 'Goal done ✓', body: 'Your 2-day streak is safe. See you tomorrow!' })
+  it('congratulates instead of nudging when the goal is done', () => {
+    const text = dailyReminder([done('2026-10-17'), done('2026-10-18')], now)
+    expect(text.title).toContain('✓')
+    expect(`${text.title} ${text.body}`).not.toMatch(/finish|needs you|waiting|slip/i)
   })
 })
 

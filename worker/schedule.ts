@@ -1,7 +1,9 @@
 // When each student gets a notification. At most one a day, in the student's
 // own time zone, at their reminder time:
 //  - Sunday: the weekly progress summary (sent whether or not today is done).
-//  - Other days: the daily reminder, only if today's goal isn't done yet.
+//  - Other days: the daily notification, whether or not today's goal is done.
+//    The message is written on the device from its own records: a nudge if the
+//    goal isn't done, a well-done if it is (see app/src/lib/digest.ts).
 // A notification is only sent within WINDOW_MINUTES after the reminder time,
 // so turning reminders on (or changing the time) later in the day doesn't
 // send one straight away, and a delay can't send one hours late.
@@ -57,6 +59,5 @@ export function dueNotification(sub: SubState, now: number): { kind: 'daily' | '
   const sinceReminder = local.minutes - sub.remindMin
   if (sinceReminder < 0 || sinceReminder >= WINDOW_MINUTES) return null
   if (local.weekday === 0) return { kind: 'weekly', date: local.date }
-  if (sub.doneDate === local.date) return null
   return { kind: 'daily', date: local.date }
 }

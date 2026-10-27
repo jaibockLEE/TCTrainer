@@ -52,8 +52,8 @@ export function NotificationSettings() {
           </label>
           {message && <p className="note" role="alert">{message}</p>}
           <p className="note small">
-            The daily reminder comes only if you haven’t finished your daily goal. On Sundays you get a short
-            progress summary instead. To send them, the app’s server keeps this device’s notification address,
+            The daily notification is a reminder if you haven’t finished your daily goal, or a short well-done
+            if you have. On Sundays you get a short progress summary instead. To send them, the app’s server keeps this device’s notification address,
             time zone, reminder time and the last day you finished your goal, and nothing about you or what you
             study. The message itself is written on your device.
           </p>

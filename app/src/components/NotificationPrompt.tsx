@@ -39,8 +39,8 @@ export function NotificationPrompt() {
         ) : (
           <>
             <p id="notify-text">
-              One reminder a day at {formatTime(reminderTime)}, only if you haven't finished your daily goal,
-              and a short progress summary on Sundays. You can change the time or turn them off in Settings.
+              One notification a day at {formatTime(reminderTime)}: a reminder if you haven't finished your daily goal,
+              or a well-done if you have, and a short progress summary on Sundays. You can change the time or turn them off in Settings.
             </p>
             <button ref={yes} className="primary wide" onClick={turnOn} disabled={busy}>{busy ? 'Turning on…' : 'Turn on reminders'}</button>
             <button className="secondary wide" onClick={() => updateSettings({ notifyAsked: true })} disabled={busy}>Not now</button>

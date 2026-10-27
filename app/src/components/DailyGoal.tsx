@@ -1,21 +1,77 @@
-import { DAILY_GOALS, REVIEW_CAP, type DailyProgress } from '../lib/goal'
+import { useState } from 'react'
+import { wasFull } from '../lib/barMemory'
+import { today } from '../lib/db'
+import { DAILY_GOALS, goalFractions, overallFraction, type DailyProgress, type GoalStatus } from '../lib/goal'
 import { GOAL_ANSWERS } from '../lib/progress'
 import { updateSettings } from '../lib/settings'
 import { FREEZE_EVERY, MAX_FREEZES } from '../lib/streak'
+import { AnimatedBar } from './AnimatedBar'
 
 const WEEKDAY = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 const GOAL_NAMES: Record<number, string> = { 20: 'Casual', 40: 'Regular', 60: 'Serious' }
 
-function Step({ done, label, detail, progress, doneText = 'Done' }: { done: boolean; label: string; detail: string; progress: number; doneText?: string }) {
+function Step({ id, done, label, detail, progress, doneText = 'Done' }: { id: string; done: boolean; label: string; detail: string; progress: number; doneText?: string }) {
+  // A step that finishes since its bar was last shown gets a pop when the bar fills.
+  const [justDone] = useState(() => done && !wasFull(id))
   return (
-    <li className={`goal-step${done ? ' done' : ''}`}>
+    <li className={`goal-step${done ? ' done' : ''}${justDone ? ' just-done' : ''}`}>
       <span className="goal-check" aria-hidden="true">{done ? '✓' : ''}</span>
       <span className="goal-step-text">
         <span className="goal-step-label">{label}</span>
         <span className="goal-step-detail">{done ? doneText : detail}</span>
-        <span className="goal-step-bar" aria-hidden="true"><span style={{ width: `${Math.round(Math.min(1, progress) * 100)}%` }} /></span>
+        <AnimatedBar id={id} value={done ? 1 : progress} />
       </span>
     </li>
+  )
+}
+
+/** The three parts of today's goal, with bars that fill up as they're shown. */
+export function GoalSteps({ status }: { status: GoalStatus }) {
+  const { reviews, recall, answers } = status
+  const fraction = goalFractions(status)
+  const date = today()
+  const s = (n: number) => (n === 1 ? '' : 's')
+  return (
+    <ul className="goal-steps" aria-label="Today's goal">
+      <Step
+        id={`${date}:reviews`}
+        done={reviews.ok}
+        label="Review due words"
+        doneText={reviews.done ? `Done (${reviews.done} reviewed)` : 'Nothing due today'}
+        detail={`${reviews.left} review${s(reviews.left)} due${reviews.done ? ` (${reviews.done} done)` : ''}`}
+        progress={fraction.reviews}
+      />
+      <Step
+        id={`${date}:recall`}
+        done={recall.ok}
+        label="Speak or write"
+        detail={`${Math.round(recall.progress * GOAL_ANSWERS)} of ${GOAL_ANSWERS} answers in Speaking or Writing`}
+        progress={fraction.recall}
+      />
+      <Step
+        id={`${date}:answers`}
+        done={answers.ok}
+        label={`${answers.goal} answers`}
+        detail={`${answers.count} of ${answers.goal} answers today`}
+        progress={fraction.answers}
+      />
+    </ul>
+  )
+}
+
+/** After a set of cards: today's goal, with the bars filling up to show what the set added. */
+export function GoalRecap({ progress }: { progress: DailyProgress }) {
+  const { status } = progress
+  const left = [status.reviews.ok, status.recall.ok, status.answers.ok].filter((ok) => !ok).length
+  return (
+    <div className={`panel goal-recap${status.complete ? ' complete' : ''}`}>
+      <h3>Today's goal</h3>
+      <AnimatedBar id={`${today()}:overall`} value={overallFraction(status)} className="overall" />
+      <GoalSteps status={status} />
+      <p className="goal-message" role="status">
+        {status.complete ? 'Day complete! Your streak is safe.' : `${left} part${left === 1 ? '' : 's'} of today's goal left. You're getting there!`}
+      </p>
+    </div>
   )
 }
 
@@ -68,27 +124,8 @@ export function DailyGoal({ progress }: { progress: DailyProgress | null }) {
         </div>
       )}
 
-      <ul className="goal-steps" aria-label="Today's goal">
-        <Step
-          done={reviews.ok}
-          label="Review due words"
-          doneText={reviews.done ? `Done (${reviews.done} reviewed)` : 'Nothing due today'}
-          detail={`${reviews.left} review${s(reviews.left)} due${reviews.done ? ` (${reviews.done} done)` : ''}`}
-          progress={reviews.left + reviews.done ? Math.max(reviews.done / (reviews.done + reviews.left), reviews.done / REVIEW_CAP) : 1}
-        />
-        <Step
-          done={recall.ok}
-          label="Speak or write"
-          detail={`${Math.round(recall.progress * GOAL_ANSWERS)} of ${GOAL_ANSWERS} answers in Speaking or Writing`}
-          progress={recall.progress}
-        />
-        <Step
-          done={answers.ok}
-          label={`${answers.goal} answers`}
-          detail={`${answers.count} of ${answers.goal} answers today`}
-          progress={answers.count / answers.goal}
-        />
-      </ul>
+      <AnimatedBar id={`${today()}:overall`} value={overallFraction(status)} className="overall" />
+      <GoalSteps status={status} />
 
       <p className="goal-message" role="status">{message}</p>
 

@@ -395,8 +395,15 @@ legend { font-weight: 600; padding: 0 0 8px; }
 .goal-step-label { font-weight: 600; }
 .goal-step-detail { font-size: 0.85rem; color: var(--muted); }
 .goal-step-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
-.goal-step-bar span { display: block; height: 100%; background: var(--good); transition: width 0.4s ease; }
-.goal-step.done .goal-step-bar { display: none; }
+.goal-step-bar span { display: block; height: 100%; background: var(--good); transition: width 0.9s cubic-bezier(0.22, 0.8, 0.3, 1); }
+/* A finished step's bar fills up first, then folds away. */
+.goal-step.done .goal-step-bar { opacity: 0; height: 0; transition: opacity 0.4s ease 1s, height 0.3s ease 1.2s; }
+.goal-step-bar.overall { height: 10px; border-radius: 5px; margin: 10px 0 4px; }
+.goal-step-bar.overall span { background: linear-gradient(90deg, var(--good), color-mix(in srgb, var(--good) 70%, #fff)); }
+.goal-recap { margin: 14px 0; text-align: left; }
+.goal-recap h3 { margin: 0; }
+@keyframes check-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.goal-step.just-done .goal-check { animation: check-pop 0.5s ease-out 0.7s backwards; }
 .goal-message { margin: 4px 0 10px; font-weight: 600; }
 .daily-goal.complete .goal-message { color: var(--good); }
 .week { display: flex; justify-content: space-between; gap: 4px; }
@@ -410,7 +417,7 @@ legend { font-weight: 600; padding: 0 0 8px; }
 .week-day.today .dot { border-color: var(--text); }
 .week-day.today.on .dot { border-color: #ff8a00; }
 .week-day.frozen .dot { border-color: var(--easy); color: var(--easy); }
-@media (prefers-reduced-motion: reduce) { .goal-step-bar span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .goal-step-bar span, .goal-step.done .goal-step-bar { transition: none; } .goal-step.just-done .goal-check { animation: none; } }
 
 /* Exercise tiles done today */
 .exercise.done-today .exercise-icon { background: var(--good); }
