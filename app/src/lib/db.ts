@@ -11,6 +11,11 @@ export interface StudyCard extends Card {
   skill: Skill
   /** When the card was first introduced (local date string, YYYY-MM-DD). */
   introduced: string
+  /** Writing cards: unguided first tries made, and how badly they went (0 per Good, 1 per Hard, 2 per Again). Absent on cards from before tries were counted. */
+  tries?: number
+  struggle?: number
+  /** Writing cards: guided traces still to do, set by how the first tries went. */
+  guidedLeft?: number
 }
 
 /** Append-only history; the source of truth for future syncing. */

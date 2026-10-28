@@ -16,7 +16,7 @@ drilled on reading.
 | **Pinyin quiz** | characters | picks the pinyin from 4 options (wrong options are mostly the same word with one tone changed) | the app |
 | **Meaning quiz** | characters | picks the English meaning from 4 options | the app |
 | **Speaking** | characters | records themselves (recording stops by itself when they finish speaking; **Try again** starts a new recording straight away); sees their pitch drawn over the model voice's with a tone check per syllable; compares by ear; optional speech-recognition check | the app, from the tone check (the student can correct it) |
-| **Writing** | pinyin + English | writes each character stroke by stroke (new words are traced over an outline first) | the app, from stroke mistakes |
+| **Writing** | pinyin + English | writes each character stroke by stroke (a new word is tried unguided 5 times first; guided tracing over an outline follows only as much as those tries need) | the app, from stroke mistakes |
 | **Flashcards** | characters / English / audio | recognition, recall and listening cards; taps **Knew it** or **Not yet** | the app, from the answer and how long they thought |
 
 Every exercise ends with one **Next →** button (or Enter) and says when the

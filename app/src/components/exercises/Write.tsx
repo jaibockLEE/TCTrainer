@@ -1,8 +1,9 @@
 import HanziWriter, { type CharacterJson } from 'hanzi-writer'
 import { useEffect, useRef, useState } from 'react'
-import { Rating, State } from 'ts-fsrs'
+import { Rating } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
 import { gradeWriting } from '../../lib/grading'
+import { FIRST_TRIES, writingStage } from '../../lib/srs'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { AnswerButtons, NextButton, WordAnswer, type ExerciseProps } from './common'
@@ -23,11 +24,16 @@ const css = (name: string) => getComputedStyle(document.documentElement).getProp
 
 /**
  * Pinyin + English → write the characters stroke by stroke.
- * New words show a faint outline to trace; reviews start from a blank box.
+ * A new word is first tried FIRST_TRIES times: the first with the character
+ * shown to trace, the rest from a blank box (the app hints after misses). How
+ * the tries go decides how many guided traces follow; words written well need
+ * no guide.
  */
 export function Write({ card, word, onGrade }: ExerciseProps) {
   const chars = [...writtenForm(word)].filter((c) => /[㐀-鿿]/.test(c))
-  const tracing = card.state === State.New
+  const stage = writingStage(card)
+  // The first try and the guided practice show the character to trace over; the other tries are from memory.
+  const tracing = stage === 'guided' || (stage === 'try' && (card.tries ?? 0) === 0)
   const [index, setIndex] = useState(0)
   const [mistakes, setMistakes] = useState(0)
   const [helped, setHelped] = useState(false)
@@ -100,7 +106,9 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   return (
     <>
       <div className="card">
-        <p className="prompt">{tracing ? 'New word: trace the characters' : 'Write the characters'}</p>
+        <p className="prompt">{stage === 'try' ? `New word: ${tracing ? 'trace' : 'try writing'} the characters (try ${(card.tries ?? 0) + 1} of ${FIRST_TRIES})`
+          : tracing ? `Guided practice: trace the characters (${card.guidedLeft} left)`
+            : 'Write the characters'}</p>
         {!done && <div className="write-prompt">
           <Reading pinyin={word.pinyin} className="big" />
           <div className="english">{word.english}</div>
@@ -109,7 +117,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
 
         {!done && <div className="write-progress" aria-label={`Character ${Math.min(index + 1, chars.length)} of ${chars.length}`}>
           {chars.map((c, i) => (
-            <span key={i} className={`write-slot${i === index ? ' current' : ''}`} lang="zh-TW">{i < index ? c : ''}</span>
+            <span key={i} className={`write-slot${i === index ? ' current' : ''}`} lang="zh-TW">{i < index || tracing ? c : ''}</span>
           ))}
         </div>}
 
