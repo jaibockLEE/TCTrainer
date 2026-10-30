@@ -72,6 +72,12 @@ export async function clickText(page, t, sel = 'button') {
   for (const el of await page.$$(sel)) if ((await el.evaluate((e) => e.textContent)).includes(t)) { await el.click(); return }
   throw new Error('no element with text ' + t)
 }
+/** Leaves the Summary: closes the day-complete celebration if it is up, then taps Done. */
+export async function leaveSummary(page) {
+  await wait(600)
+  if (await exists(page, '.celebration-continue')) { await page.click('.celebration-continue'); await wait(400) }
+  await clickText(page, 'Done')
+}
 export const shot = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `lesson-${name}.png`) })
 export const overflow = (page) => page.evaluate(() => {
   const d = document.documentElement
@@ -207,7 +213,15 @@ export async function playRun(page, opts) {
       }
       if (kind === 'vocab') {
         const before = opts.netWords?.length ?? 0
-        { const b = await page.$('.gl-vocab-card .play'); await b?.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b?.click() } await wait(400)
+        // Continue stays locked until each word was tapped; then it must unlock.
+        log.vocabGate ??= []
+        const lockedBefore = await page.$eval('.gl-teach-wrap .gl-continue', (b) => b.disabled)
+        const hasLead = await exists(page, '.gl-lead')
+        const cards = await page.$$('.gl-vocab-card .gl-hear')
+        for (const b of cards) { await b.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b.click(); await wait(60) }
+        await wait(250)
+        const lockedAfter = await page.$eval('.gl-teach-wrap .gl-continue', (b) => b.disabled)
+        log.vocabGate.push({ cards: cards.length, lockedBefore, lockedAfter, hasLead })
         if (opts.netWords) log.vocabAudio = opts.netWords.slice(before).map((r) => r.status)
       }
       if (kind === 'grammar') { { const b = await page.$('.gl-example .play'); await b?.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b?.click() } await wait(300) }

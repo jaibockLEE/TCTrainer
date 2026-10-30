@@ -1,7 +1,7 @@
 // Guided-lesson runs (R1-R4) and the all-lessons coverage run.
 import { resolve } from 'node:path'
 import {
-  ARTIFACTS, check, clickText, dbDump, env, exists, heartsNow, loadLessonJson, newPage, openLessonPage, overflow,
+  ARTIFACTS, check, clickText, dbDump, env, exists, heartsNow, leaveSummary, loadLessonJson, newPage, openLessonPage, overflow,
   playRun, readStep, shot, text, wait,
 } from './harness.mjs'
 
@@ -99,6 +99,8 @@ export async function guidedRun() {
     },
   })
   console.log('R1 types:', logA.types.join(','), '| teach:', logA.teach.join(','))
+  check('teach order: goals card, then the dialogue, then new words', logA.teach.indexOf('dialogue') >= 0 && logA.teach.indexOf('dialogue') < logA.teach.indexOf('vocab') && logA.teach.indexOf('text') < logA.teach.indexOf('dialogue'), logA.teach.join(','))
+  check('new words: instruction shown, Continue locked until each word is tapped, then unlocked', (logA.vocabGate ?? []).length > 0 && logA.vocabGate.every((g) => g.hasLead && g.cards > 0 && g.lockedBefore && !g.lockedAfter), JSON.stringify(logA.vocabGate))
   check('R1 covered several step types', logA.types.length >= 5, logA.types.join(','))
   check('R1 data-step-id/data-attempt match step data', !logA.attrMismatch, logA.attrMismatch)
   const h = logA.hearts[0]
@@ -123,7 +125,7 @@ export async function guidedRun() {
   check('speak self-report counted under answers.speaking', (day?.answers?.speaking ?? 0) >= 1, `speaking=${day?.answers?.speaking}`)
   check('vocab-choice answers SRS-rated (reviews rows exist)', (dump.reviews?.length ?? 0) > 0, `reviews=${dump.reviews?.length}`)
   const xpAfterR1 = day?.xp ?? 0
-  await clickText(page, 'Done')
+  await leaveSummary(page)
   await page.waitForSelector('.lesson-head'); await wait(500)
   check('back on lesson page with "Completed" badge', /Completed/.test(await text(page, '.guided-card')) && (await text(page, '.guided-card .primary')) === 'Practice again', await text(page, '.guided-card'))
 
@@ -162,7 +164,7 @@ export async function guidedRun() {
   const row2 = dump.lessons.find((l) => l.lessonId === T.id)
   check('2nd completion: runs=2, xpTotal grew', row2.runs === 2 && row2.xpTotal > row.xpTotal, JSON.stringify(row2))
   check('days.xp grew', dump.days.at(-1).xp > xpAfterR1, `${xpAfterR1} -> ${dump.days.at(-1).xp}`)
-  await clickText(page, 'Done'); await page.waitForSelector('.lesson-head')
+  await leaveSummary(page); await page.waitForSelector('.lesson-head')
   await page.close()
 
   // ---- R3: dark, 320px, full run, overflow checks ----------------------------------------
@@ -184,7 +186,7 @@ export async function guidedRun() {
   const o1 = await overflow(page)
   check('320px: summary has no horizontal overflow', o1.sw <= o1.iw, JSON.stringify(o1))
   await shot(page, 'dark-320-summary')
-  await clickText(page, 'Done'); await page.waitForSelector('.lesson-head')
+  await leaveSummary(page); await page.waitForSelector('.lesson-head')
   dump = await dbDump(page)
   const runsBefore = dump.lessons.find((l) => l.lessonId === T.id)
   const answersBefore = dump.days.at(-1).answers.lesson
@@ -213,7 +215,7 @@ export async function guidedRun() {
   const runsAfter = dump.lessons.find((l) => l.lessonId === T.id)
   check('early exit does NOT mark complete (runs/completedAt unchanged)', runsAfter.runs === runsBefore.runs && +new Date(runsAfter.completedAt) === +new Date(runsBefore.completedAt), `runs ${runsBefore.runs}->${runsAfter.runs}`)
   check('early exit keeps the answers recorded', dump.days.at(-1).answers.lesson > answersBefore, `${answersBefore} -> ${dump.days.at(-1).answers.lesson}`)
-  await clickText(page, 'Done'); await page.waitForSelector('.lesson-head')
+  await leaveSummary(page); await page.waitForSelector('.lesson-head')
   await page.close()
   await ctx.close()
 }
