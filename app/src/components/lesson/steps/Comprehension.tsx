@@ -9,7 +9,7 @@ export function Comprehension({ step, onAnswer, feedback }: StepProps<Step>) {
   const focusRef = usePromptFocus()
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>About the dialogue</Prompt>
+      <Prompt focusRef={focusRef}>Tap the best answer about the conversation</Prompt>
       <p className="st-english"><Mixed text={step.question} /></p>
       <ChoiceList
         items={step.options.map((o, i) => ({ key: `${i}:${o}`, content: <Mixed text={o} /> }))}

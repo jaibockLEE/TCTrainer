@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { playWord, speakTextAsync } from '../../../lib/audio'
 import { useSettings } from '../../../lib/settings'
 import { speakableText, WORDS_BY_ID } from '../../../lib/vocab'
+import { RemindMe, useRemind } from './RemindMe'
 import { Reading } from '../../Reading'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import {
@@ -12,11 +13,22 @@ import {
 
 type Step = Extract<ExerciseStep, { type: 'vocab-choice' }>
 
-export function VocabChoice({ step, onAnswer, feedback, autoPlay = true }: StepProps<Step>) {
+/** One line saying exactly what to do. */
+const INSTRUCTION: Record<Step['mode'], string> = {
+  'hanzi-meaning': 'Tap the English meaning of this word',
+  'hanzi-pinyin': 'Tap how this word is pronounced',
+  'meaning-hanzi': 'Tap the Chinese word that has this meaning',
+  'audio-meaning': 'Listen, then tap the English meaning of the word you hear',
+  'audio-pinyin': 'Listen, then tap how the word you hear is pronounced',
+  'audio-hanzi': 'Listen, then tap the Chinese word you hear',
+}
+
+export function VocabChoice({ step, lesson, player, onAnswer, feedback, autoPlay = true }: StepProps<Step>) {
   const word = WORDS_BY_ID.get(step.wordId)
   const { autoplay } = useSettings()
   const elapsed = useStopwatch()
   const focusRef = usePromptFocus()
+  const remind = useRemind()
   const [busy, setBusy] = useState<null | 'normal' | 'slow'>(null)
   const [source, target] = step.mode.split('-') as [string, 'meaning' | 'pinyin' | 'hanzi']
   const isAudio = source === 'audio'
@@ -39,7 +51,7 @@ export function VocabChoice({ step, onAnswer, feedback, autoPlay = true }: StepP
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [feedback !== null])
 
-  const question = target === 'pinyin' ? 'How is this pronounced?' : target === 'hanzi' ? 'Which word is this?' : 'What does this mean?'
+  const question = INSTRUCTION[step.mode]
   const rightIndex = step.options.indexOf(step.answer)
   const items = step.options.map((o) => ({
     key: o,
@@ -48,7 +60,7 @@ export function VocabChoice({ step, onAnswer, feedback, autoPlay = true }: StepP
 
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>{isAudio ? 'Listen, then answer. ' : ''}{question}</Prompt>
+      <Prompt focusRef={focusRef}>{question}</Prompt>
       <div className="st-stimulus">
         {isAudio && (
           <div className="st-clip-controls">
@@ -64,8 +76,9 @@ export function VocabChoice({ step, onAnswer, feedback, autoPlay = true }: StepP
         label="Answers"
         graded={feedback !== null}
         rightIndex={rightIndex}
-        onChoose={(i) => onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: 0 })}
+        onChoose={(i) => onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: remind.hintsUsed })}
       />
+      <RemindMe remind={remind} wordIds={[step.wordId]} lesson={lesson} player={player} graded={feedback !== null} />
     </div>
   )
 }

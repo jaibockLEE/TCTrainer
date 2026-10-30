@@ -9,17 +9,19 @@ import { Hanzi, Mixed } from './steps/common'
 const SLOW = { rate: 0.6 }
 const lineText = (l: DialogueLine) => l.tts ?? l.hanzi
 
-export function DialoguePlayer({ dialogue, lesson, player, onPlayedAll }: {
+export function DialoguePlayer({ dialogue, lesson, player, onPlayedAll, again = false }: {
   dialogue: Dialogue
   lesson: LessonFile
   player: ClipPlayer
   /** Called when "Play all" ran to the end. */
   onPlayedAll: () => void
+  /** Second listen-through (before speaking): English starts hidden, tap a line to reveal it. */
+  again?: boolean
 }) {
   const [active, setActive] = useState<string | null>(null)
   const [playingAll, setPlayingAll] = useState(false)
   const [showPinyin, setShowPinyin] = useState(true)
-  const [showEnglish, setShowEnglish] = useState(false)
+  const [showEnglish, setShowEnglish] = useState(!again)
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set())
   const token = useRef(0)
   const lineEls = useRef(new Map<string, HTMLLIElement>())
@@ -75,6 +77,11 @@ export function DialoguePlayer({ dialogue, lesson, player, onPlayedAll }: {
       {dialogue.title && (
         <h2 className="gl-teach-title"><Hanzi text={dialogue.title.zh} /> <span className="gl-sub">{dialogue.title.en}</span></h2>
       )}
+      <p className="gl-lead">
+        {again
+          ? 'Listen to the conversation once more. Next you will say a few of these lines yourself.'
+          : 'Listen to the whole conversation first. Do not worry if you do not understand every word: the English is under each line, and you will learn the new words next.'}
+      </p>
       {dialogue.setting && <p className="note gl-setting"><Mixed text={dialogue.setting} /></p>}
       <div className="gl-dialogue-bar">
         <button type="button" className="primary gl-playall" onClick={playingAll ? stop : playAll} aria-pressed={playingAll}>
@@ -117,7 +124,7 @@ export function DialoguePlayer({ dialogue, lesson, player, onPlayedAll }: {
           )
         })}
       </ol>
-      <p className="note">Tap a line to show or hide its pinyin and English.</p>
+      <p className="note">{again ? 'Tap a line to see its English.' : 'Use 🔊 to replay a line and 🐢 to hear it slowly.'}</p>
     </section>
   )
 }

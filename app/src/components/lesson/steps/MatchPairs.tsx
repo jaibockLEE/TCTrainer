@@ -4,13 +4,15 @@ import { useMemo, useRef, useState } from 'react'
 import { hashSeed, mulberry32, shuffle } from '../../../lib/lesson/rng'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { Reading } from '../../Reading'
+import { RemindMe, useRemind } from './RemindMe'
 import { Hanzi, Mixed, Prompt, useStopwatch, usePromptFocus, type StepProps } from './common'
 
 type Step = Extract<ExerciseStep, { type: 'match-pairs' }>
 type Side = 'left' | 'right'
 
-export function MatchPairs({ step, onAnswer, feedback }: StepProps<Step>) {
+export function MatchPairs({ step, lesson, player, onAnswer, feedback }: StepProps<Step>) {
   const elapsed = useStopwatch()
+  const remind = useRemind()
   const focusRef = usePromptFocus()
   const graded = feedback !== null
   // Right column in a stable shuffled order, different from the left.
@@ -38,7 +40,7 @@ export function MatchPairs({ step, onAnswer, feedback }: StepProps<Step>) {
       setStatus(`Matched. ${next.size} of ${step.pairs.length}.`)
       if (next.size === step.pairs.length) {
         done.current = true
-        onAnswer({ mistakes, matched: next.size }, { ms: elapsed(), hintsUsed: 0 })
+        onAnswer({ mistakes, matched: next.size }, { ms: elapsed(), hintsUsed: remind.hintsUsed })
       }
     } else {
       const m = mistakes + 1
@@ -55,7 +57,7 @@ export function MatchPairs({ step, onAnswer, feedback }: StepProps<Step>) {
 
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>Match each pair</Prompt>
+      <Prompt focusRef={focusRef}>Tap a Chinese word, then tap its {step.rightKind === 'pinyin' ? 'pronunciation' : 'English meaning'}</Prompt>
       <div className="st-pairs">
         <div className="st-pair-col" role="group" aria-label="Characters">
           {step.pairs.map((p) => (
@@ -76,6 +78,7 @@ export function MatchPairs({ step, onAnswer, feedback }: StepProps<Step>) {
           ))}
         </div>
       </div>
+      <RemindMe remind={remind} wordIds={step.pairs.map((p) => p.id)} lesson={lesson} player={player} graded={graded} />
       <p className="st-mistakes" aria-hidden="true">{mistakes > 0 ? `Mistakes: ${mistakes}` : ' '}</p>
       <p className="sr-only" role="status" aria-live="polite" style={SR_ONLY}>{status}</p>
     </div>

@@ -1,13 +1,13 @@
 // Teaching screens: intro vocab cards, text blurbs, grammar notes and the dialogue.
 // Each renders its own sticky Continue bar; nothing here is graded.
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
-import { playWord } from '../../lib/audio'
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { ClipPlayer } from '../../lib/lesson/clips'
 import type { TeachStep } from '../../lib/lesson/steps'
 import type { GrammarExample, GrammarNote, LessonFile } from '../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { DialoguePlayer } from './DialoguePlayer'
+import { WordCard } from './WordCard'
 import { findLine, Hanzi, Mixed } from './steps/common'
 
 /** Renders **bold** and nothing else. */
@@ -21,21 +21,40 @@ function Footer({ children }: { children: ReactNode }) {
   return <div className="gl-footer">{children}</div>
 }
 
-function IntroVocab({ step }: { step: Extract<TeachStep, { type: 'intro-vocab' }> }) {
+/** Continue unlocks once every word was played, or after this long (no speakers, muted phone, ...). */
+const VOCAB_WAIT_MS = 15_000
+
+function IntroVocab({ step, lesson, player, onGate }: {
+  step: Extract<TeachStep, { type: 'intro-vocab' }>
+  lesson: LessonFile
+  player: ClipPlayer
+  /** Reports whether Continue may be used yet. */
+  onGate: (locked: boolean, heard: number, total: number) => void
+}) {
   const words = step.wordIds.map((id) => WORDS_BY_ID.get(id)).filter((w) => !!w)
+  const [heard, setHeard] = useState<ReadonlySet<string>>(new Set())
+  const [timedOut, setTimedOut] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setTimedOut(true), VOCAB_WAIT_MS)
+    return () => { clearTimeout(t); player.stop() }
+  }, [player])
+  const hear = useCallback((id: string) => setHeard((prev) => (prev.has(id) ? prev : new Set(prev).add(id))), [])
+  const done = words.every((w) => heard.has(w.id))
+  useEffect(() => { onGate(!(done || timedOut), heard.size, words.length) }, [done, timedOut, heard.size, words.length, onGate])
+
+  const n = words.length
+  const source = lesson.dialogues.length ? 'from the conversation you just heard' : 'for this lesson'
   return (
     <section className="gl-teach" aria-label="New words">
-      <h2 className="gl-teach-title">New words</h2>
+      <h2 className="gl-teach-title">New {n === 1 ? 'word' : 'words'}</h2>
+      <p className="gl-lead">
+        {n === 1 ? 'Here is 1 new word' : `Here are ${n} new words`} {source}. Tap {n === 1 ? 'it' : 'each one'} to hear it, then try saying it aloud.
+      </p>
       {step.note && <p className="note"><Mixed text={step.note} /></p>}
       <ul className="gl-vocab">
         {words.map((w) => (
           <li key={w.id} className="gl-vocab-card">
-            <button type="button" className="play small" onClick={() => playWord(w)} aria-label={`Play ${w.hanzi}`}>▶</button>
-            <div className="gl-vocab-main">
-              <Hanzi text={w.hanzi} className="gl-hanzi-lg" />
-              <Reading pinyin={w.pinyin} />
-              <span className="gl-english">{w.english}</span>
-            </div>
+            <WordCard word={w} lesson={lesson} player={player} heard={heard.has(w.id)} onHear={hear} />
           </li>
         ))}
       </ul>
@@ -43,12 +62,13 @@ function IntroVocab({ step }: { step: Extract<TeachStep, { type: 'intro-vocab' }
   )
 }
 
-function IntroText({ step }: { step: Extract<TeachStep, { type: 'intro-text' }> }) {
+function IntroText({ step, hasDialogue }: { step: Extract<TeachStep, { type: 'intro-text' }>; hasDialogue: boolean }) {
   return (
     <section className="gl-teach">
       <h2 className="gl-teach-title"><Mixed text={step.title} /></h2>
       {step.image && <img className="gl-image" src={`${import.meta.env.BASE_URL}${step.image}`} alt="" />}
       {step.body.map((p, i) => <p key={i} className="gl-para"><Rich text={p} /></p>)}
+      {hasDialogue && <p className="note gl-next">Next you will hear the whole conversation. Then you will learn its words.</p>}
     </section>
   )
 }
@@ -92,30 +112,37 @@ function IntroGrammar({ note, lesson, player }: { note: GrammarNote; lesson: Les
   )
 }
 
-/** The dialogue unlocks Continue after one full play, or after a short wait. */
+/** The first dialogue pass unlocks Continue after one full play, or after a short wait. */
 const DIALOGUE_WAIT_MS = 10_000
 
-function DialogueCard({ id, lesson, player, onContinue }: { id: string; lesson: LessonFile; player: ClipPlayer; onContinue: () => void }) {
+function DialogueCard({ id, again, lesson, player, onContinue }: { id: string; again: boolean; lesson: LessonFile; player: ClipPlayer; onContinue: () => void }) {
   const dialogue = lesson.dialogues.find((d) => d.id === id)
-  const [ready, setReady] = useState(false)
+  const [ready, setReady] = useState(again)
   useEffect(() => {
+    if (again) return
     const t = setTimeout(() => setReady(true), DIALOGUE_WAIT_MS)
     return () => clearTimeout(t)
-  }, [])
+  }, [again])
+  const played = useCallback(() => setReady(true), [])
   if (!dialogue) return <ContinueOnly onContinue={onContinue} />
   return (
     <>
-      <DialoguePlayer dialogue={dialogue} lesson={lesson} player={player} onPlayedAll={() => setReady(true)} />
+      <DialoguePlayer dialogue={dialogue} lesson={lesson} player={player} onPlayedAll={played} again={again} />
       <Footer>
         <button type="button" className="primary gl-continue" onClick={onContinue} disabled={!ready}>Continue</button>
-        {!ready && <p className="note gl-gate">Play the dialogue once to continue.</p>}
+        {!ready && <p className="note gl-gate">Play the whole conversation once to continue.</p>}
       </Footer>
     </>
   )
 }
 
-function ContinueOnly({ onContinue }: { onContinue: () => void }) {
-  return <Footer><button type="button" className="primary gl-continue" onClick={onContinue}>Continue</button></Footer>
+function ContinueOnly({ onContinue, locked = false, hint }: { onContinue: () => void; locked?: boolean; hint?: string }) {
+  return (
+    <Footer>
+      <button type="button" className="primary gl-continue" onClick={onContinue} disabled={locked}>Continue</button>
+      {locked && hint && <p className="note gl-gate">{hint}</p>}
+    </Footer>
+  )
 }
 
 export function Teach({ step, lesson, player, onContinue }: {
@@ -126,24 +153,29 @@ export function Teach({ step, lesson, player, onContinue }: {
 }) {
   const headRef = useRef<HTMLDivElement>(null)
   useEffect(() => { headRef.current?.focus({ preventScroll: true }) }, [])
+  const [gate, setGate] = useState({ locked: step.type === 'intro-vocab', heard: 0, total: 0 })
+  const onGate = useCallback((locked: boolean, heard: number, total: number) => {
+    setGate((g) => (g.locked === locked && g.heard === heard && g.total === total ? g : { locked, heard, total }))
+  }, [])
+  const locked = step.type === 'intro-vocab' && gate.locked
 
   // Enter continues, unless a control has focus or the dialogue is still gated.
   useEffect(() => {
     if (step.type === 'dialogue') return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.altKey || locked) return
       if (e.target instanceof HTMLElement && e.target.closest('button, a, input, dialog')) return
       e.preventDefault()
       onContinue()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [step.type, onContinue])
+  }, [step.type, onContinue, locked])
 
   let body: ReactNode
   switch (step.type) {
-    case 'intro-vocab': body = <IntroVocab step={step} />; break
-    case 'intro-text': body = <IntroText step={step} />; break
+    case 'intro-vocab': body = <IntroVocab step={step} lesson={lesson} player={player} onGate={onGate} />; break
+    case 'intro-text': body = <IntroText step={step} hasDialogue={lesson.dialogues.length > 0} />; break
     case 'intro-grammar': {
       const note = lesson.grammar.find((g) => g.id === step.grammarId)
       body = note ? <IntroGrammar note={note} lesson={lesson} player={player} /> : <p className="note">Grammar note not found.</p>
@@ -152,14 +184,14 @@ export function Teach({ step, lesson, player, onContinue }: {
     case 'dialogue':
       return (
         <div className="gl-teach-wrap" ref={headRef} tabIndex={-1}>
-          <DialogueCard id={step.dialogueId} lesson={lesson} player={player} onContinue={onContinue} />
+          <DialogueCard id={step.dialogueId} again={!!step.again} lesson={lesson} player={player} onContinue={onContinue} />
         </div>
       )
   }
   return (
     <div className="gl-teach-wrap" ref={headRef} tabIndex={-1}>
       {body}
-      <ContinueOnly onContinue={onContinue} />
+      <ContinueOnly onContinue={onContinue} locked={locked} hint={`Tap each word to hear it to continue (${gate.heard} of ${gate.total}).`} />
     </div>
   )
 }

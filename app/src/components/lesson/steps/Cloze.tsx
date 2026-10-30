@@ -1,6 +1,7 @@
 // cloze: a sentence with one word missing; pick the word. Response: { picked: hanzi }.
 import { useState } from 'react'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
+import { RemindMe, useRemind } from './RemindMe'
 import {
   ChoiceList, Hanzi, Mixed, PlayButton, Prompt, SegLine, segsText, useClip, useStopwatch, usePromptFocus,
   type StepProps,
@@ -8,8 +9,9 @@ import {
 
 type Step = Extract<ExerciseStep, { type: 'cloze' }>
 
-export function Cloze({ step, player, onAnswer, feedback }: StepProps<Step>) {
+export function Cloze({ step, lesson, player, onAnswer, feedback }: StepProps<Step>) {
   const elapsed = useStopwatch()
+  const remind = useRemind()
   const focusRef = usePromptFocus()
   const [picked, setPicked] = useState<string | null>(null)
   // Sentence is shown in full text, so audio is on request only.
@@ -18,7 +20,7 @@ export function Cloze({ step, player, onAnswer, feedback }: StepProps<Step>) {
   const graded = feedback !== null
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>Fill in the missing word</Prompt>
+      <Prompt focusRef={focusRef}>Tap the word that fits the gap in this sentence</Prompt>
       <div className="st-stimulus">
         <SegLine
           segs={step.segs}
@@ -36,9 +38,10 @@ export function Cloze({ step, player, onAnswer, feedback }: StepProps<Step>) {
         rightIndex={step.options.indexOf(right)}
         onChoose={(i) => {
           setPicked(step.options[i])
-          onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: 0 })
+          onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: remind.hintsUsed })
         }}
       />
+      <RemindMe remind={remind} wordIds={[step.segs[step.blank].wordId]} lesson={lesson} player={player} graded={graded} />
     </div>
   )
 }

@@ -20,7 +20,8 @@ export type TeachStep =
   | (StepBase & { type: 'intro-vocab'; wordIds: string[]; note?: string })
   | (StepBase & { type: 'intro-text'; title: string; body: string[]; image?: string })
   | (StepBase & { type: 'intro-grammar'; grammarId: string })
-  | (StepBase & { type: 'dialogue'; dialogueId: string })
+  /** `again`: the second listen-through, placed before the speak-line steps (not gated, English hidden at first). */
+  | (StepBase & { type: 'dialogue'; dialogueId: string; again?: boolean })
 
 // ---- Exercise steps ------------------------------------------------------
 export type VocabMode = 'hanzi-meaning' | 'hanzi-pinyin' | 'meaning-hanzi' | 'audio-meaning' | 'audio-pinyin' | 'audio-hanzi'

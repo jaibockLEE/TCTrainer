@@ -49,7 +49,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
 
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>{audioPrompt ? 'Listen, then build the sentence' : 'Build this sentence in Chinese'}</Prompt>
+      <Prompt focusRef={focusRef}>{audioPrompt ? 'Listen, then tap the words in the order you heard them' : 'Tap the Chinese words in order to build this sentence'}</Prompt>
       {audioPrompt ? (
         <>
           <ClipControls clip={clip} />

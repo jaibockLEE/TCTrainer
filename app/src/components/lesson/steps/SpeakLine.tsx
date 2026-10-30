@@ -153,7 +153,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
 
   return (
     <div className="st sl">
-      <Prompt focusRef={focusRef}>Say this line out loud</Prompt>
+      <Prompt focusRef={focusRef}>Listen to the line, then say it out loud</Prompt>
       <div className="st-stimulus">
         <HanziReading hanzi={step.hanzi} pinyin={step.pinyin} size="lg" />
         <p className="st-english"><Mixed text={step.english} /></p>

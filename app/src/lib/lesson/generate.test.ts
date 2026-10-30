@@ -9,6 +9,7 @@ import type { AuthoredStep, ExerciseStep, PlanStep } from './steps'
 import type { DialogueLine, LessonFile, Seg } from './types'
 import { validateLesson } from './validate'
 import lesson45 from '../../../public/lessons/4-5.json'
+import lesson11 from '../../../public/lessons/1-1.json'
 
 const base = mini as unknown as LessonFile
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
@@ -65,11 +66,29 @@ describe('buildPlan: fixture lesson', () => {
     expect(JSON.parse(JSON.stringify(plan))).toEqual(plan)
   })
 
-  it('orders blocks vocab, dialogue, grammar, speak', () => {
-    const order = buildPlan(base, ctx(3)).map((s) => s.phase)
+  it('starts with the goals card and the whole dialogue, then vocab, dialogue exercises, grammar, speak', () => {
+    const plan = buildPlan(base, ctx(3))
+    const firstIntro = plan.findIndex((s) => s.type === 'intro-vocab')
+    expect(firstIntro).toBeGreaterThan(0)
+    const lead = plan.slice(0, firstIntro)
+    expect(lead.every((s) => s.type === 'intro-text' || s.type === 'dialogue')).toBe(true)
+    expect(lead[lead.length - 1].type).toBe('dialogue')
+    expect(lead.some((s) => s.type === 'dialogue' && s.again)).toBe(false)
+    // After the lead the blocks keep their order.
     const rank = { vocab: 0, dialogue: 1, grammar: 2, speak: 3 }
-    expect(order.map((p) => rank[p])).toEqual([...order.map((p) => rank[p])].sort((a, b) => a - b))
-    expect(new Set(order).size).toBe(4)
+    const order = plan.slice(firstIntro).filter((s) => !(s.type === 'dialogue' && s.again)).map((s) => rank[s.phase])
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    expect(new Set(plan.map((s) => s.phase)).size).toBe(4)
+  })
+
+  it('plays the dialogue a second time (not gated) right before the speak-line steps', () => {
+    const plan = buildPlan(base, ctx(3))
+    const again = plan.findIndex((s) => s.type === 'dialogue' && s.again)
+    const firstSpeak = plan.findIndex((s) => s.type === 'speak-line')
+    expect(again).toBeGreaterThan(0)
+    expect(again).toBe(firstSpeak - 1)
+    expect(plan.filter((s) => s.type === 'dialogue')).toHaveLength(2)
+    expect(buildPlan(base, ctx(3, { speakAvailable: false })).some((s) => s.type === 'dialogue' && s.again)).toBe(false)
   })
 
   it('honors a custom flow', () => {
@@ -124,7 +143,11 @@ describe('buildPlan: metadata-only lesson', () => {
   it('introduces every new word exactly once, in order, in batches of 4', () => {
     const plan = buildPlan(metaOnly(), ctx(1))
     const intro = plan.filter((s) => s.type === 'intro-vocab').flatMap((s) => (s.type === 'intro-vocab' ? s.wordIds : []))
-    const lw = WORDS.filter((w) => w.book === 4 && w.lesson === 5 && !w.repeatOf).map((w) => w.id)
+    const seen = new Set<string>()
+    const lw = WORDS.filter((w) => w.book === 4 && w.lesson === 5).filter((w) => {
+      const k = `${w.hanzi}|${w.english}`
+      return !seen.has(k) && !!seen.add(k)
+    }).map((w) => w.id)
     expect(intro).toEqual(lw)
     for (const s of plan) if (s.type === 'intro-vocab') expect(s.wordIds.length).toBeLessThanOrEqual(4)
   })
@@ -208,11 +231,13 @@ describe('buildPlan: tiny and odd vocab lists', () => {
     }
   })
 
-  it('repeatOf and known words get quiz steps but no intro card', () => {
+  it('known words (and repeats of known words) get quiz steps but no intro card; other repeats are introduced', () => {
     const words = [w('b7-1-1', '好', 'hǎo', 'good'), w('b7-1-2', '大', 'dà', 'big', { repeatOf: 'b1-1-1' }), w('b7-1-3', '小', 'xiǎo', 'small'), w('b7-1-4', '多', 'duō', 'many')]
     const plan = buildPlan(lesson7(), ctx(1, { words, knownWordIds: new Set(['b7-1-3']) }))
     const intro = plan.filter((s) => s.type === 'intro-vocab').flatMap((s) => (s.type === 'intro-vocab' ? s.wordIds : []))
-    expect(intro).toEqual(['b7-1-1', 'b7-1-4'])
+    expect(intro).toEqual(['b7-1-1', 'b7-1-2', 'b7-1-4'])
+    const knownRepeat = buildPlan(lesson7(), ctx(1, { words, knownWordIds: new Set(['b1-1-1']) }))
+    expect(knownRepeat.filter((s) => s.type === 'intro-vocab').flatMap((s) => (s.type === 'intro-vocab' ? s.wordIds : []))).toEqual(['b7-1-1', 'b7-1-3', 'b7-1-4'])
     const quizzed = new Set(plan.flatMap((s) => (s.type === 'vocab-choice' ? [s.wordId] : [])))
     expect([...quizzed].sort()).toEqual(['b7-1-1', 'b7-1-2', 'b7-1-3', 'b7-1-4'])
   })
@@ -232,6 +257,33 @@ describe('buildPlan: tiny and odd vocab lists', () => {
     for (let seed = 1; seed < 6; seed++)
       for (const s of buildPlan(lesson, ctx(seed)))
         if (s.type === 'vocab-choice' && s.mode.endsWith('meaning')) for (const o of s.options) expect(banned.has(o)).toBe(false)
+  })
+})
+
+describe('buildPlan: nothing is quizzed before it is introduced', () => {
+  const wordsOf = (s: PlanStep): string[] => {
+    if (s.type === 'vocab-choice') return [s.wordId]
+    if (s.type === 'match-pairs') return s.pairs.map((p) => p.id)
+    if (s.type === 'cloze' && s.phase === 'dialogue') return s.segs[s.blank].wordId ? [s.segs[s.blank].wordId!] : []
+    return []
+  }
+  const key = (id: string) => { const w = WORDS.find((x) => x.id === id)!; return `${w.hanzi}|${w.english}` }
+  it('holds for real lessons across seeds, with and without known words', () => {
+    const lessons = [lesson45 as unknown as LessonFile, lesson11 as unknown as LessonFile]
+    for (const lesson of lessons) {
+      for (const seed of [1, 2, 3]) {
+        for (const known of [undefined, new Set(WORDS.filter((w) => w.book === lesson.book && w.lesson === lesson.lesson && w.order % 3 === 0).map((w) => w.id))]) {
+          const seen = new Set<string>()
+          for (const s of buildPlan(lesson, ctx(seed, { knownWordIds: known, maxExercises: 999 }))) {
+            if (s.type === 'intro-vocab') s.wordIds.forEach((id) => seen.add(key(id)))
+            for (const id of wordsOf(s)) {
+              const w = WORDS.find((x) => x.id === id)!
+              expect(seen.has(key(id)) || !!known?.has(w.repeatOf ?? id), `${lesson.id} seed ${seed}: ${s.id} quizzes ${id}`).toBe(true)
+            }
+          }
+        }
+      }
+    }
   })
 })
 

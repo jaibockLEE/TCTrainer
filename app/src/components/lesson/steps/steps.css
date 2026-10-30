@@ -88,3 +88,9 @@
   .st-tile, .st-pair, .st-option { transition: border-color 0.12s, background-color 0.12s, transform 0.08s; }
   .st-tile:active:not(:disabled), .st-pair:active:not(:disabled) { transform: scale(0.97); }
 }
+
+/* "Remind me" */
+.st-remind { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.st-remind-btn { min-height: 44px; }
+.st-remind-sub { color: var(--muted); font-size: 0.85em; }
+.st-remind-cards { display: flex; flex-direction: column; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }

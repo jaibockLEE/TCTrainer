@@ -24,7 +24,7 @@ export function ListenPick({ step, lesson, player, onAnswer, feedback, autoPlay 
   }))
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>{step.ask === 'line' ? 'Which line did you hear?' : 'What does it mean?'}</Prompt>
+      <Prompt focusRef={focusRef}>{step.ask === 'line' ? 'Listen, then tap the line you heard' : 'Listen, then tap the English meaning of the line'}</Prompt>
       <ClipControls clip={clip} />
       <TextHint hint={hint}>
         <HanziReading hanzi={answer.hanzi} pinyin={answer.pinyin} />

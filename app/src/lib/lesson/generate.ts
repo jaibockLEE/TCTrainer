@@ -113,6 +113,20 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     return { id: uid(`match-pairs:${chosen[0].id}`), type: 'match-pairs', phase: 'vocab', attempt: 0, pairs: chosen, rightKind }
   }
 
+  /** Words the student already has cards for (a repeat counts through its original). */
+  const isKnown = (w: Word) => !!ctx.knownWordIds && (ctx.knownWordIds.has(w.id) || (!!w.repeatOf && ctx.knownWordIds.has(w.repeatOf)))
+  const wordKey = (w: Word) => `${w.hanzi}|${w.english}`
+  const wordById = new Map(ctx.words.map((w) => [w.id, w]))
+  /** Keys of words introduced (by an intro card) earlier in this plan. */
+  const introduced = new Set<string>()
+  /** A word may be quizzed in a sentence step only after its intro card, or when already known. */
+  const quizzable = (wordId: string | undefined): boolean => {
+    if (!wordId) return false
+    if (!flow.includes('vocab')) return true
+    const w = wordById.get(wordId)
+    return !!w && (isKnown(w) || introduced.has(wordKey(w)))
+  }
+
   function vocabBlock(): PlanStep[] {
     const out: PlanStep[] = []
     const quizzed = new Set<string>()
@@ -129,7 +143,14 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     }
     for (let start = 0, wi = 0; start < lessonWords.length; start += batchSize) {
       const batch = lessonWords.slice(start, start + batchSize)
-      const fresh = batch.filter((w) => !w.repeatOf && !ctx.knownWordIds?.has(w.id))
+      // Every word is introduced before it is quizzed, unless the student already knows it
+      // (a repeat of an earlier-book word counts as new until that card exists). A word listed twice is introduced once.
+      const fresh: Word[] = []
+      for (const w of batch) {
+        if (isKnown(w) || introduced.has(wordKey(w))) continue
+        introduced.add(wordKey(w))
+        fresh.push(w)
+      }
       if (fresh.length) out.push({ id: uid(`intro-vocab:${fresh[0].id}`), type: 'intro-vocab', phase: 'vocab', attempt: 0, wordIds: fresh.map((w) => w.id) })
       // A word listed twice (same hanzi and meaning) is quizzed once.
       const quiz = batch.filter((w) => {
@@ -213,23 +234,28 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     }
   }
 
-  function dialogueBlock(): PlanStep[] {
+  /** The goals card(s) and the full dialogue: the first thing a student sees, before any word is taught. */
+  function introBlock(): PlanStep[] {
     const out: PlanStep[] = []
     lesson.intro.forEach((c, i) => {
       if (c.kind === 'text') out.push({ id: uid(`intro-text:${i}`), type: 'intro-text', phase: 'dialogue', attempt: 0, title: c.title, body: [...c.body], ...(c.image ? { image: c.image } : {}) })
     })
     for (const d of lesson.dialogues) out.push({ id: uid(`dialogue:${d.id}`), type: 'dialogue', phase: 'dialogue', attempt: 0, dialogueId: d.id })
+    return out
+  }
 
+  function dialogueBlock(): PlanStep[] {
+    const out: PlanStep[] = []
     const lines = lesson.dialogues.flatMap((d) => d.lines.filter((l) => l.practice !== false).map((l) => ({ id: l.id, d, l })))
     let nListen = 0
     const segd = lines.filter((x) => x.l.segs && x.l.segs.length)
     const queues = {
       listen: take(lines, 2, (x) => listenPick(x.l, nListen++ % 2 === 0 ? 'line' : 'translation')),
       cloze: take(
-        segd.filter((x) => x.l.segs!.some((s) => s.wordId && !isPunct(s))),
+        segd.filter((x) => x.l.segs!.some((s) => !isPunct(s) && quizzable(s.wordId))),
         3,
         (x) => {
-          const blanks = x.l.segs!.flatMap((s, i) => (s.wordId && !isPunct(s) ? [i] : []))
+          const blanks = x.l.segs!.flatMap((s, i) => (!isPunct(s) && quizzable(s.wordId) ? [i] : []))
           return cloze(x.l.id, 'dialogue', x.l.segs!, blanks[Math.floor(rng() * blanks.length)], x.l.english, x.l, x.l.id)
         },
       ),
@@ -303,7 +329,11 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       const cands = lesson.dialogues.flatMap((d) => d.lines)
         .filter((l) => l.practice !== false && hanziLength(l.hanzi) >= 2 && hanziLength(l.hanzi) <= MAX_SPEAK_SYLLABLES)
         .sort((a, b) => hanziLength(a.hanzi) - hanziLength(b.hanzi))
-      for (const l of cands.slice(0, Math.max(0, cfg.speakLines ?? 3))) {
+      const picked = cands.slice(0, Math.max(0, cfg.speakLines ?? 3))
+      // A second listen-through of the dialogue the lines come from, right before the student has to say them.
+      const home = picked.length ? lesson.dialogues.find((d) => d.lines.some((x) => x.id === picked[0].id)) : undefined
+      if (home) out.push({ id: uid(`dialogue:${home.id}:again`), type: 'dialogue', phase: 'speak', attempt: 0, dialogueId: home.id, again: true })
+      for (const l of picked) {
         out.push({ id: uid(`speak-line:${l.id}`), type: 'speak-line', phase: 'speak', attempt: 0, lineId: l.id, hanzi: l.hanzi, pinyin: l.pinyin, english: l.english, ...clip(l) })
       }
     }
@@ -314,8 +344,10 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   const builders: Record<Block, () => PlanStep[]> = { vocab: vocabBlock, dialogue: dialogueBlock, grammar: grammarBlock, speak: speakBlock }
   // Blocks are built in the default order (not flow order) so the rng stream does not depend on flow.
   const built = {} as Record<Block, PlanStep[]>
+  // The dialogue is always heard first (goals card, then the whole conversation), whatever the flow.
+  const lead = flow.includes('dialogue') ? introBlock() : []
   for (const b of DEFAULT_FLOW) built[b] = flow.includes(b) ? builders[b]() : []
-  let plan = flow.flatMap((b) => built[b])
+  let plan = [...lead, ...flow.flatMap((b) => built[b])]
   // A repeated block name in flow must not repeat its steps (ids are unique within a plan).
   plan = plan.filter((s, i) => plan.findIndex((x) => x.id === s.id) === i)
 

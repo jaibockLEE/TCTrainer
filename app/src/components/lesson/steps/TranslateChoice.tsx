@@ -15,7 +15,7 @@ export function TranslateChoice({ step, lesson, player, onAnswer, feedback }: St
   const clip = useClip(player, line?.audio, line?.tts ?? step.hanzi, false)
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>What does this mean?</Prompt>
+      <Prompt focusRef={focusRef}>Tap the English meaning of this sentence</Prompt>
       <div className="st-stimulus">
         <Hanzi text={step.hanzi} />
         <Reading pinyin={step.pinyin} />
