@@ -1,0 +1,3455 @@
+{
+ "schema": 1,
+ "id": "5-9",
+ "book": 5,
+ "lesson": 9,
+ "title": {
+  "zh": "陶瓷與藍染",
+  "pinyin": "Táocí yǔ Lánrǎn",
+  "en": "Ceramics and Indigo Dyeing"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading introduces two traditional-craft towns in New Taipei City: Yingge, the ceramics capital, and Sanxia, where indigo dyeing began.",
+    "Listen for the dates, and for how each town renewed its craft."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "臺灣新北市有兩個知名的傳統工藝小城市－鶯歌與三峽。",
+     "pinyin": "Táiwān Xīnběi Shì yǒu liǎng ge zhīmíng de chuántǒng gōngyì xiǎo chéngshì--- Yīnggē yǔ Sānxiá.",
+     "english": "New Taipei City, Taiwan, has two well-known small cities of traditional crafts: Yingge and Sanxia.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "新北市",
+       "p": "XīnběiShì",
+       "wordId": "b5-9-49"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "知名",
+       "p": "zhīmíng",
+       "wordId": "b5-4-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì---",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "－",
+       "p": ""
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 8.65
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "鶯歌是臺灣的陶瓷之都，陶瓷文化已有兩百多年。",
+     "pinyin": "Yīnggē shì Táiwān de táocí zhī dū, táocí wénhuà yǐ yǒu liǎngbǎi duō nián.",
+     "english": "Yingge is Taiwan's ceramics capital, and its ceramics culture is more than two hundred years old.",
+     "segs": [
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "都",
+       "p": "dū",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "已",
+       "p": "yǐ"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩百",
+       "p": "liǎngbǎi"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 9.4,
+      "end": 16.54
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "十九世紀初，福建泉州有一個姓吳的家族來到鶯歌，發現這裡的黏土適合製作陶器，",
+     "pinyin": "Shíjiǔ shìjì chū, Fújiàn Quánzhōu yǒu yí ge xìng Wú de jiāzú láidào Yīnggē, fāxiàn zhèlǐ de niántǔ shìhé zhìzuò táoqì,",
+     "english": "In the early nineteenth century, a family surnamed Wu came from Quanzhou, Fujian, to Yingge and found that the clay here was suitable for making pottery,",
+     "segs": [
+      {
+       "h": "十九",
+       "p": "shíjiǔ"
+      },
+      {
+       "h": "世紀",
+       "p": "shìjì",
+       "wordId": "b5-7-8"
+      },
+      {
+       "h": "初",
+       "p": "chū"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "福建泉州",
+       "p": "FújiànQuánzhōu",
+       "wordId": "b5-9-52"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "吳",
+       "p": "Wú",
+       "wordId": "b5-9-53"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "家族",
+       "p": "jiāzú",
+       "wordId": "b5-9-6"
+      },
+      {
+       "h": "來到",
+       "p": "láidào"
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "發現",
+       "p": "fāxiàn",
+       "wordId": "b3-8-13"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "黏土",
+       "p": "niántǔ",
+       "wordId": "b5-9-7"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "製作",
+       "p": "zhìzuò",
+       "wordId": "b5-9-8"
+      },
+      {
+       "h": "陶器",
+       "p": "táoqì",
+       "wordId": "b5-9-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 16.94,
+      "end": 28.75
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "因此開始了鶯歌的製陶工業。",
+     "pinyin": "yīncǐ kāishǐle Yīnggē de zhìtáo gōngyè.",
+     "english": "and so began Yingge's pottery industry.",
+     "segs": [
+      {
+       "h": "因此",
+       "p": "yīncǐ",
+       "wordId": "b5-3-42"
+      },
+      {
+       "h": "開始了",
+       "p": "kāishǐle"
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "製陶",
+       "p": "zhìtáo"
+      },
+      {
+       "h": "工業",
+       "p": "gōngyè",
+       "wordId": "b5-9-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 29.06,
+      "end": 32.96
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "到了二十世紀初，引進現代技術，讓陶瓷品質提高了許多。",
+     "pinyin": "Dàole èrshí shìjì chū, yǐnjìn xiàndài jìshù, ràng táocí pǐnzhí tígāole xǔduō.",
+     "english": "By the beginning of the twentieth century, modern technology had been introduced, which improved the quality of the ceramics a great deal.",
+     "segs": [
+      {
+       "h": "到了",
+       "p": "dàole"
+      },
+      {
+       "h": "二十",
+       "p": "èrshí"
+      },
+      {
+       "h": "世紀",
+       "p": "shìjì",
+       "wordId": "b5-7-8"
+      },
+      {
+       "h": "初",
+       "p": "chū"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "引進",
+       "p": "yǐnjìn",
+       "wordId": "b5-9-11"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "品質",
+       "p": "pǐnzhí",
+       "wordId": "b3-5-17"
+      },
+      {
+       "h": "提高了",
+       "p": "tígāole"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.47,
+      "end": 41.55
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "1950到1980年代，是鶯歌陶瓷的黃金時期，製作的陶瓷有日用、建築、工業與藝術等各種類型，",
+     "pinyin": "1950 dào 1980 niándài, shì Yīnggē táocí de huángjīn shíqí, zhìzuò de táocí yǒu rìyòng, jiànzhú, gōngyè yǔ yìshù děng gè zhǒng lèixíng,",
+     "english": "The 1950s to the 1980s were the golden age of Yingge ceramics; the ceramics made included all kinds, for daily use, construction, industry and art,",
+     "segs": [
+      {
+       "h": "1950",
+       "p": "1950"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "1980",
+       "p": "1980"
+      },
+      {
+       "h": "年代",
+       "p": "niándài",
+       "wordId": "b5-9-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "黃金時期",
+       "p": "huángjīnshíqí",
+       "wordId": "b5-9-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "製作",
+       "p": "zhìzuò",
+       "wordId": "b5-9-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "日用",
+       "p": "rìyòng"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "工業",
+       "p": "gōngyè",
+       "wordId": "b5-9-10"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "藝術",
+       "p": "yìshù",
+       "wordId": "b5-9-15"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "類型",
+       "p": "lèixíng",
+       "wordId": "b5-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 42.54,
+      "end": 57.93
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "包括日常用的碗盤、花瓶，和建築用的磁磚、衛浴設備等產品，外銷到世界各地。",
+     "pinyin": "bāoguā rìcháng yòng de wǎnpán, huāpíng, hàn jiànzhú yòng de cízhuān, wèiyù shèbèi děng chǎnpǐn, wàixiāo dào shìjiè gè dì.",
+     "english": "including bowls, plates and vases for everyday use, and tiles and bathroom fixtures for construction, which were exported all over the world.",
+     "segs": [
+      {
+       "h": "包括",
+       "p": "bāoguā",
+       "wordId": "b4-3-27"
+      },
+      {
+       "h": "日常",
+       "p": "rìcháng",
+       "wordId": "b5-6-24"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "碗盤",
+       "p": "wǎnpán"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "花瓶",
+       "p": "huāpíng",
+       "wordId": "b5-9-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "磁磚",
+       "p": "cízhuān",
+       "wordId": "b5-9-17"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "衛浴",
+       "p": "wèiyù",
+       "wordId": "b5-9-18"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "產品",
+       "p": "chǎnpǐn",
+       "wordId": "b3-4-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "外銷",
+       "p": "wàixiāo",
+       "wordId": "b5-9-19"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "世界",
+       "p": "shìjiè",
+       "wordId": "b3-4-19"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 58.84,
+      "end": 71.49
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "但到了1990年代，因為低價陶瓷進口，加上人工成本提高，鶯歌許多工廠關閉，",
+     "pinyin": "Dàn dàole 1990 niándài, yīnwèi dījià táocí jìnkǒu, jiāshàng réngōng chéngběn tígāo, Yīnggē xǔduō gōngchǎng guānbì,",
+     "english": "But by the 1990s, because of cheap imported ceramics and rising labor costs, many factories in Yingge closed,",
+     "segs": [
+      {
+       "h": "但",
+       "p": "dàn"
+      },
+      {
+       "h": "到了",
+       "p": "dàole"
+      },
+      {
+       "h": "1990",
+       "p": "1990"
+      },
+      {
+       "h": "年代",
+       "p": "niándài",
+       "wordId": "b5-9-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "低價",
+       "p": "dījià",
+       "wordId": "b5-9-20"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "進口",
+       "p": "jìnkǒu",
+       "wordId": "b5-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "加上",
+       "p": "jiāshàng"
+      },
+      {
+       "h": "人工",
+       "p": "réngōng",
+       "wordId": "b5-9-22"
+      },
+      {
+       "h": "成本",
+       "p": "chéngběn",
+       "wordId": "b5-9-23"
+      },
+      {
+       "h": "提高",
+       "p": "tígāo",
+       "wordId": "b5-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "工廠",
+       "p": "gōngchǎng",
+       "wordId": "b5-9-26"
+      },
+      {
+       "h": "關閉",
+       "p": "guānbì",
+       "wordId": "b5-9-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 72.3,
+      "end": 83.77
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "陶瓷產業逐漸沒落。",
+     "pinyin": "táocí chǎnyè zhújiàn mòluò.",
+     "english": "and the ceramics industry gradually declined.",
+     "segs": [
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "產業",
+       "p": "chǎnyè",
+       "wordId": "b5-9-24"
+      },
+      {
+       "h": "逐漸",
+       "p": "zhújiàn",
+       "wordId": "b5-8-30"
+      },
+      {
+       "h": "沒落",
+       "p": "mòluò",
+       "wordId": "b5-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 83.98,
+      "end": 86.87
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "為了保存陶藝文化，政府在2000年成立「鶯歌陶瓷博物館」，改造鶯歌老街，",
+     "pinyin": "Wèile bǎocún táoyì wénhuà, zhèngfǔ zài 2000 nián chénglì “Yīnggē Táocí Bówùguǎn”, gǎizào Yīnggē lǎojiē,",
+     "english": "In order to preserve the ceramics culture, the government set up the Yingge Ceramics Museum in 2000 and renovated Yingge Old Street,",
+     "segs": [
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "保存",
+       "p": "bǎocún",
+       "wordId": "b5-8-24"
+      },
+      {
+       "h": "陶藝",
+       "p": "táoyì"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "政府",
+       "p": "zhèngfǔ"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "2000",
+       "p": "2000"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "成立",
+       "p": "chénglì",
+       "wordId": "b5-9-28"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "陶瓷",
+       "p": "Táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "博物館",
+       "p": "Bówùguǎn",
+       "wordId": "b4-6-18"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "改造",
+       "p": "gǎizào",
+       "wordId": "b5-9-29"
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "老街",
+       "p": "lǎojiē"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 87.79,
+      "end": 98.71
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "同時舉辦展覽、陶藝DIY體驗活動，吸引了許多觀光客。",
+     "pinyin": "tóngshí jǔbàn zhǎnlǎn, táoyì DIY tǐyàn huódòng, xīyǐnle xǔduō guānguāngkè.",
+     "english": "and also held exhibitions and ceramics DIY experience activities, which attracted many tourists.",
+     "segs": [
+      {
+       "h": "同時",
+       "p": "tóngshí"
+      },
+      {
+       "h": "舉辦",
+       "p": "jǔbàn",
+       "wordId": "b5-9-30"
+      },
+      {
+       "h": "展覽",
+       "p": "zhǎnlǎn",
+       "wordId": "b5-9-31"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "陶藝",
+       "p": "táoyì"
+      },
+      {
+       "h": "DIY",
+       "p": "DIY"
+      },
+      {
+       "h": "體驗",
+       "p": "tǐyàn",
+       "wordId": "b5-9-32"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "吸引了",
+       "p": "xīyǐnle"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "觀光客",
+       "p": "guānguāngkè",
+       "wordId": "b4-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 98.89,
+      "end": 106.94
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "鶯歌的陶瓷產品五花八門，小自茶具、碗盤，大至陶瓷藝術品，樣樣都能讓你驚喜。",
+     "pinyin": "Yīnggē de táocí chǎnpǐn wǔhuā-bāmén, xiǎozì chájù, wǎnpán, dàzhì táocí yìshùpǐn, yàngyàng dōu néng ràng nǐ jīngxǐ.",
+     "english": "Yingge's ceramic products are extremely varied, from small items such as tea sets and bowls to large ones such as ceramic artworks, and every one of them can delight you.",
+     "segs": [
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "產品",
+       "p": "chǎnpǐn",
+       "wordId": "b3-4-18"
+      },
+      {
+       "h": "五花八門",
+       "p": "wǔhuā-bāmén",
+       "wordId": "b5-9-33"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "小自",
+       "p": "xiǎozì"
+      },
+      {
+       "h": "茶具",
+       "p": "chájù"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "碗盤",
+       "p": "wǎnpán"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大至",
+       "p": "dàzhì"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "藝術品",
+       "p": "yìshùpǐn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "樣樣",
+       "p": "yàngyàng"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "驚喜",
+       "p": "jīngxǐ",
+       "wordId": "b5-7-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 107.78,
+      "end": 120.02
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "現在的鶯歌結合傳統工藝與現代設計，由小鎮轉變成具有新風格的文創城市，",
+     "pinyin": "Xiànzài de Yīnggē jiéhé chuántǒng gōngyì yǔ xiàndài shèjì, yóu xiǎozhèn zhuǎnbiàn chéng jùyǒu xīn fēnggé de wénchuàng chéngshì,",
+     "english": "Today's Yingge combines traditional craftsmanship with modern design and has changed from a small town into a cultural and creative city with a new style,",
+     "segs": [
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "結合",
+       "p": "jiéhé",
+       "wordId": "b5-9-34"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "設計",
+       "p": "shèjì",
+       "wordId": "b5-5-36"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "由",
+       "p": "yóu"
+      },
+      {
+       "h": "小鎮",
+       "p": "xiǎozhèn"
+      },
+      {
+       "h": "轉變",
+       "p": "zhuǎnbiàn",
+       "wordId": "b5-9-35"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "具有",
+       "p": "jùyǒu",
+       "wordId": "b5-8-9"
+      },
+      {
+       "h": "新",
+       "p": "xīn",
+       "wordId": "b2-7-3"
+      },
+      {
+       "h": "風格",
+       "p": "fēnggé",
+       "wordId": "b5-9-36"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文創",
+       "p": "wénchuàng",
+       "wordId": "b5-9-37"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 120.92,
+      "end": 132.25
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "也讓大家重新認識陶瓷的魅力。",
+     "pinyin": "yě ràng dàjiā chóngxīn rènshì táocí de mèilì.",
+     "english": "and it has also let everyone rediscover the charm of ceramics.",
+     "segs": [
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "重新",
+       "p": "chóngxīn",
+       "wordId": "b5-9-38"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "魅力",
+       "p": "mèilì",
+       "wordId": "b5-3-44"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 132.4,
+      "end": 136.7
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "三峽是臺灣最早開始藍染工藝的地方。",
+     "pinyin": "Sānxiá shì Táiwān zuì zǎo kāishǐ lánrǎn gōngyì de dìfāng.",
+     "english": "Sanxia is the place in Taiwan where the craft of indigo dyeing began earliest.",
+     "segs": [
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 137.42,
+      "end": 142.53
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "「藍染」是一種利用植物的顏色把布染成藍色的工藝。",
+     "pinyin": "“Lánrǎn” shì yì zhǒng lìyòng zhíwù de yánsè bǎ bù rǎnchéng lánsè de gōngyì.",
+     "english": "\"Indigo dyeing\" (藍染) is a craft that uses the color of plants to dye cloth blue.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "利用",
+       "p": "lìyòng",
+       "wordId": "b4-10-10"
+      },
+      {
+       "h": "植物",
+       "p": "zhíwù",
+       "wordId": "b5-9-39"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "顏色",
+       "p": "yánsè",
+       "wordId": "b2-5-4"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "布",
+       "p": "bù"
+      },
+      {
+       "h": "染成",
+       "p": "rǎnchéng"
+      },
+      {
+       "h": "藍色",
+       "p": "lánsè",
+       "wordId": "b2-5-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 143.2,
+      "end": 150.06
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "十九世紀初，許多從福建安溪來的人移居到三峽。",
+     "pinyin": "Shíjiǔ shìjì chū, xǔduō cóng Fújiàn Ānxī lái de rén yíjū dào Sānxiá.",
+     "english": "In the early nineteenth century, many people from Anxi, Fujian, moved to Sanxia.",
+     "segs": [
+      {
+       "h": "十九",
+       "p": "shíjiǔ"
+      },
+      {
+       "h": "世紀",
+       "p": "shìjì",
+       "wordId": "b5-7-8"
+      },
+      {
+       "h": "初",
+       "p": "chū"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "福建安溪",
+       "p": "FújiànĀnxī",
+       "wordId": "b5-9-54"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "移居",
+       "p": "yíjū"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 150.6,
+      "end": 157.69
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "三峽地區適合藍染原料馬藍（大菁）生長，再加上附近有乾淨的河水，",
+     "pinyin": "Sānxiá dìqū shìhé lánrǎn yuánliào mǎlán (dàjīng) shēngzhǎng, zàijiāshàng fùjìn yǒu gānjìng de héshuǐ,",
+     "english": "The Sanxia area is suitable for the growth of the indigo plant (馬藍), the raw material for indigo dyeing, and there is also clean river water nearby,",
+     "segs": [
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "地區",
+       "p": "dìqū",
+       "wordId": "b5-1-19"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "原料",
+       "p": "yuánliào",
+       "wordId": "b5-9-41"
+      },
+      {
+       "h": "馬藍",
+       "p": "mǎlán",
+       "wordId": "b5-9-55"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "大菁",
+       "p": "dàjīng",
+       "wordId": "b5-9-55"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "生長",
+       "p": "shēngzhǎng",
+       "wordId": "b5-8-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再加上",
+       "p": "zàijiāshàng",
+       "wordId": "b4-3-21"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "乾淨",
+       "p": "gānjìng",
+       "wordId": "b4-3-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "河水",
+       "p": "héshuǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 158.54,
+      "end": 168.43
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "居民就用家鄉的藍染技術，開始做生意。",
+     "pinyin": "jūmín jiù yòng jiāxiāng de lánrǎn jìshù, kāishǐ zuò shēngyì.",
+     "english": "so the residents used the indigo dyeing techniques of their hometown to start doing business.",
+     "segs": [
+      {
+       "h": "居民",
+       "p": "jūmín",
+       "wordId": "b5-9-42"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "家鄉",
+       "p": "jiāxiāng",
+       "wordId": "b5-9-43"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "生意",
+       "p": "shēngyì"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 168.7,
+      "end": 174.03
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "十九世紀中至二十世紀初，是三峽藍染工藝最繁榮的時期。",
+     "pinyin": "Shíjiǔ shìjì zhōng zhì èrshí shìjì chū, shì Sānxiá lánrǎn gōngyì zuì fánróng de shíqí.",
+     "english": "From the mid-nineteenth century to the early twentieth century was the most prosperous period of Sanxia's indigo dyeing craft.",
+     "segs": [
+      {
+       "h": "十九",
+       "p": "shíjiǔ"
+      },
+      {
+       "h": "世紀",
+       "p": "shìjì",
+       "wordId": "b5-7-8"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "至",
+       "p": "zhì"
+      },
+      {
+       "h": "二十",
+       "p": "èrshí"
+      },
+      {
+       "h": "世紀",
+       "p": "shìjì",
+       "wordId": "b5-7-8"
+      },
+      {
+       "h": "初",
+       "p": "chū"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "繁榮",
+       "p": "fánróng",
+       "wordId": "b5-9-44"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時期",
+       "p": "shíqí"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 174.63,
+      "end": 182.92
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "1970年後，外國的化學染料引進臺灣，取代了天然的藍染，讓三峽染布業受到嚴重的影響。",
+     "pinyin": "1970 nián hòu, wàiguó de huàxué rǎnliào yǐnjìn Táiwan, qǔdàile tiānrán de lánrǎn, ràng Sānxiá rǎnbù yè shòudào yánzhòng de yǐngxiǎng.",
+     "english": "After 1970, foreign chemical dyes were introduced to Taiwan and replaced natural indigo dyeing, which seriously affected Sanxia's cloth-dyeing industry.",
+     "segs": [
+      {
+       "h": "1970",
+       "p": "1970"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "後",
+       "p": "hòu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "化學染料",
+       "p": "huàxuérǎnliào",
+       "wordId": "b5-9-56"
+      },
+      {
+       "h": "引進",
+       "p": "yǐnjìn",
+       "wordId": "b5-9-11"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwan",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "取代了",
+       "p": "qǔdàile"
+      },
+      {
+       "h": "天然",
+       "p": "tiānrán",
+       "wordId": "b5-9-45"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "染布",
+       "p": "rǎnbù",
+       "wordId": "b5-9-40"
+      },
+      {
+       "h": "業",
+       "p": "yè"
+      },
+      {
+       "h": "受到",
+       "p": "shòudào"
+      },
+      {
+       "h": "嚴重",
+       "p": "yánzhòng",
+       "wordId": "b3-8-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "影響",
+       "p": "yǐngxiǎng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 183.78,
+      "end": 196.51
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "近年來，隨著傳統工藝受到重視，三峽藍染也重新受到注意。",
+     "pinyin": "Jìnniánlái, suízhe chuántǒng gōngyì shòudào zhòngshì, Sānxiá lánrǎn yě chóngxīn shòudào zhùyì.",
+     "english": "In recent years, as traditional crafts have been given more attention, Sanxia indigo dyeing has also been noticed again.",
+     "segs": [
+      {
+       "h": "近年來",
+       "p": "jìnniánlái",
+       "wordId": "b5-2-39"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "隨著",
+       "p": "suízhe",
+       "wordId": "b5-2-3"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "受到",
+       "p": "shòudào"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "重新",
+       "p": "chóngxīn",
+       "wordId": "b5-9-38"
+      },
+      {
+       "h": "受到",
+       "p": "shòudào"
+      },
+      {
+       "h": "注意",
+       "p": "zhùyì",
+       "wordId": "b2-9-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 197.14,
+      "end": 205.5
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "關心三峽在地文化的居民發起各種活動，希望傳承三峽藍染的技術。",
+     "pinyin": "Guānxīn Sānxiá zàidì wénhuà de jūmín fāqǐ gè zhǒng huódòng, xīwàng chuánchéng Sānxiá lánrǎn de jìshù.",
+     "english": "Residents who care about Sanxia's local culture have started various activities, hoping to pass on the techniques of Sanxia indigo dyeing.",
+     "segs": [
+      {
+       "h": "關心",
+       "p": "guānxīn",
+       "wordId": "b4-3-33"
+      },
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "在地文化",
+       "p": "zàidìwénhuà",
+       "wordId": "b5-9-48"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "居民",
+       "p": "jūmín",
+       "wordId": "b5-9-42"
+      },
+      {
+       "h": "發起",
+       "p": "fāqǐ",
+       "wordId": "b5-9-46"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "傳承",
+       "p": "chuánchéng",
+       "wordId": "b5-8-40"
+      },
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 205.92,
+      "end": 214.59
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "後來又成立了「藍染展示中心」，民眾可以參觀染布工藝品、參加DIY體驗活動，",
+     "pinyin": "Hòulái yòu chénglìle “Lánrǎn Zhǎnshì Zhōngxīn”, mínzhòng kěyǐ cānguān rǎnbù gōngyìpǐn, cānjiā DIY tǐyàn huódòng,",
+     "english": "Later an \"Indigo Dyeing Exhibition Center\" was also set up, where people can view dyed craft items and take part in DIY experience activities,",
+     "segs": [
+      {
+       "h": "後來",
+       "p": "hòulái",
+       "wordId": "b4-7-5"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "成立了",
+       "p": "chénglìle"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "藍染",
+       "p": "Lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "展示",
+       "p": "Zhǎnshì"
+      },
+      {
+       "h": "中心",
+       "p": "Zhōngxīn"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "民眾",
+       "p": "mínzhòng",
+       "wordId": "b5-5-21"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "參觀",
+       "p": "cānguān",
+       "wordId": "b4-6-17"
+      },
+      {
+       "h": "染布",
+       "p": "rǎnbù",
+       "wordId": "b5-9-40"
+      },
+      {
+       "h": "工藝品",
+       "p": "gōngyìpǐn"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "DIY",
+       "p": "DIY"
+      },
+      {
+       "h": "體驗",
+       "p": "tǐyàn",
+       "wordId": "b5-9-32"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 214.93,
+      "end": 225.79
+     }
+    },
+    {
+     "id": "d1-25",
+     "speaker": "A",
+     "hanzi": "而且在每年夏天舉辦「藍染節」。",
+     "pinyin": "érqiě zài měi nián xiàtiān jǔbàn “Lánrǎn Jié”.",
+     "english": "and an \"Indigo Dyeing Festival\" is held every summer.",
+     "segs": [
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "舉辦",
+       "p": "jǔbàn",
+       "wordId": "b5-9-30"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "藍染",
+       "p": "Lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "節",
+       "p": "Jié"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 226.02,
+      "end": 230.52
+     }
+    },
+    {
+     "id": "d1-26",
+     "speaker": "A",
+     "hanzi": "今天的三峽藍染不只是一種傳統工藝，更象徵文化的傳承與創新。",
+     "pinyin": "Jīntiān de Sānxiá lánrǎn bùzhǐ shì yì zhǒng chuántǒng gōngyì, gèng xiàngzhēng wénhuà de chuánchéng yǔ chuàngxīn.",
+     "english": "Today, Sanxia indigo dyeing is not just a traditional craft but even more a symbol of cultural inheritance and innovation.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "三峽",
+       "p": "Sānxiá",
+       "wordId": "b5-9-51"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "不只",
+       "p": "bùzhǐ"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "傳承",
+       "p": "chuánchéng",
+       "wordId": "b5-8-40"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "創新",
+       "p": "chuàngxīn",
+       "wordId": "b5-5-34"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 231.07,
+      "end": 240.53
+     }
+    }
+   ],
+   "setting": "An essay about two craft towns in New Taipei City: Yingge (ceramics) and Sanxia (indigo dyeing), their history, decline and revival."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "from as small as … to as large as …",
+    "zh": "小自…，大至…"
+   },
+   "pattern": "小自 + A，大至 + B，（都/樣樣）…",
+   "explanation": [
+    "**小自 A，大至 B** names the two ends of a range, \"from the smallest A to the largest B\", which tells the listener that everything in between is included. A and B are the smallest and the biggest example.",
+    "A summing-up clause often follows with 都 or 樣樣 (\"every one of them\"), as in 都得仔細準備好."
+   ],
+   "examples": [
+    {
+     "hanzi": "鶯歌陶瓷產品五花八門，小自茶具、碗盤，大至陶瓷藝術品，樣樣都能讓你驚喜。",
+     "pinyin": "Yīnggē táocí chǎnpǐn wǔhuābāmén, xiǎozì chájù, wǎnpán, dàzhì táocí yìshùpǐn, yàngyàng dōu néng ràng nǐ jīngxǐ.",
+     "english": "Yingge's ceramic products are extremely varied, ranging from small items like tea sets and bowls to large ones like ceramic artworks, and every one of them can delight you.",
+     "segs": [
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "產品",
+       "p": "chǎnpǐn",
+       "wordId": "b3-4-18"
+      },
+      {
+       "h": "五花八門",
+       "p": "wǔhuābāmén",
+       "wordId": "b5-9-33"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "小自",
+       "p": "xiǎozì"
+      },
+      {
+       "h": "茶具",
+       "p": "chájù"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "碗盤",
+       "p": "wǎnpán"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大至",
+       "p": "dàzhì"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "藝術品",
+       "p": "yìshùpǐn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "樣樣",
+       "p": "yàngyàng"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "驚喜",
+       "p": "jīngxǐ",
+       "wordId": "b5-7-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "出國旅行前，小自日常衣物，大至機票、護照，都得仔細準備好。",
+     "pinyin": "Chūguó lǚxíng qián, xiǎozì rìcháng yī wù, dàzhì jī piào, hù zhào, dōu dé zǎixì zhǔnbèi hǎo.",
+     "english": "Before traveling abroad, everything from everyday clothes to plane tickets and passports must be prepared carefully.",
+     "segs": [
+      {
+       "h": "出國",
+       "p": "Chūguó",
+       "wordId": "b2-10-7"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "前",
+       "p": "qián"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "小自",
+       "p": "xiǎozì"
+      },
+      {
+       "h": "日常",
+       "p": "rìcháng",
+       "wordId": "b5-6-24"
+      },
+      {
+       "h": "衣",
+       "p": "yī"
+      },
+      {
+       "h": "物",
+       "p": "wù"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大至",
+       "p": "dàzhì"
+      },
+      {
+       "h": "機",
+       "p": "jī"
+      },
+      {
+       "h": "票",
+       "p": "piào"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "護",
+       "p": "hù"
+      },
+      {
+       "h": "照",
+       "p": "zhào"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "得",
+       "p": "dé",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "仔細",
+       "p": "zǎixì",
+       "wordId": "b3-10-7"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "參加媽祖遶境時會感受到人情味，因為小自飲料、紀念品，大至到當地人家裡休息，當地信徒都會提供。",
+     "pinyin": "Cānjiā Māzǔ ràojìng shí huì gǎnshòudào rénqíngwèi, yīnwèi xiǎozì yǐnliào, jìniànpǐn, dàzhì dào dāngdì rén jiā lǐ xiūxí, dāngdì xìntú dōu huì tí gōng.",
+     "english": "When you take part in the Mazu procession you can feel the human warmth, because the local believers provide everything from drinks and souvenirs to a place to rest in their own homes.",
+     "segs": [
+      {
+       "h": "參加",
+       "p": "Cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "感受到",
+       "p": "gǎnshòudào"
+      },
+      {
+       "h": "人情味",
+       "p": "rénqíngwèi",
+       "wordId": "b5-5-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "小自",
+       "p": "xiǎozì"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "紀念品",
+       "p": "jìniànpǐn",
+       "wordId": "b4-10-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大至",
+       "p": "dàzhì"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "信徒",
+       "p": "xìntú",
+       "wordId": "b5-5-8"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "提",
+       "p": "tí"
+      },
+      {
+       "h": "供",
+       "p": "gōng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "from A, V into B",
+    "zh": "由…V成"
+   },
+   "pattern": "（S）+ 由 + A + V成 + B",
+   "explanation": [
+    "**由** marks the starting point or the material: \"from\", \"out of\". **V成** shows what it turns into. **由 A V成 B** says that A has been turned into, or has developed into, B.",
+    "It can also be used in the passive-style 是…由…V成的 (\"is formed from … by …\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "鶯歌結合傳統工藝與現代設計，由小鎮轉變成具有新風格的文創城市。",
+     "pinyin": "Yīnggē jiéhé chuántǒng gōngyì yǔ xiàndài shèjì, yóu xiǎozhèn zhuǎnbiàn chéng jùyǒu xīn fēnggé de wénchuàng chéngshì.",
+     "english": "Yingge combines traditional craftsmanship with modern design and has changed from a small town into a cultural and creative city with a new style.",
+     "segs": [
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "結合",
+       "p": "jiéhé",
+       "wordId": "b5-9-34"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "設計",
+       "p": "shèjì",
+       "wordId": "b5-5-36"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "由",
+       "p": "yóu"
+      },
+      {
+       "h": "小鎮",
+       "p": "xiǎozhèn"
+      },
+      {
+       "h": "轉變",
+       "p": "zhuǎnbiàn",
+       "wordId": "b5-9-35"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "具有",
+       "p": "jùyǒu",
+       "wordId": "b5-8-9"
+      },
+      {
+       "h": "新",
+       "p": "xīn",
+       "wordId": "b2-7-3"
+      },
+      {
+       "h": "風格",
+       "p": "fēnggé",
+       "wordId": "b5-9-36"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文創",
+       "p": "wénchuàng",
+       "wordId": "b5-9-37"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "臺灣本島的鐵道，由東、西、南、北各主要路線連接成完整的鐵路網。",
+     "pinyin": "Táiwān běndǎo de tiědào, yóu dōng, xī, nán, běi gè zhǔyào lùxiàn liánjiē chéng wánzhěng de tiělùwǎng.",
+     "english": "The railways of Taiwan's main island are joined up, from the main routes in the east, west, south and north, into a complete rail network.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "本島",
+       "p": "běndǎo",
+       "wordId": "b5-3-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "由",
+       "p": "yóu"
+      },
+      {
+       "h": "東",
+       "p": "dōng"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "西",
+       "p": "xī"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "南",
+       "p": "nán"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "北",
+       "p": "běi"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b5-5-14"
+      },
+      {
+       "h": "連接",
+       "p": "liánjiē",
+       "wordId": "b5-3-6"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "完整",
+       "p": "wánzhěng",
+       "wordId": "b5-3-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵路網",
+       "p": "tiělùwǎng",
+       "wordId": "b5-3-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "臺灣的美食是由多樣的傳統飲食文化，不同的食材與烹飪方式融合成的。",
+     "pinyin": "Táiwān de měishí shì yóu duōyàng de chuántǒng yǐnshí wénhuà, bùtóng de shícái yǔ pēngrèn fāngshì rónghé chéng de.",
+     "english": "Taiwan's cuisine has been formed by blending diverse traditional food cultures with different ingredients and cooking methods.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "由",
+       "p": "yóu"
+      },
+      {
+       "h": "多樣",
+       "p": "duōyàng",
+       "wordId": "b5-4-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "食材",
+       "p": "shícái",
+       "wordId": "b5-7-13"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "烹飪",
+       "p": "pēngrèn",
+       "wordId": "b5-7-16"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì",
+       "wordId": "b5-2-6"
+      },
+      {
+       "h": "融合",
+       "p": "rónghé",
+       "wordId": "b5-7-19"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "turn A into B",
+    "zh": "把…V成"
+   },
+   "pattern": "S + 把 + A + V成 + B",
+   "explanation": [
+    "The **把** sentence puts the thing being changed (A) before the verb. The verb describes the action that changes it (染, 改造, 製作), and **成** introduces what it becomes (B).",
+    "Compare 發展成 and 連接成 in Lesson 3: here the subject deliberately changes A into B."
+   ],
+   "examples": [
+    {
+     "hanzi": "「藍染」是一種利用植物的顏色把布染成藍色的工藝。",
+     "pinyin": "Lánrǎn shì yì zhǒng lìyòng zhíwù de yánsè bǎ bù rǎnchéng lánsè de gōngyì.",
+     "english": "\"Indigo dyeing\" is a craft that uses the color of plants to dye cloth blue.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "藍染",
+       "p": "Lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "利用",
+       "p": "lìyòng",
+       "wordId": "b4-10-10"
+      },
+      {
+       "h": "植物",
+       "p": "zhíwù",
+       "wordId": "b5-9-39"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "顏色",
+       "p": "yánsè",
+       "wordId": "b2-5-4"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "布",
+       "p": "bù"
+      },
+      {
+       "h": "染成",
+       "p": "rǎnchéng"
+      },
+      {
+       "h": "藍色",
+       "p": "lánsè",
+       "wordId": "b2-5-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "老闆計畫把老舊的公寓一樓改造成設備良好的健身房。",
+     "pinyin": "Lǎobǎn jìhuà bǎ lǎo jiù de gōngyù yìlóu gǎizào chéng shèbèi liánghǎo de jiànshēnfáng.",
+     "english": "The owner plans to convert the ground floor of the old apartment building into a well-equipped gym.",
+     "segs": [
+      {
+       "h": "老闆",
+       "p": "Lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "計畫",
+       "p": "jìhuà",
+       "wordId": "b2-10-4"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "老",
+       "p": "lǎo"
+      },
+      {
+       "h": "舊",
+       "p": "jiù",
+       "wordId": "b4-3-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "一樓",
+       "p": "yìlóu",
+       "wordId": "b2-8-26"
+      },
+      {
+       "h": "改造",
+       "p": "gǎizào",
+       "wordId": "b5-9-29"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "良好",
+       "p": "liánghǎo",
+       "wordId": "b5-1-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "健身房",
+       "p": "jiànshēnfáng",
+       "wordId": "b5-1-30"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "到鶯歌的觀光客能自己體驗怎麼把黏土製作成一個杯子。",
+     "pinyin": "Dào Yīnggē de guānguāngkè néng zìjǐ tǐyàn zěnme bǎ niántǔ zhìzuò chéng yí gè bēi zi.",
+     "english": "Tourists who come to Yingge can experience for themselves how to make clay into a cup.",
+     "segs": [
+      {
+       "h": "到",
+       "p": "Dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "觀光客",
+       "p": "guānguāngkè",
+       "wordId": "b4-6-11"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "體驗",
+       "p": "tǐyàn",
+       "wordId": "b5-9-32"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "黏土",
+       "p": "niántǔ",
+       "wordId": "b5-9-7"
+      },
+      {
+       "h": "製作",
+       "p": "zhìzuò",
+       "wordId": "b5-9-8"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "gè",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "子",
+       "p": "zi"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "A 把 sentence needs a result after the verb: 把黏土製作成杯子, not just 把黏土製作."
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What did the Wu family find when they came to Yingge in the early nineteenth century?",
+   "options": [
+    "A river full of fish",
+    "The local clay was suitable for making pottery",
+    "A museum",
+    "A large ceramics factory"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why did Yingge's ceramics industry decline in the 1990s?",
+   "options": [
+    "Everyone moved to Sanxia",
+    "There was no more clay",
+    "Cheap imported ceramics and rising labor costs closed many factories",
+    "The government banned pottery"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What did the government do to preserve Yingge's ceramics culture?",
+   "options": [
+    "It closed all remaining factories",
+    "It set up the Yingge Ceramics Museum, renovated the old street and held exhibitions and DIY activities",
+    "It imported cheap ceramics",
+    "It stopped tourists from visiting"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why did Sanxia become a place for indigo dyeing?",
+   "options": [
+    "There was a large ceramics industry",
+    "Chemical dyes were invented there",
+    "It had no rivers",
+    "The area suited the indigo plant and had clean river water, and settlers brought dyeing skills from their hometown"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-18"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What happened to Sanxia's dyeing industry after 1970?",
+   "options": [
+    "Foreign chemical dyes replaced natural indigo and seriously hurt the industry",
+    "It moved to Yingge",
+    "It stopped using cloth",
+    "It reached its most prosperous period"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-21"
+   ]
+  }
+ ],
+ "blurb": "An essay on Yingge ceramics and Sanxia indigo dyeing: how two craft towns rose, declined and found new life.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-9-text.mp3",
+    "duration": 240.85,
+    "bytes": 963884
+   }
+  }
+ }
+}

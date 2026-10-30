@@ -1,0 +1,2307 @@
+{
+ "schema": 1,
+ "id": "2-2",
+ "book": 2,
+ "lesson": 2,
+ "title": {
+  "zh": "我想給爸爸媽媽買禮物",
+  "pinyin": "Wǒ Xiǎng Gěi Bàba Māma Mǎi Lǐwù",
+  "en": "I Would Like to Buy Gifts for My Parents"
+ },
+ "estMinutes": 12,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Talk about what gifts to buy for family",
+    "List the advantages of shopping online",
+    "Compare the differences of shopping online versus in- person"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "家文",
+      "pinyin": "Jiāwén",
+      "en": "Jiawen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "明文",
+      "pinyin": "Míngwén",
+      "en": "Mingwen"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（家文和明文要給家人買禮物）",
+     "pinyin": "(Jiāwén hé Míngwén yào gěi jiārén mǎi lǐwù)",
+     "english": "(Jiawen and Mingwen want to buy gifts for their family.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.8
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "大哥，我下個星期回臺灣。這個星期六我想去給爸爸媽媽買禮物。",
+     "pinyin": "Dàgē, wǒ xià ge xīngqí huí Táiwān. Zhèi ge xīngqíliù wǒ xiǎng qù gěi bàba māma mǎi lǐwù.",
+     "english": "Big brother, I'm going back to Taiwan next week. This Saturday I'd like to go and buy gifts for Mom and Dad.",
+     "segs": [
+      {
+       "h": "大哥",
+       "p": "dàgē",
+       "wordId": "b1-8-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "下個星期",
+       "p": "xiàgexīngqí",
+       "wordId": "b2-2-26"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "星期六",
+       "p": "xīngqíliù",
+       "wordId": "b1-9-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 5.41,
+      "end": 18.58
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "你想給他們買什麼？",
+     "pinyin": "Nǐ xiǎng gěi tāmen mǎi shénme?",
+     "english": "What do you want to buy for them?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 19.29,
+      "end": 22.15
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "我想給爸爸買一個帽子，給媽媽買一件衣服，還想買兩盒巧克力。",
+     "pinyin": "Wǒ xiǎng gěi bàba mǎi yí ge màozi, gěi māma mǎi yí jiàn yīfú, hái xiǎng mǎi liǎng hé qiǎokèlì.",
+     "english": "I want to buy a hat for Dad, a piece of clothing for Mom, and also two boxes of chocolate.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "帽子",
+       "p": "màozi",
+       "wordId": "b2-2-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "衣服",
+       "p": "yīfú",
+       "wordId": "b2-2-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "盒",
+       "p": "hé",
+       "wordId": "b2-2-6"
+      },
+      {
+       "h": "巧克力",
+       "p": "qiǎokèlì",
+       "wordId": "b2-2-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 22.81,
+      "end": 35.76
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "你要不要上網買？在網路商店買東西比較方便。",
+     "pinyin": "Nǐ yào bú yào shàng wǎng mǎi? Zài wǎnglù shāngdiàn mǎi dōngxi bǐjiào fāngbiàn.",
+     "english": "Do you want to shop online? Buying things at an online store is more convenient.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "上網",
+       "p": "shàngwǎng",
+       "wordId": "b2-2-22"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "商店",
+       "p": "shāngdiàn",
+       "wordId": "b2-2-9"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 36.56,
+      "end": 43.59
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "網路商店的東西又好又便宜。可是因為我喜歡逛街，所以想去百貨公司買。",
+     "pinyin": "Wǎnglù shāngdiàn de dōngxi yòu hǎo yòu piányí. Kěshì yīnwèi wǒ xǐhuān guàng jiē, suǒyǐ xiǎng qù bǎihuò gōngsī mǎi.",
+     "english": "Things in online stores are both good and cheap. But because I like strolling around the shops, I'd like to go and buy at the department store.",
+     "segs": [
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "商店",
+       "p": "shāngdiàn",
+       "wordId": "b2-2-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "逛街",
+       "p": "guàngjiē",
+       "wordId": "b2-2-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "百貨公司",
+       "p": "bǎihuògōngsī",
+       "wordId": "b2-2-17"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.44,
+      "end": 58.8
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "好，這個週末我有空，我們去百貨公司買。",
+     "pinyin": "Hǎo, zhèi ge zhōumò wǒ yǒu kòng, wǒmen qù bǎihuò gōngsī mǎi.",
+     "english": "Okay. I'm free this weekend, so let's go to the department store.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有空",
+       "p": "yǒukòng",
+       "wordId": "b2-2-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "百貨公司",
+       "p": "bǎihuògōngsī",
+       "wordId": "b2-2-17"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 59.52,
+      "end": 66.6
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "我也想給姊姊買一個背包。",
+     "pinyin": "Wǒ yě xiǎng gěi jiějie mǎi yí ge bēibāo.",
+     "english": "I'd also like to buy a backpack for our older sister.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "背包",
+       "p": "bēibāo",
+       "wordId": "b2-2-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 67.37,
+      "end": 72.38
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "對，她喜歡旅行，背包很有用。還可以給她買太陽眼鏡。",
+     "pinyin": "Duì, tā xǐhuān lǚxíng, bēibāo hěn yǒuyòng. Hái kěyǐ gěi tā mǎi tàiyáng yǎnjìng.",
+     "english": "Right, she likes to travel, so a backpack is very useful. We could also buy her sunglasses.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b2-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "背包",
+       "p": "bēibāo",
+       "wordId": "b2-2-18"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "有用",
+       "p": "yǒuyòng",
+       "wordId": "b2-2-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "太陽眼鏡",
+       "p": "tàiyángyǎnjìng",
+       "wordId": "b2-2-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 72.87,
+      "end": 81.98
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "星期六我們什麼時候出門？",
+     "pinyin": "Xīngqíliù wǒmen shénme shíhòu chū mén?",
+     "english": "What time shall we leave on Saturday?",
+     "segs": [
+      {
+       "h": "星期六",
+       "p": "xīngqíliù",
+       "wordId": "b1-9-8"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "出門",
+       "p": "chūmén",
+       "wordId": "b2-2-25"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 82.69,
+      "end": 87.67
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "下午一點，好不好？",
+     "pinyin": "Xiàwǔ yì diǎn, hǎo bù hǎo?",
+     "english": "One o'clock in the afternoon, okay?",
+     "segs": [
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 88.52,
+      "end": 91.46
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "好，謝謝大哥。",
+     "pinyin": "Hǎo, xièxie dàgē.",
+     "english": "Okay, thanks, big brother.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "大哥",
+       "p": "dàgē",
+       "wordId": "b1-8-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 92.14,
+      "end": 95.18
+     }
+    }
+   ],
+   "setting": "Jiawen tells his older brother Mingwen that he is going home to Taiwan next week and wants to buy gifts for his family."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "給: for (someone)",
+    "zh": "給"
+   },
+   "pattern": "S + 給 + someone + V + O",
+   "explanation": [
+    "As a preposition, **給** introduces the person an action is done for: 給我弟弟買 = buy (something) for my younger brother. The 給 phrase goes before the main verb.",
+    "給 can also be a verb meaning \"to give\"; in this pattern it is a preposition."
+   ],
+   "examples": [
+    {
+     "hanzi": "我要給我弟弟買一雙運動鞋。",
+     "pinyin": "Wǒ yào gěi wǒ dìdi mǎi yì shuāng yùndòng xié.",
+     "english": "I'm going to buy a pair of sports shoes for my younger brother.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞想給她先生買手機。",
+     "pinyin": "Gāo Lìyǎ xiǎng gěi tā xiānshēng mǎi shǒujī.",
+     "english": "Gloria wants to buy a cell phone for her husband.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "手機",
+       "p": "shǒujī",
+       "wordId": "b1-7-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我要給我父母做晚飯。",
+     "pinyin": "Wǒ yào gěi wǒ fùmǔ zuò wǎnfàn.",
+     "english": "I'm going to cook dinner for my parents.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文想給家文做牛肉麵。",
+     "pinyin": "Míngwén xiǎng gěi Jiāwén zuò niúròu miàn.",
+     "english": "Mingwen wants to cook beef noodle soup for Jiawen.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "Time words: day, week, month, year"
+   },
+   "pattern": "上 / 這 / 下 + 個 + 星期 (禮拜) / 月;  去年, 今年, 明年",
+   "explanation": [
+    "Days: 昨天 (yesterday), 今天 (today), 明天 (tomorrow).",
+    "Weeks: 上個星期 / 上個禮拜 (last week), 這個星期 / 這個禮拜 (this week), 下個星期 / 下個禮拜 (next week).",
+    "Months: 上個月 (last month), 這個月 (this month), 下個月 (next month).",
+    "Years: 去年 (last year), 今年 (this year), 明年 (next year).",
+    "Time words usually go after the subject or at the start of the sentence, before the verb."
+   ],
+   "examples": [
+    {
+     "hanzi": "家文什麼時候回臺灣？",
+     "pinyin": "Jiāwén shénme shíhòu huí Táiwān?",
+     "english": "When is Jiawen going back to Taiwan?",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文下個星期三回臺灣。",
+     "pinyin": "Jiāwén xià ge xīngqísān huí Táiwān.",
+     "english": "Jiawen is going back to Taiwan next Wednesday.",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "星期三",
+       "p": "xīngqísān"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞今年的生日是星期幾？",
+     "pinyin": "Gāo Lìyǎ jīnnián de shēngrì shì xīngqí jǐ?",
+     "english": "What day of the week is Gloria's birthday this year?",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞今年的生日是星期六。",
+     "pinyin": "Gāo Lìyǎ jīnnián de shēngrì shì xīngqíliù.",
+     "english": "Gloria's birthday this year is on a Saturday.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "星期六",
+       "p": "xīngqíliù",
+       "wordId": "b1-9-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "麗莎昨天跟誰一起跑步？",
+     "pinyin": "Lìshā zuótiān gēn shéi yìqǐ pǎobù?",
+     "english": "Who did Lisa go running with yesterday?",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "麗莎昨天跟家文一起跑步。",
+     "pinyin": "Lìshā zuótiān gēn Jiāwén yìqǐ pǎobù.",
+     "english": "Lisa went running with Jiawen yesterday.",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文什麼時候要去迪士尼樂園玩？",
+     "pinyin": "Míngwén shénme shíhòu yào qù Díshìní lèyuán wán?",
+     "english": "When is Mingwen going to Disneyland?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "迪士尼樂園",
+       "p": "Díshìnílèyuán",
+       "wordId": "b1-5-18"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文下個月五號要去迪士尼樂園玩。",
+     "pinyin": "Míngwén xià ge yuè wǔ hào yào qù Díshìní lèyuán wán.",
+     "english": "Mingwen is going to Disneyland on the fifth of next month.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "迪士尼樂園",
+       "p": "Díshìnílèyuán",
+       "wordId": "b1-5-18"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "又 ... 又 ...: both ... and ...",
+    "zh": "又⋯⋯又⋯⋯"
+   },
+   "pattern": "S + 又 + stative verb 1 + 又 + stative verb 2",
+   "explanation": [
+    "**又 ... 又 ...** links two stative verbs (adjectives) that describe the same thing. Both are positive (又便宜又好吃, cheap and tasty) or both are negative (又貴又難吃, expensive and awful)."
+   ],
+   "examples": [
+    {
+     "hanzi": "網路商店的東西又好又便宜。",
+     "pinyin": "Wǎnglù shāngdiàn de dōngxi yòu hǎo yòu piányí.",
+     "english": "The goods in online stores are both good and cheap.",
+     "segs": [
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "商店",
+       "p": "shāngdiàn",
+       "wordId": "b2-2-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這雙運動鞋又便宜又舒服。",
+     "pinyin": "Zhèi shuāng yùndòng xié yòu piányí yòu shūfú.",
+     "english": "This pair of sports shoes is both cheap and comfortable.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師寫字寫得又快又好。",
+     "pinyin": "Lǐ lǎoshī xiě zì xiě de yòu kuài yòu hǎo.",
+     "english": "Teacher Li writes both quickly and well.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "寫字",
+       "p": "xiězì",
+       "wordId": "b1-10-20"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b1-10-24"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這家餐廳的牛肉麵又好吃又便宜。",
+     "pinyin": "Zhèi jiā cāntīng de niúròu miàn yòu hǎochī yòu piányí.",
+     "english": "This restaurant's beef noodle soup is both delicious and cheap.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "因為 ..., 所以 ...: because ..., so ...",
+    "zh": "因為⋯⋯，所以⋯⋯"
+   },
+   "pattern": "因為 + cause clause，所以 + result clause",
+   "explanation": [
+    "**因為 ... 所以 ...** links a cause and its result. The cause always comes first.",
+    "Mandarin often uses both words together, where English uses only one of \"because\" or \"so\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "你為什麼買巧克力？",
+     "pinyin": "Nǐ wèishéme mǎi qiǎokèlì?",
+     "english": "Why did you buy chocolate?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishéme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "巧克力",
+       "p": "qiǎokèlì",
+       "wordId": "b2-2-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "因為我父母都很喜歡吃巧克力，所以我想送他們一盒巧克力。",
+     "pinyin": "Yīnwèi wǒ fùmǔ dōu hěn xǐhuān chī qiǎokèlì, suǒyǐ wǒ xiǎng sòng tāmen yì hé qiǎokèlì.",
+     "english": "Because my parents both like chocolate, I want to give them a box of chocolate.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "巧克力",
+       "p": "qiǎokèlì",
+       "wordId": "b2-2-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "盒",
+       "p": "hé",
+       "wordId": "b2-2-6"
+      },
+      {
+       "h": "巧克力",
+       "p": "qiǎokèlì",
+       "wordId": "b2-2-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你為什麼不跟朋友去吃晚飯？",
+     "pinyin": "Nǐ wèishéme bù gēn péngyǒu qù chī wǎnfàn?",
+     "english": "Why don't you go to dinner with your friends?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishéme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "因為我今天太忙，所以不能跟朋友去吃晚飯。",
+     "pinyin": "Yīnwèi wǒ jīntiān tài máng, suǒyǐ bù néng gēn péngyǒu qù chī wǎnfàn.",
+     "english": "Because I'm too busy today, I can't go to dinner with my friends.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王小姐為什麼喜歡上網買東西？",
+     "pinyin": "Wáng xiǎojiě wèishéme xǐhuān shàng wǎng mǎi dōngxi?",
+     "english": "Why does Ms. Wang like to shop online?",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishéme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "上網",
+       "p": "shàngwǎng",
+       "wordId": "b2-2-22"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "因為網路商店的東西很便宜，所以王小姐常常上網買東西。",
+     "pinyin": "Yīnwèi wǎnglù shāngdiàn de dōngxi hěn piányí, suǒyǐ Wáng xiǎojiě chángcháng shàng wǎng mǎi dōngxi.",
+     "english": "Because the things in online stores are cheap, Ms. Wang often shops online.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "商店",
+       "p": "shāngdiàn",
+       "wordId": "b2-2-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "上網",
+       "p": "shàngwǎng",
+       "wordId": "b2-2-22"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞今天為什麼請明文吃晚飯？",
+     "pinyin": "Gāo Lìyǎ jīntiān wèishéme qǐng Míngwén chī wǎnfàn?",
+     "english": "Why is Gloria treating Mingwen to dinner today?",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishéme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "因為今天是明文的生日，所以她請明文去吃晚飯。",
+     "pinyin": "Yīnwèi jīntiān shì Míngwén de shēngrì, suǒyǐ tā qǐng Míngwén qù chī wǎnfàn.",
+     "english": "Because today is Mingwen's birthday, she is treating Mingwen to dinner.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "When is Jiawen going back to Taiwan?",
+   "options": [
+    "Next week",
+    "Next month",
+    "This Saturday",
+    "Tomorrow"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Jiawen want to buy for his father?",
+   "options": [
+    "A backpack",
+    "A hat",
+    "Chocolate",
+    "Sunglasses"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why does Jiawen want to go to the department store instead of shopping online?",
+   "options": [
+    "It is cheaper",
+    "It is closer",
+    "He likes strolling around the shops",
+    "Online stores have no hats"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Mingwen suggest buying for their sister besides a backpack?",
+   "options": [
+    "Chocolate",
+    "A skirt",
+    "A hat",
+    "Sunglasses"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What time will they leave on Saturday?",
+   "options": [
+    "One in the afternoon",
+    "Ten in the morning",
+    "Noon",
+    "Six in the evening"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-11"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-2-text.mp3",
+    "duration": 95.5,
+    "bytes": 382508
+   }
+  }
+ }
+}

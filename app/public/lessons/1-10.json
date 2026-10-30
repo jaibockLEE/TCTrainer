@@ -1,0 +1,2401 @@
+{
+ "schema": 1,
+ "id": "1-10",
+ "book": 1,
+ "lesson": 10,
+ "title": {
+  "zh": "學華語難不難？",
+  "pinyin": "Xué Huáyǔ Nán Bù Nán?",
+  "en": "Is It Hard to Learn Mandarin?"
+ },
+ "estMinutes": 11,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe one’s experience studying a language",
+    "Talk about one’s skill through learning",
+    "Comment on one’s language ability",
+    "Ask others’ performance in some task"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "Lisa",
+      "pinyin": "Lisa",
+      "en": "Lisa"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "Gloria，休息一下。我們去喝杯咖啡吧。",
+     "pinyin": "Gloria, xiūxí yíxià. Wǒmen qù hē bēi kāfēi ba!",
+     "english": "Gloria, take a break. Let us go and have a cup of coffee.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "gloria"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 5.72
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "好，我今天很忙，現在要休息一下。",
+     "pinyin": "Hǎo, wǒ jīntiān hěn máng, xiànzài yào xiūxí yíxià.",
+     "english": "OK. I have been very busy today, and I need to take a break now.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 6.36,
+      "end": 13.68
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "N",
+     "hanzi": "（休息室）",
+     "pinyin": "(Xiūxí shì)",
+     "english": "(In the lounge.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 14.32,
+      "end": 16.17
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "妳現在學華語，學得怎麼樣？",
+     "pinyin": "Nǐ xiànzài xué Huáyǔ, xué de zěnmeyàng?",
+     "english": "How is your Chinese study going now?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 16.71,
+      "end": 20.31
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "我覺得自己學得不錯。",
+     "pinyin": "Wǒ juéde zìjǐ xué de búcuò.",
+     "english": "I think I am doing quite well.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.12,
+      "end": 24.86
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "學華語難不難？",
+     "pinyin": "Xué Huáyǔ nán bù nán?",
+     "english": "Is learning Chinese hard?",
+     "segs": [
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 25.55,
+      "end": 27.99
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "我覺得說話不難，可是寫字有一點難。",
+     "pinyin": "Wǒ juéde shuō huà bù nán, kěshì xiě zì yǒu yìdiǎn nán.",
+     "english": "I think speaking is not hard, but writing characters is a little hard.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "說話",
+       "p": "shuōhuà",
+       "wordId": "b1-10-19"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "寫字",
+       "p": "xiězì",
+       "wordId": "b1-10-20"
+      },
+      {
+       "h": "有一點",
+       "p": "yǒuyìdiǎn",
+       "wordId": "b1-10-21"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 28.75,
+      "end": 35.7
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "妳會寫多少字？",
+     "pinyin": "Nǐ huì xiě duōshǎo zì?",
+     "english": "How many characters can you write?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "字",
+       "p": "zì",
+       "wordId": "b1-10-17"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 36.64,
+      "end": 38.77
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "差不多三十個字，我還會寫我的華語名字。",
+     "pinyin": "Chābùduō sānshí ge zì, wǒ hái huì xiě wǒ de Huáyǔ míngzi.",
+     "english": "About thirty characters. I can also write my Chinese name.",
+     "segs": [
+      {
+       "h": "差不多",
+       "p": "chābùduō",
+       "wordId": "b1-10-16"
+      },
+      {
+       "h": "三十",
+       "p": "sānshí"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "字",
+       "p": "zì",
+       "wordId": "b1-10-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "名字",
+       "p": "míngzi",
+       "wordId": "b1-1-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.7,
+      "end": 47.05
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "妳平常跟誰一起練習說話？",
+     "pinyin": "Nǐ píngcháng gēn shéi yìqǐ liànxí shuō huà?",
+     "english": "Who do you usually practice speaking with?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "練習",
+       "p": "liànxí",
+       "wordId": "b1-10-18"
+      },
+      {
+       "h": "說話",
+       "p": "shuōhuà",
+       "wordId": "b1-10-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 48.16,
+      "end": 52.0
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "我常常跟明文聊天，練習我的華語。",
+     "pinyin": "Wǒ chángcháng gēn Míngwén liáo tiān, liànxí wǒ de Huáyǔ.",
+     "english": "I often chat with Mingwen to practice my Chinese.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "聊天",
+       "p": "liáotiān",
+       "wordId": "b1-10-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "練習",
+       "p": "liànxí",
+       "wordId": "b1-10-18"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 53.19,
+      "end": 58.32
+     }
+    }
+   ],
+   "setting": "Lisa and Gloria take a coffee break and talk about learning Chinese."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "得: how well someone does something",
+    "zh": "得"
+   },
+   "pattern": "S + V + O, V + 得 + adjective",
+   "explanation": [
+    "To say how well someone does something, repeat the verb: first verb + object, then verb + **得** + a describing word. 她唱歌，唱得很好 \"She sings very well\".",
+    "The question is 怎麼樣 or 好不好: 他跳得怎麼樣？ The negative puts 不 before the describing word: 唱得不好."
+   ],
+   "examples": [
+    {
+     "hanzi": "Gloria學華語，學得怎麼樣？",
+     "pinyin": "Gloria xué Huáyǔ, xué de zěnmeyàng?",
+     "english": "How is Gloria doing at learning Chinese?",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她學華語，學得不錯。",
+     "pinyin": "Tā xué Huáyǔ, xué de búcuò.",
+     "english": "She is learning Chinese quite well.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "林小姐唱歌，唱得好不好？",
+     "pinyin": "Lín xiǎojiě chàng gē, chàng de hǎo bù hǎo?",
+     "english": "Does Ms. Lin sing well?",
+     "segs": [
+      {
+       "h": "林",
+       "p": "lín",
+       "wordId": "b1-7-4"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "唱",
+       "p": "chàng"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她唱得不好。",
+     "pinyin": "Tā chàng de bù hǎo.",
+     "english": "She does not sing well.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "唱",
+       "p": "chàng"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你妹妹跳舞，跳得怎麼樣？",
+     "pinyin": "Nǐ mèimei tiào wǔ, tiào de zěnmeyàng?",
+     "english": "How well does your younger sister dance?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "跳",
+       "p": "tiào"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "跳得很好。",
+     "pinyin": "Tiào de hěn hǎo.",
+     "english": "She dances very well.",
+     "segs": [
+      {
+       "h": "跳",
+       "p": "tiào"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師寫字，寫得很快嗎？",
+     "pinyin": "Lǐ lǎoshī xiě zì, xiě de hěn kuài ma?",
+     "english": "Does Teacher Li write characters fast?",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "寫字",
+       "p": "xiězì",
+       "wordId": "b1-10-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b1-10-24"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師寫得很快。你呢？",
+     "pinyin": "Lǐ lǎoshī xiě de hěn kuài. Nǐ ne?",
+     "english": "Teacher Li writes fast. And you?",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b1-10-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "有一點: \"a little\"",
+    "zh": "有一點"
+   },
+   "pattern": "S + 有一點 + adjective",
+   "explanation": [
+    "**有一點** (often shortened to 有點) means \"a little\" or \"somewhat\". It is used before an adjective that has a negative feeling: 有一點難 \"a little hard\", 有點貴 \"a bit expensive\".",
+    "Do not use it with a positive word: you cannot say 有一點好吃."
+   ],
+   "examples": [
+    {
+     "hanzi": "法文難不難？",
+     "pinyin": "Fǎwén nán bù nán?",
+     "english": "Is French hard?",
+     "segs": [
+      {
+       "h": "法文",
+       "p": "fǎwén",
+       "wordId": "b1-4-12"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我覺得法文有一點難。",
+     "pinyin": "Wǒ juéde Fǎwén yǒu yìdiǎn nán.",
+     "english": "I think French is a little hard.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "法文",
+       "p": "Fǎwén",
+       "wordId": "b1-4-12"
+      },
+      {
+       "h": "有一點",
+       "p": "yǒuyìdiǎn",
+       "wordId": "b1-10-21"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你的工作忙不忙？",
+     "pinyin": "Nǐ de gōngzuò máng bù máng?",
+     "english": "Is your work busy?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我的工作有一點忙。",
+     "pinyin": "Wǒ de gōngzuò yǒu yìdiǎn máng.",
+     "english": "My work is a little busy.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "有一點",
+       "p": "yǒuyìdiǎn",
+       "wordId": "b1-10-21"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你今天怎麼樣？",
+     "pinyin": "Nǐ jīntiān zěnmeyàng?",
+     "english": "How are you today?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不錯，可是有點累。",
+     "pinyin": "Búcuò, kěshì yǒu diǎn lèi.",
+     "english": "Not bad, but a little tired.",
+     "segs": [
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這雙運動鞋怎麼樣？",
+     "pinyin": "Zhè shuāng yùndòng xié zěnmeyàng?",
+     "english": "How are these sports shoes?",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這雙運動鞋不錯，可是有點貴。",
+     "pinyin": "Zhè shuāng yùndòng xié búcuò, kěshì yǒu diǎn guì.",
+     "english": "These sports shoes are good, but a little expensive.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "會: \"can, know how to\"",
+    "zh": "會"
+   },
+   "pattern": "S + 會 + V (+ O);  S + 不會 + V;  S + 會不會 + V?",
+   "explanation": [
+    "**會** means \"can\" in the sense of a skill you have learned. It goes before the main verb.",
+    "Negative: **不會**. Question: 會不會 or add 嗎."
+   ],
+   "examples": [
+    {
+     "hanzi": "Lisa會不會說華語？",
+     "pinyin": "Lisa huì bú huì shuō Huáyǔ?",
+     "english": "Can Lisa speak Chinese?",
+     "segs": [
+      {
+       "h": "Lisa",
+       "p": "Lisa"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Lisa不會說華語。",
+     "pinyin": "Lisa bú huì shuō Huáyǔ.",
+     "english": "Lisa cannot speak Chinese.",
+     "segs": [
+      {
+       "h": "Lisa",
+       "p": "Lisa"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李小姐會不會跳舞？",
+     "pinyin": "Lǐ xiǎojiě huì bú huì tiào wǔ?",
+     "english": "Can Ms. Li dance?",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李小姐會跳舞，她很喜歡跳舞。",
+     "pinyin": "Lǐ xiǎojiě huì tiào wǔ, tā hěn xǐhuān tiàowǔ.",
+     "english": "Ms. Li can dance, and she likes dancing very much.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "誰會說法文？",
+     "pinyin": "Shéi huì shuō Fǎwén?",
+     "english": "Who can speak French?",
+     "segs": [
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "法文",
+       "p": "Fǎwén",
+       "wordId": "b1-4-12"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張先生和張太太都會說法文。",
+     "pinyin": "Zhāng xiānshēng hàn Zhāng tàitai dōu huì shuō Fǎwén.",
+     "english": "Mr. Zhang and Mrs. Zhang can both speak French.",
+     "segs": [
+      {
+       "h": "張",
+       "p": "zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "張",
+       "p": "Zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "法文",
+       "p": "Fǎwén",
+       "wordId": "b1-4-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你會不會做飯？",
+     "pinyin": "Nǐ huì bú huì zuò fàn?",
+     "english": "Can you cook?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我會做飯，我常常自己在家做飯。",
+     "pinyin": "Wǒ huì zuò fàn, wǒ chángcháng zìjǐ zàijiā zuò fàn.",
+     "english": "I can cook. I often cook at home myself.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "在家",
+       "p": "zàijiā"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "多少 and 幾: \"how many\"",
+    "zh": "多少 / 幾"
+   },
+   "pattern": "S + V + 多少 (+ measure word) + N;  S + V + 幾 + measure word + N",
+   "explanation": [
+    "Both **多少** and **幾** ask \"how many\" or \"how much\". 多少 can be used for any amount and the measure word can be left out.",
+    "**幾** is used for small numbers (under about ten) and always needs a measure word: 幾個弟弟."
+   ],
+   "examples": [
+    {
+     "hanzi": "你會寫多少字？",
+     "pinyin": "Nǐ huì xiě duōshǎo zì?",
+     "english": "How many characters can you write?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b1-10-14"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "字",
+       "p": "zì",
+       "wordId": "b1-10-17"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "差不多一百個字。",
+     "pinyin": "Chābùduō yì bǎi ge zì.",
+     "english": "About one hundred characters.",
+     "segs": [
+      {
+       "h": "差不多",
+       "p": "chābùduō",
+       "wordId": "b1-10-16"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "百",
+       "p": "bǎi",
+       "wordId": "b1-7-35"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "字",
+       "p": "zì",
+       "wordId": "b1-10-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師有多少學生？",
+     "pinyin": "Lǐ lǎoshī yǒu duōshǎo xuéshēng?",
+     "english": "How many students does Teacher Li have?",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師有三十五個學生。",
+     "pinyin": "Lǐ lǎoshī yǒu sānshíwǔ ge xuéshēng.",
+     "english": "Teacher Li has thirty-five students.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "三十五",
+       "p": "sānshíwǔ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "那個學校有二十位老師。",
+     "pinyin": "Nà ge xuéxiào yǒu èrshí wèi lǎoshī.",
+     "english": "That school has twenty teachers.",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "二十",
+       "p": "èrshí"
+      },
+      {
+       "h": "位",
+       "p": "wèi",
+       "wordId": "b1-7-2"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你有多少朋友？",
+     "pinyin": "Nǐ yǒu duōshǎo péngyǒu?",
+     "english": "How many friends do you have?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我有三十個朋友。",
+     "pinyin": "Wǒ yǒu sānshí ge péngyǒu.",
+     "english": "I have thirty friends.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "三十",
+       "p": "sānshí"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文有幾個弟弟？",
+     "pinyin": "Míngwén yǒu jǐ ge dìdi?",
+     "english": "How many younger brothers does Mingwen have?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他有兩個弟弟。",
+     "pinyin": "Tā yǒu liǎng ge dìdi.",
+     "english": "He has two younger brothers.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文有幾雙運動鞋？",
+     "pinyin": "Jiāwén yǒu jǐ shuāng yùndòng xié?",
+     "english": "How many pairs of sports shoes does Jiawen have?",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文有五雙運動鞋。",
+     "pinyin": "Jiāwén yǒu wǔ shuāng yùndòng xié.",
+     "english": "Jiawen has five pairs of sports shoes.",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Lisa要喝幾杯咖啡？",
+     "pinyin": "Lisa yào hē jǐ bēi kāfēi?",
+     "english": "How many cups of coffee does Lisa want?",
+     "segs": [
+      {
+       "h": "Lisa",
+       "p": "Lisa"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Lisa只要喝一杯咖啡。",
+     "pinyin": "Lisa zhǐ yào hē yì bēi kāfēi.",
+     "english": "Lisa only wants one cup of coffee.",
+     "segs": [
+      {
+       "h": "Lisa",
+       "p": "Lisa"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你要送你妹妹幾個禮物？",
+     "pinyin": "Nǐ yào sòng nǐ mèimei jǐ ge lǐwù?",
+     "english": "How many presents do you want to give your younger sister?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我只要送她一個禮物。",
+     "pinyin": "Wǒ zhǐ yào sòng tā yí ge lǐwù.",
+     "english": "I only want to give her one present.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do Lisa and Gloria go to do?",
+   "options": [
+    "Have coffee",
+    "Go shopping",
+    "Write characters",
+    "Have lunch"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-1"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How does Gloria think her Chinese is?",
+   "options": [
+    "Pretty good",
+    "Not good at all",
+    "She has not started",
+    "Perfect"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-5"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria find a little hard?",
+   "options": [
+    "Speaking",
+    "Listening",
+    "Writing characters",
+    "Singing"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "About how many characters can Gloria write?",
+   "options": [
+    "About ten",
+    "About thirty",
+    "About one hundred",
+    "About three hundred"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Who does Gloria practice speaking with?",
+   "options": [
+    "Lisa",
+    "Mingwen",
+    "Her teacher",
+    "Jiawen"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-11"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-10-text.mp3",
+    "duration": 58.64,
+    "bytes": 235069
+   }
+  }
+ }
+}

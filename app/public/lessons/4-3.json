@@ -1,0 +1,3160 @@
+{
+ "schema": 1,
+ "id": "4-3",
+ "book": 4,
+ "lesson": 3,
+ "title": {
+  "zh": "我租的公寓不錯",
+  "pinyin": "Wǒ Zū de Gōngyù Bùcuò",
+  "en": "I Have Rented a Pretty Nice Apartment"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "State your residential needs.",
+    "Describe the surroundings of your residence.",
+    "State the circumstances of renting a place to live."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王家文",
+      "pinyin": "Wáng Jiāwén",
+      "en": "Wang Jiawen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "莉亞，我是家文。妳搬好家了嗎？",
+     "pinyin": "Lìyǎ, wǒ shì Jiāwén. Nǐ bānhǎo jiā le ma?",
+     "english": "Liya, it's Jiawen. Have you finished moving?",
+     "segs": [
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "搬好",
+       "p": "bānhǎo"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 5.73
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "已經搬好了。有公司同事幫忙，一切都沒問題。",
+     "pinyin": "Yǐjīng bānhǎo le. Yǒu gōngsī tóngshì bāngmáng, yíqiè dōu méi wèntí.",
+     "english": "Yes, I've finished moving. With my colleagues helping, everything went without a problem.",
+     "segs": [
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "搬好",
+       "p": "bānhǎo"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "幫忙",
+       "p": "bāngmáng",
+       "wordId": "b3-3-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一切",
+       "p": "yíqiè",
+       "wordId": "b3-6-1"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 6.66,
+      "end": 14.5
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "妳租的房子怎麼樣？",
+     "pinyin": "Nǐ zū de fángzi zěnmeyàng?",
+     "english": "How is the place you rented?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 15.73,
+      "end": 18.06
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "雖然那棟大樓外面看起來有點舊，可是我租的公寓裡面整理得很乾淨，我覺得不錯。",
+     "pinyin": "Suīrán nà dòng dàlóu wàimiàn kàn qǐlái yǒu diǎn jiù, kěshì wǒ zū de gōngyù lǐmiàn zhěnglǐ de hěn gānjìng, wǒ juéde búcuò.",
+     "english": "Although the building looks a bit old from outside, the apartment I rented is very tidy inside, and I think it's pretty good.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "棟",
+       "p": "dòng",
+       "wordId": "b4-3-2"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "外面",
+       "p": "wàimiàn",
+       "wordId": "b2-7-19"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "舊",
+       "p": "jiù",
+       "wordId": "b4-3-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "整理",
+       "p": "zhěnglǐ",
+       "wordId": "b3-9-4"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "乾淨",
+       "p": "gānjìng",
+       "wordId": "b4-3-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 19.04,
+      "end": 32.88
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "妳住在幾樓？有幾個房間？",
+     "pinyin": "Nǐ zhùzài jǐ lóu? Yǒu jǐ ge fángjiān?",
+     "english": "Which floor do you live on? How many rooms are there?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "樓",
+       "p": "lóu",
+       "wordId": "b2-8-12"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "房間",
+       "p": "fángjiān",
+       "wordId": "b2-7-14"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.83,
+      "end": 38.37
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "我住在六樓，有客廳和兩個房間，還有廚房跟浴室，我一個人住剛好。",
+     "pinyin": "Wǒ zhùzài liù lóu, yǒu kètīng hàn liǎng ge fángjiān, hái yǒu chúfáng gēn yùshì, wǒ yí ge rén zhù gānghǎo.",
+     "english": "I live on the sixth floor. There's a living room and two bedrooms, plus a kitchen and a bathroom. It's just right for one person.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "樓",
+       "p": "lóu",
+       "wordId": "b2-8-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "客廳",
+       "p": "kètīng",
+       "wordId": "b2-7-5"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "房間",
+       "p": "fángjiān",
+       "wordId": "b2-7-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "廚房",
+       "p": "chúfáng",
+       "wordId": "b2-7-12"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "浴室",
+       "p": "yùshì",
+       "wordId": "b2-7-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "剛好",
+       "p": "gānghǎo",
+       "wordId": "b4-3-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.32,
+      "end": 51.97
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "六樓不錯，如果電梯壞了，走樓梯上去不太累，哈！哈！附近環境怎麼樣？",
+     "pinyin": "Liù lóu búcuò, rúguǒ diàntī huài le, zǒu lóutī shàngqù bú tài lèi, hā! hā! Fùjìn huánjìng zěnmeyàng?",
+     "english": "The sixth floor is fine. If the elevator breaks down, walking up the stairs isn't too tiring, ha ha! What's the neighborhood like?",
+     "segs": [
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "樓",
+       "p": "lóu",
+       "wordId": "b2-8-12"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "電梯",
+       "p": "diàntī",
+       "wordId": "b4-3-7"
+      },
+      {
+       "h": "壞了",
+       "p": "huàile",
+       "wordId": "b4-3-34"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "樓梯",
+       "p": "lóutī",
+       "wordId": "b4-3-9"
+      },
+      {
+       "h": "上去",
+       "p": "shàngqù",
+       "wordId": "b3-9-18"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "哈",
+       "p": "hā",
+       "wordId": "b4-3-10"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "哈",
+       "p": "hā",
+       "wordId": "b4-3-10"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 53.42,
+      "end": 65.91
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "公寓在巷子裡面，很安靜。",
+     "pinyin": "Gōngyù zài xiàngzi lǐmiàn, hěn ānjìng.",
+     "english": "The apartment is inside an alley, so it's very quiet.",
+     "segs": [
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "巷子",
+       "p": "xiàngzi",
+       "wordId": "b4-3-11"
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "安靜",
+       "p": "ānjìng",
+       "wordId": "b4-3-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 67.49,
+      "end": 71.44
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "另外，買東西也很方便，走出巷子就到大馬路，從巷子口往左轉，再走幾步路，就有便利商店跟超市，",
+     "pinyin": "Lìngwài, mǎi dōngxi yě hěn fāngbiàn, zǒu chū xiàngzi jiù dào dà mǎlù, cóng xiàngzikǒu wǎng zuǒ zhuǎn, zài zǒu jǐ bù lù, jiù yǒu biànlì shāngdiàn gēn chāoshì,",
+     "english": "Also, shopping is convenient. Walk out of the alley to the main road, turn left at the mouth of the alley, walk a few more steps, and there are a convenience store and a supermarket,",
+     "segs": [
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "出",
+       "p": "chū"
+      },
+      {
+       "h": "巷子",
+       "p": "xiàngzi",
+       "wordId": "b4-3-11"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "馬路",
+       "p": "mǎlù",
+       "wordId": "b4-3-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "巷子口",
+       "p": "xiàngzikǒu",
+       "wordId": "b4-3-15"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "左",
+       "p": "zuǒ"
+      },
+      {
+       "h": "轉",
+       "p": "zhuǎn",
+       "wordId": "b4-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "步",
+       "p": "bù",
+       "wordId": "b4-3-16"
+      },
+      {
+       "h": "路",
+       "p": "lù"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "便利商店",
+       "p": "biànlìshāngdiàn",
+       "wordId": "b4-3-17"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "超市",
+       "p": "chāoshì",
+       "wordId": "b4-3-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 72.03,
+      "end": 89.3
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "我需要的東西都買得到。",
+     "pinyin": "wǒ xūyào de dōngxi dōu mǎi de dào.",
+     "english": "so I can buy everything I need.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "需要",
+       "p": "xūyào",
+       "wordId": "b2-9-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "得到",
+       "p": "dedào",
+       "wordId": "b3-6-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 90.01,
+      "end": 93.38
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "聽起來不錯。房租貴不貴？",
+     "pinyin": "Tīng qǐlái búcuò. Fángzū guì bú guì?",
+     "english": "Sounds good. Is the rent expensive?",
+     "segs": [
+      {
+       "h": "聽起來",
+       "p": "tīngqǐlái",
+       "wordId": "b3-2-27"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "房租",
+       "p": "fángzū",
+       "wordId": "b4-3-19"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 94.7,
+      "end": 98.66
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "我覺得不算貴。家具都是新的，再加上電視、冰箱都有，每個月租金兩萬五千塊錢。",
+     "pinyin": "Wǒ juéde bú suàn guì. Jiājù dōu shì xīn de, zàijiāshàng diànshì, bīngxiāng dōu yǒu, měi ge yuè zūjīn liǎngwàn wǔqiān kuài qián.",
+     "english": "I don't think it's expensive. The furniture is all new, and on top of that a TV and a refrigerator are included. The rent is 25,000 dollars a month.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "不算",
+       "p": "búsuàn",
+       "wordId": "b4-3-35"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "家具",
+       "p": "jiājù",
+       "wordId": "b4-3-20"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "新",
+       "p": "xīn",
+       "wordId": "b2-7-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再加上",
+       "p": "zàijiāshàng",
+       "wordId": "b4-3-21"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b4-3-22"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "冰箱",
+       "p": "bīngxiāng",
+       "wordId": "b4-3-23"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "租金",
+       "p": "zūjīn",
+       "wordId": "b4-3-24"
+      },
+      {
+       "h": "兩萬",
+       "p": "liǎngwàn"
+      },
+      {
+       "h": "五千",
+       "p": "wǔqiān"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 99.71,
+      "end": 113.93
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "房租包括水費、電費嗎？房東幫妳裝好網路了嗎？",
+     "pinyin": "Fángzū bāokuò shuǐfèi, diànfèi ma? Fángdōng bāng nǐ zhuānghǎo wǎnglù le ma?",
+     "english": "Does the rent include water and electricity? Has the landlord set up the internet for you?",
+     "segs": [
+      {
+       "h": "房租",
+       "p": "fángzū",
+       "wordId": "b4-3-19"
+      },
+      {
+       "h": "包括",
+       "p": "bāokuò",
+       "wordId": "b4-3-27"
+      },
+      {
+       "h": "水費",
+       "p": "shuǐfèi",
+       "wordId": "b4-3-28"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "電費",
+       "p": "diànfèi",
+       "wordId": "b4-3-29"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "房東",
+       "p": "fángdōng",
+       "wordId": "b4-3-30"
+      },
+      {
+       "h": "幫",
+       "p": "bāng",
+       "wordId": "b4-2-21"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "裝好",
+       "p": "zhuānghǎo"
+      },
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 115.45,
+      "end": 122.78
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "房租不包括水費、電費。房東已經把網路裝好了，但是網路費我得自己付。",
+     "pinyin": "Fángzū bù bāokuò shuǐfèi, diànfèi. Fángdōng yǐjīng bǎ wǎnglù zhuānghǎo le, dànshì wǎnglùfèi wǒ děi zìjǐ fù.",
+     "english": "The rent doesn't include water and electricity. The landlord has already installed the internet, but I have to pay the internet fee myself.",
+     "segs": [
+      {
+       "h": "房租",
+       "p": "fángzū",
+       "wordId": "b4-3-19"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "包括",
+       "p": "bāokuò",
+       "wordId": "b4-3-27"
+      },
+      {
+       "h": "水費",
+       "p": "shuǐfèi",
+       "wordId": "b4-3-28"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "電費",
+       "p": "diànfèi",
+       "wordId": "b4-3-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "房東",
+       "p": "fángdōng",
+       "wordId": "b4-3-30"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "裝好",
+       "p": "zhuānghǎo"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "網路費",
+       "p": "wǎnglùfèi",
+       "wordId": "b4-3-32"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "付",
+       "p": "fù",
+       "wordId": "b2-5-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 124.65,
+      "end": 137.17
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "附近交通方便嗎？",
+     "pinyin": "Fùjìn jiāotōng fāngbiàn ma?",
+     "english": "Is transportation nearby convenient?",
+     "segs": [
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 138.58,
+      "end": 141.03
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "大馬路上有公車，離捷運站也不太遠，去上班很方便。",
+     "pinyin": "Dà mǎlù shàng yǒu gōngchē, lí jiéyùnzhàn yě bú tài yuǎn, qù shàngbān hěn fāngbiàn.",
+     "english": "There are buses on the main road, and it's not too far from the MRT station, so it's convenient for going to work.",
+     "segs": [
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "馬路",
+       "p": "mǎlù",
+       "wordId": "b4-3-14"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "公車",
+       "p": "gōngchē",
+       "wordId": "b3-7-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "捷運站",
+       "p": "jiéyùnzhàn",
+       "wordId": "b4-3-36"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 142.01,
+      "end": 151.02
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "聽起來妳對住的地方很滿意。以後需要我幫忙的話，一定要跟我說，別客氣。",
+     "pinyin": "Tīng qǐlái nǐ duì zhù de dìfāng hěn mǎnyì. Yǐhòu xūyào wǒ bāngmáng de huà, yídìng yào gēn wǒ shuō, bié kèqì.",
+     "english": "Sounds like you're very satisfied with where you live. If you need my help in the future, be sure to tell me. Don't stand on ceremony.",
+     "segs": [
+      {
+       "h": "聽起來",
+       "p": "tīngqǐlái",
+       "wordId": "b3-2-27"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "滿意",
+       "p": "mǎnyì",
+       "wordId": "b3-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "需要",
+       "p": "xūyào",
+       "wordId": "b2-9-13"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "幫忙",
+       "p": "bāngmáng",
+       "wordId": "b3-3-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "別",
+       "p": "bié",
+       "wordId": "b3-8-21"
+      },
+      {
+       "h": "客氣",
+       "p": "kèqì",
+       "wordId": "b2-7-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 152.2,
+      "end": 162.7
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "B",
+     "hanzi": "謝謝你的關心。等我把房子整理好了，再請你來我家坐坐。",
+     "pinyin": "Xièxie nǐ de guānxīn. Děng wǒ bǎ fángzi zhěnglǐ hǎo le, zài qǐng nǐ lái wǒ jiā zuò zuò.",
+     "english": "Thank you for your concern. Once I've got the place organized, I'll invite you over to my home.",
+     "segs": [
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "關心",
+       "p": "guānxīn",
+       "wordId": "b4-3-33"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "整理",
+       "p": "zhěnglǐ",
+       "wordId": "b3-9-4"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 163.93,
+      "end": 173.54
+     }
+    }
+   ],
+   "setting": "Jiawen asks Gloria how her new apartment is."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "in addition, also, plus,…",
+    "zh": "另外"
+   },
+   "pattern": "另外",
+   "explanation": [
+    "The conjunction 另外lìngwài signals impending mention of an additional situation or action that can be logically attributed to the subject or topic of the previous sentence. The conjunction can be followed by a sentence or even a paragraph. Each action is of relatively equal importance or significance."
+   ],
+   "examples": [
+    {
+     "hanzi": "我已經訂好了旅館，另外也租好了車。",
+     "pinyin": "Wǒ yǐjīng dìnghǎo le lǚguǎn, lìngwài yě zūhǎo le chē.",
+     "english": "I have already booked a hotel, and I have also rented a car.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "訂好",
+       "p": "dìnghǎo"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "租好",
+       "p": "zūhǎo"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他除了幫我找資料，另外又幫我檢查了合約。",
+     "pinyin": "Tā chúle bāng wǒ zhǎo zīliào, lìngwài yòu bāng wǒ jiǎnchále héyuē.",
+     "english": "Besides helping me find information, he also helped me check the contract.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "幫",
+       "p": "bāng",
+       "wordId": "b4-2-21"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "找",
+       "p": "zhǎo",
+       "wordId": "b2-10-5"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "幫",
+       "p": "bāng",
+       "wordId": "b4-2-21"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "檢查了",
+       "p": "jiǎnchále"
+      },
+      {
+       "h": "合約",
+       "p": "héyuē",
+       "wordId": "b3-8-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "客廳我已經打掃乾淨了，另外還整理了廚房跟浴室。",
+     "pinyin": "Kètīng wǒ yǐjīng dǎsǎo gānjìng le, lìngwài hái zhěnglǐle chúfáng gēn yùshì.",
+     "english": "I have cleaned up the living room; plus, I have tidied up the kitchen and bathroom.",
+     "segs": [
+      {
+       "h": "客廳",
+       "p": "kètīng",
+       "wordId": "b2-7-5"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "打掃",
+       "p": "dǎsǎo",
+       "wordId": "b3-9-6"
+      },
+      {
+       "h": "乾淨",
+       "p": "gānjìng",
+       "wordId": "b4-3-5"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "整理了",
+       "p": "zhěnglǐle"
+      },
+      {
+       "h": "廚房",
+       "p": "chúfáng",
+       "wordId": "b2-7-12"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "浴室",
+       "p": "yùshì",
+       "wordId": "b2-7-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "過節的時候，我喜歡去旅行。另外，我也常請朋友來我家烤肉。",
+     "pinyin": "Guò jié de shíhòu, wǒ xǐhuān qù lǚxíng. Lìngwài, wǒ yě cháng qǐng péngyǒu lái wǒ jiā kǎoròu.",
+     "english": "During holidays I like to go travelling; plus, I also often invite friends [to come] over [to my home] for a barbecue.",
+     "segs": [
+      {
+       "h": "過節",
+       "p": "guòjié",
+       "wordId": "b3-3-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "烤肉",
+       "p": "kǎoròu",
+       "wordId": "b3-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "can/cannot be considered…, seems/does not seem…",
+    "zh": "算是 / 不算"
+   },
+   "pattern": "算是 / 不算",
+   "explanation": [
+    "The phrase 算是suànshì indicates that what follows is a subjective judgement or estimate regarding the portion of the sentence that preceded it, based on the experience of the speaker or common sense (Example 1). The implication of Example 1 is that, generally speaking, a room rate of NT$2,000 for a hotel can be considered inexpensive based on the familiarity of the speaker with prevailing hotel room rates. The negative of 算是suànshì is 不算bú suàn (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "到歐洲要搭十幾個小時的飛機，算是很累的事。",
+     "pinyin": "Dào Ōuzhōu yào dā shíjǐ ge xiǎoshí de fēijī, suànshì hěn lèi de shì.",
+     "english": "It takes more than a dozen hours to fly to Europe, which seems [to be a] really tiring [matter].",
+     "segs": [
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "十幾",
+       "p": "shíjǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飛機",
+       "p": "fēijī",
+       "wordId": "b3-2-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "算是",
+       "p": "suànshì"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "要是一碗牛肉麵兩百五十塊的話，算是貴的。",
+     "pinyin": "Yàoshi yì wǎn niúròumiàn liǎngbǎi wǔshí kuài de huà, suànshì guì de.",
+     "english": "If a bowl of beef noodles is NT$250, that seems expensive.",
+     "segs": [
+      {
+       "h": "要是",
+       "p": "yàoshi",
+       "wordId": "b3-5-22"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "碗",
+       "p": "wǎn",
+       "wordId": "b2-3-12"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "兩百",
+       "p": "liǎngbǎi"
+      },
+      {
+       "h": "五十",
+       "p": "wǔshí"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "算是",
+       "p": "suànshì"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們班有十個學生不算多。",
+     "pinyin": "Tāmen bān yǒu shí ge xuéshēng bú suàn duō.",
+     "english": "Having ten students in their class does not seem [to be] too many.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "班",
+       "p": "bān"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "不算",
+       "p": "búsuàn",
+       "wordId": "b4-3-35"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今年冬天不算冷，每天都很舒服。",
+     "pinyin": "Jīnnián dōngtiān bú suàn lěng, měitiān dōu hěn shūfú.",
+     "english": "Winter this year cannot be considered cold, every day is really comfortable.",
+     "segs": [
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "冬天",
+       "p": "dōngtiān",
+       "wordId": "b2-1-11"
+      },
+      {
+       "h": "不算",
+       "p": "búsuàn",
+       "wordId": "b4-3-35"
+      },
+      {
+       "h": "冷",
+       "p": "lěng",
+       "wordId": "b2-1-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "furthermore",
+    "zh": "再加上"
+   },
+   "pattern": "再加上",
+   "explanation": [
+    "The adverb 再加上zàijiāshàng is used to indicate that the topic or subject under discussion comprises a combination of various factors. The factor following this adverb tends to be more subjective than the one preceding it, and has implied greater emphasis often because it decides or precipitates the result of the sentence."
+   ],
+   "examples": [
+    {
+     "hanzi": "那個海邊的風景很美，再加上交通方便，去那裡度假的人越來越多。",
+     "pinyin": "Nà ge hǎibiān de fēngjǐng hěn měi, zàijiāshàng jiāotōng fāngbiàn, qù nàlǐ dùjià de rén yuè lái yuè duō.",
+     "english": "The seaside scenery there is gorgeous, and what’s more, transportation is convenient, so more and more people go there for a vacation.",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "美",
+       "p": "měi",
+       "wordId": "b3-2-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再加上",
+       "p": "zàijiāshàng",
+       "wordId": "b4-3-21"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "度假",
+       "p": "dùjià",
+       "wordId": "b3-1-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李先生最近常常出差，再加上工作壓力越來越大，所以就生病了。",
+     "pinyin": "Lǐ xiānshēng zuìjìn chángcháng chūchāi, zàijiāshàng gōngzuò yālì yuè lái yuè dà, suǒyǐ jiù shēngbìng le.",
+     "english": "Mr. Li has often gone on business trips recently, and furthermore is increasingly under pressure at work, so he fell ill.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "出差",
+       "p": "chūchāi",
+       "wordId": "b3-7-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再加上",
+       "p": "zàijiāshàng",
+       "wordId": "b4-3-21"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "壓力",
+       "p": "yālì",
+       "wordId": "b3-6-5"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "生病",
+       "p": "shēngbìng",
+       "wordId": "b2-9-17"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞剛到臺灣兩個星期，再加上不認識臺北的路，所以常常迷路。",
+     "pinyin": "Gāo Lìyǎ gāng dào Táiwān liǎng ge xīngqí, zàijiāshàng bú rènshì Táiběi de lù, suǒyǐ chángcháng mílù.",
+     "english": "Gloria just arrived in Taiwan two weeks [ago], and furthermore is not familiar with the streets of Taipei, so she often gets lost.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "剛",
+       "p": "gāng",
+       "wordId": "b3-4-25"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再加上",
+       "p": "zàijiāshàng",
+       "wordId": "b4-3-21"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路",
+       "p": "lù"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "迷路",
+       "p": "mílù",
+       "wordId": "b4-1-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "陳小姐對貿易工作有興趣，再加上同事都很熱心，讓她對這個公司很滿意。",
+     "pinyin": "Chén xiǎojiě duì màoyì gōngzuò yǒu xìngqù, zàijiāshàng tóngshì dōu hěn rèxīn, ràng tā duì zhè ge gōngsī hěn mǎnyì.",
+     "english": "Miss Chen finds trading work interesting; add to that her co-workers are very enthusiastic, so she is quite satisfied with this company.",
+     "segs": [
+      {
+       "h": "陳",
+       "p": "chén"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "貿易",
+       "p": "màoyì",
+       "wordId": "b3-1-18"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再加上",
+       "p": "zàijiāshàng",
+       "wordId": "b4-3-21"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "熱心",
+       "p": "rèxīn",
+       "wordId": "b3-6-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "滿意",
+       "p": "mǎnyì",
+       "wordId": "b3-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "Wait (until/for)…then…",
+    "zh": "等……，再……"
+   },
+   "pattern": "等……，再……",
+   "explanation": [
+    "This sentence pattern expresses a mildly conditional sequence of two actions wherein initiating the second awaits completion of the first."
+   ],
+   "examples": [
+    {
+     "hanzi": "等我拿到行李，再打電話給朋友。",
+     "pinyin": "Děng wǒ nádào xínglǐ, zài dǎ diànhuà gěi péngyǒu.",
+     "english": "Let’s wait until I get the luggage, and then call our friend.",
+     "segs": [
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "拿到",
+       "p": "nádào"
+      },
+      {
+       "h": "行李",
+       "p": "xínglǐ",
+       "wordId": "b4-2-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "陳先生要等看過房子，再決定要不要租。",
+     "pinyin": "Chén xiānshēng yào děng kànguò fángzi, zài juédìng yào bú yào zū.",
+     "english": "Mr. Chen wants to wait until he has seen the place, then decide whether to rent it.",
+     "segs": [
+      {
+       "h": "陳",
+       "p": "chén"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "看過",
+       "p": "kànguò"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你下了班就去吃飯嗎？",
+     "pinyin": "Nǐ xiàle bān jiù qù chīfàn ma?",
+     "english": "Do you go eat after you get off work?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "下了",
+       "p": "xiàle"
+      },
+      {
+       "h": "班",
+       "p": "bān"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃飯",
+       "p": "chīfàn",
+       "wordId": "b1-9-19"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不，我等我太太來了，再一起去吃飯。",
+     "pinyin": "Bù, wǒ děng wǒ tàitai lái le, zài yìqǐ qù chīfàn.",
+     "english": "No, I wait for my wife to arrive, then we go eat together. PASSPORT",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃飯",
+       "p": "chīfàn",
+       "wordId": "b1-9-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們的冰箱太舊了，買個新的，好不好？",
+     "pinyin": "Wǒmen de bīngxiāng tài jiù le, mǎi ge xīnde, hǎo bù hǎo?",
+     "english": "Our refrigerator is too old, how about buying a new one?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "冰箱",
+       "p": "bīngxiāng",
+       "wordId": "b4-3-23"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "舊",
+       "p": "jiù",
+       "wordId": "b4-3-4"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "新的",
+       "p": "xīnde"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "等這個冰箱壞了，再買新的吧。",
+     "pinyin": "Děng zhè ge bīngxiāng huài le, zài mǎi xīnde ba.",
+     "english": "Let’s wait until this refrigerator gives out, then buy a new one.",
+     "segs": [
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "冰箱",
+       "p": "bīngxiāng",
+       "wordId": "b4-3-23"
+      },
+      {
+       "h": "壞了",
+       "p": "huàile",
+       "wordId": "b4-3-34"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "新的",
+       "p": "xīnde"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-3-text.mp3",
+    "duration": 173.86,
+    "bytes": 695965
+   }
+  }
+ }
+}

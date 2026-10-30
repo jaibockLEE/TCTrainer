@@ -1,0 +1,1554 @@
+{
+ "schema": 1,
+ "id": "1-9",
+ "book": 1,
+ "lesson": 9,
+ "title": {
+  "zh": "妳星期五有時間嗎？",
+  "pinyin": "Nǐ Xīngqíwǔ Yǒu Shíjiān Ma?",
+  "en": "Are You Free on Friday?"
+ },
+ "estMinutes": 11,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Invite others out to eat",
+    "Say complete dates and tell time",
+    "Accept or decline invitations based on availability",
+    "Confirm the date / time and location of invitations"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "明文",
+      "pinyin": "Míngwén",
+      "en": "Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "right"
+    },
+    "C": {
+     "name": {
+      "zh": "Lisa",
+      "pinyin": "Lisa",
+      "en": "Lisa"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "Gloria，好久不見。",
+     "pinyin": "Gloria, hǎojiǔ bújiàn.",
+     "english": "Gloria, long time no see.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "gloria"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好久不見",
+       "p": "hǎojiǔbújiàn",
+       "wordId": "b1-5-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 3.14
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "你好。明文，這位是我同事Lisa。",
+     "pinyin": "Nǐ hǎo. Míngwén, zhèi wèi shì wǒ tóngshì Lisa.",
+     "english": "Hello. Mingwen, this is my coworker, Lisa.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "明文",
+       "p": "míngwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "位",
+       "p": "wèi",
+       "wordId": "b1-7-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "Lisa",
+       "p": "Lisa"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 3.73,
+      "end": 10.87
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "Lisa，很高興認識妳。",
+     "pinyin": "Lisa, hěn gāoxìng rènshì nǐ.",
+     "english": "Lisa, nice to meet you.",
+     "segs": [
+      {
+       "h": "Lisa",
+       "p": "Lisa"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 11.7,
+      "end": 15.07
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "C",
+     "hanzi": "我也很高興認識你。",
+     "pinyin": "Wǒ yě hěn gāoxìng rènshì nǐ.",
+     "english": "Nice to meet you too.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 15.87,
+      "end": 18.55
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "明文，星期六晚上我們要去美味餐廳吃飯，你要不要跟我們一起去？",
+     "pinyin": "Míngwén, xīngqíliù wǎnshàng wǒmen yào qù Měiwèi Cāntīng chī fàn, nǐ yào bú yào gēn wǒmen yìqǐ qù?",
+     "english": "Mingwen, on Saturday evening we are going to eat at Meiwei Restaurant. Do you want to come with us?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "míngwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "星期六",
+       "p": "xīngqíliù",
+       "wordId": "b1-9-8"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "美味餐廳",
+       "p": "MěiwèiCāntīng",
+       "wordId": "b1-9-23"
+      },
+      {
+       "h": "吃飯",
+       "p": "chīfàn",
+       "wordId": "b1-9-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 19.38,
+      "end": 31.29
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "星期六不行，星期五怎麼樣？",
+     "pinyin": "Xīngqíliù bù xíng, xīngqíwǔ zěnmeyàng?",
+     "english": "Saturday will not work. How about Friday?",
+     "segs": [
+      {
+       "h": "星期六",
+       "p": "xīngqíliù",
+       "wordId": "b1-9-8"
+      },
+      {
+       "h": "不行",
+       "p": "bùxíng",
+       "wordId": "b1-9-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "星期五",
+       "p": "xīngqíwǔ",
+       "wordId": "b1-9-1"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 32.12,
+      "end": 36.88
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "星期五也行。Lisa，妳星期五有時間嗎？",
+     "pinyin": "Xīngqíwǔ yě xíng. Lisa nǐ xīngqíwǔ yǒu shíjiān ma?",
+     "english": "Friday is fine too. Lisa, are you free on Friday?",
+     "segs": [
+      {
+       "h": "星期五",
+       "p": "xīngqíwǔ",
+       "wordId": "b1-9-1"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "行",
+       "p": "xíng",
+       "wordId": "b1-9-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "Lisa",
+       "p": "Lisa"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "星期五",
+       "p": "xīngqíwǔ",
+       "wordId": "b1-9-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 37.56,
+      "end": 44.63
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "C",
+     "hanzi": "沒問題。",
+     "pinyin": "Méi wèntí.",
+     "english": "No problem.",
+     "segs": [
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 45.4,
+      "end": 46.97
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "太好了！明文，你幾點下課？",
+     "pinyin": "Tài hǎo le! Míngwén, nǐ jǐ diǎn xiàkè?",
+     "english": "Great! Mingwen, what time do you finish class?",
+     "segs": [
+      {
+       "h": "太好了",
+       "p": "tàihǎole",
+       "wordId": "b1-9-22"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "明文",
+       "p": "míngwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "下課",
+       "p": "xiàkè",
+       "wordId": "b1-9-10"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 47.71,
+      "end": 53.23
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "我五點下課。",
+     "pinyin": "Wǒ wǔ diǎn xiàkè.",
+     "english": "I finish class at five o'clock.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "下課",
+       "p": "xiàkè",
+       "wordId": "b1-9-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.06,
+      "end": 56.26
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "我們星期五晚上六點半在餐廳見，怎麼樣？",
+     "pinyin": "Wǒmen xīngqíwǔ wǎnshàng liùdiǎnbàn zài cāntīng jiàn, zěnmeyàng?",
+     "english": "How about we meet at the restaurant at 6:30 on Friday evening?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "星期五",
+       "p": "xīngqíwǔ",
+       "wordId": "b1-9-1"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "六點半",
+       "p": "liùdiǎnbàn"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "見",
+       "p": "jiàn",
+       "wordId": "b1-9-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 57.18,
+      "end": 64.2
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "太好了！那家餐廳的牛肉麵最好吃。我們星期五見。",
+     "pinyin": "Tài hǎo le! Nà jiā cāntīng de niúròumiàn zuì hǎochī. Wǒmen xīngqíwǔ jiàn.",
+     "english": "Great! The beef noodles at that restaurant are the best. See you on Friday.",
+     "segs": [
+      {
+       "h": "太好了",
+       "p": "tàihǎole",
+       "wordId": "b1-9-22"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "星期五",
+       "p": "xīngqíwǔ",
+       "wordId": "b1-9-1"
+      },
+      {
+       "h": "見",
+       "p": "jiàn",
+       "wordId": "b1-9-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 65.22,
+      "end": 73.75
+     }
+    }
+   ],
+   "setting": "Gloria introduces her coworker Lisa to Mingwen, and they make plans for dinner."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Days of the week",
+    "zh": "星期"
+   },
+   "pattern": "星期 + number;  今天星期幾？",
+   "explanation": [
+    "Days of the week are **星期** plus a number: 星期一 (Monday) ... 星期六 (Saturday). Sunday is 星期天 or 星期日.",
+    "To ask, say 星期幾? and answer by replacing 幾 with the day."
+   ],
+   "examples": [
+    {
+     "hanzi": "今天星期幾？",
+     "pinyin": "Jīntiān xīngqí jǐ?",
+     "english": "What day of the week is today?",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天星期三。",
+     "pinyin": "Jīntiān xīngqísān.",
+     "english": "Today is Wednesday.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "星期三",
+       "p": "xīngqísān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文的生日是星期幾？",
+     "pinyin": "Míngwén de shēngrì shì xīngqí jǐ?",
+     "english": "What day of the week is Mingwen's birthday?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他的生日是星期天。",
+     "pinyin": "Tā de shēngrì shì xīngqítiān.",
+     "english": "His birthday is on Sunday.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "星期天",
+       "p": "xīngqítiān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "五月六號是星期幾？",
+     "pinyin": "Wǔyuè liù hào shì xīngqí jǐ?",
+     "english": "What day of the week is May 6?",
+     "segs": [
+      {
+       "h": "五月",
+       "p": "wǔyuè"
+      },
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "五月六號是星期二。",
+     "pinyin": "Wǔyuè liù hào shì xīngqí’èr.",
+     "english": "May 6 is a Tuesday.",
+     "segs": [
+      {
+       "h": "五月",
+       "p": "wǔyuè"
+      },
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "星期二",
+       "p": "xīngqí’èr"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你平常星期幾去打網球？",
+     "pinyin": "Nǐ píngcháng xīngqí jǐ qù dǎ wǎngqiú?",
+     "english": "What day of the week do you usually go and play tennis?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我平常星期五去打網球。",
+     "pinyin": "Wǒ píngcháng xīngqíwǔ qù dǎ wǎngqiú.",
+     "english": "I usually go and play tennis on Fridays.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "星期五",
+       "p": "xīngqíwǔ",
+       "wordId": "b1-9-1"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "Word order for dates"
+   },
+   "pattern": "year + 年 + month + 月 + day + 號 + weekday + time of day",
+   "explanation": [
+    "Chinese dates go from the largest unit to the smallest: year, month, day, weekday, then the time of day.",
+    "A year is read digit by digit followed by **年**: 二〇二一年 is \"two zero two one\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "二〇二一年九月十八號星期六晚上",
+     "pinyin": "èr líng èr yī nián jiǔyuè shíbā hào xīngqíliù wǎnshàng",
+     "english": "Saturday evening, September 18, 2021"
+    },
+    {
+     "hanzi": "二〇二一年五月四號",
+     "pinyin": "èr líng èr yī nián wǔyuè sì hào",
+     "english": "May 4, 2021"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Telling the time"
+   },
+   "pattern": "number + 點 (鐘);  number + 點 + number + 分;  number + 點半",
+   "explanation": [
+    "**點** (or 點鐘) is \"o'clock\", **分** is \"minute\", and **半** is \"half\", that is thirty minutes.",
+    "For two o'clock say **兩** 點, not 二點. 分 can be left out when the minutes have two syllables: 四點二十."
+   ],
+   "examples": [
+    {
+     "hanzi": "現在幾點？",
+     "pinyin": "Xiànzài jǐ diǎn?",
+     "english": "What time is it now?",
+     "segs": [
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "現在十點二十分。",
+     "pinyin": "Xiànzài shí diǎn èrshí fēn.",
+     "english": "It is 10:20 now.",
+     "segs": [
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "二十",
+       "p": "èrshí"
+      },
+      {
+       "h": "分",
+       "p": "fēn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "兩點十分",
+     "pinyin": "liǎng diǎn shí fēn",
+     "english": "2:10",
+     "segs": [
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "分",
+       "p": "fēn"
+      }
+     ]
+    },
+    {
+     "hanzi": "七點五分",
+     "pinyin": "qī diǎn wǔ fēn",
+     "english": "7:05",
+     "segs": [
+      {
+       "h": "七",
+       "p": "qī",
+       "wordId": "b1-7-23"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "分",
+       "p": "fēn"
+      }
+     ]
+    },
+    {
+     "hanzi": "一點半",
+     "pinyin": "yì diǎn bàn",
+     "english": "1:30",
+     "segs": [
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "半",
+       "p": "bàn",
+       "wordId": "b1-9-12"
+      }
+     ]
+    },
+    {
+     "hanzi": "兩點半",
+     "pinyin": "liǎng diǎn bàn",
+     "english": "2:30",
+     "segs": [
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b1-9-11"
+      },
+      {
+       "h": "半",
+       "p": "bàn",
+       "wordId": "b1-9-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "跟 ... 一起: \"together with\"",
+    "zh": "跟 ... 一起"
+   },
+   "pattern": "S + 跟 + person + 一起 + V (+ O)",
+   "explanation": [
+    "**跟** + person means \"with someone\". **一起** means \"together\" and is usually used with it: 我跟朋友一起吃飯 \"I eat with a friend\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "我常常跟我弟弟一起運動。",
+     "pinyin": "Wǒ chángcháng gēn wǒ dìdi yìqǐ yùndòng.",
+     "english": "I often exercise with my younger brother.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張先生每天跟他太太一起吃晚飯。",
+     "pinyin": "Zhāng xiānshēng měitiān gēn tā tàitai yìqǐ chī wǎn fàn.",
+     "english": "Mr. Zhang has dinner with his wife every day.",
+     "segs": [
+      {
+       "h": "張",
+       "p": "zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文跟明文一起去買運動鞋。",
+     "pinyin": "Jiāwén gēn Míngwén yìqǐ qù mǎi yùndòng xié.",
+     "english": "Jiawen goes with Mingwen to buy sports shoes.",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我跟我朋友一起去吃大餐。",
+     "pinyin": "Wǒ gēn wǒ péngyǒu yìqǐ qù chī dàcān.",
+     "english": "I am going to have a big meal with my friend.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "大餐",
+       "p": "dàcān",
+       "wordId": "b1-8-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria跟我們一起去跑步。",
+     "pinyin": "Gloria gēn wǒmen yìqǐ qù pǎo bù.",
+     "english": "Gloria goes running with us.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Who is Lisa?",
+   "options": [
+    "Mingwen's sister",
+    "Gloria's coworker",
+    "Gloria's teacher",
+    "Mingwen's classmate"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which day does Mingwen say will not work?",
+   "options": [
+    "Friday",
+    "Saturday",
+    "Sunday",
+    "Thursday"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "When do they decide to meet?",
+   "options": [
+    "Friday at 5:00",
+    "Friday evening at 6:30",
+    "Saturday evening at 6:30",
+    "Saturday at 5:00"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What time does Mingwen finish class?",
+   "options": [
+    "Four o'clock",
+    "Five o'clock",
+    "Six o'clock",
+    "Six thirty"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is the best dish at that restaurant?",
+   "options": [
+    "Beef noodles",
+    "Fried rice",
+    "Dumplings",
+    "Soup"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-12"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-9-text.mp3",
+    "duration": 74.07,
+    "bytes": 296797
+   }
+  }
+ }
+}

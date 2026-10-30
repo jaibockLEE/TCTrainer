@@ -1,0 +1,3532 @@
+{
+ "schema": 1,
+ "id": "5-8",
+ "book": 5,
+ "lesson": 8,
+ "title": {
+  "zh": "臺灣節慶美食",
+  "pinyin": "Táiwān Jiéqìng Měishí",
+  "en": "Taiwan's Festival Cuisine"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading goes through the year: Spring Festival (春節), Tomb-Sweeping Day (清明節), Dragon Boat Festival (端午節) and Mid-Autumn Festival (中秋節), and explains the food that goes with each.",
+    "Listen for the symbolic meaning of the dishes."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "臺灣人很重視傳統節慶，每個節慶都有獨特的美食，也都會放假，",
+     "pinyin": "Táiwān rén hěn zhòngshì chuántǒng jiéqìng, měi ge jiéqìng dōu yǒu dútè de měishí, yě dōu huì fàngjià,",
+     "english": "Taiwanese people attach great importance to traditional festivals; each festival has its own distinctive food, and there is a day off too,",
+     "segs": [
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "節慶",
+       "p": "jiéqìng",
+       "wordId": "b5-8-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "節慶",
+       "p": "jiéqìng",
+       "wordId": "b5-8-1"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "獨特",
+       "p": "dútè",
+       "wordId": "b5-7-35"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "放假",
+       "p": "fàngjià",
+       "wordId": "b4-9-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 10.02
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "讓大家能與家人團聚，一起品嚐美食，好好地過節。",
+     "pinyin": "ràng dàjiā néng yǔ jiārén tuánjù, yìqǐ pǐncháng měishí, hǎohǎo de guòjié.",
+     "english": "so that everyone can reunite with family, enjoy good food together, and celebrate the festival properly.",
+     "segs": [
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "團聚",
+       "p": "tuánjù",
+       "wordId": "b5-8-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "品嚐",
+       "p": "pǐncháng",
+       "wordId": "b5-7-1"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "過節",
+       "p": "guòjié",
+       "wordId": "b3-3-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.6,
+      "end": 18.05
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "春節是慶祝農曆新年的節日，對臺灣人來說，總是要到春節才會有過新年的感覺，",
+     "pinyin": "Chūnjié shì qìngzhù nónglì xīnnián de jiérì, duì Táiwān rén lái shuō, zǒngshì yào dào Chūnjié cái huì yǒu guò xīnnián de gǎnjué,",
+     "english": "The Spring Festival is the holiday that celebrates the lunar new year; for Taiwanese people, it only really feels like the new year once the Spring Festival arrives,",
+     "segs": [
+      {
+       "h": "春節",
+       "p": "Chūnjié",
+       "wordId": "b5-8-45"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "慶祝",
+       "p": "qìngzhù",
+       "wordId": "b5-6-18"
+      },
+      {
+       "h": "農曆",
+       "p": "nónglì",
+       "wordId": "b5-5-25"
+      },
+      {
+       "h": "新年",
+       "p": "xīnnián"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "節日",
+       "p": "jiérì"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "總是",
+       "p": "zǒngshì",
+       "wordId": "b4-6-25"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "春節",
+       "p": "Chūnjié",
+       "wordId": "b5-8-45"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "過",
+       "p": "guò",
+       "wordId": "b3-3-3"
+      },
+      {
+       "h": "新年",
+       "p": "xīnnián"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "感覺",
+       "p": "gǎnjué",
+       "wordId": "b3-8-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.8,
+      "end": 31.31
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "所以也把「春節」叫作「過年」，是傳統節日中最重要的，假期也最長。",
+     "pinyin": "suǒyǐ yě bǎ “Chūnjié” jiàozuò “guònián”, shì chuántǒng jiérì zhōng zuì zhòngyào de, jiàqí yě zuì cháng.",
+     "english": "so the Spring Festival is also called 過年 (\"passing the year\"); it is the most important of the traditional holidays and has the longest vacation.",
+     "segs": [
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "春節",
+       "p": "Chūnjié",
+       "wordId": "b5-8-45"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "叫作",
+       "p": "jiàozuò"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "過年",
+       "p": "guònián",
+       "wordId": "b5-8-3"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "節日",
+       "p": "jiérì"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "假期",
+       "p": "jiàqí",
+       "wordId": "b2-10-12"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "長",
+       "p": "cháng",
+       "wordId": "b2-10-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 31.78,
+      "end": 43.24
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "過年的美食，有年菜，還有特別的點心。",
+     "pinyin": "Guònián de měishí, yǒu niáncài, háiyǒu tèbié de diǎnxīn.",
+     "english": "The foods of the New Year include the New Year's dishes (年菜) and also a special treat.",
+     "segs": [
+      {
+       "h": "過年",
+       "p": "guònián",
+       "wordId": "b5-8-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "年菜",
+       "p": "niáncài",
+       "wordId": "b5-8-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還有",
+       "p": "háiyǒu"
+      },
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "點心",
+       "p": "diǎnxīn",
+       "wordId": "b2-7-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.49,
+      "end": 50.03
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "「年菜」是用比較貴的食材與複雜的烹飪方式做的菜，很多在過年時才吃得到，",
+     "pinyin": "“Niáncài” shì yòng bǐjiào guì de shícái yǔ fùzá de pēngrèn fāngshì zuò de cài, hěnduō zài guònián shí cái chīdedào,",
+     "english": "\"New Year's dishes\" are dishes made with relatively expensive ingredients and complicated cooking methods, and many can only be eaten at New Year,",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "年菜",
+       "p": "niáncài",
+       "wordId": "b5-8-4"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "食材",
+       "p": "shícái",
+       "wordId": "b5-7-13"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "複雜",
+       "p": "fùzá",
+       "wordId": "b4-8-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "烹飪",
+       "p": "pēngrèn",
+       "wordId": "b5-7-16"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì",
+       "wordId": "b5-2-6"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "菜",
+       "p": "cài",
+       "wordId": "b3-3-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很多",
+       "p": "hěnduō"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "過年",
+       "p": "guònián",
+       "wordId": "b5-8-3"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "吃得到",
+       "p": "chīdedào"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 50.97,
+      "end": 61.96
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "不但要味道好，還要有吉祥的象徵意義，常常跟同音字有關。",
+     "pinyin": "búdàn yào wèidào hǎo, háiyào yǒu jíxiáng de xiàngzhēng yìyì, chángcháng gēn tóngyīnzì yǒu guān.",
+     "english": "and they should not only taste good but also carry an auspicious symbolic meaning, often related to homophones.",
+     "segs": [
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還要",
+       "p": "háiyào"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "吉祥",
+       "p": "jíxiáng",
+       "wordId": "b5-8-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "意義",
+       "p": "yìyì",
+       "wordId": "b5-5-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "同音字",
+       "p": "tóngyīnzì",
+       "wordId": "b5-8-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "關",
+       "p": "guān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 62.65,
+      "end": 71.03
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "比方說，除夕時的年夜飯，一定要有一道用整條「魚」做的菜，象徵「年年有餘（魚）」。",
+     "pinyin": "Bǐfāngshuō, Chúxì shí de niányèfàn, yídìng yào yǒu yí dào yòng zhěng tiáo “yú” zuò de cài, xiàngzhēng “niánnián yǒu yú (yú)”.",
+     "english": "For example, the New Year's Eve dinner must have a dish made from a whole fish (魚), symbolizing \"a surplus every year\" (年年有餘).",
+     "segs": [
+      {
+       "h": "比方說",
+       "p": "bǐfāngshuō",
+       "wordId": "b4-10-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "除夕",
+       "p": "Chúxì",
+       "wordId": "b5-8-48"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "年夜飯",
+       "p": "niányèfàn",
+       "wordId": "b5-8-49"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "道",
+       "p": "dào",
+       "wordId": "b5-8-7"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "整",
+       "p": "zhěng",
+       "wordId": "b5-4-23"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "菜",
+       "p": "cài",
+       "wordId": "b3-3-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "年年有餘",
+       "p": "niánniányǒuyú",
+       "wordId": "b5-8-50"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 71.72,
+      "end": 83.34
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "特別的點心是「年糕」，除了美味，最重要的是具有「年年高（糕）升」的象徵意義。",
+     "pinyin": "Tèbié de diǎnxīn shì “niángāo”, chúle měiwèi, zuì zhòngyào de shì jùyǒu “niánnián gāo (gāo) shēng” de xiàngzhēng yìyì.",
+     "english": "The special treat is the \"New Year cake\" (年糕): besides being delicious, what matters most is that it symbolizes \"rising higher every year\" (年年高升).",
+     "segs": [
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "點心",
+       "p": "diǎnxīn",
+       "wordId": "b2-7-7"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "年糕",
+       "p": "niángāo",
+       "wordId": "b5-8-51"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "美味",
+       "p": "měiwèi",
+       "wordId": "b5-8-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "具有",
+       "p": "jùyǒu",
+       "wordId": "b5-8-9"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "年年",
+       "p": "niánnián"
+      },
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "糕",
+       "p": "gāo"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "升",
+       "p": "shēng"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "意義",
+       "p": "yìyì",
+       "wordId": "b5-5-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 84.19,
+      "end": 95.02
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "過完春節，冬天也就過去了。接下來的節慶，就是春季的清明節。",
+     "pinyin": "Guòwán Chūnjié, dōngtiān yě jiù guòqù le. Jiēxiàlái de jiéqìng, jiùshì chūnjì de Qīngmíngjié.",
+     "english": "After the Spring Festival, winter is over too. The next festival is Tomb-Sweeping Day in spring.",
+     "segs": [
+      {
+       "h": "過完",
+       "p": "guòwán"
+      },
+      {
+       "h": "春節",
+       "p": "Chūnjié",
+       "wordId": "b5-8-45"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "冬天",
+       "p": "dōngtiān",
+       "wordId": "b2-1-11"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "過去",
+       "p": "guòqù"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "接下來",
+       "p": "jiēxiàlái",
+       "wordId": "b5-8-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "節慶",
+       "p": "jiéqìng",
+       "wordId": "b5-8-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就是",
+       "p": "jiùshì"
+      },
+      {
+       "h": "春季",
+       "p": "chūnjì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "清明節",
+       "p": "Qīngmíngjié",
+       "wordId": "b5-8-46"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 96.31,
+      "end": 105.63
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "臺灣人在清明節掃墓祭祖，同時也要品嚐潤餅。",
+     "pinyin": "Táiwān rén zài Qīngmíngjié sǎomù jìzǔ, tóngshí yě yào pǐncháng rùnbǐng.",
+     "english": "On Tomb-Sweeping Day, Taiwanese people sweep tombs and honor their ancestors, and also eat 潤餅 (spring rolls).",
+     "segs": [
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "清明節",
+       "p": "Qīngmíngjié",
+       "wordId": "b5-8-46"
+      },
+      {
+       "h": "掃墓祭祖",
+       "p": "sǎomùjìzǔ",
+       "wordId": "b5-8-53"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "同時",
+       "p": "tóngshí"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "品嚐",
+       "p": "pǐncháng",
+       "wordId": "b5-7-1"
+      },
+      {
+       "h": "潤餅",
+       "p": "rùnbǐng",
+       "wordId": "b5-8-54"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 106.45,
+      "end": 113.3
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "潤餅的外面是薄薄的餅，裡面包的主要是春天的季節蔬菜，象徵春天萬物的生長。",
+     "pinyin": "Rùnbǐng de wàimiàn shì bóbó de bǐng, lǐmiàn bāo de zhǔyào shì chūntiān de jìjié shūcài, xiàngzhēng chūntiān wànwù de shēngzhǎng.",
+     "english": "A 潤餅 has a thin wrapper on the outside, and what is wrapped inside is mainly seasonal spring vegetables, symbolizing the growth of all things in spring.",
+     "segs": [
+      {
+       "h": "潤餅",
+       "p": "rùnbǐng",
+       "wordId": "b5-8-54"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "外面",
+       "p": "wàimiàn",
+       "wordId": "b2-7-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "薄薄",
+       "p": "bóbó"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "餅",
+       "p": "bǐng",
+       "wordId": "b5-8-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "包",
+       "p": "bāo",
+       "wordId": "b5-8-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "春天",
+       "p": "chūntiān",
+       "wordId": "b2-1-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "季節",
+       "p": "jìjié",
+       "wordId": "b5-8-14"
+      },
+      {
+       "h": "蔬菜",
+       "p": "shūcài",
+       "wordId": "b5-8-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "春天",
+       "p": "chūntiān",
+       "wordId": "b2-1-7"
+      },
+      {
+       "h": "萬物",
+       "p": "wànwù",
+       "wordId": "b5-8-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生長",
+       "p": "shēngzhǎng",
+       "wordId": "b5-8-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 114.04,
+      "end": 126.26
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "夏天，端午節到了，代表性的美食就是「粽子」。",
+     "pinyin": "Xiàtiān, Duānwǔjié dào le, dàibiǎoxìng de měishí jiùshì “zòngzi”.",
+     "english": "In summer, when the Dragon Boat Festival arrives, the representative food is the \"zongzi\" (粽子, rice dumpling).",
+     "segs": [
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "端午節",
+       "p": "Duānwǔjié",
+       "wordId": "b5-8-47"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "代表性",
+       "p": "dàibiǎoxìng",
+       "wordId": "b5-5-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "就是",
+       "p": "jiùshì"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "粽子",
+       "p": "zòngzi",
+       "wordId": "b5-8-55"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 127.51,
+      "end": 134.74
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "粽子大多是用竹葉包糯米、豬肉等多種食材做成的，種類與味道相當多樣。",
+     "pinyin": "Zòngzi dàduō shì yòng zhúyè bāo nuòmǐ, zhūròu děng duō zhǒng shícái zuòchéng de, zhǒnglèi yǔ wèidào xiāngdāng duōyàng.",
+     "english": "Most zongzi are made by wrapping sticky rice, pork and many other ingredients in bamboo leaves, and the varieties and flavors are quite diverse.",
+     "segs": [
+      {
+       "h": "粽子",
+       "p": "zòngzi",
+       "wordId": "b5-8-55"
+      },
+      {
+       "h": "大多",
+       "p": "dàduō",
+       "wordId": "b5-8-18"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "竹葉",
+       "p": "zhúyè",
+       "wordId": "b5-8-19"
+      },
+      {
+       "h": "包",
+       "p": "bāo",
+       "wordId": "b5-8-13"
+      },
+      {
+       "h": "糯米",
+       "p": "nuòmǐ",
+       "wordId": "b5-8-20"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "豬肉",
+       "p": "zhūròu",
+       "wordId": "b5-8-21"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "食材",
+       "p": "shícái",
+       "wordId": "b5-7-13"
+      },
+      {
+       "h": "做成",
+       "p": "zuòchéng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "種類",
+       "p": "zhǒnglèi",
+       "wordId": "b5-3-37"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "多樣",
+       "p": "duōyàng",
+       "wordId": "b5-4-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 135.67,
+      "end": 146.55
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "無論哪一種粽子，都要經過長時間的蒸煮，不但好吃也比較能保存。",
+     "pinyin": "Wúlùn nǎ yì zhǒng zòngzi, dōu yào jīngguò cháng shíjiān de zhēng zhǔ, búdàn hǎochī yě bǐjiào néng bǎocún.",
+     "english": "Whichever kind of zongzi it is, it must be steamed or boiled for a long time, so it is not only tasty but also keeps better.",
+     "segs": [
+      {
+       "h": "無論",
+       "p": "wúlùn",
+       "wordId": "b5-1-4"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "粽子",
+       "p": "zòngzi",
+       "wordId": "b5-8-55"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "經過",
+       "p": "jīngguò",
+       "wordId": "b4-7-9"
+      },
+      {
+       "h": "長",
+       "p": "cháng",
+       "wordId": "b2-10-13"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "蒸",
+       "p": "zhēng",
+       "wordId": "b5-8-22"
+      },
+      {
+       "h": "煮",
+       "p": "zhǔ",
+       "wordId": "b5-8-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "保存",
+       "p": "bǎocún",
+       "wordId": "b5-8-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 147.23,
+      "end": 155.83
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "此外，人們還會在門上掛菖蒲與艾草、在屋子裡灑雄黃粉來除蟲。",
+     "pinyin": "Cǐwài, rénmen háihuì zài mén shàng guà chāngpú yǔ àicǎo, zài wūzi lǐ sǎ xiónghuángfěn lái chúchóng.",
+     "english": "In addition, people also hang calamus and mugwort on their doors and sprinkle realgar powder in the house to get rid of insects.",
+     "segs": [
+      {
+       "h": "此外",
+       "p": "cǐwài",
+       "wordId": "b5-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "還會",
+       "p": "háihuì"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "門",
+       "p": "mén"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "掛",
+       "p": "guà",
+       "wordId": "b5-8-25"
+      },
+      {
+       "h": "菖蒲",
+       "p": "chāngpú",
+       "wordId": "b5-8-56"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "艾草",
+       "p": "àicǎo",
+       "wordId": "b5-8-57"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "屋子",
+       "p": "wūzi"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "灑",
+       "p": "sǎ",
+       "wordId": "b5-8-26"
+      },
+      {
+       "h": "雄黃粉",
+       "p": "xiónghuángfěn",
+       "wordId": "b5-8-58"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "除蟲",
+       "p": "chúchóng",
+       "wordId": "b5-8-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 156.38,
+      "end": 166.71
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "從這些習俗，可以看到早期臺灣人，在夏季時對食物與環境衛生的了解與重視。",
+     "pinyin": "Cóng zhèxiē xísú, kěyǐ kàndào zǎoqí Táiwān rén, zài xiàjì shí duì shíwù yǔ huánjìng wèishēng de liǎojiě yǔ zhòngshì.",
+     "english": "From these customs, we can see that early Taiwanese people understood and valued food and environmental hygiene in summer.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "習俗",
+       "p": "xísú",
+       "wordId": "b4-8-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "早期",
+       "p": "zǎoqí",
+       "wordId": "b5-8-28"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "夏季",
+       "p": "xiàjì"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "食物",
+       "p": "shíwù",
+       "wordId": "b4-10-8"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "衛生",
+       "p": "wèishēng",
+       "wordId": "b5-8-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 167.31,
+      "end": 178.08
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "中秋節是秋天的節日，天氣逐漸涼爽，又能看到一年中最圓的月亮，",
+     "pinyin": "Zhōngqiūjié shì qiūtiān de jiérì, tiānqì zhújiàn liángshuǎng, yòu néng kàndào yì nián zhōng zuì yuán de yuèliàng,",
+     "english": "The Mid-Autumn Festival is an autumn holiday; the weather gradually turns cool, and you can see the roundest moon of the year,",
+     "segs": [
+      {
+       "h": "中秋節",
+       "p": "Zhōngqiūjié",
+       "wordId": "b5-6-61"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "秋天",
+       "p": "qiūtiān",
+       "wordId": "b2-1-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "節日",
+       "p": "jiérì"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "逐漸",
+       "p": "zhújiàn",
+       "wordId": "b5-8-30"
+      },
+      {
+       "h": "涼爽",
+       "p": "liángshuǎng",
+       "wordId": "b5-8-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "圓",
+       "p": "yuán",
+       "wordId": "b5-8-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "月亮",
+       "p": "yuèliàng",
+       "wordId": "b5-8-33"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 179.03,
+      "end": 188.86
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "很適合全家人一起「賞月」。不可缺少的美食是「月餅」，一種像月亮一樣圓的甜點。",
+     "pinyin": "hěn shìhé quánjiārén yìqǐ “shǎng yuè”. Bùkě quēshǎo de měishí shì “yuèbǐng”, yì zhǒng xiàng yuèliàng yíyàng yuán de tiándiǎn.",
+     "english": "so it is very suitable for the whole family to \"admire the moon\" together. The indispensable food is the \"mooncake\" (月餅), a sweet treat as round as the moon.",
+     "segs": [
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "全家人",
+       "p": "quánjiārén"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "賞月",
+       "p": "shǎngyuè",
+       "wordId": "b5-8-59"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "不可",
+       "p": "bùkě"
+      },
+      {
+       "h": "缺少",
+       "p": "quēshǎo",
+       "wordId": "b5-8-34"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "月餅",
+       "p": "yuèbǐng",
+       "wordId": "b5-8-60"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "像",
+       "p": "xiàng",
+       "wordId": "b4-9-16"
+      },
+      {
+       "h": "月亮",
+       "p": "yuèliàng",
+       "wordId": "b5-8-33"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "圓",
+       "p": "yuán",
+       "wordId": "b5-8-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "甜點",
+       "p": "tiándiǎn",
+       "wordId": "b3-3-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 189.39,
+      "end": 201.49
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "中秋節是傳統節慶裡，最有詩意的一個節日，詩人為中秋節的月亮寫了許多詩詞，",
+     "pinyin": "Zhōngqiūjié shì chuántǒng jiéqìng lǐ, zuì yǒu shīyì de yí ge jiérì, shīrén wèi Zhōngqiūjié de yuèliàng xiěle xǔduō shīcí,",
+     "english": "The Mid-Autumn Festival is the most poetic of the traditional festivals, and poets have written many poems about its moon;",
+     "segs": [
+      {
+       "h": "中秋節",
+       "p": "Zhōngqiūjié",
+       "wordId": "b5-6-61"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "節慶",
+       "p": "jiéqìng",
+       "wordId": "b5-8-1"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "詩意",
+       "p": "shīyì",
+       "wordId": "b5-8-35"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "節日",
+       "p": "jiérì"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "詩人",
+       "p": "shīrén",
+       "wordId": "b5-8-36"
+      },
+      {
+       "h": "為",
+       "p": "wèi"
+      },
+      {
+       "h": "中秋節",
+       "p": "Zhōngqiūjié",
+       "wordId": "b5-6-61"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "月亮",
+       "p": "yuèliàng",
+       "wordId": "b5-8-33"
+      },
+      {
+       "h": "寫了",
+       "p": "xiěle"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "詩詞",
+       "p": "shīcí",
+       "wordId": "b5-8-37"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 202.3,
+      "end": 213.95
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "比較有名的作品，臺灣人大多都能背誦。",
+     "pinyin": "bǐjiào yǒumíng de zuòpǐn, Táiwān rén dàduō dōu néng bèisòng.",
+     "english": "most Taiwanese people can recite the better-known works.",
+     "segs": [
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "作品",
+       "p": "zuòpǐn",
+       "wordId": "b5-8-38"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "大多",
+       "p": "dàduō",
+       "wordId": "b5-8-18"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "背誦",
+       "p": "bèisòng",
+       "wordId": "b5-8-39"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 214.48,
+      "end": 219.62
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "這點詩意，讓臺灣人在中秋節傳承的文化就不僅是月餅，也是生活的美感。",
+     "pinyin": "Zhè diǎn shīyì, ràng Táiwān rén zài Zhōngqiūjié chuánchéng de wénhuà jiù bùjǐn shì yuèbǐng, yě shì shēnghuó de měigǎn.",
+     "english": "This touch of poetry means that what Taiwanese people pass on at Mid-Autumn is not only mooncakes but also an appreciation of beauty in life.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "詩意",
+       "p": "shīyì",
+       "wordId": "b5-8-35"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "中秋節",
+       "p": "Zhōngqiūjié",
+       "wordId": "b5-6-61"
+      },
+      {
+       "h": "傳承",
+       "p": "chuánchéng",
+       "wordId": "b5-8-40"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "月餅",
+       "p": "yuèbǐng",
+       "wordId": "b5-8-60"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "美感",
+       "p": "měigǎn",
+       "wordId": "b5-8-41"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 220.48,
+      "end": 230.87
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "臺灣節慶的魅力，來自美食與內在的意義。",
+     "pinyin": "Táiwān jiéqìng de mèilì, láizì měishí yǔ nèizài de yìyì.",
+     "english": "The charm of Taiwan's festivals comes from the food and the meaning within.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "節慶",
+       "p": "jiéqìng",
+       "wordId": "b5-8-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "魅力",
+       "p": "mèilì",
+       "wordId": "b5-3-44"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "來自",
+       "p": "láizì",
+       "wordId": "b5-7-6"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "內在",
+       "p": "nèizài",
+       "wordId": "b5-8-42"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "意義",
+       "p": "yìyì",
+       "wordId": "b5-5-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 231.86,
+      "end": 237.2
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "人們透過不同季節的節日和食物，與自然、祖先、家人對話。",
+     "pinyin": "Rénmen tòuguò bùtóng jìjié de jiérì hàn shíwù, yǔ zìrán, zǔxiān, jiārén duìhuà.",
+     "english": "Through the festivals and foods of the different seasons, people hold a conversation with nature, their ancestors and their families.",
+     "segs": [
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "透過",
+       "p": "tòuguò",
+       "wordId": "b5-7-22"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "季節",
+       "p": "jìjié",
+       "wordId": "b5-8-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "節日",
+       "p": "jiérì"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "食物",
+       "p": "shíwù",
+       "wordId": "b4-10-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "自然",
+       "p": "zìrán",
+       "wordId": "b5-4-21"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "祖先",
+       "p": "zǔxiān",
+       "wordId": "b5-6-9"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "對話",
+       "p": "duìhuà",
+       "wordId": "b5-8-43"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 237.98,
+      "end": 246.58
+     }
+    },
+    {
+     "id": "d1-25",
+     "speaker": "A",
+     "hanzi": "反映了臺灣人對自然環境的了解與尊重，對家人的情感，以及對美好生活的期待。",
+     "pinyin": "Fǎnyìngle Táiwān rén duì zìrán huánjìng de liǎojiě yǔ zūnzhòng, duì jiārén de qínggǎn, yǐjí duì měihǎo shēnghuó de qídài.",
+     "english": "It reflects Taiwanese people's understanding of and respect for the natural environment, their feelings for their families, and their hopes for a good life.",
+     "segs": [
+      {
+       "h": "反映了",
+       "p": "fǎnyìngle"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "自然",
+       "p": "zìrán",
+       "wordId": "b5-4-21"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "尊重",
+       "p": "zūnzhòng",
+       "wordId": "b5-8-44"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "情感",
+       "p": "qínggǎn",
+       "wordId": "b5-2-35"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "以及",
+       "p": "yǐjí",
+       "wordId": "b5-6-5"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "美好",
+       "p": "měihǎo",
+       "wordId": "b4-1-21"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "期待",
+       "p": "qídài",
+       "wordId": "b5-7-34"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 247.28,
+      "end": 258.33
+     }
+    }
+   ],
+   "setting": "An essay about Taiwan's traditional festivals and their foods: New Year dishes, tomb-sweeping spring rolls, Dragon Boat zongzi and Mid-Autumn mooncakes."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "regard / call / treat A as B",
+    "zh": "把…V作…"
+   },
+   "pattern": "S + 把 + A + 叫作/當作/看作 + B",
+   "explanation": [
+    "In this **把** sentence, the object A is moved in front of the verb, and the verb ends in **作** (also written 做) to say what A is called, treated as or regarded as. Typical verbs are 叫作 (call), 當作 (treat as) and 看作 (regard as).",
+    "B is the name, role or status given to A."
+   ],
+   "examples": [
+    {
+     "hanzi": "所以也把「春節」叫作「過年」。",
+     "pinyin": "Suǒyǐ yě bǎ chūnjié jiàozuò guònián.",
+     "english": "So people also call the \"Spring Festival\" 「過年」, \"passing the year\".",
+     "segs": [
+      {
+       "h": "所以",
+       "p": "Suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "春節",
+       "p": "chūnjié",
+       "wordId": "b5-8-45"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "叫作",
+       "p": "jiàozuò"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "過年",
+       "p": "guònián",
+       "wordId": "b5-8-3"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "感恩節時，美國人把火雞當作感謝的象徵。",
+     "pinyin": "Gǎnēnjié shí, měiguórén bǎ huǒjī dàngzuò gǎnxiè de xiàngzhēng.",
+     "english": "At Thanksgiving, Americans treat the turkey as a symbol of gratitude.",
+     "segs": [
+      {
+       "h": "感恩節",
+       "p": "Gǎnēnjié",
+       "wordId": "b3-3-1"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "美國人",
+       "p": "měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "火雞",
+       "p": "huǒjī",
+       "wordId": "b3-3-18"
+      },
+      {
+       "h": "當作",
+       "p": "dàngzuò",
+       "wordId": "b5-4-40"
+      },
+      {
+       "h": "感謝",
+       "p": "gǎnxiè",
+       "wordId": "b4-8-34"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我的同事對我很好，我把他們看作家人。",
+     "pinyin": "Wǒ de tóngshì duì wǒ hěn hǎo, wǒ bǎ tāmen kàn zuò jiārén.",
+     "english": "My colleagues are very good to me; I regard them as family.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "作",
+       "p": "zuò"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "be related to …",
+    "zh": "跟…有關"
+   },
+   "pattern": "A + 跟 + B + 有關",
+   "explanation": [
+    "**A跟B有關** says that A is connected with, or has to do with, B. 跟 can be replaced by 與 in more formal writing.",
+    "The negative is 跟…沒有關係 (or 無關). As a modifier it becomes 有關的 + noun (\"related …\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "年菜吉祥的象徵意義，常常跟同音字有關。",
+     "pinyin": "Niáncài jíxiáng de xiàngzhēng yìyì, chángcháng gēn tóngyīnzì yǒuguān.",
+     "english": "The auspicious symbolic meanings of New Year dishes are often related to homophones.",
+     "segs": [
+      {
+       "h": "年菜",
+       "p": "Niáncài",
+       "wordId": "b5-8-4"
+      },
+      {
+       "h": "吉祥",
+       "p": "jíxiáng",
+       "wordId": "b5-8-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "意義",
+       "p": "yìyì",
+       "wordId": "b5-5-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "同音字",
+       "p": "tóngyīnzì",
+       "wordId": "b5-8-6"
+      },
+      {
+       "h": "有關",
+       "p": "yǒuguān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "阿美族各部落舉行豐年祭的日期跟收穫的時間有關。",
+     "pinyin": "Āměizú gè bùluò jǔxíng fēngniánjì de rìqí gēn shōuhuò de shíjiān yǒuguān.",
+     "english": "The date on which each Amis tribe holds its Harvest Festival is related to the time of its harvest.",
+     "segs": [
+      {
+       "h": "阿美族",
+       "p": "Āměizú",
+       "wordId": "b4-9-27"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "部落",
+       "p": "bùluò",
+       "wordId": "b4-9-19"
+      },
+      {
+       "h": "舉行",
+       "p": "jǔxíng",
+       "wordId": "b5-6-15"
+      },
+      {
+       "h": "豐年祭",
+       "p": "fēngniánjì",
+       "wordId": "b5-6-49"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "日期",
+       "p": "rìqí",
+       "wordId": "b5-6-16"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "收穫",
+       "p": "shōuhuò",
+       "wordId": "b5-2-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "有關",
+       "p": "yǒuguān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "居住空間和公共建築的改變跟社會和科技的發展有關。",
+     "pinyin": "Jūzhù kōngjiān hé gōnggòng jiànzhú de gǎibiàn gēn shèhuì hé kējì de fāzhǎn yǒuguān.",
+     "english": "Changes in living spaces and public buildings are related to the development of society and technology.",
+     "segs": [
+      {
+       "h": "居住",
+       "p": "Jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "空間",
+       "p": "kōngjiān",
+       "wordId": "b5-1-40"
+      },
+      {
+       "h": "和",
+       "p": "hé",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "公共",
+       "p": "gōnggòng",
+       "wordId": "b5-2-2"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "改變",
+       "p": "gǎibiàn",
+       "wordId": "b5-2-1"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "社會",
+       "p": "shèhuì",
+       "wordId": "b5-2-4"
+      },
+      {
+       "h": "和",
+       "p": "hé",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "科技",
+       "p": "kējì",
+       "wordId": "b3-4-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "有關",
+       "p": "yǒuguān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "do … for A",
+    "zh": "為 [A] V 了…"
+   },
+   "pattern": "S + 為 + A + V + 了 + …",
+   "explanation": [
+    "**為** (wèi, fourth tone) introduces the person or thing that an action is done for: \"for\", \"on behalf of\". The 為 phrase goes before the verb, and 了 marks the completed action.",
+    "It is written style; in speech you would often say 給 or 替."
+   ],
+   "examples": [
+    {
+     "hanzi": "詩人為中秋的月亮寫了許多詩詞。",
+     "pinyin": "Shīrén wèi zhōng qiū de yuèliàng xiěle xǔduō shīcí.",
+     "english": "Poets have written many poems for the moon of the Mid-Autumn Festival.",
+     "segs": [
+      {
+       "h": "詩人",
+       "p": "Shīrén",
+       "wordId": "b5-8-36"
+      },
+      {
+       "h": "為",
+       "p": "wèi"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "秋",
+       "p": "qiū"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "月亮",
+       "p": "yuèliàng",
+       "wordId": "b5-8-33"
+      },
+      {
+       "h": "寫了",
+       "p": "xiěle"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "詩詞",
+       "p": "shīcí",
+       "wordId": "b5-8-37"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "大家為新同事準備了飲料和甜點，歡迎他成為我們公司的員工。",
+     "pinyin": "Dàjiā wèi xīn tóngshì zhǔnbèi le yǐnliào hé tiándiǎn, huānyíng tā chéngwéi wǒmen gōngsī de yuán gōng.",
+     "english": "Everyone prepared drinks and desserts for the new colleague, welcoming him as a member of our company.",
+     "segs": [
+      {
+       "h": "大家",
+       "p": "Dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "為",
+       "p": "wèi"
+      },
+      {
+       "h": "新",
+       "p": "xīn",
+       "wordId": "b2-7-3"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "和",
+       "p": "hé",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "甜點",
+       "p": "tiándiǎn",
+       "wordId": "b3-3-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "成為",
+       "p": "chéngwéi",
+       "wordId": "b5-3-31"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "員",
+       "p": "yuán"
+      },
+      {
+       "h": "工",
+       "p": "gōng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我為外國朋友安排了一趟鐵道之旅，讓他坐火車看看臺灣各地的風景。",
+     "pinyin": "Wǒ wèi wàiguó péngyǒu ānpái le yí tàng tiědào zhī lǚ, ràng tā zuò huǒchē kànkàn Táiwān gè dì de fēngjǐng.",
+     "english": "I arranged a railway trip for my foreign friend, so that he could take the train and see the scenery of different parts of Taiwan.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "為",
+       "p": "wèi"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "安排",
+       "p": "ānpái",
+       "wordId": "b3-9-23"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "趟",
+       "p": "tàng",
+       "wordId": "b4-9-14"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "旅",
+       "p": "lǚ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "Do not confuse 為 (for someone) with 為了 (in order to), which is followed by a purpose."
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which traditional holiday is the most important and has the longest vacation?",
+   "options": [
+    "Tomb-Sweeping Day (清明節)",
+    "The Mid-Autumn Festival (中秋節)",
+    "The Dragon Boat Festival (端午節)",
+    "The Spring Festival (春節)"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does the dish made with a whole fish at the New Year's Eve dinner symbolize?",
+   "options": [
+    "A long vacation",
+    "\"Rising higher every year\", because of the word 糕",
+    "\"A surplus every year\" (年年有餘), because 魚 sounds like 餘",
+    "Good health on the road"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do Taiwanese people eat on Tomb-Sweeping Day, besides sweeping tombs?",
+   "options": [
+    "年糕 (New Year cake)",
+    "粽子 (rice dumplings)",
+    "月餅 (mooncakes)",
+    "潤餅 (spring rolls)"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is the representative food of the Dragon Boat Festival?",
+   "options": [
+    "粽子 (zongzi)",
+    "年糕 (New Year cake)",
+    "潤餅 (spring rolls)",
+    "月餅 (mooncakes)"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-13"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is Mid-Autumn called the most poetic of the traditional festivals?",
+   "options": [
+    "It is held in spring",
+    "Poets have written many poems about its moon, and many are still recited",
+    "It has the longest vacation",
+    "People do not eat anything special"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-20"
+   ]
+  }
+ ],
+ "blurb": "An essay on the foods of four Taiwanese festivals and what they symbolize.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-8-text.mp3",
+    "duration": 258.65,
+    "bytes": 1035116
+   }
+  }
+ }
+}

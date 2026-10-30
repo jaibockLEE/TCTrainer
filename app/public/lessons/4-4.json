@@ -1,0 +1,2914 @@
+{
+ "schema": 1,
+ "id": "4-4",
+ "book": 4,
+ "lesson": 4,
+ "title": {
+  "zh": "捷運又快又方便",
+  "pinyin": "Jiéyùn Yòu Kuài Yòu Fāngbiàn",
+  "en": "The MRT is Fast and Convenient"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe means of transportation used in daily life.",
+    "Explain the pros and cons of different means of transportation.",
+    "Describe what it is like to take [various] means of transport."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "李國成",
+      "pinyin": "Lǐ Guóchéng",
+      "en": "Li Guocheng"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "莉亞，這是幫妳帶回來的豆漿和蛋餅。妳午餐只吃這些嗎？",
+     "pinyin": "Lìyǎ, zhè shì bāng nǐ dài huílái de dòujiāng hàn dànbǐng. Nǐ wǔcān zhǐ chī zhèxiē ma?",
+     "english": "Liya, this is the soy milk and egg pancake I brought back for you. Is that all you're having for lunch?",
+     "segs": [
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "幫",
+       "p": "bāng",
+       "wordId": "b4-2-21"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "豆漿",
+       "p": "dòujiāng",
+       "wordId": "b4-4-1"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "蛋餅",
+       "p": "dànbǐng",
+       "wordId": "b4-4-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "午餐",
+       "p": "wǔcān",
+       "wordId": "b4-4-3"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 10.2
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我不太餓，這些夠了。你買了什麼？",
+     "pinyin": "Wǒ bú tài è, zhèxiē gòu le. Nǐ mǎile shénme?",
+     "english": "I'm not very hungry; this is enough. What did you buy?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "餓",
+       "p": "è",
+       "wordId": "b4-2-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "夠",
+       "p": "gòu",
+       "wordId": "b4-4-4"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "買了",
+       "p": "mǎile"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 11.28,
+      "end": 18.35
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "雞腿便當，妳看，很豐富吧？",
+     "pinyin": "Jītuǐ biàndāng, nǐ kàn, hěn fēngfù ba?",
+     "english": "A chicken drumstick lunch box. Look, it's quite substantial, isn't it?",
+     "segs": [
+      {
+       "h": "雞腿",
+       "p": "jītuǐ",
+       "wordId": "b4-4-5"
+      },
+      {
+       "h": "便當",
+       "p": "biàndāng",
+       "wordId": "b4-4-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "豐富",
+       "p": "fēngfù",
+       "wordId": "b4-4-7"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 19.5,
+      "end": 24.64
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "聞起來很香，改天我吃吃看。",
+     "pinyin": "Wén qǐlái hěn xiāng, gǎitiān wǒ chīchīkàn.",
+     "english": "It smells delicious. I'll try it another day.",
+     "segs": [
+      {
+       "h": "聞",
+       "p": "wén",
+       "wordId": "b3-5-4"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "香",
+       "p": "xiāng",
+       "wordId": "b3-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "改天",
+       "p": "gǎitiān",
+       "wordId": "b4-4-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "吃吃看",
+       "p": "chīchīkàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 25.64,
+      "end": 30.83
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "聽說妳家離公司不遠，妳每天怎麼來上班？",
+     "pinyin": "Tīngshuō nǐ jiā lí gōngsī bù yuǎn, nǐ měitiān zěnme lái shàngbān?",
+     "english": "I heard your home isn't far from the company. How do you get to work every day?",
+     "segs": [
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 31.93,
+      "end": 39.2
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "我平常搭捷運。上班快遲到了，我才搭計程車。",
+     "pinyin": "Wǒ píngcháng dā jiéyùn. Shàngbān kuài chídào le, wǒ cái dā jìchéngchē.",
+     "english": "I usually take the MRT. Only when I'm about to be late for work do I take a taxi.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "遲到",
+       "p": "chídào",
+       "wordId": "b4-1-2"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "計程車",
+       "p": "jìchéngchē",
+       "wordId": "b4-4-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 40.49,
+      "end": 48.83
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "妳搭哪一條路線？要轉車嗎？",
+     "pinyin": "Nǐ dā nǎ yì tiáo lùxiàn? Yào zhuǎn chē ma?",
+     "english": "Which line do you take? Do you have to transfer?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "轉車",
+       "p": "zhuǎnchē",
+       "wordId": "b4-4-30"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 50.02,
+      "end": 55.1
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "我搭綠線，搭四站就到公司了，不必轉車。我非常喜歡臺灣的捷運，不但班次多，而且車票不算貴。",
+     "pinyin": "Wǒ dā lǜ xiàn, dā sì zhàn jiù dào gōngsī le, búbì zhuǎn chē. Wǒ fēicháng xǐhuān Táiwān de jiéyùn, búdàn bāncì duō, érqiě chēpiào bú suàn guì.",
+     "english": "I take the green line; four stops and I'm at the company, no transfer needed. I really like Taiwan's MRT: not only are the trains frequent, the fares aren't expensive either.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "綠線",
+       "p": "lǜxiàn",
+       "wordId": "b4-4-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "站",
+       "p": "zhàn",
+       "wordId": "b4-4-13"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不必",
+       "p": "búbì",
+       "wordId": "b4-4-14"
+      },
+      {
+       "h": "轉車",
+       "p": "zhuǎnchē",
+       "wordId": "b4-4-30"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "班次",
+       "p": "bāncì",
+       "wordId": "b4-4-15"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "車票",
+       "p": "chēpiào",
+       "wordId": "b4-4-16"
+      },
+      {
+       "h": "不算",
+       "p": "búsuàn",
+       "wordId": "b4-3-35"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 56.46,
+      "end": 73.7
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "是啊！大家都認為捷運又快又方便。如果妳會騎自行車的話，也可以騎自行車來。",
+     "pinyin": "Shì a, dàjiā dōu rènwéi jiéyùn yòu kuài yòu fāngbiàn. Rúguǒ nǐ huì qí zìxíngchē de huà, yě kěyǐ qí zìxíngchē lái.",
+     "english": "Right! Everyone thinks the MRT is fast and convenient. If you can ride a bicycle, you could also come by bike.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "認為",
+       "p": "rènwéi",
+       "wordId": "b4-4-17"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 74.83,
+      "end": 89.82
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "騎自行車？可是我沒有自行車啊！",
+     "pinyin": "Qí zìxíngchē? Kěshì wǒ méiyǒu zìxíngchē a!",
+     "english": "Ride a bike? But I don't have a bike!",
+     "segs": [
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 90.91,
+      "end": 96.88
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "妳在捷運站外面看到很多自行車吧？那是誰都可以租的，很受歡迎。",
+     "pinyin": "Nǐ zài jiéyùnzhàn wàimiàn kàndào hěn duō zìxíngchē ba? Nà shì shéi dōu kěyǐ zū de, hěn shòu huānyíng.",
+     "english": "You've seen lots of bicycles outside the MRT stations, haven't you? Anyone can rent those, and they're very popular.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "捷運站",
+       "p": "jiéyùnzhàn",
+       "wordId": "b4-3-36"
+      },
+      {
+       "h": "外面",
+       "p": "wàimiàn",
+       "wordId": "b2-7-19"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 98.07,
+      "end": 109.4
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "你說的是那些黃色的自行車？難怪很多人一出捷運站就去騎車，我還覺得很奇怪呢！",
+     "pinyin": "Nǐ shuō de shì nàxiē huángsè de zìxíngchē? Nánguài hěn duō rén yì chū jiéyùnzhàn jiù qù qí chē, wǒ hái juéde hěn qíguài ne!",
+     "english": "You mean those yellow bikes? No wonder so many people hop on a bike as soon as they leave the MRT station; I'd been finding it strange!",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "那些",
+       "p": "nàxiē"
+      },
+      {
+       "h": "黃色",
+       "p": "huángsè",
+       "wordId": "b4-4-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "難怪",
+       "p": "nánguài",
+       "wordId": "b4-4-21"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "出",
+       "p": "chū"
+      },
+      {
+       "h": "捷運站",
+       "p": "jiéyùnzhàn",
+       "wordId": "b4-3-36"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "奇怪",
+       "p": "qíguài",
+       "wordId": "b4-4-22"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 110.54,
+      "end": 124.25
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "用悠遊卡就可以租，妳明天可以試試看。",
+     "pinyin": "Yòng yōuyóukǎ jiù kěyǐ zū, nǐ míngtiān kěyǐ shìshìkàn.",
+     "english": "You can rent one with an EasyCard. You can try it tomorrow.",
+     "segs": [
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "悠遊卡",
+       "p": "yōuyóukǎ",
+       "wordId": "b4-4-23"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "試試看",
+       "p": "shìshìkàn",
+       "wordId": "b4-1-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 125.37,
+      "end": 132.2
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "這裡有很多汽車、摩托車，我覺得騎自行車有點危險。",
+     "pinyin": "Zhèlǐ yǒu hěn duō qìchē, mótuōchē, wǒ juéde qí zìxíngchē yǒudiǎn wéixiǎn.",
+     "english": "There are lots of cars and scooters here; I think riding a bike is a bit dangerous.",
+     "segs": [
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "汽車",
+       "p": "qìchē",
+       "wordId": "b4-4-24"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "有點",
+       "p": "yǒudiǎn"
+      },
+      {
+       "h": "危險",
+       "p": "wéixiǎn",
+       "wordId": "b4-4-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 133.54,
+      "end": 142.39
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "只要妳慢慢地騎，注意旁邊的摩托車，就不會有問題。",
+     "pinyin": "Zhǐ yào nǐ mànmàn de qí, zhùyì pángbiān de mótuōchē, jiù bú huì yǒu wèntí.",
+     "english": "As long as you ride slowly and watch out for the scooters beside you, there won't be any problem.",
+     "segs": [
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "慢慢",
+       "p": "mànmàn"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "注意",
+       "p": "zhùyì",
+       "wordId": "b2-9-22"
+      },
+      {
+       "h": "旁邊",
+       "p": "pángbiān",
+       "wordId": "b2-7-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "問題",
+       "p": "wèntí",
+       "wordId": "b3-8-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 143.4,
+      "end": 151.59
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "捷運很方便，為什麼還有那麼多人騎摩托車？",
+     "pinyin": "Jiéyùn hěn fāngbiàn, wèishéme hái yǒu nàme duō rén qí mótuōchē?",
+     "english": "The MRT is so convenient. Why are there still so many people riding scooters?",
+     "segs": [
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishéme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 152.8,
+      "end": 159.74
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "摩托車更方便啊！想去哪裡就去哪裡，完全不必走路。在臺灣，摩托車是最普遍的交通工具。",
+     "pinyin": "Mótuōchē gèng fāngbiàn a! Xiǎng qù nǎlǐ jiù qù nǎlǐ, wánquán búbì zǒulù. Zài Táiwān, mótuōchē shì zuì pǔbiàn de jiāotōng gōngjù.",
+     "english": "Scooters are even more convenient! You can go wherever you want, with no walking at all. In Taiwan, scooters are the most common means of transportation.",
+     "segs": [
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "完全",
+       "p": "wánquán",
+       "wordId": "b4-4-27"
+      },
+      {
+       "h": "不必",
+       "p": "búbì",
+       "wordId": "b4-4-14"
+      },
+      {
+       "h": "走路",
+       "p": "zǒulù",
+       "wordId": "b2-6-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "普遍",
+       "p": "pǔbiàn",
+       "wordId": "b4-4-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 161.16,
+      "end": 176.33
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "B",
+     "hanzi": "這個情形跟大部分美國人出門常開車一樣，都是為了方便。",
+     "pinyin": "Zhège qíngxíng gēn dà bùfèn Měiguó rén chūmén cháng kāichē yíyàng, dōu shì wèile fāngbiàn.",
+     "english": "That's just like most Americans usually driving when they go out: it's all for convenience.",
+     "segs": [
+      {
+       "h": "這個",
+       "p": "zhège"
+      },
+      {
+       "h": "情形",
+       "p": "qíngxíng",
+       "wordId": "b3-4-9"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "大部分",
+       "p": "dàbùfèn",
+       "wordId": "b4-4-33"
+      },
+      {
+       "h": "美國人",
+       "p": "Měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "出門",
+       "p": "chūmén",
+       "wordId": "b2-2-25"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 178.0,
+      "end": 186.9
+     }
+    }
+   ],
+   "setting": "Li Guocheng and Gloria talk about getting around Taipei and getting to work."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Condition and Consequence with 才",
+    "zh": "才"
+   },
+   "pattern": "才",
+   "explanation": [
+    "The adverb 才cái appears in two-clause sentences in which the action or situation stated in the first clause is a necessary condition for the action or outcome predicated in the second clause. The verb of the second clause is immediately preceded by this adverb. The two clauses can have a common subject (Example 1) or separate subjects (Example 2), but in both cases, the sequential relationship between the situations expressed by the two clauses is conditional and not simply sequential or predictive. In many cases, use of 才cái expresses a conditional outcome that is contrary to the implied expectation of either the speaker or the listener, as in sentences (1) and (3) below."
+   ],
+   "examples": [
+    {
+     "hanzi": "雞腿便當賣完了，陳小姐才買了烤肉便當。",
+     "pinyin": "Jītuǐ biàndāng màiwán le, Chén xiǎojiě cái mǎile kǎoròu biàndāng.",
+     "english": "Miss Chen ended up buying a grilled pork boxed meal because the chicken drumstick one was sold out.",
+     "segs": [
+      {
+       "h": "雞腿",
+       "p": "jītuǐ",
+       "wordId": "b4-4-5"
+      },
+      {
+       "h": "便當",
+       "p": "biàndāng",
+       "wordId": "b4-4-6"
+      },
+      {
+       "h": "賣完",
+       "p": "màiwán"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "陳",
+       "p": "Chén"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "買了",
+       "p": "mǎile"
+      },
+      {
+       "h": "烤肉",
+       "p": "kǎoròu",
+       "wordId": "b3-9-12"
+      },
+      {
+       "h": "便當",
+       "p": "biàndāng",
+       "wordId": "b4-4-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "那間公寓不但得有家具，還要有電視和冰箱，我才租。",
+     "pinyin": "Nà jiān gōngyù búdàn děi yǒu jiājù, hái yào yǒu diànshì hàn bīngxiāng, wǒ cái zū.",
+     "english": "That apartment has to have not only furniture, but also a television and refrigerator before I will rent it.",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "間",
+       "p": "jiān",
+       "wordId": "b2-7-15"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "家具",
+       "p": "jiājù",
+       "wordId": "b4-3-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b4-3-22"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "冰箱",
+       "p": "bīngxiāng",
+       "wordId": "b4-3-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在臺灣摩托車不算貴，所以才這麼普遍。",
+     "pinyin": "Zài Táiwān mótuōchē bú suàn guì, suǒyǐ cái zhème pǔbiàn.",
+     "english": "Motorcycles are not [considered] expensive in Taiwan, so that is why they are so commonplace.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "不算",
+       "p": "búsuàn",
+       "wordId": "b4-3-35"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "普遍",
+       "p": "pǔbiàn",
+       "wordId": "b4-4-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "因為夏天太熱了，他才不願意去公園跑步。",
+     "pinyin": "Yīnwèi xiàtiān tài rè le, tā cái bú yuànyì qù gōngyuán pǎobù.",
+     "english": "Because it is too hot in the summer, he is not inclined to go to the park for a run.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "願意",
+       "p": "yuànyì",
+       "wordId": "b3-6-8"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "no wonder...",
+    "zh": "難怪"
+   },
+   "pattern": "難怪",
+   "explanation": [
+    "Use of the adverb 難怪nánguài marks a common-sense conclusion that pertains following the statement of a declarative fact in either a previous sentence (Example 2) or a previous clause of the same sentence (Example 1). The adverb expresses recognition by the speaker of having just realized something not known previously, or of reaching a logical deduction after hearing new information."
+   ],
+   "examples": [
+    {
+     "hanzi": "最近飛機票便宜了，難怪那麼多人去旅行。",
+     "pinyin": "Zuìjìn fēijīpiào piányí le, nánguài nàme duō rén qù lǚxíng.",
+     "english": "Airline tickets have been inexpensive recently, no wonder so many people are [going] traveling.",
+     "segs": [
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "飛機票",
+       "p": "fēijīpiào"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "難怪",
+       "p": "nánguài",
+       "wordId": "b4-4-21"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這間公寓很舊，難怪房租那麼便宜。",
+     "pinyin": "Zhè jiān gōngyù hěn jiù, nánguài fángzū nàme piányí.",
+     "english": "This apartment is very old, no wonder the rent is that inexpensive.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "間",
+       "p": "jiān",
+       "wordId": "b2-7-15"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "舊",
+       "p": "jiù",
+       "wordId": "b4-3-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "難怪",
+       "p": "nánguài",
+       "wordId": "b4-4-21"
+      },
+      {
+       "h": "房租",
+       "p": "fángzū",
+       "wordId": "b4-3-19"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "聽說李先生的公司常常得加班。",
+     "pinyin": "Tīngshuō Lǐ xiānshēng de gōngsī chángcháng děi jiābān.",
+     "english": "I hear that one often has to work overtime at Mr. Li’s company.",
+     "segs": [
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "李",
+       "p": "Lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "加班",
+       "p": "jiābān",
+       "wordId": "b3-1-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "難怪他越來越累。",
+     "pinyin": "Nánguài tā yuè lái yuè lèi.",
+     "english": "No wonder he is [getting] more and more tired.",
+     "segs": [
+      {
+       "h": "難怪",
+       "p": "nánguài",
+       "wordId": "b4-4-21"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "便利商店什麼都有，越來越受歡迎。",
+     "pinyin": "Biànlì shāngdiàn shénme dōu yǒu, yuè lái yuè shòu huānyíng.",
+     "english": "Convenience stores have everything, and are more and more popular.",
+     "segs": [
+      {
+       "h": "便利商店",
+       "p": "biànlìshāngdiàn",
+       "wordId": "b4-3-17"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "難怪這裡的便利商店這麼多。",
+     "pinyin": "Nánguài zhèlǐ de biànlì shāngdiàn zhème duō.",
+     "english": "No wonder there are so many convenience stores here.",
+     "segs": [
+      {
+       "h": "難怪",
+       "p": "nánguài",
+       "wordId": "b4-4-21"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "便利商店",
+       "p": "biànlìshāngdiàn",
+       "wordId": "b4-3-17"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Interrogative Pronouns used as Adverbs or Adjectives"
+   },
+   "pattern": "Interrogative Pronouns used as Adverbs or Adjectives",
+   "explanation": [
+    "Interrogative pronouns (Question Pronoun) can be used as corresponding adverbs or adjectives in the two-clause replies to sentences in which the speaker wants to indicate an indeterminate set of possibilities delimited by a logical condition or attribute asserted in the first clause of the reply, any one of which would constitute an answer to the question asked. The interrogative pronoun can even function as a relative pronoun in the reply sentence if the question was posed with an overly specific noun as subject (Example 4)."
+   ],
+   "examples": [
+    {
+     "hanzi": "你為什麼喜歡一個人去旅行？",
+     "pinyin": "Nǐ wèishénme xǐhuān yí ge rén qù lǚxíng?",
+     "english": "Why do you like to travel by yourself?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishénme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "一個人旅行比較方便，想去哪裡就去哪裡。",
+     "pinyin": "Yí ge rén lǚxíng bǐjiào fāngbiàn, xiǎng qù nǎlǐ jiù qù nǎlǐ.",
+     "english": "Traveling by myself is [relatively] convenient, I go wherever I want to go.",
+     "segs": [
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今年夏天你想去哪裡度假？",
+     "pinyin": "Jīnnián xiàtiān nǐ xiǎng qù nǎlǐ dùjià?",
+     "english": "Where do you want to go this summer for a vacation?",
+     "segs": [
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "度假",
+       "p": "dùjià",
+       "wordId": "b3-1-5"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "還沒決定，哪裡旅館便宜就去哪裡。",
+     "pinyin": "Hái méi juédìng, nǎlǐ lǚguǎn piányí jiù qù nǎlǐ.",
+     "english": "I haven’t decided yet. I will go wherever the hotels are inexpensive.",
+     "segs": [
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這家店有很多不同味道的茶，我們喝哪一種呢？",
+     "pinyin": "Zhè jiā diàn yǒu hěn duō bùtóng wèidào de chá, Wǒmen hē nǎ yì zhǒng ne?",
+     "english": "This store has many different flavors of tea; which kind shall we drink?",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "店",
+       "p": "diàn"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "Wǒmen"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳喜歡喝哪種味道的茶，我們就點哪種吧。",
+     "pinyin": "Nǐ xǐhuān hē nǎ zhǒng wèidào de chá, wǒmen jiù diǎn nǎ zhǒng ba.",
+     "english": "Let’s order whatever flavor of tea you like [to drink].",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你買了這麼多甜點，打算給誰吃啊？",
+     "pinyin": "Nǐ mǎile zhème duō tiándiǎn, dǎsuàn gěi shéi chī a?",
+     "english": "You bought so many desserts, to whom do you want to give them?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "買了",
+       "p": "mǎile"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "甜點",
+       "p": "tiándiǎn",
+       "wordId": "b3-3-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "都可以，誰想吃，誰就拿。",
+     "pinyin": "Dōu kěyǐ, shéi xiǎng chī, shéi jiù ná.",
+     "english": "Anyone is fine, whoever wants to eat one can take one.",
+     "segs": [
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "拿",
+       "p": "ná",
+       "wordId": "b3-9-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-4-text.mp3",
+    "duration": 187.22,
+    "bytes": 749639
+   }
+  }
+ }
+}

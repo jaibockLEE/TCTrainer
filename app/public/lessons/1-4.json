@@ -1,0 +1,1403 @@
+{
+ "schema": 1,
+ "id": "1-4",
+ "book": 1,
+ "lesson": 4,
+ "title": {
+  "zh": "我爸爸在電腦公司工作",
+  "pinyin": "Wǒ Bàba Zài Diànnǎo Gōngsī Gōngzuò",
+  "en": "My Father Works at a Computer Company"
+ },
+ "estMinutes": 8,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Discuss about your life",
+    "Identify more specific occupations and work places"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "明文，請問你爸爸、媽媽在哪裡工作？",
+     "pinyin": "Míngwén, qǐng wèn nǐ bàba, māma zài nǎlǐ gōngzuò?",
+     "english": "Mingwen, may I ask where your father and mother work?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "míngwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 8.45
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我爸爸在電腦公司工作，我媽媽是小學老師。",
+     "pinyin": "Wǒ bàba zài diànnǎo gōngsī gōngzuò, Wǒ māma shì xiǎoxué lǎoshī.",
+     "english": "My father works at a computer company. My mother is an elementary school teacher.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "小學",
+       "p": "xiǎoxué",
+       "wordId": "b1-3-17"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 8.89,
+      "end": 16.54
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "你爸爸的工作忙不忙？",
+     "pinyin": "Nǐ bàba de gōngzuò máng bù máng?",
+     "english": "Is your father's work busy?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 17.31,
+      "end": 20.47
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "他的工作很忙，他每天都很累。",
+     "pinyin": "Tā de gōngzuò hěn máng, tā měitiān dōu hěn lèi.",
+     "english": "His work is very busy, and he is very tired every day.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 20.97,
+      "end": 26.12
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "你媽媽呢？",
+     "pinyin": "Nǐ māma ne?",
+     "english": "What about your mother?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 26.58,
+      "end": 28.05
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "她喜歡小孩子，她說教書不累。",
+     "pinyin": "Tā xǐhuān xiǎo háizi, tā shuō jiāoshū bú lèi.",
+     "english": "She likes children. She says teaching is not tiring.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "小孩子",
+       "p": "xiǎoháizi",
+       "wordId": "b1-4-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "教書",
+       "p": "jiāoshū",
+       "wordId": "b1-4-13"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 28.35,
+      "end": 33.6
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "我爸爸也是老師，他在大學教法文。",
+     "pinyin": "Wǒ bàba yě shì lǎoshī, tā zài dàxué jiāo Fǎwén.",
+     "english": "My father is a teacher too. He teaches French at a university.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "大學",
+       "p": "dàxué",
+       "wordId": "b1-3-4"
+      },
+      {
+       "h": "教",
+       "p": "jiāo",
+       "wordId": "b1-4-11"
+      },
+      {
+       "h": "法文",
+       "p": "Fǎwén",
+       "wordId": "b1-4-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 34.18,
+      "end": 39.95
+     }
+    }
+   ],
+   "setting": "Gloria asks Mingwen where his parents work."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Yes-no questions with V不V"
+   },
+   "pattern": "S + V + 不 + V (+ O);  S + 有沒有 + O",
+   "explanation": [
+    "Besides 嗎, you can ask a question by saying the verb twice, the second time with **不**: 忙不忙? \"Busy or not busy?\"",
+    "For 有 the second part is **沒有**: 你有沒有電腦? \"Do you have a computer?\""
+   ],
+   "examples": [
+    {
+     "hanzi": "他們忙不忙？",
+     "pinyin": "Tāmen máng bù máng?",
+     "english": "Are they busy?",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你今天累不累？",
+     "pinyin": "Nǐ jīntiān lèi bú lèi?",
+     "english": "Are you tired today?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-4-15"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你是不是學生？",
+     "pinyin": "Nǐ shì bú shì xuéshēng?",
+     "english": "Are you a student?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Nancy喜歡不喜歡教書？",
+     "pinyin": "Nancy xǐhuān bù xǐhuān jiāoshū?",
+     "english": "Does Nancy like teaching?",
+     "segs": [
+      {
+       "h": "Nancy",
+       "p": "nancy"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "教書",
+       "p": "jiāoshū",
+       "wordId": "b1-4-13"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你有沒有電腦？",
+     "pinyin": "Nǐ yǒu méi yǒu diànnǎo?",
+     "english": "Do you have a computer?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你哥哥有沒有孩子？",
+     "pinyin": "Nǐ gēge yǒu méi yǒu háizi?",
+     "english": "Does your older brother have children?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "孩子",
+       "p": "háizi",
+       "wordId": "b1-3-12"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他有沒有兄弟姊妹？",
+     "pinyin": "Tā yǒu méi yǒu xiōngdì jiěmèi?",
+     "english": "Does he have brothers and sisters?",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兄弟姊妹",
+       "p": "xiōngdìjiěmèi",
+       "wordId": "b1-2-13"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王小文有沒有姊姊？",
+     "pinyin": "Wáng Xiǎowén yǒu méi yǒu jiějie?",
+     "english": "Does Wang Xiaowen have an older sister?",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "小文",
+       "p": "Xiǎowén"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "呢: \"and you?\"",
+    "zh": "呢"
+   },
+   "pattern": "statement, + person + 呢？",
+   "explanation": [
+    "After you have said something, **呢** lets you ask the same question back: 我姓王，您呢？ \"My family name is Wang. And you?\""
+   ],
+   "examples": [
+    {
+     "hanzi": "我姓王，您呢？",
+     "pinyin": "Wǒ xìng Wáng. Nín ne?",
+     "english": "My family name is Wang. And you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "您",
+       "p": "Nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我姓李。",
+     "pinyin": "Wǒ xìng Lǐ.",
+     "english": "My family name is Li.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "李",
+       "p": "Lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我叫小文，您呢？",
+     "pinyin": "Wǒ jiào Xiǎowén. Nín ne?",
+     "english": "My name is Xiaowen. And you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "小文",
+       "p": "Xiǎowén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "您",
+       "p": "Nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我叫Gloria。",
+     "pinyin": "Wǒ jiào Gloria.",
+     "english": "My name is Gloria.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我是臺灣人，你呢？",
+     "pinyin": "Wǒ shì Táiwān rén. Nǐ ne?",
+     "english": "I am Taiwanese. And you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "Nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我是美國人。",
+     "pinyin": "Wǒ shì Měiguó rén.",
+     "english": "I am American.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "美國人",
+       "p": "Měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我有兩個弟弟，你呢？",
+     "pinyin": "Wǒ yǒu liǎng ge dìdi, nǐ ne?",
+     "english": "I have two younger brothers. And you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我沒有弟弟，我有一個妹妹。",
+     "pinyin": "Wǒ méi yǒu dìdi. Wǒ yǒu yí ge mèimei.",
+     "english": "I have no younger brothers; I have one younger sister.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "的: possession",
+    "zh": "的"
+   },
+   "pattern": "owner + 的 + thing",
+   "explanation": [
+    "**的** goes between the owner and the thing owned: Gloria的電腦 \"Gloria's computer\".",
+    "After a pronoun, 的 can be left out for family members and close relationships: 我妹妹, 他兒子."
+   ],
+   "examples": [
+    {
+     "hanzi": "Gloria的電腦",
+     "pinyin": "Gloria de diànnǎo",
+     "english": "Gloria's computer",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      }
+     ]
+    },
+    {
+     "hanzi": "明文的老師",
+     "pinyin": "Míngwén de lǎoshī",
+     "english": "Mingwen's teacher",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      }
+     ]
+    },
+    {
+     "hanzi": "我的名字",
+     "pinyin": "wǒ de míngzi",
+     "english": "my name",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "名字",
+       "p": "míngzi",
+       "wordId": "b1-1-8"
+      }
+     ]
+    },
+    {
+     "hanzi": "我喜歡我的工作。",
+     "pinyin": "Wǒ xǐhuān wǒ de gōngzuò.",
+     "english": "I like my job.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我妹妹",
+     "pinyin": "wǒ mèimei",
+     "english": "my younger sister",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      }
+     ]
+    },
+    {
+     "hanzi": "他兒子",
+     "pinyin": "tā érzi",
+     "english": "his son",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "兒子",
+       "p": "érzi",
+       "wordId": "b1-3-13"
+      }
+     ]
+    },
+    {
+     "hanzi": "大文的姊姊",
+     "pinyin": "Dàwén de jiějie",
+     "english": "Dawen's older sister",
+     "segs": [
+      {
+       "h": "大文",
+       "p": "dàwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      }
+     ]
+    },
+    {
+     "hanzi": "大文的姐姐教法文。",
+     "pinyin": "Dàwén de jiějie jiāo Fǎwén.",
+     "english": "Dawen's older sister teaches French.",
+     "segs": [
+      {
+       "h": "大文",
+       "p": "dàwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "姐姐",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "教",
+       "p": "jiāo",
+       "wordId": "b1-4-11"
+      },
+      {
+       "h": "法文",
+       "p": "Fǎwén",
+       "wordId": "b1-4-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does Mingwen's father work?",
+   "options": [
+    "At a university",
+    "At a computer company",
+    "At a bank",
+    "At an elementary school"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Mingwen's mother do?",
+   "options": [
+    "She is an elementary school teacher",
+    "She works at a computer company",
+    "She is a university teacher",
+    "She does not work"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How is Mingwen's father every day?",
+   "options": [
+    "Very tired",
+    "Always free",
+    "Not tired",
+    "Always at home"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Mingwen's mother say about teaching?",
+   "options": [
+    "It is very tiring",
+    "It is not tiring",
+    "It is boring",
+    "It is too busy"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria's father teach?",
+   "options": [
+    "English",
+    "Chinese",
+    "French",
+    "Japanese"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-7"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-4-text.mp3",
+    "duration": 40.27,
+    "bytes": 161533
+   }
+  }
+ }
+}

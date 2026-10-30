@@ -1,0 +1,3372 @@
+{
+ "schema": 1,
+ "id": "5-5",
+ "book": 5,
+ "lesson": 5,
+ "title": {
+  "zh": "與媽祖同行",
+  "pinyin": "Yǔ Māzǔ Tóngxíng",
+  "en": "Traveling with Mazu"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading explains two large religious events devoted to Mazu, a goddess widely worshipped in Taiwan: the Baishatun Mazu pilgrimage and the Dajia Mazu procession.",
+    "Listen for how the two routes differ and how technology is being added to the tradition."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "媽祖信仰是臺灣最具代表性的民間信仰之一，",
+     "pinyin": "Māzǔ xìnyǎng shì Táiwān zuì jù dàibiǎoxìng de mínjiān xìnyǎng zhī yī,",
+     "english": "The Mazu faith is one of the most representative folk beliefs in Taiwan,",
+     "segs": [
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "信仰",
+       "p": "xìnyǎng",
+       "wordId": "b5-5-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "具",
+       "p": "jù",
+       "wordId": "b5-5-4"
+      },
+      {
+       "h": "代表性",
+       "p": "dàibiǎoxìng",
+       "wordId": "b5-5-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "民間",
+       "p": "mínjiān",
+       "wordId": "b5-5-6"
+      },
+      {
+       "h": "信仰",
+       "p": "xìnyǎng",
+       "wordId": "b5-5-3"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 8.24
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "「白沙屯媽祖進香」與「大甲媽祖遶境」是其中最盛大的兩個宗教活動。",
+     "pinyin": "\"Báishātún Māzǔ jìnxiāng\" yǔ \"Dàjiǎ Māzǔ ràojìng\" shì qízhōng zuì shèngdà de liǎng ge zōngjiào huódòng.",
+     "english": "and the \"Baishatun Mazu Pilgrimage\" and the \"Dajia Mazu Procession\" are the two grandest religious events among them.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "白沙屯",
+       "p": "Báishātún",
+       "wordId": "b5-5-45"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "進香",
+       "p": "jìnxiāng",
+       "wordId": "b5-5-46"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "大甲",
+       "p": "Dàjiǎ",
+       "wordId": "b5-5-47"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "其中",
+       "p": "qízhōng"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "盛大",
+       "p": "shèngdà",
+       "wordId": "b5-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 8.8,
+      "end": 17.96
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "這兩個活動常吸引百萬信徒和遊客，跟著媽祖的鑾轎走幾百公里的路，",
+     "pinyin": "Zhè liǎng ge huódòng cháng xīyǐn bǎiwàn xìntú hàn yóukè, gēnzhe Māzǔ de luánjiào zǒu jǐ bǎi gōnglǐ de lù,",
+     "english": "These two events often attract a million believers and visitors, who follow Mazu's palanquin for hundreds of kilometers,",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "吸引",
+       "p": "xīyǐn",
+       "wordId": "b4-5-6"
+      },
+      {
+       "h": "百萬",
+       "p": "bǎiwàn"
+      },
+      {
+       "h": "信徒",
+       "p": "xìntú",
+       "wordId": "b5-5-8"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "遊客",
+       "p": "yóukè",
+       "wordId": "b5-5-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "跟著",
+       "p": "gēnzhe"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鑾轎",
+       "p": "luánjiào",
+       "wordId": "b5-5-49"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "百",
+       "p": "bǎi",
+       "wordId": "b1-7-35"
+      },
+      {
+       "h": "公里",
+       "p": "gōnglǐ",
+       "wordId": "b5-4-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路",
+       "p": "lù"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.64,
+      "end": 27.89
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "無論男女、地位高低、有錢沒錢都互相幫助，大家一起努力走完行程，",
+     "pinyin": "wúlùn nánnǚ, dìwèi gāodī, yǒuqián méiqián dōu hùxiāng bāngzhù, dàjiā yìqǐ nǔlì zǒuwán xíngchéng,",
+     "english": "and regardless of gender, social status, or whether they are rich or poor, everyone helps one another and strives together to finish the journey,",
+     "segs": [
+      {
+       "h": "無論",
+       "p": "wúlùn",
+       "wordId": "b5-1-4"
+      },
+      {
+       "h": "男女",
+       "p": "nánnǚ"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "地位",
+       "p": "dìwèi",
+       "wordId": "b5-5-10"
+      },
+      {
+       "h": "高低",
+       "p": "gāodī"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "有錢",
+       "p": "yǒuqián"
+      },
+      {
+       "h": "沒錢",
+       "p": "méiqián"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "互相",
+       "p": "hùxiāng",
+       "wordId": "b3-6-21"
+      },
+      {
+       "h": "幫助",
+       "p": "bāngzhù",
+       "wordId": "b3-4-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "努力",
+       "p": "nǔlì",
+       "wordId": "b3-10-23"
+      },
+      {
+       "h": "走完",
+       "p": "zǒuwán"
+      },
+      {
+       "h": "行程",
+       "p": "xíngchéng",
+       "wordId": "b5-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 28.41,
+      "end": 39.1
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "看出民間信仰的力量。",
+     "pinyin": "kànchū mínjiān xìnyǎng de lìliàng.",
+     "english": "which shows the power of folk belief.",
+     "segs": [
+      {
+       "h": "看出",
+       "p": "kànchū"
+      },
+      {
+       "h": "民間",
+       "p": "mínjiān",
+       "wordId": "b5-5-6"
+      },
+      {
+       "h": "信仰",
+       "p": "xìnyǎng",
+       "wordId": "b5-5-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "力量",
+       "p": "lìliàng",
+       "wordId": "b5-5-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.5,
+      "end": 42.58
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "白沙屯媽祖進香特別的是沒有固定的路線，轎夫按照媽祖指示的方向前進，",
+     "pinyin": "Báishātún Māzǔ jìnxiāng tèbié de shì méiyǒu gùdìng de lùxiàn, jiàofū ànzhào Māzǔ zhǐshì de fāngxiàng qiánjìn,",
+     "english": "What is special about the Baishatun Mazu pilgrimage is that there is no fixed route; the palanquin bearers move in the direction Mazu indicates,",
+     "segs": [
+      {
+       "h": "白沙屯",
+       "p": "Báishātún",
+       "wordId": "b5-5-45"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "進香",
+       "p": "jìnxiāng",
+       "wordId": "b5-5-46"
+      },
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "固定",
+       "p": "gùdìng",
+       "wordId": "b5-5-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b5-5-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "轎夫",
+       "p": "jiàofū",
+       "wordId": "b5-5-50"
+      },
+      {
+       "h": "按照",
+       "p": "ànzhào",
+       "wordId": "b5-5-15"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "指示",
+       "p": "zhǐshì",
+       "wordId": "b5-5-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "方向",
+       "p": "fāngxiàng",
+       "wordId": "b5-5-17"
+      },
+      {
+       "h": "前進",
+       "p": "qiánjìn",
+       "wordId": "b5-5-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 43.65,
+      "end": 54.04
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "從苗栗的白沙屯拱天宮出發，到雲林北港的朝天宮。",
+     "pinyin": "cóng Miáolì de Báishātún Gǒngtiāngōng chūfā, dào Yúnlín Běigǎng de Cháotiāngōng.",
+     "english": "starting from Gongtian Temple in Baishatun, Miaoli, and going to Chaotian Temple in Beigang, Yunlin.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "苗栗",
+       "p": "Miáolì",
+       "wordId": "b5-5-51"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "白沙屯",
+       "p": "Báishātún",
+       "wordId": "b5-5-45"
+      },
+      {
+       "h": "拱天宮",
+       "p": "Gǒngtiāngōng",
+       "wordId": "b5-5-52"
+      },
+      {
+       "h": "出發",
+       "p": "chūfā",
+       "wordId": "b5-4-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "雲林",
+       "p": "Yúnlín",
+       "wordId": "b5-5-53"
+      },
+      {
+       "h": "北港",
+       "p": "Běigǎng",
+       "wordId": "b5-5-54"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "朝天宮",
+       "p": "Cháotiāngōng",
+       "wordId": "b5-5-55"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.31,
+      "end": 61.78
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "每天的行程都充滿著未知。媽祖每到一個地方，當地的信徒就會放鞭炮歡迎媽祖，",
+     "pinyin": "Měi tiān de xíngchéng dōu chōngmǎnzhe wèizhī. Māzǔ měi dào yí ge dìfāng, dāngdì de xìntú jiù huì fàng biānpào huānyíng Māzǔ,",
+     "english": "Each day's itinerary is full of the unknown. Everywhere Mazu goes, the local believers set off firecrackers to welcome her,",
+     "segs": [
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "行程",
+       "p": "xíngchéng",
+       "wordId": "b5-5-11"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "充滿著",
+       "p": "chōngmǎnzhe"
+      },
+      {
+       "h": "未知",
+       "p": "wèizhī",
+       "wordId": "b5-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "信徒",
+       "p": "xìntú",
+       "wordId": "b5-5-8"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "放鞭炮",
+       "p": "fàngbiānpào",
+       "wordId": "b5-5-20"
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 62.04,
+      "end": 73.79
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "各地的民眾也會準備飲料、食物，還有一些保佑平安的紀念品給經過的信徒，",
+     "pinyin": "gè dì de mínzhòng yě huì zhǔnbèi yǐnliào, shíwù, hái yǒu yìxiē bǎoyòu píng’ān de jìniànpǐn gěi jīngguò de xìntú,",
+     "english": "and people in each place also prepare drinks, food, and some souvenirs that bring blessings of safety for the believers passing through,",
+     "segs": [
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "民眾",
+       "p": "mínzhòng",
+       "wordId": "b5-5-21"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "食物",
+       "p": "shíwù",
+       "wordId": "b4-10-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一些",
+       "p": "yìxiē",
+       "wordId": "b2-10-16"
+      },
+      {
+       "h": "保佑",
+       "p": "bǎoyòu",
+       "wordId": "b5-5-22"
+      },
+      {
+       "h": "平安",
+       "p": "píng’ān",
+       "wordId": "b5-5-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "紀念品",
+       "p": "jìniànpǐn",
+       "wordId": "b4-10-17"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "經過",
+       "p": "jīngguò",
+       "wordId": "b4-7-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "信徒",
+       "p": "xìntú",
+       "wordId": "b5-5-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 74.14,
+      "end": 84.87
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "有的人還會讓參加活動的人到自己家休息，充滿了人情味。",
+     "pinyin": "yǒu de rén hái huì ràng cānjiā huódòng de rén dào zìjǐ jiā xiūxí, chōngmǎnle rénqíngwèi.",
+     "english": "and some people even let the participants come and rest in their own homes, which is full of human warmth.",
+     "segs": [
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "充滿了",
+       "p": "chōngmǎnle"
+      },
+      {
+       "h": "人情味",
+       "p": "rénqíngwèi",
+       "wordId": "b5-5-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 85.47,
+      "end": 93.39
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "大甲媽祖的遶境活動則有固定的路線，整個行程九天八夜。",
+     "pinyin": "Dàjiǎ Māzǔ de ràojìng huódòng zé yǒu gùdìng de lùxiàn, zhěng ge xíngchéng jiǔ tiān bā yè.",
+     "english": "The Dajia Mazu procession, by contrast, has a fixed route, and the whole journey lasts nine days and eight nights.",
+     "segs": [
+      {
+       "h": "大甲",
+       "p": "Dàjiǎ",
+       "wordId": "b5-5-47"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "則",
+       "p": "zé"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "固定",
+       "p": "gùdìng",
+       "wordId": "b5-5-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b5-5-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "整",
+       "p": "zhěng",
+       "wordId": "b5-4-23"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "行程",
+       "p": "xíngchéng",
+       "wordId": "b5-5-11"
+      },
+      {
+       "h": "九",
+       "p": "jiǔ",
+       "wordId": "b1-7-25"
+      },
+      {
+       "h": "天",
+       "p": "tiān"
+      },
+      {
+       "h": "八",
+       "p": "bā",
+       "wordId": "b1-7-24"
+      },
+      {
+       "h": "夜",
+       "p": "yè"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 94.35,
+      "end": 102.63
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "每年元宵節時，按照媽祖的指示決定起駕的時間，",
+     "pinyin": "Měi nián Yuánxiāojié shí, ànzhào Māzǔ de zhǐshì juédìng qǐjià de shíjiān,",
+     "english": "Every year at the Lantern Festival, the time for setting out is decided according to Mazu's instructions;",
+     "segs": [
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "元宵節",
+       "p": "Yuánxiāojié",
+       "wordId": "b5-5-56"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "按照",
+       "p": "ànzhào",
+       "wordId": "b5-5-15"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "指示",
+       "p": "zhǐshì",
+       "wordId": "b5-5-16"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "起駕",
+       "p": "qǐjià",
+       "wordId": "b5-5-57"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 103.27,
+      "end": 109.95
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "在農曆三月從臺中大甲鎮瀾宮出發，到嘉義新港奉天宮，然後再走回大甲，",
+     "pinyin": "zài nónglì sān yuè cóng Táizhōng Dàjiǎ Zhènlángōng chūfā, dào Jiāyì Xīngǎng Fèngtiāngōng, ránhòu zài zǒu huí Dàjiǎ,",
+     "english": "in the third lunar month the procession sets out from Zhenlan Temple in Dajia, Taichung, goes to Fengtian Temple in Xingang, Chiayi, and then walks back to Dajia,",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "農曆",
+       "p": "nónglì",
+       "wordId": "b5-5-25"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "臺中",
+       "p": "Táizhōng",
+       "wordId": "b5-4-44"
+      },
+      {
+       "h": "大甲",
+       "p": "Dàjiǎ",
+       "wordId": "b5-5-47"
+      },
+      {
+       "h": "鎮瀾宮",
+       "p": "Zhènlángōng",
+       "wordId": "b5-5-58"
+      },
+      {
+       "h": "出發",
+       "p": "chūfā",
+       "wordId": "b5-4-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "嘉義",
+       "p": "Jiāyì",
+       "wordId": "b5-5-59"
+      },
+      {
+       "h": "新港",
+       "p": "Xīngǎng",
+       "wordId": "b5-5-60"
+      },
+      {
+       "h": "奉天宮",
+       "p": "Fèngtiāngōng",
+       "wordId": "b5-5-61"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "大甲",
+       "p": "Dàjiǎ",
+       "wordId": "b5-5-47"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 110.93,
+      "end": 122.13
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "一共要走340公里，路上也是有很多信徒準備飲食和住的地方，非常熱鬧。",
+     "pinyin": "yígòng yào zǒu sānbǎi sìshí gōnglǐ, lùshàng yě shì yǒu hěn duō xìntú zhǔnbèi yǐnshí hàn zhù de dìfāng, fēicháng rènào.",
+     "english": "a total of 340 kilometers, and along the way too there are many believers who prepare food and places to stay, so it is very lively.",
+     "segs": [
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "340",
+       "p": "sānbǎi sìshí"
+      },
+      {
+       "h": "公里",
+       "p": "gōnglǐ",
+       "wordId": "b5-4-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "路上",
+       "p": "lùshàng"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "信徒",
+       "p": "xìntú",
+       "wordId": "b5-5-8"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "熱鬧",
+       "p": "rènào",
+       "wordId": "b3-3-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 122.43,
+      "end": 134.27
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "這兩個盛大的宗教活動，不但有宗教的意義，還有安慰人心的作用。",
+     "pinyin": "Zhè liǎng ge shèngdà de zōngjiào huódòng, búdàn yǒu zōngjiào de yìyì, hái yǒu ānwèi rénxīn de zuòyòng.",
+     "english": "These two grand religious events not only have religious meaning but also have the effect of comforting people's hearts.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "盛大",
+       "p": "shèngdà",
+       "wordId": "b5-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "意義",
+       "p": "yìyì",
+       "wordId": "b5-5-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "安慰",
+       "p": "ānwèi",
+       "wordId": "b5-5-27"
+      },
+      {
+       "h": "人心",
+       "p": "rénxīn",
+       "wordId": "b5-5-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "作用",
+       "p": "zuòyòng",
+       "wordId": "b5-5-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 135.57,
+      "end": 143.9
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "參加的信徒，用跟著媽祖走的方法來祈求媽祖的保佑。",
+     "pinyin": "Cānjiā de xìntú, yòng gēnzhe Māzǔ zǒu de fāngfǎ lái qíqiú Māzǔ de bǎoyòu.",
+     "english": "The believers who take part use the method of following along with Mazu to pray for her protection.",
+     "segs": [
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "信徒",
+       "p": "xìntú",
+       "wordId": "b5-5-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "跟著",
+       "p": "gēnzhe"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "方法",
+       "p": "fāngfǎ"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "祈求",
+       "p": "qíqiú",
+       "wordId": "b5-5-30"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "保佑",
+       "p": "bǎoyòu",
+       "wordId": "b5-5-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 144.42,
+      "end": 151.73
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "有的人更虔誠，當媽祖鑾轎經過的時候，還會跪在地上，鑽過媽祖的鑾轎。",
+     "pinyin": "Yǒu de rén gèng qiánchéng, dāng Māzǔ luánjiào jīngguò de shíhòu, hái huì guìzài dìshàng, zuānguò Māzǔ de luánjiào.",
+     "english": "Some are even more devout; when Mazu's palanquin passes by, they kneel on the ground and crawl under it.",
+     "segs": [
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "虔誠",
+       "p": "qiánchéng",
+       "wordId": "b5-5-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "當",
+       "p": "dāng"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "鑾轎",
+       "p": "luánjiào",
+       "wordId": "b5-5-49"
+      },
+      {
+       "h": "經過",
+       "p": "jīngguò",
+       "wordId": "b4-7-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "跪在",
+       "p": "guìzài"
+      },
+      {
+       "h": "地上",
+       "p": "dìshàng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "鑽過",
+       "p": "zuānguò"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鑾轎",
+       "p": "luánjiào",
+       "wordId": "b5-5-49"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 152.03,
+      "end": 162.36
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "現在也有很多外國遊客特別來參加這個活動，感受不同的文化。",
+     "pinyin": "Xiànzài yě yǒu hěn duō wàiguó yóukè tèbié lái cānjiā zhè ge huódòng, gǎnshòu bùtóng de wénhuà.",
+     "english": "Nowadays many foreign visitors also come specially to join the event and experience a different culture.",
+     "segs": [
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "遊客",
+       "p": "yóukè",
+       "wordId": "b5-5-9"
+      },
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "感受",
+       "p": "gǎnshòu",
+       "wordId": "b4-10-2"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 162.84,
+      "end": 171.15
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "隨著社會的進步，媽祖進香、遶境的活動也跟著創新，",
+     "pinyin": "Suízhe shèhuì de jìnbù, Māzǔ jìnxiāng, ràojìng de huódòng yě gēnzhe chuàngxīn,",
+     "english": "With the progress of society, the Mazu pilgrimage and procession events have also innovated along with it;",
+     "segs": [
+      {
+       "h": "隨著",
+       "p": "suízhe",
+       "wordId": "b5-2-3"
+      },
+      {
+       "h": "社會",
+       "p": "shèhuì",
+       "wordId": "b5-2-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "進步",
+       "p": "jìnbù",
+       "wordId": "b3-10-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "進香",
+       "p": "jìnxiāng",
+       "wordId": "b5-5-46"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "跟著",
+       "p": "gēnzhe"
+      },
+      {
+       "h": "創新",
+       "p": "chuàngxīn",
+       "wordId": "b5-5-34"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 172.86,
+      "end": 179.97
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "主辦的寺廟為了吸引更多的年輕人參加，設計了各種應用程式，讓參加的人下載，",
+     "pinyin": "zhǔbàn de sìmiào wèile xīyǐn gèng duō de niánqīngrén cānjiā, shèjìle gè zhǒng yìngyòng chéngshì, ràng cānjiā de rén xiàzài,",
+     "english": "to attract more young people to take part, the host temples have designed various apps for participants to download,",
+     "segs": [
+      {
+       "h": "主辦",
+       "p": "zhǔbàn",
+       "wordId": "b5-5-35"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "寺廟",
+       "p": "sìmiào",
+       "wordId": "b4-6-19"
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "吸引",
+       "p": "xīyǐn",
+       "wordId": "b4-5-6"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "年輕人",
+       "p": "niánqīngrén"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "設計了",
+       "p": "shèjìle"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "應用程式",
+       "p": "yìngyòngchéngshì",
+       "wordId": "b5-5-62"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "下載",
+       "p": "xiàzài",
+       "wordId": "b5-5-37"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 180.75,
+      "end": 191.24
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "隨時可以查到媽祖進香或遶境活動的路線和時間，還有直播服務，",
+     "pinyin": "suíshí kěyǐ chádào Māzǔ jìnxiāng huò ràojìng huódòng de lùxiàn hàn shíjiān, hái yǒu zhíbò fúwù,",
+     "english": "so that they can check the route and schedule of the pilgrimage or procession at any time, and there is also a live-streaming service,",
+     "segs": [
+      {
+       "h": "隨時",
+       "p": "suíshí"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "查到",
+       "p": "chádào"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "進香",
+       "p": "jìnxiāng",
+       "wordId": "b5-5-46"
+      },
+      {
+       "h": "或",
+       "p": "huò"
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b5-5-14"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "直播",
+       "p": "zhíbò",
+       "wordId": "b5-5-38"
+      },
+      {
+       "h": "服務",
+       "p": "fúwù"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 191.8,
+      "end": 201.13
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "在手機上就可以跟著媽祖走。",
+     "pinyin": "zài shǒujī shàng jiù kěyǐ gēnzhe Māzǔ zǒu.",
+     "english": "so you can follow Mazu on your phone.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "手機",
+       "p": "shǒujī",
+       "wordId": "b1-7-13"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "跟著",
+       "p": "gēnzhe"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 201.55,
+      "end": 205.39
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "另外，也有很多跟活動有關的商品，像衣服、帽子，讓媽祖跟我們的生活更近。",
+     "pinyin": "Lìngwài, yě yǒu hěn duō gēn huódòng yǒuguān de shāngpǐn, xiàng yīfú, màozi, ràng Māzǔ gēn wǒmen de shēnghuó gèng jìn.",
+     "english": "In addition, there are many products related to the events, such as clothes and hats, bringing Mazu closer to our lives.",
+     "segs": [
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "有關",
+       "p": "yǒuguān"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "商品",
+       "p": "shāngpǐn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "像",
+       "p": "xiàng",
+       "wordId": "b4-9-16"
+      },
+      {
+       "h": "衣服",
+       "p": "yīfú",
+       "wordId": "b2-2-5"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "帽子",
+       "p": "màozi",
+       "wordId": "b2-2-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 205.87,
+      "end": 216.58
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "白沙屯媽祖進香與大甲媽祖遶境活動各有特色，但都是臺灣文化重要的象徵，",
+     "pinyin": "Báishātún Māzǔ jìnxiāng yǔ Dàjiǎ Māzǔ ràojìng huódòng gè yǒu tèsè, dàn dōu shì Táiwān wénhuà zhòngyào de xiàngzhēng,",
+     "english": "The Baishatun Mazu pilgrimage and the Dajia Mazu procession each have their own features, but both are important symbols of Taiwanese culture;",
+     "segs": [
+      {
+       "h": "白沙屯",
+       "p": "Báishātún",
+       "wordId": "b5-5-45"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "進香",
+       "p": "jìnxiāng",
+       "wordId": "b5-5-46"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "大甲",
+       "p": "Dàjiǎ",
+       "wordId": "b5-5-47"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但",
+       "p": "dàn"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 217.85,
+      "end": 228.36
+     }
+    },
+    {
+     "id": "d1-25",
+     "speaker": "A",
+     "hanzi": "不僅有宗教和歷史的意義，也促進了地方經濟，增進了人與人的感情。",
+     "pinyin": "bùjǐn yǒu zōngjiào hàn lìshǐ de yìyì, yě cùjìnle dìfāng jīngjì, zēngjìnle rén yǔ rén de gǎnqíng.",
+     "english": "they have not only religious and historical meaning, but also promote the local economy and strengthen feelings between people.",
+     "segs": [
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "意義",
+       "p": "yìyì",
+       "wordId": "b5-5-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "促進了",
+       "p": "cùjìnle"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "經濟",
+       "p": "jīngjì",
+       "wordId": "b5-5-41"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "增進了",
+       "p": "zēngjìnle"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "感情",
+       "p": "gǎnqíng",
+       "wordId": "b5-5-43"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 228.65,
+      "end": 238.5
+     }
+    }
+   ],
+   "setting": "An essay about Taiwan's two grandest Mazu pilgrimages, the Baishatun pilgrimage and the Dajia procession, and how they are changing."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "one of the most …",
+    "zh": "最…之一"
+   },
+   "pattern": "最 + Adj / V-phrase + 的 + N + 之一",
+   "explanation": [
+    "**之一** means \"one of (them)\". Placed after a group noun, it says that the thing is one member of that group. With **最** it gives \"one of the most …\".",
+    "The group noun is plural in meaning, but Chinese does not mark the plural. 之一 is written style and ends the noun phrase."
+   ],
+   "examples": [
+    {
+     "hanzi": "媽祖信仰是臺灣最具代表性的民間信仰之一。",
+     "pinyin": "Māzǔ xìnyǎng shì Táiwān zuì jù dàibiǎoxìng de mínjiān xìnyǎng zhī yī.",
+     "english": "The Mazu faith is one of the most representative folk beliefs in Taiwan.",
+     "segs": [
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "信仰",
+       "p": "xìnyǎng",
+       "wordId": "b5-5-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "具",
+       "p": "jù",
+       "wordId": "b5-5-4"
+      },
+      {
+       "h": "代表性",
+       "p": "dàibiǎoxìng",
+       "wordId": "b5-5-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "民間",
+       "p": "mínjiān",
+       "wordId": "b5-5-6"
+      },
+      {
+       "h": "信仰",
+       "p": "xìnyǎng",
+       "wordId": "b5-5-3"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "平溪是臺灣最受外國觀光客歡迎的景點之一。",
+     "pinyin": "Píngxī shì Táiwān zuì shòu wàiguó guānguāngkè huānyíng de jǐngdiǎn zhī yī.",
+     "english": "Pingxi is one of the attractions in Taiwan that are most popular with foreign tourists.",
+     "segs": [
+      {
+       "h": "平溪",
+       "p": "Píngxī",
+       "wordId": "b5-3-46"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "受",
+       "p": "shòu"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "觀光客",
+       "p": "guānguāngkè",
+       "wordId": "b4-6-11"
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "景點",
+       "p": "jǐngdiǎn",
+       "wordId": "b4-9-18"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我覺得很多人在餐廳門口排隊等著進去吃飯，是臺灣最有趣的現象之一。",
+     "pinyin": "Wǒ juéde hěnduō rén zài cāntīng mén kǒu páiduì děng zhù jìn qù chīfàn, shì Táiwān zuì yǒuqù de xiànxiàng zhī yī.",
+     "english": "I think that many people lining up at restaurant doors, waiting to go in and eat, is one of the most interesting phenomena in Taiwan.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "很多",
+       "p": "hěnduō"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "門",
+       "p": "mén"
+      },
+      {
+       "h": "口",
+       "p": "kǒu"
+      },
+      {
+       "h": "排隊",
+       "p": "páiduì",
+       "wordId": "b4-6-26"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "著",
+       "p": "zhù",
+       "wordId": "b4-6-27"
+      },
+      {
+       "h": "進",
+       "p": "jìn"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃飯",
+       "p": "chīfàn",
+       "wordId": "b1-9-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "有趣",
+       "p": "yǒuqù",
+       "wordId": "b3-5-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "現象",
+       "p": "xiànxiàng",
+       "wordId": "b4-6-24"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "Put the group noun before 之一 (景點之一); do not add 一個 or 其中 as well."
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "use … to V",
+    "zh": "用…來V"
+   },
+   "pattern": "用 + means / tool / method + 來 + V",
+   "explanation": [
+    "The **用** phrase names the tool, material or method, and **來** introduces the purpose, that is, what is done with it: \"use X to do Y\".",
+    "It is often used when explaining how something is done or what something is for."
+   ],
+   "examples": [
+    {
+     "hanzi": "參加的信徒，用跟著媽祖走的方法來祈求媽祖的保佑。",
+     "pinyin": "Cānjiā de xìntú, yòng gēnzhe Māzǔ zǒu de fāngfǎ lái qíqiú Māzǔ de bǎoyòu.",
+     "english": "The believers who take part use the method of following along with Mazu to pray for her protection and blessing.",
+     "segs": [
+      {
+       "h": "參加",
+       "p": "Cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "信徒",
+       "p": "xìntú",
+       "wordId": "b5-5-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "跟著",
+       "p": "gēnzhe"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "方法",
+       "p": "fāngfǎ"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "祈求",
+       "p": "qíqiú",
+       "wordId": "b5-5-30"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "保佑",
+       "p": "bǎoyòu",
+       "wordId": "b5-5-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在早期，當地的人們用鐵道來運送煤。",
+     "pinyin": "Zài zǎoqí, dāngdì de rénmen yòng tiědào lái yùnsòng méi.",
+     "english": "In the early days, local people used the railway to transport coal.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "Zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "早期",
+       "p": "zǎoqí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "運送",
+       "p": "yùnsòng",
+       "wordId": "b5-3-16"
+      },
+      {
+       "h": "煤",
+       "p": "méi",
+       "wordId": "b5-3-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "現在可以用手機來查媽祖遶境的路線。",
+     "pinyin": "Xiànzài kěyǐ yòng shǒujī lái chá Māzǔ ràojìng de lùxiàn.",
+     "english": "Now you can use a mobile phone to look up the route of the Mazu procession.",
+     "segs": [
+      {
+       "h": "現在",
+       "p": "Xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "手機",
+       "p": "shǒujī",
+       "wordId": "b1-7-13"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "查",
+       "p": "chá"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b5-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "as / along with …, … also …",
+    "zh": "隨著…，…也…"
+   },
+   "pattern": "隨著 + development / change，S + 也 + V",
+   "explanation": [
+    "**隨著** introduces a change or process that happens at the same time (\"as\", \"along with\", \"in step with\"). The main clause then says what changes accordingly, often with **也** or 越來越.",
+    "The noun after 隨著 usually names a process, such as 進步, 發展 or 影響."
+   ],
+   "examples": [
+    {
+     "hanzi": "隨著社會的進步，媽祖進香、遶境的活動也跟著創新。",
+     "pinyin": "Suízhe shèhuì de jìnbù, Māzǔ jìnxiāng, ràojìng de huódòng yě gēnzhe chuàngxīn.",
+     "english": "With the progress of society, the Mazu pilgrimage and procession events have also innovated.",
+     "segs": [
+      {
+       "h": "隨著",
+       "p": "Suízhe",
+       "wordId": "b5-2-3"
+      },
+      {
+       "h": "社會",
+       "p": "shèhuì",
+       "wordId": "b5-2-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "進步",
+       "p": "jìnbù",
+       "wordId": "b3-10-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "進香",
+       "p": "jìnxiāng",
+       "wordId": "b5-5-46"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "跟著",
+       "p": "gēnzhe"
+      },
+      {
+       "h": "創新",
+       "p": "chuàngxīn",
+       "wordId": "b5-5-34"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "隨著國際化的影響，臺灣的飲食文化也更多樣了。",
+     "pinyin": "Suízhe guójìhuà de yǐngxiǎng, Táiwān de yǐnshí wénhuà yě gèng duōyàng le.",
+     "english": "With the influence of internationalization, Taiwan's food culture has also become more diverse.",
+     "segs": [
+      {
+       "h": "隨著",
+       "p": "Suízhe",
+       "wordId": "b5-2-3"
+      },
+      {
+       "h": "國際化",
+       "p": "guójìhuà",
+       "wordId": "b4-10-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "影響",
+       "p": "yǐngxiǎng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "多樣",
+       "p": "duōyàng",
+       "wordId": "b5-4-5"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "隨著網路的普遍，在網路上買東西也越來越流行了。",
+     "pinyin": "Suízhe wǎnglù de pǔbiàn, zài wǎnglù shàng mǎi dōngxī yě yuèláiyuè liúxíng le.",
+     "english": "As the Internet became widespread, buying things online has also become more and more popular.",
+     "segs": [
+      {
+       "h": "隨著",
+       "p": "Suízhe",
+       "wordId": "b5-2-3"
+      },
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "普遍",
+       "p": "pǔbiàn",
+       "wordId": "b4-4-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxī",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "流行",
+       "p": "liúxíng",
+       "wordId": "b4-7-23"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is distinctive about the Baishatun Mazu pilgrimage?",
+   "options": [
+    "It takes place only in Taichung",
+    "It is only for foreign visitors",
+    "It has no fixed route; the bearers go in the direction Mazu indicates",
+    "It always takes exactly nine days"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How long does the Dajia Mazu procession last?",
+   "options": [
+    "Nine days and eight nights",
+    "Three days and two nights",
+    "Two weeks",
+    "One day"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do local believers do when Mazu arrives at a place during the Baishatun pilgrimage?",
+   "options": [
+    "They hold a bicycle race",
+    "They set off firecrackers to welcome her",
+    "They close all the temples",
+    "They ask the travelers to leave"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why have the host temples designed apps?",
+   "options": [
+    "To sell tickets to the temples",
+    "To replace the procession",
+    "To count the number of believers",
+    "To attract more young people to take part"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-20"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does the ending say these events also do?",
+   "options": [
+    "Replace other festivals",
+    "Keep foreigners away",
+    "Make roads longer",
+    "Promote the local economy and strengthen feelings between people"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-25"
+   ]
+  }
+ ],
+ "blurb": "An essay about Taiwan's two big Mazu pilgrimages and why millions of people follow the goddess on foot.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-5-text.mp3",
+    "duration": 238.82,
+    "bytes": 955724
+   }
+  }
+ }
+}

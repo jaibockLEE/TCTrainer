@@ -1,0 +1,3362 @@
+{
+ "schema": 1,
+ "id": "5-7",
+ "book": 5,
+ "lesson": 7,
+ "title": {
+  "zh": "臺灣味",
+  "pinyin": "Táiwān Wèi",
+  "en": "Taiwanese Flavor"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading explains how Taiwan's food culture was formed by Indigenous peoples, immigrants and contact with other countries, and why the night market is the best place to taste the \"Taiwanese flavor\" (臺灣味).",
+    "Listen for the reasons Taiwanese food is so popular."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "品嚐美食，不僅是來臺旅客的重要活動之一，也是臺灣人日常生活的一部分。",
+     "pinyin": "Pǐncháng měishí, bùjǐn shì lái Tái lǚkè de zhòngyào huódòng zhī yī, yě shì Táiwān rén rìcháng shēnghuó de yíbùfèn.",
+     "english": "Savoring good food is not only one of the important activities for visitors to Taiwan, it is also part of Taiwanese people's daily life.",
+     "segs": [
+      {
+       "h": "品嚐",
+       "p": "pǐncháng",
+       "wordId": "b5-7-1"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "臺",
+       "p": "Tái"
+      },
+      {
+       "h": "旅客",
+       "p": "lǚkè",
+       "wordId": "b5-3-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "日常",
+       "p": "rìcháng",
+       "wordId": "b5-6-24"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "一部分",
+       "p": "yíbùfèn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 10.53
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "臺灣美食受歡迎的原因主要是食物多樣、滋味豐富，而且常常創新，",
+     "pinyin": "Táiwān měishí shòuhuānyíng de yuányīn, zhǔyào shì shíwù duōyàng, zīwèi fēngfù, érqiě chángcháng chuàngxīn,",
+     "english": "Taiwanese food is popular mainly because the dishes are varied and rich in flavor, and they are often innovative,",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "原因",
+       "p": "yuányīn",
+       "wordId": "b4-10-4"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "食物",
+       "p": "shíwù",
+       "wordId": "b4-10-8"
+      },
+      {
+       "h": "多樣",
+       "p": "duōyàng",
+       "wordId": "b5-4-5"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "滋味",
+       "p": "zīwèi",
+       "wordId": "b5-7-2"
+      },
+      {
+       "h": "豐富",
+       "p": "fēngfù",
+       "wordId": "b4-4-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "創新",
+       "p": "chuàngxīn",
+       "wordId": "b5-5-34"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 11.28,
+      "end": 21.13
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "帶給人們許多驚喜與歡樂。",
+     "pinyin": "dàigěi rénmen xǔduō jīngxǐ yǔ huānlè.",
+     "english": "bringing people many surprises and much joy.",
+     "segs": [
+      {
+       "h": "帶給",
+       "p": "dàigěi"
+      },
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "驚喜",
+       "p": "jīngxǐ",
+       "wordId": "b5-7-3"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "歡樂",
+       "p": "huānlè",
+       "wordId": "b5-7-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.28,
+      "end": 24.94
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "「臺灣美食」的形成，來自深厚多樣的飲食文化傳統。",
+     "pinyin": "“Táiwān měishí” de xíngchéng, láizì shēnhòu duōyàng de yǐnshí wénhuà chuántǒng.",
+     "english": "The formation of \"Taiwanese food\" comes from a deep and diverse tradition of food culture.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "形成",
+       "p": "xíngchéng",
+       "wordId": "b5-7-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "來自",
+       "p": "láizì",
+       "wordId": "b5-7-6"
+      },
+      {
+       "h": "深厚",
+       "p": "shēnhòu",
+       "wordId": "b5-7-7"
+      },
+      {
+       "h": "多樣",
+       "p": "duōyàng",
+       "wordId": "b5-4-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 26.07,
+      "end": 32.97
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "除了原本居住在臺灣的原住民族，從16世紀開始，",
+     "pinyin": "Chúle yuánběn jūzhù zài Táiwān de yuánzhùmínzú, cóng 16 shìjì kāishǐ,",
+     "english": "Besides the Indigenous peoples who originally lived in Taiwan, since the 16th century",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "原本",
+       "p": "yuánběn"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "16",
+       "p": "16"
+      },
+      {
+       "h": "世紀",
+       "p": "shìjì",
+       "wordId": "b5-7-8"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.49,
+      "end": 40.32
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "就一直有從臺灣以外的地方來的大量移民。",
+     "pinyin": "jiù yìzhí yǒu cóng Táiwān yǐwài de dìfāng lái de dàliàng yímín.",
+     "english": "there has been a continuous stream of large numbers of immigrants from places outside Taiwan.",
+     "segs": [
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "一直",
+       "p": "yìzhí",
+       "wordId": "b3-4-21"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "以外",
+       "p": "yǐwài",
+       "wordId": "b5-6-38"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "大量",
+       "p": "dàliàng",
+       "wordId": "b5-7-9"
+      },
+      {
+       "h": "移民",
+       "p": "yímín",
+       "wordId": "b5-7-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 40.08,
+      "end": 46.0
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "他們在不同時期，因為不同原因來到臺灣，同時帶來了各地的飲食習慣。",
+     "pinyin": "Tāmen zài bùtóng shíqí, yīnwèi bùtóng yuányīn láidào Táiwān, tóngshí dàiláile gè dì de yǐnshí xíguàn.",
+     "english": "They came to Taiwan in different periods and for different reasons, and at the same time brought the eating habits of their home regions.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "時期",
+       "p": "shíqí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "原因",
+       "p": "yuányīn",
+       "wordId": "b4-10-4"
+      },
+      {
+       "h": "來到",
+       "p": "láidào"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "同時",
+       "p": "tóngshí"
+      },
+      {
+       "h": "帶來了",
+       "p": "dàiláile"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "習慣",
+       "p": "xíguàn",
+       "wordId": "b3-5-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 46.55,
+      "end": 56.45
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "此外，早期的荷蘭人、日本人，還有後來因全球化而接觸到的許多國家，",
+     "pinyin": "Cǐwài, zǎoqí de Hélán rén, Rìběn rén, háiyǒu hòulái yīn quánqiúhuà ér jiēchùdào de xǔduō guójiā,",
+     "english": "In addition, the early Dutch and Japanese, and the many countries that Taiwan came into contact with later through globalization,",
+     "segs": [
+      {
+       "h": "此外",
+       "p": "cǐwài",
+       "wordId": "b5-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "早期",
+       "p": "zǎoqí"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "荷蘭人",
+       "p": "Hélánrén",
+       "wordId": "b5-7-37"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "日本人",
+       "p": "Rìběnrén",
+       "wordId": "b5-7-38"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還有",
+       "p": "háiyǒu"
+      },
+      {
+       "h": "後來",
+       "p": "hòulái",
+       "wordId": "b4-7-5"
+      },
+      {
+       "h": "因",
+       "p": "yīn"
+      },
+      {
+       "h": "全球化",
+       "p": "quánqiúhuà",
+       "wordId": "b5-7-11"
+      },
+      {
+       "h": "而",
+       "p": "ér"
+      },
+      {
+       "h": "接觸到",
+       "p": "jiēchùdào"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 56.93,
+      "end": 66.34
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "也都對臺灣飲食的食材應用、味道變化與烹飪技術等方面，產生了重要的影響。",
+     "pinyin": "yě dōu duì Táiwān yǐnshí de shícái yìngyòng, wèidào biànhuà yǔ pēngrèn jìshù děng fāngmiàn, chǎnshēngle zhòngyào de yǐngxiǎng.",
+     "english": "have also all had an important influence on the use of ingredients, changes in flavor, and cooking techniques in Taiwanese food.",
+     "segs": [
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "食材",
+       "p": "shícái",
+       "wordId": "b5-7-13"
+      },
+      {
+       "h": "應用",
+       "p": "yìngyòng",
+       "wordId": "b5-7-14"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "變化",
+       "p": "biànhuà",
+       "wordId": "b5-7-15"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "烹飪",
+       "p": "pēngrèn",
+       "wordId": "b5-7-16"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "方面",
+       "p": "fāngmiàn",
+       "wordId": "b3-4-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "產生了",
+       "p": "chǎnshēngle"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "影響",
+       "p": "yǐngxiǎng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 66.55,
+      "end": 76.74
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "各地文化的交流與融合，給臺灣飲食建立了一個寬廣的基礎，",
+     "pinyin": "Gè dì wénhuà de jiāoliú yǔ rónghé, gěi Táiwān yǐnshí jiànlìle yí ge kuānguǎng de jīchǔ,",
+     "english": "The exchange and blending of cultures from many places gave Taiwanese food a broad foundation,",
+     "segs": [
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "交流",
+       "p": "jiāoliú",
+       "wordId": "b5-7-18"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "融合",
+       "p": "rónghé",
+       "wordId": "b5-7-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "建立了",
+       "p": "jiànlìle"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "寬廣",
+       "p": "kuānguǎng",
+       "wordId": "b5-4-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "基礎",
+       "p": "jīchǔ",
+       "wordId": "b5-7-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 77.55,
+      "end": 85.58
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "慢慢地形成了既傳統又創新的「臺灣味」。",
+     "pinyin": "mànmàn de xíngchéngle jì chuántǒng yòu chuàngxīn de “Táiwān wèi”,",
+     "english": "and slowly formed the \"Taiwanese flavor\" (臺灣味), which is both traditional and innovative.",
+     "segs": [
+      {
+       "h": "慢慢",
+       "p": "mànmàn"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "形成了",
+       "p": "xíngchéngle"
+      },
+      {
+       "h": "既",
+       "p": "jì"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "創新",
+       "p": "chuàngxīn",
+       "wordId": "b5-5-34"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "味",
+       "p": "wèi"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 85.83,
+      "end": 91.38
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "比方說「珍珠奶茶」，就是融合了古今中外的食材與技術，產生的創新飲料。",
+     "pinyin": "bǐfāngshuō “zhēnzhū nǎichá”, jiùshì rónghéle gǔjīn-zhōngwài de shícái yǔ jìshù, chǎnshēng de chuàngxīn yǐnliào.",
+     "english": "For example, \"bubble tea\" is an innovative drink that blends ingredients and techniques from past and present, China and abroad.",
+     "segs": [
+      {
+       "h": "比方說",
+       "p": "bǐfāngshuō",
+       "wordId": "b4-10-30"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b5-7-39"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就是",
+       "p": "jiùshì"
+      },
+      {
+       "h": "融合了",
+       "p": "rónghéle"
+      },
+      {
+       "h": "古今中外",
+       "p": "gǔjīn-zhōngwài",
+       "wordId": "b5-7-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "食材",
+       "p": "shícái",
+       "wordId": "b5-7-13"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "產生",
+       "p": "chǎnshēng",
+       "wordId": "b5-7-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "創新",
+       "p": "chuàngxīn",
+       "wordId": "b5-5-34"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 92.09,
+      "end": 102.51
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "道地的「臺灣味」，可以透過不同的方式去品嚐，",
+     "pinyin": "Dàodì de “Táiwān wèi”, kěyǐ tòuguò bùtóng de fāngshì qù pǐncháng,",
+     "english": "The authentic \"Taiwanese flavor\" can be tasted in different ways,",
+     "segs": [
+      {
+       "h": "道地",
+       "p": "dàodì",
+       "wordId": "b4-10-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "味",
+       "p": "wèi"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "透過",
+       "p": "tòuguò",
+       "wordId": "b5-7-22"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì",
+       "wordId": "b5-2-6"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "品嚐",
+       "p": "pǐncháng",
+       "wordId": "b5-7-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 103.47,
+      "end": 109.65
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "包括夜市小吃、餐廳的家常菜與精緻料理。",
+     "pinyin": "bāoguā yèshì xiǎochī, cāntīng de jiāchángcài yǔ jīngzhì liàolǐ.",
+     "english": "including night market snacks, and home-style dishes and refined cuisine in restaurants.",
+     "segs": [
+      {
+       "h": "包括",
+       "p": "bāoguā",
+       "wordId": "b4-3-27"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "小吃",
+       "p": "xiǎochī",
+       "wordId": "b3-10-28"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "家常菜",
+       "p": "jiāchángcài",
+       "wordId": "b5-7-23"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "精緻",
+       "p": "jīngzhì",
+       "wordId": "b5-7-24"
+      },
+      {
+       "h": "料理",
+       "p": "liàolǐ",
+       "wordId": "b5-7-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 109.93,
+      "end": 116.32
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "其中，夜市是最有特色，也是最容易感受到「臺灣味」的地方。",
+     "pinyin": "Qízhōng, yèshì shì zuì yǒu tèsè, yě shì zuì róngyì gǎnshòudào “Táiwān wèi” de dìfāng.",
+     "english": "Among these, the night market is the place with the most character, and where it is easiest to experience the \"Taiwanese flavor\".",
+     "segs": [
+      {
+       "h": "其中",
+       "p": "qízhōng",
+       "wordId": "b5-7-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "感受到",
+       "p": "gǎnshòudào"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "味",
+       "p": "wèi"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 116.9,
+      "end": 124.78
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "差不多每一個城市都有夜市，規模雖然不一樣，但是都能品嚐到當地的特色美食，",
+     "pinyin": "Chābùduō měi yí ge chéngshì dōu yǒu yèshì, guīmó suīrán bù yíyàng, dànshì dōu néng pǐnchángdào dāngdì de tèsè měishí,",
+     "english": "Almost every city has a night market, and although their sizes differ, in all of them you can taste the local specialty foods",
+     "segs": [
+      {
+       "h": "差不多",
+       "p": "chābùduō",
+       "wordId": "b1-10-16"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "規模",
+       "p": "guīmó",
+       "wordId": "b5-6-12"
+      },
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "品嚐到",
+       "p": "pǐnchángdào"
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 125.61,
+      "end": 137.2
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "感受不同的地方文化。很多夜市，除了食物，也常有玩樂與購物的攤子，非常熱鬧有趣。",
+     "pinyin": "gǎnshòu bùtóng de dìfāng wénhuà. Hěn duō yèshì, chúle shíwù, yě cháng yǒu wánlè yǔ gòuwù de tānzi, fēicháng rènào yǒuqù.",
+     "english": "and experience different local cultures. Many night markets, besides food, also often have stalls for games and shopping, and are very lively and fun.",
+     "segs": [
+      {
+       "h": "感受",
+       "p": "gǎnshòu",
+       "wordId": "b4-10-2"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "食物",
+       "p": "shíwù",
+       "wordId": "b4-10-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "玩樂",
+       "p": "wánlè",
+       "wordId": "b5-7-27"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "購物",
+       "p": "gòuwù",
+       "wordId": "b5-7-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "攤子",
+       "p": "tānzi",
+       "wordId": "b5-7-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "熱鬧",
+       "p": "rènào",
+       "wordId": "b3-3-6"
+      },
+      {
+       "h": "有趣",
+       "p": "yǒuqù",
+       "wordId": "b3-5-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 137.43,
+      "end": 149.42
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "臺灣人喜歡逛夜市，因為夜市不只是夜市，而且是在辛苦工作之後，",
+     "pinyin": "Táiwān rén xǐhuan guàng yèshì, yīnwèi yèshì bùzhǐshì yèshì, érqiě shì zài xīnkǔ gōngzuò zhī hòu,",
+     "english": "Taiwanese people like to go to night markets, because a night market is not just a night market, but also a place where, after hard work,",
+     "segs": [
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuan",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "不只是",
+       "p": "bùzhǐshì"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "辛苦",
+       "p": "xīnkǔ",
+       "wordId": "b3-1-8"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "後",
+       "p": "hòu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 150.37,
+      "end": 159.53
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "可以輕鬆自在地與家人朋友吃喝玩樂，花點小錢，得到一點快樂時光的地方。",
+     "pinyin": "kěyǐ qīngsōng zìzài de yǔ jiārén péngyǒu chīhē-wánlè, huā diǎn xiǎo qián, dédào yìdiǎn kuàilè shíguāng de dìfāng.",
+     "english": "you can relax and eat, drink and have fun with family and friends, spend a little money, and get a bit of happy time.",
+     "segs": [
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "自在",
+       "p": "zìzài",
+       "wordId": "b5-3-4"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "吃喝玩樂",
+       "p": "chīhē-wánlè"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "花",
+       "p": "huā"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "得到",
+       "p": "dédào",
+       "wordId": "b3-6-22"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "快樂",
+       "p": "kuàilè",
+       "wordId": "b1-8-3"
+      },
+      {
+       "h": "時光",
+       "p": "shíguāng",
+       "wordId": "b5-7-30"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 159.7,
+      "end": 169.83
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "「幸福感」就常常在逛夜市時，一點一滴地進入臺灣人與外國旅客的心中。",
+     "pinyin": "“Xìngfúgǎn” jiù chángcháng zài guàng yèshì shí, yìdiǎn-yìdī de jìnrù Táiwān rén yǔ wàiguó lǚkè de xīnzhōng.",
+     "english": "A sense of \"happiness\" often enters the hearts of Taiwanese people and foreign visitors bit by bit as they stroll through a night market.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "幸福感",
+       "p": "xìngfúgǎn",
+       "wordId": "b5-7-31"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一點一滴",
+       "p": "yìdiǎn-yìdī",
+       "wordId": "b5-7-32"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "進入",
+       "p": "jìnrù"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "旅客",
+       "p": "lǚkè",
+       "wordId": "b5-3-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "心中",
+       "p": "xīnzhōng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 170.42,
+      "end": 180.68
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "「臺灣味」代表的不僅是飲食，也是文化。",
+     "pinyin": "“Táiwān wèi” dàibiǎo de bùjǐn shì yǐnshí, yěshì wénhuà.",
+     "english": "What the \"Taiwanese flavor\" stands for is not only food but also culture.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "味",
+       "p": "wèi"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "代表",
+       "p": "dàibiǎo"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也是",
+       "p": "yěshì"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 181.75,
+      "end": 187.25
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "更有趣的是，它的內容不是固定不變的，而是不斷創新、不斷形成的，總是讓人期待。",
+     "pinyin": "Gèng yǒuqù de shì, tā de nèiróng búshì gùdìng bú biàn de, érshì búduàn chuàngxīn, búduàn xíngchéng de, zǒngshì ràng rén qídài.",
+     "english": "More interestingly, its content is not fixed and unchanging, but is constantly being created and formed, and always gives people something to look forward to.",
+     "segs": [
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "有趣",
+       "p": "yǒuqù",
+       "wordId": "b3-5-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "它",
+       "p": "tā",
+       "wordId": "b4-5-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "內容",
+       "p": "nèiróng"
+      },
+      {
+       "h": "不是",
+       "p": "búshì"
+      },
+      {
+       "h": "固定",
+       "p": "gùdìng",
+       "wordId": "b5-5-13"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "變",
+       "p": "biàn",
+       "wordId": "b4-6-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而是",
+       "p": "érshì"
+      },
+      {
+       "h": "不斷",
+       "p": "búduàn",
+       "wordId": "b5-7-33"
+      },
+      {
+       "h": "創新",
+       "p": "chuàngxīn",
+       "wordId": "b5-5-34"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "不斷",
+       "p": "búduàn",
+       "wordId": "b5-7-33"
+      },
+      {
+       "h": "形成",
+       "p": "xíngchéng",
+       "wordId": "b5-7-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "總是",
+       "p": "zǒngshì",
+       "wordId": "b4-6-25"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "期待",
+       "p": "qídài",
+       "wordId": "b5-7-34"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 187.67,
+      "end": 199.13
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "透過美食獨特的魅力，「臺灣味」與世界各地的人們緊密連結，大家不僅品嚐了美食，",
+     "pinyin": "Tòuguò měishí dútè de mèilì, “Táiwān wèi” yǔ shìjiè gè dì de rénmen jǐnmì liánjié, dàjiā bùjǐn pǐnchángle měishí,",
+     "english": "Through the unique charm of food, the \"Taiwanese flavor\" is closely connected with people all over the world, and everyone not only tastes the food,",
+     "segs": [
+      {
+       "h": "透過",
+       "p": "tòuguò",
+       "wordId": "b5-7-22"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "獨特",
+       "p": "dútè",
+       "wordId": "b5-7-35"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "魅力",
+       "p": "mèilì",
+       "wordId": "b5-3-44"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "味",
+       "p": "wèi"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "世界",
+       "p": "shìjiè",
+       "wordId": "b3-4-19"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "緊密",
+       "p": "jǐnmì",
+       "wordId": "b5-3-41"
+      },
+      {
+       "h": "連結",
+       "p": "liánjié",
+       "wordId": "b5-7-36"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "品嚐了",
+       "p": "pǐnchángle"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 199.71,
+      "end": 210.69
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "也擁有了共同的記憶與情感。",
+     "pinyin": "yě yǒngyǒule gòngtóng de jìyì yǔ qínggǎn.",
+     "english": "but also shares common memories and feelings.",
+     "segs": [
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "擁有了",
+       "p": "yǒngyǒule"
+      },
+      {
+       "h": "共同",
+       "p": "gòngtóng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "記憶",
+       "p": "jìyì",
+       "wordId": "b5-3-38"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "情感",
+       "p": "qínggǎn",
+       "wordId": "b5-2-35"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 210.73,
+      "end": 214.71
+     }
+    }
+   ],
+   "setting": "An essay about what gives Taiwanese food its \"Taiwanese flavor\" (臺灣味): history, cultural exchange and the night market."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "because of … (and so) …",
+    "zh": "因…而…"
+   },
+   "pattern": "因 + cause + 而 + result",
+   "explanation": [
+    "**因…而…** links a cause to a result in written style. The cause goes between 因 and 而 (usually a noun or a short phrase such as 因全球化 or 因科技發展), and the result follows 而.",
+    "Compare 因為…所以…, which links two full clauses; 因…而… packs the cause into a short phrase."
+   ],
+   "examples": [
+    {
+     "hanzi": "近年來因全球化而接觸到的許多國家，也都對臺灣飲食的食材應用、味道變化與烹飪技術等方面，產生了重要的影響。",
+     "pinyin": "Jìnniánlái yīn quánqiúhuà ér jiēchùdào de xǔduō guójiā, yě dōu duì Táiwān yǐnshí de shícái yìngyòng, wèidào biànhuà yǔ pēngrèn jìshù děng fāngmiàn, chǎnshēngle zhòngyào de yǐngxiǎng.",
+     "english": "Many countries that Taiwan has come into contact with in recent years through globalization have also had an important influence on the use of ingredients, changes in flavor and cooking techniques in Taiwanese food.",
+     "segs": [
+      {
+       "h": "近年來",
+       "p": "Jìnniánlái",
+       "wordId": "b5-2-39"
+      },
+      {
+       "h": "因",
+       "p": "yīn"
+      },
+      {
+       "h": "全球化",
+       "p": "quánqiúhuà",
+       "wordId": "b5-7-11"
+      },
+      {
+       "h": "而",
+       "p": "ér"
+      },
+      {
+       "h": "接觸到",
+       "p": "jiēchùdào"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "食材",
+       "p": "shícái",
+       "wordId": "b5-7-13"
+      },
+      {
+       "h": "應用",
+       "p": "yìngyòng",
+       "wordId": "b5-7-14"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "變化",
+       "p": "biànhuà",
+       "wordId": "b5-7-15"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "烹飪",
+       "p": "pēngrèn",
+       "wordId": "b5-7-16"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "方面",
+       "p": "fāngmiàn",
+       "wordId": "b3-4-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "產生了",
+       "p": "chǎnshēngle"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "影響",
+       "p": "yǐngxiǎng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們因科技發展而有了更便利的生活。",
+     "pinyin": "Wǒmen yīn kējì fāzhǎn ér yǒule gèng biànlì de shēnghuó.",
+     "english": "Thanks to the development of technology, we have a more convenient life.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "Wǒmen"
+      },
+      {
+       "h": "因",
+       "p": "yīn"
+      },
+      {
+       "h": "科技",
+       "p": "kējì",
+       "wordId": "b3-4-7"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "而",
+       "p": "ér"
+      },
+      {
+       "h": "有了",
+       "p": "yǒule"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "便利",
+       "p": "biànlì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "許多外國旅客因參加媽祖遶境活動而體驗到臺灣的宗教文化。",
+     "pinyin": "Xǔduō wàiguó lǚkè yīn cānjiā Māzǔ ràojìng huódòng ér tǐyàn dào Táiwān de zōngjiào wénhuà.",
+     "english": "Many foreign travelers got to experience Taiwan's religious culture because they took part in the Mazu procession.",
+     "segs": [
+      {
+       "h": "許多",
+       "p": "Xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "旅客",
+       "p": "lǚkè",
+       "wordId": "b5-3-9"
+      },
+      {
+       "h": "因",
+       "p": "yīn"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "而",
+       "p": "ér"
+      },
+      {
+       "h": "體驗",
+       "p": "tǐyàn"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "both … and …",
+    "zh": "既…又…"
+   },
+   "pattern": "既 + A，又 + B",
+   "explanation": [
+    "**既…又…** joins two qualities or actions that are both true of the same subject: \"both … and …\". A and B have the same kind of structure (two adjectives, or two verb phrases).",
+    "The two parts usually add up to one overall impression, for example 既好吃又便宜."
+   ],
+   "examples": [
+    {
+     "hanzi": "各地文化的交流與融合，給臺灣飲食建立了一個寬廣的基礎，慢慢地形成了既傳統又創新的「臺灣味」。",
+     "pinyin": "Gè dì wénhuà de jiāoliú yǔ rónghé, gěi Táiwān yǐnshí jiànlìle yí gè kuānguǎng de jīchǔ, mànmàn dì xíngchéngle jì chuántǒng yòu chuàngxīn de Táiwān wèi.",
+     "english": "The exchange and blending of cultures from many places gave Taiwanese food a broad foundation, slowly forming a \"Taiwanese flavor\" that is both traditional and innovative.",
+     "segs": [
+      {
+       "h": "各",
+       "p": "Gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "交流",
+       "p": "jiāoliú",
+       "wordId": "b5-7-18"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "融合",
+       "p": "rónghé",
+       "wordId": "b5-7-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "飲食",
+       "p": "yǐnshí"
+      },
+      {
+       "h": "建立了",
+       "p": "jiànlìle"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "gè",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "寬廣",
+       "p": "kuānguǎng",
+       "wordId": "b5-4-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "基礎",
+       "p": "jīchǔ",
+       "wordId": "b5-7-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "慢慢",
+       "p": "mànmàn"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "形成了",
+       "p": "xíngchéngle"
+      },
+      {
+       "h": "既",
+       "p": "jì"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "創新",
+       "p": "chuàngxīn",
+       "wordId": "b5-5-34"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "味",
+       "p": "wèi"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "臺灣夜市的各種小吃，既好吃又便宜。",
+     "pinyin": "Táiwān yèshì de gè zhǒng xiǎochī, jì hǎochī yòu piányí.",
+     "english": "The various snacks at Taiwan's night markets are both delicious and cheap.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "小吃",
+       "p": "xiǎochī",
+       "wordId": "b3-10-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "既",
+       "p": "jì"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在臺灣坐火車旅行，既可以欣賞窗外美景，又能感受到小鎮的氣氛。",
+     "pinyin": "Zài Táiwān zuò huǒchē lǚxíng, jì kěyǐ xīnshǎng chuāng wài měijǐng, yòu néng gǎnshòudào xiǎozhèn de qìfēn.",
+     "english": "Traveling by train in Taiwan, you can both enjoy the scenery outside the window and feel the atmosphere of the small towns.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "Zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "既",
+       "p": "jì"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "欣賞",
+       "p": "xīnshǎng",
+       "wordId": "b4-6-21"
+      },
+      {
+       "h": "窗",
+       "p": "chuāng",
+       "wordId": "b5-3-23"
+      },
+      {
+       "h": "外",
+       "p": "wài"
+      },
+      {
+       "h": "美景",
+       "p": "měijǐng",
+       "wordId": "b5-3-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "感受到",
+       "p": "gǎnshòudào"
+      },
+      {
+       "h": "小鎮",
+       "p": "xiǎozhèn"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "氣氛",
+       "p": "qìfēn",
+       "wordId": "b5-3-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "not just …, but also …",
+    "zh": "…不只是…，而且是…"
+   },
+   "pattern": "A不只是A，而且是 + B",
+   "explanation": [
+    "This pattern repeats a noun and then says what else it is: **A不只是A，而且是B** means \"A is not just A, it is also B\". The second part gives the deeper or fuller meaning.",
+    "It is a good way to say that something has a larger role than its name suggests."
+   ],
+   "examples": [
+    {
+     "hanzi": "因為夜市不只是夜市，而且是在辛苦工作之後，可以輕鬆自在地與家人朋友吃喝玩樂，花點小錢，得到一點快樂時光的地方。",
+     "pinyin": "Yīnwèi yèshì bùzhǐshì yèshì, érqiě shì zài xīnkǔ gōngzuò zhī hòu, kěyǐ qīngsōng zìzài dì yǔ jiārén péngyǒu chīhēwánlè, huā diǎn xiǎo qián, dédào yìdiǎn kuàilè shíguāng de dìfāng.",
+     "english": "Because a night market is not just a night market; it is also a place where, after hard work, you can relax and eat, drink and have fun with family and friends, spend a little money, and get a bit of happy time.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "Yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "不只是",
+       "p": "bùzhǐshì"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "辛苦",
+       "p": "xīnkǔ",
+       "wordId": "b3-1-8"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "後",
+       "p": "hòu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "自在",
+       "p": "zìzài",
+       "wordId": "b5-3-4"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "吃喝玩樂",
+       "p": "chīhēwánlè"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "花",
+       "p": "huā"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "得到",
+       "p": "dédào",
+       "wordId": "b3-6-22"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "快樂",
+       "p": "kuàilè",
+       "wordId": "b1-8-3"
+      },
+      {
+       "h": "時光",
+       "p": "shíguāng",
+       "wordId": "b5-7-30"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "旅行不只是旅行，而且是感受生活與體驗文化的活動。",
+     "pinyin": "Lǚxíng bùzhǐshì lǚxíng, érqiě shì gǎnshòu shēnghuó yǔ tǐyàn wénhuà de huódòng.",
+     "english": "Travel is not just travel; it is also an activity of feeling life and experiencing culture.",
+     "segs": [
+      {
+       "h": "旅行",
+       "p": "Lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "不只是",
+       "p": "bùzhǐshì"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "感受",
+       "p": "gǎnshòu",
+       "wordId": "b4-10-2"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "體驗",
+       "p": "tǐyàn"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "辦公室不只是辦公室，而且是一個了解人個性的地方。",
+     "pinyin": "Bàngōngshì bùzhǐshì bàngōngshì, érqiě shì yí gè liǎojiě rén gèxìng de dìfāng.",
+     "english": "An office is not just an office; it is also a place to learn about people's personalities.",
+     "segs": [
+      {
+       "h": "辦公室",
+       "p": "Bàngōngshì",
+       "wordId": "b1-7-6"
+      },
+      {
+       "h": "不只是",
+       "p": "bùzhǐshì"
+      },
+      {
+       "h": "辦公室",
+       "p": "bàngōngshì",
+       "wordId": "b1-7-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "gè",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "個性",
+       "p": "gèxìng",
+       "wordId": "b3-6-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is Taiwanese food popular, according to the text?",
+   "options": [
+    "It is varied, rich in flavor and often innovative",
+    "It uses only Indigenous recipes",
+    "It is served only at night",
+    "It is always very cheap"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does \"Taiwanese food\" come from, according to the text?",
+   "options": [
+    "One single immigrant group",
+    "Recipes written in the 20th century",
+    "A deep, diverse tradition of food culture shaped by many peoples and exchanges",
+    "Foreign restaurants only"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which innovative drink is given as an example?",
+   "options": [
+    "Sugarcane juice",
+    "Bubble tea (珍珠奶茶)",
+    "Hot soy milk",
+    "Plain green tea"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-12"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where is it easiest to experience the \"Taiwanese flavor\"?",
+   "options": [
+    "At a convenience store",
+    "At a night market",
+    "At a school",
+    "At a train station"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-15"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why do Taiwanese people like to go to night markets?",
+   "options": [
+    "Night markets are the only place to buy groceries",
+    "They can relax after hard work and enjoy food and fun with family and friends for a little money",
+    "Night markets close very early",
+    "They must go there for work"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-18"
+   ]
+  }
+ ],
+ "blurb": "An essay on the \"Taiwanese flavor\": how immigration and exchange shaped Taiwan's food, and why night markets matter.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-7-text.mp3",
+    "duration": 215.03,
+    "bytes": 860588
+   }
+  }
+ }
+}

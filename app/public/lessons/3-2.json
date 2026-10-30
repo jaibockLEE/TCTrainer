@@ -1,0 +1,2137 @@
+{
+ "schema": 1,
+ "id": "3-2",
+ "book": 3,
+ "lesson": 2,
+ "title": {
+  "zh": "海邊的風景很漂亮",
+  "pinyin": "Hǎibiān de Fēngjǐng Hěn Piàoliàng",
+  "en": "The Seaside Scenery Is Beautiful"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe the scenery and features of your vacation.",
+    "Describe the means of transportation used.",
+    "Describe what you did at the beach.",
+    "Describe how your vacation felt."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "麗莎",
+      "pinyin": "Lìshā",
+      "en": "Lisa"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "聽說妳又去度假了。妳的假期怎麼樣？",
+     "pinyin": "Tīngshuō nǐ yòu qù dùjià le. Nǐ de jiàqí zěnmeyàng?",
+     "english": "I heard you went on vacation again. How was your vacation?",
+     "segs": [
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "度假",
+       "p": "dùjià",
+       "wordId": "b3-1-5"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "假期",
+       "p": "jiàqí",
+       "wordId": "b2-10-12"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 6.11
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "這次度假又好玩又輕鬆。",
+     "pinyin": "Zhè cì dùjià yòu hǎowán yòu qīngsōng.",
+     "english": "This vacation was both fun and relaxing.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "度假",
+       "p": "dùjià",
+       "wordId": "b3-1-5"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "好玩",
+       "p": "hǎowán"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 6.97,
+      "end": 11.83
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "你們在那裡做了什麼？",
+     "pinyin": "Nǐmen zài nàlǐ zuòle shéme.",
+     "english": "What did you do there?",
+     "segs": [
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "做了",
+       "p": "zuòle"
+      },
+      {
+       "h": "什麼",
+       "p": "shéme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 12.58,
+      "end": 15.48
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我們天天去游泳，有一天還坐船去學潛水，看到了海裡各種顏色的魚。",
+     "pinyin": "Wǒmen tiāntiān qù yóuyǒng, yǒuyìtiān hái zuò chuán qù xué qiánshuǐ, kàndàole hǎi lǐ gè zhǒng yánsè de yú.",
+     "english": "We went swimming every day, and one day we even took a boat out to learn scuba diving and saw fish of all colors in the sea.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "天天",
+       "p": "tiāntiān",
+       "wordId": "b2-6-15"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "游泳",
+       "p": "yóuyǒng",
+       "wordId": "b2-6-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有一天",
+       "p": "yǒuyìtiān",
+       "wordId": "b3-2-25"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "船",
+       "p": "chuán",
+       "wordId": "b3-2-6"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "潛水",
+       "p": "qiánshuǐ",
+       "wordId": "b3-2-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "看到了",
+       "p": "kàndàole"
+      },
+      {
+       "h": "海裡",
+       "p": "hǎilǐ",
+       "wordId": "b3-2-26"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "顏色",
+       "p": "yánsè",
+       "wordId": "b2-5-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 16.05,
+      "end": 30.83
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "聽起來很有意思。潛水很難嗎？",
+     "pinyin": "Tīng qǐlái hěn yǒuyìsi. Qiánshuǐ hěn nán ma?",
+     "english": "That sounds really interesting. Is scuba diving hard?",
+     "segs": [
+      {
+       "h": "聽起來",
+       "p": "tīngqǐlái",
+       "wordId": "b3-2-27"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "有意思",
+       "p": "yǒuyìsi",
+       "wordId": "b2-10-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "潛水",
+       "p": "qiánshuǐ",
+       "wordId": "b3-2-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 31.53,
+      "end": 36.88
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "不容易，但是教練教得很好，我很快就會了。",
+     "pinyin": "Bù róngyì, dànshì jiàoliàn jiāo de hěn hǎo, wǒ hěn kuài jiù huì le.",
+     "english": "It's not easy, but the instructor taught very well, so I picked it up quickly.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "教練",
+       "p": "jiàoliàn",
+       "wordId": "b3-2-11"
+      },
+      {
+       "h": "教",
+       "p": "jiāo",
+       "wordId": "b1-4-11"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 37.86,
+      "end": 46.57
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "上個週末是假期，海邊的人很多吧？",
+     "pinyin": "Shàng ge zhōumò shì jiàqí, hǎi biān de rén hěn duō ba?",
+     "english": "Last weekend was a holiday. The beach must have been crowded?",
+     "segs": [
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "假期",
+       "p": "jiàqí",
+       "wordId": "b2-10-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 47.52,
+      "end": 53.05
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "海邊到處都是人。我們這裡冬天的時候，大家都想去海邊晒太陽。",
+     "pinyin": "Hǎi biān dàochù dōu shì rén. Wǒmen zhèlǐ dōngtiān de shíhòu, dàjiā dōu xiǎng qù hǎi biān shài tàiyáng.",
+     "english": "There were people everywhere at the beach. Where we live, in winter everyone wants to go to the seaside to sunbathe.",
+     "segs": [
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "到處",
+       "p": "dàochù",
+       "wordId": "b3-2-12"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "冬天",
+       "p": "dōngtiān",
+       "wordId": "b2-1-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "晒",
+       "p": "shài",
+       "wordId": "b3-2-13"
+      },
+      {
+       "h": "太陽",
+       "p": "tàiyáng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.09,
+      "end": 67.04
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "你們住的旅館怎麼樣？",
+     "pinyin": "Nǐmen zhù de lǚguǎn zěnmeyàng?",
+     "english": "How was the hotel you stayed in?",
+     "segs": [
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 68.07,
+      "end": 70.93
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "我們住的旅館離海邊很近，在旅館就可以看到海邊，風景很漂亮。",
+     "pinyin": "Wǒmen zhù de lǚguǎn lí hǎi biān hěn jìn, zài lǚguǎn jiù kěyǐ kàndào hǎi biān, fēngjǐng hěn piàoliàng.",
+     "english": "The hotel we stayed in was very close to the beach. You could see the sea from the hotel, and the view was beautiful.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "漂亮",
+       "p": "piàoliàng",
+       "wordId": "b2-7-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 71.72,
+      "end": 85.3
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "我想晚上也很美。",
+     "pinyin": "Wǒ xiǎng wǎnshàng yě hěn měi.",
+     "english": "I imagine it was beautiful at night, too.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "美",
+       "p": "měi",
+       "wordId": "b3-2-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 86.35,
+      "end": 89.55
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "是啊！我們在海邊，一邊散步，一邊看天上的星星，心情很輕鬆。",
+     "pinyin": "Shì a! wǒmen zài hǎi biān, yìbiān sànbù, yìbiān kàn tiānshàng de xīngxing, xīnqíng hěn qīngsōng.",
+     "english": "It was! At the beach we strolled and looked at the stars in the sky at the same time, and felt very relaxed.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "散步",
+       "p": "sànbù",
+       "wordId": "b2-7-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "天上",
+       "p": "tiānshàng",
+       "wordId": "b3-2-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "星星",
+       "p": "xīngxing",
+       "wordId": "b3-2-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "心情",
+       "p": "xīnqíng",
+       "wordId": "b3-2-19"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 90.4,
+      "end": 103.69
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "你們是怎麼去的？",
+     "pinyin": "Nǐmen shì zěnme qù de?",
+     "english": "How did you get there?",
+     "segs": [
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 104.79,
+      "end": 106.91
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "我們是搭飛機去的，到了那裡再租車去旅館，很方便。",
+     "pinyin": "Wǒmen shì dā fēijī qù de, dàole nàlǐ zài zū chē qù lǚguǎn, hěn fāngbiàn.",
+     "english": "We flew there and then rented a car to get to the hotel. It was very convenient.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "飛機",
+       "p": "fēijī",
+       "wordId": "b3-2-22"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "到了",
+       "p": "dàole"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 108.18,
+      "end": 118.24
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "我決定下個假期也去那裡度假。",
+     "pinyin": "Wǒ juédìng xià ge jiàqí yě qù nàlǐ dùjià.",
+     "english": "I've decided to go on vacation there on my next holiday, too.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "假期",
+       "p": "jiàqí",
+       "wordId": "b2-10-12"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "度假",
+       "p": "dùjià",
+       "wordId": "b3-1-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 119.21,
+      "end": 123.66
+     }
+    }
+   ],
+   "setting": "Lisa asks Gloria how her seaside vacation went."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "V + 起來: how something seems",
+    "zh": "V + 起來"
+   },
+   "pattern": "V + 起來 + comment",
+   "explanation": [
+    "**V + 起來** gives the speaker's judgment or impression of something, based on doing the verb: 看起來 (looks), 聽起來 (sounds), 吃起來 / 喝起來 (tastes), 聞起來 (smells), 穿起來 (feels to wear), 寫起來 (is to write).",
+    "The comment that follows is usually an adjective phrase: 看起來很累 \"looks tired\", 寫起來不容易 \"is not easy to write\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "這杯紅茶喝起來不甜。",
+     "pinyin": "Zhè bēi hóngchá hē qǐlái bù tián.",
+     "english": "This cup of black tea does not taste sweet.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "甜",
+       "p": "tián",
+       "wordId": "b2-4-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這雙運動鞋穿起來很舒服。",
+     "pinyin": "Zhè shuāng yùndòng xié chuān qǐlái hěn shūfú.",
+     "english": "These sneakers are very comfortable to wear.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "穿",
+       "p": "chuān",
+       "wordId": "b2-5-8"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "媽媽看起來很累。",
+     "pinyin": "Māma kàn qǐlái hěn lèi.",
+     "english": "Mom looks tired.",
+     "segs": [
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "「難」這個字寫起來不容易。",
+     "pinyin": "“Nán” zhè ge zì xiě qǐlái bù róngyì.",
+     "english": "The character 「難」 is not easy to write.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "字",
+       "p": "zì",
+       "wordId": "b1-10-17"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "一邊……，一邊……: while doing A, doing B",
+    "zh": "一邊……，一邊……"
+   },
+   "pattern": "S + 一邊 + V1，一邊 + V2",
+   "explanation": [
+    "**一邊……，一邊……** expresses two actions that go on at the same time: \"while doing A, also doing B\".",
+    "The subject comes once, before the first 一邊, and each 一邊 is followed by a verb phrase."
+   ],
+   "examples": [
+    {
+     "hanzi": "媽媽一邊做飯，一邊唱歌。",
+     "pinyin": "Māma yìbiān zuò fàn, yìbiān chàng gē.",
+     "english": "Mom sings while she cooks.",
+     "segs": [
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "爸爸常常一邊開車，一邊聽音樂。",
+     "pinyin": "Bàba chángcháng yìbiān kāi chē, yìbiān tīng yīnyuè.",
+     "english": "Dad often listens to music while he drives.",
+     "segs": [
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我跟同事一邊工作，一邊聊天。",
+     "pinyin": "Wǒ gēn tóngshì yìbiān gōngzuò, yìbiān liáotiān.",
+     "english": "My colleagues and I chat while we work.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "聊天",
+       "p": "liáotiān",
+       "wordId": "b1-10-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我坐在公園，一邊休息，一邊看天上的星星。",
+     "pinyin": "Wǒ zuò zài gōngyuán, yìbiān xiūxí, yìbiān kàn tiānshàng de xīngxing.",
+     "english": "I sat in the park, resting and looking at the stars in the sky.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "天上",
+       "p": "tiānshàng",
+       "wordId": "b3-2-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "星星",
+       "p": "xīngxing",
+       "wordId": "b3-2-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "怎麼: how (to do something)",
+    "zh": "怎麼"
+   },
+   "pattern": "怎麼 + V",
+   "explanation": [
+    "**怎麼** before a verb asks about the way something is done or achieved: \"how\". It can be in a direct question (怎麼寫？) or inside a statement (想學怎麼做 \"wants to learn how to make\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "王老師，請問「海」這個字怎麼寫？",
+     "pinyin": "Wáng lǎoshī, qǐngwèn “hǎi” zhè ge zì zěnme xiě?",
+     "english": "Teacher Wang, may I ask how the character 「海」 is written?",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "海",
+       "p": "hǎi"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "字",
+       "p": "zì",
+       "wordId": "b1-10-17"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞想學怎麼做紅燒魚。",
+     "pinyin": "Gāo Lìyǎ xiǎng xué zěnme zuò hóngshāo yú.",
+     "english": "Gloria wants to learn how to make red-braised fish.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "紅燒魚",
+       "p": "hóngshāoyú",
+       "wordId": "b2-3-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你打算怎麼去南部旅行？開車還是坐飛機？",
+     "pinyin": "Nǐ dǎsuàn zěnme qù nánbù lǚxíng? Kāi chē háishì zuò fēijī?",
+     "english": "How are you planning to travel to the south? By car or by plane?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "南部",
+       "p": "nánbù"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "飛機",
+       "p": "fēijī",
+       "wordId": "b3-2-22"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你可以給我介紹一下，怎麼上網買東西嗎？",
+     "pinyin": "Nǐ kěyǐ gěi wǒ jièshào yíxià, zěnme shàng wǎng mǎi dōngxi ma?",
+     "english": "Could you show me how to buy things online?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "介紹",
+       "p": "jièshào",
+       "wordId": "b2-7-9"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "上網",
+       "p": "shàngwǎng",
+       "wordId": "b2-2-22"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "是……的: focusing on a detail",
+    "zh": "是……的"
+   },
+   "pattern": "S + 是 + (time / place / manner / person) + V + 的",
+   "explanation": [
+    "This pattern puts the focus on one detail of an event that has already happened: who, when, where or how. **是** goes right before the detail being emphasized and **的** goes at the end of the sentence.",
+    "The negative **不** always goes before **是**, as in 我不是坐飛機去的 \"I did not go by plane\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "張家安是去工作的。",
+     "pinyin": "Zhāng Jiā’ān shì qù gōngzuò de.",
+     "english": "Zhang Jiaan went for work.",
+     "segs": [
+      {
+       "h": "張家安",
+       "p": "zhāngJiā’ān",
+       "wordId": "b3-1-28"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我上個月是去墨西哥度假的。",
+     "pinyin": "Wǒ shàng ge yuè shì qù Mòxīgē dùjià de.",
+     "english": "It was last month that I went to Mexico on vacation.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "墨西哥",
+       "p": "Mòxīgē",
+       "wordId": "b3-1-27"
+      },
+      {
+       "h": "度假",
+       "p": "dùjià",
+       "wordId": "b3-1-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞是什麼時候去看醫生的？",
+     "pinyin": "Gāo Lìyǎ shì shénme shíhòu qù kàn yīshēng de?",
+     "english": "When was it that Gloria went to see the doctor?",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "醫生",
+       "p": "yīshēng",
+       "wordId": "b2-9-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "是誰打電話給你的？",
+     "pinyin": "Shì shéi dǎ diànhuà gěi nǐ de?",
+     "english": "Who was it that called you?",
+     "segs": [
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How does Gloria describe her vacation?",
+   "options": [
+    "Boring and tiring",
+    "Both fun and relaxing",
+    "Expensive but short",
+    "Crowded and noisy"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What did Gloria learn to do on the boat trip?",
+   "options": [
+    "Fishing",
+    "Sailing",
+    "Scuba diving",
+    "Surfing"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why was the view from the hotel beautiful?",
+   "options": [
+    "It was close to the beach and you could see the sea",
+    "It was on a mountain",
+    "It was in the middle of the city",
+    "It had a large garden"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How did Gloria and her husband get to the hotel?",
+   "options": [
+    "They drove all the way",
+    "They took a train",
+    "They took a bus",
+    "They flew, then rented a car"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-14"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Lisa decide at the end?",
+   "options": [
+    "To go on vacation to the same place next holiday",
+    "To stay home next holiday",
+    "To learn scuba diving at home",
+    "To rent a car"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-15"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/3-2-text.mp3",
+    "duration": 123.98,
+    "bytes": 496381
+   }
+  }
+ }
+}

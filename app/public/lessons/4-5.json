@@ -1,0 +1,3303 @@
+{
+ "schema": 1,
+ "id": "4-5",
+ "book": 4,
+ "lesson": 5,
+ "title": {
+  "zh": "夜市好熱鬧",
+  "pinyin": "Yèshì Hǎo Rènào",
+  "en": "The Night Market is Really Bustling"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Express how much you like something to which you look forward.",
+    "Explain why night markets are popular.",
+    "Describe the taste and characteristics of foods."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "陳芳宜",
+      "pinyin": "Chén Fāngyí",
+      "en": "Chen Fangyi"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "莉亞，我是芳宜。明文請我帶妳去逛夜市，妳後天有空嗎？",
+     "pinyin": "Lìyǎ, wǒ shì Fāngyí. Míngwén qǐng wǒ dài nǐ qù guàng yèshì, nǐ hòutiān yǒu kòng ma?",
+     "english": "Liya, it's Fangyi. Mingwen asked me to take you to a night market. Are you free the day after tomorrow?",
+     "segs": [
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "芳宜",
+       "p": "Fāngyí"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "後天",
+       "p": "hòutiān",
+       "wordId": "b3-5-3"
+      },
+      {
+       "h": "有空",
+       "p": "yǒukòng",
+       "wordId": "b2-2-24"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 9.51
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "好啊！我在美國就常聽明文提到夜市，早就想去逛逛了。",
+     "pinyin": "Hǎo a! Wǒ zài Měiguó jiù cháng tīng Míngwén tídào yèshì, zǎo jiù xiǎng qù guàngguàng le.",
+     "english": "Sure! I often heard Mingwen mention night markets back in America, and I've long wanted to go and have a look around.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "提到",
+       "p": "tídào",
+       "wordId": "b4-5-2"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "逛逛",
+       "p": "guàngguàng"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.58,
+      "end": 19.98
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "那麼，後天下午五點，捷運中山站6號出口見，妳方便嗎？",
+     "pinyin": "Nàme, hòutiān xiàwǔ wǔ diǎn, jiéyùn Zhōngshān zhàn 6 hào chūkǒu jiàn, nǐ fāngbiàn ma?",
+     "english": "Then let's meet at five in the afternoon the day after tomorrow, at Exit 6 of Zhongshan MRT Station. Is that convenient for you?",
+     "segs": [
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "後天",
+       "p": "hòutiān",
+       "wordId": "b3-5-3"
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "中山站",
+       "p": "Zhōngshānzhàn",
+       "wordId": "b4-5-25"
+      },
+      {
+       "h": "6",
+       "p": "6"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "出口",
+       "p": "chūkǒu",
+       "wordId": "b4-2-13"
+      },
+      {
+       "h": "見",
+       "p": "jiàn",
+       "wordId": "b1-9-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.5,
+      "end": 29.65
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "可以，我會準時到的。",
+     "pinyin": "Kěyǐ, wǒ huì zhǔnshí dào de.",
+     "english": "Yes, I'll be there on time.",
+     "segs": [
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "準時",
+       "p": "zhǔnshí",
+       "wordId": "b4-5-3"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 30.84,
+      "end": 34.33
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "N",
+     "hanzi": "（高莉亞跟陳芳宜見面後去夜市，一邊走一邊看）",
+     "pinyin": "(Gāo Lìyǎ gēn Chén Fāngyí jiànmiàn hòu qù yèshì, yībiān zǒu yībiān kàn)",
+     "english": "(After Gloria Gao and Chen Fangyi meet, they go to the night market, walking and looking around.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 36.5,
+      "end": 45.14
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "妳看，前面有很多商店和攤販的地方就是夜市。",
+     "pinyin": "Nǐ kàn, qiánmiàn yǒu hěn duō shāngdiàn hàn tānfàn de dìfāng jiùshì yèshì.",
+     "english": "Look, the place ahead with lots of shops and stalls is the night market.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "前面",
+       "p": "qiánmiàn",
+       "wordId": "b2-7-22"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "商店",
+       "p": "shāngdiàn",
+       "wordId": "b2-2-9"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "攤販",
+       "p": "tānfàn",
+       "wordId": "b4-5-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "就是",
+       "p": "jiùshì"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 46.38,
+      "end": 53.78
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "哇！好多人，沒想到這麼熱鬧。",
+     "pinyin": "Wa! Hǎo duō rén, méixiǎngdào zhème rènào.",
+     "english": "Wow! So many people. I didn't expect it to be this lively.",
+     "segs": [
+      {
+       "h": "哇",
+       "p": "wa",
+       "wordId": "b3-4-4"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "熱鬧",
+       "p": "rènào",
+       "wordId": "b3-3-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 55.0,
+      "end": 60.54
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "對臺灣人來說，逛夜市算是一種休閒活動，大部分的人都喜歡。",
+     "pinyin": "Duì Táiwān rén lái shuō, guàng yèshì suànshì yì zhǒng xiūxián huódòng, dà bùfèn de rén dōu xǐhuān.",
+     "english": "For Taiwanese people, going to the night market counts as a kind of leisure activity, and most people like it.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "算是",
+       "p": "suànshì"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "休閒",
+       "p": "xiūxián",
+       "wordId": "b4-5-5"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大部分",
+       "p": "dàbùfèn",
+       "wordId": "b4-4-33"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 61.99,
+      "end": 71.25
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "夜市為什麼這麼吸引人？",
+     "pinyin": "Yèshì wèishéme zhème xīyǐn rén?",
+     "english": "Why is the night market so appealing?",
+     "segs": [
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishéme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "吸引",
+       "p": "xīyǐn",
+       "wordId": "b4-5-6"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 72.49,
+      "end": 76.32
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "因為夜市有各式各樣的小吃、飲料、衣服跟日用品。來吃晚飯、吃消夜，或是買東西都很方便。",
+     "pinyin": "Yīnwèi yèshì yǒu gèshì gèyàng de xiǎochī, yǐnliào, yīfú gēn rìyòngpǐn. Lái chī wǎnfàn, chī xiāoyè, huòshì mǎi dōngxi dōu hěn fāngbiàn.",
+     "english": "Because night markets have all kinds of snacks, drinks, clothes and daily necessities. It's convenient whether you come to have dinner, a late-night snack, or to shop.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "各式各樣",
+       "p": "gèshìgèyàng",
+       "wordId": "b4-5-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "小吃",
+       "p": "xiǎochī",
+       "wordId": "b3-10-28"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "衣服",
+       "p": "yīfú",
+       "wordId": "b2-2-5"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "日用品",
+       "p": "rìyòngpǐn",
+       "wordId": "b4-5-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "消夜",
+       "p": "xiāoyè",
+       "wordId": "b4-5-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 77.78,
+      "end": 93.75
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "再加上，價錢都不算貴，所以不管誰都喜歡。",
+     "pinyin": "Zàijiāshàng, jiàqián dōu bú suàn guì, suǒyǐ bùguǎn shéi dōu xǐhuān.",
+     "english": "On top of that, the prices aren't expensive, so everyone likes it, no matter who they are.",
+     "segs": [
+      {
+       "h": "再加上",
+       "p": "zàijiāshàng",
+       "wordId": "b4-3-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "價錢",
+       "p": "jiàqián",
+       "wordId": "b3-8-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不算",
+       "p": "búsuàn",
+       "wordId": "b4-3-35"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 94.41,
+      "end": 101.77
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "哇！那個老闆賣的雞排好大，比我的臉還大，我要吃吃看。",
+     "pinyin": "Wa! Nà ge lǎobǎn mài de jīpái hǎo dà, bǐ wǒ de liǎn hái dà, wǒ yào chīchīkàn.",
+     "english": "Wow! The fried chicken cutlet that vendor is selling is huge, bigger than my face. I want to try it.",
+     "segs": [
+      {
+       "h": "哇",
+       "p": "wa",
+       "wordId": "b3-4-4"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "賣",
+       "p": "mài",
+       "wordId": "b2-8-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "雞排",
+       "p": "jīpái",
+       "wordId": "b4-5-10"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "臉",
+       "p": "liǎn",
+       "wordId": "b4-5-11"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "吃吃看",
+       "p": "chīchīkàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 102.97,
+      "end": 113.07
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "夜市的雞排炸得又酥又脆，算是最受歡迎的小吃。",
+     "pinyin": "Yèshì de jīpái zhá de yòu sū yòu cuì, suànshì zuì shòu huānyíng de xiǎochī.",
+     "english": "The night market's chicken cutlets are fried crispy and crunchy; they count as the most popular snack.",
+     "segs": [
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "雞排",
+       "p": "jīpái",
+       "wordId": "b4-5-10"
+      },
+      {
+       "h": "炸",
+       "p": "zhá",
+       "wordId": "b2-3-9"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "酥",
+       "p": "sū",
+       "wordId": "b4-5-12"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "脆",
+       "p": "cuì",
+       "wordId": "b4-5-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "算是",
+       "p": "suànshì"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "小吃",
+       "p": "xiǎochī",
+       "wordId": "b3-10-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 114.59,
+      "end": 121.72
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "咦！我聞到一個奇怪的味道，是什麼啊？",
+     "pinyin": "Yí! Wǒ wéndào yí ge qíguài de wèidào, shì shénme a?",
+     "english": "Hey! I smell a strange smell. What is it?",
+     "segs": [
+      {
+       "h": "咦",
+       "p": "yí",
+       "wordId": "b4-5-14"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "聞到",
+       "p": "wéndào",
+       "wordId": "b4-5-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "奇怪",
+       "p": "qíguài",
+       "wordId": "b4-4-22"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 123.37,
+      "end": 129.94
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "是臭豆腐。臭豆腐聞起來臭臭的，吃起來一點也不臭，妳敢不敢嚐嚐看？",
+     "pinyin": "Shì chòudòufǔ. Chòudòufǔ wén qǐlái chòuchòu de, chī qǐlái yìdiǎn yě bú chòu, nǐ gǎn bù gǎn chángchángkàn?",
+     "english": "It's stinky tofu. Stinky tofu smells stinky, but it doesn't taste stinky at all. Do you dare to try it?",
+     "segs": [
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臭豆腐",
+       "p": "chòudòufǔ",
+       "wordId": "b4-5-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "臭豆腐",
+       "p": "chòudòufǔ",
+       "wordId": "b4-5-16"
+      },
+      {
+       "h": "聞",
+       "p": "wén",
+       "wordId": "b3-5-4"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "臭臭",
+       "p": "chòuchòu"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "臭",
+       "p": "chòu",
+       "wordId": "b4-5-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "敢",
+       "p": "gǎn",
+       "wordId": "b4-5-18"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "敢",
+       "p": "gǎn",
+       "wordId": "b4-5-18"
+      },
+      {
+       "h": "嚐嚐看",
+       "p": "chángchángkàn"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 131.51,
+      "end": 142.95
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "臭豆腐這麼有名，我當然要試試。嗯，吃起來酥酥的，味道還不錯，沒有聞起來那麼臭，難怪臺灣人喜歡。",
+     "pinyin": "Chòudòufǔ zhème yǒumíng, wǒ dāngrán yào shìshì. En, chī qǐlái sūsū de, wèidào hái búcuò, méiyǒu wén qǐlái nàme chòu, nánguài Táiwān rén xǐhuān.",
+     "english": "Stinky tofu is so famous; of course I'll try it. Mm, it's crispy, and the flavor isn't bad. It's not as stinky as it smells. No wonder Taiwanese people like it.",
+     "segs": [
+      {
+       "h": "臭豆腐",
+       "p": "chòudòufǔ",
+       "wordId": "b4-5-16"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "當然",
+       "p": "dāngrán",
+       "wordId": "b3-4-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "試試",
+       "p": "shìshì"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "嗯",
+       "p": "en",
+       "wordId": "b3-5-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "酥酥",
+       "p": "sūsū"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "聞",
+       "p": "wén",
+       "wordId": "b3-5-4"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "臭",
+       "p": "chòu",
+       "wordId": "b4-5-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "難怪",
+       "p": "nánguài",
+       "wordId": "b4-4-21"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 144.35,
+      "end": 163.19
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "那個攤販賣木瓜牛奶，它跟珍珠奶茶一樣，也是很多人喜歡的，要不要喝喝看？",
+     "pinyin": "Nà ge tānfàn mài mùguā niúnǎi, tā gēn zhēnzhū nǎichá yíyàng, yě shì hěn duō rén xǐhuān de, yào bú yào hēhēkàn?",
+     "english": "That stall sells papaya milk. Like bubble tea, it's also liked by many people. Do you want to try it?",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "攤販",
+       "p": "tānfàn",
+       "wordId": "b4-5-4"
+      },
+      {
+       "h": "賣",
+       "p": "mài",
+       "wordId": "b2-8-1"
+      },
+      {
+       "h": "木瓜牛奶",
+       "p": "mùguāniúnǎi",
+       "wordId": "b4-5-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "它",
+       "p": "tā",
+       "wordId": "b4-5-21"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b4-5-22"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "喝喝看",
+       "p": "hēhēkàn"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 164.97,
+      "end": 176.65
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "B",
+     "hanzi": "我太愛珍珠奶茶了，幾乎每天都喝一杯，今天我喝木瓜牛奶吧。",
+     "pinyin": "Wǒ tài ài zhēnzhū nǎichá le, jīhū měitiān dōu hē yì bēi, jīntiān wǒ hē mùguā niúnǎi ba.",
+     "english": "I love bubble tea so much; I drink a cup almost every day. Today I'll have papaya milk!",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b4-5-22"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "幾乎",
+       "p": "jīhū",
+       "wordId": "b4-5-23"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "木瓜牛奶",
+       "p": "mùguāniúnǎi",
+       "wordId": "b4-5-20"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 177.75,
+      "end": 188.11
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "夜市一個晚上是逛不完的，妳以後想什麼時候來就什麼時候來，再慢慢地逛。",
+     "pinyin": "Yèshì yí ge wǎnshàng shì guàng bù wán de, nǐ yǐhòu xiǎng shénme shíhòu lái jiù shénme shíhòu lái, zài mànmàn de guàng.",
+     "english": "You can't finish a night market in one evening. Whenever you want to come in the future, just come, and then wander around slowly.",
+     "segs": [
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "完",
+       "p": "wán",
+       "wordId": "b3-6-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "慢慢",
+       "p": "mànmàn"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 189.4,
+      "end": 201.32
+     }
+    }
+   ],
+   "setting": "Chen Fangyi takes Gloria to her first night market."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "long since",
+    "zh": "早就……了"
+   },
+   "pattern": "早就……了",
+   "explanation": [
+    "Use of the sentence pattern 早就……了zǎo jiù... le emphasizes with slight exaggeration that something was accomplished a subjectively long period of time before the present moment (Example 1). At times, the pattern is used to express a long period of planning or anticipation of a matter not yet accomplished (Example 2). Given that the matter (or anticipation of completing the matter) has already been completed in the mind of the speaker, this pattern must end with the particle 了le."
+   ],
+   "examples": [
+    {
+     "hanzi": "去旅行的行李，我早就準備好了。",
+     "pinyin": "Qù lǚxíng de xínglǐ, wǒ zǎo jiù zhǔnbèi hǎo le.",
+     "english": "I have [long since] prepared the luggage for [taking] the trip.",
+     "segs": [
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "行李",
+       "p": "xínglǐ",
+       "wordId": "b4-2-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我早就知道高莉亞要來臺灣工作了。",
+     "pinyin": "Wǒ zǎo jiù zhīdào Gāo Lìyǎ yào lái Táiwān gōngzuò le.",
+     "english": "I have long known that Gloria was going to [come to] Taiwan for work.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我現在想去超市買一點水果。",
+     "pinyin": "Wǒ xiànzài xiǎng qù chāoshì mǎi yìdiǎn shuǐguǒ.",
+     "english": "Right now, I want to go to the supermarket to buy some fruit.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "超市",
+       "p": "chāoshì",
+       "wordId": "b4-3-18"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "水果",
+       "p": "shuǐguǒ",
+       "wordId": "b2-7-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "已經晚上十二點了，那家超市早就休息了。",
+     "pinyin": "Yǐjīng wǎnshàng shí'èr diǎn le, nà jiā chāoshì zǎo jiù xiūxí le.",
+     "english": "It is 12 o’clock at night, that supermarket has long since closed.",
+     "segs": [
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "十二",
+       "p": "shí'èr"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "超市",
+       "p": "chāoshì",
+       "wordId": "b4-3-18"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳吃過夜市的雞排嗎？",
+     "pinyin": "Nǐ chīguò yèshì de jīpái ma?",
+     "english": "Have you ever eaten a chicken cutlet at the night market?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "吃過",
+       "p": "chīguò"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "雞排",
+       "p": "jīpái",
+       "wordId": "b4-5-10"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我早就吃過了，而且很喜歡。",
+     "pinyin": "Wǒ zǎo jiù chīguò le, érqiě hěn xǐhuān.",
+     "english": "I ate one long ago, and really liked it.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "吃過",
+       "p": "chīguò"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "to offer assurance with 會……的",
+    "zh": "會……的"
+   },
+   "pattern": "會……的",
+   "explanation": [
+    "The sentence pattern 會……的huì [verbal phrase] de expresses persuasive reassurance by the speaker that something will happen (Example 1, Example 2) or will not happen (Example 3), to dispel a worry or concern of the listener. The tone of voice in which this pattern is used also conveys certainty of the result. In the case of negation, note that the negative 不bú comes before the 會huì of the sentence pattern, and not before the verb of the verbal phrase."
+   ],
+   "examples": [
+    {
+     "hanzi": "他在這個公司工作會很開心的。",
+     "pinyin": "Tā zài zhè ge gōngsī gōngzuò huì hěn kāixīn de.",
+     "english": "He will be very happy working at this company.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "開心",
+       "p": "kāixīn",
+       "wordId": "b3-3-26"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你從一樓爬樓梯爬到七樓會很累的。",
+     "pinyin": "Nǐ cóng yì lóu pá lóutī pádào qī lóu huì hěn lèi de.",
+     "english": "[Your] taking the stairs from the first to the seventh floor will be exhausting.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "一樓",
+       "p": "yìlóu",
+       "wordId": "b2-8-26"
+      },
+      {
+       "h": "爬",
+       "p": "pá",
+       "wordId": "b3-9-17"
+      },
+      {
+       "h": "樓梯",
+       "p": "lóutī",
+       "wordId": "b4-3-9"
+      },
+      {
+       "h": "爬到",
+       "p": "pádào"
+      },
+      {
+       "h": "七",
+       "p": "qī",
+       "wordId": "b1-7-23"
+      },
+      {
+       "h": "樓",
+       "p": "lóu",
+       "wordId": "b2-8-12"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王家文要來機場接我，所以我不會迷路的。",
+     "pinyin": "Wáng Jiāwén yào lái jīchǎng jiē wǒ, suǒyǐ wǒ bú huì mílù de.",
+     "english": "Wang Jiawen is going to come pick me up at the airport, so I won’t get lost.",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "機場",
+       "p": "jīchǎng",
+       "wordId": "b4-1-8"
+      },
+      {
+       "h": "接",
+       "p": "jiē",
+       "wordId": "b4-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "迷路",
+       "p": "mílù",
+       "wordId": "b4-1-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "合約上面的價錢別寫錯了。",
+     "pinyin": "Héyuē shàngmiàn de jiàqián bié xiěcuò le.",
+     "english": "Don’t miswrite the prices in the contract.",
+     "segs": [
+      {
+       "h": "合約",
+       "p": "héyuē",
+       "wordId": "b3-8-9"
+      },
+      {
+       "h": "上面",
+       "p": "shàngmiàn",
+       "wordId": "b2-7-26"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "價錢",
+       "p": "jiàqián",
+       "wordId": "b3-8-10"
+      },
+      {
+       "h": "別",
+       "p": "bié",
+       "wordId": "b3-8-21"
+      },
+      {
+       "h": "寫錯",
+       "p": "xiěcuò"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我檢查過了，不會寫錯的。",
+     "pinyin": "Wǒ jiǎncháguò le, bú huì xiěcuò de.",
+     "english": "I have checked [it] over, they will not be miswritten.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "檢查過",
+       "p": "jiǎncháguò"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "寫錯",
+       "p": "xiěcuò"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "as far as... is concerned, for..., to...",
+    "zh": "對……來說"
+   },
+   "pattern": "對……來說",
+   "explanation": [
+    "The object of對duì in the sentence pattern對……來說duì... lái shuō is the person (Example 2) or group/entity (Example 1) to which a particular attitude or way of thinking is being ascribed by the speaker. This implies a contrast with the view or attitude that might be held by others."
+   ],
+   "examples": [
+    {
+     "hanzi": "對外國人來說，臺灣小吃很便宜。",
+     "pinyin": "Duì wàiguó rén lái shuō, Táiwān xiǎochī hěn piányí.",
+     "english": "To foreigners, Taiwan’s specialty snacks are very inexpensive.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "外國人",
+       "p": "wàiguórén",
+       "wordId": "b3-10-31"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "小吃",
+       "p": "xiǎochī",
+       "wordId": "b3-10-28"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "對不愛運動的人來說，爬山太累了。",
+     "pinyin": "Duì bú ài yùndòng de rén lái shuō, páshān tài lèi le.",
+     "english": "To people not fond of exercising, mountain hiking is too tiring.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "爬山",
+       "p": "páshān"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "對喜歡做菜的人來說，住在超市附近太方便了。",
+     "pinyin": "Duì xǐhuān zuò cài de rén lái shuō, zhùzài chāoshì fùjìn tài fāngbiàn le.",
+     "english": "To those who like to cook, living near a supermarket is very convenient.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "菜",
+       "p": "cài",
+       "wordId": "b3-3-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "超市",
+       "p": "chāoshì",
+       "wordId": "b4-3-18"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "對常出差的人來說，整理行李不麻煩。",
+     "pinyin": "Duì cháng chūchāi de rén lái shuō, zhěnglǐ xínglǐ bù máfán.",
+     "english": "To those who often take business trips, packing luggage is not troublesome.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "出差",
+       "p": "chūchāi",
+       "wordId": "b3-7-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "整理",
+       "p": "zhěnglǐ",
+       "wordId": "b3-9-4"
+      },
+      {
+       "h": "行李",
+       "p": "xínglǐ",
+       "wordId": "b4-2-2"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "麻煩",
+       "p": "máfán",
+       "wordId": "b3-5-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "[regardless of] whether or not, no matter whether or not",
+    "zh": "不管……，都……"
+   },
+   "pattern": "不管……，都……",
+   "explanation": [
+    "The sentence pattern 不管……，都…… bùguǎn…dōu expresses implied determination that an action or situation will not change regardless of an apparently impeding or discouraging factor (Example 1; Example 3), or regardless of when the potentially impeding factor is binary and one of its outcomes might impede or discourage the action (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "珍珠奶茶很好喝，不管臺灣人或是外國人都喜歡。",
+     "pinyin": "Zhēnzhū nǎichá hěn hǎohē, bùguǎn Táiwān rén huòshì wàiguó rén dōu xǐhuān.",
+     "english": "Pearl milk tea is delicious [to drink], [so] people like it, [regardless of] whether they are Taiwanese or foreigners.",
+     "segs": [
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b4-5-22"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好喝",
+       "p": "hǎohē",
+       "wordId": "b2-3-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "外國人",
+       "p": "wàiguórén",
+       "wordId": "b3-10-31"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不管包括不包括電費，我都要租那間公寓。",
+     "pinyin": "Bùguǎn bāokuò bù bāokuò diànfèi, wǒ dōu yào zū nà jiān gōngyù.",
+     "english": "I want to rent that apartment whether or not electricity is included.",
+     "segs": [
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "包括",
+       "p": "bāokuò",
+       "wordId": "b4-3-27"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "包括",
+       "p": "bāokuò",
+       "wordId": "b4-3-27"
+      },
+      {
+       "h": "電費",
+       "p": "diànfèi",
+       "wordId": "b4-3-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "間",
+       "p": "jiān",
+       "wordId": "b2-7-15"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不管什麼時候，逛夜市的人都很多。",
+     "pinyin": "Bùguǎn shénme shíhòu, guàng yèshì de rén dōu hěn duō.",
+     "english": "No matter what time it is, lots of people shop at a night market.",
+     "segs": [
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我認為不管誰都不喜歡太忙的工作。",
+     "pinyin": "Wǒ rènwéi bùguǎn shéi dōu bù xǐhuān tài máng de gōngzuò.",
+     "english": "I think that no one, whoever they may be, likes a job that is too busy.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "認為",
+       "p": "rènwéi",
+       "wordId": "b4-4-17"
+      },
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "title": {
+    "en": "Intensification with Reduplicated Stative Verbs"
+   },
+   "pattern": "VsVs 的",
+   "explanation": [
+    "Reduplication of monosyllabic stative verbs expresses the speaker’s subjective attitude toward what is being modified. Since reduplication already adds emotional intensification to the adjectival quality of the stative verb, no intensifying adverb, such as 很hěn, 太tài, 真zhēn, or 非常fēi cháng may be added before it."
+   ],
+   "examples": [
+    {
+     "hanzi": "熱熱的烏龍茶，聞起來真香。",
+     "pinyin": "Rèrè de wūlóngchá, wén qǐlái zhēn xiāng.",
+     "english": "Piping hot oolong tea has a really savory fragrance.",
+     "segs": [
+      {
+       "h": "熱熱",
+       "p": "rèrè"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "烏龍茶",
+       "p": "wūlóngchá",
+       "wordId": "b3-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "聞",
+       "p": "wén",
+       "wordId": "b3-5-4"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "香",
+       "p": "xiāng",
+       "wordId": "b3-5-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "那棟大樓舊舊的，我不喜歡。",
+     "pinyin": "Nà dòng dàlóu jiùjiù de, wǒ bù xǐhuān.",
+     "english": "That building is antiquated. I don’t like it.",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "棟",
+       "p": "dòng",
+       "wordId": "b4-3-2"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "舊舊",
+       "p": "jiùjiù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "媽媽愛吃香香甜甜的水果。",
+     "pinyin": "Māma ài chī xiāngxiāng tiántián de shuǐguǒ.",
+     "english": "Mom loves to eat wonderfully fragrant and sweet fruits.",
+     "segs": [
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "香香",
+       "p": "xiāngxiāng"
+      },
+      {
+       "h": "甜甜",
+       "p": "tiántián"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "水果",
+       "p": "shuǐguǒ",
+       "wordId": "b2-7-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "跑步以後，衣服會臭臭的。",
+     "pinyin": "Pǎobù yǐhòu, yīfú huì chòuchòu de.",
+     "english": "After jogging, [one’s] clothing gets smelly.",
+     "segs": [
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "衣服",
+       "p": "yīfú",
+       "wordId": "b2-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "臭臭",
+       "p": "chòuchòu"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-5-text.mp3",
+    "duration": 201.64,
+    "bytes": 807037
+   }
+  }
+ }
+}

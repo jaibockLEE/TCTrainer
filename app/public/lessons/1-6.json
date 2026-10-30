@@ -1,0 +1,1676 @@
+{
+ "schema": 1,
+ "id": "1-6",
+ "book": 1,
+ "lesson": 6,
+ "title": {
+  "zh": "你平常喜歡做什麼？",
+  "pinyin": "Nǐ Píngcháng Xǐhuān Zuò Shénme?",
+  "en": "What Do You Usually Like to Do?"
+ },
+ "estMinutes": 10,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "List common hobbies",
+    "Inquire the interests of others",
+    "Discuss likes / dislikes",
+    "Describe your daily activities"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "家文",
+      "pinyin": "Jiāwén",
+      "en": "Jiawen"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "家文，你喜歡不喜歡運動？",
+     "pinyin": "Jiāwén, nǐ xǐhuān bù xǐhuān yùndòng?",
+     "english": "Jiawen, do you like sports?",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "jiāwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 7.0
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我喜歡運動，我平常喜歡跑步。",
+     "pinyin": "Wǒ xǐhuān yùndòng, wǒ píngcháng xǐhuān pǎo bù.",
+     "english": "I like sports. I usually like to run.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 7.74,
+      "end": 12.61
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "你哥哥平常喜歡做什麼？",
+     "pinyin": "Nǐ gēge píngcháng xǐhuān zuò shénme?",
+     "english": "What does your older brother usually like to do?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 13.44,
+      "end": 17.45
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "他平常喜歡跑步，週末喜歡去打網球。妳呢？",
+     "pinyin": "Tā píngcháng xǐhuān pǎo bù, zhōumò xǐhuān qù dǎ wǎngqiú. Nǐ ne?",
+     "english": "He usually likes to run, and on weekends he likes to play tennis. And you?",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.26,
+      "end": 25.67
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "我不喜歡運動。我喜歡唱歌、聽音樂和跳舞。",
+     "pinyin": "Wǒ bù xǐhuān yùndòng. Wǒ xǐhuān chàng gē, tīng yīnyuè hàn tiào wǔ.",
+     "english": "I do not like sports. I like singing, listening to music and dancing.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 26.52,
+      "end": 35.69
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "我哥哥和我也喜歡唱歌，可是我們都不喜歡跳舞。",
+     "pinyin": "Wǒ gēge hàn wǒ yě xǐhuān chàng gē, kěshì wǒmen dōu bù xǐhuān tiào wǔ.",
+     "english": "My older brother and I like singing too, but neither of us likes dancing.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 36.54,
+      "end": 43.79
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "我還喜歡看電視，我晚上常常在家看電視。",
+     "pinyin": "Wǒ hái xǐhuān kàn diànshì, wǒ wǎnshàng chángcháng zài jiā kàn diànshì.",
+     "english": "I also like watching TV. In the evening I often watch TV at home.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b1-6-11"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b1-6-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-6-15"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b1-6-11"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b1-6-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.82,
+      "end": 52.51
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "我在臺灣，晚上喜歡去公園跑步。",
+     "pinyin": "Wǒ zài Táiwān, wǎnshàng xǐhuān qù gōngyuán pǎo bù.",
+     "english": "When I am in Taiwan, I like to go to the park to run in the evening.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 53.49,
+      "end": 58.16
+     }
+    }
+   ],
+   "setting": "Gloria and Jiawen talk about what they like to do."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "還: \"also, in addition\"",
+    "zh": "還"
+   },
+   "pattern": "S + V1 + O1, 還 + V2 + O2",
+   "explanation": [
+    "**還** adds one more thing to what you have already said: 我喜歡唱歌，還喜歡跳舞 \"I like singing, and I also like dancing\".",
+    "It goes before the second verb."
+   ],
+   "examples": [
+    {
+     "hanzi": "我喜歡唱歌、聽音樂，還喜歡跳舞。",
+     "pinyin": "Wǒ xǐhuān chàng gē, tīng yīnyuè, hái xǐhuān tiào wǔ.",
+     "english": "I like singing and listening to music, and I also like dancing.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他喜歡跑步，還喜歡打網球。",
+     "pinyin": "Tā xǐhuān pǎo bù, hái xǐhuān dǎ wǎngqiú.",
+     "english": "He likes running, and he also likes playing tennis.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王明文有兩個美國朋友，還有一個法國朋友。",
+     "pinyin": "Wáng Míngwén yǒu liǎng ge Měiguó péngyǒu, hái yǒu yí ge Fǎguó péngyǒu.",
+     "english": "Wang Mingwen has two American friends, and also one French friend.",
+     "segs": [
+      {
+       "h": "王明文",
+       "p": "wángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "法國",
+       "p": "Fǎguó",
+       "wordId": "b1-3-22"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria喜歡在家看電視，還喜歡在家聽音樂。",
+     "pinyin": "Gloria xǐhuān zài jiā kàn diànshì, hái xǐhuān zài jiā tīng yīnyuè.",
+     "english": "Gloria likes watching TV at home, and also likes listening to music at home.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-6-15"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b1-6-11"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b1-6-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-6-15"
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我想去迪士尼樂園玩，你呢？",
+     "pinyin": "Wǒ xiǎng qù Díshìní lèyuán wán. Nǐ ne?",
+     "english": "I want to go to Disneyland. And you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "迪士尼樂園",
+       "p": "Díshìnílèyuán",
+       "wordId": "b1-5-18"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "Nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我也想去，我還想去國家公園。",
+     "pinyin": "Wǒ yě xiǎng qù, wǒ hái xiǎng qù guójiā gōngyuán.",
+     "english": "I want to go too, and I also want to go to a national park.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "Time + 在 + place + verb",
+    "zh": "在"
+   },
+   "pattern": "S + time word + 在 + place + V (+ O)",
+   "explanation": [
+    "The time word comes after the subject and before **在**: 我晚上在家看電視 \"In the evening I watch TV at home\".",
+    "The order is: who, when, where, what."
+   ],
+   "examples": [
+    {
+     "hanzi": "我晚上常常在家看電視。",
+     "pinyin": "Wǒ wǎnshàng chángcháng zài jiā kàn diànshì.",
+     "english": "I often watch TV at home in the evening.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-6-15"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b1-6-11"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b1-6-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王明文上午在公園做什麼？",
+     "pinyin": "Wáng Míngwén shàngwǔ zài gōngyuán zuò shénme?",
+     "english": "What does Wang Mingwen do in the park in the morning?",
+     "segs": [
+      {
+       "h": "王明文",
+       "p": "wángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王明文上午在公園打網球。",
+     "pinyin": "Wáng Míngwén shàngwǔ zài gōngyuán dǎ wǎngqiú.",
+     "english": "Wang Mingwen plays tennis in the park in the morning.",
+     "segs": [
+      {
+       "h": "王明文",
+       "p": "wángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria週末常常做什麼？",
+     "pinyin": "Gloria zhōumò chángcháng zuò shénme?",
+     "english": "What does Gloria often do on weekends?",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria週末常常在朋友家跳舞。",
+     "pinyin": "Gloria zhōumò chángcháng zài péngyǒu jiā tiào wǔ.",
+     "english": "Gloria often dances at a friend's house on weekends.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-6-15"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你妹妹上午在哪裡（哪兒）跑步？",
+     "pinyin": "Nǐ mèimei shàngwǔ zài nǎlǐ (nǎr) pǎo bù?",
+     "english": "Where does your younger sister run in the morning?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "哪兒",
+       "p": "nǎr",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我妹妹上午在學校跑步。",
+     "pinyin": "Wǒ mèimei shàngwǔ zài xuéxiào pǎo bù.",
+     "english": "My younger sister runs at school in the morning.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "也 and 都 together",
+    "zh": "也 / 都"
+   },
+   "pattern": "S + 也 + 都 + (不 / 沒) + V",
+   "explanation": [
+    "Adverbs such as **也** and **都** go before the verb. When both are used, **也** comes first: 我們也都喜歡跳舞 \"We all like dancing too\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "王先生和王太太每天都很忙。",
+     "pinyin": "Wáng xiānshēng hàn Wáng tàitai měitiān dōu hěn máng.",
+     "english": "Mr. Wang and Mrs. Wang are both very busy every day.",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們喜歡跳舞，我們也都喜歡跳舞。",
+     "pinyin": "Tāmen xǐhuān tiào wǔ, wǒmen yě dōu xǐhuān tiào wǔ.",
+     "english": "They like dancing, and we all like dancing too.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們沒有哥哥，我們也都沒有哥哥。",
+     "pinyin": "Tāmen méi yǒu gēge, wǒmen yě dōu méi yǒu gēge.",
+     "english": "They have no older brothers, and none of us has an older brother either.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文週末想去國家公園，可是明文和Gloria都不想去。",
+     "pinyin": "Jiāwén zhōumò xiǎng qù guójiā gōngyuán, kěshì Míngwén hàn Gloria dōu bù xiǎng qù.",
+     "english": "Jiawen wants to go to a national park on the weekend, but neither Mingwen nor Gloria wants to go.",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Jiawen usually like to do?",
+   "options": [
+    "Swim",
+    "Run",
+    "Play tennis",
+    "Watch TV"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Jiawen's older brother like to do on weekends?",
+   "options": [
+    "Play tennis",
+    "Sing",
+    "Watch TV",
+    "Dance"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Does Gloria like sports?",
+   "options": [
+    "Yes, very much",
+    "No, she does not",
+    "She only likes tennis",
+    "The dialogue does not say"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-5"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria often do at home in the evening?",
+   "options": [
+    "Sing",
+    "Run",
+    "Watch TV",
+    "Dance"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which activity do neither Jiawen nor his brother like?",
+   "options": [
+    "Singing",
+    "Running",
+    "Dancing",
+    "Watching TV"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-6"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-6-text.mp3",
+    "duration": 58.48,
+    "bytes": 234397
+   }
+  }
+ }
+}

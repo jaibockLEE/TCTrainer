@@ -1,0 +1,2221 @@
+{
+ "schema": 1,
+ "id": "2-5",
+ "book": 2,
+ "lesson": 5,
+ "title": {
+  "zh": "這件外套怎麼樣？",
+  "pinyin": "Zhèi Jiàn Wàitào Zěnmeyàng?",
+  "en": "What Do You Think about This Coat?"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Identify different articles of clothing",
+    "Describe the color, size and price of clothing",
+    "Express likes/dislikes and comment on clothing",
+    "Identify different methods of payment during shopping"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "麗莎",
+      "pinyin": "Lìshā",
+      "en": "Lisa"
+     },
+     "side": "right"
+    },
+    "C": {
+     "name": {
+      "zh": "收銀員",
+      "pinyin": "Shōuyínyuán",
+      "en": "Cashier"
+     },
+     "side": "left"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（高莉亞和麗莎在百貨公司）",
+     "pinyin": "(Gāo Lìyǎ hé Lìshā zài bǎihuò gōngsī)",
+     "english": "(Gloria and Lisa are at a department store.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.74
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "妳看，這件外套怎麼樣？",
+     "pinyin": "Nǐ kàn, zhèi jiàn wàitào zěnmeyàng?",
+     "english": "Look, how about this coat?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 5.72,
+      "end": 9.72
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "樣子不錯，顏色也很好看。",
+     "pinyin": "Yàngzi búcuò, yánsè yě hěn hǎokàn.",
+     "english": "The style is good, and the color is nice too.",
+     "segs": [
+      {
+       "h": "樣子",
+       "p": "yàngzi",
+       "wordId": "b2-5-3"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "顏色",
+       "p": "yánsè",
+       "wordId": "b2-5-4"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好看",
+       "p": "hǎokàn",
+       "wordId": "b2-5-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.12,
+      "end": 14.78
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "藍色的很好看，可是我想買一件黑色的。",
+     "pinyin": "Lánsè de hěn hǎokàn, kěshì wǒ xiǎng mǎi yí jiàn hēisè de.",
+     "english": "The blue one looks nice, but I'd like to buy a black one.",
+     "segs": [
+      {
+       "h": "藍色",
+       "p": "lánsè",
+       "wordId": "b2-5-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好看",
+       "p": "hǎokàn",
+       "wordId": "b2-5-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "黑色",
+       "p": "hēisè",
+       "wordId": "b2-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 15.32,
+      "end": 21.2
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "妳穿中號的嗎？",
+     "pinyin": "Nǐ chuān zhōng hào de ma?",
+     "english": "Do you wear a medium?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "穿",
+       "p": "chuān",
+       "wordId": "b2-5-8"
+      },
+      {
+       "h": "中號",
+       "p": "zhōnghào",
+       "wordId": "b2-5-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.95,
+      "end": 24.2
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "我最近胖了，中號的太小，得穿大號的。",
+     "pinyin": "Wǒ zuìjìn pàng le, zhōnghào de tài xiǎo, děi chuān dà hào de.",
+     "english": "I've put on weight lately. Medium is too small; I have to wear a large.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "胖",
+       "p": "pàng",
+       "wordId": "b2-5-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "中號",
+       "p": "zhōnghào",
+       "wordId": "b2-5-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "穿",
+       "p": "chuān",
+       "wordId": "b2-5-8"
+      },
+      {
+       "h": "大號",
+       "p": "dàhào",
+       "wordId": "b2-5-30"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 24.76,
+      "end": 31.1
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "妳看這條裙子怎麼樣？我想買一條白色的裙子。",
+     "pinyin": "Nǐ kàn zhèi tiáo qúnzi zěnmeyàng? Wǒ xiǎng mǎi yì tiáo báisè de qúnzi.",
+     "english": "What do you think of this skirt? I'd like to buy a white skirt.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "裙子",
+       "p": "qúnzi",
+       "wordId": "b2-5-14"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "白色",
+       "p": "báisè",
+       "wordId": "b2-5-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "裙子",
+       "p": "qúnzi",
+       "wordId": "b2-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 31.94,
+      "end": 39.91
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "很好看，妳試一下吧！",
+     "pinyin": "Hěn hǎokàn, nǐ shì yíxià ba!",
+     "english": "It looks very nice. Try it on!",
+     "segs": [
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好看",
+       "p": "hǎokàn",
+       "wordId": "b2-5-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "試",
+       "p": "shì",
+       "wordId": "b2-5-16"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 40.56,
+      "end": 43.58
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "雖然這條裙子很好看，可是太貴了，要一百二十塊錢。",
+     "pinyin": "Suīrán zhèi tiáo qúnzi hěn hǎokàn, kěshì tài guì le, yào yìbǎi èrshí kuài qián.",
+     "english": "Although this skirt looks nice, it's too expensive: it's 120 dollars.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "裙子",
+       "p": "qúnzi",
+       "wordId": "b2-5-14"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好看",
+       "p": "hǎokàn",
+       "wordId": "b2-5-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "一百",
+       "p": "yìbǎi"
+      },
+      {
+       "h": "二十",
+       "p": "èrshí"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.46,
+      "end": 53.87
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "那麼，這條長褲怎麼樣？",
+     "pinyin": "Nàme, zhèi tiáo cháng kù zěnmeyàng?",
+     "english": "Then how about these long pants?",
+     "segs": [
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "長褲",
+       "p": "chángkù",
+       "wordId": "b2-5-20"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.43,
+      "end": 57.64
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "N",
+     "hanzi": "（高莉亞和麗莎要付錢）",
+     "pinyin": "(Gāo Lìyǎ hé Lìshā yào fù qián)",
+     "english": "(Gloria and Lisa are going to pay.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 58.42,
+      "end": 62.3
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "小姐，請問一共多少錢？",
+     "pinyin": "Xiǎojiě, qǐng wèn yígòng duōshǎo qián?",
+     "english": "Excuse me, how much is it altogether?",
+     "segs": [
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 63.04,
+      "end": 67.58
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "C",
+     "hanzi": "兩件運動衫，一條長褲，一件外套，一共一百一十六塊五毛錢。您要刷卡還是付現金？",
+     "pinyin": "Liǎng jiàn yùndòng shān, yì tiáo cháng kù, yí jiàn wàitào, yígòng yìbǎi yī shíliù kuài wǔ máo qián. Nín yào shuā kǎ háishì fù xiànjīn?",
+     "english": "Two sweatshirts, one pair of long pants and one coat: 116 dollars and 50 cents altogether. Would you like to pay by card or in cash?",
+     "segs": [
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "運動衫",
+       "p": "yùndòngshān",
+       "wordId": "b2-5-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "長褲",
+       "p": "chángkù",
+       "wordId": "b2-5-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "一百",
+       "p": "yìbǎi"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "十六",
+       "p": "shíliù"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "毛",
+       "p": "máo",
+       "wordId": "b2-5-23"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "刷卡",
+       "p": "shuākǎ",
+       "wordId": "b2-5-31"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "付",
+       "p": "fù",
+       "wordId": "b2-5-24"
+      },
+      {
+       "h": "現金",
+       "p": "xiànjīn",
+       "wordId": "b2-5-25"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 68.29,
+      "end": 84.13
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "刷卡。這是我的信用卡。",
+     "pinyin": "Shuā kǎ. Zhè shì wǒ de xìnyòngkǎ.",
+     "english": "By card. This is my credit card.",
+     "segs": [
+      {
+       "h": "刷卡",
+       "p": "shuākǎ",
+       "wordId": "b2-5-31"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "信用卡",
+       "p": "xìnyòngkǎ",
+       "wordId": "b2-5-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 85.26,
+      "end": 89.75
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "C",
+     "hanzi": "這是您的東西，謝謝！歡迎再來。",
+     "pinyin": "Zhè shì nín de dōngxi, xièxie! Huānyíng zài lái.",
+     "english": "Here are your things. Thank you! Please come again.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 90.58,
+      "end": 96.16
+     }
+    }
+   ],
+   "setting": "Gloria and Lisa shop for clothes at a department store and pay at the counter."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "了: a new situation",
+    "zh": "了"
+   },
+   "pattern": "S + stative verb + 了;  S + (adverb) + V + (O) + 了",
+   "explanation": [
+    "Sentence-final **了** says that something has changed or that there is a new situation: 天氣冷了 = It has gotten cold.",
+    "With a negative it means \"not any more\": 我不想買這條裙子了 = I don't want to buy this skirt any more."
+   ],
+   "examples": [
+    {
+     "hanzi": "我不想買這條裙子了。",
+     "pinyin": "Wǒ bù xiǎng mǎi zhèi tiáo qúnzi le.",
+     "english": "I don't want to buy this skirt any more.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "裙子",
+       "p": "qúnzi",
+       "wordId": "b2-5-14"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "天氣冷了。",
+     "pinyin": "Tiānqì lěng le.",
+     "english": "The weather has gotten cold.",
+     "segs": [
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "冷",
+       "p": "lěng",
+       "wordId": "b2-1-9"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這家咖啡店的咖啡便宜了。",
+     "pinyin": "Zhèi jiā kāfēi diàn de kāfēi piányí le.",
+     "english": "The coffee at this coffee shop has gotten cheaper.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "咖啡店",
+       "p": "kāfēidiàn",
+       "wordId": "b2-4-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "莉亞會做酸辣湯了。",
+     "pinyin": "Lìyǎ huì zuò suānlà tāng le.",
+     "english": "Gloria can make hot and sour soup now.",
+     "segs": [
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "酸辣湯",
+       "p": "suānlàtāng",
+       "wordId": "b2-3-25"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "雖然 ..., 可是 ...: although ..., but ...",
+    "zh": "雖然⋯⋯，可是⋯⋯"
+   },
+   "pattern": "雖然 + clause 1，可是 + clause 2",
+   "explanation": [
+    "**雖然 ... 可是 ...** come as a pair and join two clauses: \"although ..., (yet) ...\". 雖然 comes first.",
+    "Mandarin normally uses both words together, where English uses only one of \"although\" or \"but\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "你要買這條長褲嗎？",
+     "pinyin": "Nǐ yào mǎi zhèi tiáo cháng kù ma?",
+     "english": "Do you want to buy these long pants?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "長褲",
+       "p": "chángkù",
+       "wordId": "b2-5-20"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我不買。雖然我喜歡這條長褲，可是這條長褲太小了。",
+     "pinyin": "Wǒ bù mǎi. Suīrán wǒ xǐhuān zhèi tiáo cháng kù, kěshì zhèi tiáo cháng kù tài xiǎo le.",
+     "english": "I won't. Although I like these pants, they are too small.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "長褲",
+       "p": "chángkù",
+       "wordId": "b2-5-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "長褲",
+       "p": "chángkù",
+       "wordId": "b2-5-20"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你喜歡自己做飯嗎？",
+     "pinyin": "Nǐ xǐhuān zìjǐ zuò fàn ma?",
+     "english": "Do you like to cook for yourself?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "雖然我很喜歡自己做飯，可是我做得不好。",
+     "pinyin": "Suīrán wǒ hěn xǐhuān zìjǐ zuò fàn, kěshì wǒ zuò de bù hǎo.",
+     "english": "Although I really like cooking for myself, I don't cook well.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這件外套很好看，舒服嗎？",
+     "pinyin": "Zhèi jiàn wàitào hěn hǎokàn, shūfú ma?",
+     "english": "This coat looks nice. Is it comfortable?",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好看",
+       "p": "hǎokàn",
+       "wordId": "b2-5-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "雖然這件外套很好看，可是不舒服。",
+     "pinyin": "Suīrán zhèi jiàn wàitào hěn hǎokàn, kěshì bù shūfú.",
+     "english": "Although this coat looks nice, it isn't comfortable.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好看",
+       "p": "hǎokàn",
+       "wordId": "b2-5-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天是小美的生日。你要給小美買生日禮物嗎？",
+     "pinyin": "Jīntiān shì Xiǎoměi de shēngrì. Nǐ yào gěi Xiǎoměi mǎi shēngrì lǐwù ma?",
+     "english": "Today is Xiaomei's birthday. Are you going to buy her a birthday present?",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "小美",
+       "p": "Xiǎoměi"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "小美",
+       "p": "Xiǎoměi"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "雖然我很想給小美買生日禮物，可是我沒有錢。",
+     "pinyin": "Suīrán wǒ hěn xiǎng gěi Xiǎoměi mǎi shēngrì lǐwù, kěshì wǒ méiyǒu qián.",
+     "english": "Although I really want to buy Xiaomei a birthday present, I have no money.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "小美",
+       "p": "Xiǎoměi"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Money: 塊, 毛, 分"
+   },
+   "pattern": "number + 塊 (+ number + 毛) (+ 錢)",
+   "explanation": [
+    "In Taiwan, **塊** (kuài) is the dollar, **毛** (máo) is ten cents and **分** (fēn) is one cent.",
+    "In casual speech 錢 and the last unit are often left out: 一塊五 means one dollar fifty, 四塊五 means four dollars fifty.",
+    "Examples of amounts: 五分 ($0.05), 一毛 ($0.10), 兩毛五 ($0.25), 五塊二 ($5.20), 九塊 ($9.00), 十七塊五 ($17.50), 一百零六塊 ($106). When a unit is skipped in the middle of an amount, say 零: 六塊零五分 ($6.05), 一百一十塊零五分 ($110.05)."
+   ],
+   "examples": [
+    {
+     "hanzi": "這件外套多少錢？",
+     "pinyin": "Zhèi jiàn wàitào duōshǎo qián?",
+     "english": "How much does this coat cost?",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這件外套五十塊錢。",
+     "pinyin": "Zhèi jiàn wàitào wǔshí kuài qián.",
+     "english": "This coat costs fifty dollars.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "五十",
+       "p": "wǔshí"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "三個包子一共多少錢？",
+     "pinyin": "Sān ge bāozi yígòng duōshǎo qián?",
+     "english": "How much do three steamed buns cost altogether?",
+     "segs": [
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "包子",
+       "p": "bāozi",
+       "wordId": "b2-3-20"
+      },
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "一個包子一塊五，三個一共四塊五。",
+     "pinyin": "Yí ge bāozi yí kuài wǔ, sān ge yígòng sì kuài wǔ.",
+     "english": "One bun is one dollar fifty, so three buns are four dollars fifty altogether.",
+     "segs": [
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "包子",
+       "p": "bāozi",
+       "wordId": "b2-3-20"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這條裙子和這件運動衫一共多少錢？",
+     "pinyin": "Zhèi tiáo qúnzi hàn zhèi jiàn yùndòng shān yígòng duōshǎo qián?",
+     "english": "How much do this skirt and this sweatshirt cost altogether?",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "裙子",
+       "p": "qúnzi",
+       "wordId": "b2-5-14"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "運動衫",
+       "p": "yùndòngshān",
+       "wordId": "b2-5-22"
+      },
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "一共七十四塊五毛錢。",
+     "pinyin": "Yígòng qīshísì kuài wǔ máo qián.",
+     "english": "It is seventy-four dollars and fifty cents in total.",
+     "segs": [
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "七十四",
+       "p": "qīshísì"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "毛",
+       "p": "máo",
+       "wordId": "b2-5-23"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "一件外套、兩條長褲一共多少錢？",
+     "pinyin": "Yí jiàn wàitào, liǎng tiáo cháng kù yígòng duōshǎo qián?",
+     "english": "How much do one coat and two pairs of long pants cost altogether?",
+     "segs": [
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b2-5-13"
+      },
+      {
+       "h": "長褲",
+       "p": "chángkù",
+       "wordId": "b2-5-20"
+      },
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "一共一百零二塊。",
+     "pinyin": "Yígòng yìbǎi líng èr kuài.",
+     "english": "It is one hundred and two dollars in total.",
+     "segs": [
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "一百",
+       "p": "yìbǎi"
+      },
+      {
+       "h": "零",
+       "p": "líng",
+       "wordId": "b1-7-17"
+      },
+      {
+       "h": "二",
+       "p": "èr",
+       "wordId": "b1-7-18"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why does Gloria need a large size?",
+   "options": [
+    "Medium is sold out",
+    "She has put on weight",
+    "She likes loose clothes",
+    "It is for her husband"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What color coat does Gloria want to buy?",
+   "options": [
+    "Blue",
+    "White",
+    "Black",
+    "Red"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why doesn't Lisa buy the white skirt?",
+   "options": [
+    "It is too small",
+    "It is too expensive",
+    "It is the wrong color",
+    "She has one already"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How much do they pay altogether?",
+   "options": [
+    "120 dollars",
+    "116 dollars 50 cents",
+    "102 dollars",
+    "74 dollars 50 cents"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-13"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How does Gloria pay?",
+   "options": [
+    "In cash",
+    "By credit card",
+    "With a gift card",
+    "She does not pay"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-14"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-5-text.mp3",
+    "duration": 96.48,
+    "bytes": 386348
+   }
+  }
+ }
+}

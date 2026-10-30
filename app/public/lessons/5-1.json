@@ -1,0 +1,3498 @@
+{
+ "schema": 1,
+ "id": "5-1",
+ "book": 5,
+ "lesson": 1,
+ "title": {
+  "zh": "住宅的類型",
+  "pinyin": "Zhùzhái de Lèixíng",
+  "en": "Types of Housing"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading compares four kinds of Taiwanese housing: 公寓 (low-rise apartments), 華廈 (mid-rise buildings), 大樓 (high-rise buildings) and 透天厝 (townhouses).",
+    "Listen for the number of floors, the rent, and who each type suits best."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "來臺灣的國際朋友，無論是學習還是工作，租房子都是很重要的事。",
+     "pinyin": "Lái Táiwān de guójì péngyǒu, wúlùn shì xuéxí háishì gōngzuò, zū fángzi dōu shì hěn zhòngyào de shì.",
+     "english": "For international friends who come to Taiwan, whether to study or to work, renting a place to live is a very important matter.",
+     "segs": [
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "國際",
+       "p": "guójì",
+       "wordId": "b5-1-3"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "無論",
+       "p": "wúlùn",
+       "wordId": "b5-1-4"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "學習",
+       "p": "xuéxí",
+       "wordId": "b3-10-20"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 9.02
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "臺灣的房屋類型主要有公寓、華廈、大樓和透天厝，這些房子各有特色，",
+     "pinyin": "Táiwān de fángwū lèixíng zhǔyào yǒu gōngyù, huáxià, dàlóu hàn tòutiāncuò, zhèxiē fángzi gè yǒu tèsè,",
+     "english": "The main types of housing in Taiwan are 公寓 (low-rise apartments), 華廈 (mid-rise buildings), 大樓 (high-rise buildings) and 透天厝 (townhouses). Each of these has its own features,",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房屋",
+       "p": "fángwū",
+       "wordId": "b5-1-5"
+      },
+      {
+       "h": "類型",
+       "p": "lèixíng",
+       "wordId": "b5-1-2"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "華廈",
+       "p": "huáxià",
+       "wordId": "b5-1-46"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "透天厝",
+       "p": "tòutiāncuò",
+       "wordId": "b5-1-47"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 9.42,
+      "end": 18.81
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "適合不同需求的人。",
+     "pinyin": "shìhé bùtóng xūqiú de rén.",
+     "english": "and they suit people with different needs.",
+     "segs": [
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "需求",
+       "p": "xūqiú",
+       "wordId": "b5-1-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.94,
+      "end": 21.34
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "這篇文章說明了這四種房屋類型的特色，讓大家認識一下臺灣的居住環境。",
+     "pinyin": "Zhè piān wénzhāng shuōmíngle zhè sì zhǒng fángwū lèixíng de tèsè, ràng dàjiā rènshì yíxià Táiwān de jūzhù huánjìng.",
+     "english": "This article explains the features of these four types of housing, so that everyone can get to know Taiwan's living environment a little better.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "篇",
+       "p": "piān",
+       "wordId": "b5-1-8"
+      },
+      {
+       "h": "文章",
+       "p": "wénzhāng",
+       "wordId": "b5-1-9"
+      },
+      {
+       "h": "說明了",
+       "p": "shuōmíngle"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "房屋",
+       "p": "fángwū",
+       "wordId": "b5-1-5"
+      },
+      {
+       "h": "類型",
+       "p": "lèixíng",
+       "wordId": "b5-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.61,
+      "end": 30.77
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "公寓",
+     "pinyin": "Gōngyù",
+     "english": "Low-rise apartments (公寓)",
+     "segs": [
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 31.71,
+      "end": 32.62
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "公寓有四層或是五層，每層有兩戶。",
+     "pinyin": "Gōngyù yǒu sì céng huòshì wǔ céng, měi céng yǒu liǎng hù.",
+     "english": "A 公寓 has four or five floors, with two households on each floor.",
+     "segs": [
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "戶",
+       "p": "hù",
+       "wordId": "b5-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.28,
+      "end": 38.74
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "由於屋齡老，設備比較舊，也沒有電梯，所以公寓的租金比較便宜，適合預算不高的人。",
+     "pinyin": "Yóuyú wūlíng lǎo, shèbèi bǐjiào jiù, yě méiyǒu diàntī, suǒyǐ gōngyù de zūjīn bǐjiào piányí, shìhé yùsuàn bù gāo de rén.",
+     "english": "Because the buildings are old, the facilities are rather dated, and there is no elevator, the rent for a 公寓 is relatively cheap, which suits people on a limited budget.",
+     "segs": [
+      {
+       "h": "由於",
+       "p": "yóuyú",
+       "wordId": "b5-1-11"
+      },
+      {
+       "h": "屋齡",
+       "p": "wūlíng",
+       "wordId": "b5-1-12"
+      },
+      {
+       "h": "老",
+       "p": "lǎo"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "舊",
+       "p": "jiù",
+       "wordId": "b4-3-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "電梯",
+       "p": "diàntī",
+       "wordId": "b4-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "租金",
+       "p": "zūjīn",
+       "wordId": "b4-3-24"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "預算",
+       "p": "yùsuàn",
+       "wordId": "b5-1-14"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.12,
+      "end": 50.26
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "此外，公寓一般都在生活機能良好的地區，附近很容易找到餐廳、便利商店和超市。",
+     "pinyin": "Cǐwài, gōngyù yìbān dōu zài shēnghuó jīnéng liánghǎo de dìqū, fùjìn hěn róngyì zhǎodào cāntīng, biànlì shāngdiàn hàn chāoshì.",
+     "english": "In addition, 公寓 are generally in areas with good amenities, where restaurants, convenience stores and supermarkets are easy to find nearby.",
+     "segs": [
+      {
+       "h": "此外",
+       "p": "cǐwài",
+       "wordId": "b5-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "生活機能",
+       "p": "shēnghuójīnéng",
+       "wordId": "b5-1-17"
+      },
+      {
+       "h": "良好",
+       "p": "liánghǎo",
+       "wordId": "b5-1-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地區",
+       "p": "dìqū",
+       "wordId": "b5-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "找到",
+       "p": "zhǎodào",
+       "wordId": "b2-10-15"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "便利商店",
+       "p": "biànlìshāngdiàn",
+       "wordId": "b4-3-17"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "超市",
+       "p": "chāoshì",
+       "wordId": "b4-3-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 50.7,
+      "end": 61.16
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "交通也方便，通常公車站、捷運站都有。",
+     "pinyin": "Jiāotōng yě fāngbiàn, tōngcháng gōngchēzhàn, jiéyùnzhàn dōu yǒu.",
+     "english": "Transportation is convenient too, as there are usually bus stops and MRT stations.",
+     "segs": [
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "通常",
+       "p": "tōngcháng",
+       "wordId": "b5-1-20"
+      },
+      {
+       "h": "公車站",
+       "p": "gōngchēzhàn"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "捷運站",
+       "p": "jiéyùnzhàn",
+       "wordId": "b4-3-36"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 61.32,
+      "end": 66.74
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "不過，公寓的住戶一般要自己處理垃圾，而且公寓停車位少，甚至完全沒有。",
+     "pinyin": "Búguò, gōngyù de zhùhù yìbān yào zìjǐ chǔlǐ lèsè, érqiě gōngyù tíngchēwèi shǎo, shènzhì wánquán méiyǒu.",
+     "english": "However, residents of a 公寓 usually have to deal with their own garbage, and parking spaces are few, or there are none at all.",
+     "segs": [
+      {
+       "h": "不過",
+       "p": "búguò",
+       "wordId": "b3-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "處理",
+       "p": "chǔlǐ",
+       "wordId": "b5-1-22"
+      },
+      {
+       "h": "垃圾",
+       "p": "lèsè",
+       "wordId": "b3-9-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "停車位",
+       "p": "tíngchēwèi",
+       "wordId": "b5-1-23"
+      },
+      {
+       "h": "少",
+       "p": "shǎo"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "甚至",
+       "p": "shènzhì",
+       "wordId": "b5-1-24"
+      },
+      {
+       "h": "完全",
+       "p": "wánquán",
+       "wordId": "b4-4-27"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 67.17,
+      "end": 77.1
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "華廈",
+     "pinyin": "Huáxià",
+     "english": "Mid-rise buildings (華廈)",
+     "segs": [
+      {
+       "h": "華廈",
+       "p": "huáxià",
+       "wordId": "b5-1-46"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 77.57,
+      "end": 78.59
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "華廈的高度大約是六層到十二層，一定有電梯。",
+     "pinyin": "Huáxià de gāodù dàyuē shì liù céng dào shíèr céng, yídìng yǒu diàntī.",
+     "english": "A 華廈 is roughly six to twelve floors high and always has an elevator.",
+     "segs": [
+      {
+       "h": "華廈",
+       "p": "huáxià",
+       "wordId": "b5-1-46"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "高度",
+       "p": "gāodù"
+      },
+      {
+       "h": "大約",
+       "p": "dàyuē",
+       "wordId": "b5-1-25"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "十二",
+       "p": "shíèr"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "電梯",
+       "p": "diàntī",
+       "wordId": "b4-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 79.16,
+      "end": 85.54
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "華廈比公寓新，設備比較現代，一般有停車位。",
+     "pinyin": "Huáxià bǐ gōngyù xīn, shèbèi bǐjiào xiàndài, yìbān yǒu tíngchēwèi.",
+     "english": "A 華廈 is newer than a 公寓, its facilities are more modern, and it generally has parking spaces.",
+     "segs": [
+      {
+       "h": "華廈",
+       "p": "huáxià",
+       "wordId": "b5-1-46"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "新",
+       "p": "xīn",
+       "wordId": "b2-7-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "停車位",
+       "p": "tíngchēwèi",
+       "wordId": "b5-1-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 85.99,
+      "end": 92.47
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "有的有垃圾集中處理區，有的沒有。",
+     "pinyin": "Yǒu de yǒu lèsè jízhōng chǔlǐ qū, yǒude méiyǒu.",
+     "english": "Some have a centralized garbage disposal area, and some do not.",
+     "segs": [
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "垃圾",
+       "p": "lèsè",
+       "wordId": "b3-9-29"
+      },
+      {
+       "h": "集中",
+       "p": "jízhōng",
+       "wordId": "b5-1-26"
+      },
+      {
+       "h": "處理",
+       "p": "chǔlǐ",
+       "wordId": "b5-1-22"
+      },
+      {
+       "h": "區",
+       "p": "qū"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 92.62,
+      "end": 97.15
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "租金比公寓高，可是比大樓便宜，適合需要電梯，但是不想付太多房租的人。",
+     "pinyin": "Zūjīn bǐ gōngyù gāo, kěshì bǐ dàlóu piányí, shìhé xūyào diàntī, dànshì bù xiǎng fù tài duō fángzū de rén.",
+     "english": "The rent is higher than for a 公寓 but cheaper than for a 大樓, so it suits people who need an elevator but don't want to pay too much rent.",
+     "segs": [
+      {
+       "h": "租金",
+       "p": "zūjīn",
+       "wordId": "b4-3-24"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "需要",
+       "p": "xūyào",
+       "wordId": "b2-9-13"
+      },
+      {
+       "h": "電梯",
+       "p": "diàntī",
+       "wordId": "b4-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "付",
+       "p": "fù",
+       "wordId": "b2-5-24"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "房租",
+       "p": "fángzū",
+       "wordId": "b4-3-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 97.51,
+      "end": 107.84
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "大樓",
+     "pinyin": "Dàlóu",
+     "english": "High-rise buildings (大樓)",
+     "segs": [
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 108.46,
+      "end": 109.52
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "大樓通常超過十層，有電梯、管理員、垃圾處理系統，有些還有健身房、游泳池，",
+     "pinyin": "Dàlóu tōngcháng chāoguò shí céng, yǒu diàntī, guǎnlǐyuán, lèsè chǔlǐ xìtǒng, yǒuxiē hái yǒu jiànshēnfáng, yóuyǒngchí,",
+     "english": "A 大樓 usually has more than ten floors, with an elevator, a building manager and a garbage disposal system, and some also have a gym and a swimming pool,",
+     "segs": [
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "通常",
+       "p": "tōngcháng",
+       "wordId": "b5-1-20"
+      },
+      {
+       "h": "超過",
+       "p": "chāoguò",
+       "wordId": "b5-1-27"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "電梯",
+       "p": "diàntī",
+       "wordId": "b4-3-7"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "管理員",
+       "p": "guǎnlǐyuán",
+       "wordId": "b5-1-28"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "垃圾",
+       "p": "lèsè",
+       "wordId": "b3-9-29"
+      },
+      {
+       "h": "處理",
+       "p": "chǔlǐ",
+       "wordId": "b5-1-22"
+      },
+      {
+       "h": "系統",
+       "p": "xìtǒng",
+       "wordId": "b5-1-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有些",
+       "p": "yǒuxiē"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "健身房",
+       "p": "jiànshēnfáng",
+       "wordId": "b5-1-30"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "游泳池",
+       "p": "yóuyǒngchí",
+       "wordId": "b2-6-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 110.01,
+      "end": 120.94
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "甚至連KTV都有。安全管理相當良好，有24小時警衛，住戶需要用門禁卡才能進大樓，",
+     "pinyin": "shènzhì lián KTV dōu yǒu. Ānquán guǎnlǐ xiāngdāng liánghǎo, yǒu 24 xiǎoshí jǐngwèi, zhùhù xūyào yòng ménjìnkǎ cái néng jìn dàlóu,",
+     "english": "and some even have a KTV room. Security management is quite good, with 24-hour guards, and residents need an access card to enter the building,",
+     "segs": [
+      {
+       "h": "甚至",
+       "p": "shènzhì",
+       "wordId": "b5-1-24"
+      },
+      {
+       "h": "連",
+       "p": "lián",
+       "wordId": "b4-8-25"
+      },
+      {
+       "h": "KTV",
+       "p": "KTV"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "安全",
+       "p": "ānquán",
+       "wordId": "b4-6-30"
+      },
+      {
+       "h": "管理",
+       "p": "guǎnlǐ",
+       "wordId": "b5-1-31"
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "良好",
+       "p": "liánghǎo",
+       "wordId": "b5-1-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "24",
+       "p": "24"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "警衛",
+       "p": "jǐngwèi",
+       "wordId": "b5-1-32"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "需要",
+       "p": "xūyào",
+       "wordId": "b2-9-13"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "門禁卡",
+       "p": "ménjìnkǎ",
+       "wordId": "b5-1-33"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "進",
+       "p": "jìn"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 121.12,
+      "end": 134.21
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "甚至到自己住的樓層也得用。",
+     "pinyin": "shènzhì dào zìjǐ zhù de lóucéng yě děi yòng.",
+     "english": "and even to reach the floor where they live.",
+     "segs": [
+      {
+       "h": "甚至",
+       "p": "shènzhì",
+       "wordId": "b5-1-24"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "樓層",
+       "p": "lóucéng",
+       "wordId": "b5-1-34"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 134.36,
+      "end": 138.07
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "但是大樓的管理費高，如果房東不付管理費，住戶就要自己付了。",
+     "pinyin": "Dànshì dàlóu de guǎnlǐfèi gāo, rúguǒ fángdōng bú fù guǎnlǐfèi, zhùhù jiù yào zìjǐ fù le.",
+     "english": "But the management fee for a 大樓 is high; if the landlord does not pay it, the residents have to pay it themselves.",
+     "segs": [
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "管理費",
+       "p": "guǎnlǐfèi",
+       "wordId": "b5-1-35"
+      },
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "房東",
+       "p": "fángdōng",
+       "wordId": "b4-3-30"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "付",
+       "p": "fù",
+       "wordId": "b2-5-24"
+      },
+      {
+       "h": "管理費",
+       "p": "guǎnlǐfèi",
+       "wordId": "b5-1-35"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "付",
+       "p": "fù",
+       "wordId": "b2-5-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 138.7,
+      "end": 147.09
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "重視安全和設備充足，而且預算比較高的人，可以考慮住在大樓裡。",
+     "pinyin": "Zhòngshì ānquán hàn shèbèi chōngzú, érqiě yùsuàn bǐjiào gāo de rén, kěyǐ kǎolǜ zhùzài dàlóu lǐ.",
+     "english": "People who value safety and ample facilities, and whose budget is relatively high, can consider living in a 大樓.",
+     "segs": [
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "安全",
+       "p": "ānquán",
+       "wordId": "b4-6-30"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "充足",
+       "p": "chōngzú",
+       "wordId": "b5-1-36"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "預算",
+       "p": "yùsuàn",
+       "wordId": "b5-1-14"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "考慮",
+       "p": "kǎolǜ",
+       "wordId": "b5-1-37"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 147.58,
+      "end": 156.46
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "透天厝",
+     "pinyin": "Tòutiāncuò",
+     "english": "Townhouses (透天厝)",
+     "segs": [
+      {
+       "h": "透天厝",
+       "p": "tòutiāncuò",
+       "wordId": "b5-1-47"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 157.19,
+      "end": 158.61
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "透天厝是獨棟建築，通常是兩層到四層，有獨立的大門、自己的院子和車庫，",
+     "pinyin": "Tòutiāncuò shì dúdòng jiànzhú, tōngcháng shì liǎng céng dào sì céng, yǒu dúlì de dàmén, zìjǐ de yuànzi hàn chēkù,",
+     "english": "A 透天厝 is a detached building, usually two to four floors, with its own front gate, its own yard and a garage,",
+     "segs": [
+      {
+       "h": "透天厝",
+       "p": "tòutiāncuò",
+       "wordId": "b5-1-47"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "獨棟",
+       "p": "dúdòng",
+       "wordId": "b5-1-48"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "通常",
+       "p": "tōngcháng",
+       "wordId": "b5-1-20"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "獨立",
+       "p": "dúlì",
+       "wordId": "b5-1-38"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "大門",
+       "p": "dàmén"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "院子",
+       "p": "yuànzi",
+       "wordId": "b3-9-11"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "車庫",
+       "p": "chēkù",
+       "wordId": "b5-1-39"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 159.16,
+      "end": 169.45
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "適合一般家庭居住。透天厝的空間大，環境安靜，生活比較自由。",
+     "pinyin": "shìhé yìbān jiātíng jūzhù. Tòutiāncuò de kōngjiān dà, huánjìng ānjìng, shēnghuó bǐjiào zìyóu.",
+     "english": "suitable for an ordinary family to live in. A 透天厝 has a lot of space, a quiet environment, and a fairly free way of life.",
+     "segs": [
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "家庭",
+       "p": "jiātíng",
+       "wordId": "b4-8-15"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "透天厝",
+       "p": "tòutiāncuò",
+       "wordId": "b5-1-47"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "空間",
+       "p": "kōngjiān",
+       "wordId": "b5-1-40"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "安靜",
+       "p": "ānjìng",
+       "wordId": "b4-3-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "自由",
+       "p": "zìyóu"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 169.61,
+      "end": 178.35
+     }
+    },
+    {
+     "id": "d1-25",
+     "speaker": "A",
+     "hanzi": "不過，很多透天厝都在郊區，大眾交通工具少，一般來說，大部分的住戶都自己開車。",
+     "pinyin": "Búguò, hěn duō tòutiāncuò dōu zài jiāoqū, dàzhòng jiāotōng gōngjù shǎo, yìbān láishuō, dàbùfèn de zhùhù dōu zìjǐ kāichē.",
+     "english": "However, many 透天厝 are in the suburbs where there is little public transportation, so generally speaking most residents drive themselves.",
+     "segs": [
+      {
+       "h": "不過",
+       "p": "búguò",
+       "wordId": "b3-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "透天厝",
+       "p": "tòutiāncuò",
+       "wordId": "b5-1-47"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "郊區",
+       "p": "jiāoqū",
+       "wordId": "b5-1-41"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大眾",
+       "p": "dàzhòng",
+       "wordId": "b5-1-42"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "少",
+       "p": "shǎo"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一般來說",
+       "p": "yìbānláishuō",
+       "wordId": "b4-10-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大部分",
+       "p": "dàbùfèn",
+       "wordId": "b4-4-33"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 178.56,
+      "end": 189.71
+     }
+    },
+    {
+     "id": "d1-26",
+     "speaker": "A",
+     "hanzi": "此外，垃圾也需要住戶自己處理。",
+     "pinyin": "Cǐwài, lèsè yě xūyào zhùhù zìjǐ chǔlǐ.",
+     "english": "In addition, residents also have to handle their own garbage.",
+     "segs": [
+      {
+       "h": "此外",
+       "p": "cǐwài",
+       "wordId": "b5-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "垃圾",
+       "p": "lèsè",
+       "wordId": "b3-9-29"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "需要",
+       "p": "xūyào",
+       "wordId": "b2-9-13"
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "處理",
+       "p": "chǔlǐ",
+       "wordId": "b5-1-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 189.96,
+      "end": 194.37
+     }
+    },
+    {
+     "id": "d1-27",
+     "speaker": "A",
+     "hanzi": "希望這篇文章能幫助大家更了解臺灣的居住環境，租房子的時候，",
+     "pinyin": "Xīwàng zhè piān wénzhāng néng bāngzhù dàjiā gèng liǎojiě Táiwān de jūzhù huánjìng, zū fángzi de shíhòu,",
+     "english": "I hope this article helps everyone understand Taiwan's living environment better, so that when you rent a place,",
+     "segs": [
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "篇",
+       "p": "piān",
+       "wordId": "b5-1-8"
+      },
+      {
+       "h": "文章",
+       "p": "wénzhāng",
+       "wordId": "b5-1-9"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "幫助",
+       "p": "bāngzhù",
+       "wordId": "b3-4-24"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 195.28,
+      "end": 203.96
+     }
+    },
+    {
+     "id": "d1-28",
+     "speaker": "A",
+     "hanzi": "每個人可以根據自己的需求選擇最適合自己的房屋。",
+     "pinyin": "měi ge rén kěyǐ gēnjù zìjǐ de xūqiú xuǎnzé zuì shìhé zìjǐ de fángwū.",
+     "english": "each person can choose the home that best suits them according to their own needs.",
+     "segs": [
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "根據",
+       "p": "gēnjù",
+       "wordId": "b5-1-45"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "需求",
+       "p": "xūqiú",
+       "wordId": "b5-1-7"
+      },
+      {
+       "h": "選擇",
+       "p": "xuǎnzé",
+       "wordId": "b4-9-10"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房屋",
+       "p": "fángwū",
+       "wordId": "b5-1-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 203.99,
+      "end": 210.48
+     }
+    }
+   ],
+   "setting": "An essay that compares the four main types of housing in Taiwan for people who plan to rent."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "no matter what / whether A or B…, all the same",
+    "zh": "無論…都…"
+   },
+   "pattern": "無論 + A還是B / question word，都 + clause",
+   "explanation": [
+    "**無論** introduces a condition and says the result is the same under every choice or circumstance. It is followed either by two options (**A還是B**) or by a question word such as 什麼, 哪, 幾 or 怎麼樣.",
+    "The main clause normally has **都** (sometimes **也**), meaning \"in every case\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "來臺灣的外國朋友，無論是學習還是工作，租房子都是很重要的事。",
+     "pinyin": "Lái Táiwān de wàiguó péngyǒu, wúlùn shì xuéxí háishì gōngzuò, zū fángzi dōu shì hěn zhòngyào de shì.",
+     "english": "For foreign friends who come to Taiwan, whether to study or to work, renting a place to live is very important.",
+     "segs": [
+      {
+       "h": "來",
+       "p": "Lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "無論",
+       "p": "wúlùn",
+       "wordId": "b5-1-4"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "學習",
+       "p": "xuéxí",
+       "wordId": "b3-10-20"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "無論是買房子還是租房子，都要仔細考慮附近的環境。",
+     "pinyin": "Wúlùn shì mǎi fángzi háishì zū fángzi, dōu yào zǎixì kǎolǜ fùjìn de huánjìng.",
+     "english": "Whether you buy a home or rent one, you need to think carefully about the surrounding area.",
+     "segs": [
+      {
+       "h": "無論",
+       "p": "Wúlùn",
+       "wordId": "b5-1-4"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "仔細",
+       "p": "zǎixì",
+       "wordId": "b3-10-7"
+      },
+      {
+       "h": "考慮",
+       "p": "kǎolǜ",
+       "wordId": "b5-1-37"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "無論做什麼運動，都可以給自己帶來健康。",
+     "pinyin": "Wúlùn zuò shénme yùndòng, dōu kěyǐ gěi zìjǐ dàilái jiànkāng.",
+     "english": "No matter what kind of exercise you do, it can bring you health.",
+     "segs": [
+      {
+       "h": "無論",
+       "p": "Wúlùn",
+       "wordId": "b5-1-4"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái",
+       "wordId": "b4-10-15"
+      },
+      {
+       "h": "健康",
+       "p": "jiànkāng",
+       "wordId": "b2-9-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "Keep 都 (or 也) in the result clause. Without it a 無論 sentence sounds unfinished."
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "in addition, also",
+    "zh": "此外"
+   },
+   "pattern": "…。此外，（也）…",
+   "explanation": [
+    "**此外** adds one more point to what has just been said. It begins a new clause or sentence, usually after a full stop or comma, and is often followed by **也** or **還**.",
+    "It is a fairly written, formal way to add information (like \"in addition\" or \"besides this\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "公寓的租金比較便宜，適合預算不高的人。此外，公寓一般都在生活機能良好的地區。",
+     "pinyin": "Gōngyù de zūjīn bǐjiào piányí, shìhé yùsuàn bù gāo de rén. Cǐwài, gōngyù yìbān dōu zài shēnghuójīnéng liánghǎo de dìqū.",
+     "english": "The rent for a 公寓 is relatively cheap, which suits people on a tight budget. In addition, 公寓 are generally in areas with good amenities.",
+     "segs": [
+      {
+       "h": "公寓",
+       "p": "Gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "租金",
+       "p": "zūjīn",
+       "wordId": "b4-3-24"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "預算",
+       "p": "yùsuàn",
+       "wordId": "b5-1-14"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "此外",
+       "p": "Cǐwài",
+       "wordId": "b5-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "生活機能",
+       "p": "shēnghuójīnéng",
+       "wordId": "b5-1-17"
+      },
+      {
+       "h": "良好",
+       "p": "liánghǎo",
+       "wordId": "b5-1-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地區",
+       "p": "dìqū",
+       "wordId": "b5-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "臺灣的悠遊卡相當方便，又可以搭捷運，又可以租自行車。此外，也能在便利商店買東西。",
+     "pinyin": "Táiwān de yōuyóukǎ xiāngdāng fāngbiàn, yòu kěyǐ dā jiéyùn, yòu kěyǐ zū zìxíngchē. Cǐwài, yě néng zài biànlìshāngdiàn mǎi dōngxī.",
+     "english": "Taiwan's EasyCard is very convenient: you can ride the MRT with it and also rent a bicycle. In addition, you can use it to buy things at convenience stores.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "悠遊卡",
+       "p": "yōuyóukǎ",
+       "wordId": "b4-4-23"
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "此外",
+       "p": "Cǐwài",
+       "wordId": "b5-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "便利商店",
+       "p": "biànlìshāngdiàn",
+       "wordId": "b4-3-17"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxī",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "參加臺灣人的婚禮，送紅包要注意數字。此外，也要說祝福的話，比方說，「百年好合、早生貴子」。",
+     "pinyin": "Cānjiā táiwānrén de hūnlǐ, sòng hóngbāo yào zhùyì shùzì. Cǐwài, yě yào shuō zhùfú de huà, bǐfāngshuō, bǎiniánhǎohé, zǎoshēngguìzi.",
+     "english": "When you attend a Taiwanese wedding, pay attention to the amount when you give a red envelope. In addition, you should say words of blessing, for example 「百年好合、早生貴子」.",
+     "segs": [
+      {
+       "h": "參加",
+       "p": "Cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "臺灣人",
+       "p": "táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "婚禮",
+       "p": "hūnlǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "紅包",
+       "p": "hóngbāo",
+       "wordId": "b4-8-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "注意",
+       "p": "zhùyì",
+       "wordId": "b2-9-22"
+      },
+      {
+       "h": "數字",
+       "p": "shùzì",
+       "wordId": "b4-8-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "此外",
+       "p": "Cǐwài",
+       "wordId": "b5-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "祝福",
+       "p": "zhùfú",
+       "wordId": "b4-8-36"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "比方說",
+       "p": "bǐfāngshuō",
+       "wordId": "b4-10-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "百年好合",
+       "p": "bǎiniánhǎohé",
+       "wordId": "b4-8-38"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "早生貴子",
+       "p": "zǎoshēngguìzi",
+       "wordId": "b4-8-39"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "even (to the point of…)",
+    "zh": "甚至"
+   },
+   "pattern": "A，（而且）甚至 + B　/　甚至連 + N + 都/也 + …",
+   "explanation": [
+    "**甚至** introduces a more extreme or surprising example that goes beyond what was just mentioned. The example it introduces is the strongest one in the list.",
+    "It is often combined with **連…都/也** (\"even …\"), as in 甚至連KTV都有 in the text."
+   ],
+   "examples": [
+    {
+     "hanzi": "公寓的住戶一般要自己處理垃圾，而且公寓停車位少，甚至完全沒有。",
+     "pinyin": "Gōngyù de zhùhù yìbān yào zìjǐ chǔlǐ lèsè, érqiě gōngyù tíngchēwèi shǎo, shènzhì wánquán méiyǒu.",
+     "english": "Residents of a 公寓 generally have to deal with their own garbage, and parking spaces are few, or even nonexistent.",
+     "segs": [
+      {
+       "h": "公寓",
+       "p": "Gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "處理",
+       "p": "chǔlǐ",
+       "wordId": "b5-1-22"
+      },
+      {
+       "h": "垃圾",
+       "p": "lèsè",
+       "wordId": "b3-9-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "停車位",
+       "p": "tíngchēwèi",
+       "wordId": "b5-1-23"
+      },
+      {
+       "h": "少",
+       "p": "shǎo"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "甚至",
+       "p": "shènzhì",
+       "wordId": "b5-1-24"
+      },
+      {
+       "h": "完全",
+       "p": "wánquán",
+       "wordId": "b4-4-27"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他太喜歡喝珍珠奶茶了，有的時候甚至一天可以喝五、六杯。",
+     "pinyin": "Tā tài xǐhuān hē zhēnzhūnǎichá le, yǒude shíhòu shènzhì yìtiān kěyǐ hē wǔ, liù bēi.",
+     "english": "He likes bubble tea so much that sometimes he can even drink five or six cups in a day.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "Tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b4-5-22"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "甚至",
+       "p": "shènzhì",
+       "wordId": "b5-1-24"
+      },
+      {
+       "h": "一天",
+       "p": "yìtiān",
+       "wordId": "b2-8-23"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王明文常常加班，甚至連週末都去公司整理資料。",
+     "pinyin": "Wáng Míngwén chángcháng jiābān, shènzhì lián zhōumò dōu qù gōngsī zhěnglǐ zīliào.",
+     "english": "Wang Mingwen often works overtime, and even goes to the office on weekends to organize documents.",
+     "segs": [
+      {
+       "h": "王明文",
+       "p": "Wáng Míngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "加班",
+       "p": "jiābān",
+       "wordId": "b3-1-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "甚至",
+       "p": "shènzhì",
+       "wordId": "b5-1-24"
+      },
+      {
+       "h": "連",
+       "p": "lián",
+       "wordId": "b4-8-25"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "整理",
+       "p": "zhěnglǐ",
+       "wordId": "b3-9-4"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is the rent for a 公寓 relatively cheap?",
+   "options": [
+    "The building is old, the equipment is dated and there is no elevator",
+    "It is far out in the suburbs",
+    "It has its own yard and garage",
+    "It has 24-hour security guards"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which type of housing suits people who need an elevator but do not want to pay too much rent?",
+   "options": [
+    "公寓 (low-rise apartment)",
+    "大樓 (high-rise building)",
+    "透天厝 (townhouse)",
+    "華廈 (mid-rise building)"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-15"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do residents of a 大樓 need in order to enter the building?",
+   "options": [
+    "A door access card",
+    "Nothing; anyone can walk in",
+    "A parking permit",
+    "A key to the front gate only"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-18"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why do most residents of a 透天厝 drive themselves?",
+   "options": [
+    "The rent is very high",
+    "Many of them are in the suburbs, where there is little public transportation",
+    "The houses have no front gate",
+    "Parking is not allowed"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-25"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does the author hope readers will do after reading?",
+   "options": [
+    "Move out of a 公寓",
+    "Choose the home that best suits their own needs",
+    "Buy a house in Taipei",
+    "Apply for a parking space"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-28"
+   ]
+  }
+ ],
+ "blurb": "An essay comparing apartments, mid-rise buildings, high-rise buildings and townhouses in Taiwan.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-1-text.mp3",
+    "duration": 210.8,
+    "bytes": 843692
+   }
+  }
+ }
+}

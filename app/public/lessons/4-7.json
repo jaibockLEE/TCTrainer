@@ -1,0 +1,3068 @@
+{
+ "schema": 1,
+ "id": "4-7",
+ "book": 4,
+ "lesson": 7,
+ "title": {
+  "zh": "臺灣人喜歡的休閒活動",
+  "pinyin": "Táiwān Rén Xǐhuān de Xiūxián Huódòng",
+  "en": "Favorite Leisure Activities of Taiwanese People"
+ },
+ "estMinutes": 14,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Expound on leisure activities that people like.",
+    "Explain why leisure activities are popular.",
+    "Describe your feelings while taking part in leisure activities."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "陳芳宜",
+      "pinyin": "Chén Fāngyí",
+      "en": "Chen Fangyi"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "莉亞，我是芳宜。這個週末妳想不想去看棒球比賽？",
+     "pinyin": "Lìyǎ, wǒ shì Fāngyí. Zhè ge zhōumò nǐ xiǎng bù xiǎng qù kàn bàngqiú bǐsài?",
+     "english": "Liya, it's Fangyi. Would you like to go to a baseball game this weekend?",
+     "segs": [
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "芳宜",
+       "p": "Fāngyí"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "棒球",
+       "p": "bàngqiú",
+       "wordId": "b3-9-20"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 11.37
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我從來沒看過，沒想到妳喜歡看棒球比賽。",
+     "pinyin": "Wǒ cónglái méi kànguò, méi xiǎngdào nǐ xǐhuān kàn bàngqiú bǐsài.",
+     "english": "I've never seen one. I didn't expect you to like watching baseball games.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "從來沒",
+       "p": "cóngláiméi",
+       "wordId": "b4-7-27"
+      },
+      {
+       "h": "看過",
+       "p": "kànguò"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "棒球",
+       "p": "bàngqiú",
+       "wordId": "b3-9-20"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 12.56,
+      "end": 20.41
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "我本來不愛看，因為我男朋友是棒球迷，只要有比賽就會約我去看，後來我就慢慢地喜歡看了。",
+     "pinyin": "Wǒ běnlái bú ài kàn, yīnwèi wǒ nán péngyǒu shì bàngqiú mí, zhǐyào yǒu bǐsài jiù huì yuē wǒ qù kàn, hòulái wǒ jiù mànmàn de xǐhuān kàn le.",
+     "english": "I originally didn't like watching it, because my boyfriend is a baseball fan and invites me to go whenever there's a game. Later I gradually came to like watching it.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "本來",
+       "p": "běnlái",
+       "wordId": "b4-7-1"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "男朋友",
+       "p": "nánpéngyǒu",
+       "wordId": "b4-7-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "棒球迷",
+       "p": "bàngqiúmí",
+       "wordId": "b4-7-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "只要",
+       "p": "zhǐyào",
+       "wordId": "b4-7-4"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "約",
+       "p": "yuē",
+       "wordId": "b3-4-26"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "後來",
+       "p": "hòulái",
+       "wordId": "b4-7-5"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "慢慢",
+       "p": "mànmàn"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.86,
+      "end": 36.8
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我跟何希也常常去看運動比賽。我喜歡看網球比賽，他喜歡看美式足球比賽。",
+     "pinyin": "Wǒ gēn Héxī yě chángcháng qù kàn yùndòng bǐsài. Wǒ xǐhuān kàn wǎngqiú bǐsài, tā xǐhuān kàn měishì zúqiú bǐsài.",
+     "english": "Hexi and I also often go to sports games. I like watching tennis matches, and he likes watching American football games.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "美式足球",
+       "p": "měishìzúqiú",
+       "wordId": "b4-7-6"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 38.56,
+      "end": 52.38
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "我知道世界上最多人喜歡的運動是足球，但是在臺灣，棒球和籃球是比較受歡迎的運動。",
+     "pinyin": "Wǒ zhīdào shìjiè shàng zuì duō rén xǐhuān de yùndòng shì zúqiú, dànshì zài Táiwān, bàngqiú hàn lánqiú shì bǐjiào shòu huānyíng de yùndòng.",
+     "english": "I know the sport most people in the world like is soccer, but in Taiwan baseball and basketball are the more popular sports.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "世界上",
+       "p": "shìjièshàng",
+       "wordId": "b4-7-29"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "足球",
+       "p": "zúqiú",
+       "wordId": "b4-7-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "棒球",
+       "p": "bàngqiú",
+       "wordId": "b3-9-20"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "籃球",
+       "p": "lánqiú",
+       "wordId": "b4-7-8"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.01,
+      "end": 67.62
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "我前幾天經過一個運動場，聽見裡面有很多人大聲地喊著加油，是不是棒球比賽？",
+     "pinyin": "Wǒ qián jǐ tiān jīngguò yí ge yùndòngchǎng, tīngjiàn lǐmiàn yǒu hěn duō rén dà shēng de hǎnzhe jiāyóu, shì bú shì bàngqiú bǐsài?",
+     "english": "A few days ago I passed a stadium and heard lots of people shouting cheers loudly inside. Was it a baseball game?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "前幾天",
+       "p": "qiánjǐtiān",
+       "wordId": "b4-7-30"
+      },
+      {
+       "h": "經過",
+       "p": "jīngguò",
+       "wordId": "b4-7-9"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "運動場",
+       "p": "yùndòngchǎng",
+       "wordId": "b4-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "聽見",
+       "p": "tīngjiàn",
+       "wordId": "b4-7-11"
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "大聲",
+       "p": "dàshēng",
+       "wordId": "b4-7-31"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "喊著",
+       "p": "hǎnzhe"
+      },
+      {
+       "h": "加油",
+       "p": "jiāyóu",
+       "wordId": "b4-7-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "棒球",
+       "p": "bàngqiú",
+       "wordId": "b3-9-20"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 69.32,
+      "end": 83.11
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "應該是吧。看比賽的時候，又喊又叫，很過癮。",
+     "pinyin": "Yīnggāi shì ba. Kàn bǐsài de shíhòu, yòu hǎn yòu jiào, hěn guòyǐn.",
+     "english": "Probably. When you watch a game, there's shouting and yelling, which is very satisfying.",
+     "segs": [
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "喊",
+       "p": "hǎn",
+       "wordId": "b4-7-12"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b4-7-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "過癮",
+       "p": "guòyǐn",
+       "wordId": "b4-7-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 84.61,
+      "end": 91.85
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "不管自己喜歡的球隊贏了或是輸了，看球賽都是很有意思的休閒活動。",
+     "pinyin": "Bùguǎn zìjǐ xǐhuān de qiúduì yíng le huòshì shū le, kàn qiúsài dōu shì hěn yǒuyìsi de xiūxián huódòng.",
+     "english": "Whether your favorite team wins or loses, watching a ball game is always an interesting leisure activity.",
+     "segs": [
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "球隊",
+       "p": "qiúduì",
+       "wordId": "b4-7-16"
+      },
+      {
+       "h": "贏",
+       "p": "yíng",
+       "wordId": "b4-7-17"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "輸",
+       "p": "shū",
+       "wordId": "b4-7-18"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "球賽",
+       "p": "qiúsài",
+       "wordId": "b4-7-19"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "有意思",
+       "p": "yǒuyìsi",
+       "wordId": "b2-10-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "休閒",
+       "p": "xiūxián",
+       "wordId": "b4-5-5"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 92.41,
+      "end": 102.14
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "我們也是。",
+     "pinyin": "Wǒmen yě shì.",
+     "english": "We're the same.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 103.61,
+      "end": 105.16
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "除了看球賽，週末晚上我們還喜歡跟朋友去酒吧喝酒，一邊喝酒，一邊聊天，會暫時忘記工作的壓力。",
+     "pinyin": "Chúle kàn qiúsài, zhōumò wǎnshàng wǒmen hái xǐhuān gēn péngyǒu qù jiǔbā hējiǔ, yìbiān hējiǔ, yìbiān liáotiān, huì zhànshí wàngjì gōngzuò de yālì.",
+     "english": "Besides watching ball games, on weekend evenings we also like going to bars with friends. Drinking and chatting at the same time lets us temporarily forget the stress of work.",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "球賽",
+       "p": "qiúsài",
+       "wordId": "b4-7-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "酒吧",
+       "p": "jiǔbā",
+       "wordId": "b4-7-20"
+      },
+      {
+       "h": "喝酒",
+       "p": "hējiǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "喝酒",
+       "p": "hējiǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "聊天",
+       "p": "liáotiān",
+       "wordId": "b1-10-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "暫時",
+       "p": "zhànshí",
+       "wordId": "b4-7-21"
+      },
+      {
+       "h": "忘記",
+       "p": "wàngjì",
+       "wordId": "b4-7-22"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "壓力",
+       "p": "yālì",
+       "wordId": "b3-6-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 106.04,
+      "end": 123.14
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "在臺灣去酒吧喝酒不是那麼普遍，喜歡去KTV唱歌的人比較多。",
+     "pinyin": "Zài Táiwān qù jiǔbā hējiǔ bú shì nàme pǔbiàn, xǐhuān qù KTV chànggē de rén bǐjiào duō.",
+     "english": "In Taiwan going to bars to drink isn't that common; more people like going to KTV to sing.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "酒吧",
+       "p": "jiǔbā",
+       "wordId": "b4-7-20"
+      },
+      {
+       "h": "喝酒",
+       "p": "hējiǔ"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "普遍",
+       "p": "pǔbiàn",
+       "wordId": "b4-4-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "KTV",
+       "p": "KTV"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 124.56,
+      "end": 134.59
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "我常聽見同事提到去唱歌，臺灣人怎麼這麼愛唱歌啊？",
+     "pinyin": "Wǒ cháng tīngjiàn tóngshì tídào qù chànggē, Táiwān rén zěnme zhème ài chànggē a?",
+     "english": "I often hear colleagues mention going to sing. Why do Taiwanese people love singing so much?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "聽見",
+       "p": "tīngjiàn",
+       "wordId": "b4-7-11"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "提到",
+       "p": "tídào",
+       "wordId": "b4-5-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "怎麼這麼",
+       "p": "zěnmezhème",
+       "wordId": "b4-7-32"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 136.0,
+      "end": 144.74
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "在KTV唱唱自己喜歡的流行歌曲，會讓人心情變得很輕鬆。",
+     "pinyin": "Zài KTV chàngchàng zìjǐ xǐhuān de liúxíng gēqǔ, huì ràng rén xīnqíng biàn de hěn qīngsōng.",
+     "english": "Singing your favorite pop songs at KTV makes you feel relaxed.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "KTV",
+       "p": "KTV"
+      },
+      {
+       "h": "唱唱",
+       "p": "chàngchàng"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "流行",
+       "p": "liúxíng",
+       "wordId": "b4-7-23"
+      },
+      {
+       "h": "歌曲",
+       "p": "gēqǔ",
+       "wordId": "b4-7-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "心情",
+       "p": "xīnqíng",
+       "wordId": "b3-8-2"
+      },
+      {
+       "h": "變",
+       "p": "biàn",
+       "wordId": "b4-6-15"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 146.33,
+      "end": 155.56
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "另外，如果有人唱得非常好聽，聽他們唱歌也是一種享受。",
+     "pinyin": "Lìngwài, rúguǒ yǒu rén chàng de fēicháng hǎotīng, tīng tāmen chànggē yě shì yì zhǒng xiǎngshòu.",
+     "english": "Also, if someone sings really well, listening to them sing is a kind of enjoyment too.",
+     "segs": [
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "唱",
+       "p": "chàng"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "好聽",
+       "p": "hǎotīng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "享受",
+       "p": "xiǎngshòu",
+       "wordId": "b4-7-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 156.39,
+      "end": 165.41
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "B",
+     "hanzi": "我不會唱華語歌，不能跟你們一起去，好可惜啊！",
+     "pinyin": "Wǒ bú huì chàng Huáyǔ gē, bù néng gēn nǐmen yìqǐ qù, hǎo kěxí a!",
+     "english": "I can't sing Mandarin songs, so I can't go with you all. What a pity!",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "唱",
+       "p": "chàng"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "歌",
+       "p": "gē"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "可惜",
+       "p": "kěxí",
+       "wordId": "b4-7-26"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 167.02,
+      "end": 174.84
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "KTV裡面也有外國歌，英文的、日文的都有。",
+     "pinyin": "KTV lǐmiàn yě yǒu wàiguó gē, Yīngwén de, Rìwén de dōu yǒu.",
+     "english": "KTV also has foreign songs, in both English and Japanese.",
+     "segs": [
+      {
+       "h": "KTV",
+       "p": "KTV"
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "歌",
+       "p": "gē"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "英文",
+       "p": "Yīngwén",
+       "wordId": "b2-10-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "日文",
+       "p": "Rìwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 176.1,
+      "end": 183.1
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "B",
+     "hanzi": "真的？太好了。改天我要去KTV看看。",
+     "pinyin": "Zhēn de? Tài hǎo le. Gǎitiān wǒ yào qù KTV kànkàn.",
+     "english": "Really? Great. One of these days I'll go to KTV and have a look.",
+     "segs": [
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "太好了",
+       "p": "tàihǎole",
+       "wordId": "b1-9-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "改天",
+       "p": "gǎitiān",
+       "wordId": "b4-4-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "KTV",
+       "p": "KTV"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 184.08,
+      "end": 191.19
+     }
+    }
+   ],
+   "setting": "Fangyi and Gloria talk about popular leisure activities in Taiwan."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "never do [/have done] something",
+    "zh": "從來 + 沒 / 不"
+   },
+   "pattern": "從來 + 沒 / 不",
+   "explanation": [
+    "The phrase 從來cónglái + 沒méi + V 過guò is used to indicate that the speaker or subject of the sentence has never done the action expressed by the verb in the phrase (Example 1). Use of 從來cónglái + 不bù V expresses absolute negation of an action that the subject generally does, or might be expected to habitually do (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "高莉亞聽說過臭豆腐，但是她在美國從來沒吃過。",
+     "pinyin": "Gāo Lìyǎ tīngshuōguò chòudòufǔ, dànshì tā zài Měiguó cónglái méi chīguò.",
+     "english": "Gloria has heard of stinky tofu but has never eaten it in the United States.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "聽說過",
+       "p": "tīngshuōguò"
+      },
+      {
+       "h": "臭豆腐",
+       "p": "chòudòufǔ",
+       "wordId": "b4-5-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "從來沒",
+       "p": "cóngláiméi",
+       "wordId": "b4-7-27"
+      },
+      {
+       "h": "吃過",
+       "p": "chīguò"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "陳先生不喜歡唱歌，所以從來不去KTV。",
+     "pinyin": "Chén xiānshēng bù xǐhuān chànggē, suǒyǐ cónglái bú qù KTV.",
+     "english": "Mr. Chen does not like to sing [songs], so he never goes to a KTV.",
+     "segs": [
+      {
+       "h": "陳",
+       "p": "chén"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "從來",
+       "p": "cónglái"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "KTV",
+       "p": "KTV"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你看過足球比賽嗎？",
+     "pinyin": "Nǐ kànguò zúqiú bǐsài ma?",
+     "english": "Have you ever watched a football game?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "看過",
+       "p": "kànguò"
+      },
+      {
+       "h": "足球",
+       "p": "zúqiú",
+       "wordId": "b4-7-7"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我對足球沒興趣，從來沒看過。",
+     "pinyin": "Wǒ duì zúqiú méi xìngqù, cónglái méi kànguò.",
+     "english": "I am not interested in football, [so I] have never watched [a game].",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "足球",
+       "p": "zúqiú",
+       "wordId": "b4-7-7"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "從來沒",
+       "p": "cóngláiméi",
+       "wordId": "b4-7-27"
+      },
+      {
+       "h": "看過",
+       "p": "kànguò"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你可以騎摩托車去海邊，又快又方便。",
+     "pinyin": "Nǐ kěyǐ qí mótuōchē qù hǎibiān, yòu kuài yòu fāngbiàn.",
+     "english": "You can ride a motorcycle to [go to] the seashore. [It is] both fast and convenient.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我覺得騎摩托車不太安全，所以從來不騎。",
+     "pinyin": "Wǒ juédé qí mótuōchē bú tài ānquán, suǒyǐ cónglái bù qí.",
+     "english": "I feel riding a motorcycle isn’t that safe, so I never ride [one].",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juédé",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "安全",
+       "p": "ānquán",
+       "wordId": "b4-6-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "從來",
+       "p": "cónglái"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "at first/originally... later on/now...",
+    "zh": "本來……，後來 / 現在……"
+   },
+   "pattern": "本來……，後來 / 現在……",
+   "explanation": [
+    "Use of the adverb 本來běnlái in the first clause of a sentence indicates a situation that happened in the past, while using the adverb 後來hòulái in the second clause indicates a situation that happened subsequently in the past to mark a change from the original situation (Example 1). Alternative use of the adverb 現在xiànzài in the second clause indicates that the subsequent or resultant situation is (or was) taking place at the time the sentence was spoken, or has become an ongoing practice (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "他本來想學日文，後來發現學華語更有意思。",
+     "pinyin": "Tā běnlái xiǎng xué Rìwén, hòulái fāxiàn xué Huáyǔ gèng yǒuyìsi.",
+     "english": "He originally wanted to learn Japanese, [but] later on discovered that learning Mandarin was more interesting.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "本來",
+       "p": "běnlái",
+       "wordId": "b4-7-1"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "日文",
+       "p": "Rìwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "後來",
+       "p": "hòulái",
+       "wordId": "b4-7-5"
+      },
+      {
+       "h": "發現",
+       "p": "fāxiàn",
+       "wordId": "b3-8-13"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "有意思",
+       "p": "yǒuyìsi",
+       "wordId": "b2-10-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "本來我搭捷運去公司，現在我常騎自行車去。",
+     "pinyin": "Běnlái wǒ dā jiéyùn qù gōngsī, xiànzài wǒ cháng qí zìxíngchē qù.",
+     "english": "At first, I took the MRT to [go to] the office; now I often ride a bicycle [to go there].",
+     "segs": [
+      {
+       "h": "本來",
+       "p": "běnlái",
+       "wordId": "b4-7-1"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張小姐本來常吃消夜，現在怕變胖，不敢吃了。",
+     "pinyin": "Zhāng xiǎojiě běnlái cháng chī xiāoyè, xiànzài pà biàn pàng, bù gǎn chī le.",
+     "english": "Originally, Ms. Zhang often ate midnight snacks, [but] now fears getting fat, [so she] does not dare eat [them].",
+     "segs": [
+      {
+       "h": "張",
+       "p": "zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "本來",
+       "p": "běnlái",
+       "wordId": "b4-7-1"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "消夜",
+       "p": "xiāoyè",
+       "wordId": "b4-5-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "怕",
+       "p": "pà",
+       "wordId": "b3-3-10"
+      },
+      {
+       "h": "變",
+       "p": "biàn",
+       "wordId": "b4-6-15"
+      },
+      {
+       "h": "胖",
+       "p": "pàng",
+       "wordId": "b2-5-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "敢",
+       "p": "gǎn",
+       "wordId": "b4-5-18"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我本來以為博物館很無聊，後來才知道裡面有很多值得參觀的古物。",
+     "pinyin": "Wǒ běnlái yǐwéi bówùguǎn hěn wúliáo, hòulái cái zhīdào lǐmiàn yǒu hěn duō zhídé cānguān de gǔwù.",
+     "english": "At first, I supposed that museums were boring, [but] it was only later on that [I] discovered there are many antiquities inside [them that are] worth visiting.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "本來",
+       "p": "běnlái",
+       "wordId": "b4-7-1"
+      },
+      {
+       "h": "以為",
+       "p": "yǐwéi",
+       "wordId": "b3-4-20"
+      },
+      {
+       "h": "博物館",
+       "p": "bówùguǎn",
+       "wordId": "b4-6-18"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "無聊",
+       "p": "wúliáo",
+       "wordId": "b3-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "後來",
+       "p": "hòulái",
+       "wordId": "b4-7-5"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "值得",
+       "p": "zhídé",
+       "wordId": "b4-6-16"
+      },
+      {
+       "h": "參觀",
+       "p": "cānguān",
+       "wordId": "b4-6-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "古物",
+       "p": "gǔwù",
+       "wordId": "b4-6-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "as long as..., all one has to do is..., whenever...",
+    "zh": "只要……，就……"
+   },
+   "pattern": "只要……，就……",
+   "explanation": [
+    "Use of the conjunction 只要zhǐyào in the first clause of a sentence indicates a necessary condition that, if or when satisfied, precipitates the result marked by 就jiù in the second clause. The subject of the sentence when it appears in the first clause can be placed before the conjunction 只要zhǐyào (Example 1) or after (Example 2), but if the subject appears in the second clause, it must precede 就jiù (Example 3)."
+   ],
+   "examples": [
+    {
+     "hanzi": "只要是週末，他們家就在院子裡烤肉。",
+     "pinyin": "Zhǐyào shì zhōumò, tāmen jiā jiù zài yuànzi lǐ kǎoròu.",
+     "english": "Whenever it is the weekend, their family barbecues in the yard.",
+     "segs": [
+      {
+       "h": "只要",
+       "p": "zhǐyào",
+       "wordId": "b4-7-4"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "院子",
+       "p": "yuànzi",
+       "wordId": "b3-9-11"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "烤肉",
+       "p": "kǎoròu",
+       "wordId": "b3-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你只要有手機跟網路，就不會迷路。",
+     "pinyin": "Nǐ zhǐyào yǒu shǒujī gēn wǎnglù, jiù bú huì mílù.",
+     "english": "As long as you have a cell phone and the Internet, you will not get lost.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "只要",
+       "p": "zhǐyào",
+       "wordId": "b4-7-4"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "手機",
+       "p": "shǒujī",
+       "wordId": "b1-7-13"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "迷路",
+       "p": "mílù",
+       "wordId": "b4-1-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "只要你有悠遊卡，就能租自行車。",
+     "pinyin": "Zhǐyào nǐ yǒu yōuyóukǎ, jiù néng zū zìxíngchē.",
+     "english": "As long as you have an Easy Card, you can rent a bicycle.",
+     "segs": [
+      {
+       "h": "只要",
+       "p": "zhǐyào",
+       "wordId": "b4-7-4"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "悠遊卡",
+       "p": "yōuyóukǎ",
+       "wordId": "b4-4-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "只要大家沒做錯事，老闆就不會罵人。",
+     "pinyin": "Zhǐyào dàjiā méi zuòcuò shì, lǎobǎn jiù bú huì màrén.",
+     "english": "As long as everyone has done nothing wrong, the boss will not scold [anyone].",
+     "segs": [
+      {
+       "h": "只要",
+       "p": "zhǐyào",
+       "wordId": "b4-7-4"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "做錯",
+       "p": "zuòcuò"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "罵人",
+       "p": "màrén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "in terms of [noun phrase], when it comes to [noun phrase]",
+    "zh": "( 在) NP 上"
+   },
+   "pattern": "( 在) NP 上",
+   "explanation": [
+    "The pattern ( 在zài) [noun phrase] 上shàng is used in the first clause of a sentence to express a noun phrase that limits the scope of applicability of the assertion made in the second clause of the sentence. As such, the key noun in the noun phrase is almost always an abstract, human behavior-based concept, such as 生活shēnghuó, 習慣xíguàn, 文化wénhuà, 社會shèhuì or 世界shìjiè. This process of abstract, logical delimitation is most easily rendered in English by “when it comes to [NP]...” or “in terms of [NP]” (Example 1). Note that the 在zài can be omitted in simple noun phrases; and, occasionally, the abstract delimited scope signaled by this pattern becomes indistinguishable from the more prosaic delimitation of space or time presented in earlier lessons (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "我們公司的同事在個性上不一樣，但是都很友善。",
+     "pinyin": "Wǒmen gōngsī de tóngshì zài gèxìng shàng bù yíyàng, dànshì dōu hěn yǒushàn.",
+     "english": "Co-workers in our company differ in terms of personality, but all are very friendly.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "個性",
+       "p": "gèxìng",
+       "wordId": "b3-6-14"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "友善",
+       "p": "yǒushàn",
+       "wordId": "b3-10-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "只要你在這裡住一年，生活上就都沒問題了。",
+     "pinyin": "Zhǐyào nǐ zài zhèlǐ zhù yì nián, shēnghuó shàng jiù dōu méi wèntí le.",
+     "english": "As long as you live here for a year, you will have no problems [in terms of] living [here].",
+     "segs": [
+      {
+       "h": "只要",
+       "p": "zhǐyào",
+       "wordId": "b4-7-4"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "亞洲人跟歐洲人在吃飯的習慣上不同。",
+     "pinyin": "Yàzhōu rén gēn Ōuzhōu rén zài chīfàn de xíguàn shàng bùtóng.",
+     "english": "Asians and Europeans differ in [terms of] eating habits.",
+     "segs": [
+      {
+       "h": "亞洲",
+       "p": "yàzhōu",
+       "wordId": "b2-10-9"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "吃飯",
+       "p": "chīfàn",
+       "wordId": "b1-9-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "習慣",
+       "p": "xíguàn",
+       "wordId": "b3-5-13"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這些衣服在品質上沒問題，但是價錢上老闆不太滿意。",
+     "pinyin": "Zhè xiē yīfú zài pǐnzhí shàng méi wèntí, dànshì jiàqián shàng lǎobǎn bú tài mǎnyì.",
+     "english": "When it comes to quality, these clothes are no problem, but the boss is not very satisfied in terms of the price.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "些",
+       "p": "xiē"
+      },
+      {
+       "h": "衣服",
+       "p": "yīfú",
+       "wordId": "b2-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "品質",
+       "p": "pǐnzhí",
+       "wordId": "b3-5-17"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "價錢",
+       "p": "jiàqián",
+       "wordId": "b3-8-10"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "滿意",
+       "p": "mǎnyì",
+       "wordId": "b3-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-7-text.mp3",
+    "duration": 191.51,
+    "bytes": 766525
+   }
+  }
+ }
+}

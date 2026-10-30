@@ -1,0 +1,976 @@
+{
+ "schema": 1,
+ "id": "1-1",
+ "book": 1,
+ "lesson": 1,
+ "title": {
+  "zh": "您好",
+  "pinyin": "Nín Hǎo",
+  "en": "Hello!"
+ },
+ "estMinutes": 10,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Greet others",
+    "Tell others your name and nationality and inquire the same of others"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "您好。",
+     "pinyin": "Nín hǎo.",
+     "english": "Hello.",
+     "segs": [
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 1.46
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "您好。",
+     "pinyin": "Nín hǎo.",
+     "english": "Hello.",
+     "segs": [
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 1.97,
+      "end": 3.35
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "我姓王，請問您貴姓？",
+     "pinyin": "Wǒ xìng Wáng, qǐng wèn nín guì xìng?",
+     "english": "My family name is Wang. May I ask what your family name is?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "貴",
+       "p": "guì"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 3.65,
+      "end": 7.22
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我姓Lee，叫Gloria。您叫什麼名字？",
+     "pinyin": "Wǒ xìng Lee, jiào Gloria. Nín jiào shénme míngzi?",
+     "english": "My family name is Lee, and my given name is Gloria. What is your name?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "Lee",
+       "p": "Lee"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "名字",
+       "p": "míngzi",
+       "wordId": "b1-1-8"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 7.75,
+      "end": 13.56
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "我叫明文。請問您是哪國人？",
+     "pinyin": "Wǒ jiào Míngwén. Qǐng wèn nín shì nǎ guó rén?",
+     "english": "My name is Mingwen. May I ask what country you are from?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ"
+      },
+      {
+       "h": "國",
+       "p": "guó"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 14.03,
+      "end": 19.09
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "我是美國人。您呢？",
+     "pinyin": "Wǒ shì Měiguó rén. Nín ne?",
+     "english": "I am American. And you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "美國人",
+       "p": "Měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 19.8,
+      "end": 23.14
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "我是臺灣人。",
+     "pinyin": "Wǒ shì Táiwān rén.",
+     "english": "I am Taiwanese.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 23.75,
+      "end": 26.27
+     }
+    }
+   ],
+   "setting": "Two people meet for the first time and introduce themselves."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "姓 and 叫: saying your name",
+    "zh": "姓 / 叫"
+   },
+   "pattern": "S + 姓 + family name;  S + 叫 + given name / full name",
+   "explanation": [
+    "**姓** is a verb. It is followed by a family name: 我姓王 means \"My family name is Wang\".",
+    "**叫** is a verb. It is followed by a given name or a full name: 我叫明文 means \"My name is Mingwen\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "我姓王。",
+     "pinyin": "Wǒ xìng Wáng.",
+     "english": "My family name is Wang.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我姓Lee。",
+     "pinyin": "Wǒ xìng Lee.",
+     "english": "My family name is Lee.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "Lee",
+       "p": "Lee"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我姓張。",
+     "pinyin": "Wǒ xìng Zhāng.",
+     "english": "My family name is Zhang.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "張",
+       "p": "Zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我叫明文。",
+     "pinyin": "Wǒ jiào Míngwén.",
+     "english": "My name is Mingwen.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我叫Gloria。",
+     "pinyin": "Wǒ jiào Gloria.",
+     "english": "My name is Gloria.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我叫王明文。",
+     "pinyin": "Wǒ jiào Wáng Míngwén.",
+     "english": "My full name is Wang Mingwen.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "王明文",
+       "p": "WángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我姓Lee，叫Gloria。",
+     "pinyin": "Wǒ xìng Lee, jiào Gloria.",
+     "english": "My family name is Lee and my given name is Gloria.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "Lee",
+       "p": "Lee"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "是: \"to be\"",
+    "zh": "是"
+   },
+   "pattern": "S + 是 + name / nationality",
+   "explanation": [
+    "**是** links two things that are the same. In this lesson it is followed by a name or a nationality."
+   ],
+   "examples": [
+    {
+     "hanzi": "我是明文。",
+     "pinyin": "Wǒ shì Míngwén.",
+     "english": "I am Mingwen.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我是Gloria Lee。",
+     "pinyin": "Wǒ shì Gloria Lee.",
+     "english": "I am Gloria Lee.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": " ",
+       "p": ""
+      },
+      {
+       "h": "Lee",
+       "p": "Lee"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我是臺灣人。",
+     "pinyin": "Wǒ shì Táiwān rén.",
+     "english": "I am Taiwanese.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria Lee是美國人。",
+     "pinyin": "Gloria Lee shì Měiguó rén.",
+     "english": "Gloria Lee is American.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": " ",
+       "p": ""
+      },
+      {
+       "h": "Lee",
+       "p": "Lee"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "美國人",
+       "p": "Měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "什麼: \"what\" in questions",
+    "zh": "什麼"
+   },
+   "pattern": "S + V + 什麼名字 / 什麼",
+   "explanation": [
+    "**什麼** means \"what\". In Chinese the question word stays where the answer would go, so the word order is the same as in a statement.",
+    "In this lesson 什麼名字 asks for a name, and 姓什麼 asks for a family name."
+   ],
+   "examples": [
+    {
+     "hanzi": "請問您叫什麼名字？",
+     "pinyin": "Qǐng wèn nín jiào shénme míngzi?",
+     "english": "May I ask what your name is?",
+     "segs": [
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "名字",
+       "p": "míngzi",
+       "wordId": "b1-1-8"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他叫什麼名字？",
+     "pinyin": "Tā jiào shénme míngzi?",
+     "english": "What is his name?",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-1-20"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "名字",
+       "p": "míngzi",
+       "wordId": "b1-1-8"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文姓什麼？",
+     "pinyin": "Míngwén xìng shénme?",
+     "english": "What is Mingwen's family name?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria姓什麼？",
+     "pinyin": "Gloria xìng shénme?",
+     "english": "What is Gloria's family name?",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文姓王。",
+     "pinyin": "Míngwén xìng Wáng.",
+     "english": "Mingwen's family name is Wang.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria姓Lee。",
+     "pinyin": "Gloria xìng Lee.",
+     "english": "Gloria's family name is Lee.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "Lee",
+       "p": "Lee"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is Mingwen's family name?",
+   "options": [
+    "Wang",
+    "Lee",
+    "Zhang",
+    "Gloria"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is Gloria's family name?",
+   "options": [
+    "Wang",
+    "Lee",
+    "Mingwen",
+    "Zhang"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where is Gloria from?",
+   "options": [
+    "Taiwan",
+    "France",
+    "The United States",
+    "Japan"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where is Mingwen from?",
+   "options": [
+    "The United States",
+    "Taiwan",
+    "Canada",
+    "Korea"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-7"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-1-text.mp3",
+    "duration": 26.59,
+    "bytes": 106813
+   }
+  }
+ }
+}

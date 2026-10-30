@@ -1,0 +1,2254 @@
+{
+ "schema": 1,
+ "id": "2-8",
+ "book": 2,
+ "lesson": 8,
+ "title": {
+  "zh": "高莉亞的一天",
+  "pinyin": "Gāo Lìyǎ de Yì Tiān",
+  "en": "A Typical Day for Gloria"
+ },
+ "estMinutes": 12,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe the daily routine",
+    "Talk about sequences of events",
+    "Talk about habitual activities"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "高莉亞在一家賣手機的公司工作，公司有三十幾個人。",
+     "pinyin": "Gāo Lìyǎ zài yì jiā mài shǒujī de gōngsī gōngzuò, gōngsī yǒu sānshíjǐ ge rén.",
+     "english": "Gloria works for a company that sells cell phones. The company has thirty-some people.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "賣",
+       "p": "mài",
+       "wordId": "b2-8-1"
+      },
+      {
+       "h": "手機",
+       "p": "shǒujī",
+       "wordId": "b1-7-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "三十幾",
+       "p": "sānshíjǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 9.3
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "她有幾個臺灣同事，高莉亞很喜歡跟他們說華語。",
+     "pinyin": "Tā yǒu jǐ ge Táiwān tóngshì, Gāo Lìyǎ hěn xǐhuān gēn tāmen shuō Huáyǔ.",
+     "english": "She has a few Taiwanese coworkers, and Gloria likes to speak Mandarin with them.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 9.8,
+      "end": 18.13
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "高莉亞早上六點半起床，起床以後，先洗澡洗頭髮，然後吃早飯。",
+     "pinyin": "Gāo Lìyǎ zǎoshàng liù diǎn bàn qǐchuáng, qǐchuáng yǐhòu, xiān xǐ zǎo xǐ tóufǎ, ránhòu chī zǎofàn.",
+     "english": "Gloria gets up at six thirty in the morning. After getting up, she first showers and washes her hair, and then eats breakfast.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "早上",
+       "p": "zǎoshàng",
+       "wordId": "b2-8-2"
+      },
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "半",
+       "p": "bàn",
+       "wordId": "b1-9-12"
+      },
+      {
+       "h": "起床",
+       "p": "qǐchuáng",
+       "wordId": "b2-8-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "起床",
+       "p": "qǐchuáng",
+       "wordId": "b2-8-3"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "洗澡",
+       "p": "xǐzǎo",
+       "wordId": "b2-8-24"
+      },
+      {
+       "h": "洗頭髮",
+       "p": "xǐtóufǎ",
+       "wordId": "b2-8-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "早飯",
+       "p": "zǎofàn",
+       "wordId": "b2-8-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 19.14,
+      "end": 30.6
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "她平常吃一個蛋，喝一杯果汁。吃了早飯，開車去上班。",
+     "pinyin": "Tā píngcháng chī yí ge dàn, hē yì bēi guǒzhī. Chīle zǎofàn, kāi chē qù shàngbān.",
+     "english": "She usually eats an egg and drinks a glass of juice. After breakfast she drives to work.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "蛋",
+       "p": "dàn",
+       "wordId": "b2-8-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "果汁",
+       "p": "guǒzhī",
+       "wordId": "b2-8-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "吃了",
+       "p": "chīle"
+      },
+      {
+       "h": "早飯",
+       "p": "zǎofàn",
+       "wordId": "b2-8-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 31.36,
+      "end": 41.64
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "中午休息的時候，她常常在公司一樓的餐廳吃漢堡喝可樂，",
+     "pinyin": "Zhōngwǔ xiūxí de shíhòu, tā chángcháng zài gōngsī yī lóu de cāntīng chī hànbǎo hē kělè,",
+     "english": "At lunch break she often eats a hamburger and drinks cola at the restaurant on the first floor of the company building,",
+     "segs": [
+      {
+       "h": "中午",
+       "p": "zhōngwǔ"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "一樓",
+       "p": "yīlóu",
+       "wordId": "b2-8-26"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "漢堡",
+       "p": "hànbǎo",
+       "wordId": "b2-8-13"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "可樂",
+       "p": "kělè",
+       "wordId": "b2-8-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 43.03,
+      "end": 52.6
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "有時候還吃一個冰淇淋。五點下班，五點半離開辦公室。",
+     "pinyin": "yǒushíhòu hái chī yí ge bīngqílín. Wǔ diǎn xiàbān, wǔ diǎn bàn líkāi bàngōngshì.",
+     "english": "and sometimes she also has an ice cream. She gets off work at five and leaves the office at five thirty.",
+     "segs": [
+      {
+       "h": "有時候",
+       "p": "yǒushíhòu",
+       "wordId": "b2-8-27"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "冰淇淋",
+       "p": "bīngqílín",
+       "wordId": "b2-8-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "下班",
+       "p": "xiàbān",
+       "wordId": "b2-8-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "半",
+       "p": "bàn",
+       "wordId": "b1-9-12"
+      },
+      {
+       "h": "離開",
+       "p": "líkāi",
+       "wordId": "b2-8-17"
+      },
+      {
+       "h": "辦公室",
+       "p": "bàngōngshì",
+       "wordId": "b1-7-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 53.38,
+      "end": 63.57
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "到了家以後，高莉亞先帶狗出去散步，差不多走二十幾分鐘，然後回家做晚飯。",
+     "pinyin": "Dàole jiā yǐhòu, Gāo Lìyǎ xiān dài gǒu chūqù sàn bù, chābùduō zǒu èrshíjǐ fēnzhōng, ránhòu huí jiā zuò wǎnfàn.",
+     "english": "After getting home, Gloria first takes the dog out for a walk, about twenty-some minutes, and then goes home to make dinner.",
+     "segs": [
+      {
+       "h": "到了",
+       "p": "dàole"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "狗",
+       "p": "gǒu",
+       "wordId": "b2-8-19"
+      },
+      {
+       "h": "出去",
+       "p": "chūqù"
+      },
+      {
+       "h": "散步",
+       "p": "sànbù",
+       "wordId": "b2-7-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "差不多",
+       "p": "chābùduō",
+       "wordId": "b1-10-16"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "二十幾",
+       "p": "èrshíjǐ"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 64.89,
+      "end": 77.72
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "她先生何希常常跟她一起做飯。吃了晚飯，高莉亞喜歡聽聽音樂、看看書。",
+     "pinyin": "Tā xiānshēng Héxī chángcháng gēn tā yìqǐ zuòfàn. Chīle wǎnfàn, Gāo Lìyǎ xǐhuān tīngtīng yīnyuè, kànkàn shū.",
+     "english": "Her husband Hexi often cooks with her. After dinner, Gloria likes to listen to some music and read a little.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "吃了",
+       "p": "chīle"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "聽聽",
+       "p": "tīngtīng"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "書",
+       "p": "shū"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 78.86,
+      "end": 92.07
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "何希常常在網路看看電影、玩玩電腦遊戲。",
+     "pinyin": "Héxī chángcháng zài wǎnglù kànkàn diànyǐng, wánwán diànnǎo yóuxì.",
+     "english": "Hexi often goes online to watch movies and play computer games.",
+     "segs": [
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "網路",
+       "p": "wǎnglù",
+       "wordId": "b2-2-8"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "電影",
+       "p": "diànyǐng",
+       "wordId": "b2-8-20"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "玩玩",
+       "p": "wánwán"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "遊戲",
+       "p": "yóuxì",
+       "wordId": "b2-8-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 93.02,
+      "end": 99.93
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "這個星期六高莉亞的朋友要來吃晚飯，",
+     "pinyin": "Zhèi ge xīngqíliù Gāo Lìyǎ de péngyǒu yào lái chī wǎnfàn,",
+     "english": "This Saturday Gloria's friends are coming for dinner,",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "星期六",
+       "p": "xīngqíliù",
+       "wordId": "b1-9-8"
+      },
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 100.73,
+      "end": 106.47
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "她得跟何希一起準備晚飯，所以週末他們一定都很忙。",
+     "pinyin": "tā děi gēn Héxī yìqǐ zhǔnbèi wǎnfàn, suǒyǐ zhōumò tāmen yídìng dōu hěn máng.",
+     "english": "so she has to prepare dinner with Hexi, and they will certainly both be very busy this weekend.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 107.21,
+      "end": 116.18
+     }
+    }
+   ],
+   "setting": "A narrator describes a typical day in Gloria's life: work, the evening at home, and a busy weekend ahead."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "先 ..., 然後 ...: first ..., then ...",
+    "zh": "先⋯⋯，然後⋯⋯"
+   },
+   "pattern": "S + 先 + VP 1，然後 + VP 2",
+   "explanation": [
+    "This pattern puts two events in order. **先** goes before the first verb phrase and **然後** before the second: 我平常先買菜，然後去運動 (I usually go grocery shopping first and then go exercise)."
+   ],
+   "examples": [
+    {
+     "hanzi": "我先帶狗去散步，然後回家做晚飯。",
+     "pinyin": "Wǒ xiān dài gǒu qù sàn bù, ránhòu huí jiā zuò wǎnfàn.",
+     "english": "I take the dog for a walk first, and then go home to make dinner.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "狗",
+       "p": "gǒu",
+       "wordId": "b2-8-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "散步",
+       "p": "sànbù",
+       "wordId": "b2-7-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我想先去銀行，然後去學校。",
+     "pinyin": "Wǒ xiǎng xiān qù yínháng, ránhòu qù xuéxiào.",
+     "english": "I want to go to the bank first and then to school.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "銀行",
+       "p": "yínháng",
+       "wordId": "b1-3-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "麗莎想先去跑步，然後給她媽媽打電話。",
+     "pinyin": "Lìshā xiǎng xiān qù pǎo bù, ránhòu gěi tā māma dǎ diànhuà.",
+     "english": "Lisa wants to go for a run first and then call her mother.",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我昨天先去朋友家，然後去買菜。",
+     "pinyin": "Wǒ zuótiān xiān qù péngyǒu jiā, ránhòu qù mǎi cài.",
+     "english": "Yesterday I went to a friend's home first and then went grocery shopping.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "買菜",
+       "p": "mǎicài",
+       "wordId": "b2-6-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "了: a completed action",
+    "zh": "了"
+   },
+   "pattern": "S + V + O + 了;  S + V + 了 + number + measure word + O",
+   "explanation": [
+    "Sentence-final **了** says that an action has been completed or has already happened: 我昨天買書了.",
+    "When the object has a number or quantity, 了 moves to right after the verb: 我喝了一杯咖啡.",
+    "In a sequence of two actions, the first can be V + 了 + O and the second follows: 我看了朋友（以後），要去游泳. The words 就 (before the second verb phrase) and 以後 (after the first) are often added and may also be left out."
+   ],
+   "examples": [
+    {
+     "hanzi": "我昨天買書了。",
+     "pinyin": "Wǒ zuótiān mǎi shū le.",
+     "english": "I bought books yesterday.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "書",
+       "p": "shū"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞回家了。",
+     "pinyin": "Gāo Lìyǎ huí jiā le.",
+     "english": "Gloria went home.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王老師吃中飯了。",
+     "pinyin": "Wáng lǎoshī chī zhōngfàn le.",
+     "english": "Teacher Wang had his lunch.",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "中飯",
+       "p": "zhōngfàn"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他去哪裡了？",
+     "pinyin": "Tā qù nǎlǐ le?",
+     "english": "Where did he go?",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他去學校了。",
+     "pinyin": "Tā qù xuéxiào le.",
+     "english": "He went to school.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我今天早上喝了一杯咖啡。",
+     "pinyin": "Wǒ jīntiān zǎoshàng hēle yì bēi kāfēi.",
+     "english": "I drank a cup of coffee this morning.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "早上",
+       "p": "zǎoshàng",
+       "wordId": "b2-8-2"
+      },
+      {
+       "h": "喝了",
+       "p": "hēle"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他吃了三個蘋果。",
+     "pinyin": "Tā chīle sān ge píngguǒ.",
+     "english": "He ate three apples.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "吃了",
+       "p": "chīle"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "蘋果",
+       "p": "píngguǒ",
+       "wordId": "b2-6-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我昨天看了一個電影。",
+     "pinyin": "Wǒ zuótiān kànle yí ge diànyǐng.",
+     "english": "I watched a movie yesterday.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "看了",
+       "p": "kànle"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "電影",
+       "p": "diànyǐng",
+       "wordId": "b2-8-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你昨天買了幾雙鞋？",
+     "pinyin": "Nǐ zuótiān mǎile jǐ shuāng xié?",
+     "english": "How many pairs of shoes did you buy yesterday?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "買了",
+       "p": "mǎile"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "鞋",
+       "p": "xié"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我買了兩雙。",
+     "pinyin": "Wǒ mǎile liǎng shuāng.",
+     "english": "I bought two pairs.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "買了",
+       "p": "mǎile"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我看了朋友（以後），要去游泳。",
+     "pinyin": "Wǒ kànle péngyǒu (yǐhòu), yào qù yóu yǒng.",
+     "english": "After I visit my friend, I'm going swimming.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "看了",
+       "p": "kànle"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "游泳",
+       "p": "yóuyǒng",
+       "wordId": "b2-6-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他今天下了班，（就）去朋友家喝啤酒。",
+     "pinyin": "Tā jīntiān xiàle bān, (jiù) qù péngyǒu jiā hē píjiǔ.",
+     "english": "After work today he will go to his friend's home for a beer.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "下了",
+       "p": "xiàle"
+      },
+      {
+       "h": "班",
+       "p": "bān"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "啤酒",
+       "p": "píjiǔ",
+       "wordId": "b2-3-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王太太每天早上吃了早飯去散步。",
+     "pinyin": "Wáng tàitai měitiān zǎoshàng chīle zǎofàn qù sànbù.",
+     "english": "Mrs. Wang goes for a walk after breakfast every morning.",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "早上",
+       "p": "zǎoshàng",
+       "wordId": "b2-8-2"
+      },
+      {
+       "h": "吃了",
+       "p": "chīle"
+      },
+      {
+       "h": "早飯",
+       "p": "zǎofàn",
+       "wordId": "b2-8-8"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "散步",
+       "p": "sànbù",
+       "wordId": "b2-7-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文明天下了課去打網球。",
+     "pinyin": "Jiāwén míngtiān xiàle kè qù dǎ wǎngqiú.",
+     "english": "Jiawen will go play tennis after class tomorrow.",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "下了",
+       "p": "xiàle"
+      },
+      {
+       "h": "課",
+       "p": "kè"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "了 marks a completed action, not simply the past: it can also be used with future events, as in 家文明天下了課去打網球 (Jiawen will play tennis after class tomorrow)."
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Doubling a verb: V(一)V"
+   },
+   "pattern": "V + V (+ O);  V + 一 + V (+ O)",
+   "explanation": [
+    "Repeating a verb makes the action casual, brief and easy: 聽聽音樂 is \"listen to a bit of music\". It also softens a request or command.",
+    "A one-syllable verb is simply doubled (看看, 聽聽). With a verb-object word, the first part is doubled: 散散步, 聊聊天."
+   ],
+   "examples": [
+    {
+     "hanzi": "高莉亞晚上常常聽聽音樂、看看書。",
+     "pinyin": "Gāo Lìyǎ wǎnshàng chángcháng tīngtīng yīnyuè, kànkàn shū.",
+     "english": "In the evenings Gloria often listens to some music and reads a bit.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "聽聽",
+       "p": "tīngtīng"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "書",
+       "p": "shū"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "何希常常上網，看看電影、玩玩電腦遊戲。",
+     "pinyin": "Héxī chángcháng shàngwǎng, kànkàn diànyǐng, wánwán diànnǎo yóuxì.",
+     "english": "Hexi often goes online to watch some movies and play some computer games.",
+     "segs": [
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "上網",
+       "p": "shàngwǎng",
+       "wordId": "b2-2-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "電影",
+       "p": "diànyǐng",
+       "wordId": "b2-8-20"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "玩玩",
+       "p": "wánwán"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "遊戲",
+       "p": "yóuxì",
+       "wordId": "b2-8-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "週末，我喜歡跟朋友散散步、聊聊天。",
+     "pinyin": "Zhōumò, wǒ xǐhuān gēn péngyǒu sànsàn bù, liáoliáo tiān.",
+     "english": "On weekends I like to take a walk and chat with friends.",
+     "segs": [
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "散散",
+       "p": "sànsàn"
+      },
+      {
+       "h": "步",
+       "p": "bù"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "聊聊",
+       "p": "liáoliáo"
+      },
+      {
+       "h": "天",
+       "p": "tiān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "小美想看看我的新外套。",
+     "pinyin": "Xiǎoměi xiǎng kànkàn wǒ de xīn wàitào.",
+     "english": "Xiaomei wants to take a look at my new coat.",
+     "segs": [
+      {
+       "h": "小美",
+       "p": "xiǎoměi"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "新",
+       "p": "xīn",
+       "wordId": "b2-7-3"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What kind of company does Gloria work for?",
+   "options": [
+    "A restaurant",
+    "A company that sells cell phones",
+    "A school",
+    "A hospital"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-1"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria usually eat for breakfast?",
+   "options": [
+    "Noodles and tea",
+    "An egg and a glass of juice",
+    "A hamburger and cola",
+    "Rice and soup"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria do first when she gets home?",
+   "options": [
+    "Makes dinner",
+    "Reads a book",
+    "Takes the dog for a walk",
+    "Watches a movie"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Hexi often do after dinner?",
+   "options": [
+    "Watches movies and plays computer games online",
+    "Goes running",
+    "Reads and listens to music",
+    "Walks the dog"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why will Gloria and Hexi be busy this weekend?",
+   "options": [
+    "They are moving house",
+    "Their friends are coming for dinner",
+    "They are going on a trip",
+    "They both have to work"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-10"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-8-text.mp3",
+    "duration": 116.5,
+    "bytes": 466508
+   }
+  }
+ }
+}

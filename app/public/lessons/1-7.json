@@ -1,0 +1,1401 @@
+{
+ "schema": 1,
+ "id": "1-7",
+ "book": 1,
+ "lesson": 7,
+ "title": {
+  "zh": "請問您是哪位？",
+  "pinyin": "Qǐngwèn Nín Shì Něi Wèi?",
+  "en": "May I Ask Who This Is?"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Converse on the phone formally",
+    "Identify yourself and your intention",
+    "Ask cell phone numbers",
+    "Leave a message"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "李小姐",
+      "pinyin": "Lǐ xiǎojiě",
+      "en": "Ms. Li"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "喂，台一銀行，您好！",
+     "pinyin": "Wéi, Táiyī Yínháng, nín hǎo!",
+     "english": "Hello, this is Taiyi Bank.",
+     "segs": [
+      {
+       "h": "喂",
+       "p": "wéi",
+       "wordId": "b1-7-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "台一銀行",
+       "p": "TáiyīYínháng",
+       "wordId": "b1-7-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 3.77
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "喂，您好！請問林美美小姐在嗎？",
+     "pinyin": "Wéi, nín hǎo! Qǐng wèn Lín Měiměi xiǎojiě zài ma?",
+     "english": "Hello! May I ask if Ms. Lin Meimei is in?",
+     "segs": [
+      {
+       "h": "喂",
+       "p": "wéi",
+       "wordId": "b1-7-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "林美美",
+       "p": "LínMěiměi",
+       "wordId": "b1-7-32"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 4.31,
+      "end": 10.72
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "林小姐現在不在辦公室，請問您是哪位？",
+     "pinyin": "Lín xiǎojiě xiànzài bú zài bàngōngshì, qǐng wèn nín shì něi wèi?",
+     "english": "Ms. Lin is not in the office right now. May I ask who is calling?",
+     "segs": [
+      {
+       "h": "林",
+       "p": "Lín",
+       "wordId": "b1-7-4"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "辦公室",
+       "p": "bàngōngshì",
+       "wordId": "b1-7-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "哪",
+       "p": "něi",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "位",
+       "p": "wèi",
+       "wordId": "b1-7-2"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 11.38,
+      "end": 17.0
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我是北電公司的Gloria。請問林小姐什麼時候回來？",
+     "pinyin": "Wǒ shì Běidiàn Gōngsī de Gloria. Qǐng wèn Lín xiǎojiě shénme shíhòu huílái?",
+     "english": "I am Gloria from Beidian Company. May I ask when Ms. Lin will be back?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "北電公司",
+       "p": "BěidiànGōngsī",
+       "wordId": "b1-7-33"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "林",
+       "p": "Lín",
+       "wordId": "b1-7-4"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 17.81,
+      "end": 26.21
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "Gloria，林小姐下午回來。",
+     "pinyin": "Gloria, Lín xiǎojiě xiàwǔ huílái.",
+     "english": "Gloria, Ms. Lin will be back in the afternoon.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "林",
+       "p": "Lín",
+       "wordId": "b1-7-4"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 26.87,
+      "end": 30.79
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "麻煩您，請她回來以後給我打電話。",
+     "pinyin": "Máfán nín, qǐng tā huílái yǐhòu gěi wǒ dǎ diànhuà.",
+     "english": "Sorry to trouble you. Please ask her to call me when she is back.",
+     "segs": [
+      {
+       "h": "麻煩",
+       "p": "máfán",
+       "wordId": "b1-7-9"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請",
+       "p": "qǐng"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 31.98,
+      "end": 37.59
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "請問您的手機是幾號？",
+     "pinyin": "Qǐng wèn nín de shǒujī shì jǐ hào?",
+     "english": "May I ask what your mobile phone number is?",
+     "segs": [
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "手機",
+       "p": "shǒujī",
+       "wordId": "b1-7-13"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "幾號",
+       "p": "jǐhào",
+       "wordId": "b1-7-28"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 38.62,
+      "end": 41.52
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "我的手機號碼是（五一七）三六零四二五九。",
+     "pinyin": "Wǒ de shǒujī hàomǎ shì (wǔ yī qī) sān liù líng sì èr wǔ jiǔ.",
+     "english": "My mobile phone number is (517) 360-4259.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "手機",
+       "p": "shǒujī",
+       "wordId": "b1-7-13"
+      },
+      {
+       "h": "號碼",
+       "p": "hàomǎ",
+       "wordId": "b1-7-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "七",
+       "p": "qī",
+       "wordId": "b1-7-23"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "零",
+       "p": "líng",
+       "wordId": "b1-7-17"
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "二",
+       "p": "èr",
+       "wordId": "b1-7-18"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "九",
+       "p": "jiǔ",
+       "wordId": "b1-7-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 42.53,
+      "end": 51.58
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "好的，Gloria。",
+     "pinyin": "Hǎode, Gloria.",
+     "english": "All right, Gloria.",
+     "segs": [
+      {
+       "h": "好的",
+       "p": "hǎode",
+       "wordId": "b1-7-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 52.2,
+      "end": 53.84
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "謝謝您！",
+     "pinyin": "Xièxie nín!",
+     "english": "Thank you!",
+     "segs": [
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.92,
+      "end": 56.41
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "不客氣，再見。",
+     "pinyin": "Bú kèqì, zàijiàn.",
+     "english": "You are welcome. Goodbye.",
+     "segs": [
+      {
+       "h": "不客氣",
+       "p": "búkèqì",
+       "wordId": "b1-7-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再見",
+       "p": "zàijiàn",
+       "wordId": "b1-7-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 56.8,
+      "end": 58.96
+     }
+    }
+   ],
+   "setting": "Gloria phones Taiyi Bank to reach Ms. Lin. Ms. Li, a staff member of the bank, answers."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Numbers 0-100",
+    "zh": "數字"
+   },
+   "pattern": "零 一 二 三 四 五 六 七 八 九 十;  十一, 十二 ... 二十, 二十一 ... 九十九, 一百",
+   "explanation": [
+    "The numbers 1-10 are 一 二 三 四 五 六 七 八 九 十. Zero is **零**. For 11-19 say 十 plus the digit (十一); for 20-99 say the tens digit, 十, and the last digit (二十五); 100 is 一百.",
+    "To count things with a measure word, \"two\" is **兩**, not 二: 兩個學生 \"two students\". When you just count (一, 二, 三) or say a number, use 二."
+   ],
+   "examples": [
+    {
+     "hanzi": "十一",
+     "pinyin": "shíyī",
+     "english": "eleven (11)",
+     "segs": [
+      {
+       "h": "十一",
+       "p": "shíyī"
+      }
+     ]
+    },
+    {
+     "hanzi": "二十",
+     "pinyin": "èrshí",
+     "english": "twenty (20)",
+     "segs": [
+      {
+       "h": "二十",
+       "p": "èrshí"
+      }
+     ]
+    },
+    {
+     "hanzi": "二十五",
+     "pinyin": "èrshíwǔ",
+     "english": "twenty-five (25)",
+     "segs": [
+      {
+       "h": "二十五",
+       "p": "èrshíwǔ"
+      }
+     ]
+    },
+    {
+     "hanzi": "九十九",
+     "pinyin": "jiǔshíjiǔ",
+     "english": "ninety-nine (99)",
+     "segs": [
+      {
+       "h": "九十九",
+       "p": "jiǔshíjiǔ"
+      }
+     ]
+    },
+    {
+     "hanzi": "一百",
+     "pinyin": "yìbǎi",
+     "english": "one hundred (100)",
+     "segs": [
+      {
+       "h": "一百",
+       "p": "yìbǎi"
+      }
+     ]
+    },
+    {
+     "hanzi": "兩個學生",
+     "pinyin": "liǎng ge xuéshēng",
+     "english": "two students",
+     "segs": [
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "給 ... 打電話: \"call someone\"",
+    "zh": "給 ... 打電話"
+   },
+   "pattern": "S + 給 + person + 打電話",
+   "explanation": [
+    "**給** means \"to\" or \"for\" here. The person you call comes after it and before the verb phrase: 我給朋友打電話 \"I call a friend\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "林美美給誰打電話？",
+     "pinyin": "Lín Měiměi gěi shéi dǎ diànhuà?",
+     "english": "Who did Lin Meimei call?",
+     "segs": [
+      {
+       "h": "林美美",
+       "p": "línMěiměi",
+       "wordId": "b1-7-32"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "林美美給她父母打電話。",
+     "pinyin": "Lín Měiměi gěi tā fùmǔ dǎ diànhuà.",
+     "english": "Lin Meimei called her parents.",
+     "segs": [
+      {
+       "h": "林美美",
+       "p": "línMěiměi",
+       "wordId": "b1-7-32"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "誰給你打電話？",
+     "pinyin": "Shéi gěi nǐ dǎ diànhuà?",
+     "english": "Who called you?",
+     "segs": [
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李小姐給我打電話。",
+     "pinyin": "Lǐ xiǎojiě gěi wǒ dǎ diànhuà.",
+     "english": "Ms. Li called me.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文上午給誰打電話？",
+     "pinyin": "Jiāwén shàngwǔ gěi shéi dǎ diànhuà?",
+     "english": "Who did Jiawen call this morning?",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文上午給Gloria打電話。",
+     "pinyin": "Jiāwén shàngwǔ gěi Gloria dǎ diànhuà.",
+     "english": "Jiawen called Gloria this morning.",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張太太今天給誰打電話？",
+     "pinyin": "Zhāng tàitai jīntiān gěi shéi dǎ diànhuà?",
+     "english": "Who did Mrs. Zhang call today?",
+     "segs": [
+      {
+       "h": "張",
+       "p": "zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-4-15"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張太太今天給她女兒打電話。",
+     "pinyin": "Zhāng tàitai jīntiān gěi tā nǚ’ér dǎ diànhuà.",
+     "english": "Mrs. Zhang called her daughter today.",
+     "segs": [
+      {
+       "h": "張",
+       "p": "zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-4-15"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "女兒",
+       "p": "nǚ’ér",
+       "wordId": "b1-3-14"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "以後: \"after\"",
+    "zh": "以後"
+   },
+   "pattern": "event 1 + 以後, event 2",
+   "explanation": [
+    "**以後** goes at the end of the first event and means \"after that\": 聽音樂以後 \"after listening to music\". The second event follows."
+   ],
+   "examples": [
+    {
+     "hanzi": "聽音樂以後，明文和家文想去跳舞。",
+     "pinyin": "Tīng yīnyuè yǐhòu, Míngwén hàn Jiāwén xiǎng qù tiào wǔ.",
+     "english": "After listening to music, Mingwen and Jiawen want to go dancing.",
+     "segs": [
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他平常跑步以後，常常去朋友家。",
+     "pinyin": "Tā píngcháng pǎo bù yǐhòu, chángcháng qù péngyǒu jiā.",
+     "english": "After running, he often goes to a friend's house.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-6-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李太太打網球以後，想看電視。",
+     "pinyin": "Lǐ tàitai dǎ wǎngqiú yǐhòu, xiǎng kàn diànshì.",
+     "english": "After playing tennis, Mrs. Li wants to watch TV.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b1-6-11"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b1-6-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她父母晚上看電視以後，常常去跑步。",
+     "pinyin": "Tā fùmǔ wǎnshàng kàn diànshì yǐhòu, chángcháng qù pǎo bù.",
+     "english": "After watching TV in the evening, her parents often go for a run.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b1-6-11"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b1-6-12"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does Ms. Li work?",
+   "options": [
+    "At Beidian Company",
+    "At Taiyi Bank",
+    "At a school",
+    "At a restaurant"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-1"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Is Ms. Lin in the office?",
+   "options": [
+    "Yes",
+    "No, she is not in right now",
+    "She is on the phone",
+    "She is at home"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "When will Ms. Lin be back?",
+   "options": [
+    "In the morning",
+    "In the afternoon",
+    "In the evening",
+    "Tomorrow"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-5"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does Gloria work?",
+   "options": [
+    "At Taiyi Bank",
+    "At Beidian Company",
+    "At a school",
+    "At a restaurant"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria ask Ms. Li to do?",
+   "options": [
+    "Ask Ms. Lin to call her back",
+    "Send her an email",
+    "Give her a new number",
+    "Come to her office"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-6"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-7-text.mp3",
+    "duration": 59.28,
+    "bytes": 237565
+   }
+  }
+ }
+}

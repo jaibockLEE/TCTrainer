@@ -1,0 +1,3005 @@
+{
+ "schema": 1,
+ "id": "4-2",
+ "book": 4,
+ "lesson": 2,
+ "title": {
+  "zh": "歡迎你來臺灣",
+  "pinyin": "Huānyíng Nǐ Lái Táiwān",
+  "en": "Welcome to Taiwan"
+ },
+ "estMinutes": 14,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Talk about how an air flight went.",
+    "Describe locations and facilities at an airport.",
+    "Grasp the traffic situation near an airport.",
+    "Express gratitude and concern."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王家文",
+      "pinyin": "Wáng Jiāwén",
+      "en": "Wang Jiawen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "高莉亞，妳好。歡迎妳來臺灣！",
+     "pinyin": "Gāo Lìyǎ, nǐ hǎo. Huānyíng nǐ lái Táiwān!",
+     "english": "Gloria, hello. Welcome to Taiwan!",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 5.26
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "家文，謝謝你來機場接我。讓你等這麼久，真不好意思。",
+     "pinyin": "Jiāwén, xièxie nǐ lái jīchǎng jiē wǒ. Ràng nǐ děng zhème jiǔ, zhēn bùhǎo yìsi.",
+     "english": "Jiawen, thank you for coming to the airport to pick me up. I'm really sorry to have kept you waiting so long.",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "機場",
+       "p": "jīchǎng",
+       "wordId": "b4-1-8"
+      },
+      {
+       "h": "接",
+       "p": "jiē",
+       "wordId": "b4-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "久",
+       "p": "jiǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "不好意思",
+       "p": "bùhǎoyìsi",
+       "wordId": "b4-2-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 6.19,
+      "end": 15.1
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "沒關係。妳所有的行李都在這裡吧，推車看起來有點重，我推吧！",
+     "pinyin": "Méiguānxì. Nǐ suǒyǒu de xínglǐ dōu zài zhèlǐ ba, tuīchē kàn qǐlái yǒu diǎn zhòng, wǒ tuī ba!",
+     "english": "No problem. All your luggage is here, right? The cart looks a bit heavy; let me push it!",
+     "segs": [
+      {
+       "h": "沒關係",
+       "p": "méiguānxì",
+       "wordId": "b4-1-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "所有的",
+       "p": "suǒyǒude",
+       "wordId": "b4-2-27"
+      },
+      {
+       "h": "行李",
+       "p": "xínglǐ",
+       "wordId": "b4-2-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "推車",
+       "p": "tuīchē",
+       "wordId": "b4-2-3"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "重",
+       "p": "zhòng",
+       "wordId": "b4-2-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "推",
+       "p": "tuī",
+       "wordId": "b4-2-5"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 16.03,
+      "end": 25.63
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "謝謝，麻煩你了。坐了十幾個小時的飛機，還有時差，我累得不得了。",
+     "pinyin": "Xièxie, máfán nǐ le. Zuòle shíjǐ ge xiǎoshí de fēijī, hái yǒu shíchā, wǒ lèi de bùdéliǎo.",
+     "english": "Thanks, sorry for the trouble. After more than ten hours on the plane, plus the time difference, I'm exhausted.",
+     "segs": [
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "麻煩",
+       "p": "máfán",
+       "wordId": "b3-5-5"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "坐了",
+       "p": "zuòle"
+      },
+      {
+       "h": "十幾",
+       "p": "shíjǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飛機",
+       "p": "fēijī",
+       "wordId": "b3-2-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "時差",
+       "p": "shíchā",
+       "wordId": "b4-2-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "不得了",
+       "p": "bùdéliǎo",
+       "wordId": "b4-2-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 26.68,
+      "end": 37.76
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "妳餓不餓？要不要先吃點東西再去臺北？",
+     "pinyin": "Nǐ è bú è? Yào bú yào xiān chī diǎn dōngxi zài qù Táiběi?",
+     "english": "Are you hungry? Do you want to eat something first before heading to Taipei?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "餓",
+       "p": "è",
+       "wordId": "b4-2-7"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "餓",
+       "p": "è",
+       "wordId": "b4-2-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 38.68,
+      "end": 44.82
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "我在飛機上吃得很飽，現在一點都不餓，只是有點渴，我想買瓶水。",
+     "pinyin": "Wǒ zài fēijī shàng chī de hěn bǎo, xiànzài yìdiǎn dōu bú è, zhǐshì yǒu diǎn kě, wǒ xiǎng mǎi píng shuǐ.",
+     "english": "I ate plenty on the plane and I'm not at all hungry now, just a little thirsty; I'd like to buy a bottle of water.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "飛機",
+       "p": "fēijī",
+       "wordId": "b3-2-22"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "飽",
+       "p": "bǎo",
+       "wordId": "b4-2-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "餓",
+       "p": "è",
+       "wordId": "b4-2-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "只是",
+       "p": "zhǐshì"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "渴",
+       "p": "kě",
+       "wordId": "b4-2-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "瓶",
+       "p": "píng",
+       "wordId": "b2-3-18"
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 45.89,
+      "end": 56.53
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "不過我沒有臺幣，得先在機場換一點錢。",
+     "pinyin": "Búguò wǒ méiyǒu táibì, děi xiān zài jīchǎng huàn yìdiǎn qián.",
+     "english": "But I don't have any Taiwan dollars, so I need to change some money at the airport first.",
+     "segs": [
+      {
+       "h": "不過",
+       "p": "búguò",
+       "wordId": "b3-6-3"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "臺幣",
+       "p": "táibì",
+       "wordId": "b4-2-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "機場",
+       "p": "jīchǎng",
+       "wordId": "b4-1-8"
+      },
+      {
+       "h": "換",
+       "p": "huàn",
+       "wordId": "b3-1-14"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 57.27,
+      "end": 64.15
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "機場換錢很方便，從這裡往前走，然後右轉就看到銀行了。",
+     "pinyin": "Jīchǎng huàn qián hěn fāngbiàn, cóng zhèlǐ wǎng qián zǒu, ránhòu yòu zhuǎn, jiù kàndào yínháng le.",
+     "english": "Changing money at the airport is easy. Walk straight ahead from here, then turn right and you'll see the bank.",
+     "segs": [
+      {
+       "h": "機場",
+       "p": "jīchǎng",
+       "wordId": "b4-1-8"
+      },
+      {
+       "h": "換錢",
+       "p": "huànqián",
+       "wordId": "b4-2-29"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "前",
+       "p": "qián"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "右轉",
+       "p": "yòuzhuǎn",
+       "wordId": "b4-2-30"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "銀行",
+       "p": "yínháng",
+       "wordId": "b1-3-8"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 65.3,
+      "end": 73.89
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "N",
+     "hanzi": "（王家文帶高莉亞去換好了錢）",
+     "pinyin": "(Wáng Jiāwén dài Gāo Lìyǎ qù huàn hǎo le qián)",
+     "english": "(Wang Jiawen takes Gloria Gao to change her money.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 75.48,
+      "end": 80.1
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "請妳在這個出口等一下，我去停車場把車開過來。",
+     "pinyin": "Qǐng nǐ zài zhè ge chūkǒu děng yíxià, wǒ qù tíngchēchǎng bǎ chē kāi guòlái.",
+     "english": "Please wait here at this exit for a moment. I'll go to the parking lot and bring the car over.",
+     "segs": [
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "出口",
+       "p": "chūkǒu",
+       "wordId": "b4-2-13"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "停車場",
+       "p": "tíngchēchǎng",
+       "wordId": "b4-2-14"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "開過來",
+       "p": "kāiguòlái",
+       "wordId": "b4-2-31"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 81.29,
+      "end": 88.33
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "從桃園機場到臺北遠不遠？",
+     "pinyin": "Cóng Táoyuán jīchǎng dào Táiběi yuǎn bù yuǎn?",
+     "english": "Is it far from Taoyuan Airport to Taipei?",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "桃園",
+       "p": "Táoyuán",
+       "wordId": "b4-2-33"
+      },
+      {
+       "h": "機場",
+       "p": "jīchǎng",
+       "wordId": "b4-1-8"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 89.19,
+      "end": 93.9
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "不遠。桃園也在臺灣的北部，如果不塞車的話，開車一個小時左右就到了。",
+     "pinyin": "Bù yuǎn. Táoyuán yě zài Táiwān de běibù, rúguǒ bù sāichē dehuà, kāichē yí ge xiǎoshí zuǒyòu jiù dào le.",
+     "english": "Not far. Taoyuan is also in northern Taiwan; if there's no traffic jam, it takes about an hour by car.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "桃園",
+       "p": "Táoyuán",
+       "wordId": "b4-2-33"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "北部",
+       "p": "běibù",
+       "wordId": "b4-2-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "塞車",
+       "p": "sāichē",
+       "wordId": "b4-2-16"
+      },
+      {
+       "h": "的話",
+       "p": "dehuà"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "左右",
+       "p": "zuǒyòu",
+       "wordId": "b4-2-17"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 95.03,
+      "end": 105.91
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "除了開車，還可以搭巴士或是機場捷運。",
+     "pinyin": "Chúle kāichē, hái kěyǐ dā bāshì huòshì jīchǎng jiéyùn.",
+     "english": "Besides driving, you can also take a bus or the airport MRT.",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "巴士",
+       "p": "bāshì",
+       "wordId": "b4-2-18"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "機場",
+       "p": "jīchǎng",
+       "wordId": "b4-1-8"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 107.21,
+      "end": 113.07
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "沒想到這麼近，也有這麼多交通工具，真方便！",
+     "pinyin": "Méi xiǎngdào zhème jìn, yě yǒu zhème duō jiāotōng gōngjù, zhēn fāngbiàn!",
+     "english": "I didn't expect it to be this close, and with so many ways to get there, too. How convenient!",
+     "segs": [
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 114.36,
+      "end": 121.62
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "到了臺北以後，我先送妳去旅館，讓妳休息一下。",
+     "pinyin": "Dàole Táiběi yǐhòu, wǒ xiān sòng nǐ qù lǚguǎn, ràng nǐ xiūxí yíxià.",
+     "english": "After we get to Taipei, I'll take you to your hotel first so you can rest a bit.",
+     "segs": [
+      {
+       "h": "到了",
+       "p": "dàole"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 122.83,
+      "end": 129.77
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "謝謝你幫我訂好了旅館，讓我省了很多時間，你真細心。",
+     "pinyin": "Xièxie nǐ bāng wǒ dìnghǎo le lǚguǎn, ràng wǒ shěng le hěn duō shíjiān, nǐ zhēn xìxīn.",
+     "english": "Thank you for booking the hotel for me. You saved me a lot of time. You're so thoughtful.",
+     "segs": [
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "幫",
+       "p": "bāng",
+       "wordId": "b4-2-21"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "訂好",
+       "p": "dìnghǎo"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "省",
+       "p": "shěng",
+       "wordId": "b4-2-23"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "細心",
+       "p": "xìxīn",
+       "wordId": "b4-2-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 131.09,
+      "end": 139.78
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "不客氣。妳是我哥哥的好朋友，而且是第一次來臺灣，一定要好好地接待妳啊！",
+     "pinyin": "Bú kèqì. Nǐ shì wǒ gēge de hǎo péngyǒu, érqiě shì dì-yi cì lái Táiwān, yídìng yào hǎohǎo de jiēdài nǐ a!",
+     "english": "You're welcome. You're my older brother's good friend, and it's your first time in Taiwan, so I must take good care of you!",
+     "segs": [
+      {
+       "h": "不客氣",
+       "p": "búkèqì",
+       "wordId": "b1-7-30"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "第一",
+       "p": "dì-yi"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "接待",
+       "p": "jiēdài",
+       "wordId": "b4-2-25"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 140.95,
+      "end": 152.52
+     }
+    }
+   ],
+   "setting": "Wang Jiawen meets Gloria at the airport when she arrives in Taiwan."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "incredibly Vs, unbelievably Vs",
+    "zh": "Vs + 得 + 不得了"
+   },
+   "pattern": "Vs + 得 + 不得了",
+   "explanation": [
+    "The adverbial suffix 不得了bùdéliǎo occurring after a Vs + 得de expresses a considerable adverbial degree to the verbal statement with the implication of extra emphasis or even slight exaggeration."
+   ],
+   "examples": [
+    {
+     "hanzi": "每年一到五月，麗莎就忙得不得了。",
+     "pinyin": "Měi nián yí dào wǔyuè, Lìshā jiù máng de bùdéliǎo.",
+     "english": "Come May each year, Lisa is super busy.",
+     "segs": [
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "五月",
+       "p": "wǔyuè"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "不得了",
+       "p": "bùdéliǎo",
+       "wordId": "b4-2-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "因為旅行的人多了，所以旅館貴得不得了。",
+     "pinyin": "Yīnwèi lǚxíng de rén duō le, suǒyǐ lǚguǎn guì de bùdéliǎo.",
+     "english": "Because many people are traveling, hotels have become unbelievably expensive.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "旅館",
+       "p": "lǚguǎn",
+       "wordId": "b3-2-14"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "不得了",
+       "p": "bùdéliǎo",
+       "wordId": "b4-2-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "考試的時候，大家都緊張得不得了。",
+     "pinyin": "Kǎoshì de shíhòu , dàjiā dōu jǐnzhāng de bùdéliǎo.",
+     "english": "Everyone gets incredibly nervous at exam time.",
+     "segs": [
+      {
+       "h": "考試",
+       "p": "kǎoshì",
+       "wordId": "b3-10-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "緊張",
+       "p": "jǐnzhāng",
+       "wordId": "b3-10-8"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "不得了",
+       "p": "bùdéliǎo",
+       "wordId": "b4-2-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "孩子們聽說要去遊樂園，都興奮得不得了。",
+     "pinyin": "Háizimen tīngshuō yào qù yóulèyuán, dōu xīngfèn de bùdéliǎo.",
+     "english": "The children got terribly excited when they heard that they were going to the amusement park.",
+     "segs": [
+      {
+       "h": "孩子們",
+       "p": "háizimen"
+      },
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "遊樂園",
+       "p": "yóulèyuán"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "興奮",
+       "p": "xīngfèn",
+       "wordId": "b4-1-6"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "不得了",
+       "p": "bùdéliǎo",
+       "wordId": "b4-2-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "first… and then…",
+    "zh": "先……，再……"
+   },
+   "pattern": "先……，再……",
+   "explanation": [
+    "This sentence pattern expresses a sequence of two consecutive events regardless of whether the sentence is cast in the past, present or future tense. Note that the sentence pattern 先……，然 後…… “xiān… ránhòu…” introduced in Book 2 also expresses sequentiality, and its latter part can be optionally combined with this sentence pattern to form: 先……，然後再…… “xiān… ránhòu zài …”."
+   ],
+   "examples": [
+    {
+     "hanzi": "我早上先喝一大杯水，再出門去上班。",
+     "pinyin": "Wǒ zǎoshàng xiān hē yí dà bēi shuǐ, zài chūmén qù shàngbān.",
+     "english": "I first drink a large glass of water in the morning, then head off to work.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "早上",
+       "p": "zǎoshàng",
+       "wordId": "b2-8-2"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "出門",
+       "p": "chūmén",
+       "wordId": "b2-2-25"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張家安先去德國出差，然後再到法國看阿姨。",
+     "pinyin": "Zhāng Jiā'ān xiān qù Déguó chūchāi, ránhòu zài dào Fǎguó kàn āyí.",
+     "english": "Joanna Zhang first went to Germany on business, then visited her aunt in France.",
+     "segs": [
+      {
+       "h": "張家安",
+       "p": "zhāngJiā'ān",
+       "wordId": "b3-1-28"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "德國",
+       "p": "Déguó",
+       "wordId": "b3-7-27"
+      },
+      {
+       "h": "出差",
+       "p": "chūchāi",
+       "wordId": "b3-7-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "法國",
+       "p": "Fǎguó",
+       "wordId": "b1-3-22"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "阿姨",
+       "p": "āyí",
+       "wordId": "b3-7-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你下班以後馬上回家嗎？",
+     "pinyin": "Nǐ xiàbān yǐhòu mǎshàng huíjiā ma?",
+     "english": "Are you going home right after [you get off] work?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "下班",
+       "p": "xiàbān",
+       "wordId": "b2-8-16"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "馬上",
+       "p": "mǎshàng",
+       "wordId": "b2-4-22"
+      },
+      {
+       "h": "回家",
+       "p": "huíjiā",
+       "wordId": "b3-3-28"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不，我要先去運動，然後再回家。",
+     "pinyin": "Bù, wǒ yào xiān qù yùndòng, ránhòu zài huíjiā.",
+     "english": "No, I am first going to exercise, then go home.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "然後",
+       "p": "ránhòu",
+       "wordId": "b2-8-7"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "回家",
+       "p": "huíjiā",
+       "wordId": "b3-3-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這份合約應該拿給誰？",
+     "pinyin": "Zhè fèn héyuē yīnggāi ná gěi shéi?",
+     "english": "To whom should I take this contract?",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "份",
+       "p": "fèn",
+       "wordId": "b3-8-23"
+      },
+      {
+       "h": "合約",
+       "p": "héyuē",
+       "wordId": "b3-8-9"
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "拿",
+       "p": "ná",
+       "wordId": "b3-9-9"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你得先給經理看看，再拿給老闆。",
+     "pinyin": "Nǐ děi xiān gěi jīnglǐ kànkàn, zài ná gěi lǎobǎn.",
+     "english": "First give it to the manager to look over, then take it to the boss.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "經理",
+       "p": "jīnglǐ",
+       "wordId": "b3-8-4"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "拿",
+       "p": "ná",
+       "wordId": "b3-9-9"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "…not at all",
+    "zh": "一點 ﹝都 / 也 ﹞﹝不 / 沒 ﹞"
+   },
+   "pattern": "一點 ﹝都 / 也 ﹞﹝不 / 沒 ﹞",
+   "explanation": [
+    "This sentence pattern expresses an absolute or virtually absolute negative assertion regarding the topic of the sentence (Example 1 and Example 2). The adverbial marker 也yě can be substituted for 都dōu before the negation of the verb in this pattern (Example 3). Note that any object of the verb must be placed after 一點yìdiǎn and before the adverbial marker 都 / 也 dōu/yě (Example 4)."
+   ],
+   "examples": [
+    {
+     "hanzi": "高莉亞今天很累，一點都不想做飯。",
+     "pinyin": "Gāo Lìyǎ jīntiān hěn lèi, yìdiǎn dōu bù xiǎng zuòfàn.",
+     "english": "Today, Gloria is exhausted, and not at all inclined to cook anything.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我自己做的牛肉麵一點也不好吃。",
+     "pinyin": "Wǒ zìjǐ zuò de niúròumiàn yìdiǎn yě bù hǎochī.",
+     "english": "The beef noodles I made [myself] were not at all tasty.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她怎麼只點青菜，不點雞肉或是魚呢？",
+     "pinyin": "Tā zěnme zhǐ diǎn qīngcài, bù diǎn jīròu huòshì yú ne?",
+     "english": "How come she only ordered vegetables, but not any chicken or fish?",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "青菜",
+       "p": "qīngcài",
+       "wordId": "b2-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "雞肉",
+       "p": "jīròu"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "因為她一點肉都不吃。",
+     "pinyin": "Yīnwèi tā yìdiǎn ròu dōu bù chī.",
+     "english": "Because she does not eat any meat at all.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "肉",
+       "p": "ròu",
+       "wordId": "b2-4-14"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你想不想去看那個電影？",
+     "pinyin": "Nǐ xiǎng bù xiǎng qù kàn nà ge diànyǐng?",
+     "english": "Do you want to go see that movie?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "電影",
+       "p": "diànyǐng",
+       "wordId": "b2-8-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不想，我對電影一點興趣也沒有。",
+     "pinyin": "Bù xiǎng, wǒ duì diànyǐng yìdiǎn xìngqù yě méi yǒu.",
+     "english": "No, I am not interested at all in movies.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "電影",
+       "p": "diànyǐng",
+       "wordId": "b2-8-20"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "from…to (ward)…",
+    "zh": "從……往……"
+   },
+   "pattern": "從……往……",
+   "explanation": [
+    "This sentence pattern is used to express starting from one point and acting/moving toward a destination (Example 1). If the starting point clearly is known to both the speaker and listener, the 從…… cóng... portion of the sentence pattern can be omitted (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "從這裡往右轉，很快就到學校了。",
+     "pinyin": "Cóng zhèlǐ wǎng yòu zhuǎn, hěn kuài jiù dào xuéxiào le.",
+     "english": "Turn right from here and you will soon arrive at the school.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "右轉",
+       "p": "yòuzhuǎn",
+       "wordId": "b4-2-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你從山下往山上爬，能看到漂亮的風景。",
+     "pinyin": "Nǐ cóng shān xià wǎng shān shàng pá, néng kàndào piàoliàng de fēngjǐng.",
+     "english": "Climb from the foot of the mountain toward the top, and you will be able to see gorgeous scenery.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "山",
+       "p": "shān",
+       "wordId": "b3-9-16"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "山",
+       "p": "shān",
+       "wordId": "b3-9-16"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "爬",
+       "p": "pá",
+       "wordId": "b3-9-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "漂亮",
+       "p": "piàoliàng",
+       "wordId": "b2-7-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "請問附近有銀行嗎？",
+     "pinyin": "Qǐngwèn fùjìn yǒu yínháng ma?",
+     "english": "May I ask, is there a bank nearby?",
+     "segs": [
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "銀行",
+       "p": "yínháng",
+       "wordId": "b1-3-8"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "有，你往前走五分鐘，就看到了。",
+     "pinyin": "Yǒu, nǐ wǎng qián zǒu wǔ fēnzhōng, jiù kàndào le.",
+     "english": "Yes, proceed forward for five minutes, and you will see it.",
+     "segs": [
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "前",
+       "p": "qián"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我想去遊樂園，應該往哪裡開？",
+     "pinyin": "Wǒ xiǎng qù yóulèyuán, yīnggāi wǎng nǎlǐ kāi?",
+     "english": "I want to go to an amusement park, where should I drive?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "遊樂園",
+       "p": "yóulèyuán"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "開",
+       "p": "kāi",
+       "wordId": "b3-7-8"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你從這裡往北開，就可以到那裡。",
+     "pinyin": "Nǐ cóng zhèlǐ wǎng běi kāi, jiù kěyǐ dào nàlǐ.",
+     "english": "Drive north from here, and you can get there.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "北",
+       "p": "běi"
+      },
+      {
+       "h": "開",
+       "p": "kāi",
+       "wordId": "b3-7-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-2-text.mp3",
+    "duration": 152.84,
+    "bytes": 611869
+   }
+  }
+ }
+}

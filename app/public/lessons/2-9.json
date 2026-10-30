@@ -1,0 +1,1926 @@
+{
+ "schema": 1,
+ "id": "2-9",
+ "book": 2,
+ "lesson": 9,
+ "title": {
+  "zh": "我感冒了",
+  "pinyin": "Wǒ Gǎnmào Le",
+  "en": "I Caught a Cold"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe the symptoms of a cold",
+    "Understand instruction from a doctor",
+    "Talk about how to stay healthy"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "醫生",
+      "pinyin": "Yīshēng",
+      "en": "Doctor"
+     },
+     "side": "right"
+    },
+    "C": {
+     "name": {
+      "zh": "麗莎",
+      "pinyin": "Lìshā",
+      "en": "Lisa"
+     },
+     "side": "left"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（在醫院）",
+     "pinyin": "(zài yīyuàn)",
+     "english": "(At the hospital)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 1.88
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "醫生，你好！",
+     "pinyin": "Yīshēng, nǐ hǎo!",
+     "english": "Hello, doctor!",
+     "segs": [
+      {
+       "h": "醫生",
+       "p": "yīshēng",
+       "wordId": "b2-9-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 2.62,
+      "end": 5.08
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "高莉亞，妳怎麼了？",
+     "pinyin": "Gāo Lìyǎ, nǐ zěnme le?",
+     "english": "Gloria, what's wrong?",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "怎麼了",
+       "p": "zěnmele",
+       "wordId": "b2-9-27"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 5.74,
+      "end": 8.95
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "我今天早上起床以後，覺得很不舒服。我的頭很痛，肚子也有一點痛。什麼東西都不想吃。",
+     "pinyin": "Wǒ jīntiān zǎoshàng qǐchuáng yǐhòu, juéde hěn bù shūfú. Wǒ de tóu hěn tòng, dùzi yě yǒu yìdiǎn tòng. Shénme dōngxi dōu bù xiǎng chī.",
+     "english": "After I got up this morning I felt very unwell. My head hurts a lot, and my stomach hurts a little too. I don't feel like eating anything.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "早上",
+       "p": "zǎoshàng",
+       "wordId": "b2-8-2"
+      },
+      {
+       "h": "起床",
+       "p": "qǐchuáng",
+       "wordId": "b2-8-3"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "頭",
+       "p": "tóu",
+       "wordId": "b2-9-4"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "痛",
+       "p": "tòng",
+       "wordId": "b2-9-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "肚子",
+       "p": "dùzi",
+       "wordId": "b2-9-6"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有一點",
+       "p": "yǒuyìdiǎn",
+       "wordId": "b1-10-21"
+      },
+      {
+       "h": "痛",
+       "p": "tòng",
+       "wordId": "b2-9-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 9.77,
+      "end": 25.98
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "妳流鼻水嗎？咳嗽嗎？",
+     "pinyin": "Nǐ liú bíshuǐ ma? Késòu ma?",
+     "english": "Do you have a runny nose? Are you coughing?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "流鼻水",
+       "p": "liúbíshuǐ",
+       "wordId": "b2-9-28"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "咳嗽",
+       "p": "késòu",
+       "wordId": "b2-9-9"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 26.91,
+      "end": 30.86
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "我流鼻水，但是沒咳嗽。",
+     "pinyin": "Wǒ liú bíshuǐ, dànshì méi késòu.",
+     "english": "I have a runny nose, but I'm not coughing.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "流鼻水",
+       "p": "liúbíshuǐ",
+       "wordId": "b2-9-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "咳嗽",
+       "p": "késòu",
+       "wordId": "b2-9-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 31.71,
+      "end": 35.85
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "妳也沒發燒，我來看看。",
+     "pinyin": "Nǐ yě méi fāshāo, wǒ lái kànkàn.",
+     "english": "You don't have a fever either. Let me take a look.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "發燒",
+       "p": "fāshāo",
+       "wordId": "b2-9-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 36.57,
+      "end": 40.87
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "N",
+     "hanzi": "（醫生看了高莉亞以後）",
+     "pinyin": "(Yīshēng kànle Gāo Lìyǎ yǐhòu)",
+     "english": "(After the doctor has examined Gloria)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 41.63,
+      "end": 45.01
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "妳感冒了。要多喝水，多休息。不需要吃藥。",
+     "pinyin": "Nǐ gǎnmào le. Yào duō hē shuǐ, duō xiūxí. Bù xūyào chī yào.",
+     "english": "You have a cold. Drink plenty of water and get plenty of rest. You don't need to take medicine.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "感冒",
+       "p": "gǎnmào",
+       "wordId": "b2-9-1"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "需要",
+       "p": "xūyào",
+       "wordId": "b2-9-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "藥",
+       "p": "yào",
+       "wordId": "b2-9-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 45.46,
+      "end": 53.31
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "N",
+     "hanzi": "（在公司）",
+     "pinyin": "(zài gōngsī)",
+     "english": "(At the company)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 54.46,
+      "end": 56.11
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "C",
+     "hanzi": "妳昨天怎麼沒來上班？",
+     "pinyin": "Nǐ zuótiān zěnme méi lái shàngbān?",
+     "english": "Why didn't you come to work yesterday?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b2-9-15"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 57.09,
+      "end": 60.57
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "我又生病了。",
+     "pinyin": "Wǒ yòu shēngbìng le.",
+     "english": "I got sick again.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "生病",
+       "p": "shēngbìng",
+       "wordId": "b2-9-17"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 61.55,
+      "end": 63.48
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "C",
+     "hanzi": "妳去看醫生了嗎？",
+     "pinyin": "Nǐ qù kàn yīshēng le ma?",
+     "english": "Did you go to see a doctor?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "醫生",
+       "p": "yīshēng",
+       "wordId": "b2-9-3"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 64.52,
+      "end": 67.17
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "去了。我去我家附近的醫院，醫生說我感冒了。",
+     "pinyin": "Qùle. Wǒ qù wǒ jiā fùjìn de yīyuàn, yīshēng shuō wǒ gǎnmào le.",
+     "english": "Yes. I went to the hospital near my home, and the doctor said I have a cold.",
+     "segs": [
+      {
+       "h": "去了",
+       "p": "qùle"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "醫院",
+       "p": "yīyuàn",
+       "wordId": "b2-9-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "醫生",
+       "p": "yīshēng",
+       "wordId": "b2-9-3"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "感冒",
+       "p": "gǎnmào",
+       "wordId": "b2-9-1"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 68.03,
+      "end": 75.65
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "C",
+     "hanzi": "現在覺得怎麼樣？",
+     "pinyin": "Xiànzài juéde zěnmeyàng?",
+     "english": "How do you feel now?",
+     "segs": [
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 76.54,
+      "end": 79.22
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "已經好多了。我覺得健康太重要了，以後得常常運動，注意身體。",
+     "pinyin": "Yǐjīng hǎoduōle. Wǒ juéde jiànkāng tài zhòngyào le, yǐhòu děi chángcháng yùndòng, zhùyì shēntǐ.",
+     "english": "Much better already. I feel that health is so important. From now on I have to exercise often and look after my body.",
+     "segs": [
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "好多了",
+       "p": "hǎoduōle",
+       "wordId": "b2-9-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "健康",
+       "p": "jiànkāng",
+       "wordId": "b2-9-19"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "注意",
+       "p": "zhùyì",
+       "wordId": "b2-9-22"
+      },
+      {
+       "h": "身體",
+       "p": "shēntǐ",
+       "wordId": "b2-9-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 80.24,
+      "end": 91.45
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "C",
+     "hanzi": "對，運動很重要，我們都應該多運動。",
+     "pinyin": "Duì, yùndòng hěn zhòngyào, wǒmen dōu yīnggāi duō yùndòng.",
+     "english": "That's right. Exercise is very important; we should all exercise more.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b2-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 92.49,
+      "end": 99.43
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "所以我打算下個星期開始每天跟何希一起去游泳。",
+     "pinyin": "Suǒyǐ wǒ dǎsuàn xià ge xīngqí kāishǐ měitiān gēn Héxī yìqǐ qù yóu yǒng.",
+     "english": "So I plan to start next week and go swimming with Hexi every day.",
+     "segs": [
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "下個星期",
+       "p": "xiàgexīngqí",
+       "wordId": "b2-2-26"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "游泳",
+       "p": "yóuyǒng",
+       "wordId": "b2-6-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 100.49,
+      "end": 109.78
+     }
+    }
+   ],
+   "setting": "Gloria has a cold and sees a doctor; the next day she tells her coworker Lisa what happened."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "多 / 少 before a verb: more / less",
+    "zh": "多 / 少"
+   },
+   "pattern": "多 / 少 + V + (O)",
+   "explanation": [
+    "**多** and **少** go before a verb to say do more or do less of something: 多吃青菜，少吃肉 (Eat more vegetables and less meat). It often sounds like advice.",
+    "To make it milder, put **一點** before the object: 多喝一點水 (drink a bit more water)."
+   ],
+   "examples": [
+    {
+     "hanzi": "多喝水。",
+     "pinyin": "Duō hē shuǐ.",
+     "english": "Drink more water.",
+     "segs": [
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "多吃水果。",
+     "pinyin": "Duō chī shuǐguǒ.",
+     "english": "Eat more fruit.",
+     "segs": [
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "水果",
+       "p": "shuǐguǒ",
+       "wordId": "b2-7-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天太熱，你應該多喝一點水。",
+     "pinyin": "Jīntiān tài rè, nǐ yīnggāi duō hē yìdiǎn shuǐ.",
+     "english": "It's too hot today; you should drink a bit more water.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn"
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天晚上我的朋友來吃晚飯，我應該多做一點菜。",
+     "pinyin": "Jīntiān wǎnshàng wǒ de péngyǒu lái chī wǎnfàn, wǒ yīnggāi duō zuò yìdiǎn cài.",
+     "english": "My friends are coming for dinner tonight, so I should cook a bit more food.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn"
+      },
+      {
+       "h": "菜",
+       "p": "cài"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "沒(有): did not",
+    "zh": "沒"
+   },
+   "pattern": "S + 沒 + V + (O)",
+   "explanation": [
+    "To say that an action did not happen, put **沒** (or 沒有) before the verb and leave out 了: 我今天沒吃早飯 (I didn't eat breakfast today).",
+    "Compare: 我吃早飯了 (I ate breakfast) and 我沒吃早飯 (I didn't eat breakfast). The question is V + O + 了嗎?"
+   ],
+   "examples": [
+    {
+     "hanzi": "你今天吃早飯了嗎？",
+     "pinyin": "Nǐ jīntiān chī zǎofàn le ma?",
+     "english": "Did you eat breakfast today?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "早飯",
+       "p": "zǎofàn",
+       "wordId": "b2-8-8"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我今天沒吃早飯。",
+     "pinyin": "Wǒ jīntiān méi chī zǎofàn.",
+     "english": "I didn't eat breakfast today.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "早飯",
+       "p": "zǎofàn",
+       "wordId": "b2-8-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你昨天去上課了嗎？",
+     "pinyin": "Nǐ zuótiān qù shàngkèle ma?",
+     "english": "Did you go to class yesterday?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "上課了",
+       "p": "shàngkèle"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我昨天沒去上課。",
+     "pinyin": "Wǒ zuótiān méi qù shàngkè.",
+     "english": "I didn't go to class yesterday.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "上課",
+       "p": "shàngkè"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們上午休息了嗎？",
+     "pinyin": "Tāmen shàngwǔ xiūxíle ma?",
+     "english": "Did they take a break this morning?",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "休息了",
+       "p": "xiūxíle"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們上午太忙，都沒休息。",
+     "pinyin": "Tāmen shàngwǔ tài máng, dōu méi xiūxí.",
+     "english": "They were too busy this morning, so none of them took a break.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他昨天跟你們去看電影了嗎？",
+     "pinyin": "Tā zuótiān gēn nǐmen qù kàn diànyǐng le ma?",
+     "english": "Did he go to the movies with you yesterday?",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "電影",
+       "p": "diànyǐng",
+       "wordId": "b2-8-20"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他昨天沒跟我們去。",
+     "pinyin": "Tā zuótiān méi gēn wǒmen qù.",
+     "english": "He didn't go with us yesterday.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "又: again",
+    "zh": "又"
+   },
+   "pattern": "S + 又 + V + (O) + 了",
+   "explanation": [
+    "**又** says that an action has happened again. It goes before the verb, and the sentence usually ends with 了: 我又生病了 = I'm sick again.",
+    "又 describes a repetition that has already happened, such as someone who was here this morning and is here again now: 又來了."
+   ],
+   "examples": [
+    {
+     "hanzi": "他又來了。",
+     "pinyin": "Tā yòu lái le.",
+     "english": "He is here again.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞昨天又生病了。",
+     "pinyin": "Gāo Lìyǎ zuótiān yòu shēngbìng le.",
+     "english": "Gloria was sick again yesterday.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "生病",
+       "p": "shēngbìng",
+       "wordId": "b2-9-17"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我昨天吃牛肉麵，今天又吃牛肉麵了。",
+     "pinyin": "Wǒ zuótiān chī niúròumiàn, jīntiān yòu chī niúròumiàn le.",
+     "english": "I ate beef noodle soup yesterday, and today I ate it again.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他早上去學校，下午又去了。",
+     "pinyin": "Tā zǎoshàng qù xuéxiào, xiàwǔ yòu qù le.",
+     "english": "He went to school in the morning and went again in the afternoon.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "早上",
+       "p": "zǎoshàng",
+       "wordId": "b2-8-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which symptom does Gloria NOT have?",
+   "options": [
+    "A headache",
+    "A slight stomachache",
+    "A runny nose",
+    "A cough"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Does Gloria have a fever?",
+   "options": [
+    "Yes, a high one",
+    "Yes, a slight one",
+    "No",
+    "The doctor does not say"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does the doctor tell Gloria to do?",
+   "options": [
+    "Take medicine every day",
+    "Drink plenty of water and rest",
+    "Go to the hospital again",
+    "Stay home for a week"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why didn't Gloria go to work yesterday?",
+   "options": [
+    "She was sick",
+    "She had a day off",
+    "She was traveling",
+    "She was moving"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-12"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria plan to do starting next week?",
+   "options": [
+    "Run every morning",
+    "Swim with Hexi every day",
+    "Take a vacation",
+    "Visit the doctor weekly"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-18"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-9-text.mp3",
+    "duration": 110.1,
+    "bytes": 440876
+   }
+  }
+ }
+}

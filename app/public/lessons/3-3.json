@@ -1,0 +1,2111 @@
+{
+ "schema": 1,
+ "id": "3-3",
+ "book": 3,
+ "lesson": 3,
+ "title": {
+  "zh": "感恩節",
+  "pinyin": "Gǎn’ēn Jié",
+  "en": "Thanksgiving Holiday"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Ask others what they think.",
+    "Explain your plans and arrangements for spending a holiday.",
+    "Explain your feelings about spending a holiday.",
+    "Enumerate Thanksgiving dishes."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "麗莎",
+      "pinyin": "Lìshā",
+      "en": "Lisa"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "嗨！高莉亞，在想什麼？",
+     "pinyin": "Hài! Gāo Lìyǎ, zài xiǎng shénme?",
+     "english": "Hi, Gloria! What are you thinking about?",
+     "segs": [
+      {
+       "h": "嗨",
+       "p": "hài",
+       "wordId": "b3-3-2"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.61
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "麗莎，我在想怎麼過感恩節。",
+     "pinyin": "Lìshā, wǒ zài xiǎng zěnme guò Gǎn’ēn jié.",
+     "english": "Lisa, I'm thinking about how to spend Thanksgiving.",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "lìshā"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "過",
+       "p": "guò",
+       "wordId": "b3-3-3"
+      },
+      {
+       "h": "感恩節",
+       "p": "Gǎn’ēnjié",
+       "wordId": "b3-3-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 5.58,
+      "end": 11.24
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "從現在到感恩節，只有十天，妳趕快決定吧！",
+     "pinyin": "Cóng xiànzài dào Gǎn’ēn jié, zhǐ yǒu shí tiān, nǐ gǎnkuài juédìng ba!",
+     "english": "There are only ten days from now until Thanksgiving. You'd better decide quickly!",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "感恩節",
+       "p": "Gǎn’ēnjié",
+       "wordId": "b3-3-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "天",
+       "p": "tiān"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "趕快",
+       "p": "gǎnkuài",
+       "wordId": "b3-3-4"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 12.66,
+      "end": 19.89
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我想請不能回家的外國朋友來我家，大家一起過節比較熱鬧。",
+     "pinyin": "Wǒ xiǎng qǐng bù néng huí jiā de wàiguó péngyǒu lái wǒ jiā, dàjiā yìqǐ guò jié bǐjiào rènào.",
+     "english": "I'd like to invite foreign friends who can't go home to my house. Celebrating together is livelier.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "回家",
+       "p": "huíjiā",
+       "wordId": "b3-3-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "過節",
+       "p": "guòjié",
+       "wordId": "b3-3-29"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "熱鬧",
+       "p": "rènào",
+       "wordId": "b3-3-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 20.68,
+      "end": 31.88
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "太好了！我可以參加嗎？最近工作很忙，沒時間回家過節。",
+     "pinyin": "Tài hǎo le! Wǒ kěyǐ cānjiā ma? Zuìjìn gōngzuò hěn máng, méi shíjiān huí jiā guò jié.",
+     "english": "Great! Can I come? I've been very busy with work lately and don't have time to go home for the holiday.",
+     "segs": [
+      {
+       "h": "太好了",
+       "p": "tàihǎole",
+       "wordId": "b1-9-22"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b3-3-8"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "回家",
+       "p": "huíjiā",
+       "wordId": "b3-3-28"
+      },
+      {
+       "h": "過節",
+       "p": "guòjié",
+       "wordId": "b3-3-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.0,
+      "end": 43.11
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "非常歡迎！我要做很多菜，怕時間來不及。妳可以早一點來幫忙嗎？",
+     "pinyin": "Fēicháng huānyíng! Wǒ yào zuò hěn duō cài, pà shíjiān láibùjí. Nǐ kěyǐ zǎo yìdiǎn lái bāngmáng ma?",
+     "english": "You're very welcome! I'm going to cook lots of dishes and I'm afraid I won't have enough time. Could you come a bit early to help?",
+     "segs": [
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "菜",
+       "p": "cài",
+       "wordId": "b3-3-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "怕",
+       "p": "pà",
+       "wordId": "b3-3-10"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "來不及",
+       "p": "láibùjí",
+       "wordId": "b3-3-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "早一點",
+       "p": "zǎoyìdiǎn",
+       "wordId": "b3-3-30"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "幫忙",
+       "p": "bāngmáng",
+       "wordId": "b3-3-14"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.05,
+      "end": 56.95
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "沒問題。妳可以請每個朋友帶一點吃的東西，這樣輕鬆一點。",
+     "pinyin": "Méiwèntí. Nǐ kěyǐ qǐng měi ge péngyǒu dài yì diǎn chī de dōngxi, zhèyàng qīngsōng yìdiǎn.",
+     "english": "No problem. You could ask each friend to bring a little something to eat; that would make things a bit easier.",
+     "segs": [
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這樣",
+       "p": "zhèyàng",
+       "wordId": "b3-3-15"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 58.0,
+      "end": 67.94
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "妳的建議很好。我準備烤火雞，做馬鈴薯泥跟沙拉。請朋友帶麵包、甜點、飲料和水果。",
+     "pinyin": "Nǐ de jiànyì hěn hǎo. Wǒ zhǔnbèi kǎo huǒjī, zuò mǎlíngshǔní gēn shālā. Qǐng péngyǒu dài miànbāo, tiándiǎn, yǐnliào hàn shuǐguǒ.",
+     "english": "That's a good suggestion. I'll roast a turkey and make mashed potatoes and a salad. I'll ask my friends to bring bread, desserts, drinks and fruit.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "建議",
+       "p": "jiànyì",
+       "wordId": "b3-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "烤火雞",
+       "p": "kǎohuǒjī",
+       "wordId": "b3-3-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "馬鈴薯泥",
+       "p": "mǎlíngshǔní",
+       "wordId": "b3-3-19"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "沙拉",
+       "p": "shālā",
+       "wordId": "b3-3-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "麵包",
+       "p": "miànbāo",
+       "wordId": "b3-3-21"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "甜點",
+       "p": "tiándiǎn",
+       "wordId": "b3-3-22"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "水果",
+       "p": "shuǐguǒ",
+       "wordId": "b2-7-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 68.92,
+      "end": 86.66
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "我帶南瓜派，秋天的南瓜非常好吃。",
+     "pinyin": "Wǒ dài nánguā pài, qiūtiān de nánguā fēicháng hǎochī.",
+     "english": "I'll bring a pumpkin pie. Pumpkins in autumn are delicious.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "南瓜派",
+       "p": "nánguāpài",
+       "wordId": "b3-3-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "秋天",
+       "p": "qiūtiān",
+       "wordId": "b2-1-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "南瓜",
+       "p": "nánguā"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 87.75,
+      "end": 93.44
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "聽說杜翔很會做麵包，我請他帶麵包。",
+     "pinyin": "Tīngshuō Dùxiáng hěn huì zuò miànbāo, wǒ qǐng tā dài miànbāo.",
+     "english": "I heard Du Xiang is very good at making bread, so I'll ask him to bring the bread.",
+     "segs": [
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "杜翔",
+       "p": "Dùxiáng"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "麵包",
+       "p": "miànbāo",
+       "wordId": "b3-3-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "麵包",
+       "p": "miànbāo",
+       "wordId": "b3-3-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 94.56,
+      "end": 101.82
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "再問問張家安，她好像也不打算回去。",
+     "pinyin": "Zài wènwèn Zhāng Jiā’ān, tā hǎoxiàng yě bù dǎsuàn huíqù.",
+     "english": "Ask Zhang Jiaan too. It seems she isn't planning to go back home either.",
+     "segs": [
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "問問",
+       "p": "wènwèn"
+      },
+      {
+       "h": "張家安",
+       "p": "ZhāngJiā’ān",
+       "wordId": "b3-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "好像",
+       "p": "hǎoxiàng",
+       "wordId": "b3-3-24"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "回去",
+       "p": "huíqù"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 103.19,
+      "end": 108.96
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "如果她要來，請她帶飲料或是水果。",
+     "pinyin": "Rúguǒ tā yào lái, qǐng tā dài yǐnliào huòshì shuǐguǒ.",
+     "english": "If she comes, ask her to bring drinks or fruit.",
+     "segs": [
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "水果",
+       "p": "shuǐguǒ",
+       "wordId": "b2-7-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 110.04,
+      "end": 116.63
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "今年的感恩節一定很有意思！",
+     "pinyin": "Jīnnián de Gǎn’ēn jié yídìng hěn yǒuyìsi!",
+     "english": "This year's Thanksgiving is sure to be really fun!",
+     "segs": [
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "感恩節",
+       "p": "Gǎn’ēnjié",
+       "wordId": "b3-3-1"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "有意思",
+       "p": "yǒuyìsi",
+       "wordId": "b2-10-10"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 117.48,
+      "end": 121.66
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "跟朋友一起過節，我也覺得很開心。",
+     "pinyin": "Gēn péngyǒu yìqǐ guò jié, wǒ yě juéde hěn kāixīn.",
+     "english": "Celebrating the holiday with friends makes me happy, too.",
+     "segs": [
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "過節",
+       "p": "guòjié",
+       "wordId": "b3-3-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "開心",
+       "p": "kāixīn",
+       "wordId": "b3-3-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 122.74,
+      "end": 129.18
+     }
+    }
+   ],
+   "setting": "Lisa and Gloria plan a Thanksgiving gathering for friends who cannot go home."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "從……到……: from ... to ... (time)",
+    "zh": "從……到……"
+   },
+   "pattern": "從 + start time + 到 + end time",
+   "explanation": [
+    "This pattern gives the beginning and end of a stretch of time: \"from ... to ...\".",
+    "You already know **從 place A 到 place B** for locations (Book 2, Lesson 6); here the two ends are times."
+   ],
+   "examples": [
+    {
+     "hanzi": "從現在到晚上，我都不要吃東西。",
+     "pinyin": "Cóng xiànzài dào wǎnshàng, wǒ dōu bú yào chī dōngxi.",
+     "english": "I don't want to eat anything from now until tonight.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "從2020年到2022年，張先生都在貿易公司工作。",
+     "pinyin": "Cóng 2020 nián dào 2022 nián, Zhāng xiānshēng dōu zài màoyì gōngsī gōngzuò.",
+     "english": "Mr. Zhang worked at a trading company from 2020 to 2022.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "2020",
+       "p": "2020"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "2022",
+       "p": "2022"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "張",
+       "p": "Zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "貿易",
+       "p": "màoyì",
+       "wordId": "b3-1-18"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "星期五晚上，從七點到八點半，我要上課。",
+     "pinyin": "Xīngqíwǔ wǎnshàng, cóng qī diǎn dào bā diǎn bàn, wǒ yào shàngkè.",
+     "english": "On Friday evenings I have class from seven to eight-thirty.",
+     "segs": [
+      {
+       "h": "星期五",
+       "p": "xīngqíwǔ",
+       "wordId": "b1-9-1"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "七",
+       "p": "qī",
+       "wordId": "b1-7-23"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "八",
+       "p": "bā",
+       "wordId": "b1-7-24"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "半",
+       "p": "bàn",
+       "wordId": "b1-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "上課",
+       "p": "shàngkè",
+       "wordId": "b2-10-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "媽媽從上個星期到今天，都在準備感恩節的烤火雞。",
+     "pinyin": "Māma cóng shàng ge xīngqí dào jīntiān, dōu zài zhǔnbèi Gǎn’ēn jié de kǎo huǒjī.",
+     "english": "From last week until today, Mom has been preparing the roast turkey for Thanksgiving.",
+     "segs": [
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "上個星期",
+       "p": "shànggexīngqí",
+       "wordId": "b2-2-30"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "感恩節",
+       "p": "Gǎn’ēnjié",
+       "wordId": "b3-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "烤火雞",
+       "p": "kǎohuǒjī",
+       "wordId": "b3-3-31"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "早 / 晚 + 一點: a bit earlier / later",
+    "zh": "早 / 晚 + 一點 + V"
+   },
+   "pattern": "S + 早 / 晚 + 一點 + V",
+   "explanation": [
+    "**早** or **晚** placed before **一點** forms an adverbial phrase meaning \"a bit earlier\" or \"a bit later\" than usual or than planned. It goes before the verb."
+   ],
+   "examples": [
+    {
+     "hanzi": "快要下雨了，我得早一點回家。",
+     "pinyin": "Kuàiyào xià yǔ le, wǒ děi zǎo yìdiǎn huí jiā.",
+     "english": "It's about to rain; I'd better go home a little earlier.",
+     "segs": [
+      {
+       "h": "快要",
+       "p": "kuàiyào"
+      },
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "早一點",
+       "p": "zǎoyìdiǎn",
+       "wordId": "b3-3-30"
+      },
+      {
+       "h": "回家",
+       "p": "huíjiā",
+       "wordId": "b3-3-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明天有很多事，我應該早一點去公司。",
+     "pinyin": "Míngtiān yǒu hěn duō shì, wǒ yīnggāi zǎo yìdiǎn qù gōngsī.",
+     "english": "I have a lot to do tomorrow, so I should go to the office a bit earlier.",
+     "segs": [
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "早一點",
+       "p": "zǎoyìdiǎn",
+       "wordId": "b3-3-30"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞現在不在家，你晚一點給她打電話。",
+     "pinyin": "Gāo Lìyǎ xiànzài bú zài jiā, nǐ wǎn yìdiǎn gěi tā dǎ diànhuà.",
+     "english": "Gloria isn't home right now; call her a bit later.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "晚",
+       "p": "wǎn",
+       "wordId": "b3-3-27"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "客人五點到，我晚一點再烤麵包。",
+     "pinyin": "Kèrén wǔ diǎn dào, wǒ wǎn yìdiǎn zài kǎo miànbāo.",
+     "english": "The guests arrive at five, so I will bake the bread a little later.",
+     "segs": [
+      {
+       "h": "客人",
+       "p": "kèrén"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "晚",
+       "p": "wǎn",
+       "wordId": "b3-3-27"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "烤",
+       "p": "kǎo",
+       "wordId": "b3-3-17"
+      },
+      {
+       "h": "麵包",
+       "p": "miànbāo",
+       "wordId": "b3-3-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Vs + 一點: a bit more / less",
+    "zh": "Vs + 一點"
+   },
+   "pattern": "Vs + 一點",
+   "explanation": [
+    "Putting **一點** after a stative verb (an adjective) means the quality is \"a bit more\" or \"a bit less\" than expected or than something else."
+   ],
+   "examples": [
+    {
+     "hanzi": "今年夏天比去年夏天熱一點。",
+     "pinyin": "Jīnnián xiàtiān bǐ qùnián xiàtiān rè yìdiǎn.",
+     "english": "This summer is a bit hotter than last summer.",
+     "segs": [
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "去年",
+       "p": "qùnián",
+       "wordId": "b2-2-27"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "週末的時候不做飯，媽媽輕鬆一點。",
+     "pinyin": "Zhōumò de shíhòu bú zuò fàn, māma qīngsōng yìdiǎn.",
+     "english": "On weekends when she doesn't cook, Mom has it a little easier.",
+     "segs": [
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我想住得離公司近一點，所以打算搬家。",
+     "pinyin": "Wǒ xiǎng zhù de lí gōngsī jìn yìdiǎn, suǒyǐ dǎsuàn bānjiā.",
+     "english": "I want to live a bit closer to the company, so I plan to move.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "搬家",
+       "p": "bānjiā",
+       "wordId": "b2-6-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "雖然這件衣服貴一點，可是穿起來比較舒服。",
+     "pinyin": "Suīrán zhè jiàn yīfú guì yìdiǎn, kěshì chuān qǐlái bǐjiào shūfú.",
+     "english": "Although this garment is a little more expensive, it is more comfortable to wear.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "衣服",
+       "p": "yīfú",
+       "wordId": "b2-2-5"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "穿",
+       "p": "chuān",
+       "wordId": "b2-5-8"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is Gloria thinking about?",
+   "options": [
+    "What to cook for dinner",
+    "How to spend Thanksgiving",
+    "Where to go on vacation",
+    "How to find a new job"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How many days are there until Thanksgiving?",
+   "options": [
+    "Seven",
+    "Fourteen",
+    "Twenty",
+    "Ten"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What will Lisa bring?",
+   "options": [
+    "A pumpkin pie",
+    "Bread",
+    "Drinks",
+    "A salad"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why does Gloria ask Du Xiang to bring the bread?",
+   "options": [
+    "He lives close by",
+    "He has a large oven",
+    "He asked to",
+    "He is very good at making bread"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What will Zhang Jiaan be asked to bring if she comes?",
+   "options": [
+    "Dessert",
+    "Turkey",
+    "Drinks or fruit",
+    "Potatoes"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-12"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/3-3-text.mp3",
+    "duration": 129.5,
+    "bytes": 518461
+   }
+  }
+ }
+}

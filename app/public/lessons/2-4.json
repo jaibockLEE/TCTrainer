@@ -1,0 +1,2227 @@
+{
+ "schema": 1,
+ "id": "2-4",
+ "book": 2,
+ "lesson": 4,
+ "title": {
+  "zh": "我要一杯熱咖啡",
+  "pinyin": "Wǒ Yào Yì Bēi Rè Kāfēi",
+  "en": "I Would Like a Cup of Hot Coffee"
+ },
+ "estMinutes": 12,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Order beverages at a coffee shop",
+    "List the common beverages and foods at a coffee shop",
+    "Express liking for beverages and foods"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "服務員",
+      "pinyin": "Fúwùyuán",
+      "en": "Waiter"
+     },
+     "side": "right"
+    },
+    "C": {
+     "name": {
+      "zh": "麗莎",
+      "pinyin": "Lìshā",
+      "en": "Lisa"
+     },
+     "side": "left"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（高莉亞和麗莎在咖啡店）",
+     "pinyin": "(Gāo Lìyǎ hé Lìshā zài kāfēi diàn)",
+     "english": "(Gloria and Lisa are at a coffee shop.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.33
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "小姐，我要一杯咖啡，加牛奶，不加糖。",
+     "pinyin": "Xiǎojiě, wǒ yào yì bēi kāfēi, jiā niúnǎi, bù jiā táng.",
+     "english": "Miss, I'd like a cup of coffee with milk and no sugar.",
+     "segs": [
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "加",
+       "p": "jiā",
+       "wordId": "b2-4-1"
+      },
+      {
+       "h": "牛奶",
+       "p": "niúnǎi",
+       "wordId": "b2-4-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "加",
+       "p": "jiā",
+       "wordId": "b2-4-1"
+      },
+      {
+       "h": "糖",
+       "p": "táng",
+       "wordId": "b2-4-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 4.97,
+      "end": 12.93
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "好的，您要熱的還是冰的？",
+     "pinyin": "Hǎo de, nín yào rè de háishì bīng de?",
+     "english": "Certainly. Would you like it hot or iced?",
+     "segs": [
+      {
+       "h": "好的",
+       "p": "hǎode",
+       "wordId": "b1-7-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "冰",
+       "p": "bīng",
+       "wordId": "b2-4-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 13.26,
+      "end": 17.4
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "熱的。",
+     "pinyin": "Rè de.",
+     "english": "Hot.",
+     "segs": [
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 17.91,
+      "end": 18.88
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "您要大杯、中杯還是小杯的？",
+     "pinyin": "Nín yào dà bēi, zhōng bēi háishì xiǎo bēi de?",
+     "english": "Would you like a large, a medium or a small cup?",
+     "segs": [
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 19.35,
+      "end": 23.96
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "大杯的。",
+     "pinyin": "Dà bēi de.",
+     "english": "A large one.",
+     "segs": [
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 24.66,
+      "end": 25.82
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "您要喝什麼？",
+     "pinyin": "Nín yào hē shénme?",
+     "english": "What would you like to drink?",
+     "segs": [
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 26.45,
+      "end": 28.28
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "C",
+     "hanzi": "我要一杯小杯的冰紅茶。",
+     "pinyin": "Wǒ yào yì bēi xiǎo bēi de bīng hóngchá.",
+     "english": "I'd like a small iced black tea.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "冰",
+       "p": "bīng",
+       "wordId": "b2-4-4"
+      },
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 28.04,
+      "end": 32.89
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "還要別的嗎？",
+     "pinyin": "Hái yào biéde ma?",
+     "english": "Anything else?",
+     "segs": [
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "別的",
+       "p": "biéde",
+       "wordId": "b2-4-8"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.91,
+      "end": 35.58
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "我還要一塊蛋糕。麗莎，妳要不要？",
+     "pinyin": "Wǒ hái yào yí kuài dàngāo. Lìshā, nǐ yào bú yào?",
+     "english": "I'd also like a piece of cake. Lisa, would you like some?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-4-9"
+      },
+      {
+       "h": "蛋糕",
+       "p": "dàngāo",
+       "wordId": "b2-4-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "麗莎",
+       "p": "lìshā"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 36.58,
+      "end": 41.89
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "C",
+     "hanzi": "蛋糕太甜了，我想吃鹹的東西。小姐，請問你們有雞肉三明治嗎？",
+     "pinyin": "Dàngāo tài tián le, wǒ xiǎng chī xián de dōngxi. Xiǎojiě, qǐngwèn nǐmen yǒu jīròu sānmíngzhì ma?",
+     "english": "Cake is too sweet. I want something salty. Miss, do you have chicken sandwiches?",
+     "segs": [
+      {
+       "h": "蛋糕",
+       "p": "dàngāo",
+       "wordId": "b2-4-10"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "甜",
+       "p": "tián",
+       "wordId": "b2-4-11"
+      },
+      {
+       "h": "了",
+       "p": "le"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "鹹",
+       "p": "xián",
+       "wordId": "b2-4-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "雞肉三明治",
+       "p": "jīròusānmíngzhì",
+       "wordId": "b2-4-24"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 42.79,
+      "end": 53.69
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "有，如果您點雞肉三明治，我們就送您一杯飲料。",
+     "pinyin": "Yǒu, rúguǒ nín diǎn jīròu sānmíngzhì, wǒmen jiù sòng nín yì bēi yǐnliào.",
+     "english": "Yes. If you order a chicken sandwich, we'll give you a free drink.",
+     "segs": [
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "雞肉三明治",
+       "p": "jīròusānmíngzhì",
+       "wordId": "b2-4-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.58,
+      "end": 62.49
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "C",
+     "hanzi": "好，我要一個。",
+     "pinyin": "Hǎo, wǒ yào yí ge.",
+     "english": "Okay, I'll have one.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 63.49,
+      "end": 66.05
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "小姐，我跟她一樣，要一個雞肉三明治。",
+     "pinyin": "Xiǎojiě, wǒ gēn tā yíyàng, yào yí ge jīròu sānmíngzhì.",
+     "english": "Miss, I'll have the same as her: a chicken sandwich.",
+     "segs": [
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "雞肉三明治",
+       "p": "jīròusānmíngzhì",
+       "wordId": "b2-4-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 66.64,
+      "end": 72.79
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "C",
+     "hanzi": "小姐，我們還要兩杯冰水。",
+     "pinyin": "Xiǎojiě, wǒmen hái yào liǎng bēi bīng shuǐ.",
+     "english": "Miss, we'd also like two glasses of iced water.",
+     "segs": [
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "冰水",
+       "p": "bīngshuǐ",
+       "wordId": "b2-4-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 73.72,
+      "end": 77.85
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "好的，一杯大杯的熱咖啡，加牛奶，不加糖。",
+     "pinyin": "Hǎo de, yì bēi dà bēi de rè kāfēi, jiā niúnǎi, bù jiā táng.",
+     "english": "Okay: one large hot coffee with milk and no sugar.",
+     "segs": [
+      {
+       "h": "好的",
+       "p": "hǎode",
+       "wordId": "b1-7-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "加",
+       "p": "jiā",
+       "wordId": "b2-4-1"
+      },
+      {
+       "h": "牛奶",
+       "p": "niúnǎi",
+       "wordId": "b2-4-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "加",
+       "p": "jiā",
+       "wordId": "b2-4-1"
+      },
+      {
+       "h": "糖",
+       "p": "táng",
+       "wordId": "b2-4-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 78.92,
+      "end": 85.84
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "B",
+     "hanzi": "一杯小杯的冰紅茶，一塊蛋糕，兩個雞肉三明治，兩杯冰水。請等一下，馬上來。",
+     "pinyin": "Yì bēi xiǎo bēi de bīng hóngchá, yí kuài dàngāo, liǎng ge jīròu sānmíngzhì, liǎng bēi bīng shuǐ. Qǐng děng yíxià, mǎshàng lái.",
+     "english": "One small iced black tea, one piece of cake, two chicken sandwiches and two glasses of iced water. Please wait a moment; it'll be right out.",
+     "segs": [
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "冰",
+       "p": "bīng",
+       "wordId": "b2-4-4"
+      },
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-4-9"
+      },
+      {
+       "h": "蛋糕",
+       "p": "dàngāo",
+       "wordId": "b2-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "雞肉三明治",
+       "p": "jīròusānmíngzhì",
+       "wordId": "b2-4-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "冰水",
+       "p": "bīngshuǐ",
+       "wordId": "b2-4-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "馬上",
+       "p": "mǎshàng",
+       "wordId": "b2-4-22"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 86.29,
+      "end": 99.48
+     }
+    }
+   ],
+   "setting": "Gloria and Lisa order drinks and food at a coffee shop."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "的 with the noun left out",
+    "zh": "⋯⋯的"
+   },
+   "pattern": "modifier + 的  (the noun after 的 is left out)",
+   "explanation": [
+    "When it is clear from the context which noun is meant, you can drop the noun after **的**: 冰的 means the iced one (冰的牛奶), 小杯的 means the small-cup one."
+   ],
+   "examples": [
+    {
+     "hanzi": "麗莎，妳要喝牛奶嗎？",
+     "pinyin": "Lìshā, nǐ yào hē niúnǎi ma?",
+     "english": "Lisa, would you like to drink milk?",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "牛奶",
+       "p": "niúnǎi",
+       "wordId": "b2-4-2"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "要，我要喝冰的。",
+     "pinyin": "Yào, wǒ yào hē bīng de.",
+     "english": "Yes, I'd like the iced kind.",
+     "segs": [
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "冰",
+       "p": "bīng",
+       "wordId": "b2-4-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "您要大杯的紅茶還是小杯的？",
+     "pinyin": "Nín yào dà bēi de hóngchá háishì xiǎo bēi de?",
+     "english": "Would you like a large cup of black tea or a small one?",
+     "segs": [
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我要小杯的。",
+     "pinyin": "Wǒ yào xiǎo bēi de.",
+     "english": "I'd like a small one.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "大的電腦很好，小的也不錯。妳要買大的還是小的？",
+     "pinyin": "Dà de diànnǎo hěn hǎo, xiǎo de yě búcuò. Nǐ yào mǎi dà de háishì xiǎo de?",
+     "english": "Big computers are good, and small ones are not bad either. Do you want to buy a big one or a small one?",
+     "segs": [
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我要買小的。",
+     "pinyin": "Wǒ yào mǎi xiǎo de.",
+     "english": "I want to buy a small one.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳想吃哪一個包子？甜的還是鹹的？",
+     "pinyin": "Nǐ xiǎng chī nǎ yí ge bāozi? Tián de háishì xián de?",
+     "english": "Which bun would you like? A sweet one or a savory one?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "包子",
+       "p": "bāozi",
+       "wordId": "b2-3-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "甜",
+       "p": "tián",
+       "wordId": "b2-4-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "鹹",
+       "p": "xián",
+       "wordId": "b2-4-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "甜的。",
+     "pinyin": "Tián de.",
+     "english": "A sweet one.",
+     "segs": [
+      {
+       "h": "甜",
+       "p": "tián",
+       "wordId": "b2-4-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "如果 ..., 就 ...: if ..., then ...",
+    "zh": "如果⋯⋯，就⋯⋯"
+   },
+   "pattern": "如果 + condition，(S) + 就 + (adverb) + V (+ O)",
+   "explanation": [
+    "**如果** introduces a condition and can stand before or after the subject of the first clause. **就** goes before the verb (and before any other adverb) of the second clause and introduces the consequence.",
+    "Example from the book: 如果下雨，我就不去公園 (If it rains, I won't go to the park)."
+   ],
+   "examples": [
+    {
+     "hanzi": "如果您點一個雞肉三明治，我們就送您一杯飲料。",
+     "pinyin": "Rúguǒ nín diǎn yí ge jīròu sānmíngzhì, wǒmen jiù sòng nín yì bēi yǐnliào.",
+     "english": "If you order a chicken sandwich, we'll give you a free drink.",
+     "segs": [
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "雞肉三明治",
+       "p": "jīròusānmíngzhì",
+       "wordId": "b2-4-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "您",
+       "p": "nín",
+       "wordId": "b1-1-1"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文如果要請我吃晚飯，我就一定去。",
+     "pinyin": "Míngwén rúguǒ yào qǐng wǒ chī wǎnfàn, wǒ jiù yídìng qù.",
+     "english": "If Mingwen wants to treat me to dinner, I will definitely go.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "如果下雨，我就不去公園。",
+     "pinyin": "Rúguǒ xià yǔ, wǒ jiù bú qù gōngyuán.",
+     "english": "If it rains, I won't go to the park.",
+     "segs": [
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "如果媽媽今天不做晚飯，我就去美味餐廳吃。",
+     "pinyin": "Rúguǒ māma jīntiān bú zuò wǎnfàn, wǒ jiù qù Měiwèi Cāntīng chī.",
+     "english": "If Mom isn't cooking dinner today, I'll go eat at Měiwèi Restaurant.",
+     "segs": [
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "美味餐廳",
+       "p": "MěiwèiCāntīng",
+       "wordId": "b1-9-23"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "A 跟 B 一樣: A is the same as B",
+    "zh": "A跟B一樣"
+   },
+   "pattern": "A + 跟 + B + 一樣 (+ adjective / verb phrase)",
+   "explanation": [
+    "**A 跟 B 一樣** says that two people or things are alike. Add a description after 一樣 to say in what way: 一樣貴 (just as expensive).",
+    "When the two are alike in what they do, a verb phrase with **都** often follows: 我跟她一樣，都喜歡逛街 (She and I are the same: we both like shopping)."
+   ],
+   "examples": [
+    {
+     "hanzi": "我媽媽跟明文的媽媽一樣，都在小學教書。",
+     "pinyin": "Wǒ māma gēn Míngwén de māma yíyàng, dōu zài xiǎoxué jiāo shū.",
+     "english": "My mother is just like Mingwen's mother: both teach at an elementary school.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "小學",
+       "p": "xiǎoxué",
+       "wordId": "b1-3-17"
+      },
+      {
+       "h": "教書",
+       "p": "jiāoshū",
+       "wordId": "b1-4-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王先生跟張先生一樣，都喜歡吃蛋糕。",
+     "pinyin": "Wáng xiānshēng gēn Zhāng xiānshēng yíyàng, dōu xǐhuān chī dàngāo.",
+     "english": "Mr. Wang is the same as Mr. Zhang: both like to eat cake.",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "張",
+       "p": "Zhāng",
+       "wordId": "b1-1-21"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "蛋糕",
+       "p": "dàngāo",
+       "wordId": "b2-4-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師跟王老師一樣忙。",
+     "pinyin": "Lǐ lǎoshī gēn Wáng lǎoshī yíyàng máng.",
+     "english": "Teacher Li is just as busy as Teacher Wang.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他的太陽眼鏡跟我的一樣貴。",
+     "pinyin": "Tā de tàiyáng yǎnjìng gēn wǒ de yíyàng guì.",
+     "english": "His sunglasses are just as expensive as mine.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "太陽眼鏡",
+       "p": "tàiyángyǎnjìng",
+       "wordId": "b2-2-21"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How does Gloria want her coffee?",
+   "options": [
+    "Black with sugar",
+    "With milk and no sugar",
+    "Iced with sugar",
+    "With cream and sugar"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Lisa order to drink?",
+   "options": [
+    "A large hot coffee",
+    "A small iced black tea",
+    "A large iced water",
+    "A medium hot tea"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why doesn't Lisa want the cake?",
+   "options": [
+    "She is full",
+    "It is too expensive",
+    "It is too sweet",
+    "She does not like cake"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do you get free if you order a chicken sandwich?",
+   "options": [
+    "A piece of cake",
+    "A drink",
+    "A second sandwich",
+    "Nothing"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-12"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How many chicken sandwiches do they order in the end?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-17"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-4-text.mp3",
+    "duration": 99.8,
+    "bytes": 399692
+   }
+  }
+ }
+}

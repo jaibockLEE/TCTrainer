@@ -1,0 +1,2701 @@
+{
+ "schema": 1,
+ "id": "4-9",
+ "book": 4,
+ "lesson": 9,
+ "title": {
+  "zh": "臺灣的原住民族",
+  "pinyin": "Táiwān de Yuánzhùmínzú",
+  "en": "Taiwan’s Indigenous Peoples"
+ },
+ "estMinutes": 14,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Give an overview of Taiwan’s Indigenous Peoples.",
+    "Describe some cultural characteristics of Taiwan’s Indigenous Peoples.",
+    "Talk about cultural events, objects or practices you find interesting."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "陳芳宜",
+      "pinyin": "Chén Fāngyí",
+      "en": "Chen Fangyi"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "莉亞，中秋節快到了，放三天假，妳打算做什麼呢？",
+     "pinyin": "Lìyǎ, Zhōngqiūjié kuài dào le, fàng sān tiān jià, nǐ dǎsuàn zuò shénme ne?",
+     "english": "Liya, the Mid-Autumn Festival is coming and we have three days off. What are you planning to do?",
+     "segs": [
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "中秋節",
+       "p": "Zhōngqiūjié",
+       "wordId": "b4-9-2"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "放",
+       "p": "fàng",
+       "wordId": "b3-10-32"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "天",
+       "p": "tiān"
+      },
+      {
+       "h": "假",
+       "p": "jià"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 8.26
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我要去東部旅行，因為我對臺灣原住民族的文化非常有興趣。",
+     "pinyin": "Wǒ yào qù dōngbù lǚxíng, yīnwèi wǒ duì Táiwān yuánzhùmínzú de wénhuà fēicháng yǒu xìngqù.",
+     "english": "I'm going to travel to the east, because I'm very interested in the culture of Taiwan's Indigenous Peoples.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "東部",
+       "p": "dōngbù",
+       "wordId": "b3-1-15"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 9.61,
+      "end": 19.59
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "臺灣東部很值得去看看，不但可以看到原住民族的文化，還可以欣賞美麗的太平洋海岸。",
+     "pinyin": "Táiwān dōngbù hěn zhídé qù kànkàn, búdàn kěyǐ kàndào yuánzhùmínzú de wénhuà, hái kěyǐ xīnshǎng měilì de Tàipíngyáng hǎi'àn.",
+     "english": "Eastern Taiwan is well worth visiting. Not only can you see the culture of the Indigenous Peoples, you can also enjoy the beautiful Pacific coast.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "東部",
+       "p": "dōngbù",
+       "wordId": "b3-1-15"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "值得",
+       "p": "zhídé",
+       "wordId": "b4-6-16"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "欣賞",
+       "p": "xīnshǎng",
+       "wordId": "b4-6-21"
+      },
+      {
+       "h": "美麗",
+       "p": "měilì",
+       "wordId": "b4-9-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "太平洋",
+       "p": "Tàipíngyáng",
+       "wordId": "b4-9-26"
+      },
+      {
+       "h": "海岸",
+       "p": "hǎi'àn",
+       "wordId": "b4-9-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.19,
+      "end": 33.34
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "聽說臺灣原住民族有很多族群，一共有多少個呢？",
+     "pinyin": "Tīngshuō Táiwān yuánzhùmínzú yǒu hěn duō zúqún, yígòng yǒu duōshǎo ge ne?",
+     "english": "I heard that Taiwan's Indigenous Peoples have many groups. How many are there altogether?",
+     "segs": [
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 34.81,
+      "end": 42.75
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "原住民族一共有十六個族群，他們住在臺灣各地。",
+     "pinyin": "Yuánzhùmínzú yígòng yǒu shíliù ge zúqún, tāmen zhùzài Táiwān gè dì.",
+     "english": "There are sixteen groups in all, and they live all over Taiwan.",
+     "segs": [
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "一共",
+       "p": "yígòng",
+       "wordId": "b2-5-21"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "十六",
+       "p": "shíliù"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.27,
+      "end": 50.94
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "各族群的文化有很大的差別嗎？",
+     "pinyin": "Gè zúqún de wénhuà yǒu hěn dà de chābié ma?",
+     "english": "Are there big differences between the cultures of the different groups?",
+     "segs": [
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "差別",
+       "p": "chābié",
+       "wordId": "b4-9-7"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 52.58,
+      "end": 57.16
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "不同的族群，在語言、文化、風俗習慣上，各有各的特色。最大的族群是阿美族，大部分住在花蓮和臺東。",
+     "pinyin": "Bùtóng de zúqún, zài yǔyán, wénhuà, fēngsú xíguàn shàng, gè yǒu gè de tèsè. Zuì dà de zúqún shì Āměizú, dà bùfèn zhùzài Huālián hàn Táidōng.",
+     "english": "Different groups each have their own characteristics in language, culture and customs. The largest group is the Amis, most of whom live in Hualien and Taitung.",
+     "segs": [
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "語言",
+       "p": "yǔyán",
+       "wordId": "b4-9-8"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "風俗",
+       "p": "fēngsú",
+       "wordId": "b4-9-9"
+      },
+      {
+       "h": "習慣",
+       "p": "xíguàn",
+       "wordId": "b3-5-13"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "阿美族",
+       "p": "Āměizú",
+       "wordId": "b4-9-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大部分",
+       "p": "dàbùfèn",
+       "wordId": "b4-4-33"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "花蓮",
+       "p": "Huālián",
+       "wordId": "b4-9-28"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "臺東",
+       "p": "Táidōng",
+       "wordId": "b4-9-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 58.58,
+      "end": 74.96
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "那麼我去東部旅行的選擇是正確的。下次我應該去哪裡？",
+     "pinyin": "Nàme wǒ qù dōngbù lǚxíng de xuǎnzé shì zhèngquè de. Xià cì wǒ yīnggāi qù nǎlǐ?",
+     "english": "Then my choice to travel to the east was right. Where should I go next time?",
+     "segs": [
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "東部",
+       "p": "dōngbù",
+       "wordId": "b3-1-15"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "選擇",
+       "p": "xuǎnzé",
+       "wordId": "b4-9-10"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "正確",
+       "p": "zhèngquè",
+       "wordId": "b3-10-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 76.35,
+      "end": 86.05
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "我建議妳去屏東的「臺灣原住民族文化園區」，那裡有原住民族的傳統文化和生活方式的展覽，",
+     "pinyin": "Wǒ jiànyì nǐ qù Píngdōng de ‘Táiwān yuánzhùmínzú wénhuà yuánqū’, nàlǐ yǒu yuánzhùmínzú de chuántǒng wénhuà hàn shēnghuó fāngshì de zhǎnlǎn,",
+     "english": "I suggest you go to the \"Taiwan Indigenous Peoples Cultural Park\" in Pingtung. There are exhibitions of the Indigenous Peoples' traditional culture and way of life there,",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "建議",
+       "p": "jiànyì",
+       "wordId": "b3-3-16"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "屏東",
+       "p": "Píngdōng",
+       "wordId": "b4-9-30"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "園區",
+       "p": "yuánqū"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "展覽",
+       "p": "zhǎnlǎn",
+       "wordId": "b4-9-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 87.39,
+      "end": 100.98
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "另外還有手工藝教學活動。",
+     "pinyin": "lìngwài hái yǒu shǒugōngyì jiàoxué huódòng.",
+     "english": "and also handicraft teaching activities.",
+     "segs": [
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "手工藝",
+       "p": "shǒugōngyì",
+       "wordId": "b4-9-12"
+      },
+      {
+       "h": "教學",
+       "p": "jiàoxué"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 101.66,
+      "end": 105.67
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "太好了！我可以順便學一點原住民族的手工藝，去了一定很有收穫。",
+     "pinyin": "Tài hǎo le! Wǒ kěyǐ shùnbiàn xué yìdiǎn yuánzhùmínzú de shǒugōngyì, qùle yídìng hěn yǒu shōuhuò.",
+     "english": "Great! I can learn a bit of the Indigenous Peoples' handicrafts while I'm there. It will definitely be rewarding.",
+     "segs": [
+      {
+       "h": "太好了",
+       "p": "tàihǎole",
+       "wordId": "b1-9-22"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "順便",
+       "p": "shùnbiàn",
+       "wordId": "b3-7-2"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "手工藝",
+       "p": "shǒugōngyì",
+       "wordId": "b4-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "去了",
+       "p": "qùle"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "收穫",
+       "p": "shōuhuò",
+       "wordId": "b4-9-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 107.01,
+      "end": 118.16
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "妳也可以安排一趟環島旅行。",
+     "pinyin": "Nǐ yě kěyǐ ānpái yí tàng huándǎo lǚxíng.",
+     "english": "You could also plan a trip around the island.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "安排",
+       "p": "ānpái",
+       "wordId": "b3-9-23"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "趟",
+       "p": "tàng",
+       "wordId": "b4-9-14"
+      },
+      {
+       "h": "環島",
+       "p": "huándǎo",
+       "wordId": "b4-9-15"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 119.97,
+      "end": 123.89
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "臺灣有名的景點，像阿里山、日月潭、墾丁等，都有不同的原住民族部落，而且也有不同的祭典活動。",
+     "pinyin": "Táiwān yǒumíng de jǐngdiǎn, xiàng Ālǐshān, Rìyuètán, Kěndīng děng, dōu yǒu bùtóng de yuánzhùmínzú bùluò, érqiě yě yǒu bùtóng de jìdiǎn huódòng.",
+     "english": "Taiwan's famous scenic spots, such as Alishan, Sun Moon Lake and Kenting, all have different Indigenous tribes, and also different festival activities.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "景點",
+       "p": "jǐngdiǎn",
+       "wordId": "b4-9-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "像",
+       "p": "xiàng",
+       "wordId": "b4-9-16"
+      },
+      {
+       "h": "阿里山",
+       "p": "Ālǐshān",
+       "wordId": "b4-9-32"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "日月潭",
+       "p": "Rìyuètán",
+       "wordId": "b4-9-33"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "墾丁",
+       "p": "Kěndīng",
+       "wordId": "b4-9-34"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "部落",
+       "p": "bùluò",
+       "wordId": "b4-9-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b4-9-20"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 124.61,
+      "end": 139.86
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "我看過一個小島原住民族的祭典影片，他們的祭典跟魚有關。",
+     "pinyin": "Wǒ kànguò yí ge xiǎo dǎo yuánzhùmínzú de jìdiǎn yǐngpiàn, tāmen de jìdiǎn gēn yú yǒuguān.",
+     "english": "I've seen a video of the festival of the Indigenous People of a small island; their festival has to do with fish.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "看過",
+       "p": "kànguò"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "島",
+       "p": "dǎo",
+       "wordId": "b4-9-21"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b4-9-20"
+      },
+      {
+       "h": "影片",
+       "p": "yǐngpiàn",
+       "wordId": "b4-9-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b4-9-20"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "有關",
+       "p": "yǒuguān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 141.28,
+      "end": 150.51
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "那是蘭嶼，在臺灣東邊。那裡的原住民族習俗常跟海洋有關，他們做的船也非常漂亮。",
+     "pinyin": "Nà shì Lányǔ, zài Táiwān dōngbiān. Nàlǐ de yuánzhùmínzú xísú cháng gēn hǎiyáng yǒuguān, tāmen zuò de chuán yě fēicháng piàoliàng.",
+     "english": "That's Lanyu, to the east of Taiwan. The customs of the Indigenous people there are often related to the ocean, and the boats they make are very beautiful too.",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "蘭嶼",
+       "p": "Lányǔ",
+       "wordId": "b4-9-35"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "東邊",
+       "p": "dōngbiān",
+       "wordId": "b4-9-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "習俗",
+       "p": "xísú",
+       "wordId": "b4-8-10"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "海洋",
+       "p": "hǎiyáng",
+       "wordId": "b4-9-24"
+      },
+      {
+       "h": "有關",
+       "p": "yǒuguān"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "船",
+       "p": "chuán",
+       "wordId": "b3-2-6"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "漂亮",
+       "p": "piàoliàng",
+       "wordId": "b2-7-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 152.03,
+      "end": 165.14
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "他們的音樂和舞蹈，都很特別，我非去看看不可！",
+     "pinyin": "Tāmen de yīnyuè hàn wǔdào, dōu hěn tèbié, wǒ fēi qù kànkàn bùkě!",
+     "english": "Their music and dance are both very special. I absolutely must go see them!",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "舞蹈",
+       "p": "wǔdào",
+       "wordId": "b4-9-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "非",
+       "p": "fēi"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "不可",
+       "p": "bùkě"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 166.87,
+      "end": 174.29
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "是啊！妳也可以跟著學學。",
+     "pinyin": "Shì a! Nǐ yě kěyǐ gēnzhe xuéxué.",
+     "english": "Yes! You can also learn along with them.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "跟著",
+       "p": "gēnzhe"
+      },
+      {
+       "h": "學學",
+       "p": "xuéxué"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 175.54,
+      "end": 179.42
+     }
+    }
+   ],
+   "setting": "Fangyi and Gloria talk about Gloria's holiday trip to eastern Taiwan."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Each V her/his/its own…",
+    "zh": "各 V 各 的"
+   },
+   "pattern": "各 V 各 的",
+   "explanation": [
+    "The sentence pattern 各gè V 各gè 的de in the second clause of a sentence expresses differentiation of an attribute among different components, or an action on the part of different parties regarding a situation specified in the first clause. When differentiating attributes among components, the verb in the pattern is 有yǒu (Example 1). Often, the second clause of such Mandarin sentences is more naturally rendered into English as a clause of apposition, in which case the verb “have/has” becomes “with” (i.e., “There are many kinds of Taiwan tea, each with its own flavor.”). When differentiating actions of various parties of a group specified in the first clause, the object of the verb is often omitted (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "運動有很多種，各有各的好處。",
+     "pinyin": "Yùndòng yǒu hěn duō zhǒng, gè yǒu gè de hǎochù.",
+     "english": "There are many kinds of exercise; each has its good points.",
+     "segs": [
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "好處",
+       "p": "hǎochù",
+       "wordId": "b3-6-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "陳芳宜跟妹妹興趣不同，去博物館的時候，她們各看各的。",
+     "pinyin": "Chén Fāngyí gēn mèimei xìngqù bùtóng, qù bówùguǎn de shíhòu, tāmen gè kàn gè de.",
+     "english": "Chen Fang-Yi and her sister have different interests. When [they] go to a museum, each [of them] looks at her own [objects].",
+     "segs": [
+      {
+       "h": "陳",
+       "p": "chén"
+      },
+      {
+       "h": "芳宜",
+       "p": "Fāngyí"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "博物館",
+       "p": "bówùguǎn",
+       "wordId": "b4-6-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "父母希望全家一起吃晚餐，但是早飯可以各吃各的。",
+     "pinyin": "Fùmǔ xīwàng quán jiā yìqǐ chī wǎncān, dànshì zǎofàn kěyǐ gè chī gè de.",
+     "english": "The parents expect the whole family to eat dinner together, but each [family member] can eat their own breakfast.",
+     "segs": [
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "全",
+       "p": "quán"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚餐",
+       "p": "wǎncān"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "早飯",
+       "p": "zǎofàn",
+       "wordId": "b2-8-8"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們一起去逛夜市，因為想買的東西不一樣，所以各逛各的。",
+     "pinyin": "Tāmen yìqǐ qù guàng yèshì, yīnwèi xiǎng mǎi de dōngxi bù yíyàng, suǒyǐ gè guàng gè de.",
+     "english": "They went together to shop at the night market, [but] because they wanted to buy different things, they each browsed their own [part].",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "... and the like/... and so on/... etc.",
+    "zh": "……等"
+   },
+   "pattern": "……等",
+   "explanation": [
+    "The particle 等děng is often appended to the enumeration of multiple parallel elements to imply that there may be additional elements unspecified for reasons of brevity, obviousness or convenience (Example 1). This particle is used far more frequently and casually in Mandarin than is customary or warranted in standard English practice, especially when only a couple of elements have been specified, or when the elements are not strongly equivalent in logical terms (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "這家店的飲料很多，像茶、咖啡、果汁等都有。",
+     "pinyin": "Zhè jiā diàn de yǐnliào hěn duō, xiàng chá, kāfēi, guǒzhī děng dōu yǒu.",
+     "english": "This shop has many beverages, such as tea, coffee, fruit juice, etc.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "店",
+       "p": "diàn"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "像",
+       "p": "xiàng",
+       "wordId": "b4-9-16"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "果汁",
+       "p": "guǒzhī",
+       "wordId": "b2-8-10"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李國成愛唱歌，除了華語歌，英文歌、日本歌等，他也會唱。",
+     "pinyin": "Lǐ Guóchéng ài chànggē, chúle Huáyǔ gē, Yīngwén gē, Rìběn gē děng, tā yě huì chàng.",
+     "english": "Li Guo-Cheng loves to sing [songs]. Besides Chinese songs, he can sing English songs and Japanese songs, among others.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "國成",
+       "p": "Guóchéng"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "歌",
+       "p": "gē"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "英文",
+       "p": "Yīngwén",
+       "wordId": "b2-10-18"
+      },
+      {
+       "h": "歌",
+       "p": "gē"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "日本",
+       "p": "Rìběn",
+       "wordId": "b2-6-25"
+      },
+      {
+       "h": "歌",
+       "p": "gē"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "唱",
+       "p": "chàng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們結婚請了很多客人，親戚、同學、朋友等，都收到了喜帖。",
+     "pinyin": "Tāmen jiéhūn qǐngle hěn duō kèrén, qīnqī, tóngxué, péngyǒu děng, dōu shōudào le xǐtiě.",
+     "english": "They invited many guests to their wedding. Relatives, classmates, friends, and so on, all received a wedding invitation.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "結婚",
+       "p": "jiéhūn"
+      },
+      {
+       "h": "請了",
+       "p": "qǐngle"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "客人",
+       "p": "kèrén",
+       "wordId": "b4-8-35"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "親戚",
+       "p": "qīnqī",
+       "wordId": "b3-7-3"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "同學",
+       "p": "tóngxué",
+       "wordId": "b3-1-1"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "收到",
+       "p": "shōudào",
+       "wordId": "b4-8-3"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "喜帖",
+       "p": "xǐtiě",
+       "wordId": "b4-8-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這個城市的建築有中式的、西式的等，都非常有特色。",
+     "pinyin": "Zhè ge chéngshì de jiànzhú yǒu zhòngshì de, xīshì de děng, dōu fēicháng yǒu tèsè.",
+     "english": "This city has Chinese-style buildings, Western-style buildings and so forth, all with distinctive characteristics.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "中式",
+       "p": "zhòngshì",
+       "wordId": "b4-6-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "西式",
+       "p": "xīshì",
+       "wordId": "b4-6-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "[simply] must/have [got] to V/VP",
+    "zh": "非 V/VP 不可"
+   },
+   "pattern": "非 V/VP 不可",
+   "explanation": [
+    "The sentence pattern 非fēi V/VP 不可bùkě stresses the speaker’s determination or subjective perceptions of the absolute necessity to achieve or complete the action specified by the verb phrase in the clause in which the pattern appears."
+   ],
+   "examples": [
+    {
+     "hanzi": "只要去夜市，我就非吃雞排不可。",
+     "pinyin": "Zhǐyào qù yèshì, wǒ jiù fēi chī jīpái bùkě.",
+     "english": "Whenever I go to a night market, I simply have to eat a chicken cutlet!",
+     "segs": [
+      {
+       "h": "只要",
+       "p": "zhǐyào",
+       "wordId": "b4-7-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "非",
+       "p": "fēi"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "雞排",
+       "p": "jīpái",
+       "wordId": "b4-5-10"
+      },
+      {
+       "h": "不可",
+       "p": "bùkě"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "故宮博物院你非去參觀不可。",
+     "pinyin": "Gùgōng bówùyuàn nǐ fēi qù cānguān bùkě.",
+     "english": "You must visit the National Palace Museum.",
+     "segs": [
+      {
+       "h": "故宮",
+       "p": "gùgōng"
+      },
+      {
+       "h": "博物院",
+       "p": "bówùyuàn"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "非",
+       "p": "fēi"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "參觀",
+       "p": "cānguān",
+       "wordId": "b4-6-17"
+      },
+      {
+       "h": "不可",
+       "p": "bùkě"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家裡太亂了，這個週末我非打掃一下不可。",
+     "pinyin": "Jiālǐ tài luàn le, zhè ge zhōumò wǒ fēi dǎsǎo yíxià bùkě.",
+     "english": "It is too messy in this house. This weekend, I have got to clean [it] up.",
+     "segs": [
+      {
+       "h": "家裡",
+       "p": "jiālǐ"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "亂",
+       "p": "luàn",
+       "wordId": "b4-6-32"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "非",
+       "p": "fēi"
+      },
+      {
+       "h": "打掃",
+       "p": "dǎsǎo",
+       "wordId": "b3-9-6"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "不可",
+       "p": "bùkě"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "雖然那件禮服不錯，可是我認為不是非買不可。",
+     "pinyin": "Suīrán nà jiàn lǐfú búcuò, kěshì wǒ rènwéi bú shì fēi mǎi bùkě.",
+     "english": "Although that dress is pretty nice, I don’t think it is a “must buy”!",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "禮服",
+       "p": "lǐfú",
+       "wordId": "b4-8-14"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "認為",
+       "p": "rènwéi",
+       "wordId": "b4-4-17"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "非",
+       "p": "fēi"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "不可",
+       "p": "bùkě"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-9-text.mp3",
+    "duration": 179.74,
+    "bytes": 719485
+   }
+  }
+ }
+}

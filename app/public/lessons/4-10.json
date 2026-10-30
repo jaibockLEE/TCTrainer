@@ -1,0 +1,2924 @@
+{
+ "schema": 1,
+ "id": "4-10",
+ "book": 4,
+ "lesson": 10,
+ "title": {
+  "zh": "我的臺灣經驗",
+  "pinyin": "Wǒ de Táiwān Jīngyàn",
+  "en": "My Taiwan Experience"
+ },
+ "estMinutes": 14,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Talk about living in a foreign country.",
+    "Explain an unforgettable life experience.",
+    "Describe how you feel about something."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "時間過得好快，一轉眼我在臺北住了快一年了。",
+     "pinyin": "Shíjiān guòde hǎo kuài, yìzhuǎnyǎn wǒ zài Táiběi zhùle kuài yì nián le.",
+     "english": "Time passes so quickly; in the blink of an eye I've lived in Taipei for nearly a year.",
+     "segs": [
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "過得",
+       "p": "guòde"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一轉眼",
+       "p": "yìzhuǎnyǎn",
+       "wordId": "b4-10-1"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "住了",
+       "p": "zhùle"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 8.2
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "這一年，我不但感受到臺灣人的友善和熱情，也有很大的收穫。",
+     "pinyin": "Zhè yì nián, wǒ búdàn gǎnshòu dào Táiwān rén de yǒushàn hàn rèqíng, yě yǒu hěn dà de shōuhuò.",
+     "english": "This year I've not only felt the friendliness and warmth of the Taiwanese people, I've also gained a great deal.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "感受",
+       "p": "gǎnshòu",
+       "wordId": "b4-10-2"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "友善",
+       "p": "yǒushàn",
+       "wordId": "b3-10-29"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "熱情",
+       "p": "rèqíng",
+       "wordId": "b4-10-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "收穫",
+       "p": "shōuhuò",
+       "wordId": "b4-9-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 9.43,
+      "end": 19.03
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "來臺灣以前，我有點擔心，怕不能適應亞洲的環境，沒想到一切都很順利。",
+     "pinyin": "Lái Táiwān yǐqián, wǒ yǒudiǎn dānxīn, pà bù néng shìyìng Yàzhōu de huánjìng, méi xiǎngdào yíqiè dōu hěn shùnlì.",
+     "english": "Before coming to Taiwan I was a bit worried that I couldn't adapt to the Asian environment, but to my surprise everything went smoothly.",
+     "segs": [
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "以前",
+       "p": "yǐqián",
+       "wordId": "b3-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有點",
+       "p": "yǒudiǎn"
+      },
+      {
+       "h": "擔心",
+       "p": "dānxīn",
+       "wordId": "b4-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "怕",
+       "p": "pà",
+       "wordId": "b3-3-10"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "適應",
+       "p": "shìyìng",
+       "wordId": "b3-6-4"
+      },
+      {
+       "h": "亞洲",
+       "p": "Yàzhōu",
+       "wordId": "b2-10-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "一切",
+       "p": "yíqiè",
+       "wordId": "b3-6-1"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "順利",
+       "p": "shùnlì",
+       "wordId": "b3-7-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 20.67,
+      "end": 33.17
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "在生活上沒問題的原因是臺北很現代化，也很國際化。",
+     "pinyin": "Zài shēnghuó shàng méi wèntí de yuányīn shì Táiběi hěn xiàndàihuà, yě hěn guójìhuà.",
+     "english": "The reason I had no problems in daily life is that Taipei is very modern and international.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "原因",
+       "p": "yuányīn",
+       "wordId": "b4-10-4"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "現代化",
+       "p": "xiàndàihuà",
+       "wordId": "b4-10-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "國際化",
+       "p": "guójìhuà",
+       "wordId": "b4-10-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 34.48,
+      "end": 43.31
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "這裡有二十四小時營業的便利商店，有賣各種小吃和日用品的夜市，",
+     "pinyin": "Zhèlǐ yǒu èrshísì xiǎoshí yíngyè de biànlì shāngdiàn, yǒu mài gè zhǒng xiǎochī hàn rìyòngpǐn de yèshì,",
+     "english": "There are convenience stores open twenty-four hours, night markets selling all kinds of snacks and daily goods,",
+     "segs": [
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "二十四",
+       "p": "èrshísì"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "營業",
+       "p": "yíngyè",
+       "wordId": "b4-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "便利商店",
+       "p": "biànlìshāngdiàn",
+       "wordId": "b4-3-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "賣",
+       "p": "mài",
+       "wordId": "b2-8-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "小吃",
+       "p": "xiǎochī",
+       "wordId": "b3-10-28"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "日用品",
+       "p": "rìyòngpǐn",
+       "wordId": "b4-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.35,
+      "end": 54.75
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "還有賣各國食物的餐廳，讓我吃東西、買東西都很容易。",
+     "pinyin": "hái yǒu mài gè guó shíwù de cāntīng, ràng wǒ chī dōngxi, mǎi dōngxi dōu hěn róngyì.",
+     "english": "and restaurants selling food from many countries, which make it very easy for me to eat and shop.",
+     "segs": [
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "賣",
+       "p": "mài",
+       "wordId": "b2-8-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "國",
+       "p": "guó"
+      },
+      {
+       "h": "食物",
+       "p": "shíwù",
+       "wordId": "b4-10-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 55.62,
+      "end": 64.59
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "另外，我對臺北印象最深刻的就是又乾淨又便宜的捷運，不管去哪裡都很方便。",
+     "pinyin": "Lìngwài, wǒ duì Táiběi yìnxiàng zuì shēnkè de jiùshì yòu gānjìng yòu piányí de jiéyùn, bùguǎn qù nǎlǐ dōu hěn fāngbiàn.",
+     "english": "Also, what impressed me most about Taipei is the clean and inexpensive MRT; it's convenient to go anywhere.",
+     "segs": [
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "印象",
+       "p": "yìnxiàng",
+       "wordId": "b4-1-22"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "深刻",
+       "p": "shēnkè",
+       "wordId": "b4-10-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "就是",
+       "p": "jiùshì"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "乾淨",
+       "p": "gānjìng",
+       "wordId": "b4-3-5"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 65.64,
+      "end": 78.92
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "除了工作，我總是利用週末或假期去嘗試不同的事情，",
+     "pinyin": "Chúle gōngzuò, wǒ zǒngshì lìyòng zhōumò huò jiàqí qù chángshì bùtóng de shìqíng,",
+     "english": "Besides work, I always use weekends or holidays to try different things,",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "總是",
+       "p": "zǒngshì",
+       "wordId": "b4-6-25"
+      },
+      {
+       "h": "利用",
+       "p": "lìyòng",
+       "wordId": "b4-10-10"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "或",
+       "p": "huò"
+      },
+      {
+       "h": "假期",
+       "p": "jiàqí",
+       "wordId": "b2-10-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "嘗試",
+       "p": "chángshì",
+       "wordId": "b4-10-11"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "事情",
+       "p": "shìqíng",
+       "wordId": "b4-1-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 80.48,
+      "end": 88.92
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "得到了許多我人生中的第一次經驗。比方說去逛夜市吃了臭豆腐；去KTV唱了華語歌；",
+     "pinyin": "dédàole xǔduō wǒ rénshēng zhōng de dì-yī cì jīngyàn. Bǐfāng shuō qù guàng yèshì chīle chòudòufǔ; qù KTV chàngle Huáyǔ gē;",
+     "english": "and I've had many of my life's firsts. For example, going to a night market and eating stinky tofu; going to KTV and singing Chinese songs;",
+     "segs": [
+      {
+       "h": "得到了",
+       "p": "dédàole"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "人生",
+       "p": "rénshēng",
+       "wordId": "b4-10-13"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "第一",
+       "p": "dì-yī"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "比方說",
+       "p": "bǐfāngshuō",
+       "wordId": "b4-10-30"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "吃了",
+       "p": "chīle"
+      },
+      {
+       "h": "臭豆腐",
+       "p": "chòudòufǔ",
+       "wordId": "b4-5-16"
+      },
+      {
+       "h": "；",
+       "p": ""
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "KTV",
+       "p": "KTV"
+      },
+      {
+       "h": "唱了",
+       "p": "chàngle"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "歌",
+       "p": "gē"
+      },
+      {
+       "h": "；",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 89.78,
+      "end": 104.96
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "去看原住民族部落文化，學了舞蹈跟手工藝；",
+     "pinyin": "qù kàn yuán zhù mínzú bùluò wénhuà, xuéle wǔdào gēn shǒugōngyì;",
+     "english": "visiting Indigenous tribal cultures and learning dance and handicrafts;",
+     "segs": [
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "部落",
+       "p": "bùluò",
+       "wordId": "b4-9-19"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "學了",
+       "p": "xuéle"
+      },
+      {
+       "h": "舞蹈",
+       "p": "wǔdào",
+       "wordId": "b4-9-25"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "手工藝",
+       "p": "shǒugōngyì",
+       "wordId": "b4-9-12"
+      },
+      {
+       "h": "；",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 105.98,
+      "end": 112.43
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "去參加婚禮，還包了紅包。這些難得的經驗給我的人生帶來許多美好的回憶。",
+     "pinyin": "qù cānjiā hūnlǐ, hái bāole hóngbāo. Zhèxiē nándé de jīngyàn gěi wǒ de rénshēng dàilái xǔduō měihǎo de huíyì.",
+     "english": "attending a wedding and even giving a red envelope. These rare experiences have brought me many wonderful memories.",
+     "segs": [
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "婚禮",
+       "p": "hūnlǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "包了",
+       "p": "bāole"
+      },
+      {
+       "h": "紅包",
+       "p": "hóngbāo",
+       "wordId": "b4-8-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "難得",
+       "p": "nándé",
+       "wordId": "b4-10-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人生",
+       "p": "rénshēng",
+       "wordId": "b4-10-13"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái",
+       "wordId": "b4-10-15"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "美好",
+       "p": "měihǎo",
+       "wordId": "b4-1-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "回憶",
+       "p": "huíyì",
+       "wordId": "b4-10-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 113.43,
+      "end": 124.84
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "旅行時，我買了很多紀念品，打算帶回去送給朋友。",
+     "pinyin": "Lǚxíng shí, wǒ mǎile hěn duō jìniànpǐn, dǎsuàn dài huíqù sòng gěi péngyǒu.",
+     "english": "When traveling, I bought many souvenirs, which I plan to take back as gifts for friends.",
+     "segs": [
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "買了",
+       "p": "mǎile"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "紀念品",
+       "p": "jìniànpǐn",
+       "wordId": "b4-10-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "回去",
+       "p": "huíqù"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 126.28,
+      "end": 133.93
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "當然我也要帶道地的臺灣茶和鳳梨酥回去讓何希嚐嚐。",
+     "pinyin": "Dāngrán wǒ yě yào dài dàodì de Táiwān chá hàn fènglísū huíqù ràng Héxī chángcháng.",
+     "english": "Of course I also want to take authentic Taiwan tea and pineapple cakes back for Hexi to taste.",
+     "segs": [
+      {
+       "h": "當然",
+       "p": "dāngrán",
+       "wordId": "b3-4-5"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "道地",
+       "p": "dàodì",
+       "wordId": "b4-10-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "鳳梨酥",
+       "p": "fènglísū",
+       "wordId": "b4-10-19"
+      },
+      {
+       "h": "回去",
+       "p": "huíqù"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "嚐嚐",
+       "p": "chángcháng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 135.07,
+      "end": 143.64
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "要帶這麼多東西回去，我原來的行李箱一定裝不下，恐怕得再買一個了。",
+     "pinyin": "Yào dài zhème duō dōngxi huíqù, wǒ yuánlái de xínglǐxiāng yídìng zhuāng bú xià, kǒngpà děi zài mǎi yí ge le.",
+     "english": "With so many things to take back, my original suitcase certainly won't hold them all; I'm afraid I'll have to buy another one.",
+     "segs": [
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "回去",
+       "p": "huíqù"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "原來",
+       "p": "yuánlái",
+       "wordId": "b4-10-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "行李箱",
+       "p": "xínglǐxiāng",
+       "wordId": "b4-10-21"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "裝",
+       "p": "zhuāng",
+       "wordId": "b4-10-22"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "恐怕",
+       "p": "kǒngpà",
+       "wordId": "b4-10-23"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 144.94,
+      "end": 155.56
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "我剛開始學華語時聽過一句話，「想把語言學好，最好到那個語言環境裡住一段時間。」",
+     "pinyin": "Wǒ gāng kāishǐ xué Huáyǔ shí tīngguò yí jù huà, ‘xiǎng bǎ yǔyán xuéhǎo, zuìhǎo dào nà ge yǔyán huánjìng lǐ zhù yí duàn shíjiān.’",
+     "english": "When I first began studying Chinese, I heard a saying: \"If you want to learn a language well, it's best to live in that language environment for a while.\"",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "剛",
+       "p": "gāng",
+       "wordId": "b3-4-25"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "聽過",
+       "p": "tīngguò"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "句",
+       "p": "jù",
+       "wordId": "b3-7-9"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "語言",
+       "p": "yǔyán",
+       "wordId": "b4-9-8"
+      },
+      {
+       "h": "學好",
+       "p": "xuéhǎo"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "最好",
+       "p": "zuìhǎo",
+       "wordId": "b4-10-24"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "語言",
+       "p": "yǔyán",
+       "wordId": "b4-9-8"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "段",
+       "p": "duàn",
+       "wordId": "b4-10-25"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "」",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 157.65,
+      "end": 170.87
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "來臺灣以後，我發現這句話非常有道理。",
+     "pinyin": "Lái Táiwān yǐhòu, wǒ fāxiàn zhè jù huà fēicháng yǒu dàolǐ.",
+     "english": "Since coming to Taiwan, I've found this saying makes a lot of sense.",
+     "segs": [
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "發現",
+       "p": "fāxiàn",
+       "wordId": "b3-8-13"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "句",
+       "p": "jù",
+       "wordId": "b3-7-9"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "道理",
+       "p": "dàolǐ",
+       "wordId": "b4-10-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 172.1,
+      "end": 177.94
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "一般來說，我天天都能聽到華語，有機會跟別人說華語，所以我的華語，",
+     "pinyin": "Yìbān láishuō, wǒ tiāntiān dōu néng tīngdào Huáyǔ, yǒu jīhuì gēn biérén shuō Huáyǔ, suǒyǐ wǒ de Huáyǔ,",
+     "english": "Generally speaking, I can hear Mandarin every day and have chances to speak it with others, so my Chinese,",
+     "segs": [
+      {
+       "h": "一般來說",
+       "p": "yìbānláishuō",
+       "wordId": "b4-10-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "天天",
+       "p": "tiāntiān",
+       "wordId": "b2-6-15"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "聽到",
+       "p": "tīngdào"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "機會",
+       "p": "jīhuì",
+       "wordId": "b2-10-11"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "別人",
+       "p": "biérén",
+       "wordId": "b4-10-27"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 178.96,
+      "end": 190.1
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "不管聽力或是說話，都進步得非常快，這是我當初沒想到的，算是一個意外的收穫吧。",
+     "pinyin": "Bùguǎn tīnglì huòshì shuōhuà, dōu jìnbù de fēicháng kuài, zhè shì wǒ dāngchū méi xiǎngdào de, suànshì yí ge yìwài de shōuhuò ba.",
+     "english": "both listening and speaking, has progressed very quickly, which I hadn't expected at the start; it counts as an unexpected gain.",
+     "segs": [
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "聽力",
+       "p": "tīnglì",
+       "wordId": "b3-10-10"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "說話",
+       "p": "shuōhuà",
+       "wordId": "b1-10-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "進步",
+       "p": "jìnbù",
+       "wordId": "b3-10-1"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "當初",
+       "p": "dāngchū",
+       "wordId": "b4-10-28"
+      },
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "算是",
+       "p": "suànshì"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "意外",
+       "p": "yìwài",
+       "wordId": "b4-10-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "收穫",
+       "p": "shōuhuò",
+       "wordId": "b4-9-13"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 190.25,
+      "end": 203.89
+     }
+    }
+   ],
+   "setting": "Gloria reflects on her almost one year in Taipei."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "give, bring [a benefit]",
+    "zh": "給……帶來……"
+   },
+   "pattern": "給……帶來……",
+   "explanation": [
+    "This sentence pattern 給gěi... 帶來dàilái... is used to assert or emphasize the beneficial (or detrimental) result of an action or situation that is the subject or topic of the sentence. The indirect object to whom the benefit (or detriment) is given or brought by the subject or topic follows 給gěi."
+   ],
+   "examples": [
+    {
+     "hanzi": "會說很多語言能給自己帶來更多工作機會。",
+     "pinyin": "Huì shuō hěn duō yǔyán néng gěi zìjǐ dàilái gèng duō gōngzuò jīhuì.",
+     "english": "Being able to speak many languages can bring one more work opportunities.",
+     "segs": [
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "語言",
+       "p": "yǔyán",
+       "wordId": "b4-9-8"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái",
+       "wordId": "b4-10-15"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "機會",
+       "p": "jīhuì",
+       "wordId": "b2-10-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "現代化的交通工具給人帶來很大的方便。",
+     "pinyin": "Xiàndàihuà de jiāotōng gōngjù gěi rén dàilái hěn dà de fāngbiàn.",
+     "english": "Modern[ized] means of transportation bring people great convenience.",
+     "segs": [
+      {
+       "h": "現代化",
+       "p": "xiàndàihuà",
+       "wordId": "b4-10-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái",
+       "wordId": "b4-10-15"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "看比賽給球迷帶來生活上的快樂。",
+     "pinyin": "Kàn bǐsài gěi qiúmí dàilái shēnghuó shàng de kuàilè.",
+     "english": "Watching games brings [ball] fans happiness in life.",
+     "segs": [
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "球迷",
+       "p": "qiúmí"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái",
+       "wordId": "b4-10-15"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "快樂",
+       "p": "kuàilè",
+       "wordId": "b1-8-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你為什麼要出國工作呢？",
+     "pinyin": "Nǐ wèishéme yào chūguó gōngzuò ne?",
+     "english": "Why do you want to go abroad to work?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishéme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "出國",
+       "p": "chūguó",
+       "wordId": "b2-10-7"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在外國工作的經驗會給我帶來好處的。",
+     "pinyin": "Zài wàiguó gōngzuò de jīngyàn huì gěi wǒ dàilái hǎochù de.",
+     "english": "The experience of working in a foreign country will give me advantages.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "外國",
+       "p": "wàiguó",
+       "wordId": "b3-3-5"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái",
+       "wordId": "b4-10-15"
+      },
+      {
+       "h": "好處",
+       "p": "hǎochù",
+       "wordId": "b3-6-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "[spatially] accommodate/hold/handle",
+    "zh": "V+ 得 / 不 + Complement 下"
+   },
+   "pattern": "V+ 得 / 不 + Complement 下",
+   "explanation": [
+    "The complement 下xià is appended to verbs to indicate whether potentially there is or is not sufficient space to accommodate the action or result of the action expressed by the verb. This grammatical structure only takes the form of V + 得de + 下xià in the affirmative, or V + 不bú + 下xià in the negative."
+   ],
+   "examples": [
+    {
+     "hanzi": "他非常愛喝珍珠奶茶，一次喝得下兩杯。",
+     "pinyin": "Tā fēicháng ài hē zhēnzhū nǎichá, yí cì hē de xià liǎng bēi.",
+     "english": "He really loves drinking bubble tea, [so] he can handle drinking two cups in one sitting.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b4-5-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "哥哥要買一個大背包，才裝得下他的電腦。",
+     "pinyin": "Gēge yào mǎi yí ge dà bēibāo, cái zhuāng de xià tā de diànnǎo.",
+     "english": "[My older] brother needs to buy a big [enough] backpack to accommodate [packing] his computer.",
+     "segs": [
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "背包",
+       "p": "bēibāo",
+       "wordId": "b2-2-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "裝",
+       "p": "zhuāng",
+       "wordId": "b4-10-22"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這間教室很大，坐得下二十個學生。",
+     "pinyin": "Zhè jiān jiàoshì hěn dà, zuò de xià èrshí ge xuéshēng.",
+     "english": "This class room is quite large. It can seat twenty students.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "間",
+       "p": "jiān",
+       "wordId": "b2-7-15"
+      },
+      {
+       "h": "教室",
+       "p": "jiàoshì",
+       "wordId": "b3-1-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "二十",
+       "p": "èrshí"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我現在不餓，吃不下一個大漢堡。",
+     "pinyin": "Wǒ xiànzài bú è, chī bú xià yí ge dà hànbǎo.",
+     "english": "I am not hungry now. I can’t handle eating a large hamburger.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "餓",
+       "p": "è",
+       "wordId": "b4-2-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "漢堡",
+       "p": "hànbǎo",
+       "wordId": "b2-8-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "generally speaking, / as a rule",
+    "zh": "一般來說"
+   },
+   "pattern": "一般來說",
+   "explanation": [
+    "This phrase is used to express what the speaker considers to be a generally prevalent situation, and is often placed at the start of the sentence or clause making the assertion."
+   ],
+   "examples": [
+    {
+     "hanzi": "一般來說，會說好幾個語言對找工作有幫助。",
+     "pinyin": "Yìbān láishuō, huì shuō hǎo jǐ ge yǔyán duì zhǎo gōngzuò yǒu bāngzhù.",
+     "english": "In general, being able to speak several languages is helpful for finding work.",
+     "segs": [
+      {
+       "h": "一般來說",
+       "p": "yìbānláishuō",
+       "wordId": "b4-10-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "語言",
+       "p": "yǔyán",
+       "wordId": "b4-9-8"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "找",
+       "p": "zhǎo",
+       "wordId": "b2-10-5"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "幫助",
+       "p": "bāngzhù",
+       "wordId": "b3-4-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "一般來說，在臺北，便利商店非常受歡迎。",
+     "pinyin": "Yibān láishuō, zài Táiběi, biànlì shāngdiàn fēicháng shòu huānyíng.",
+     "english": "Generally speaking, convenience stores are very popular in Taipei.",
+     "segs": [
+      {
+       "h": "一般來說",
+       "p": "yibānláishuō",
+       "wordId": "b4-10-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "便利商店",
+       "p": "biànlìshāngdiàn",
+       "wordId": "b4-3-17"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "臺灣人都不太在乎婚禮的習俗嗎？",
+     "pinyin": "Táiwān rén dōu bú tài zàihū hūnlǐ de xísú ma?",
+     "english": "Don’t Taiwanese care that much about wedding customs?",
+     "segs": [
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "在乎",
+       "p": "zàihū",
+       "wordId": "b4-8-20"
+      },
+      {
+       "h": "婚禮",
+       "p": "hūnlǐ"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "習俗",
+       "p": "xísú",
+       "wordId": "b4-8-10"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "一般來說，年輕人比較不在乎。",
+     "pinyin": "Yìbān láishuō, niánqīngrén bǐjiào bú zàihū.",
+     "english": "Generally speaking, young people do not care that much.",
+     "segs": [
+      {
+       "h": "一般來說",
+       "p": "yìbānláishuō",
+       "wordId": "b4-10-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "年輕人",
+       "p": "niánqīngrén"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "在乎",
+       "p": "zàihū",
+       "wordId": "b4-8-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在大城市租房子，哪裡的房子比較貴？",
+     "pinyin": "Zài dà chéngshì zū fángzi, nǎlǐ de fángzi bǐjiào guì?",
+     "english": "[When] renting housing in a city, where is housing more expensive?",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "一般來說，離捷運站近的房子比較貴。",
+     "pinyin": "Yìbān láishuō, lí jiéyùnzhàn jìn de fángzi bǐjiào guì.",
+     "english": "In general, housing near MRT stations is relatively pricey.",
+     "segs": [
+      {
+       "h": "一般來說",
+       "p": "yìbānláishuō",
+       "wordId": "b4-10-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "捷運站",
+       "p": "jiéyùnzhàn",
+       "wordId": "b4-3-36"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-10-text.mp3",
+    "duration": 204.21,
+    "bytes": 817309
+   }
+  }
+ }
+}

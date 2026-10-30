@@ -1,0 +1,1319 @@
+{
+ "schema": 1,
+ "id": "1-2",
+ "book": 1,
+ "lesson": 2,
+ "title": {
+  "zh": "我有兩個弟弟",
+  "pinyin": "Wǒ Yǒu Liǎng ge Dìdi",
+  "en": "I Have Two Younger Brothers"
+ },
+ "estMinutes": 8,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Quantify and describe family members",
+    "Ask others if they have siblings"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "明文，你好。",
+     "pinyin": "Míngwén, nǐ hǎo.",
+     "english": "Mingwen, hello.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "míngwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 3.37
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "妳好，Gloria。",
+     "pinyin": "Nǐ hǎo, Gloria.",
+     "english": "Hello, Gloria.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 3.91,
+      "end": 6.36
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "明文，你有兄弟姊妹嗎？",
+     "pinyin": "Míngwén, nǐ yǒu xiōngdì jiěmèi ma?",
+     "english": "Mingwen, do you have brothers and sisters?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "míngwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兄弟姊妹",
+       "p": "xiōngdìjiěmèi",
+       "wordId": "b1-2-13"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 7.27,
+      "end": 11.68
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我有一個姊姊，兩個弟弟。妳呢？",
+     "pinyin": "Wǒ yǒu yí ge jiějie, liǎng ge dìdi. Nǐ ne?",
+     "english": "I have one older sister and two younger brothers. And you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 12.28,
+      "end": 17.87
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "我也有一個姊姊。",
+     "pinyin": "Wǒ yě yǒu yí ge jiějie.",
+     "english": "I also have one older sister.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.7,
+      "end": 21.12
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "妳有哥哥嗎？",
+     "pinyin": "Nǐ yǒu gēge ma?",
+     "english": "Do you have an older brother?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.93,
+      "end": 23.85
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "我沒有哥哥，也沒有弟弟。我只有一個姊姊。",
+     "pinyin": "Wǒ méi yǒu gēge, yě méi yǒu dìdi. Wǒ zhǐ yǒu yí ge jiějie.",
+     "english": "I have no older brothers and no younger brothers. I only have one older sister.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 24.85,
+      "end": 32.36
+     }
+    }
+   ],
+   "setting": "Gloria and Mingwen talk about their brothers and sisters."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "有 / 沒有: \"to have\" and \"to not have\"",
+    "zh": "有 / 沒有"
+   },
+   "pattern": "S + 有 + O;  S + 沒有 + O",
+   "explanation": [
+    "**有** means \"to have\". To say \"do not have\", put **沒** in front of it: 沒有.",
+    "**沒有** is the only way to negate 有. Do not say 不有."
+   ],
+   "examples": [
+    {
+     "hanzi": "我有哥哥。",
+     "pinyin": "Wǒ yǒu gēge.",
+     "english": "I have an older brother.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我有妹妹。",
+     "pinyin": "Wǒ yǒu mèimei.",
+     "english": "I have a younger sister.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我沒有哥哥。",
+     "pinyin": "Wǒ méi yǒu gēge.",
+     "english": "I do not have an older brother.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria沒有哥哥，也沒有弟弟。",
+     "pinyin": "Gloria méi yǒu gēge, yě méi yǒu dìdi.",
+     "english": "Gloria has no older brother and no younger brother.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria只有一個姊姊。",
+     "pinyin": "Gloria zhǐ yǒu yí ge jiějie.",
+     "english": "Gloria has only one older sister.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "嗎: yes/no questions",
+    "zh": "嗎"
+   },
+   "pattern": "statement + 嗎？",
+   "explanation": [
+    "Put **嗎** at the end of a statement to turn it into a yes/no question. The word order does not change."
+   ],
+   "examples": [
+    {
+     "hanzi": "你是美國人嗎？",
+     "pinyin": "Nǐ shì Měiguó rén ma?",
+     "english": "Are you American?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "美國人",
+       "p": "Měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你叫明文嗎？",
+     "pinyin": "Nǐ jiào Míngwén ma?",
+     "english": "Is your name Mingwen?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你有哥哥嗎？",
+     "pinyin": "Nǐ yǒu gēge ma?",
+     "english": "Do you have an older brother?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你有姊姊嗎？",
+     "pinyin": "Nǐ yǒu jiějie ma?",
+     "english": "Do you have an older sister?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你有兄弟姊妹嗎？",
+     "pinyin": "Nǐ yǒu xiōngdì jiěmèi ma?",
+     "english": "Do you have brothers and sisters?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兄弟姊妹",
+       "p": "xiōngdìjiěmèi",
+       "wordId": "b1-2-13"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "個: the general measure word",
+    "zh": "個"
+   },
+   "pattern": "number + 個 + noun",
+   "explanation": [
+    "Chinese puts a measure word between a number and a noun. **個** is the most common one.",
+    "For \"two\" before a measure word, use **兩**, not 二: 兩個弟弟."
+   ],
+   "examples": [
+    {
+     "hanzi": "一個哥哥",
+     "pinyin": "yí ge gēge",
+     "english": "one older brother",
+     "segs": [
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      }
+     ]
+    },
+    {
+     "hanzi": "兩個哥哥",
+     "pinyin": "liǎng ge gēge",
+     "english": "two older brothers",
+     "segs": [
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      }
+     ]
+    },
+    {
+     "hanzi": "一個妹妹",
+     "pinyin": "yí ge mèimei",
+     "english": "one younger sister",
+     "segs": [
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      }
+     ]
+    },
+    {
+     "hanzi": "兩個妹妹",
+     "pinyin": "liǎng ge mèimei",
+     "english": "two younger sisters",
+     "segs": [
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      }
+     ]
+    },
+    {
+     "hanzi": "我有一個姊姊。",
+     "pinyin": "Wǒ yǒu yí ge jiějie.",
+     "english": "I have one older sister.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我有兩個弟弟。",
+     "pinyin": "Wǒ yǒu liǎng ge dìdi.",
+     "english": "I have two younger brothers.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "也: \"also\"",
+    "zh": "也"
+   },
+   "pattern": "S + 也 + V + O",
+   "explanation": [
+    "**也** means \"also\" or \"too\". It goes after the subject and before the verb."
+   ],
+   "examples": [
+    {
+     "hanzi": "他姓王，我也姓王。",
+     "pinyin": "Tā xìng Wáng, wǒ yě xìng Wáng.",
+     "english": "His family name is Wang. Mine is Wang too.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-1-20"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他有一個姊姊，我也有一個姊姊。",
+     "pinyin": "Tā yǒu yí ge jiějie, wǒ yě yǒu yí ge jiějie.",
+     "english": "He has an older sister, and I have an older sister too.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-1-20"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文有姊姊，Gloria也有姊姊。",
+     "pinyin": "Míngwén yǒu jiějie, Gloria yě yǒu jiějie.",
+     "english": "Mingwen has an older sister, and Gloria has an older sister too.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我是臺灣人，他也是臺灣人。",
+     "pinyin": "Wǒ shì Táiwān rén, tā yě shì Táiwān rén.",
+     "english": "I am Taiwanese, and he is Taiwanese too.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-1-20"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria是美國人，Mary也是。",
+     "pinyin": "Gloria shì Měiguó rén, Mary yě shì.",
+     "english": "Gloria is American, and Mary is too.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "美國人",
+       "p": "Měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Mary",
+       "p": "Mary"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How many younger brothers does Mingwen have?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How many older sisters does Gloria have?",
+   "options": [
+    "None",
+    "Two",
+    "One",
+    "Three"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Does Gloria have an older brother?",
+   "options": [
+    "Yes, one",
+    "No",
+    "Yes, two",
+    "The dialogue does not say"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Who has an older sister?",
+   "options": [
+    "Only Mingwen",
+    "Only Gloria",
+    "Both of them",
+    "Neither of them"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-4",
+    "d1-5"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-2-text.mp3",
+    "duration": 32.68,
+    "bytes": 131197
+   }
+  }
+ }
+}

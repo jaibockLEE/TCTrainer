@@ -1,0 +1,3076 @@
+{
+ "schema": 1,
+ "id": "4-8",
+ "book": 4,
+ "lesson": 8,
+ "title": {
+  "zh": "參加結婚典禮",
+  "pinyin": "Cānjiā Jiéhūn Diǎnlǐ",
+  "en": "Attending a Wedding Ceremony"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Elucidate Chinese marriage customs.",
+    "Describe a wedding ceremony.",
+    "Learn about Chinese gift-giving taboos."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "李國成",
+      "pinyin": "Lǐ Guóchéng",
+      "en": "Li Guocheng"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "國成，我收到黃小姐的喜帖，她請我參加她的結婚典禮。",
+     "pinyin": "Guóchéng, wǒ shōudào Huáng xiǎojiě de xǐtiě, tā qǐng wǒ cānjiā tā de jiéhūn diǎnlǐ.",
+     "english": "Guocheng, I received Miss Huang's wedding invitation; she invited me to her wedding.",
+     "segs": [
+      {
+       "h": "國成",
+       "p": "Guóchéng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "收到",
+       "p": "shōudào",
+       "wordId": "b4-8-3"
+      },
+      {
+       "h": "黃",
+       "p": "Huáng"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "喜帖",
+       "p": "xǐtiě",
+       "wordId": "b4-8-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "結婚",
+       "p": "jiéhūn"
+      },
+      {
+       "h": "典禮",
+       "p": "diǎnlǐ",
+       "wordId": "b4-8-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 11.86
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我也收到了。妳會去喝喜酒吧？",
+     "pinyin": "Wǒ yě shōudào le. Nǐ huì qù hē xǐjiǔ ba?",
+     "english": "I received one too. You'll go to drink the wedding wine, right?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "收到",
+       "p": "shōudào",
+       "wordId": "b4-8-3"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "喝喜酒",
+       "p": "hēxǐjiǔ",
+       "wordId": "b4-8-37"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 13.34,
+      "end": 18.35
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "我從來沒參加過華人的婚禮，當然會去。我應該送禮物還是送紅包呢？",
+     "pinyin": "Wǒ cónglái méi cānjiāguò Huárén de hūnlǐ, dāngrán huì qù. Wǒ yīnggāi sòng lǐwù háishì sòng hóngbāo ne?",
+     "english": "I've never attended a Chinese wedding, so of course I'll go. Should I give a gift or a red envelope?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "從來沒",
+       "p": "cóngláiméi",
+       "wordId": "b4-7-27"
+      },
+      {
+       "h": "參加過",
+       "p": "cānjiāguò"
+      },
+      {
+       "h": "華人",
+       "p": "Huárén",
+       "wordId": "b3-5-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "婚禮",
+       "p": "hūnlǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "當然",
+       "p": "dāngrán",
+       "wordId": "b3-4-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "紅包",
+       "p": "hóngbāo",
+       "wordId": "b4-8-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 19.89,
+      "end": 31.85
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "送禮物可以，不過大部分的人會送紅包。",
+     "pinyin": "Sòng lǐwù kěyǐ, búguò dà bùfèn de rén huì sòng hóngbāo.",
+     "english": "A gift is fine, but most people give a red envelope.",
+     "segs": [
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不過",
+       "p": "búguò",
+       "wordId": "b3-6-3"
+      },
+      {
+       "h": "大部分",
+       "p": "dàbùfèn",
+       "wordId": "b4-4-33"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "紅包",
+       "p": "hóngbāo",
+       "wordId": "b4-8-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.07,
+      "end": 40.02
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "那麼我也送紅包吧。我聽說送紅包要注意數字，是吧？",
+     "pinyin": "Nàme wǒ yě sòng hóngbāo ba. Wǒ tīngshuō sòng hóngbāo yào zhùyì shùzì, shì ba?",
+     "english": "Then I'll give a red envelope too. I heard you have to pay attention to the number when giving a red envelope, is that right?",
+     "segs": [
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "紅包",
+       "p": "hóngbāo",
+       "wordId": "b4-8-5"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "紅包",
+       "p": "hóngbāo",
+       "wordId": "b4-8-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "注意",
+       "p": "zhùyì",
+       "wordId": "b2-9-22"
+      },
+      {
+       "h": "數字",
+       "p": "shùzì",
+       "wordId": "b4-8-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 41.41,
+      "end": 50.39
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "是，一定要包雙數，而且不可以有「四」這個數字。",
+     "pinyin": "Shì, yídìng yào bāo shuāngshù, érqiě bù kěyǐ yǒu ‘sì’ zhè ge shùzì.",
+     "english": "Yes. It must be an even amount, and it can't contain the number \"four.\"",
+     "segs": [
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "包",
+       "p": "bāo",
+       "wordId": "b4-8-7"
+      },
+      {
+       "h": "雙數",
+       "p": "shuāngshù",
+       "wordId": "b4-8-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "數字",
+       "p": "shùzì",
+       "wordId": "b4-8-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 51.59,
+      "end": 60.07
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "我早就知道了，在臺灣，「四」不是幸運的數字。臺灣人結婚的時候還有哪些習俗呢？",
+     "pinyin": "Wǒ zǎo jiù zhīdào le, zài Táiwān, ‘sì’ bú shì xìngyùn de shùzì. Táiwān rén jiéhūn de shíhòu hái yǒu nǎxiē xísú ne?",
+     "english": "I already knew that. In Taiwan, \"four\" isn't a lucky number. What other customs do Taiwanese people have at weddings?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "幸運",
+       "p": "xìngyùn",
+       "wordId": "b4-8-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "數字",
+       "p": "shùzì",
+       "wordId": "b4-8-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "結婚",
+       "p": "jiéhūn"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "哪些",
+       "p": "nǎxiē"
+      },
+      {
+       "h": "習俗",
+       "p": "xísú",
+       "wordId": "b4-8-10"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 61.4,
+      "end": 74.45
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "從古代起，結婚的習俗就非常複雜，改天我再詳細地給妳介紹。",
+     "pinyin": "Cóng gǔdài qǐ, jiéhūn de xísú jiù fēicháng fùzá, gǎitiān wǒ zài xiángxì de gěi nǐ jièshào.",
+     "english": "Since ancient times, wedding customs have been very complicated. I'll introduce them to you in detail another day.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "古代",
+       "p": "gǔdài",
+       "wordId": "b4-8-11"
+      },
+      {
+       "h": "起",
+       "p": "qǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "結婚",
+       "p": "jiéhūn"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "習俗",
+       "p": "xísú",
+       "wordId": "b4-8-10"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "複雜",
+       "p": "fùzá",
+       "wordId": "b4-8-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "改天",
+       "p": "gǎitiān",
+       "wordId": "b4-4-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "詳細",
+       "p": "xiángxì",
+       "wordId": "b4-8-13"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "介紹",
+       "p": "jièshào",
+       "wordId": "b2-7-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 75.86,
+      "end": 86.27
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "我經過一家店，看到很多結婚照片，大部分穿著西式禮服，臺灣人現在不喜歡傳統方式了嗎？",
+     "pinyin": "Wǒ jīngguò yì jiā diàn, kàndào hěn duō jiéhūn zhàopiàn, dà bùfèn chuānzhe xīshì lǐfú, Táiwān rén xiànzài bù xǐhuān chuántǒng fāngshì le ma?",
+     "english": "I passed a shop and saw lots of wedding photos, mostly in Western-style formal wear. Don't Taiwanese people like traditional ways anymore?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "經過",
+       "p": "jīngguò",
+       "wordId": "b4-7-9"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "店",
+       "p": "diàn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "結婚",
+       "p": "jiéhūn"
+      },
+      {
+       "h": "照片",
+       "p": "zhàopiàn",
+       "wordId": "b3-1-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大部分",
+       "p": "dàbùfèn",
+       "wordId": "b4-4-33"
+      },
+      {
+       "h": "穿著",
+       "p": "chuānzhe"
+      },
+      {
+       "h": "西式",
+       "p": "xīshì",
+       "wordId": "b4-6-6"
+      },
+      {
+       "h": "禮服",
+       "p": "lǐfú",
+       "wordId": "b4-8-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 87.93,
+      "end": 103.39
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "有些家庭還是重視傳統的，但是時代不同了，這些傳統習俗也變得越來越簡單。",
+     "pinyin": "Yǒuxiē jiātíng háishì zhòngshì chuántǒng de, dànshì shídài bùtóng le, zhèxiē chuántǒng xísú yě biàn de yuè lái yuè jiǎndān.",
+     "english": "Some families still value tradition, but times have changed, and these traditional customs have become simpler and simpler.",
+     "segs": [
+      {
+       "h": "有些",
+       "p": "yǒuxiē"
+      },
+      {
+       "h": "家庭",
+       "p": "jiātíng",
+       "wordId": "b4-8-15"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "時代",
+       "p": "shídài",
+       "wordId": "b4-8-17"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "習俗",
+       "p": "xísú",
+       "wordId": "b4-8-10"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "變",
+       "p": "biàn",
+       "wordId": "b4-6-15"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "簡單",
+       "p": "jiǎndān",
+       "wordId": "b4-8-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 104.87,
+      "end": 118.44
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "尤其是年輕人，不太在乎傳統習俗了。",
+     "pinyin": "Yóuqí shì niánqīng rén, bú tài zàihū chuántǒng xísú le.",
+     "english": "Especially young people; they don't care much about traditional customs.",
+     "segs": [
+      {
+       "h": "尤其",
+       "p": "yóuqí",
+       "wordId": "b4-8-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "年輕",
+       "p": "niánqīng",
+       "wordId": "b3-6-13"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "在乎",
+       "p": "zàihū",
+       "wordId": "b4-8-20"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "習俗",
+       "p": "xísú",
+       "wordId": "b4-8-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 118.94,
+      "end": 124.81
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "N",
+     "hanzi": "（在結婚典禮上）",
+     "pinyin": "(zài jié hūn diǎnlǐ shàng)",
+     "english": "(At the wedding ceremony)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 126.1,
+      "end": 128.58
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "你看，黃小姐穿上新娘禮服好漂亮，新郎也很帥。",
+     "pinyin": "Nǐ kàn, Huáng xiǎojiě chuānshàng xīnniáng lǐfú hǎo piàoliàng, xīnláng yě hěn shuài.",
+     "english": "Look, Miss Huang looks so beautiful in her bridal gown, and the groom is handsome too.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "黃",
+       "p": "Huáng"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "穿上",
+       "p": "chuānshàng",
+       "wordId": "b4-8-21"
+      },
+      {
+       "h": "新娘",
+       "p": "xīnniáng",
+       "wordId": "b4-8-22"
+      },
+      {
+       "h": "禮服",
+       "p": "lǐfú",
+       "wordId": "b4-8-14"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "漂亮",
+       "p": "piàoliàng",
+       "wordId": "b2-7-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "新郎",
+       "p": "xīnláng",
+       "wordId": "b4-8-23"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "帥",
+       "p": "shuài",
+       "wordId": "b4-8-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 129.77,
+      "end": 138.44
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "連同事們都穿得跟平常不太一樣，我幾乎認不出來是誰了。",
+     "pinyin": "Lián tóngshìmen dōu chuān de gēn píngcháng bú tài yíyàng, wǒ jīhū rèn bù chūlái shì shéi le.",
+     "english": "Even my colleagues are dressed differently from usual; I almost couldn't tell who they were.",
+     "segs": [
+      {
+       "h": "連",
+       "p": "lián",
+       "wordId": "b4-8-25"
+      },
+      {
+       "h": "同事們",
+       "p": "tóngshìmen"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "穿",
+       "p": "chuān",
+       "wordId": "b2-5-8"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "幾乎",
+       "p": "jīhū",
+       "wordId": "b4-5-23"
+      },
+      {
+       "h": "認",
+       "p": "rèn",
+       "wordId": "b4-8-26"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 139.13,
+      "end": 148.18
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "B",
+     "hanzi": "參加婚禮不可以太隨便，我們都會打扮得正式一點。",
+     "pinyin": "Cānjiā hūnlǐ bù kěyǐ tài suíbiàn, wǒmen dōu huì dǎbàn de zhèngshì yìdiǎn.",
+     "english": "You can't be too casual when attending a wedding. We all dress up a bit more formally.",
+     "segs": [
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "婚禮",
+       "p": "hūnlǐ"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "隨便",
+       "p": "suíbiàn",
+       "wordId": "b4-8-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "打扮",
+       "p": "dǎbàn",
+       "wordId": "b4-8-28"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "正式",
+       "p": "zhèngshì",
+       "wordId": "b4-8-29"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 149.41,
+      "end": 157.12
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "沒想到臺灣的婚禮這麼熱鬧，為什麼雙方的父母跟新郎新娘要來敬酒？",
+     "pinyin": "Méi xiǎngdào Táiwān de hūnlǐ zhème rènào, wèishéme shuāngfāng de fùmǔ gēn xīnláng xīnniáng yào lái jìngjiǔ?",
+     "english": "I didn't expect Taiwanese weddings to be so lively. Why do both sets of parents and the bride and groom come around to toast?",
+     "segs": [
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "婚禮",
+       "p": "hūnlǐ"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème",
+       "wordId": "b4-2-1"
+      },
+      {
+       "h": "熱鬧",
+       "p": "rènào",
+       "wordId": "b3-3-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "為什麼",
+       "p": "wèishéme",
+       "wordId": "b2-2-29"
+      },
+      {
+       "h": "雙方",
+       "p": "shuāngfāng",
+       "wordId": "b4-8-30"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "新郎",
+       "p": "xīnláng",
+       "wordId": "b4-8-23"
+      },
+      {
+       "h": "新娘",
+       "p": "xīnniáng",
+       "wordId": "b4-8-22"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "敬酒",
+       "p": "jìngjiǔ",
+       "wordId": "b4-8-31"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 158.41,
+      "end": 169.78
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "B",
+     "hanzi": "敬酒是主人對大家表示感謝，客人也可以在這個時候祝福他們。",
+     "pinyin": "Jìngjiǔ shì zhǔrén duì dàjiā biǎoshì gǎnxiè, kèrén yě kěyǐ zài zhè ge shíhòu zhùfú tāmen.",
+     "english": "The toast is the hosts' way of thanking everyone, and guests can also offer their good wishes at that time.",
+     "segs": [
+      {
+       "h": "敬酒",
+       "p": "jìngjiǔ",
+       "wordId": "b4-8-31"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "主人",
+       "p": "zhǔrén",
+       "wordId": "b4-8-32"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "表示",
+       "p": "biǎoshì",
+       "wordId": "b4-8-33"
+      },
+      {
+       "h": "感謝",
+       "p": "gǎnxiè",
+       "wordId": "b4-8-34"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "客人",
+       "p": "kèrén",
+       "wordId": "b4-8-35"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "祝福",
+       "p": "zhùfú",
+       "wordId": "b4-8-36"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 171.0,
+      "end": 181.43
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "我們就一起祝福他們「百年好合、早生貴子」吧！",
+     "pinyin": "Wǒmen jiù yìqǐ zhùfú tāmen ‘bǎinián hǎohé, zǎoshēng guìzǐ’ ba!",
+     "english": "Let's all wish them \"a hundred years of harmony and an early arrival of children\"!",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "祝福",
+       "p": "zhùfú",
+       "wordId": "b4-8-36"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "百年好合",
+       "p": "bǎiniánhǎohé",
+       "wordId": "b4-8-38"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "早生貴子",
+       "p": "zǎoshēngguìzǐ",
+       "wordId": "b4-8-39"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 182.93,
+      "end": 190.47
+     }
+    }
+   ],
+   "setting": "Gloria and Li Guocheng talk about wedding customs before and during a colleague's wedding."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "since..., [starting] from...[onward]",
+    "zh": "從……起 / 開始"
+   },
+   "pattern": "從……起 / 開始",
+   "explanation": [
+    "The phrase 從……起cóng... qǐ expresses the starting point of an event (Example 1). This phrase is formal and usually used in written texts. The colloquial equivalent is the phrase從…… 開始cóng... kāishǐ (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "從五月起，臺灣的天氣越來越熱了。",
+     "pinyin": "Cóng wǔ yuè qǐ, Táiwān de tiānqì yuè lái yuè rè le.",
+     "english": "The weather in Taiwan gets hotter and hotter from May onward.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "起",
+       "p": "qǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "從小時候起，他就對足球有興趣。",
+     "pinyin": "Cóng xiǎoshíhòu qǐ, tā jiù duì zúqiú yǒu xìngqù.",
+     "english": "He has been interested in football since he was little.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "小時候",
+       "p": "xiǎoshíhòu"
+      },
+      {
+       "h": "起",
+       "p": "qǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "足球",
+       "p": "zúqiú",
+       "wordId": "b4-7-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你什麼時候開始喜歡看籃球比賽？",
+     "pinyin": "Nǐ shénme shíhòu kāishǐ xǐhuān kàn lánqiú bǐsài?",
+     "english": "When did you start to like watching basketball games?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "籃球",
+       "p": "lánqiú",
+       "wordId": "b4-7-8"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我從中學開始就喜歡看籃球比賽。",
+     "pinyin": "Wǒ cóng zhōngxué kāishǐ jiù xǐhuān kàn lánqiú bǐsài.",
+     "english": "I have been fond of watching basketball games ever since middle school.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "中學",
+       "p": "zhōngxué"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "籃球",
+       "p": "lánqiú",
+       "wordId": "b4-7-8"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "公司打算從什麼時候開始跟德國的公司合作？",
+     "pinyin": "Gōngsī dǎsuàn cóng shénme shíhòu kāishǐ gēn Déguó de gōngsī hézuò?",
+     "english": "When does the company plan to start cooperating with German firms?",
+     "segs": [
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "德國",
+       "p": "Déguó",
+       "wordId": "b3-7-27"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "合作",
+       "p": "hézuò",
+       "wordId": "b3-4-17"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "好像從明年一月開始。",
+     "pinyin": "Hǎoxiàng cóng míngnián yī yuè kāishǐ.",
+     "english": "Apparently [starting] from January of next year.",
+     "segs": [
+      {
+       "h": "好像",
+       "p": "hǎoxiàng",
+       "wordId": "b3-3-24"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "明年",
+       "p": "míngnián",
+       "wordId": "b2-2-28"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "especially...",
+    "zh": "尤其（是）"
+   },
+   "pattern": "尤其（是）",
+   "explanation": [
+    "The adverb 尤其( 是) yóuqí (shì) delineates that which is prominent among all the things being discussed, or that which the speaker wants to stress after a comparison. It is generally used in the latter part of a sentence."
+   ],
+   "examples": [
+    {
+     "hanzi": "夜市小吃很受歡迎，尤其是炸雞排。",
+     "pinyin": "Yèshì xiǎochī hěn shòu huānyíng, yóuqí shì zhá jīpái.",
+     "english": "Night market specialty snacks are very popular, especially [fried] chicken cutlets.",
+     "segs": [
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "小吃",
+       "p": "xiǎochī",
+       "wordId": "b3-10-28"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "尤其",
+       "p": "yóuqí",
+       "wordId": "b4-8-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "炸",
+       "p": "zhá",
+       "wordId": "b2-3-9"
+      },
+      {
+       "h": "雞排",
+       "p": "jīpái",
+       "wordId": "b4-5-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我愛吃臺灣的早飯，尤其是蛋餅和豆漿。",
+     "pinyin": "Wǒ ài chī Táiwān de zǎofàn, yóuqí shì dànbǐng hàn dòujiāng.",
+     "english": "I love to eat Taiwanese breakfasts, especially rolled egg crêpes and soy milk.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "早飯",
+       "p": "zǎofàn",
+       "wordId": "b2-8-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "尤其",
+       "p": "yóuqí",
+       "wordId": "b4-8-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "蛋餅",
+       "p": "dànbǐng",
+       "wordId": "b4-4-2"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "豆漿",
+       "p": "dòujiāng",
+       "wordId": "b4-4-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "坐捷運比坐公車快，尤其是路上塞車的時候。",
+     "pinyin": "Zuò jiéyùn bǐ zuò gōngchē kuài, yóuqí shì lùshàng sāichē de shíhòu.",
+     "english": "Taking the MRT is faster than taking a bus, especially when there is traffic congestion [on the roads].",
+     "segs": [
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "公車",
+       "p": "gōngchē",
+       "wordId": "b3-7-18"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "尤其",
+       "p": "yóuqí",
+       "wordId": "b4-8-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "路上",
+       "p": "lùshàng"
+      },
+      {
+       "h": "塞車",
+       "p": "sāichē",
+       "wordId": "b4-2-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "看比賽很有意思，尤其是我喜歡的球隊贏了的時候，更讓人興奮。",
+     "pinyin": "Kàn bǐsài hěn yǒuyìsi, yóuqí shì wǒ xǐhuān de qiúduì yíngle de shíhòu, gèng ràng rén xīngfèn.",
+     "english": "Watching a game is interesting, especially when the team I like wins. It’s even more exhilarating.",
+     "segs": [
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "有意思",
+       "p": "yǒuyìsi",
+       "wordId": "b2-10-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "尤其",
+       "p": "yóuqí",
+       "wordId": "b4-8-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "球隊",
+       "p": "qiúduì",
+       "wordId": "b4-7-16"
+      },
+      {
+       "h": "贏了",
+       "p": "yíngle"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "興奮",
+       "p": "xīngfèn",
+       "wordId": "b4-1-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "even...",
+    "zh": "連……都/ 也……"
+   },
+   "pattern": "連……都/ 也……",
+   "explanation": [
+    "The sentence pattern 連……都 / 也lián... dōu/yě appears in the second clause of a sentence to stress a fact or situation that exceeds any reasonable expectation about the scope of the declarative assertion in the first clause (Example 1). Either 都dōu or 也yě can precede the verb in the second clause, as they are equal in meaning. The situation stressed by use of the sentence pattern carries a logical implication that follows the positive (Example 2) or negative (Example 3) mode of the verb in the first clause."
+   ],
+   "examples": [
+    {
+     "hanzi": "高莉亞連「四」不是幸運數字都知道。",
+     "pinyin": "Gāo Lìyǎ lián ‘sì’ bú shì xìngyùn shùzì dōu zhīdào.",
+     "english": "Gloria even knows that “four” is not a lucky number.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "連",
+       "p": "lián",
+       "wordId": "b4-8-25"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "幸運",
+       "p": "xìngyùn",
+       "wordId": "b4-8-9"
+      },
+      {
+       "h": "數字",
+       "p": "shùzì",
+       "wordId": "b4-8-6"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她在這裡住了一年了，連超市在哪裡都不知道。",
+     "pinyin": "Tā zài zhèlǐ zhùle yì nián le, lián chāoshì zài nǎlǐ dōu bù zhīdào.",
+     "english": "She has lived here for a year, [yet] doesn’t even know where the supermarket is.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "住了",
+       "p": "zhùle"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "連",
+       "p": "lián",
+       "wordId": "b4-8-25"
+      },
+      {
+       "h": "超市",
+       "p": "chāoshì",
+       "wordId": "b4-3-18"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這次考試太難了，連平常成績最好的同學也考得不好。",
+     "pinyin": "Zhè cì kǎoshì tài nán le, lián píngcháng chéngjī zuì hǎo de tóngxué yě kǎo de bù hǎo.",
+     "english": "This exam was too hard, even classmates with usually the best grades did not do well on the test.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "考試",
+       "p": "kǎoshì",
+       "wordId": "b3-10-4"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "連",
+       "p": "lián",
+       "wordId": "b4-8-25"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "成績",
+       "p": "chéngjī",
+       "wordId": "b3-10-19"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "好的",
+       "p": "hǎode",
+       "wordId": "b1-7-29"
+      },
+      {
+       "h": "同學",
+       "p": "tóngxué",
+       "wordId": "b3-1-1"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "考",
+       "p": "kǎo"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "球迷大聲喊著加油，連運動場外面都聽得見。",
+     "pinyin": "Qiúmí dà shēng hǎnzhe jiāyóu, lián yùndòngchǎng wàimiàn dōu tīng de jiàn.",
+     "english": "The sports fans loudly cheering [their support] could be heard even outside the stadium.",
+     "segs": [
+      {
+       "h": "球迷",
+       "p": "qiúmí"
+      },
+      {
+       "h": "大聲",
+       "p": "dàshēng",
+       "wordId": "b4-7-31"
+      },
+      {
+       "h": "喊著",
+       "p": "hǎnzhe"
+      },
+      {
+       "h": "加油",
+       "p": "jiāyóu",
+       "wordId": "b4-7-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "連",
+       "p": "lián",
+       "wordId": "b4-8-25"
+      },
+      {
+       "h": "運動場",
+       "p": "yùndòngchǎng",
+       "wordId": "b4-7-10"
+      },
+      {
+       "h": "外面",
+       "p": "wàimiàn",
+       "wordId": "b2-7-19"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "見",
+       "p": "jiàn",
+       "wordId": "b1-9-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "[from Ving] figure out, discover, discern, recognize",
+    "zh": "V + ( 得 / 不) + Complement 出來"
+   },
+   "pattern": "V + ( 得 / 不) + Complement 出來",
+   "explanation": [
+    "The verbal complement 出來chūlái is appended to verbs of sensing or cognition to express discovery, discernment or recognition of a situation after the process of sensing or cognition. It can express potential (Example 1) or completion of the discovery, discernment or recognition (Examples 2, 3 and 4)."
+   ],
+   "examples": [
+    {
+     "hanzi": "大家都看不出來這個包子是辣的，吃了以後才知道。",
+     "pinyin": "Dàjiā dōu kàn bù chūlái zhè ge bāozi shì là de, chīle yǐhòu cái zhīdào.",
+     "english": "No one can tell that this steamed bun is spicy until they eat [it].",
+     "segs": [
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "包子",
+       "p": "bāozi",
+       "wordId": "b2-3-20"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "辣",
+       "p": "là",
+       "wordId": "b2-3-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "吃了",
+       "p": "chīle"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你寫得出來寫不出來「壞」這個字？",
+     "pinyin": "Nǐ xiě de chūlái xiě bù chūlái ‘huài’ zhè ge zì?",
+     "english": "Can you figure out how to write the character for “bad”?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "壞",
+       "p": "huài",
+       "wordId": "b4-3-8"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "字",
+       "p": "zì",
+       "wordId": "b1-10-17"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我聞得出來這杯是烏龍茶，那杯是紅茶。",
+     "pinyin": "Wǒ wén de chūlái zhè bēi shì wūlóngchá, nà bēi shì hóngchá.",
+     "english": "I can smell that this cup is oolong tea, and that cup is black tea.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "聞",
+       "p": "wén",
+       "wordId": "b3-5-4"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "烏龍茶",
+       "p": "wūlóngchá",
+       "wordId": "b3-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你聽得出來她說話的聲調有問題嗎？",
+     "pinyin": "Nǐ tīng de chūlái tā shuōhuà de shēngdiào yǒu wèntí ma?",
+     "english": "Can you tell [from hearing] that there are problems with the tones she is speaking?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "說話",
+       "p": "shuōhuà",
+       "wordId": "b1-10-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "聲調",
+       "p": "shēngdiào",
+       "wordId": "b3-10-17"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "問題",
+       "p": "wèntí",
+       "wordId": "b3-8-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我聽不出來。",
+     "pinyin": "Wǒ tīng bù chūlái.",
+     "english": "I can’t hear [any problems].",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-8-text.mp3",
+    "duration": 190.79,
+    "bytes": 763645
+   }
+  }
+ }
+}

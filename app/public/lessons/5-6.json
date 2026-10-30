@@ -1,0 +1,3259 @@
+{
+ "schema": 1,
+ "id": "5-6",
+ "book": 5,
+ "lesson": 6,
+ "title": {
+  "zh": "原住民族的祭典",
+  "pinyin": "Yuánzhùmínzú de Jìdiǎn",
+  "en": "Indigenous Peoples Festivals"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading introduces Taiwan's Indigenous peoples and three of their important ceremonies: the Amis Harvest Festival, the Saisiyat Ancestral Spirit Ceremony and the Yami (Tao) Flying Fish Festival.",
+    "Listen for when each ceremony is held and what it is for."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "臺灣的原住民族有十六個族群，因為各族群的傳統習俗和生活方式不同，",
+     "pinyin": "Táiwān de yuánzhùmínzú yǒu shíliù ge zúqún, yīnwèi gè zúqún de chuántǒng xísú hàn shēnghuó fāngshì bùtóng,",
+     "english": "Taiwan has sixteen Indigenous peoples. Because each group's traditional customs and way of life are different,",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "十六",
+       "p": "shíliù"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "習俗",
+       "p": "xísú",
+       "wordId": "b4-8-10"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì",
+       "wordId": "b5-2-6"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 10.93
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "所以對天地鬼神表達尊敬以及感謝的方式也有些不同。",
+     "pinyin": "suǒyǐ duì tiāndì guǐshén biǎodá zūnjìng yǐjí gǎnxiè de fāngshì yě yǒuxiē bùtóng.",
+     "english": "the ways in which they express respect and gratitude to heaven, earth, spirits and gods also differ somewhat.",
+     "segs": [
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "天地鬼神",
+       "p": "tiāndìguǐshén",
+       "wordId": "b5-6-2"
+      },
+      {
+       "h": "表達",
+       "p": "biǎodá",
+       "wordId": "b5-6-3"
+      },
+      {
+       "h": "尊敬",
+       "p": "zūnjìng",
+       "wordId": "b5-6-4"
+      },
+      {
+       "h": "以及",
+       "p": "yǐjí",
+       "wordId": "b5-6-5"
+      },
+      {
+       "h": "感謝",
+       "p": "gǎnxiè",
+       "wordId": "b4-8-34"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì",
+       "wordId": "b5-2-6"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有些",
+       "p": "yǒuxiē"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 11.43,
+      "end": 19.73
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "例如：",
+     "pinyin": "Lìrú:",
+     "english": "For example:",
+     "segs": [
+      {
+       "h": "例如",
+       "p": "lìrú",
+       "wordId": "b5-6-6"
+      },
+      {
+       "h": "：",
+       "p": ""
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 20.65,
+      "end": 21.57
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "阿美族的豐年祭、賽夏族的祖靈祭、布農族的射耳祭、排灣族的五年祭、雅美族（達悟族）的飛魚祭等。",
+     "pinyin": "Āměizú de Fēngniánjì, Sàixiàzú de Zǔlíngjì, Bùnóngzú de Shè’ěrjì, Páiwānzú de wǔniánjì, Yǎměizú (Dáwùzú) de Fēiyújì děng.",
+     "english": "the Amis Harvest Festival, the Saisiyat Ancestral Spirit Ceremony, the Bunun Ear-Shooting Festival, the Paiwan Five-Year Ceremony, the Yami (Tao) Flying Fish Festival, and so on.",
+     "segs": [
+      {
+       "h": "阿美族",
+       "p": "Āměizú",
+       "wordId": "b4-9-27"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "豐年祭",
+       "p": "Fēngniánjì",
+       "wordId": "b5-6-49"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "賽夏族",
+       "p": "Sàixiàzú",
+       "wordId": "b5-6-50"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "祖靈祭",
+       "p": "Zǔlíngjì",
+       "wordId": "b5-6-51"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "布農族",
+       "p": "Bùnóngzú",
+       "wordId": "b5-6-52"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "射耳祭",
+       "p": "Shè’ěrjì",
+       "wordId": "b5-6-53"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "排灣族",
+       "p": "Páiwānzú",
+       "wordId": "b5-6-54"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "五年祭",
+       "p": "wǔniánjì",
+       "wordId": "b5-6-55"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "雅美族",
+       "p": "Yǎměizú",
+       "wordId": "b5-6-56"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "達悟族",
+       "p": "Dáwùzú",
+       "wordId": "b5-6-56"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飛魚祭",
+       "p": "Fēiyújì",
+       "wordId": "b5-6-57"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 22.01,
+      "end": 38.57
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "這些祭典不僅表現出族群對自然的尊敬，也包含祖先的智慧，",
+     "pinyin": "Zhèxiē jìdiǎn bùjǐn biǎoxiànchū zúqún duì zìrán de zūnjìng, yě bāohán zǔxiān de zhìhuì,",
+     "english": "These ceremonies not only show each group's respect for nature, but also contain the wisdom of their ancestors,",
+     "segs": [
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "表現出",
+       "p": "biǎoxiànchū"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "自然",
+       "p": "zìrán",
+       "wordId": "b5-4-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "尊敬",
+       "p": "zūnjìng",
+       "wordId": "b5-6-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "包含",
+       "p": "bāohán",
+       "wordId": "b5-6-8"
+      },
+      {
+       "h": "祖先",
+       "p": "zǔxiān",
+       "wordId": "b5-6-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "智慧",
+       "p": "zhìhuì",
+       "wordId": "b5-2-42"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.64,
+      "end": 47.43
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "讓文化一代一代地傳下去。",
+     "pinyin": "ràng wénhuà yí-dài yí-dài de chuán xiàqù.",
+     "english": "allowing the culture to be handed down from generation to generation.",
+     "segs": [
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "一代",
+       "p": "yí-dài"
+      },
+      {
+       "h": "一代",
+       "p": "yí-dài"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "傳下去",
+       "p": "chuánxiàqù",
+       "wordId": "b5-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 48.03,
+      "end": 51.75
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "不同族群的祭典各有特色，以下介紹幾個祭典。",
+     "pinyin": "Bùtóng zúqún de jìdiǎn gè yǒu tèsè, yǐxià jièshào jǐ ge jìdiǎn.",
+     "english": "The ceremonies of different groups each have their own features; here are a few of them.",
+     "segs": [
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "以下",
+       "p": "yǐxià",
+       "wordId": "b5-6-13"
+      },
+      {
+       "h": "介紹",
+       "p": "jièshào",
+       "wordId": "b2-7-9"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 53.38,
+      "end": 59.5
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "阿美族─豐年祭",
+     "pinyin": "Āměizú- Fēngniánjì",
+     "english": "Amis: Harvest Festival",
+     "segs": [
+      {
+       "h": "阿美族",
+       "p": "Āměizú-",
+       "wordId": "b4-9-27"
+      },
+      {
+       "h": "─",
+       "p": ""
+      },
+      {
+       "h": "豐年祭",
+       "p": "Fēngniánjì",
+       "wordId": "b5-6-49"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 60.5,
+      "end": 63.7
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "阿美族人口多，部落規模大，各種祭典活動非常多，以每年的豐年祭最盛大，",
+     "pinyin": "Āměizú rénkǒu duō, bùluò guīmó dà, gè zhǒng jìdiǎn huódòng fēicháng duō, yǐ měi nián de Fēngniánjì zuì shèngdà,",
+     "english": "The Amis have a large population and large tribal communities, and they hold a great many kinds of ceremonies, of which the annual Harvest Festival is the grandest",
+     "segs": [
+      {
+       "h": "阿美族",
+       "p": "Āměizú",
+       "wordId": "b4-9-27"
+      },
+      {
+       "h": "人口",
+       "p": "rénkǒu",
+       "wordId": "b5-6-14"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "部落",
+       "p": "bùluò",
+       "wordId": "b4-9-19"
+      },
+      {
+       "h": "規模",
+       "p": "guīmó",
+       "wordId": "b5-6-12"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "以",
+       "p": "yǐ"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "豐年祭",
+       "p": "Fēngniánjì",
+       "wordId": "b5-6-49"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "盛大",
+       "p": "shèngdà",
+       "wordId": "b5-5-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 64.47,
+      "end": 75.17
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "也最具代表性。豐年祭是阿美族人在每年收穫後，為了感謝天地而舉行的祭典。",
+     "pinyin": "yě zuì jù dàibiǎoxìng. Fēngniánjì shì Āměizú rén zài měi nián shōuhuò hòu, wèile gǎnxiè tiāndì ér jǔxíng de jìdiǎn.",
+     "english": "and the most representative. The Harvest Festival is a ceremony the Amis hold every year after the harvest, to thank heaven and earth.",
+     "segs": [
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "具",
+       "p": "jù",
+       "wordId": "b5-5-4"
+      },
+      {
+       "h": "代表性",
+       "p": "dàibiǎoxìng",
+       "wordId": "b5-5-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "豐年祭",
+       "p": "Fēngniánjì",
+       "wordId": "b5-6-49"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "阿美族",
+       "p": "Āměizú",
+       "wordId": "b4-9-27"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "收穫",
+       "p": "shōuhuò",
+       "wordId": "b5-2-13"
+      },
+      {
+       "h": "後",
+       "p": "hòu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "感謝",
+       "p": "gǎnxiè",
+       "wordId": "b4-8-34"
+      },
+      {
+       "h": "天地",
+       "p": "tiāndì"
+      },
+      {
+       "h": "而",
+       "p": "ér"
+      },
+      {
+       "h": "舉行",
+       "p": "jǔxíng",
+       "wordId": "b5-6-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 75.37,
+      "end": 86.91
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "從七月開始，各部落根據收穫的時間決定祭典的日期，大概進行一天到七天。",
+     "pinyin": "Cóng qīyuè kāishǐ, gè bùluò gēnjù shōuhuò de shíjiān juédìng jìdiǎn de rìqí, dàgài jìnxíng yì tiān dào qī tiān.",
+     "english": "Starting in July, each tribe decides the date of the ceremony according to its harvest time, and it lasts roughly one to seven days.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "七月",
+       "p": "qīyuè"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "部落",
+       "p": "bùluò",
+       "wordId": "b4-9-19"
+      },
+      {
+       "h": "根據",
+       "p": "gēnjù",
+       "wordId": "b5-1-45"
+      },
+      {
+       "h": "收穫",
+       "p": "shōuhuò",
+       "wordId": "b5-2-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "日期",
+       "p": "rìqí",
+       "wordId": "b5-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大概",
+       "p": "dàgài",
+       "wordId": "b3-9-19"
+      },
+      {
+       "h": "進行",
+       "p": "jìnxíng",
+       "wordId": "b5-6-17"
+      },
+      {
+       "h": "一天",
+       "p": "yìtiān",
+       "wordId": "b2-8-23"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "七",
+       "p": "qī",
+       "wordId": "b1-7-23"
+      },
+      {
+       "h": "天",
+       "p": "tiān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 87.68,
+      "end": 98.43
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "慶祝的活動，除了大家一起唱歌跳舞，還有比賽，像賽跑、拔河、射箭等。",
+     "pinyin": "Qìngzhù de huódòng, chúle dàjiā yìqǐ chànggē tiàowǔ, háiyǒu bǐsài, xiàng sàipǎo, báhé, shèjiàn děng.",
+     "english": "The celebrations include, besides everyone singing and dancing together, competitions such as foot races, tug-of-war and archery.",
+     "segs": [
+      {
+       "h": "慶祝",
+       "p": "qìngzhù",
+       "wordId": "b5-6-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "唱歌",
+       "p": "chànggē",
+       "wordId": "b1-6-17"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還有",
+       "p": "háiyǒu"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "像",
+       "p": "xiàng",
+       "wordId": "b4-9-16"
+      },
+      {
+       "h": "賽跑",
+       "p": "sàipǎo",
+       "wordId": "b5-6-19"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "拔河",
+       "p": "báhé",
+       "wordId": "b5-6-20"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "射箭",
+       "p": "shèjiàn",
+       "wordId": "b5-6-21"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 99.45,
+      "end": 110.43
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "豐年祭不但有宗教、文化的意義，同時也增進族人的凝聚力。",
+     "pinyin": "Fēngniánjì búdàn yǒu zōngjiào, wénhuà de yìyì, tóngshí yě zēngjìn zúrén de níngjùlì.",
+     "english": "The Harvest Festival not only has religious and cultural meaning, but also strengthens the cohesion of the people.",
+     "segs": [
+      {
+       "h": "豐年祭",
+       "p": "Fēngniánjì",
+       "wordId": "b5-6-49"
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "意義",
+       "p": "yìyì",
+       "wordId": "b5-5-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "同時",
+       "p": "tóngshí"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "增進",
+       "p": "zēngjìn",
+       "wordId": "b5-5-42"
+      },
+      {
+       "h": "族人",
+       "p": "zúrén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "凝聚力",
+       "p": "níngjùlì",
+       "wordId": "b5-6-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 111.34,
+      "end": 119.69
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "賽夏族─祖靈祭",
+     "pinyin": "Sàixiàzú- Zǔlíngjì",
+     "english": "Saisiyat: Ancestral Spirit Ceremony",
+     "segs": [
+      {
+       "h": "賽夏族",
+       "p": "Sàixiàzú-",
+       "wordId": "b5-6-50"
+      },
+      {
+       "h": "─",
+       "p": ""
+      },
+      {
+       "h": "祖靈祭",
+       "p": "Zǔlíngjì",
+       "wordId": "b5-6-51"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 120.88,
+      "end": 124.61
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "在賽夏族的文化裡，祖靈信仰是保佑族人的主要力量，影響族人日常生活和運氣，",
+     "pinyin": "Zài Sàixiàzú de wénhuà lǐ, zǔlíng xìnyǎng shì bǎoyòu zúrén de zhǔyào lìliàng, yǐngxiǎng zúrén rìcháng shēnghuó hàn yùnqì,",
+     "english": "In Saisiyat culture, belief in ancestral spirits is the main force that protects the people, affecting their daily life and luck,",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "賽夏族",
+       "p": "Sàixiàzú",
+       "wordId": "b5-6-50"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "祖靈",
+       "p": "zǔlíng",
+       "wordId": "b5-6-23"
+      },
+      {
+       "h": "信仰",
+       "p": "xìnyǎng",
+       "wordId": "b5-5-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "保佑",
+       "p": "bǎoyòu",
+       "wordId": "b5-5-22"
+      },
+      {
+       "h": "族人",
+       "p": "zúrén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "力量",
+       "p": "lìliàng",
+       "wordId": "b5-5-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "影響",
+       "p": "yǐngxiǎng"
+      },
+      {
+       "h": "族人",
+       "p": "zúrén"
+      },
+      {
+       "h": "日常",
+       "p": "rìcháng",
+       "wordId": "b5-6-24"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "運氣",
+       "p": "yùnqì",
+       "wordId": "b5-6-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 125.72,
+      "end": 137.32
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "如果有族人出遠門就會用酒、肉來祭祀祖靈。",
+     "pinyin": "rúguǒ yǒu zúrén chū yuǎnmén jiù huì yòng jiǔ, ròu lái jìsì zǔlíng.",
+     "english": "and if someone is going on a long journey, wine and meat are used to make offerings to the ancestral spirits.",
+     "segs": [
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "族人",
+       "p": "zúrén"
+      },
+      {
+       "h": "出遠門",
+       "p": "chūyuǎnmén",
+       "wordId": "b5-6-26"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "酒",
+       "p": "jiǔ"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "肉",
+       "p": "ròu",
+       "wordId": "b2-4-14"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "祭祀",
+       "p": "jìsì",
+       "wordId": "b5-6-27"
+      },
+      {
+       "h": "祖靈",
+       "p": "zǔlíng",
+       "wordId": "b5-6-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 138.16,
+      "end": 145.49
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "祖靈祭在春季與秋季舉行，春季在農曆六月稻米播種後；",
+     "pinyin": "Zǔlíngjì zài chūnjì yǔ qiūjì jǔxíng, chūnjì zài nónglì liùyuè dàomǐ bòzhǒng hòu;",
+     "english": "The Ancestral Spirit Ceremony is held in spring and autumn; the spring one is after the rice is sown in the sixth lunar month,",
+     "segs": [
+      {
+       "h": "祖靈祭",
+       "p": "Zǔlíngjì",
+       "wordId": "b5-6-51"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "春季",
+       "p": "chūnjì"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "秋季",
+       "p": "qiūjì"
+      },
+      {
+       "h": "舉行",
+       "p": "jǔxíng",
+       "wordId": "b5-6-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "春季",
+       "p": "chūnjì"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "農曆",
+       "p": "nónglì",
+       "wordId": "b5-5-25"
+      },
+      {
+       "h": "六月",
+       "p": "liùyuè"
+      },
+      {
+       "h": "稻米",
+       "p": "dàomǐ",
+       "wordId": "b5-6-29"
+      },
+      {
+       "h": "播種",
+       "p": "bòzhǒng",
+       "wordId": "b5-6-30"
+      },
+      {
+       "h": "後",
+       "p": "hòu"
+      },
+      {
+       "h": "；",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 146.45,
+      "end": 155.68
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "秋季在農曆十一月農作物收穫時，目的是祭祀族中過世的祖先。",
+     "pinyin": "qiūjì zài nónglì shíyīyuè nóngzuòwù shōuhuò shí, mùdì shì jìsì zú zhōng guòshì de zǔxiān.",
+     "english": "and the autumn one is in the eleventh lunar month when the crops are harvested; its purpose is to make offerings to the clan's ancestors who have passed away.",
+     "segs": [
+      {
+       "h": "秋季",
+       "p": "qiūjì"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "農曆",
+       "p": "nónglì",
+       "wordId": "b5-5-25"
+      },
+      {
+       "h": "十一月",
+       "p": "shíyīyuè"
+      },
+      {
+       "h": "農作物",
+       "p": "nóngzuòwù",
+       "wordId": "b5-6-31"
+      },
+      {
+       "h": "收穫",
+       "p": "shōuhuò",
+       "wordId": "b5-2-13"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "目的",
+       "p": "mùdì",
+       "wordId": "b5-3-15"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "祭祀",
+       "p": "jìsì",
+       "wordId": "b5-6-27"
+      },
+      {
+       "h": "族",
+       "p": "zú"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "過世",
+       "p": "guòshì",
+       "wordId": "b5-6-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "祖先",
+       "p": "zǔxiān",
+       "wordId": "b5-6-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 156.59,
+      "end": 166.54
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "祖靈祭的儀式是男性家長用手沾祭匙裡的水，碰每一個家人的嘴，代表祖先的保佑。",
+     "pinyin": "Zǔlíngjì de yíshì shì nánxìng jiāzhǎng yòng shǒu zhān jìchí lǐ de shuǐ, pèng měi yí ge jiārén de zuǐ, dàibiǎo zǔxiān de bǎoyòu.",
+     "english": "In the ritual, the male head of the family dips his hand in the water in the offering spoon and touches the mouth of each family member, which represents the ancestors' blessing.",
+     "segs": [
+      {
+       "h": "祖靈祭",
+       "p": "Zǔlíngjì",
+       "wordId": "b5-6-51"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "儀式",
+       "p": "yíshì",
+       "wordId": "b5-6-33"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "男性",
+       "p": "nánxìng"
+      },
+      {
+       "h": "家長",
+       "p": "jiāzhǎng",
+       "wordId": "b5-6-34"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "手",
+       "p": "shǒu"
+      },
+      {
+       "h": "沾",
+       "p": "zhān",
+       "wordId": "b5-6-35"
+      },
+      {
+       "h": "祭匙",
+       "p": "jìchí",
+       "wordId": "b5-6-58"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "碰",
+       "p": "pèng",
+       "wordId": "b5-6-36"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "嘴",
+       "p": "zuǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "代表",
+       "p": "dàibiǎo"
+      },
+      {
+       "h": "祖先",
+       "p": "zǔxiān",
+       "wordId": "b5-6-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "保佑",
+       "p": "bǎoyòu",
+       "wordId": "b5-5-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 167.34,
+      "end": 179.47
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "雅美族（達悟族）─飛魚祭",
+     "pinyin": "Yǎměizú (Dáwùzú)- Fēiyújì",
+     "english": "Yami (Tao): Flying Fish Festival",
+     "segs": [
+      {
+       "h": "雅美族",
+       "p": "Yǎměizú",
+       "wordId": "b5-6-56"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "達悟族",
+       "p": "Dáwùzú)-",
+       "wordId": "b5-6-56"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "─",
+       "p": ""
+      },
+      {
+       "h": "飛魚祭",
+       "p": "Fēiyújì",
+       "wordId": "b5-6-57"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 180.39,
+      "end": 186.22
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "雅美族是臺灣唯一在本島以外的原住民族，在臺東東邊的蘭嶼島上，",
+     "pinyin": "Yǎměizú shì Táiwān wéiyī zài běndǎo yǐwài de yuánzhùmínzú, zài Táidōng dōngbiān de Lányǔdǎo shàng,",
+     "english": "The Yami are the only Indigenous people of Taiwan who live outside the main island, on Orchid Island (Lanyu) east of Taitung,",
+     "segs": [
+      {
+       "h": "雅美族",
+       "p": "Yǎměizú",
+       "wordId": "b5-6-56"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "唯一",
+       "p": "wéiyī",
+       "wordId": "b5-6-37"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "本島",
+       "p": "běndǎo",
+       "wordId": "b5-3-5"
+      },
+      {
+       "h": "以外",
+       "p": "yǐwài",
+       "wordId": "b5-6-38"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺東",
+       "p": "Táidōng",
+       "wordId": "b4-9-29"
+      },
+      {
+       "h": "東邊",
+       "p": "dōngbiān",
+       "wordId": "b4-9-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "蘭嶼島",
+       "p": "Lányǔdǎo"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 187.5,
+      "end": 197.02
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "有明顯的海洋文化特質。",
+     "pinyin": "yǒu míngxiǎn de hǎiyáng wénhuà tèzhí.",
+     "english": "where they have clear characteristics of a maritime culture.",
+     "segs": [
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "明顯",
+       "p": "míngxiǎn",
+       "wordId": "b5-6-39"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "海洋",
+       "p": "hǎiyáng",
+       "wordId": "b4-9-24"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "特質",
+       "p": "tèzhí",
+       "wordId": "b5-6-40"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 197.38,
+      "end": 200.73
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "雅美族的飛魚祭，從每年農曆二月到三月開始舉行。",
+     "pinyin": "Yǎměizú de Fēiyújì, cóng měi nián nónglì èryuè dào sānyuè kāishǐ jǔxíng.",
+     "english": "The Yami Flying Fish Festival begins each year between the second and third months of the lunar calendar.",
+     "segs": [
+      {
+       "h": "雅美族",
+       "p": "Yǎměizú",
+       "wordId": "b5-6-56"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飛魚祭",
+       "p": "Fēiyújì",
+       "wordId": "b5-6-57"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "農曆",
+       "p": "nónglì",
+       "wordId": "b5-5-25"
+      },
+      {
+       "h": "二月",
+       "p": "èryuè"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "三月",
+       "p": "sānyuè"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "舉行",
+       "p": "jǔxíng",
+       "wordId": "b5-6-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 201.71,
+      "end": 208.62
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "飛魚是蘭嶼島上這個時期主要的食物，飛魚祭包括三個階段。",
+     "pinyin": "Fēiyú shì Lányǔdǎo shàng zhè ge shíqí zhǔyào de shíwù, Fēiyújì bāoguā sān ge jiēduàn.",
+     "english": "Flying fish are the main food on Orchid Island at this time of year, and the Flying Fish Festival has three stages.",
+     "segs": [
+      {
+       "h": "飛魚",
+       "p": "fēiyú"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "蘭嶼島",
+       "p": "Lányǔdǎo"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "時期",
+       "p": "shíqí"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "食物",
+       "p": "shíwù",
+       "wordId": "b4-10-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "飛魚祭",
+       "p": "Fēiyújì",
+       "wordId": "b5-6-57"
+      },
+      {
+       "h": "包括",
+       "p": "bāoguā",
+       "wordId": "b4-3-27"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "階段",
+       "p": "jiēduàn",
+       "wordId": "b5-6-41"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 209.57,
+      "end": 218.55
+     }
+    },
+    {
+     "id": "d1-25",
+     "speaker": "A",
+     "hanzi": "招魚祭是為了祈求收獲豐富。飛魚收藏祭是把晒乾的飛魚收藏起來。",
+     "pinyin": "Zhāoyújì shì wèile qíqiú shōuhuò fēngfù. Fēiyú Shōucángjì shì bǎ shàigān de fēiyú shōucáng qǐlái.",
+     "english": "The Calling Fish ceremony is held to pray for a rich catch. The Flying Fish Storage ceremony is for putting away the sun-dried flying fish.",
+     "segs": [
+      {
+       "h": "招魚祭",
+       "p": "zhāoyújì",
+       "wordId": "b5-6-59"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "祈求",
+       "p": "qíqiú",
+       "wordId": "b5-5-30"
+      },
+      {
+       "h": "收獲",
+       "p": "shōuhuò"
+      },
+      {
+       "h": "豐富",
+       "p": "fēngfù",
+       "wordId": "b4-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "飛魚",
+       "p": "fēiyú"
+      },
+      {
+       "h": "收藏祭",
+       "p": "Shōucángjì",
+       "wordId": "b5-6-60"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "晒乾",
+       "p": "shàigān",
+       "wordId": "b5-6-42"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "飛魚",
+       "p": "fēiyú"
+      },
+      {
+       "h": "收藏",
+       "p": "shōucáng",
+       "wordId": "b5-6-43"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 219.67,
+      "end": 229.67
+     }
+    },
+    {
+     "id": "d1-26",
+     "speaker": "A",
+     "hanzi": "終食祭在中秋節前後舉行，是最後一次享用飛魚。",
+     "pinyin": "Zhōngshíjì zài Zhōngqiūjié qiánhòu jǔxíng, shì zuìhòu yí cì xiǎngyòng fēiyú.",
+     "english": "The Final Meal ceremony is held around the Mid-Autumn Festival and is the last time the flying fish are enjoyed.",
+     "segs": [
+      {
+       "h": "終食祭",
+       "p": "zhōngshíjì",
+       "wordId": "b5-6-62"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "中秋節",
+       "p": "Zhōngqiūjié",
+       "wordId": "b5-6-61"
+      },
+      {
+       "h": "前後",
+       "p": "qiánhòu",
+       "wordId": "b5-6-44"
+      },
+      {
+       "h": "舉行",
+       "p": "jǔxíng",
+       "wordId": "b5-6-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "最後",
+       "p": "zuìhòu",
+       "wordId": "b3-10-3"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "享用",
+       "p": "xiǎngyòng",
+       "wordId": "b5-6-45"
+      },
+      {
+       "h": "飛魚",
+       "p": "fēiyú"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 230.5,
+      "end": 237.75
+     }
+    },
+    {
+     "id": "d1-27",
+     "speaker": "A",
+     "hanzi": "飛魚祭除了延續雅美族人的文化，也包含對自然環境的尊敬，和生態保育的觀念。",
+     "pinyin": "Fēiyújì chúle yánxù Yǎměizú rén de wénhuà, yě bāohán duì zìrán huánjìng de zūnjìng, hàn shēngtài bǎoyù de guānniàn.",
+     "english": "Besides continuing Yami culture, the Flying Fish Festival also includes respect for the natural environment and the idea of ecological conservation.",
+     "segs": [
+      {
+       "h": "飛魚祭",
+       "p": "Fēiyújì",
+       "wordId": "b5-6-57"
+      },
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "延續",
+       "p": "yánxù",
+       "wordId": "b5-6-46"
+      },
+      {
+       "h": "雅美族",
+       "p": "Yǎměizú",
+       "wordId": "b5-6-56"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "包含",
+       "p": "bāohán",
+       "wordId": "b5-6-8"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "自然",
+       "p": "zìrán",
+       "wordId": "b5-4-21"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "尊敬",
+       "p": "zūnjìng",
+       "wordId": "b5-6-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "生態",
+       "p": "shēngtài",
+       "wordId": "b5-4-28"
+      },
+      {
+       "h": "保育",
+       "p": "bǎoyù",
+       "wordId": "b5-6-47"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "觀念",
+       "p": "guānniàn",
+       "wordId": "b5-6-48"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 238.46,
+      "end": 248.93
+     }
+    }
+   ],
+   "setting": "An essay introducing Taiwan's Indigenous peoples and three of their ceremonies: the Amis Harvest Festival, the Saisiyat Ancestral Spirit Ceremony and the Yami Flying Fish Festival."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "V one M after another",
+    "zh": "一M一M地V"
+   },
+   "pattern": "一 + measure word + 一 + measure word + 地 + V",
+   "explanation": [
+    "Repeating a measure word as **一M一M地** describes something happening in succession, one unit after another: generation after generation (一代一代), family after family (一家一家), stop after stop (一站一站).",
+    "**地** joins this adverbial phrase to the verb, and 下去 often follows when the action continues over time."
+   ],
+   "examples": [
+    {
+     "hanzi": "這些祭典包含祖先的智慧，讓文化一代一代地傳下去。",
+     "pinyin": "Zhèxiē jìdiǎn bāohán zǔxiān de zhìhuì, ràng wénhuà yídài yídài dì chuánxiàqù.",
+     "english": "These ceremonies contain the wisdom of the ancestors, allowing the culture to be passed down from one generation to the next.",
+     "segs": [
+      {
+       "h": "這些",
+       "p": "Zhèxiē"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "包含",
+       "p": "bāohán",
+       "wordId": "b5-6-8"
+      },
+      {
+       "h": "祖先",
+       "p": "zǔxiān",
+       "wordId": "b5-6-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "智慧",
+       "p": "zhìhuì",
+       "wordId": "b5-2-42"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "一代",
+       "p": "yídài"
+      },
+      {
+       "h": "一代",
+       "p": "yídài"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "傳下去",
+       "p": "chuánxiàqù",
+       "wordId": "b5-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "因為附近的環境越來越不好，這裡的住戶一家一家地搬走。",
+     "pinyin": "Yīnwèi fùjìn de huánjìng yuèláiyuè bù hǎo, zhèlǐ de zhùhù yì jiā yì jiā dì bān zǒu.",
+     "english": "Because the surrounding environment is getting worse and worse, the residents here are moving away one family after another.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "Yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "搬",
+       "p": "bān"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我打算夏天的時候，坐東部鐵路從花蓮到臺東，一站一站地玩下去。",
+     "pinyin": "Wǒ dǎsuàn xiàtiān de shíhòu, zuò dōngbù tiělù cóng Huālián dào Táidōng, yí zhàn yí zhàn dì wán xià qù.",
+     "english": "This summer I plan to take the eastern railway from Hualien to Taitung, enjoying it stop by stop.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "東部",
+       "p": "dōngbù",
+       "wordId": "b3-1-15"
+      },
+      {
+       "h": "鐵路",
+       "p": "tiělù"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "花蓮",
+       "p": "Huālián",
+       "wordId": "b4-9-28"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺東",
+       "p": "Táidōng",
+       "wordId": "b4-9-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "站",
+       "p": "zhàn",
+       "wordId": "b4-4-13"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "站",
+       "p": "zhàn",
+       "wordId": "b4-4-13"
+      },
+      {
+       "h": "地",
+       "p": "dì"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "among …, … is the most …",
+    "zh": "以…最…"
+   },
+   "pattern": "在 + group + 中，以 + A + 最 + Adj / V",
+   "explanation": [
+    "**以 A 最…** picks out A as the one that is the most … within a group or category. The group is often stated first with 在…中, then 以 introduces the winner.",
+    "It is a written-style pattern; in speech you would say 在…裡，A最…."
+   ],
+   "examples": [
+    {
+     "hanzi": "阿美族人口多，部落規模大。各種祭典活動非常多，以每年的豐年祭最盛大，也最具代表性。",
+     "pinyin": "Āměizú rénkǒu duō, bùluò guīmó dà. Gè zhǒng jìdiǎn huódòng fēicháng duō, yǐ měi nián de fēngniánjì zuì shèngdà, yě zuì jù dàibiǎoxìng.",
+     "english": "The Amis have a large population and large tribal communities. They hold a great many ceremonies, of which the annual Harvest Festival is the grandest and the most representative.",
+     "segs": [
+      {
+       "h": "阿美族",
+       "p": "Āměizú",
+       "wordId": "b4-9-27"
+      },
+      {
+       "h": "人口",
+       "p": "rénkǒu",
+       "wordId": "b5-6-14"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "部落",
+       "p": "bùluò",
+       "wordId": "b4-9-19"
+      },
+      {
+       "h": "規模",
+       "p": "guīmó",
+       "wordId": "b5-6-12"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "各",
+       "p": "Gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "以",
+       "p": "yǐ"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "豐年祭",
+       "p": "fēngniánjì",
+       "wordId": "b5-6-49"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "盛大",
+       "p": "shèngdà",
+       "wordId": "b5-5-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "具",
+       "p": "jù",
+       "wordId": "b5-5-4"
+      },
+      {
+       "h": "代表性",
+       "p": "dàibiǎoxìng",
+       "wordId": "b5-5-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在臺灣的房屋類型中，以公寓的租金最便宜。",
+     "pinyin": "Zài Táiwān de fángwū lèixíng zhōng, yǐ gōngyù de zūjīn zuì piányí.",
+     "english": "Among the types of housing in Taiwan, the rent is cheapest for a low-rise apartment.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "Zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房屋",
+       "p": "fángwū",
+       "wordId": "b5-1-5"
+      },
+      {
+       "h": "類型",
+       "p": "lèixíng",
+       "wordId": "b5-1-2"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "以",
+       "p": "yǐ"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "租金",
+       "p": "zūjīn",
+       "wordId": "b4-3-24"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在臺灣的宗教活動中，以媽祖遶境參加的人數最多。",
+     "pinyin": "Zài Táiwān de zōngjiào huódòng zhōng, yǐ Māzǔ ràojìng cānjiā de rén shù zuì duō.",
+     "english": "Among religious events in Taiwan, the Mazu procession has the largest number of participants.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "Zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "以",
+       "p": "yǐ"
+      },
+      {
+       "h": "媽祖",
+       "p": "Māzǔ",
+       "wordId": "b5-5-44"
+      },
+      {
+       "h": "遶境",
+       "p": "ràojìng",
+       "wordId": "b5-5-48"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "數",
+       "p": "shù"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "in order to …",
+    "zh": "為了…而…"
+   },
+   "pattern": "為了 + purpose + 而 + action",
+   "explanation": [
+    "**為了** introduces the purpose or goal, and **而** links it to the action taken to reach it: \"[action] in order to [purpose]\". In this written-style pattern the purpose phrase comes before 而.",
+    "The whole 為了…而… phrase can modify a noun with 的, as in 為了感謝天地而舉行的祭典."
+   ],
+   "examples": [
+    {
+     "hanzi": "豐年祭是阿美族人為了感謝天地而舉行的祭典。",
+     "pinyin": "Fēngniánjì shì Āměizú rén wèile gǎnxiè tiāndì ér jǔxíng de jìdiǎn.",
+     "english": "The Harvest Festival is a ceremony that the Amis hold in order to thank heaven and earth.",
+     "segs": [
+      {
+       "h": "豐年祭",
+       "p": "Fēngniánjì",
+       "wordId": "b5-6-49"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "阿美族",
+       "p": "Āměizú",
+       "wordId": "b4-9-27"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "感謝",
+       "p": "gǎnxiè",
+       "wordId": "b4-8-34"
+      },
+      {
+       "h": "天地",
+       "p": "tiāndì"
+      },
+      {
+       "h": "而",
+       "p": "ér"
+      },
+      {
+       "h": "舉行",
+       "p": "jǔxíng",
+       "wordId": "b5-6-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這條鐵路是為了運送發電的機器而建造的。",
+     "pinyin": "Zhè tiáo tiělù shì wèile yùnsòng fādiàn de jīqì ér jiànzào de.",
+     "english": "This railway was built in order to transport machinery for power generation.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "Zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "鐵路",
+       "p": "tiělù"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "運送",
+       "p": "yùnsòng",
+       "wordId": "b5-3-16"
+      },
+      {
+       "h": "發電",
+       "p": "fādiàn",
+       "wordId": "b5-3-27"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "機器",
+       "p": "jīqì",
+       "wordId": "b5-3-28"
+      },
+      {
+       "h": "而",
+       "p": "ér"
+      },
+      {
+       "h": "建造",
+       "p": "jiànzào",
+       "wordId": "b5-3-25"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她為了住得安全而選擇管理良好的大樓。",
+     "pinyin": "Tā wèile zhù dé ānquán ér xuǎnzé guǎnlǐ liánghǎo de dàlóu.",
+     "english": "She chose a well-managed high-rise in order to live safely.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "Tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "得",
+       "p": "dé",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "安全",
+       "p": "ānquán",
+       "wordId": "b4-6-30"
+      },
+      {
+       "h": "而",
+       "p": "ér"
+      },
+      {
+       "h": "選擇",
+       "p": "xuǎnzé",
+       "wordId": "b4-9-10"
+      },
+      {
+       "h": "管理",
+       "p": "guǎnlǐ",
+       "wordId": "b5-1-31"
+      },
+      {
+       "h": "良好",
+       "p": "liánghǎo",
+       "wordId": "b5-1-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "Here 而 does not mean \"and\": it marks the action that serves the purpose."
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How many Indigenous peoples does the text say Taiwan has?",
+   "options": [
+    "Twenty",
+    "Sixteen",
+    "Twelve",
+    "Eight"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-1"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is the Amis Harvest Festival held for?",
+   "options": [
+    "To welcome tourists",
+    "To start the rice planting",
+    "To celebrate the new year",
+    "To thank heaven and earth after the harvest"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "In the Saisiyat ceremony described, what does the male head of the family do?",
+   "options": [
+    "He shoots an arrow at an ear",
+    "He dips his hand in the water in the offering spoon and touches each family member's mouth",
+    "He walks around the island",
+    "He catches a flying fish"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-19"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What makes the Yami (Tao) people different from the other Indigenous peoples of Taiwan?",
+   "options": [
+    "They live in the highest mountains",
+    "They do not hold any ceremonies",
+    "They are the largest group",
+    "They are the only one living outside the main island, on Orchid Island"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-21"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does the Flying Fish Festival include besides continuing Yami culture?",
+   "options": [
+    "A rice-planting ritual",
+    "Respect for the natural environment and the idea of ecological conservation",
+    "A tug-of-war contest",
+    "A bicycle race"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-27"
+   ]
+  }
+ ],
+ "blurb": "An essay on Taiwan's Indigenous peoples' ceremonies: harvest, ancestors and flying fish.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-6-text.mp3",
+    "duration": 249.25,
+    "bytes": 997484
+   }
+  }
+ }
+}

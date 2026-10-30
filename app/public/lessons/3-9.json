@@ -1,0 +1,2612 @@
+{
+ "schema": 1,
+ "id": "3-9",
+ "book": 3,
+ "lesson": 9,
+ "title": {
+  "zh": "週末的活動",
+  "pinyin": "Zhōumò de Huódòng",
+  "en": "Weekend Activities"
+ },
+ "estMinutes": 14,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe how you usually spend your weekends.",
+    "Describe the housework you often do on weekends.",
+    "Describe how to arrange weekend activities."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "何希",
+      "pinyin": "Héxī",
+      "en": "Hexi"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "我回來了。何希，你在哪裡？",
+     "pinyin": "Wǒ huílái le. Héxī, nǐ zài nǎlǐ?",
+     "english": "I'm back. Hexi, where are you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "何希",
+       "p": "héxī"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 6.02
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我在樓上書房。",
+     "pinyin": "Wǒ zài lóushàng shūfáng.",
+     "english": "I'm upstairs in the study.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "樓上",
+       "p": "lóushàng",
+       "wordId": "b2-7-13"
+      },
+      {
+       "h": "書房",
+       "p": "shūfáng",
+       "wordId": "b3-9-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 7.12,
+      "end": 9.64
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "請你下來，我有事跟你說。",
+     "pinyin": "Qǐng nǐ xiàlái, wǒ yǒu shì gēn nǐ shuō.",
+     "english": "Please come down. I have something to tell you.",
+     "segs": [
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "下來",
+       "p": "xiàlái",
+       "wordId": "b3-9-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.85,
+      "end": 15.93
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我在整理資料，妳上來吧。",
+     "pinyin": "Wǒ zài zhěnglǐ zīliào, nǐ shànglái ba.",
+     "english": "I'm sorting out some documents. Why don't you come up?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "整理",
+       "p": "zhěnglǐ",
+       "wordId": "b3-9-4"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "上來",
+       "p": "shànglái",
+       "wordId": "b3-9-5"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 17.71,
+      "end": 21.85
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "N",
+     "hanzi": "（高莉亞走到樓上）",
+     "pinyin": "(Gāo Lìyǎ zǒu dào lóushàng)",
+     "english": "(Gloria walks upstairs.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 23.72,
+      "end": 26.4
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "我姊姊說她下個星期要去紐約出差，沒有人幫她照顧孩子，想請我們照顧一下。",
+     "pinyin": "Wǒ jiějie shuō tā xià ge xīngqí yào qù Niǔyuē chūchāi, méiyǒu rén bāng tā zhàogù háizi, xiǎng qǐng wǒmen zhàogù yíxià.",
+     "english": "My sister says she has to go to New York on business next week and has no one to look after her children, so she'd like us to take care of them for a while.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "下個星期",
+       "p": "xiàgexīngqí",
+       "wordId": "b2-2-26"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "紐約",
+       "p": "Niǔyuē",
+       "wordId": "b3-9-28"
+      },
+      {
+       "h": "出差",
+       "p": "chūchāi",
+       "wordId": "b3-7-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "幫",
+       "p": "bāng"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "照顧",
+       "p": "zhàogù",
+       "wordId": "b3-6-26"
+      },
+      {
+       "h": "孩子",
+       "p": "háizi",
+       "wordId": "b1-3-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "照顧",
+       "p": "zhàogù",
+       "wordId": "b3-6-26"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 27.84,
+      "end": 42.9
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "孩子們是週末來我們家吧？",
+     "pinyin": "Háizimen shì zhōumò lái wǒmen jiā ba?",
+     "english": "The children would come to our house on the weekend, right?",
+     "segs": [
+      {
+       "h": "孩子們",
+       "p": "háizimen"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.04,
+      "end": 48.03
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "是。他們來這裡會不會讓你覺得麻煩？",
+     "pinyin": "Shì. Tāmen lái zhèlǐ huì bú huì ràng nǐ juéde máfán?",
+     "english": "Yes. Would it bother you to have them here?",
+     "segs": [
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "麻煩",
+       "p": "máfán",
+       "wordId": "b3-5-5"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 49.59,
+      "end": 57.59
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "不會。但是我們每個週末都要打掃房子，就讓他們一起幫忙吧。",
+     "pinyin": "Bú huì. Dànshì wǒmen měi ge zhōumò dōu yào dǎsǎo fángzi, jiù ràng tāmen yìqǐ bāngmáng ba.",
+     "english": "No. But we clean the house every weekend, so let's have them help.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "打掃",
+       "p": "dǎsǎo",
+       "wordId": "b3-9-6"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "幫忙",
+       "p": "bāngmáng",
+       "wordId": "b3-3-14"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 58.97,
+      "end": 68.87
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "沒問題，Frank平常就喜歡幫他爸爸割草。",
+     "pinyin": "Méi wèntí, Frank píngcháng jiù xǐhuān bāng tā bàba gēcǎo.",
+     "english": "No problem. Frank usually likes helping his dad mow the lawn.",
+     "segs": [
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Frank",
+       "p": "Frank"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "幫",
+       "p": "bāng"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "割草",
+       "p": "gēcǎo",
+       "wordId": "b3-9-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 70.42,
+      "end": 78.62
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "有Nicole幫忙，那些畫跟照片，我就可以拿下來好好地擦一擦。",
+     "pinyin": "Yǒu Nicole bāngmáng, nàxiē huà gēn zhàopiàn, wǒ jiù kěyǐ ná xiàlái hǎohǎo de cā yì cā.",
+     "english": "With Nicole helping too, I can take down those paintings and photos and wipe them properly.",
+     "segs": [
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "Nicole",
+       "p": "Nicole"
+      },
+      {
+       "h": "幫忙",
+       "p": "bāngmáng",
+       "wordId": "b3-3-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "那些",
+       "p": "nàxiē"
+      },
+      {
+       "h": "畫",
+       "p": "huà",
+       "wordId": "b3-9-8"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "照片",
+       "p": "zhàopiàn",
+       "wordId": "b3-1-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "拿下來",
+       "p": "náxiàlái",
+       "wordId": "b3-9-24"
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "擦",
+       "p": "cā",
+       "wordId": "b3-9-10"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "擦",
+       "p": "cā",
+       "wordId": "b3-9-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 79.35,
+      "end": 90.64
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "我們打掃完了，在院子烤肉，好不好？",
+     "pinyin": "Wǒmen dǎsǎowán le, zài yuànzi kǎoròu, hǎo bù hǎo?",
+     "english": "After we finish cleaning, shall we have a barbecue in the yard?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "打掃完",
+       "p": "dǎsǎowán"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "院子",
+       "p": "yuànzi",
+       "wordId": "b3-9-11"
+      },
+      {
+       "h": "烤肉",
+       "p": "kǎoròu",
+       "wordId": "b3-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 92.27,
+      "end": 98.26
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "孩子們一定喜歡烤肉，他們可以幫忙把烤肉的東西拿出去。",
+     "pinyin": "Háizimen yídìng xǐhuān kǎoròu, tāmen kěyǐ bāngmáng bǎ kǎoròu de dōngxi ná chūqù.",
+     "english": "The children will certainly like a barbecue. They can help carry the barbecue things outside.",
+     "segs": [
+      {
+       "h": "孩子們",
+       "p": "háizimen"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "烤肉",
+       "p": "kǎoròu",
+       "wordId": "b3-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "幫忙",
+       "p": "bāngmáng",
+       "wordId": "b3-3-14"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "烤肉",
+       "p": "kǎoròu",
+       "wordId": "b3-9-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "拿出去",
+       "p": "náchūqù",
+       "wordId": "b3-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 99.82,
+      "end": 110.77
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "週末都在家有一點無聊，我們星期天帶他們出去玩玩吧！",
+     "pinyin": "Zhōumò dōu zàijiā yǒu yìdiǎn wúliáo, wǒmen xīngqítiān dài tāmen chūqù wánwán ba!",
+     "english": "Staying home all weekend is a bit boring. Let's take them out for some fun on Sunday!",
+     "segs": [
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在家",
+       "p": "zàijiā"
+      },
+      {
+       "h": "有一點",
+       "p": "yǒuyìdiǎn",
+       "wordId": "b1-10-21"
+      },
+      {
+       "h": "無聊",
+       "p": "wúliáo",
+       "wordId": "b3-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "星期天",
+       "p": "xīngqítiān"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "出去",
+       "p": "chūqù",
+       "wordId": "b3-9-14"
+      },
+      {
+       "h": "玩玩",
+       "p": "wánwán"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 112.22,
+      "end": 121.28
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "好啊！上午去附近的小山玩玩。",
+     "pinyin": "Hǎo a! Shàngwǔ qù fùjìn de xiǎo shān wánwán.",
+     "english": "Good idea! In the morning we could go to the little hill nearby.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "上午",
+       "p": "shàngwǔ",
+       "wordId": "b1-6-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "山",
+       "p": "shān",
+       "wordId": "b3-9-16"
+      },
+      {
+       "h": "玩玩",
+       "p": "wánwán"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 122.88,
+      "end": 128.79
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "我們爬上去，在山上看看風景再慢慢地走下來，大概要兩個多小時。",
+     "pinyin": "Wǒmen pá shàngqù, zài shān shàng kànkàn fēngjǐng zài mànmàn de zǒu xiàlái, dàgài yào liǎng ge duō xiǎoshí.",
+     "english": "We'll climb up, enjoy the view from the top and then walk slowly back down. It would take about two hours or so.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "爬上去",
+       "p": "páshàngqù",
+       "wordId": "b3-9-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "山",
+       "p": "shān",
+       "wordId": "b3-9-16"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "慢慢",
+       "p": "mànmàn"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "走下來",
+       "p": "zǒuxiàlái",
+       "wordId": "b3-9-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大概",
+       "p": "dàgài",
+       "wordId": "b3-9-19"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 130.14,
+      "end": 144.19
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "B",
+     "hanzi": "下個週末社區好像有棒球比賽，下山以後，我們就帶他們去看比賽。",
+     "pinyin": "Xià ge zhōumò shèqū hǎoxiàng yǒu bàngqiú bǐsài, xià shān yǐhòu, wǒmen jiù dài tāmen qù kàn bǐsài.",
+     "english": "Next weekend there seems to be a baseball game in the neighborhood. After we come down the hill, we can take them to watch the game.",
+     "segs": [
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "社區",
+       "p": "shèqū",
+       "wordId": "b2-6-13"
+      },
+      {
+       "h": "好像",
+       "p": "hǎoxiàng",
+       "wordId": "b3-3-24"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "棒球",
+       "p": "bàngqiú",
+       "wordId": "b3-9-20"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "下山",
+       "p": "xiàshān",
+       "wordId": "b3-9-22"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 146.02,
+      "end": 156.76
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "好，Frank非常喜歡打棒球。",
+     "pinyin": "Hǎo, Frank fēicháng xǐhuān dǎ bàngqiú.",
+     "english": "Good. Frank loves playing baseball.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Frank",
+       "p": "Frank"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b3-8-33"
+      },
+      {
+       "h": "棒球",
+       "p": "bàngqiú",
+       "wordId": "b3-9-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 158.34,
+      "end": 164.27
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "B",
+     "hanzi": "我想我們這樣安排，會讓他們很開心。",
+     "pinyin": "Wǒ xiǎng wǒmen zhèyàng ānpái, huì ràng tāmen hěn kāixīn.",
+     "english": "I think if we plan it this way, they will be very happy.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "這樣",
+       "p": "zhèyàng",
+       "wordId": "b3-3-15"
+      },
+      {
+       "h": "安排",
+       "p": "ānpái",
+       "wordId": "b3-9-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "開心",
+       "p": "kāixīn",
+       "wordId": "b3-3-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 165.57,
+      "end": 171.46
+     }
+    }
+   ],
+   "setting": "Gloria and Hexi plan a weekend of looking after her sister's children."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Directional complement + 來 / 去",
+    "zh": "方向補語 來 / 去"
+   },
+   "pattern": "V (上, 下, 進, 出, 回, 過) + 來 / 去",
+   "explanation": [
+    "Here **來** and **去** are not \"come to do\" or \"go to do\" something (來學校學華語). They show the direction of a movement: **來** moves toward the speaker or a reference point, **去** moves away from it.",
+    "They follow a directional verb such as 上, 下, 進, 出, 回 or 過: 下去 \"go down\", 進去 \"go in\", 出去 \"go out\", 回來 \"come back\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "媽媽做好飯了，我們下去吃吧。",
+     "pinyin": "Māma zuòhǎo fàn le, wǒmen xiàqù chī ba.",
+     "english": "Mom has finished cooking. Let's go down and eat.",
+     "segs": [
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "做好",
+       "p": "zuòhǎo"
+      },
+      {
+       "h": "飯",
+       "p": "fàn"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "下去",
+       "p": "xiàqù"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "老闆請我進去談談。",
+     "pinyin": "Lǎobǎn qǐng wǒ jìnqù tántán.",
+     "english": "The boss asked me to go in and talk.",
+     "segs": [
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "進去",
+       "p": "jìnqù"
+      },
+      {
+       "h": "談談",
+       "p": "tántán"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "下雨了，我們別出去吧。",
+     "pinyin": "Xià yǔ le, wǒmen bié chūqù ba.",
+     "english": "It's raining; let's not go outside.",
+     "segs": [
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "別",
+       "p": "bié",
+       "wordId": "b3-8-21"
+      },
+      {
+       "h": "出去",
+       "p": "chūqù",
+       "wordId": "b3-9-14"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳今天什麼時候回來？",
+     "pinyin": "Nǐ jīntiān shénme shíhòu huílái?",
+     "english": "When are you coming back today?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我今天要加班，大概七點多回來。",
+     "pinyin": "Wǒ jīntiān yào jiābān, dàgài qīdiǎn duō huílái.",
+     "english": "I have to work overtime today. I'll probably be back a little after seven.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "加班",
+       "p": "jiābān",
+       "wordId": "b3-1-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大概",
+       "p": "dàgài",
+       "wordId": "b3-9-19"
+      },
+      {
+       "h": "七點",
+       "p": "qīdiǎn"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "Action verb + directional complement",
+    "zh": "V + 方向補語 + 來 / 去"
+   },
+   "pattern": "V + 進 / 出 / 回 / 過... + 來 / 去;  V + DV + place + 來 / 去",
+   "explanation": [
+    "Putting an action verb in front of a directional complement says how the movement is done and in which direction it ends up: 走進來 \"walk in (toward me)\", 跑回來 \"run back\", 走過去 \"walk over\".",
+    "If the verb is followed by a place, the place goes between the directional verb and 來 / 去, not after it: 開進學校來 \"drive into the school\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "爸爸割完了草，從院子走進來休息。",
+     "pinyin": "Bàba gēwán le cǎo, cóng yuànzi zǒu jìnlái xiūxí.",
+     "english": "After Dad finished mowing the lawn, he walked in from the yard to rest.",
+     "segs": [
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "割完",
+       "p": "gēwán"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "草",
+       "p": "cǎo"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "院子",
+       "p": "yuànzi",
+       "wordId": "b3-9-11"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "進來",
+       "p": "jìnlái"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "那個小孩子是從哪裡跑回來的？",
+     "pinyin": "Nà ge xiǎoháizi shì cóng nǎlǐ pǎo huílái de?",
+     "english": "Where did that child run back from?",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小孩子",
+       "p": "xiǎoháizi",
+       "wordId": "b1-4-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "跑",
+       "p": "pǎo"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "林老師坐在那裡，我走過去跟她說話。",
+     "pinyin": "Lín lǎoshī zuò zài nàlǐ, wǒ zǒu guòqù gēn tā shuōhuà.",
+     "english": "Teacher Lin is sitting over there; I'll walk over and talk to her.",
+     "segs": [
+      {
+       "h": "林",
+       "p": "lín",
+       "wordId": "b3-1-26"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "過去",
+       "p": "guòqù"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "說話",
+       "p": "shuōhuà",
+       "wordId": "b1-10-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你的車不可以開進學校來。",
+     "pinyin": "Nǐ de chē bù kěyǐ kāi jìn xuéxiào lái.",
+     "english": "You can't drive your car into the school.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "開",
+       "p": "kāi",
+       "wordId": "b3-7-8"
+      },
+      {
+       "h": "進",
+       "p": "jìn"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Topic sentences"
+   },
+   "pattern": "Topic，comment",
+   "explanation": [
+    "In Mandarin, a person, thing or event can be put at the front of the sentence as the topic, and the rest of the sentence comments on it. This signals emphasis, explanation or assessment of the topic.",
+    "If the topic is plural, **都** is needed in the comment: 桌子和椅子，妳都擦一擦吧."
+   ],
+   "examples": [
+    {
+     "hanzi": "這些德文資料，你看得懂看不懂？",
+     "pinyin": "Zhèxiē Déwén zīliào, nǐ kàn de dǒng kàn bù dǒng?",
+     "english": "These German materials: can you read and understand them?",
+     "segs": [
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "德文",
+       "p": "Déwén",
+       "wordId": "b3-7-28"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "懂",
+       "p": "dǒng",
+       "wordId": "b3-6-9"
+      },
+      {
+       "h": "看不懂",
+       "p": "kànbùdǒng",
+       "wordId": "b3-6-30"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "南瓜派和烤肉，何希都吃完了。",
+     "pinyin": "Nánguāpài hàn kǎoròu, Héxī dōu chīwán le.",
+     "english": "The pumpkin pie and the barbecue: Hexi has finished all of it.",
+     "segs": [
+      {
+       "h": "南瓜派",
+       "p": "nánguāpài",
+       "wordId": "b3-3-23"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "烤肉",
+       "p": "kǎoròu",
+       "wordId": "b3-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "吃完",
+       "p": "chīwán"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你有兄弟姊妹嗎？",
+     "pinyin": "Nǐ yǒu xiōngdì jiěmèi ma?",
+     "english": "Do you have any brothers or sisters?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兄弟姊妹",
+       "p": "xiōngdìjiěmèi",
+       "wordId": "b1-2-13"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "哥哥、弟弟，我都有，可是沒有姊姊、妹妹。",
+     "pinyin": "Gēge, dìdi, wǒ dōu yǒu, kěshì méiyǒu jiějie, mèimei.",
+     "english": "Older and younger brothers I have, but I have no older or younger sisters.",
+     "segs": [
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "阿姨，我可以幫妳做什麼？",
+     "pinyin": "Āyí, wǒ kěyǐ bāng nǐ zuò shénme?",
+     "english": "Auntie, what can I do to help you?",
+     "segs": [
+      {
+       "h": "阿姨",
+       "p": "āyí",
+       "wordId": "b3-7-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "幫",
+       "p": "bāng"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "桌子和椅子，妳都擦一擦吧。",
+     "pinyin": "Zhuōzi hàn yǐzi, nǐ dōu cā yì cā ba.",
+     "english": "The table and the chairs: wipe them all down.",
+     "segs": [
+      {
+       "h": "桌子",
+       "p": "zhuōzi",
+       "wordId": "b3-9-30"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "椅子",
+       "p": "yǐzi",
+       "wordId": "b3-9-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "擦",
+       "p": "cā",
+       "wordId": "b3-9-10"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "擦",
+       "p": "cā",
+       "wordId": "b3-9-10"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "The 把 construction (1)",
+    "zh": "把"
+   },
+   "pattern": "S + 把 + O + V + directional verb + 來 / 去",
+   "explanation": [
+    "English has no direct equivalent of **把**, but it is like taking something and doing something to it that changes its position or state: 把垃圾拿出去 \"take the trash out\".",
+    "In this lesson the pattern is **把 + object + V + directional complement + 來 / 去**. The object after 把 must be definite, a specific thing both speakers know about, not just any member of a class.",
+    "To negate a 把 sentence, put **沒**, **不** or **別** before 把."
+   ],
+   "examples": [
+    {
+     "hanzi": "請你把這些垃圾拿出去。",
+     "pinyin": "Qǐng nǐ bǎ zhèxiē lèsè ná chūqù.",
+     "english": "Please take this trash out.",
+     "segs": [
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "垃圾",
+       "p": "lèsè",
+       "wordId": "b3-9-29"
+      },
+      {
+       "h": "拿出去",
+       "p": "náchūqù",
+       "wordId": "b3-9-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我沒時間上樓去，麻煩你把資料拿下來，好嗎？",
+     "pinyin": "Wǒ méi shíjiān shàng lóu qù, máfán nǐ bǎ zīliào ná xiàlái, hǎo ma?",
+     "english": "I don't have time to go upstairs. Could I trouble you to bring the documents down?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "樓",
+       "p": "lóu",
+       "wordId": "b2-8-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "麻煩",
+       "p": "máfán",
+       "wordId": "b3-5-5"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "拿下來",
+       "p": "náxiàlái",
+       "wordId": "b3-9-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "服務員把客人點的咖啡送過去。",
+     "pinyin": "Fúwùyuán bǎ kèrén diǎn de kāfēi sòng guòqù.",
+     "english": "The waiter took the coffee the guest ordered over to them.",
+     "segs": [
+      {
+       "h": "服務員",
+       "p": "fúwùyuán",
+       "wordId": "b2-3-23"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "客人",
+       "p": "kèrén"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "過去",
+       "p": "guòqù"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "老闆對我說：「你可以把公司的車開回家去。」",
+     "pinyin": "Lǎobǎn duì wǒ shuō: “Nǐ kěyǐ bǎ gōngsī de chē kāi huí jiā qù.”",
+     "english": "The boss said to me: \"You may drive the company car home.\"",
+     "segs": [
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "：",
+       "p": ""
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "開",
+       "p": "kāi",
+       "wordId": "b3-7-8"
+      },
+      {
+       "h": "回家",
+       "p": "huíjiā",
+       "wordId": "b3-3-28"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "」",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where is Hexi at the beginning?",
+   "options": [
+    "In the yard",
+    "At the office",
+    "Upstairs in the study",
+    "In the kitchen"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why does Gloria's sister need help?",
+   "options": [
+    "She is moving house",
+    "She is going to New York on business and has no one to look after her children",
+    "She is ill",
+    "She has a baseball game"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What will Gloria do with Nicole's help?",
+   "options": [
+    "Take down the paintings and photos and wipe them",
+    "Mow the lawn",
+    "Cook the barbecue",
+    "Climb the hill"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where do they plan to take the children on Sunday morning?",
+   "options": [
+    "To a baseball game",
+    "To the beach",
+    "To the library",
+    "To the little hill nearby"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-15"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which sport does Frank love?",
+   "options": [
+    "Swimming",
+    "Baseball",
+    "Basketball",
+    "Running"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-18"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/3-9-text.mp3",
+    "duration": 171.78,
+    "bytes": 687613
+   }
+  }
+ }
+}

@@ -1,0 +1,1931 @@
+{
+ "schema": 1,
+ "id": "2-3",
+ "book": 2,
+ "lesson": 3,
+ "title": {
+  "zh": "紅燒魚非常好吃",
+  "pinyin": "Hóngshāo Yú Fēicháng Hǎochī",
+  "en": "The Braised Fish Is Very Delicious"
+ },
+ "estMinutes": 12,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "List the names of common foods",
+    "Describe the taste of foods and ways of cooking",
+    "Express liking for foods",
+    "Order Chinese dishes in a restaurant"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "明文",
+      "pinyin": "Míngwén",
+      "en": "Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    },
+    "C": {
+     "name": {
+      "zh": "麗莎",
+      "pinyin": "Lìshā",
+      "en": "Lisa"
+     },
+     "side": "left"
+    },
+    "D": {
+     "name": {
+      "zh": "服務員",
+      "pinyin": "Fúwùyuán",
+      "en": "Waiter"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（明文、高莉亞、麗莎在餐廳吃晚飯）",
+     "pinyin": "(Míngwén, Gāo Lìyǎ, Lìshā zài cāntīng chī wǎnfàn)",
+     "english": "(Mingwen, Gloria and Lisa are having dinner at a restaurant.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 6.42
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "莉亞，這家餐廳的紅燒魚做得很好，非常好吃。",
+     "pinyin": "Lìyǎ, zhèi jiā cāntīng de hóngshāo yú zuò de hěn hǎo, fēicháng hǎo chī.",
+     "english": "Gloria, this restaurant makes its braised fish really well. It's very delicious.",
+     "segs": [
+      {
+       "h": "莉亞",
+       "p": "lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "紅燒魚",
+       "p": "hóngshāoyú",
+       "wordId": "b2-3-24"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 7.63,
+      "end": 14.85
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "我最喜歡吃魚，什麼魚都愛吃。",
+     "pinyin": "Wǒ zuì xǐhuān chī yú, shénme yú dōu ài chī.",
+     "english": "I like fish best. I love every kind of fish.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 15.36,
+      "end": 20.91
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "麗莎，妳想吃豆腐還是青菜？",
+     "pinyin": "Lìshā, nǐ xiǎng chī dòufǔ háishì qīngcài?",
+     "english": "Lisa, would you like tofu or green vegetables?",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "lìshā"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "豆腐",
+       "p": "dòufǔ",
+       "wordId": "b2-3-5"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "青菜",
+       "p": "qīngcài",
+       "wordId": "b2-3-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.58,
+      "end": 26.67
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "C",
+     "hanzi": "我想吃豆腐，也想吃青菜。",
+     "pinyin": "Wǒ xiǎng chī dòufǔ, yě xiǎng chī qīngcài.",
+     "english": "I'd like tofu, and I'd like green vegetables too.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "豆腐",
+       "p": "dòufǔ",
+       "wordId": "b2-3-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "青菜",
+       "p": "qīngcài",
+       "wordId": "b2-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 27.38,
+      "end": 31.94
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "好，我們點一個紅燒魚、一個炸豆腐、一盤炒青菜，三碗白飯。妳們還想吃什麼？",
+     "pinyin": "Hǎo, wǒmen diǎn yí ge hóngshāo yú, yí ge zhá dòufǔ, yì pán chǎo qīngcài, sān wǎn báifàn. Nǐmen hái xiǎng chī shénme?",
+     "english": "Okay. Let's order one braised fish, one fried tofu, one plate of stir-fried greens and three bowls of rice. What else would you like?",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "紅燒魚",
+       "p": "hóngshāoyú",
+       "wordId": "b2-3-24"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "炸豆腐",
+       "p": "zhádòufǔ",
+       "wordId": "b2-3-26"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "盤",
+       "p": "pán",
+       "wordId": "b2-3-10"
+      },
+      {
+       "h": "炒青菜",
+       "p": "chǎoqīngcài",
+       "wordId": "b2-3-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "碗",
+       "p": "wǎn",
+       "wordId": "b2-3-12"
+      },
+      {
+       "h": "白飯",
+       "p": "báifàn",
+       "wordId": "b2-3-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 32.41,
+      "end": 45.78
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "點一碗酸辣湯吧！酸辣湯又酸又辣，真好喝！",
+     "pinyin": "Diǎn yì wǎn suānlà tāng ba! Suānlà tāng yòu suān yòu là, zhēn hǎo hē!",
+     "english": "Let's order a bowl of hot and sour soup! It's both sour and spicy, and really good!",
+     "segs": [
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "碗",
+       "p": "wǎn",
+       "wordId": "b2-3-12"
+      },
+      {
+       "h": "酸辣湯",
+       "p": "suānlàtāng",
+       "wordId": "b2-3-25"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "酸辣湯",
+       "p": "suānlàtāng",
+       "wordId": "b2-3-25"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "酸",
+       "p": "suān",
+       "wordId": "b2-3-14"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "辣",
+       "p": "là",
+       "wordId": "b2-3-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "好喝",
+       "p": "hǎohē",
+       "wordId": "b2-3-17"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 46.83,
+      "end": 54.39
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "C",
+     "hanzi": "太好了！我也想喝酸辣湯。我還要一瓶啤酒。",
+     "pinyin": "Tài hǎo le! Wǒ yě xiǎng hē suānlà tāng. Wǒ hái yào yì píng píjiǔ.",
+     "english": "Great! I'd like hot and sour soup too. And I want a bottle of beer.",
+     "segs": [
+      {
+       "h": "太好了",
+       "p": "tàihǎole",
+       "wordId": "b1-9-22"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "酸辣湯",
+       "p": "suānlàtāng",
+       "wordId": "b2-3-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "瓶",
+       "p": "píng",
+       "wordId": "b2-3-18"
+      },
+      {
+       "h": "啤酒",
+       "p": "píjiǔ",
+       "wordId": "b2-3-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.88,
+      "end": 62.32
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "聽說這家餐廳的包子做得不錯。",
+     "pinyin": "Tīng shuō zhèi jiā cāntīng de bāozi zuò de búcuò.",
+     "english": "I heard the buns at this restaurant are pretty good.",
+     "segs": [
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "包子",
+       "p": "bāozi",
+       "wordId": "b2-3-20"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b1-10-10"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 62.98,
+      "end": 67.33
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "C",
+     "hanzi": "那麼，我們也點兩個豆沙包，怎麼樣？",
+     "pinyin": "Nàme, wǒmen yě diǎn liǎng ge dòushā bāo, zěnmeyàng?",
+     "english": "In that case, let's also order two red bean buns. How about that?",
+     "segs": [
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "豆沙包",
+       "p": "dòushābāo",
+       "wordId": "b2-3-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 67.88,
+      "end": 73.39
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "好。小姐，我們要點菜。",
+     "pinyin": "Hǎo. Xiǎojiě, wǒmen yào diǎn cài.",
+     "english": "Okay. Miss, we'd like to order.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "點菜",
+       "p": "diǎncài",
+       "wordId": "b2-3-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 73.8,
+      "end": 78.31
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "D",
+     "hanzi": "請問三位要點什麼？",
+     "pinyin": "Qǐng wèn sān wèi yào diǎn shénme?",
+     "english": "Excuse me, what would the three of you like to order?",
+     "segs": [
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "位",
+       "p": "wèi",
+       "wordId": "b1-7-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 78.84,
+      "end": 81.98
+     }
+    }
+   ],
+   "setting": "Mingwen, Gloria and Lisa order dinner at a restaurant."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Question words with 都: every / none",
+    "zh": "都"
+   },
+   "pattern": "S + question word (+ noun) + 都 + V;  question word + 都 + 不 + V + O",
+   "explanation": [
+    "A question word (什麼, 誰, 哪裡, 什麼時候 ...) placed before **都** stops asking a question and means \"every / any\": 什麼魚都愛吃 = I love every kind of fish. With 不 it means \"none / not any\": 什麼菜都不會做 = I can't cook any dish.",
+    "If the question word belongs to the object, the whole phrase (question word + noun) moves in front of the verb: 什麼魚都吃, not 都吃什麼魚."
+   ],
+   "examples": [
+    {
+     "hanzi": "你喜歡吃魚嗎？",
+     "pinyin": "Nǐ xǐhuān chī yú ma?",
+     "english": "Do you like to eat fish?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "喜歡，我什麼魚都愛吃。",
+     "pinyin": "Xǐhuān, wǒ shénme yú dōu ài chī.",
+     "english": "Yes, I love every kind of fish.",
+     "segs": [
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "魚",
+       "p": "yú",
+       "wordId": "b2-3-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你會做什麼菜？",
+     "pinyin": "Nǐ huì zuò shénme cài?",
+     "english": "What dishes can you cook?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "菜",
+       "p": "cài"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我什麼菜都不會做。",
+     "pinyin": "Wǒ shénme cài dōu bú huì zuò.",
+     "english": "I can't cook any dish at all.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "菜",
+       "p": "cài"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天誰做晚飯？",
+     "pinyin": "Jīntiān shéi zuò wǎnfàn?",
+     "english": "Who is cooking dinner today?",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "誰都不要做。",
+     "pinyin": "Shéi dōu bú yào zuò.",
+     "english": "Nobody wants to cook.",
+     "segs": [
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他什麼時候在家？",
+     "pinyin": "Tā shénme shíhòu zài jiā?",
+     "english": "When is he at home?",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他什麼時候都在家。",
+     "pinyin": "Tā shénme shíhòu dōu zài jiā.",
+     "english": "He is at home any time.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "A 還是 B: or (choice questions)",
+    "zh": "還是"
+   },
+   "pattern": "S + A + 還是 + B ?",
+   "explanation": [
+    "**還是** offers two choices in a question: \"A or B?\" The person answering picks one of them.",
+    "The answer simply names the choice: 你喜歡春天還是夏天？ 我喜歡春天。"
+   ],
+   "examples": [
+    {
+     "hanzi": "你喜歡春天還是夏天？",
+     "pinyin": "Nǐ xǐhuān chūntiān háishì xiàtiān?",
+     "english": "Do you like spring or summer?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "春天",
+       "p": "chūntiān",
+       "wordId": "b2-1-7"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我喜歡春天。",
+     "pinyin": "Wǒ xǐhuān chūntiān.",
+     "english": "I like spring.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "春天",
+       "p": "chūntiān",
+       "wordId": "b2-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你要買背包還是帽子？",
+     "pinyin": "Nǐ yào mǎi bēibāo háishì màozi?",
+     "english": "Do you want to buy a backpack or a hat?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "背包",
+       "p": "bēibāo",
+       "wordId": "b2-2-18"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "帽子",
+       "p": "màozi",
+       "wordId": "b2-2-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我要買背包。",
+     "pinyin": "Wǒ yào mǎi bēibāo.",
+     "english": "I want to buy a backpack.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "背包",
+       "p": "bēibāo",
+       "wordId": "b2-2-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你要吃什麼？白飯還是包子？",
+     "pinyin": "Nǐ yào chī shénme? Báifàn háishì bāozi?",
+     "english": "What do you want to eat? Rice or steamed buns?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "白飯",
+       "p": "báifàn",
+       "wordId": "b2-3-13"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "包子",
+       "p": "bāozi",
+       "wordId": "b2-3-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我要吃白飯。",
+     "pinyin": "Wǒ yào chī báifàn.",
+     "english": "I want rice.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "白飯",
+       "p": "báifàn",
+       "wordId": "b2-3-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你做（飯）還是她做（飯）？",
+     "pinyin": "Nǐ zuò (fàn) háishì tā zuò (fàn)?",
+     "english": "Will you cook, or will she?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "飯",
+       "p": "fàn"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "飯",
+       "p": "fàn"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我做。",
+     "pinyin": "Wǒ zuò.",
+     "english": "I will.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "吧: making a suggestion",
+    "zh": "吧"
+   },
+   "pattern": "sentence + 吧",
+   "explanation": [
+    "**吧** at the end of a sentence turns it into a suggestion (\"let's ...\", \"how about ...\") and softens the tone of the speaker.",
+    "It often comes after a question has offered the choices: 我們點紅燒魚還是炒青菜？ 我們點炒青菜吧！"
+   ],
+   "examples": [
+    {
+     "hanzi": "我們點紅燒魚還是炒青菜？",
+     "pinyin": "Wǒmen diǎn hóngshāo yú háishì chǎo qīngcài?",
+     "english": "Shall we order the braised fish or the stir-fried greens?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "紅燒魚",
+       "p": "hóngshāoyú",
+       "wordId": "b2-3-24"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "炒青菜",
+       "p": "chǎoqīngcài",
+       "wordId": "b2-3-27"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們點炒青菜吧！",
+     "pinyin": "Wǒmen diǎn chǎo qīngcài ba!",
+     "english": "Let's order the stir-fried greens!",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "炒青菜",
+       "p": "chǎoqīngcài",
+       "wordId": "b2-3-27"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們下午去打網球，好不好？",
+     "pinyin": "Wǒmen xiàwǔ qù dǎ wǎngqiú, hǎo bù hǎo?",
+     "english": "Let's go play tennis this afternoon, okay?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我下午沒有時間。我們現在去吧！",
+     "pinyin": "Wǒ xiàwǔ méiyǒu shíjiān. Wǒmen xiànzài qù ba!",
+     "english": "I don't have time this afternoon. Let's go now!",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們上網買還是去百貨公司買？",
+     "pinyin": "Wǒmen shàng wǎng mǎi háishì qù bǎihuò gōngsī mǎi?",
+     "english": "Shall we buy it online or go and buy it at the department store?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "上網",
+       "p": "shàngwǎng",
+       "wordId": "b2-2-22"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "百貨公司",
+       "p": "bǎihuògōngsī",
+       "wordId": "b2-2-17"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們上網買吧！",
+     "pinyin": "Wǒmen shàng wǎng mǎi ba!",
+     "english": "Let's buy it online!",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "上網",
+       "p": "shàngwǎng",
+       "wordId": "b2-2-22"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們什麼時候去？",
+     "pinyin": "Wǒmen shénme shíhòu qù?",
+     "english": "When shall we go?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們明天去吧！",
+     "pinyin": "Wǒmen míngtiān qù ba!",
+     "english": "Let's go tomorrow!",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria like to eat best?",
+   "options": [
+    "Tofu",
+    "Fish",
+    "Buns",
+    "Green vegetables"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Lisa choose between tofu and green vegetables?",
+   "options": [
+    "Only tofu",
+    "Only green vegetables",
+    "Both",
+    "Neither"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-5"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How does Gloria describe the hot and sour soup?",
+   "options": [
+    "Sweet and light",
+    "Both sour and spicy",
+    "Salty and oily",
+    "Too hot to drink"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Lisa order to drink?",
+   "options": [
+    "A bottle of beer",
+    "A cup of tea",
+    "A glass of juice",
+    "Soup only"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Lisa suggest ordering for the buns?",
+   "options": [
+    "Two meat buns",
+    "Two red bean buns",
+    "One vegetable bun",
+    "Three steamed buns"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-10"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-3-text.mp3",
+    "duration": 82.3,
+    "bytes": 329708
+   }
+  }
+ }
+}

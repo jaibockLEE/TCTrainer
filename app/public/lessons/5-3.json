@@ -1,0 +1,3478 @@
+{
+ "schema": 1,
+ "id": "5-3",
+ "book": 5,
+ "lesson": 3,
+ "title": {
+  "zh": "鐵道之旅",
+  "pinyin": "Tiědào zhī Lǚ",
+  "en": "Railway Adventures"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading recommends traveling around Taiwan by train. It introduces the Pingxi, Neiwan and Jiji branch lines and the \"Around the Island Star\" tourist train.",
+    "Listen for what makes each line special."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "想好好欣賞臺灣之美，但是不想讓計畫受到交通和天氣影響的話，建議你坐上火車，",
+     "pinyin": "Xiǎng hǎohǎo xīnshǎng Táiwān zhī měi, dànshì bù xiǎng ràng jìhuà shòudào jiāotōng hàn tiānqì yǐngxiǎng de huà, jiànyì nǐ zuò shàng huǒchē,",
+     "english": "If you want to enjoy the beauty of Taiwan properly but don't want your plans to be affected by traffic and weather, I suggest you take a train",
+     "segs": [
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "好好",
+       "p": "hǎohǎo"
+      },
+      {
+       "h": "欣賞",
+       "p": "xīnshǎng",
+       "wordId": "b4-6-21"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "美",
+       "p": "měi",
+       "wordId": "b3-2-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "計畫",
+       "p": "jìhuà",
+       "wordId": "b2-10-4"
+      },
+      {
+       "h": "受到",
+       "p": "shòudào"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "影響",
+       "p": "yǐngxiǎng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "建議",
+       "p": "jiànyì",
+       "wordId": "b3-3-16"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 11.79
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "來一趟輕鬆自在的鐵道旅行。",
+     "pinyin": "lái yí tàng qīngsōng zìzài de tiědào lǚxíng.",
+     "english": "for a relaxing, carefree railway trip.",
+     "segs": [
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "趟",
+       "p": "tàng",
+       "wordId": "b4-9-14"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "自在",
+       "p": "zìzài",
+       "wordId": "b5-3-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 11.94,
+      "end": 16.18
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "臺灣本島的鐵道，東、西、南、北各主要路線連接成完整的環島鐵路網，",
+     "pinyin": "Táiwān běndǎo de tiědào, dōng, xī, nán, běi gè zhǔyào lùxiàn liánjiē chéng wánzhěng de huándǎo tiělù wǎng.",
+     "english": "The railways on Taiwan's main island, with their main routes in the east, west, south and north, connect into a complete round-the-island rail network,",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "本島",
+       "p": "běndǎo",
+       "wordId": "b5-3-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "東",
+       "p": "dōng"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "西",
+       "p": "xī"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "南",
+       "p": "nán"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "北",
+       "p": "běi"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "連接",
+       "p": "liánjiē",
+       "wordId": "b5-3-6"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "完整",
+       "p": "wánzhěng",
+       "wordId": "b5-3-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "環島",
+       "p": "huándǎo",
+       "wordId": "b4-9-15"
+      },
+      {
+       "h": "鐵路網",
+       "p": "tiělùwǎng",
+       "wordId": "b5-3-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 17.23,
+      "end": 27.56
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "旅客可以根據自己的時間和興趣，安排適合自己的旅行計畫，相當便利。",
+     "pinyin": "Lǚkè kěyǐ gēnjù zìjǐ de shíjiān hàn xìngqù, ānpái shìhé zìjǐ de lǚxíng jìhuà, xiāngdāng biànlì.",
+     "english": "and travelers can arrange travel plans that suit themselves according to their own time and interests, which is quite convenient.",
+     "segs": [
+      {
+       "h": "旅客",
+       "p": "lǚkè",
+       "wordId": "b5-3-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "根據",
+       "p": "gēnjù",
+       "wordId": "b5-1-45"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "安排",
+       "p": "ānpái",
+       "wordId": "b3-9-23"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "計畫",
+       "p": "jìhuà",
+       "wordId": "b2-10-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "便利",
+       "p": "biànlì"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 28.09,
+      "end": 37.42
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "再加上臺灣鐵路已經有一百多年的歷史，一些支線的車站充滿古意，各有各的特色，",
+     "pinyin": "Zàijiāshàng Táiwān tiělù yǐjīng yǒu yìbǎi duō nián de lìshǐ, yìxiē zhīxiàn de chēzhàn chōngmǎn gǔyì, gè yǒu gè de tèsè,",
+     "english": "On top of that, Taiwan's railways have more than a hundred years of history, and the stations on some branch lines are full of old-time charm, each with its own character.",
+     "segs": [
+      {
+       "h": "再加上",
+       "p": "zàijiāshàng",
+       "wordId": "b4-3-21"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "鐵路",
+       "p": "tiělù"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一百",
+       "p": "yìbǎi"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一些",
+       "p": "yìxiē",
+       "wordId": "b2-10-16"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "車站",
+       "p": "chēzhàn"
+      },
+      {
+       "h": "充滿",
+       "p": "chōngmǎn",
+       "wordId": "b5-3-11"
+      },
+      {
+       "h": "古意",
+       "p": "gǔyì",
+       "wordId": "b5-3-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 37.97,
+      "end": 49.14
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "對第一次到臺灣旅行的人來說，搭支線觀光小火車是相當新奇、有趣的經驗。",
+     "pinyin": "duì dì-yī cì dào Táiwān lǚxíng de rén lái shuō, dā zhīxiàn guānguāng xiǎo huǒchē shì xiāngdāng xīnqí, yǒuqù de jīngyàn.",
+     "english": "For people traveling to Taiwan for the first time, taking a sightseeing train on a branch line is a very novel and interesting experience.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "第一",
+       "p": "dì-yī"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "觀光",
+       "p": "guānguāng"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "新奇",
+       "p": "xīnqí",
+       "wordId": "b5-3-13"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "有趣",
+       "p": "yǒuqù",
+       "wordId": "b3-5-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 49.52,
+      "end": 60.19
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "如果打算到平溪放天燈，可以利用臺鐵平溪支線。",
+     "pinyin": "Rúguǒ dǎsuàn dào Píngxī fàng tiāndēng, kěyǐ lìyòng Táitiě Píngxī zhīxiàn.",
+     "english": "If you plan to go to Pingxi to release sky lanterns, you can take the Pingxi branch line of the Taiwan Railway.",
+     "segs": [
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "平溪",
+       "p": "Píngxī",
+       "wordId": "b5-3-46"
+      },
+      {
+       "h": "放天燈",
+       "p": "fàngtiāndēng",
+       "wordId": "b5-3-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "利用",
+       "p": "lìyòng",
+       "wordId": "b4-10-10"
+      },
+      {
+       "h": "臺鐵",
+       "p": "Táitiě",
+       "wordId": "b5-3-47"
+      },
+      {
+       "h": "平溪",
+       "p": "Píngxī",
+       "wordId": "b5-3-46"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 61.14,
+      "end": 68.55
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "平溪支線原來的目的是運送煤，沒想到現在發展成有重要觀光價值的鐵道支線。",
+     "pinyin": "Píngxī zhīxiàn yuánlái de mùdì shì yùnsòng méi, méi xiǎngdào xiànzài fāzhǎn chéng yǒu zhòngyào guānguāng jiàzhí de tiědào zhīxiàn.",
+     "english": "The Pingxi branch line was originally meant for carrying coal, but who would have thought it would now develop into a branch line with major tourist value.",
+     "segs": [
+      {
+       "h": "平溪",
+       "p": "Píngxī",
+       "wordId": "b5-3-46"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "原來",
+       "p": "yuánlái",
+       "wordId": "b4-10-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "目的",
+       "p": "mùdì",
+       "wordId": "b5-3-15"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "運送",
+       "p": "yùnsòng",
+       "wordId": "b5-3-16"
+      },
+      {
+       "h": "煤",
+       "p": "méi",
+       "wordId": "b5-3-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "觀光",
+       "p": "guānguāng"
+      },
+      {
+       "h": "價值",
+       "p": "jiàzhí",
+       "wordId": "b5-3-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 68.97,
+      "end": 80.66
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "這條路線不但有山、水、瀑布等美景，還能感受小鎮的氣氛，非常受觀光客歡迎。",
+     "pinyin": "Zhè tiáo lùxiàn búdàn yǒu shān, shuǐ, pùbù děng měijǐng, háinéng gǎnshòu xiǎozhèn de qìfēn, fēicháng shòu guānguāngkè huānyíng.",
+     "english": "This route not only has beautiful scenery such as mountains, water and waterfalls, but also lets you feel the atmosphere of a small town, and it is very popular with tourists.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "山",
+       "p": "shān",
+       "wordId": "b3-9-16"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "瀑布",
+       "p": "pùbù",
+       "wordId": "b5-3-19"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "美景",
+       "p": "měijǐng",
+       "wordId": "b5-3-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還能",
+       "p": "háinéng"
+      },
+      {
+       "h": "感受",
+       "p": "gǎnshòu",
+       "wordId": "b4-10-2"
+      },
+      {
+       "h": "小鎮",
+       "p": "xiǎozhèn"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "氣氛",
+       "p": "qìfēn",
+       "wordId": "b5-3-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "受",
+       "p": "shòu"
+      },
+      {
+       "h": "觀光客",
+       "p": "guānguāngkè",
+       "wordId": "b4-6-11"
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 80.98,
+      "end": 92.2
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "要是你想參觀有名的客家庄，可以在新竹轉內灣支線。",
+     "pinyin": "Yàoshi nǐ xiǎng cānguān yǒumíng de Kèjiā zhuāng, kěyǐ zài Xīnzhú zhuǎn Nèiwān zhīxiàn.",
+     "english": "If you want to visit a famous Hakka village, you can change to the Neiwan branch line at Hsinchu.",
+     "segs": [
+      {
+       "h": "要是",
+       "p": "yàoshi",
+       "wordId": "b3-5-22"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "參觀",
+       "p": "cānguān",
+       "wordId": "b4-6-17"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "客家庄",
+       "p": "Kèjiāzhuāng",
+       "wordId": "b5-3-48"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "新竹",
+       "p": "Xīnzhú",
+       "wordId": "b5-3-49"
+      },
+      {
+       "h": "轉",
+       "p": "zhuǎn",
+       "wordId": "b4-2-12"
+      },
+      {
+       "h": "內灣",
+       "p": "Nèiwān",
+       "wordId": "b5-3-50"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 93.26,
+      "end": 100.6
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "隨著火車慢慢往前走，窗外的風景讓人有回到以前的感覺。",
+     "pinyin": "Suízhe huǒchē mànmàn wǎng qián zǒu, chuāng wài de fēngjǐng ràng rén yǒu huídào yǐqián de gǎnjué.",
+     "english": "As the train slowly moves forward, the scenery outside the window gives you the feeling of going back to the past.",
+     "segs": [
+      {
+       "h": "隨著",
+       "p": "suízhe",
+       "wordId": "b5-2-3"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "慢慢",
+       "p": "mànmàn"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "前",
+       "p": "qián"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "窗",
+       "p": "chuāng",
+       "wordId": "b5-3-23"
+      },
+      {
+       "h": "外",
+       "p": "wài"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "回到",
+       "p": "huídào"
+      },
+      {
+       "h": "以前",
+       "p": "yǐqián",
+       "wordId": "b3-1-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "感覺",
+       "p": "gǎnjué",
+       "wordId": "b3-8-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 100.69,
+      "end": 109.26
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "還有，來到內灣，當然非嚐嚐客家美食不可，讓肚子也滿載而歸。",
+     "pinyin": "Háiyǒu, láidào Nèiwān, dāngrán fēi chángcháng Kèjiā měishí bùkě, ràng dùzi yě mǎnzài'érguī.",
+     "english": "Also, when you get to Neiwan, you absolutely must try the Hakka food, so that your stomach goes home full too.",
+     "segs": [
+      {
+       "h": "還有",
+       "p": "háiyǒu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "來到",
+       "p": "láidào"
+      },
+      {
+       "h": "內灣",
+       "p": "Nèiwān",
+       "wordId": "b5-3-50"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "當然",
+       "p": "dāngrán",
+       "wordId": "b3-4-5"
+      },
+      {
+       "h": "非",
+       "p": "fēi"
+      },
+      {
+       "h": "嚐嚐",
+       "p": "chángcháng"
+      },
+      {
+       "h": "客家",
+       "p": "Kèjiā"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "不可",
+       "p": "bùkě"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "肚子",
+       "p": "dùzi",
+       "wordId": "b2-9-6"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "滿載而歸",
+       "p": "mǎnzài'érguī",
+       "wordId": "b5-3-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 109.55,
+      "end": 118.91
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "連接彰化、南投的集集線是臺鐵最長的支線。",
+     "pinyin": "Liánjiē Zhānghuà, Nántóu de Jíjí xiàn shì Táitiě zuì cháng de zhīxiàn.",
+     "english": "The Jiji Line, which connects Changhua and Nantou, is the longest branch line of the Taiwan Railway.",
+     "segs": [
+      {
+       "h": "連接",
+       "p": "liánjiē",
+       "wordId": "b5-3-6"
+      },
+      {
+       "h": "彰化",
+       "p": "Zhānghuà",
+       "wordId": "b5-3-51"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "南投",
+       "p": "Nántóu",
+       "wordId": "b5-3-52"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "集集",
+       "p": "Jíjí",
+       "wordId": "b5-3-53"
+      },
+      {
+       "h": "線",
+       "p": "xiàn"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺鐵",
+       "p": "Táitiě",
+       "wordId": "b5-3-47"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "長",
+       "p": "cháng",
+       "wordId": "b2-10-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 120.11,
+      "end": 126.06
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "這條鐵路當初建造的原因是為了運送日月潭水庫發電需要的機器，",
+     "pinyin": "Zhè tiáo tiělù dāngchū jiànzào de yuányīn shì wèile yùnsòng Rìyuètán shuǐkù fādiàn xūyào de jīqì,",
+     "english": "The original reason for building this railway was to transport the machinery needed for power generation at the Sun Moon Lake reservoir,",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "鐵路",
+       "p": "tiělù"
+      },
+      {
+       "h": "當初",
+       "p": "dāngchū",
+       "wordId": "b4-10-28"
+      },
+      {
+       "h": "建造",
+       "p": "jiànzào",
+       "wordId": "b5-3-25"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "原因",
+       "p": "yuányīn",
+       "wordId": "b4-10-4"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "運送",
+       "p": "yùnsòng",
+       "wordId": "b5-3-16"
+      },
+      {
+       "h": "日月潭",
+       "p": "Rìyuètán",
+       "wordId": "b5-3-54"
+      },
+      {
+       "h": "水庫",
+       "p": "shuǐkù",
+       "wordId": "b5-3-26"
+      },
+      {
+       "h": "發電",
+       "p": "fādiàn",
+       "wordId": "b5-3-27"
+      },
+      {
+       "h": "需要",
+       "p": "xūyào",
+       "wordId": "b2-9-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "機器",
+       "p": "jīqì",
+       "wordId": "b5-3-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 126.6,
+      "end": 135.11
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "後來因為附近有綠色隧道、老街和歷史建築等豐富的觀光資源，越來越有名，",
+     "pinyin": "hòulái yīnwèi fùjìn yǒu lǜsè suìdào, lǎojiē hàn lìshǐ jiànzhú děng fēngfù de guānguāng zīyuán, yuèláiyuè yǒumíng,",
+     "english": "but later, because the area nearby has rich tourism resources such as the green tunnel, old streets and historic buildings, it became more and more famous,",
+     "segs": [
+      {
+       "h": "後來",
+       "p": "hòulái",
+       "wordId": "b4-7-5"
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "綠色",
+       "p": "lǜsè"
+      },
+      {
+       "h": "隧道",
+       "p": "suìdào",
+       "wordId": "b5-3-29"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "老街",
+       "p": "lǎojiē"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "豐富",
+       "p": "fēngfù",
+       "wordId": "b4-4-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "觀光",
+       "p": "guānguāng"
+      },
+      {
+       "h": "資源",
+       "p": "zīyuán",
+       "wordId": "b5-3-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 135.42,
+      "end": 146.02
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "成為臺灣最早的觀光鐵道。",
+     "pinyin": "chéngwéi Táiwān zuì zǎo de guānguāng tiědào.",
+     "english": "and became Taiwan's earliest sightseeing railway.",
+     "segs": [
+      {
+       "h": "成為",
+       "p": "chéngwéi",
+       "wordId": "b5-3-31"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "觀光",
+       "p": "guānguāng"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 146.15,
+      "end": 149.73
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "除了上面提到的鐵路支線，想利用有限的時間完成環島旅行的人，",
+     "pinyin": "Chúle shàngmiàn tídào de tiělù zhīxiàn, xiǎng lìyòng yǒuxiàn de shíjiān wánchéng huándǎo lǚxíng de rén,",
+     "english": "Besides the branch lines mentioned above, for people who want to complete a trip around the island in a limited amount of time,",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "上面",
+       "p": "shàngmiàn",
+       "wordId": "b2-7-26"
+      },
+      {
+       "h": "提到",
+       "p": "tídào",
+       "wordId": "b4-5-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵路",
+       "p": "tiělù"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "利用",
+       "p": "lìyòng",
+       "wordId": "b4-10-10"
+      },
+      {
+       "h": "有限",
+       "p": "yǒuxiàn",
+       "wordId": "b5-3-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "完成",
+       "p": "wánchéng",
+       "wordId": "b5-3-33"
+      },
+      {
+       "h": "環島",
+       "p": "huándǎo",
+       "wordId": "b4-9-15"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 151.09,
+      "end": 159.75
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "「環島之星」是不錯的選擇。",
+     "pinyin": "“Huándǎo Zhī Xīng” shì búcuò de xuǎnzé.",
+     "english": "the \"Around the Island Star\" is a good choice.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "環島之星",
+       "p": "huándǎoZhīXīng",
+       "wordId": "b5-3-55"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "選擇",
+       "p": "xuǎnzé",
+       "wordId": "b4-9-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 160.08,
+      "end": 163.6
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "這種火車會在幾個有特色的車站停留，旅客可以下車玩玩、逛逛再上車；",
+     "pinyin": "Zhè zhǒng huǒchē huì zài jǐ ge yǒu tèsè de chēzhàn tíngliú, lǚkè kěyǐ xiàchē wánwán, guàngguàng zài shàngchē;",
+     "english": "This kind of train stops at several distinctive stations, where passengers can get off to have fun and stroll around before getting back on;",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "車站",
+       "p": "chēzhàn"
+      },
+      {
+       "h": "停留",
+       "p": "tíngliú",
+       "wordId": "b5-3-34"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "旅客",
+       "p": "lǚkè",
+       "wordId": "b5-3-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "下車",
+       "p": "xiàchē"
+      },
+      {
+       "h": "玩玩",
+       "p": "wánwán"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "逛逛",
+       "p": "guàngguàng"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "上車",
+       "p": "shàngchē"
+      },
+      {
+       "h": "；",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 163.81,
+      "end": 173.76
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "一些特別的路段火車還會開得很慢，讓旅客一邊欣賞美景，一邊照相，",
+     "pinyin": "yìxiē tèbié de lùduàn huǒchē háihuì kāi de hěn màn, ràng lǚkè yìbiān xīnshǎng měijǐng, yìbiān zhàoxiàng,",
+     "english": "on some special stretches of track the train even runs very slowly, letting passengers enjoy the scenery and take photos at the same time,",
+     "segs": [
+      {
+       "h": "一些",
+       "p": "yìxiē",
+       "wordId": "b2-10-16"
+      },
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路段",
+       "p": "lùduàn",
+       "wordId": "b5-3-35"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "還會",
+       "p": "háihuì"
+      },
+      {
+       "h": "開",
+       "p": "kāi",
+       "wordId": "b3-7-8"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "慢",
+       "p": "màn",
+       "wordId": "b3-6-34"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "旅客",
+       "p": "lǚkè",
+       "wordId": "b5-3-9"
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "欣賞",
+       "p": "xīnshǎng",
+       "wordId": "b4-6-21"
+      },
+      {
+       "h": "美景",
+       "p": "měijǐng",
+       "wordId": "b5-3-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一邊",
+       "p": "yìbiān",
+       "wordId": "b3-2-16"
+      },
+      {
+       "h": "照相",
+       "p": "zhàoxiàng",
+       "wordId": "b3-1-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 174.2,
+      "end": 183.15
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "享受鐵道之旅的樂趣。另外，根據選擇的路線，在車上能吃到不同種類的鐵路便當，",
+     "pinyin": "xiǎngshòu tiědào zhī lǚ de lèqù. Lìngwài, gēnjù xuǎnzé de lùxiàn, zài chēshàng néng chī dào bùtóng zhǒnglèi de tiělù biàndāng,",
+     "english": "and enjoy the pleasure of the railway trip. In addition, depending on the route you choose, you can eat different kinds of railway lunch boxes on the train,",
+     "segs": [
+      {
+       "h": "享受",
+       "p": "xiǎngshòu",
+       "wordId": "b4-7-25"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "旅",
+       "p": "lǚ"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "樂趣",
+       "p": "lèqù",
+       "wordId": "b5-3-36"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "根據",
+       "p": "gēnjù",
+       "wordId": "b5-1-45"
+      },
+      {
+       "h": "選擇",
+       "p": "xuǎnzé",
+       "wordId": "b4-9-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "車上",
+       "p": "chēshàng"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "種類",
+       "p": "zhǒnglèi",
+       "wordId": "b5-3-37"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵路",
+       "p": "tiělù"
+      },
+      {
+       "h": "便當",
+       "p": "biàndāng",
+       "wordId": "b4-4-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 183.44,
+      "end": 195.09
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "讓你用味道留下旅行的記憶。",
+     "pinyin": "ràng nǐ yòng wèidào liúxià lǚxíng de jìyì.",
+     "english": "so that you keep a memory of the trip through taste.",
+     "segs": [
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "留下",
+       "p": "liúxià",
+       "wordId": "b4-1-20"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "記憶",
+       "p": "jìyì",
+       "wordId": "b5-3-38"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 195.29,
+      "end": 199.1
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "鐵路不僅是交通工具，也跟當地的文化、歷史和社會發展有緊密的關係，因此，",
+     "pinyin": "Tiělù bùjǐn shì jiāotōng gōngjù, yě gēn dāngdì de wénhuà, lìshǐ hàn shèhuì fāzhǎn yǒu jǐnmì de guānxì, yīncǐ,",
+     "english": "Railways are not only a means of transportation; they are also closely connected with local culture, history and social development, so",
+     "segs": [
+      {
+       "h": "鐵路",
+       "p": "tiělù"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "社會",
+       "p": "shèhuì",
+       "wordId": "b5-2-4"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "緊密",
+       "p": "jǐnmì",
+       "wordId": "b5-3-41"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "關係",
+       "p": "guānxì",
+       "wordId": "b4-6-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因此",
+       "p": "yīncǐ",
+       "wordId": "b5-3-42"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 200.31,
+      "end": 211.48
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "火車永遠有其他交通工具比不上的魅力。",
+     "pinyin": "huǒchē yǒngyuǎn yǒu qítā jiāotōng gōngjù bǐbúshàng de mèilì.",
+     "english": "trains will always have a charm that other means of transportation cannot match.",
+     "segs": [
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "永遠",
+       "p": "yǒngyuǎn",
+       "wordId": "b5-3-43"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "其他",
+       "p": "qítā",
+       "wordId": "b3-7-19"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "比不上",
+       "p": "bǐbúshàng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "魅力",
+       "p": "mèilì",
+       "wordId": "b5-3-44"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 211.62,
+      "end": 216.68
+     }
+    },
+    {
+     "id": "d1-25",
+     "speaker": "A",
+     "hanzi": "計畫一趟火車旅行吧，臺灣的鐵道之旅一定不會讓你失望！",
+     "pinyin": "Jìhuà yí tàng huǒchē lǚxíng ba, Táiwān de tiědào zhī lǚ yídìng búhuì ràng nǐ shīwàng!",
+     "english": "Plan a train trip! A railway journey in Taiwan will surely not let you down!",
+     "segs": [
+      {
+       "h": "計畫",
+       "p": "jìhuà",
+       "wordId": "b2-10-4"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "趟",
+       "p": "tàng",
+       "wordId": "b4-9-14"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "旅",
+       "p": "lǚ"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "不會",
+       "p": "búhuì"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "失望",
+       "p": "shīwàng",
+       "wordId": "b5-3-45"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 217.27,
+      "end": 225.46
+     }
+    }
+   ],
+   "setting": "An essay recommending train travel in Taiwan, including three scenic branch lines and the Around the Island Star train."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "V into / V so that it becomes",
+    "zh": "V成"
+   },
+   "pattern": "V + 成 + new result",
+   "explanation": [
+    "After a verb, **成** shows that the action changes something into a new form or state: \"turn into\", \"become\", \"form\". The word after 成 names the result.",
+    "Typical verbs are 發展成, 變成, 連接成 and 做成. The pattern describes a change; it is not the same as 是 (\"is\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "臺灣本島的鐵道，東、西、南、北各主要路線連接成完整的環島鐵路網。",
+     "pinyin": "Táiwān běndǎo de tiědào, dōng, xī, nán, běi gè zhǔyào lùxiàn liánjiē chéng wánzhěng de huándǎo tiělùwǎng.",
+     "english": "The railways on Taiwan's main island, with their main routes in the east, west, south and north, are linked into a complete round-the-island rail network.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "本島",
+       "p": "běndǎo",
+       "wordId": "b5-3-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "東",
+       "p": "dōng"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "西",
+       "p": "xī"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "南",
+       "p": "nán"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "北",
+       "p": "běi"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "連接",
+       "p": "liánjiē",
+       "wordId": "b5-3-6"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "完整",
+       "p": "wánzhěng",
+       "wordId": "b5-3-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "環島",
+       "p": "huándǎo",
+       "wordId": "b4-9-15"
+      },
+      {
+       "h": "鐵路網",
+       "p": "tiělùwǎng",
+       "wordId": "b5-3-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "平溪支線原來的目的是運送煤，沒想到現在發展成有重要觀光價值的鐵道支線。",
+     "pinyin": "Píngxī zhīxiàn yuánlái de mùdì shì yùnsòng méi, méixiǎngdào xiànzài fāzhǎn chéng yǒu zhòngyào guānguāng jiàzhí de tiědào zhīxiàn.",
+     "english": "The Pingxi branch line was originally meant for carrying coal; no one expected that it would now develop into a branch line of major tourist value.",
+     "segs": [
+      {
+       "h": "平溪",
+       "p": "Píngxī",
+       "wordId": "b5-3-46"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "原來",
+       "p": "yuánlái",
+       "wordId": "b4-10-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "目的",
+       "p": "mùdì",
+       "wordId": "b5-3-15"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "運送",
+       "p": "yùnsòng",
+       "wordId": "b5-3-16"
+      },
+      {
+       "h": "煤",
+       "p": "méi",
+       "wordId": "b5-3-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "觀光",
+       "p": "guānguāng"
+      },
+      {
+       "h": "價值",
+       "p": "jiàzhí",
+       "wordId": "b5-3-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "支線",
+       "p": "zhīxiàn",
+       "wordId": "b5-3-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "很多大家認為是垃圾的東西，如果好好整理，也能變成有用的資源。",
+     "pinyin": "Hěnduō dàjiā rènwèi shì lèsè de dōngxī, rúguǒ hǎohǎo zhěnglǐ, yě néng biàn chéng yǒuyòng de zīyuán.",
+     "english": "Many things that people consider garbage can also turn into useful resources if they are sorted out properly.",
+     "segs": [
+      {
+       "h": "很多",
+       "p": "Hěnduō"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "認為",
+       "p": "rènwèi",
+       "wordId": "b4-4-17"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "垃圾",
+       "p": "lèsè",
+       "wordId": "b3-9-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxī",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "好好",
+       "p": "hǎohǎo"
+      },
+      {
+       "h": "整理",
+       "p": "zhěnglǐ",
+       "wordId": "b3-9-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "變",
+       "p": "biàn",
+       "wordId": "b4-6-15"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "有用",
+       "p": "yǒuyòng",
+       "wordId": "b2-2-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "資源",
+       "p": "zīyuán",
+       "wordId": "b5-3-30"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "not only … but also …",
+    "zh": "不僅…也…"
+   },
+   "pattern": "不僅 + A，也 + B",
+   "explanation": [
+    "**不僅** introduces a first fact and **也** (or 還, 而且) adds a second one that goes beyond it: \"not only A, but also B\". It means almost the same as 不但…也…, but 不僅 sounds more formal and is typical of writing.",
+    "The two parts are usually parallel in form."
+   ],
+   "examples": [
+    {
+     "hanzi": "鐵路不僅是交通工具，也跟當地的文化、歷史和社會發展有緊密的關係。",
+     "pinyin": "Tiělù bùjǐn shì jiāotōng gōngjù, yě gēn dāngdì de wénhuà, lìshǐ hé shèhuì fāzhǎn yǒu jǐnmì de guānxì.",
+     "english": "Railways are not only a means of transportation; they are also closely connected with local culture, history and social development.",
+     "segs": [
+      {
+       "h": "鐵路",
+       "p": "Tiělù"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "和",
+       "p": "hé",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "社會",
+       "p": "shèhuì",
+       "wordId": "b5-2-4"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "緊密",
+       "p": "jǐnmì",
+       "wordId": "b5-3-41"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "關係",
+       "p": "guānxì",
+       "wordId": "b4-6-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他不僅會說華語和英語，法語、德語也都說得很好。",
+     "pinyin": "Tā bùjǐn huì shuō Huáyǔ hé yīng yǔ, fǎ yǔ, dé yǔ yě dōu shuō dé hěn hǎo.",
+     "english": "He can not only speak Mandarin and English; he speaks French and German very well too.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "Tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "和",
+       "p": "hé",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "英",
+       "p": "yīng"
+      },
+      {
+       "h": "語",
+       "p": "yǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "法",
+       "p": "fǎ"
+      },
+      {
+       "h": "語",
+       "p": "yǔ"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "德",
+       "p": "dé"
+      },
+      {
+       "h": "語",
+       "p": "yǔ"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "得",
+       "p": "dé",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "到臺灣東部旅行不僅可以看到美麗的風景，也能參觀原住民族部落，了解原住民族的文化。",
+     "pinyin": "Dào Táiwān dōngbù lǚxíng bùjǐn kěyǐ kàndào měilì de fēngjǐng, yě néng cānguān yuánzhùmínzú bùluò, liǎojiě yuánzhùmínzú de wénhuà.",
+     "english": "Traveling in eastern Taiwan, you can not only see beautiful scenery but also visit Indigenous villages and learn about Indigenous cultures.",
+     "segs": [
+      {
+       "h": "到",
+       "p": "Dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "東部",
+       "p": "dōngbù",
+       "wordId": "b3-1-15"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "美麗",
+       "p": "měilì",
+       "wordId": "b4-9-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "參觀",
+       "p": "cānguān",
+       "wordId": "b4-6-17"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "部落",
+       "p": "bùluò",
+       "wordId": "b4-9-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "cannot compare with, no match for",
+    "zh": "比不上"
+   },
+   "pattern": "A + 比不上 + B",
+   "explanation": [
+    "**比不上** says that A cannot compare with, or is not as good as, B. It is a potential complement (the negative of 比得上) and already contains the idea of comparison, so it takes no 很 or other degree word.",
+    "B can be a noun or a longer phrase, as in 其他交通工具比不上的魅力 (\"a charm that other means of transport cannot match\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "火車永遠有其他交通工具比不上的魅力。",
+     "pinyin": "Huǒchē yǒngyuǎn yǒu qítā jiāotōng gōngjù bǐbúshàng de mèilì.",
+     "english": "Trains will always have a charm that no other means of transportation can match.",
+     "segs": [
+      {
+       "h": "火車",
+       "p": "Huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "永遠",
+       "p": "yǒngyuǎn",
+       "wordId": "b5-3-43"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "其他",
+       "p": "qítā",
+       "wordId": "b3-7-19"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "比不上",
+       "p": "bǐbúshàng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "魅力",
+       "p": "mèilì",
+       "wordId": "b5-3-44"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "公寓的租金雖然比較便宜，但是安全管理比不上大樓。",
+     "pinyin": "Gōngyù de zūjīn suīrán bǐjiào piányí, dànshì ānquán guǎnlǐ bǐbúshàng dàlóu.",
+     "english": "Although the rent for a low-rise apartment is cheaper, its security management is no match for that of a high-rise.",
+     "segs": [
+      {
+       "h": "公寓",
+       "p": "Gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "租金",
+       "p": "zūjīn",
+       "wordId": "b4-3-24"
+      },
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "安全",
+       "p": "ānquán",
+       "wordId": "b4-6-30"
+      },
+      {
+       "h": "管理",
+       "p": "guǎnlǐ",
+       "wordId": "b5-1-31"
+      },
+      {
+       "h": "比不上",
+       "p": "bǐbúshàng"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "對他來說，世界最貴的餐廳、最好吃的菜都比不上媽媽做的菜的味道。",
+     "pinyin": "Duì tā lái shuō, shìjiè zuì guì de cāntīng, zuìhǎo chī de cài dōu bǐbúshàng māmā zuò de cài de wèidào.",
+     "english": "To him, even the world's most expensive restaurants and the most delicious dishes cannot compare with the taste of his mother's cooking.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "Duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "世界",
+       "p": "shìjiè",
+       "wordId": "b3-4-19"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "最好",
+       "p": "zuìhǎo",
+       "wordId": "b4-10-24"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "菜",
+       "p": "cài",
+       "wordId": "b3-3-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "比不上",
+       "p": "bǐbúshàng"
+      },
+      {
+       "h": "媽媽",
+       "p": "māmā",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "菜",
+       "p": "cài",
+       "wordId": "b3-3-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What was the Pingxi branch line originally built for?",
+   "options": [
+    "Carrying coal",
+    "Carrying lunch boxes",
+    "Carrying machinery for a power plant",
+    "Carrying tourists to the lantern festival"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where do you change trains to take the Neiwan branch line?",
+   "options": [
+    "Hsinchu",
+    "Changhua",
+    "Pingxi",
+    "Nantou"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is special about the Jiji Line?",
+   "options": [
+    "It is the longest branch line of the Taiwan Railway and became Taiwan's earliest sightseeing railway",
+    "It is the only line that goes all the way around the island",
+    "It is the newest branch line",
+    "It carries only passengers going to Hsinchu"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-13",
+    "d1-16"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What can passengers do on the \"Around the Island Star\" train?",
+   "options": [
+    "Travel only at night",
+    "Skip all the stations in between",
+    "Get off at distinctive stations to look around, then get back on",
+    "Buy a ticket only for the branch lines"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-19"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why, according to the ending, do trains have a charm other transportation cannot match?",
+   "options": [
+    "Railways are closely tied to local culture, history and social development",
+    "They only run through cities",
+    "They are always cheaper than buses",
+    "They never run late"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-23"
+   ]
+  }
+ ],
+ "blurb": "An essay that recommends railway trips around Taiwan: branch lines, old towns and train lunch boxes.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-3-text.mp3",
+    "duration": 225.78,
+    "bytes": 903596
+   }
+  }
+ }
+}

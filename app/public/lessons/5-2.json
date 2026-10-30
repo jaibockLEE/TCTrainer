@@ -1,0 +1,3296 @@
+{
+ "schema": 1,
+ "id": "5-2",
+ "book": 5,
+ "lesson": 2,
+ "title": {
+  "zh": "建築和生活的改變",
+  "pinyin": "Jiànzhù hàn Shēnghuó de Gǎibiàn",
+  "en": "Architecture and Lifestyle Changes"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading follows Taiwan's buildings through time: the traditional 三合院 (three-sided courtyard house), Japanese-style wooden houses, apartments and high-rises, and today's smart and green buildings.",
+    "Listen for how each kind of building matched the way people lived."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "臺灣的居住空間和公共建築，隨著社會和科技的發展有了很大的改變，",
+     "pinyin": "Táiwān de jūzhù kōngjiān hàn gōnggòng jiànzhú, suízhe shèhuì hàn kējì de fāzhǎn yǒule hěn dà de gǎibiàn,",
+     "english": "Taiwan's living spaces and public buildings have changed greatly along with the development of society and technology;",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "空間",
+       "p": "kōngjiān",
+       "wordId": "b5-1-40"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "公共",
+       "p": "gōnggòng",
+       "wordId": "b5-2-2"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "隨著",
+       "p": "suízhe",
+       "wordId": "b5-2-3"
+      },
+      {
+       "h": "社會",
+       "p": "shèhuì",
+       "wordId": "b5-2-4"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "科技",
+       "p": "kējì",
+       "wordId": "b3-4-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "有了",
+       "p": "yǒule"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "改變",
+       "p": "gǎibiàn",
+       "wordId": "b5-2-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 9.58
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "房子不但是人們生活的地方，而且可以看出一個地區的勞動文化和生活方式。",
+     "pinyin": "fángzi búdàn shì rénmen shēnghuó de dìfāng, érqiě kěyǐ kànchū yí ge dìqū de láodòng wénhuà hàn shēnghuó fāngshì.",
+     "english": "a house is not only a place where people live, it also shows the working culture and way of life of a region.",
+     "segs": [
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "看出",
+       "p": "kànchū"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "地區",
+       "p": "dìqū",
+       "wordId": "b5-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "勞動",
+       "p": "láodòng",
+       "wordId": "b5-2-5"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì",
+       "wordId": "b5-2-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.54,
+      "end": 19.78
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "以前，臺灣有很多三合院，這種傳統住宅主要強調大家庭的生活，",
+     "pinyin": "Yǐqián, Táiwān yǒu hěn duō sānhéyuàn, zhè zhǒng chuántǒng zhùzhái zhǔyào qiángdiào dà jiātíng de shēnghuó,",
+     "english": "In the past, Taiwan had many 三合院 (three-sided courtyard houses). This traditional kind of dwelling mainly stressed life in a large family,",
+     "segs": [
+      {
+       "h": "以前",
+       "p": "yǐqián",
+       "wordId": "b3-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "三合院",
+       "p": "sānhéyuàn",
+       "wordId": "b5-2-50"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "住宅",
+       "p": "zhùzhái",
+       "wordId": "b5-1-1"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "強調",
+       "p": "qiángdiào",
+       "wordId": "b5-2-7"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "家庭",
+       "p": "jiātíng",
+       "wordId": "b4-8-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 20.61,
+      "end": 29.98
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "「三代同堂」的家人住在一起。",
+     "pinyin": "\"sāndài tóngtáng\" de jiārén zhùzài yìqǐ.",
+     "english": "with \"three generations under one roof\" living together.",
+     "segs": [
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "三代同堂",
+       "p": "sāndàitóngtáng",
+       "wordId": "b5-2-8"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 30.59,
+      "end": 33.74
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "三合院看起來像一個「ㄇ」的形狀，三面是房屋，中間有一個廣場。",
+     "pinyin": "Sānhéyuàn kànqǐlái xiàng yí ge de xíngzhuàng, sānmiàn shì fángwū, zhōngjiān yǒu yí ge guǎngchǎng.",
+     "english": "A 三合院 looks like the shape \"ㄇ\", with buildings on three sides and a courtyard in the middle.",
+     "segs": [
+      {
+       "h": "三合院",
+       "p": "sānhéyuàn",
+       "wordId": "b5-2-50"
+      },
+      {
+       "h": "看起來",
+       "p": "kànqǐlái"
+      },
+      {
+       "h": "像",
+       "p": "xiàng",
+       "wordId": "b4-9-16"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "ㄇ",
+       "p": ""
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "形狀",
+       "p": "xíngzhuàng",
+       "wordId": "b5-2-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "三面",
+       "p": "sānmiàn"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "房屋",
+       "p": "fángwū",
+       "wordId": "b5-1-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "中間",
+       "p": "zhōngjiān",
+       "wordId": "b5-2-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "廣場",
+       "p": "guǎngchǎng",
+       "wordId": "b5-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 34.63,
+      "end": 43.97
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "除了收穫的時候可以晒稻穀，平常家人也可以在廣場上一起做很多事情，",
+     "pinyin": "Chúle shōuhuò de shíhòu kěyǐ shài dàogǔ, píngcháng jiārén yě kěyǐ zài guǎngchǎng shàng yìqǐ zuò hěn duō shìqíng,",
+     "english": "Besides drying rice during the harvest, family members could also do many things together in the courtyard in ordinary times;",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "收穫",
+       "p": "shōuhuò",
+       "wordId": "b5-2-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "晒",
+       "p": "shài",
+       "wordId": "b5-2-14"
+      },
+      {
+       "h": "稻穀",
+       "p": "dàogǔ",
+       "wordId": "b5-2-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "廣場",
+       "p": "guǎngchǎng",
+       "wordId": "b5-2-12"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "事情",
+       "p": "shìqíng",
+       "wordId": "b4-1-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.55,
+      "end": 53.93
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "小孩子在那裡跑來跑去，大人也會在那裡做家事或是跟家人、鄰居喝茶聊天。",
+     "pinyin": "xiǎoháizi zài nàlǐ pǎolái pǎoqù, dàrén yě huì zài nàlǐ zuò jiāshì huòshì gēn jiārén, línjū hē chá liáotiān.",
+     "english": "children ran back and forth there, and adults would do housework there or drink tea and chat with family and neighbors.",
+     "segs": [
+      {
+       "h": "小孩子",
+       "p": "xiǎoháizi",
+       "wordId": "b1-4-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "跑來",
+       "p": "pǎolái"
+      },
+      {
+       "h": "跑去",
+       "p": "pǎoqù"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大人",
+       "p": "dàrén",
+       "wordId": "b5-2-16"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "家事",
+       "p": "jiāshì",
+       "wordId": "b5-2-17"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "家人",
+       "p": "jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "鄰居",
+       "p": "línjū"
+      },
+      {
+       "h": "喝茶",
+       "p": "hēchá",
+       "wordId": "b3-5-24"
+      },
+      {
+       "h": "聊天",
+       "p": "liáotiān",
+       "wordId": "b1-10-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 54.74,
+      "end": 66.31
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "日治時期，日本人在臺灣蓋了許多居住用的日式房子，日本式的房子是木造的，",
+     "pinyin": "Rìzhì shíqí, Rìběnrén zài Táiwān gàile xǔduō jūzhù yòng de rìshì fángzi, Rìběn shì de fángzi shì mùzào de,",
+     "english": "During the Japanese colonial period, the Japanese built many Japanese-style houses for living in, and these houses were made of wood;",
+     "segs": [
+      {
+       "h": "日治時期",
+       "p": "rìzhìshíqí",
+       "wordId": "b5-2-51"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "日本人",
+       "p": "Rìběnrén"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "蓋了",
+       "p": "gàile"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "日式",
+       "p": "rìshì",
+       "wordId": "b4-6-5"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "日本",
+       "p": "Rìběn",
+       "wordId": "b2-6-25"
+      },
+      {
+       "h": "式",
+       "p": "shì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "木造",
+       "p": "mùzào",
+       "wordId": "b5-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 67.11,
+      "end": 78.25
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "蓋的方法和用的材料可以防止潮溼，調節溫度，讓人住起來覺得很舒服。",
+     "pinyin": "gài de fāngfǎ hàn yòng de cáiliào kěyǐ fángzhǐ cháoshī, tiáojié wēndù, ràng rén zhùqǐlái juéde hěn shūfú.",
+     "english": "the way they were built and the materials used could prevent dampness and regulate temperature, making them very comfortable to live in.",
+     "segs": [
+      {
+       "h": "蓋",
+       "p": "gài",
+       "wordId": "b5-2-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "方法",
+       "p": "fāngfǎ"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "材料",
+       "p": "cáiliào",
+       "wordId": "b5-2-20"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "防止",
+       "p": "fángzhǐ",
+       "wordId": "b5-2-21"
+      },
+      {
+       "h": "潮溼",
+       "p": "cháoshī",
+       "wordId": "b5-2-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "調節",
+       "p": "tiáojié",
+       "wordId": "b5-2-23"
+      },
+      {
+       "h": "溫度",
+       "p": "wēndù",
+       "wordId": "b5-2-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "住起來",
+       "p": "zhùqǐlái"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 79.08,
+      "end": 88.94
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "都市化以後，搬到城市工作的人越來越多，於是有了公寓和大樓。",
+     "pinyin": "Dūshìhuà yǐhòu, bāndào chéngshì gōngzuò de rén yuèláiyuè duō, yúshì yǒule gōngyù hàn dàlóu.",
+     "english": "After urbanization, more and more people moved to the cities to work, and so apartments and high-rise buildings appeared.",
+     "segs": [
+      {
+       "h": "都市化",
+       "p": "dūshìhuà",
+       "wordId": "b5-2-25"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "搬到",
+       "p": "bāndào",
+       "wordId": "b2-6-18"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "於是",
+       "p": "yúshì"
+      },
+      {
+       "h": "有了",
+       "p": "yǒule"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 90.18,
+      "end": 99.24
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "這樣的房子可以住很多人，而且地點一般靠近公司、學校和商業區，交通便利，",
+     "pinyin": "Zhè yàng de fángzi kěyǐ zhù hěn duō rén, érqiě dìdiǎn yìbān kàojìn gōngsī, xuéxiào hàn shāngyèqū, jiāotōng biànlì,",
+     "english": "Such buildings can house many people, and they are generally close to companies, schools and business districts, with convenient transportation,",
+     "segs": [
+      {
+       "h": "這樣",
+       "p": "zhèyàng",
+       "wordId": "b3-3-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "地點",
+       "p": "dìdiǎn",
+       "wordId": "b5-2-26"
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "靠近",
+       "p": "kàojìn",
+       "wordId": "b5-2-27"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "商業區",
+       "p": "shāngyèqū",
+       "wordId": "b5-2-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "便利",
+       "p": "biànlì"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 100.05,
+      "end": 111.99
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "生活機能相當良好。不過，也因為大樓裡住戶多，鄰居可能互相都不認識。",
+     "pinyin": "shēnghuó jīnéng xiāngdāng liánghǎo. Búguò, yě yīnwèi dàlóu lǐ zhùhù duō, línjū kěnéng hùxiāng dōu bú rènshì.",
+     "english": "and quite good amenities. However, because a high-rise has many residents, neighbors may not know one another.",
+     "segs": [
+      {
+       "h": "生活機能",
+       "p": "shēnghuójīnéng",
+       "wordId": "b5-1-17"
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "良好",
+       "p": "liánghǎo",
+       "wordId": "b5-1-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "不過",
+       "p": "búguò",
+       "wordId": "b3-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "鄰居",
+       "p": "línjū"
+      },
+      {
+       "h": "可能",
+       "p": "kěnéng",
+       "wordId": "b2-1-18"
+      },
+      {
+       "h": "互相",
+       "p": "hùxiāng",
+       "wordId": "b3-6-21"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 112.1,
+      "end": 122.69
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "另外，為了適合小家庭或者單身住戶居住，",
+     "pinyin": "Lìngwài, wèile shìhé xiǎo jiātíng huòzhě dānshēn zhùhù jūzhù,",
+     "english": "In addition, to suit small families and people living alone,",
+     "segs": [
+      {
+       "h": "另外",
+       "p": "lìngwài",
+       "wordId": "b4-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "為了",
+       "p": "wèile",
+       "wordId": "b4-4-29"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "家庭",
+       "p": "jiātíng",
+       "wordId": "b4-8-15"
+      },
+      {
+       "h": "或者",
+       "p": "huòzhě"
+      },
+      {
+       "h": "單身",
+       "p": "dānshēn",
+       "wordId": "b5-2-29"
+      },
+      {
+       "h": "住戶",
+       "p": "zhùhù",
+       "wordId": "b5-1-21"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 123.41,
+      "end": 129.17
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "現代的住宅越來越重視功能和空間的利用，比方說，開放式的廚房除了做飯，",
+     "pinyin": "xiàndài de zhùzhái yuèláiyuè zhòngshì gōngnéng hàn kōngjiān de lìyòng, bǐfāngshuō, kāifàngshì de chúfáng chúle zuòfàn,",
+     "english": "modern housing pays more and more attention to function and the use of space; for example, an open kitchen is used not only for cooking,",
+     "segs": [
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "住宅",
+       "p": "zhùzhái",
+       "wordId": "b5-1-1"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "功能",
+       "p": "gōngnéng",
+       "wordId": "b5-2-30"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "空間",
+       "p": "kōngjiān",
+       "wordId": "b5-1-40"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "利用",
+       "p": "lìyòng",
+       "wordId": "b4-10-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "比方說",
+       "p": "bǐfāngshuō",
+       "wordId": "b4-10-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "開放式",
+       "p": "kāifàngshì",
+       "wordId": "b5-2-31"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "廚房",
+       "p": "chúfáng",
+       "wordId": "b2-7-12"
+      },
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 129.61,
+      "end": 139.96
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "還有飯廳、客廳的功能。",
+     "pinyin": "háiyǒu fàntīng, kètīng de gōngnéng.",
+     "english": "but also serves as a dining room and living room.",
+     "segs": [
+      {
+       "h": "還有",
+       "p": "háiyǒu"
+      },
+      {
+       "h": "飯廳",
+       "p": "fàntīng",
+       "wordId": "b5-2-32"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "客廳",
+       "p": "kètīng",
+       "wordId": "b2-7-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "功能",
+       "p": "gōngnéng",
+       "wordId": "b5-2-30"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 140.2,
+      "end": 143.35
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "除了住宅，公共建築也越來越重要了。",
+     "pinyin": "Chúle zhùzhái, gōnggòng jiànzhú yě yuèláiyuè zhòngyào le.",
+     "english": "Besides housing, public buildings have also become more and more important.",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "住宅",
+       "p": "zhùzhái",
+       "wordId": "b5-1-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "公共",
+       "p": "gōnggòng",
+       "wordId": "b5-2-2"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 144.29,
+      "end": 149.13
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "以前，傳統市場或是廟口是大家見面談話、建立情感的地方，現在，",
+     "pinyin": "Yǐqián, chuántǒng shìchǎng huòshì miàokǒu shì dàjiā jiànmiàn tánhuà, jiànlì qínggǎn de dìfāng, xiànzài,",
+     "english": "In the past, traditional markets or temple fronts were places where everyone met, talked and built relationships; now,",
+     "segs": [
+      {
+       "h": "以前",
+       "p": "yǐqián",
+       "wordId": "b3-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "市場",
+       "p": "shìchǎng"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "廟口",
+       "p": "miàokǒu",
+       "wordId": "b5-2-33"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "見面",
+       "p": "jiànmiàn",
+       "wordId": "b3-4-27"
+      },
+      {
+       "h": "談話",
+       "p": "tánhuà"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "建立",
+       "p": "jiànlì",
+       "wordId": "b5-2-34"
+      },
+      {
+       "h": "情感",
+       "p": "qínggǎn",
+       "wordId": "b5-2-35"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 149.88,
+      "end": 159.6
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "住宅區附近出現了公共的圖書館、健身房、社區中心，讓人們可以參加各種活動，互相認識。",
+     "pinyin": "zhùzháiqū fùjìn chūxiànle gōnggòng de túshūguǎn, jiànshēnfáng, shèqū zhōngxīn, ràng rénmen kěyǐ cānjiā gè zhǒng huódòng, hùxiāng rènshì.",
+     "english": "public libraries, gyms and community centers have appeared near residential areas, so that people can join all kinds of activities and get to know one another.",
+     "segs": [
+      {
+       "h": "住宅區",
+       "p": "zhùzháiqū"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "出現了",
+       "p": "chūxiànle"
+      },
+      {
+       "h": "公共",
+       "p": "gōnggòng",
+       "wordId": "b5-2-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "圖書館",
+       "p": "túshūguǎn",
+       "wordId": "b5-2-37"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "健身房",
+       "p": "jiànshēnfáng",
+       "wordId": "b5-1-30"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "社區中心",
+       "p": "shèqūzhōngxīn",
+       "wordId": "b5-2-38"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "參加",
+       "p": "cānjiā",
+       "wordId": "b4-8-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "互相",
+       "p": "hùxiāng",
+       "wordId": "b3-6-21"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 159.7,
+      "end": 172.2
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "近年來，在建築技術方面，融入了智慧系統和綠建築的概念，",
+     "pinyin": "Jìnniánlái, zài jiànzhú jìshù fāngmiàn, róngrùle zhìhuì xìtǒng hàn lǜ jiànzhú de gàiniàn,",
+     "english": "In recent years, in terms of building technology, the ideas of smart systems and green buildings have been brought in.",
+     "segs": [
+      {
+       "h": "近年來",
+       "p": "jìnniánlái",
+       "wordId": "b5-2-39"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "方面",
+       "p": "fāngmiàn",
+       "wordId": "b3-4-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "融入了",
+       "p": "róngrùle"
+      },
+      {
+       "h": "智慧",
+       "p": "zhìhuì",
+       "wordId": "b5-2-42"
+      },
+      {
+       "h": "系統",
+       "p": "xìtǒng",
+       "wordId": "b5-1-29"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "綠建築",
+       "p": "lǜjiànzhú",
+       "wordId": "b5-2-52"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "概念",
+       "p": "gàiniàn",
+       "wordId": "b5-2-43"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 173.3,
+      "end": 180.94
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "智慧系統的科技設備讓生活更方便，比方說，手機可以調節燈光，",
+     "pinyin": "zhìhuì xìtǒng de kējì shèbèi ràng shēnghuó gèng fāngbiàn, bǐfāngshuō, shǒujī kěyǐ tiáojié dēngguāng,",
+     "english": "The technological equipment of a smart system makes life more convenient; for example, a phone can adjust the lights",
+     "segs": [
+      {
+       "h": "智慧",
+       "p": "zhìhuì",
+       "wordId": "b5-2-42"
+      },
+      {
+       "h": "系統",
+       "p": "xìtǒng",
+       "wordId": "b5-1-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "科技",
+       "p": "kējì",
+       "wordId": "b3-4-7"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "比方說",
+       "p": "bǐfāngshuō",
+       "wordId": "b4-10-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "手機",
+       "p": "shǒujī",
+       "wordId": "b1-7-13"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "調節",
+       "p": "tiáojié",
+       "wordId": "b5-2-23"
+      },
+      {
+       "h": "燈光",
+       "p": "dēngguāng",
+       "wordId": "b4-6-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 181.76,
+      "end": 190.98
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "也可以控制電器設備的開關。",
+     "pinyin": "yě kěyǐ kòngzhì diànqì shèbèi de kāiguān.",
+     "english": "and can also control the switches of electrical appliances.",
+     "segs": [
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "控制",
+       "p": "kòngzhì",
+       "wordId": "b5-2-44"
+      },
+      {
+       "h": "電器",
+       "p": "diànqì",
+       "wordId": "b5-2-45"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "開關",
+       "p": "kāiguān",
+       "wordId": "b5-2-46"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 191.2,
+      "end": 194.41
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "綠建築則裝置了許多保護環境的設備，這些設備不但可以保護環境，還可以省電、省水。",
+     "pinyin": "Lǜ jiànzhú zé zhuāngzhìle xǔduō bǎohù huánjìng de shèbèi, zhèxiē shèbèi búdàn kěyǐ bǎohù huánjìng, hái kěyǐ shěngdiàn, shěngshuǐ.",
+     "english": "Green buildings, on the other hand, are fitted with many devices that protect the environment; these devices not only protect the environment but also save electricity and water.",
+     "segs": [
+      {
+       "h": "綠建築",
+       "p": "lǜjiànzhú",
+       "wordId": "b5-2-52"
+      },
+      {
+       "h": "則",
+       "p": "zé"
+      },
+      {
+       "h": "裝置了",
+       "p": "zhuāngzhìle"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "保護",
+       "p": "bǎohù",
+       "wordId": "b5-2-48"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "保護",
+       "p": "bǎohù",
+       "wordId": "b5-2-48"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "省電",
+       "p": "shěngdiàn"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "省水",
+       "p": "shěngshuǐ"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 195.21,
+      "end": 206.78
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "從三合院到大樓、從傳統市場到社區中心，臺灣的建築反映了人們生活習慣的改變。",
+     "pinyin": "Cóng sānhéyuàn dào dàlóu, cóng chuántǒng shìchǎng dào shèqū zhōngxīn, Táiwān de jiànzhú fǎnyìngle rénmen shēnghuó xíguàn de gǎibiàn.",
+     "english": "From courtyard houses to high-rises, and from traditional markets to community centers, Taiwan's buildings reflect changes in people's way of life.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "三合院",
+       "p": "sānhéyuàn",
+       "wordId": "b5-2-50"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "市場",
+       "p": "shìchǎng"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "社區中心",
+       "p": "shèqūzhōngxīn",
+       "wordId": "b5-2-38"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "反映了",
+       "p": "fǎnyìngle"
+      },
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "習慣",
+       "p": "xíguàn",
+       "wordId": "b3-5-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "改變",
+       "p": "gǎibiàn",
+       "wordId": "b5-2-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 207.62,
+      "end": 218.86
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "未來，建築還會繼續發展，給人們帶來更好的生活品質。",
+     "pinyin": "Wèilái, jiànzhú hái huì jìxù fāzhǎn, gěi rénmen dàilái gèng hǎo de shēnghuó pǐnzhí.",
+     "english": "In the future, architecture will keep developing and bring people a better quality of life.",
+     "segs": [
+      {
+       "h": "未來",
+       "p": "wèilái",
+       "wordId": "b3-4-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "繼續",
+       "p": "jìxù",
+       "wordId": "b3-1-16"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "人們",
+       "p": "rénmen"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái",
+       "wordId": "b4-10-15"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "好的",
+       "p": "hǎode",
+       "wordId": "b1-7-29"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "品質",
+       "p": "pǐnzhí",
+       "wordId": "b3-5-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 219.44,
+      "end": 227.22
+     }
+    }
+   ],
+   "setting": "An essay on how housing and public buildings in Taiwan have changed from courtyard houses to smart, green buildings."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "V back and forth / over and over",
+    "zh": "V來V去"
+   },
+   "pattern": "V + 來 + V + 去",
+   "explanation": [
+    "Repeating a verb in the frame **V來V去** shows an action that goes back and forth or is repeated again and again. With movement verbs (跑, 走) it means moving back and forth; with verbs like 看, 想 or 吃 it means doing something many times.",
+    "The sentence often goes on to a result or decision, frequently with 還是 (\"still\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "家人可以在廣場上一起做很多事情，小孩子在那裡跑來跑去，大人在那裡喝茶聊天。",
+     "pinyin": "Jiārén kěyǐ zài guǎngchǎng shàng yìqǐ zuò hěnduō shìqíng, xiǎoháizi zài nàlǐ pǎolái pǎoqù, dàrén zài nàlǐ hēchá liáotiān.",
+     "english": "Family members could do many things together in the courtyard: children ran back and forth there, while adults drank tea and chatted.",
+     "segs": [
+      {
+       "h": "家人",
+       "p": "Jiārén",
+       "wordId": "b2-2-1"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "廣場",
+       "p": "guǎngchǎng",
+       "wordId": "b5-2-12"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "很多",
+       "p": "hěnduō"
+      },
+      {
+       "h": "事情",
+       "p": "shìqíng",
+       "wordId": "b4-1-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "小孩子",
+       "p": "xiǎoháizi",
+       "wordId": "b1-4-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "跑來",
+       "p": "pǎolái"
+      },
+      {
+       "h": "跑去",
+       "p": "pǎoqù"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大人",
+       "p": "dàrén",
+       "wordId": "b5-2-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "喝茶",
+       "p": "hēchá",
+       "wordId": "b3-5-24"
+      },
+      {
+       "h": "聊天",
+       "p": "liáotiān",
+       "wordId": "b1-10-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "小張想租一個合適的房子，他看來看去，還是決定住在大樓裡，因為覺得有管理員比較安全。",
+     "pinyin": "Xiǎo Zhāng xiǎng zū yí gè hé shì de fángzi, tā kàn lái kàn qù, háishì juédìng zhùzài dàlóu lǐ, yīnwèi juéde yǒu guǎnlǐyuán bǐjiào ānquán.",
+     "english": "Xiao Zhang wanted to rent a suitable home. After looking and looking, he still decided to live in a high-rise, because he felt that having a building manager was safer.",
+     "segs": [
+      {
+       "h": "小張",
+       "p": "Xiǎo Zhāng"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "gè",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "合",
+       "p": "hé"
+      },
+      {
+       "h": "適",
+       "p": "shì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "裡",
+       "p": "lǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "管理員",
+       "p": "guǎnlǐyuán",
+       "wordId": "b5-1-28"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "安全",
+       "p": "ānquán",
+       "wordId": "b4-6-30"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他緊張的時候，總是一個人在院子走來走去。",
+     "pinyin": "Tā jǐnzhāng de shíhòu, zǒngshì yí gè rén zài yuànzi zǒu lái zǒu qù.",
+     "english": "When he is nervous, he always paces back and forth by himself in the yard.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "Tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "緊張",
+       "p": "jǐnzhāng",
+       "wordId": "b3-10-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "總是",
+       "p": "zǒngshì",
+       "wordId": "b4-6-25"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "gè",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "院子",
+       "p": "yuànzi",
+       "wordId": "b3-9-11"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "The same verb appears on both sides: 看來看去, 想來想去. Two different verbs do not fit this frame."
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "so, and so, thereupon",
+    "zh": "於是"
+   },
+   "pattern": "Clause 1，於是 + Clause 2",
+   "explanation": [
+    "**於是** links two events in which the second follows from, or is a reaction to, the first: \"and so\", \"thereupon\". The first clause gives a situation; the second says what happened or what someone decided next.",
+    "It is common in narration of past events. 所以 states a cause and effect more directly, while 於是 moves the story forward."
+   ],
+   "examples": [
+    {
+     "hanzi": "都市化以後，搬到城市工作的人越來越多，於是有了公寓和大樓。",
+     "pinyin": "Dūshìhuà yǐhòu, bāndào chéngshì gōngzuò de rén yuèláiyuè duō, yúshì yǒule gōngyù hé dàlóu.",
+     "english": "After urbanization, more and more people moved to the city to work, and so low-rise and high-rise apartment buildings appeared.",
+     "segs": [
+      {
+       "h": "都市化",
+       "p": "Dūshìhuà",
+       "wordId": "b5-2-25"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "搬到",
+       "p": "bāndào",
+       "wordId": "b2-6-18"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "於是",
+       "p": "yúshì"
+      },
+      {
+       "h": "有了",
+       "p": "yǒule"
+      },
+      {
+       "h": "公寓",
+       "p": "gōngyù",
+       "wordId": "b4-3-1"
+      },
+      {
+       "h": "和",
+       "p": "hé",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他學會了華語，於是決定到臺灣去工作。",
+     "pinyin": "Tā xué huì le Huáyǔ, yúshì juédìng dào Táiwān qù gōngzuò.",
+     "english": "He learned Mandarin, so he decided to go and work in Taiwan.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "Tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "於是",
+       "p": "yúshì"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天天氣變冷了，於是大家都穿上了外套。",
+     "pinyin": "Jīntiān tiānqì biàn lěng le, yúshì dàjiā dōu chuānshàng le wàitào.",
+     "english": "The weather turned cold today, so everyone put on a coat.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "Jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "變",
+       "p": "biàn",
+       "wordId": "b4-6-15"
+      },
+      {
+       "h": "冷",
+       "p": "lěng",
+       "wordId": "b2-1-9"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "於是",
+       "p": "yúshì"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "穿上",
+       "p": "chuānshàng",
+       "wordId": "b4-8-21"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "外套",
+       "p": "wàitào",
+       "wordId": "b2-5-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "while, on the other hand (contrast)",
+    "zh": "則"
+   },
+   "pattern": "A…，B則…",
+   "explanation": [
+    "**則** marks a contrast between two subjects or two things: \"while\", \"whereas\". It comes right after the second subject (B則…), and the two clauses are usually parallel.",
+    "It is a written-style word, common in essays and reports."
+   ],
+   "examples": [
+    {
+     "hanzi": "智慧系統的科技設備讓生活更方便，綠建築則裝置了許多保護環境的設備。",
+     "pinyin": "Zhìhuì xìtǒng de kējì shèbèi ràng shēnghuó gèng fāngbiàn, lǜjiànzhú zé zhuāngzhìle xǔduō bǎohù huánjìng de shèbèi.",
+     "english": "The technological equipment of a smart system makes life more convenient, while green buildings are fitted with many devices that protect the environment.",
+     "segs": [
+      {
+       "h": "智慧",
+       "p": "Zhìhuì",
+       "wordId": "b5-2-42"
+      },
+      {
+       "h": "系統",
+       "p": "xìtǒng",
+       "wordId": "b5-1-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "科技",
+       "p": "kējì",
+       "wordId": "b3-4-7"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "綠建築",
+       "p": "lǜjiànzhú",
+       "wordId": "b5-2-52"
+      },
+      {
+       "h": "則",
+       "p": "zé"
+      },
+      {
+       "h": "裝置了",
+       "p": "zhuāngzhìle"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "保護",
+       "p": "bǎohù",
+       "wordId": "b5-2-48"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "設備",
+       "p": "shèbèi",
+       "wordId": "b5-1-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "三合院強調大家庭一起生活，大樓則適合單身或小家庭居住。",
+     "pinyin": "Sānhéyuàn qiángdiào dàjiā tíng yìqǐ shēnghuó, dàlóu zé shìhé dānshēn huò xiǎo jiātíng jūzhù.",
+     "english": "Courtyard houses emphasize a big family living together, whereas high-rise buildings suit singles or small families.",
+     "segs": [
+      {
+       "h": "三合院",
+       "p": "Sānhéyuàn",
+       "wordId": "b5-2-50"
+      },
+      {
+       "h": "強調",
+       "p": "qiángdiào",
+       "wordId": "b5-2-7"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "庭",
+       "p": "tíng"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "則",
+       "p": "zé"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "單身",
+       "p": "dānshēn",
+       "wordId": "b5-2-29"
+      },
+      {
+       "h": "或",
+       "p": "huò"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "家庭",
+       "p": "jiātíng",
+       "wordId": "b4-8-15"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我喜歡住在熱鬧的城市，他則喜歡住在安靜的鄉下。",
+     "pinyin": "Wǒ xǐhuān zhùzài rènào de chéngshì, tā zé xǐhuān zhùzài ānjìng de xiāng xià.",
+     "english": "I like living in a lively city, while he prefers living in the quiet countryside.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "熱鬧",
+       "p": "rènào",
+       "wordId": "b3-3-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "則",
+       "p": "zé"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "安靜",
+       "p": "ānjìng",
+       "wordId": "b4-3-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鄉",
+       "p": "xiāng"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How is a traditional 三合院 laid out?",
+   "options": [
+    "One tall building with a garden on the roof",
+    "A row of shops along a street",
+    "Buildings on three sides with a courtyard in the middle",
+    "Four houses around a swimming pool"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-5"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why were the Japanese-style wooden houses comfortable to live in?",
+   "options": [
+    "The way they were built and their materials prevented dampness and regulated temperature",
+    "They had elevators",
+    "They were built on top of a mountain",
+    "They were made of concrete"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What happened after urbanization, according to the text?",
+   "options": [
+    "People stopped living in cities",
+    "All markets were closed",
+    "Courtyard houses became more popular",
+    "More people moved to cities to work, and apartments and high-rises appeared"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What downside of living in a high-rise does the text mention?",
+   "options": [
+    "The rent is always very low",
+    "It has no public transportation nearby",
+    "With so many residents, neighbors may not know one another",
+    "It is too far from schools"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-12"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do green buildings do?",
+   "options": [
+    "They let phones control the lights",
+    "They have devices that protect the environment and save electricity and water",
+    "They are only built in the countryside",
+    "They use only wood as building material"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-22"
+   ]
+  }
+ ],
+ "blurb": "How Taiwan's homes and public buildings have changed, from courtyard houses to smart green buildings.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-2-text.mp3",
+    "duration": 227.54,
+    "bytes": 910604
+   }
+  }
+ }
+}

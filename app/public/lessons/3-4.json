@@ -1,0 +1,2252 @@
+{
+ "schema": 1,
+ "id": "3-4",
+ "book": 3,
+ "lesson": 4,
+ "title": {
+  "zh": "公司派我到這裡工作",
+  "pinyin": "Gōngsī Pài Wǒ Dào Zhèlǐ Gōngzuò",
+  "en": "The Company Sent Me to Work Here"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe your current work situation.",
+    "Describe the characteristics of your company.",
+    "Describe what you think about your future."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "喂！請問妳是高莉亞嗎？",
+     "pinyin": "Wéi! Qǐng wèn nǐ shì Gāo Lìyǎ ma?",
+     "english": "Hello! May I ask, is this Gloria?",
+     "segs": [
+      {
+       "h": "喂",
+       "p": "wéi",
+       "wordId": "b1-7-3"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "請問",
+       "p": "qǐngwèn",
+       "wordId": "b1-1-11"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.58
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我就是。你是哪位？",
+     "pinyin": "Wǒ jiù shì. Nǐ shì nǎ wèi?",
+     "english": "Speaking. Who is this?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "位",
+       "p": "wèi",
+       "wordId": "b1-7-2"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 5.49,
+      "end": 9.44
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "我是王明文，妳還記得我嗎？",
+     "pinyin": "Wǒ shì Wáng Míngwén, nǐ hái jìde wǒ ma?",
+     "english": "It's Wang Mingwen. Do you still remember me?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "王明文",
+       "p": "WángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "記得",
+       "p": "jìde",
+       "wordId": "b3-4-3"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.4,
+      "end": 15.26
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "哇！王明文，當然記得。你是來美國旅行的嗎？",
+     "pinyin": "Wa! Wáng Míngwén, dāngrán jìde. Nǐ shì lái Měiguó lǚxíng de ma?",
+     "english": "Wow! Wang Mingwen, of course I remember. Are you traveling in the U.S.?",
+     "segs": [
+      {
+       "h": "哇",
+       "p": "wa",
+       "wordId": "b3-4-4"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "王明文",
+       "p": "WángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "當然",
+       "p": "dāngrán",
+       "wordId": "b3-4-5"
+      },
+      {
+       "h": "記得",
+       "p": "jìde",
+       "wordId": "b3-4-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 16.2,
+      "end": 24.54
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "不是，我們公司派我來美國的分公司工作。",
+     "pinyin": "Búshì, wǒmen gōngsī pài wǒ lái Měiguó de fēngōngsī gōngzuò.",
+     "english": "No, my company has sent me to work at its branch office in the U.S.",
+     "segs": [
+      {
+       "h": "不是",
+       "p": "búshì"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "派",
+       "p": "pài",
+       "wordId": "b3-4-1"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "分公司",
+       "p": "fēngōngsī",
+       "wordId": "b3-4-6"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 26.08,
+      "end": 32.26
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "你現在在什麼公司工作？",
+     "pinyin": "Nǐ xiànzài zài shénme gōngsī gōngzuò?",
+     "english": "What company do you work for now?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.5,
+      "end": 37.58
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "我在一家科技公司工作，因為我對美國的情形比較了解，所以公司派我來這裡。",
+     "pinyin": "Wǒ zài yì jiā kējì gōngsī gōngzuò, yīnwèi wǒ duì Měiguó de qíngxíng bǐjiào liǎojiě, suǒyǐ gōngsī pài wǒ lái zhèlǐ.",
+     "english": "I work at a technology company. Because I understand the situation in the U.S. fairly well, the company sent me here.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "科技",
+       "p": "kējì",
+       "wordId": "b3-4-7"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "情形",
+       "p": "qíngxíng",
+       "wordId": "b3-4-9"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "派",
+       "p": "pài",
+       "wordId": "b3-4-1"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 38.87,
+      "end": 50.99
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "太好了！你要來這裡多久？",
+     "pinyin": "Tài hǎo le! Nǐ yào lái zhèlǐ duō jiǔ?",
+     "english": "That's great! How long will you be here?",
+     "segs": [
+      {
+       "h": "太好了",
+       "p": "tàihǎole",
+       "wordId": "b1-9-22"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "多久",
+       "p": "duōjiǔ",
+       "wordId": "b2-6-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 51.98,
+      "end": 56.91
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "公司希望我至少來這裡一年。",
+     "pinyin": "Gōngsī xīwàng wǒ zhìshǎo lái zhèlǐ yì nián.",
+     "english": "The company hopes I will be here for at least a year.",
+     "segs": [
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "至少",
+       "p": "zhìshǎo",
+       "wordId": "b3-4-11"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 58.06,
+      "end": 62.66
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "我知道臺灣在電腦科技方面發展得相當好，很多公司很有名。",
+     "pinyin": "Wǒ zhīdào Táiwān zài diànnǎo kējì fāngmiàn fāzhǎn de xiāngdāng hǎo, hěn duō gōngsī hěn yǒumíng.",
+     "english": "I know that Taiwan has developed quite well in computer technology, and many companies are famous.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "科技",
+       "p": "kējì",
+       "wordId": "b3-4-7"
+      },
+      {
+       "h": "方面",
+       "p": "fāngmiàn",
+       "wordId": "b3-4-13"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 63.79,
+      "end": 75.27
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "是啊！我們公司跟很多國家的公司合作，產品也賣到世界各國。",
+     "pinyin": "Shì a! Wǒmen gōngsī gēn hěn duō guójiā de gōngsī hézuò, chǎnpǐn yě màidào shìjiè gè guó.",
+     "english": "Yes! Our company works with companies in many countries, and our products are sold all over the world.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "合作",
+       "p": "hézuò",
+       "wordId": "b3-4-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "產品",
+       "p": "chǎnpǐn",
+       "wordId": "b3-4-18"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "賣到",
+       "p": "màidào"
+      },
+      {
+       "h": "世界",
+       "p": "shìjiè",
+       "wordId": "b3-4-19"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "國",
+       "p": "guó"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 76.66,
+      "end": 87.18
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "你一畢業就回臺灣，我以為你會一直在臺灣工作。",
+     "pinyin": "Nǐ yí bìyè jiù huí Táiwān, wǒ yǐwéi nǐ huì yìzhí zài Táiwān gōngzuò.",
+     "english": "You went back to Taiwan right after you graduated. I thought you would keep working in Taiwan.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "畢業",
+       "p": "bìyè"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "以為",
+       "p": "yǐwéi",
+       "wordId": "b3-4-20"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "一直",
+       "p": "yìzhí",
+       "wordId": "b3-4-21"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 88.61,
+      "end": 97.4
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "雖然在臺灣很好，可是在美國的工作經驗對我的未來有幫助。",
+     "pinyin": "Suīrán zài Táiwān hěn hǎo, kěshì zài Měiguó de gōngzuò jīngyàn duì wǒ de wèilái yǒu bāngzhù.",
+     "english": "Although Taiwan is great, work experience in the U.S. will be of help to my future.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "未來",
+       "p": "wèilái",
+       "wordId": "b3-4-23"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "幫助",
+       "p": "bāngzhù",
+       "wordId": "b3-4-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 98.72,
+      "end": 108.24
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "你剛來，工作忙不忙？",
+     "pinyin": "Nǐ gāng lái, gōngzuò máng bù máng?",
+     "english": "You've only just arrived. Is work busy?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "剛",
+       "p": "gāng",
+       "wordId": "b3-4-25"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 109.47,
+      "end": 113.59
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "第一個月很忙，這個月輕鬆一點了。",
+     "pinyin": "Dì-yī ge yuè hěn máng, zhè ge yuè qīngsōng yìdiǎn le.",
+     "english": "The first month was very busy; this month it is a bit easier.",
+     "segs": [
+      {
+       "h": "第一",
+       "p": "dì-yī"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 115.06,
+      "end": 120.51
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "那麼，你有空的時候，我們再約時間見面吧。",
+     "pinyin": "Nàme, nǐ yǒu kòng de shíhòu, wǒmen zài yuē shíjiān jiànmiàn ba.",
+     "english": "Well then, when you have free time, let's arrange a time to meet.",
+     "segs": [
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有空",
+       "p": "yǒukòng",
+       "wordId": "b2-2-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "約",
+       "p": "yuē",
+       "wordId": "b3-4-26"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "見面",
+       "p": "jiànmiàn",
+       "wordId": "b3-4-27"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 121.53,
+      "end": 128.79
+     }
+    }
+   ],
+   "setting": "Wang Mingwen phones Gloria after his company has sent him to work in the U.S."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "還: still",
+    "zh": "還"
+   },
+   "pattern": "S + 還 + V / Vs;  S + 還 + 不 / 沒 + V",
+   "explanation": [
+    "The adverb **還** here means \"still\": an action goes on or a situation remains. It comes before the verb or verb phrase: 我還想喝咖啡 \"I still want to drink coffee\".",
+    "With 不 or 沒 it means \"still not\" or \"not yet\": 我還不知道他的名字 \"I still don't know his name\".",
+    "This is a new meaning of 還. In Book 1, Lesson 6 it meant \"also, in addition\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "已經五月了，天氣還很冷。",
+     "pinyin": "Yǐjīng wǔ yuè le, tiānqì hái hěn lěng.",
+     "english": "It's already May and the weather is still cold.",
+     "segs": [
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "冷",
+       "p": "lěng",
+       "wordId": "b2-1-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "時間還早，我想晚一點出門。",
+     "pinyin": "Shíjiān hái zǎo, wǒ xiǎng wǎn yìdiǎn chūmén.",
+     "english": "It's still early; I'd like to leave a bit later.",
+     "segs": [
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "晚",
+       "p": "wǎn",
+       "wordId": "b3-3-27"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "出門",
+       "p": "chūmén",
+       "wordId": "b2-2-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你還頭痛嗎？要不要去看醫生？",
+     "pinyin": "Nǐ hái tóutòng ma? Yào bú yào qù kàn yīshēng?",
+     "english": "Do you still have a headache? Do you want to see a doctor?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "頭痛",
+       "p": "tóutòng"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "醫生",
+       "p": "yīshēng",
+       "wordId": "b2-9-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "雖然工作很忙，但是我還想繼續學華語。",
+     "pinyin": "Suīrán gōngzuò hěn máng, dànshì wǒ hái xiǎng jìxù xué Huáyǔ.",
+     "english": "Although work is busy, I still want to keep studying Mandarin.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "繼續",
+       "p": "jìxù",
+       "wordId": "b3-1-16"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "對: to, toward",
+    "zh": "對"
+   },
+   "pattern": "S + 對 + person / thing + V",
+   "explanation": [
+    "The preposition **對** introduces the person or thing that an action or attitude is directed at: \"to\", \"toward\", \"regarding\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "我對爸爸說：「生日快樂」。",
+     "pinyin": "Wǒ duì bàba shuō: “Shēngrì kuàilè”.",
+     "english": "I said \"Happy birthday\" to Dad.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "：",
+       "p": ""
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "快樂",
+       "p": "kuàilè",
+       "wordId": "b1-8-3"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "下課了，老師對大家說再見。",
+     "pinyin": "Xià kè le, lǎoshī duì dàjiā shuō zàijiàn.",
+     "english": "Class was over, and the teacher said goodbye to everyone.",
+     "segs": [
+      {
+       "h": "下課",
+       "p": "xiàkè",
+       "wordId": "b1-9-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "再見",
+       "p": "zàijiàn",
+       "wordId": "b1-7-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "媽媽對自己的身體很注意。",
+     "pinyin": "Māma duì zìjǐ de shēntǐ hěn zhùyì.",
+     "english": "Mom pays close attention to her own health.",
+     "segs": [
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "身體",
+       "p": "shēntǐ",
+       "wordId": "b2-9-23"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "注意",
+       "p": "zhùyì",
+       "wordId": "b2-9-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "那家餐廳的服務員對我們很客氣。",
+     "pinyin": "Nà jiā cāntīng de fúwùyuán duì wǒmen hěn kèqì.",
+     "english": "The waiters at that restaurant are very polite to us.",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "服務員",
+       "p": "fúwùyuán",
+       "wordId": "b2-3-23"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "客氣",
+       "p": "kèqì",
+       "wordId": "b2-7-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "V + 到: up to, until",
+    "zh": "V + 到"
+   },
+   "pattern": "V + 到 + place / time",
+   "explanation": [
+    "**到** after a verb marks the end point of the action. The end point can be a place (搬到這裡 \"move here\") or a time (學到明年 \"study until next year\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "張家安從東部搬到這裡。",
+     "pinyin": "Zhāng Jiā’ān cóng dōngbù bāndào zhèlǐ.",
+     "english": "Zhang Jiaan moved here from the east.",
+     "segs": [
+      {
+       "h": "張家安",
+       "p": "zhāngJiā’ān",
+       "wordId": "b3-1-28"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "東部",
+       "p": "dōngbù",
+       "wordId": "b3-1-15"
+      },
+      {
+       "h": "搬到",
+       "p": "bāndào",
+       "wordId": "b2-6-18"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王明文希望找到一個喜歡的工作。",
+     "pinyin": "Wáng Míngwén xīwàng zhǎodào yí ge xǐhuān de gōngzuò.",
+     "english": "Wang Mingwen hopes to find a job he likes.",
+     "segs": [
+      {
+       "h": "王明文",
+       "p": "wángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "找到",
+       "p": "zhǎodào",
+       "wordId": "b2-10-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張家安打算繼續學華語學到明年。",
+     "pinyin": "Zhāng Jiā’ān dǎsuàn jìxù xué Huáyǔ xuédào míngnián.",
+     "english": "Zhang Jiaan plans to keep studying Mandarin until next year.",
+     "segs": [
+      {
+       "h": "張家安",
+       "p": "zhāngJiā’ān",
+       "wordId": "b3-1-28"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "繼續",
+       "p": "jìxù",
+       "wordId": "b3-1-16"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "學到",
+       "p": "xuédào"
+      },
+      {
+       "h": "明年",
+       "p": "míngnián",
+       "wordId": "b2-2-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "從這裡搭飛機搭到那裡差不多三個小時。",
+     "pinyin": "Cóng zhèlǐ dā fēijī dādào nàlǐ chābùduō sān ge xiǎoshí.",
+     "english": "It takes almost three hours to fly from here to there.",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "飛機",
+       "p": "fēijī",
+       "wordId": "b3-2-22"
+      },
+      {
+       "h": "搭到",
+       "p": "dādào"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "差不多",
+       "p": "chābùduō",
+       "wordId": "b1-10-16"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "對……有 + N: have (interest, experience...) in",
+    "zh": "S + 對……有 + N"
+   },
+   "pattern": "S + 對 + topic + (很) 有 + noun",
+   "explanation": [
+    "This pattern describes a person's attitude toward, or relation to, a thing or topic. **有 + an abstract noun** (幫助 \"help\", 興趣 \"interest\", 經驗 \"experience\", 好處 \"benefit\") works like a stative verb, so a degree adverb can go before it: 林老師對教華語很有經驗 \"Teacher Lin has a lot of experience teaching Mandarin\".",
+    "The degree word can also sit inside the noun phrase: 張家安對照相有很大的興趣 \"Zhang Jiaan is greatly interested in photography\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "運動對身體健康有幫助。",
+     "pinyin": "Yùndòng duì shēntǐ jiànkāng yǒu bāngzhù.",
+     "english": "Exercise is good for your health.",
+     "segs": [
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "身體",
+       "p": "shēntǐ",
+       "wordId": "b2-9-23"
+      },
+      {
+       "h": "健康",
+       "p": "jiànkāng",
+       "wordId": "b2-9-19"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "幫助",
+       "p": "bāngzhù",
+       "wordId": "b3-4-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "哥哥對電腦遊戲很有興趣。",
+     "pinyin": "Gēge duì diànnǎo yóuxì hěn yǒu xìngqù.",
+     "english": "My older brother is very interested in computer games.",
+     "segs": [
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "遊戲",
+       "p": "yóuxì",
+       "wordId": "b2-8-21"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "有工作經驗對未來找工作有幫助。",
+     "pinyin": "Yǒu gōngzuò jīngyàn duì wèilái zhǎo gōngzuò yǒu bāngzhù.",
+     "english": "Having work experience helps when looking for a job in the future.",
+     "segs": [
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "未來",
+       "p": "wèilái",
+       "wordId": "b3-4-23"
+      },
+      {
+       "h": "找",
+       "p": "zhǎo",
+       "wordId": "b2-10-5"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "幫助",
+       "p": "bāngzhù",
+       "wordId": "b3-4-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我對教書沒有經驗。",
+     "pinyin": "Wǒ duì jiāoshū méiyǒu jīngyàn.",
+     "english": "I have no experience teaching.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "教書",
+       "p": "jiāoshū",
+       "wordId": "b1-4-13"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why did Wang Mingwen come to the U.S.?",
+   "options": [
+    "To travel",
+    "To study",
+    "His company sent him to work at its U.S. branch",
+    "To visit Gloria"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-5"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How long does the company want him to stay?",
+   "options": [
+    "At least a year",
+    "Three months",
+    "Six months",
+    "Two weeks"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why was Wang Mingwen the one sent?",
+   "options": [
+    "He is the youngest",
+    "He speaks German",
+    "He asked to go",
+    "He understands the situation in the U.S. fairly well"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How is his work now?",
+   "options": [
+    "It is easier than the first month",
+    "It is still extremely busy",
+    "He has no work yet",
+    "He has changed companies"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-15"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Gloria suggest at the end?",
+   "options": [
+    "Having dinner tonight",
+    "Fixing a time to meet when he has free time",
+    "Visiting his company",
+    "Calling again next year"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-16"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/3-4-text.mp3",
+    "duration": 129.11,
+    "bytes": 516925
+   }
+  }
+ }
+}

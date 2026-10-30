@@ -1,0 +1,1721 @@
+{
+ "schema": 1,
+ "id": "1-8",
+ "book": 1,
+ "lesson": 8,
+ "title": {
+  "zh": "祝你生日快樂",
+  "pinyin": "Zhù Nǐ Shēngrì Kuàilè",
+  "en": "Happy Birthday to You!"
+ },
+ "estMinutes": 11,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Identify dates",
+    "Say birthdays and ages",
+    "Make a request"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "家文",
+      "pinyin": "Jiāwén",
+      "en": "Jiawen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "明文",
+      "pinyin": "Míngwén",
+      "en": "Mingwen"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "大哥，明天是幾月幾號？",
+     "pinyin": "Dàgē, míngtiān shì jǐ yuè jǐ hào?",
+     "english": "Big brother, what is the date tomorrow?",
+     "segs": [
+      {
+       "h": "大哥",
+       "p": "dàgē",
+       "wordId": "b1-8-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "幾號",
+       "p": "jǐhào",
+       "wordId": "b1-7-28"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.01
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "明天是八月十一號。噢！明天是你的生日。",
+     "pinyin": "Míngtiān shì bāyuè shíyī hào. Òu! míngtiān shì nǐ de shēngrì.",
+     "english": "Tomorrow is August 11. Oh! Tomorrow is your birthday.",
+     "segs": [
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "八月",
+       "p": "bāyuè"
+      },
+      {
+       "h": "十一",
+       "p": "shíyī"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "噢",
+       "p": "òu",
+       "wordId": "b1-8-8"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 4.66,
+      "end": 12.79
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "是啊！明天是我十七歲的生日。",
+     "pinyin": "Shì a! míngtiān shì wǒ shíqī suì de shēngrì.",
+     "english": "Yes! Tomorrow is my seventeenth birthday.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "十七",
+       "p": "shíqī"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 13.37,
+      "end": 18.11
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "家文，祝你生日快樂。你要什麼生日禮物？",
+     "pinyin": "Jiāwén, zhù nǐ shēngrì kuàilè. Nǐ yào shénme shēngrì lǐwù?",
+     "english": "Jiawen, happy birthday. What birthday present do you want?",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "jiāwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "祝",
+       "p": "zhù",
+       "wordId": "b1-8-1"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "快樂",
+       "p": "kuàilè",
+       "wordId": "b1-8-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-8-10"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.95,
+      "end": 27.09
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "我要一雙運動鞋，可以嗎？",
+     "pinyin": "Wǒ yào yì shuāng yùndòng xié, kěyǐ ma?",
+     "english": "I want a pair of sports shoes. Is that OK?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-8-10"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以嗎",
+       "p": "kěyǐma",
+       "wordId": "b1-8-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 28.26,
+      "end": 31.92
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "好，我們今天晚上去買。你還要什麼？",
+     "pinyin": "Hǎo, wǒmen jīntiān wǎnshàng qù mǎi. Nǐ hái yào shénme?",
+     "english": "OK. We will go and buy them this evening. What else do you want?",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b1-6-10"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-8-10"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 32.57,
+      "end": 39.47
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "你請我去吃大餐，好不好？",
+     "pinyin": "Nǐ qǐng wǒ qù chī dàcān, hǎo bù hǎo?",
+     "english": "Will you treat me to a big meal? OK?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "大餐",
+       "p": "dàcān",
+       "wordId": "b1-8-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 40.91,
+      "end": 44.52
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "好，沒問題。",
+     "pinyin": "Hǎo, méi wèntí.",
+     "english": "OK, no problem.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 45.58,
+      "end": 48.36
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "謝謝大哥。",
+     "pinyin": "Xièxie dàgē.",
+     "english": "Thank you, big brother.",
+     "segs": [
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "大哥",
+       "p": "dàgē",
+       "wordId": "b1-8-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 49.07,
+      "end": 50.63
+     }
+    }
+   ],
+   "setting": "Jiawen and his older brother Mingwen talk about Jiawen's birthday."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Months and days",
+    "zh": "月 / 號"
+   },
+   "pattern": "number + 月 + number + 號 (日)",
+   "explanation": [
+    "Months are the number plus **月**: 一月 (January), 二月 (February) ... 十二月 (December).",
+    "Days are the number plus **號**: 十號 is the 10th. **日** means the same but is more formal and mostly written."
+   ],
+   "examples": [
+    {
+     "hanzi": "十一月",
+     "pinyin": "shíyīyuè",
+     "english": "November",
+     "segs": [
+      {
+       "h": "十一月",
+       "p": "shíyīyuè"
+      }
+     ]
+    },
+    {
+     "hanzi": "十二月",
+     "pinyin": "shí’èryuè",
+     "english": "December",
+     "segs": [
+      {
+       "h": "十二月",
+       "p": "shí’èryuè"
+      }
+     ]
+    },
+    {
+     "hanzi": "一月十號",
+     "pinyin": "yīyuè shí hào",
+     "english": "January 10",
+     "segs": [
+      {
+       "h": "一月",
+       "p": "yīyuè"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      }
+     ]
+    },
+    {
+     "hanzi": "二月九號",
+     "pinyin": "èryuè jiǔ hào",
+     "english": "February 9",
+     "segs": [
+      {
+       "h": "二月",
+       "p": "èryuè"
+      },
+      {
+       "h": "九",
+       "p": "jiǔ",
+       "wordId": "b1-7-25"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      }
+     ]
+    },
+    {
+     "hanzi": "八月十七號",
+     "pinyin": "bāyuè shíqī hào",
+     "english": "August 17",
+     "segs": [
+      {
+       "h": "八月",
+       "p": "bāyuè"
+      },
+      {
+       "h": "十七",
+       "p": "shíqī"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      }
+     ]
+    },
+    {
+     "hanzi": "十一月二十號",
+     "pinyin": "shíyīyuè èrshí hào",
+     "english": "November 20",
+     "segs": [
+      {
+       "h": "十一月",
+       "p": "shíyīyuè"
+      },
+      {
+       "h": "二十",
+       "p": "èrshí"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "Asking the date and age with 幾",
+    "zh": "幾月幾號 / 幾歲"
+   },
+   "pattern": "今天是幾月幾號？  今天是 + month + 月 + day + 號。  S + 今年 + 幾歲？",
+   "explanation": [
+    "**幾** means \"how many\" or \"which number\". To answer, replace 幾 with the number: 今天是幾月幾號？ 今天是二月七號。",
+    "For age use **幾歲** and answer with the number plus **歲**: 她今年十八歲 \"She is eighteen this year\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "今天是幾月幾號？",
+     "pinyin": "Jīntiān shì jǐ yuè jǐ hào?",
+     "english": "What is the date today?",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "幾號",
+       "p": "jǐhào",
+       "wordId": "b1-7-28"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天是三月六號。",
+     "pinyin": "Jīntiān shì sānyuè liù hào.",
+     "english": "Today is March 6.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "三月",
+       "p": "sānyuè"
+      },
+      {
+       "h": "六",
+       "p": "liù",
+       "wordId": "b1-7-22"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文的生日是幾月幾號？",
+     "pinyin": "Míngwén de shēngrì shì jǐ yuè jǐ hào?",
+     "english": "What is the date of Mingwen's birthday?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "幾號",
+       "p": "jǐhào",
+       "wordId": "b1-7-28"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文的生日是八月十一號。",
+     "pinyin": "Míngwén de shēngrì shì bāyuè shíyī hào.",
+     "english": "Mingwen's birthday is August 11.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "八月",
+       "p": "bāyuè"
+      },
+      {
+       "h": "十一",
+       "p": "shíyī"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李先生的生日是幾月幾號？",
+     "pinyin": "Lǐ xiānshēng de shēngrì shì jǐ yuè jǐ hào?",
+     "english": "What is the date of Mr. Li's birthday?",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "幾號",
+       "p": "jǐhào",
+       "wordId": "b1-7-28"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "十月十號。",
+     "pinyin": "Shíyuè shí hào.",
+     "english": "October 10.",
+     "segs": [
+      {
+       "h": "十月",
+       "p": "shíyuè"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "美美的生日是九月幾號？",
+     "pinyin": "Měiměi de shēngrì shì jiǔyuè jǐ hào?",
+     "english": "What day in September is Meimei's birthday?",
+     "segs": [
+      {
+       "h": "美美",
+       "p": "měiměi"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "九月",
+       "p": "jiǔyuè"
+      },
+      {
+       "h": "幾號",
+       "p": "jǐhào",
+       "wordId": "b1-7-28"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "九月二十六號。",
+     "pinyin": "Jiǔyuè èrshíliù hào.",
+     "english": "September 26.",
+     "segs": [
+      {
+       "h": "九月",
+       "p": "jiǔyuè"
+      },
+      {
+       "h": "二十六",
+       "p": "èrshíliù"
+      },
+      {
+       "h": "號",
+       "p": "hào",
+       "wordId": "b1-8-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "小美今年幾歲？",
+     "pinyin": "Xiǎoměi jīnnián jǐ suì?",
+     "english": "How old is Xiaomei this year?",
+     "segs": [
+      {
+       "h": "小美",
+       "p": "xiǎoměi"
+      },
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "小美今年十八歲。",
+     "pinyin": "Xiǎoměi jīnnián shíbā suì.",
+     "english": "Xiaomei is eighteen this year.",
+     "segs": [
+      {
+       "h": "小美",
+       "p": "xiǎoměi"
+      },
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "十八",
+       "p": "shíbā"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我二十歲。你呢？",
+     "pinyin": "Wǒ èrshí suì. Nǐ ne?",
+     "english": "I am twenty. And you?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "二十",
+       "p": "èrshí"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "二十三歲。",
+     "pinyin": "Èrshísān suì.",
+     "english": "Twenty-three.",
+     "segs": [
+      {
+       "h": "二十三",
+       "p": "èrshísān"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天是我的生日。",
+     "pinyin": "Jīntiān shì wǒ de shēngrì.",
+     "english": "Today is my birthday.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "祝你生日快樂！你今年幾歲？",
+     "pinyin": "Zhù nǐ shēngrì kuàilè! Nǐ jīnnián jǐ suì?",
+     "english": "Happy birthday! How old are you this year?",
+     "segs": [
+      {
+       "h": "祝",
+       "p": "zhù",
+       "wordId": "b1-8-1"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "快樂",
+       "p": "kuàilè",
+       "wordId": "b1-8-3"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天是我妹妹的生日。",
+     "pinyin": "Jīntiān shì wǒ mèimei de shēngrì.",
+     "english": "Today is my younger sister's birthday.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她幾歲？你送她什麼生日禮物？",
+     "pinyin": "Tā jǐ suì? Nǐ sòng tā shénme shēngrì lǐwù?",
+     "english": "How old is she? What birthday present will you give her?",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Tag questions: 好不好？ 可以嗎？",
+    "zh": "好不好 / 可以嗎"
+   },
+   "pattern": "statement, + 好不好 / 好嗎 / 可以嗎 / 可以不可以？",
+   "explanation": [
+    "A tag question is a short question added after a statement. Use it to make a suggestion, to ask permission or to check that the other person agrees.",
+    "Answers: 好 \"OK\", 可以 \"you may\", 沒問題 \"no problem\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "我請你去吃大餐，好不好？",
+     "pinyin": "Wǒ qǐng nǐ qù chī dàcān, hǎo bù hǎo?",
+     "english": "I will treat you to a big meal, okay?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "大餐",
+       "p": "dàcān",
+       "wordId": "b1-8-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "好。謝謝！",
+     "pinyin": "Hǎo. Xièxie!",
+     "english": "OK. Thank you!",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們去打網球，好不好？",
+     "pinyin": "Wǒmen qù dǎ wǎngqiú, hǎo bù hǎo?",
+     "english": "Let's go and play tennis, okay?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "好。我們什麼時候去？",
+     "pinyin": "Hǎo. Wǒmen shénme shíhòu qù?",
+     "english": "OK. When shall we go?",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "媽媽，我想去公園玩，可以嗎？",
+     "pinyin": "Māma, wǒ xiǎng qù gōngyuán wán, kěyǐ ma?",
+     "english": "Mom, I want to go and play in the park. May I?",
+     "segs": [
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以嗎",
+       "p": "kěyǐma",
+       "wordId": "b1-8-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "可以，你現在去嗎？",
+     "pinyin": "Kěyǐ, nǐ xiànzài qù ma?",
+     "english": "Yes. Are you going now?",
+     "segs": [
+      {
+       "h": "可以",
+       "p": "kěyǐ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "請你下午給我打電話，好不好？",
+     "pinyin": "Qǐng nǐ xiàwǔ gěi wǒ dǎ diànhuà, hǎo bù hǎo?",
+     "english": "Please call me this afternoon, okay?",
+     "segs": [
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b1-7-11"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "打電話",
+       "p": "dǎdiànhuà",
+       "wordId": "b1-7-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "好。沒問題。",
+     "pinyin": "Hǎo. Méi wèntí.",
+     "english": "OK. No problem.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "When is Jiawen's birthday?",
+   "options": [
+    "August 7",
+    "August 11",
+    "November 8",
+    "October 10"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How old will Jiawen be?",
+   "options": [
+    "Seventeen",
+    "Eighteen",
+    "Sixteen",
+    "Twenty"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What present does Jiawen want?",
+   "options": [
+    "A mobile phone",
+    "A computer",
+    "A pair of sports shoes",
+    "A book"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-5"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "When will they go to buy it?",
+   "options": [
+    "Tomorrow morning",
+    "This evening",
+    "On the weekend",
+    "Next week"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What else does Jiawen ask for?",
+   "options": [
+    "To be treated to a big meal",
+    "A trip to Taiwan",
+    "A birthday party",
+    "A new computer"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-7"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-8-text.mp3",
+    "duration": 50.95,
+    "bytes": 204236
+   }
+  }
+ }
+}

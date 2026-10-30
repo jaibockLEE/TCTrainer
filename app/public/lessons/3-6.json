@@ -1,0 +1,2925 @@
+{
+ "schema": 1,
+ "id": "3-6",
+ "book": 3,
+ "lesson": 6,
+ "title": {
+  "zh": "同事對我很好",
+  "pinyin": "Tóngshì Duì Wǒ Hěn Hǎo",
+  "en": "My Colleagues Are Very Good to Me"
+ },
+ "estMinutes": 14,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe your work situation.",
+    "Describe the personality of another person.",
+    "Describe how you get along with colleagues.",
+    "Express solicitude for others."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "王家文",
+      "pinyin": "Wáng Jiāwén",
+      "en": "Wang Jiawen"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "喂，家文，是我。爸媽都好嗎？",
+     "pinyin": "Wéi, Jiāwén, shì wǒ. Bà mā dōu hǎo ma?",
+     "english": "Hello, Jiawen, it's me. Are Mom and Dad well?",
+     "segs": [
+      {
+       "h": "喂",
+       "p": "wéi",
+       "wordId": "b1-7-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "爸",
+       "p": "bà"
+      },
+      {
+       "h": "媽",
+       "p": "mā"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 6.1
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我們一切都好。你呢？工作怎麼樣？",
+     "pinyin": "Wǒmen yíqiè dōu hǎo. Nǐ ne? Gōngzuò zěnmeyàng?",
+     "english": "Everything is fine with us. And you? How is work?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "一切",
+       "p": "yíqiè",
+       "wordId": "b3-6-1"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 7.23,
+      "end": 13.17
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "我剛來的時候很忙，工作常常沒做完。不過，現在已經適應了。",
+     "pinyin": "Wǒ gāng lái de shíhòu hěn máng, gōngzuò chángcháng méi zuòwán. Búguò, xiànzài yǐjīng shìyìng le.",
+     "english": "When I first arrived I was very busy, and often couldn't finish my work. But now I've adjusted.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "剛",
+       "p": "gāng",
+       "wordId": "b3-4-25"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "沒做完",
+       "p": "méizuòwán",
+       "wordId": "b3-6-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "不過",
+       "p": "búguò",
+       "wordId": "b3-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "適應",
+       "p": "shìyìng",
+       "wordId": "b3-6-4"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 14.09,
+      "end": 23.16
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "哇！你的壓力一定很大。",
+     "pinyin": "Wa! Nǐ de yālì yídìng hěn dà.",
+     "english": "Wow! You must be under a lot of pressure.",
+     "segs": [
+      {
+       "h": "哇",
+       "p": "wa",
+       "wordId": "b3-4-4"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "壓力",
+       "p": "yālì",
+       "wordId": "b3-6-5"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 24.24,
+      "end": 28.27
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "還好同事們都很熱心，願意幫我忙。",
+     "pinyin": "Háihǎo tóngshìmen dōu hěn rèxīn, yuànyì bāng wǒ máng.",
+     "english": "Luckily my colleagues are all very warm-hearted and willing to help me.",
+     "segs": [
+      {
+       "h": "還好",
+       "p": "háihǎo",
+       "wordId": "b3-6-6"
+      },
+      {
+       "h": "同事們",
+       "p": "tóngshìmen"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "熱心",
+       "p": "rèxīn",
+       "wordId": "b3-6-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "願意",
+       "p": "yuànyì",
+       "wordId": "b3-6-8"
+      },
+      {
+       "h": "幫",
+       "p": "bāng"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 29.35,
+      "end": 34.74
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "聽起來你的同事對你很好啊！",
+     "pinyin": "Tīng qǐlái nǐ de tóngshì duì nǐ hěn hǎo a!",
+     "english": "It sounds like your colleagues are very good to you!",
+     "segs": [
+      {
+       "h": "聽起來",
+       "p": "tīngqǐlái",
+       "wordId": "b3-2-27"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 35.64,
+      "end": 40.13
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "是啊！如果我有聽不懂或看不懂的資料，也都是同事幫忙一起解決的。",
+     "pinyin": "Shì a! Rúguǒ wǒ yǒu tīng bù dǒng huò kàn bù dǒng de zīliào, yě dōu shì tóngshì bāngmáng yìqǐ jiějué de.",
+     "english": "They are! If there are documents I can't understand when listening or reading, my colleagues help me work them out together.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "聽不懂",
+       "p": "tīngbùdǒng",
+       "wordId": "b3-6-29"
+      },
+      {
+       "h": "或",
+       "p": "huò"
+      },
+      {
+       "h": "看不懂",
+       "p": "kànbùdǒng",
+       "wordId": "b3-6-30"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "幫忙",
+       "p": "bāngmáng",
+       "wordId": "b3-3-14"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "解決",
+       "p": "jiějué",
+       "wordId": "b3-6-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 41.12,
+      "end": 51.67
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "你的部門有多少同事？",
+     "pinyin": "Nǐ de bùmén yǒu duōshǎo tóngshì?",
+     "english": "How many colleagues are in your department?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "部門",
+       "p": "bùmén",
+       "wordId": "b3-6-12"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "多少",
+       "p": "duōshǎo",
+       "wordId": "b1-10-15"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 52.76,
+      "end": 55.95
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "有二十幾位同事，大家都很年輕。雖然個性不同，有的人活潑，有的人親切，但是都很好相處。",
+     "pinyin": "Yǒu èrshíjǐ wèi tóngshì. Dàjiā dōu hěn niánqīng. Suīrán gèxìng bùtóng, yǒude rén huópō, yǒude rén qīnqiè, dànshì dōu hěn hǎo xiāngchǔ.",
+     "english": "There are twenty-some colleagues, and everyone is young. Their personalities differ—some are lively, some are friendly—but they are all easy to get along with.",
+     "segs": [
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "二十幾",
+       "p": "èrshíjǐ"
+      },
+      {
+       "h": "位",
+       "p": "wèi",
+       "wordId": "b1-7-2"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "大家",
+       "p": "Dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "年輕",
+       "p": "niánqīng",
+       "wordId": "b3-6-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "個性",
+       "p": "gèxìng",
+       "wordId": "b3-6-14"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "活潑",
+       "p": "huópō",
+       "wordId": "b3-6-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "親切",
+       "p": "qīnqiè",
+       "wordId": "b3-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "相處",
+       "p": "xiāngchǔ",
+       "wordId": "b3-6-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 57.13,
+      "end": 72.15
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "你對現在的工作很滿意，是吧？",
+     "pinyin": "Nǐ duì xiànzài de gōngzuò hěn mǎnyì, shì ba?",
+     "english": "You are very satisfied with your current job, aren't you?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "滿意",
+       "p": "mǎnyì",
+       "wordId": "b3-6-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 73.43,
+      "end": 77.65
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "因為這裡的工作環境很好，同事們都很認真，也會互相幫忙，所以在這裡工作很開心。",
+     "pinyin": "Yīnwèi zhèlǐ de gōngzuò huánjìng hěn hǎo, tóngshìmen dōu hěn rènzhēn, yě huì hùxiāng bāngmáng, suǒyǐ zài zhèlǐ gōngzuò hěn kāixīn.",
+     "english": "The working environment here is very good, my colleagues are all hardworking and help each other, so I am happy working here.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "同事們",
+       "p": "tóngshìmen"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "認真",
+       "p": "rènzhēn",
+       "wordId": "b3-6-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "互相",
+       "p": "hùxiāng",
+       "wordId": "b3-6-21"
+      },
+      {
+       "h": "幫忙",
+       "p": "bāngmáng",
+       "wordId": "b3-3-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "開心",
+       "p": "kāixīn",
+       "wordId": "b3-3-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 78.94,
+      "end": 91.65
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "我覺得你決定到美國工作是對的。",
+     "pinyin": "Wǒ juéde nǐ juédìng dào Měiguó gōngzuò shì duì de.",
+     "english": "I think you were right to decide to work in the U.S.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 92.69,
+      "end": 97.71
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "我來這裡以後，得到很多經驗，相信對我的未來一定有好處。",
+     "pinyin": "Wǒ lái zhèlǐ yǐhòu, dédào hěn duō jīngyàn, xiāngxìn duì wǒ de wèilái yídìng yǒu hǎochù.",
+     "english": "Since I came here I've gained a lot of experience, and I'm sure it will be good for my future.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "得到",
+       "p": "dédào",
+       "wordId": "b3-6-22"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "相信",
+       "p": "xiāngxìn",
+       "wordId": "b3-6-23"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "未來",
+       "p": "wèilái",
+       "wordId": "b3-4-23"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "好處",
+       "p": "hǎochù",
+       "wordId": "b3-6-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 99.24,
+      "end": 108.26
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "爸媽要我告訴你，好好地照顧自己。",
+     "pinyin": "Bà mā yào wǒ gàosù nǐ, hǎohǎo de zhàogù zìjǐ.",
+     "english": "Mom and Dad asked me to tell you to take good care of yourself.",
+     "segs": [
+      {
+       "h": "爸",
+       "p": "bà"
+      },
+      {
+       "h": "媽",
+       "p": "mā"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "告訴",
+       "p": "gàosù",
+       "wordId": "b3-6-25"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "照顧",
+       "p": "zhàogù",
+       "wordId": "b3-6-26"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 109.98,
+      "end": 115.37
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "請爸媽放心，我會照顧自己的。",
+     "pinyin": "Qǐng bà mā fàngxīn, wǒ huì zhàogù zìjǐ de.",
+     "english": "Please tell Mom and Dad not to worry; I will take care of myself.",
+     "segs": [
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "爸",
+       "p": "bà"
+      },
+      {
+       "h": "媽",
+       "p": "mā"
+      },
+      {
+       "h": "放心",
+       "p": "fàngxīn",
+       "wordId": "b3-6-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "照顧",
+       "p": "zhàogù",
+       "wordId": "b3-6-26"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 116.75,
+      "end": 121.35
+     }
+    }
+   ],
+   "setting": "Wang Mingwen phones Wang Jiawen to talk about his new job abroad."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Complement 完: finish doing",
+    "zh": "完"
+   },
+   "pattern": "V + 完 (+ 了);  沒 + V + 完",
+   "explanation": [
+    "**完** after an action verb means the action is finished. Add **了** to state that it is done: 吃完了.",
+    "To say it has not been finished (yet), put **沒** before the verb: 沒看完 \"have not finished reading\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "他吃完了三明治，又點了一塊蛋糕。",
+     "pinyin": "Tā chīwán le sānmíngzhì, yòu diǎnle yí kuài dàngāo.",
+     "english": "He finished his sandwich and then ordered a piece of cake.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "吃完",
+       "p": "chīwán"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "三明治",
+       "p": "sānmíngzhì",
+       "wordId": "b2-4-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-9-16"
+      },
+      {
+       "h": "點了",
+       "p": "diǎnle"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "蛋糕",
+       "p": "dàngāo",
+       "wordId": "b2-4-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你什麼時候去上班？",
+     "pinyin": "Nǐ shénme shíhòu qù shàngbān?",
+     "english": "When are you going to work?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我喝完了咖啡就出門。",
+     "pinyin": "Wǒ hēwán le kāfēi jiù chūmén.",
+     "english": "I'll head out as soon as I finish my coffee.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喝完",
+       "p": "hēwán"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "出門",
+       "p": "chūmén",
+       "wordId": "b2-2-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我工作很忙，所以還沒看完那本書。",
+     "pinyin": "Wǒ gōngzuò hěn máng, suǒyǐ hái méi kànwán nà běn shū.",
+     "english": "I'm busy with work, so I haven't finished reading that book yet.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "看完",
+       "p": "kànwán"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "本",
+       "p": "běn",
+       "wordId": "b3-6-33"
+      },
+      {
+       "h": "書",
+       "p": "shū"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你們的南瓜派賣完了嗎？",
+     "pinyin": "Nǐmen de nánguāpài màiwán le ma?",
+     "english": "Have you sold out of your pumpkin pie?",
+     "segs": [
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "南瓜派",
+       "p": "nánguāpài",
+       "wordId": "b3-3-23"
+      },
+      {
+       "h": "賣完",
+       "p": "màiwán"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "沒賣完，還有一個。",
+     "pinyin": "Méi màiwán, hái yǒu yí ge.",
+     "english": "Not sold out; there is still one left.",
+     "segs": [
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "賣完",
+       "p": "màiwán"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "Complement 懂: understand",
+    "zh": "懂"
+   },
+   "pattern": "聽 / 看 + 懂 (+ 了);  沒 + 聽 / 看 + 懂",
+   "explanation": [
+    "**懂** after 聽 \"listen\" or 看 \"read\" says that you understood what you heard or read: 聽懂, 看懂.",
+    "Add **了** to say that you did understand (聽懂了); put **沒** before the verb to say you did not (沒聽懂)."
+   ],
+   "examples": [
+    {
+     "hanzi": "那位同學唱的日文歌，我沒聽懂。",
+     "pinyin": "Nà wèi tóngxué chàng de Rìwén gē, wǒ méi tīngdǒng.",
+     "english": "I didn't understand the Japanese song that classmate sang.",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "位",
+       "p": "wèi",
+       "wordId": "b1-7-2"
+      },
+      {
+       "h": "同學",
+       "p": "tóngxué",
+       "wordId": "b3-1-1"
+      },
+      {
+       "h": "唱",
+       "p": "chàng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "日文",
+       "p": "Rìwén"
+      },
+      {
+       "h": "歌",
+       "p": "gē"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "聽懂",
+       "p": "tīngdǒng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "老師今天教的華語，你都聽懂了嗎？",
+     "pinyin": "Lǎoshī jīntiān jiāo de Huáyǔ, nǐ dōu tīngdǒng le ma?",
+     "english": "Did you understand everything the teacher taught today?",
+     "segs": [
+      {
+       "h": "老師",
+       "p": "Lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "教",
+       "p": "jiāo",
+       "wordId": "b1-4-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "聽懂",
+       "p": "tīngdǒng"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "有的聽懂了，有的沒聽懂。",
+     "pinyin": "Yǒude tīngdǒng le, yǒude méi tīngdǒng.",
+     "english": "I understood some of it, and some I did not.",
+     "segs": [
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "聽懂",
+       "p": "tīngdǒng"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "聽懂",
+       "p": "tīngdǒng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "那本介紹茶的書，你看懂了嗎？",
+     "pinyin": "Nà běn jièshào chá de shū, nǐ kàndǒng le ma?",
+     "english": "Did you understand that book about tea?",
+     "segs": [
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "本",
+       "p": "běn",
+       "wordId": "b3-6-33"
+      },
+      {
+       "h": "介紹",
+       "p": "jièshào",
+       "wordId": "b2-7-9"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "書",
+       "p": "shū"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "看懂",
+       "p": "kàndǒng"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我看懂了。",
+     "pinyin": "Wǒ kàndǒng le.",
+     "english": "I understood it.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "看懂",
+       "p": "kàndǒng"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Potential: can / cannot achieve the result",
+    "zh": "V 得 / 不 + complement"
+   },
+   "pattern": "V + 得 / 不 + complement (完, 懂, 到, 好...)",
+   "explanation": [
+    "Inserting **得** or **不** between a verb and its result complement says whether that result is possible: 聽得懂 \"can understand (by listening)\", 聽不懂 \"cannot understand\".",
+    "A yes/no question can be asked with 嗎 or in the A-not-A form: 你做得完嗎？ / 你看得懂看不懂？"
+   ],
+   "examples": [
+    {
+     "hanzi": "他看不懂「東方美人茶」這幾個字。",
+     "pinyin": "Tā kàn bù dǒng “dōngfāng měirénchá” zhè jǐ ge zì.",
+     "english": "He cannot make sense of the characters 「東方美人茶」.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "看不懂",
+       "p": "kànbùdǒng",
+       "wordId": "b3-6-30"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "東方美人茶",
+       "p": "dōngfāngměirénchá",
+       "wordId": "b3-5-23"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "字",
+       "p": "zì",
+       "wordId": "b1-10-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這碗湯太多了，我喝不完。",
+     "pinyin": "Zhè wǎn tāng tài duō le, wǒ hē bù wán.",
+     "english": "This bowl of soup is too much; I can't finish it.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "碗",
+       "p": "wǎn",
+       "wordId": "b2-3-12"
+      },
+      {
+       "h": "湯",
+       "p": "tāng",
+       "wordId": "b2-3-16"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "完",
+       "p": "wán",
+       "wordId": "b3-6-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "快要下班了，你做得完這些工作嗎？",
+     "pinyin": "Kuài yào xiàbān le, nǐ zuò de wán zhèxiē gōngzuò ma?",
+     "english": "It's almost time to get off work. Can you finish this work?",
+     "segs": [
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "下班",
+       "p": "xiàbān",
+       "wordId": "b2-8-16"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "完",
+       "p": "wán",
+       "wordId": "b3-6-2"
+      },
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "還有半個小時，我做得完。",
+     "pinyin": "Hái yǒu bàn ge xiǎoshí, wǒ zuò de wán.",
+     "english": "There is still half an hour. I can finish it.",
+     "segs": [
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "半",
+       "p": "bàn",
+       "wordId": "b1-9-12"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "完",
+       "p": "wán",
+       "wordId": "b3-6-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你聽得懂那個法國人說的話嗎？",
+     "pinyin": "Nǐ tīng de dǒng nà ge Fǎguó rén shuō de huà ma?",
+     "english": "Can you understand what that French person is saying?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "懂",
+       "p": "dǒng",
+       "wordId": "b3-6-9"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "法國",
+       "p": "Fǎguó",
+       "wordId": "b1-3-22"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "太難了，我聽不懂。",
+     "pinyin": "Tài nán le, wǒ tīng bù dǒng.",
+     "english": "It's too hard; I can't understand.",
+     "segs": [
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "聽不懂",
+       "p": "tīngbùdǒng",
+       "wordId": "b3-6-29"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "有的……，有的……: some ..., others ...",
+    "zh": "有的……，有的……"
+   },
+   "pattern": "(noun) 有的 + A，有的 + B",
+   "explanation": [
+    "**有的……，有的……** splits a group into parts and describes each one: \"some ..., others ...\". The parts may add up to the whole, but not necessarily.",
+    "The noun that follows 有的 is often people, times or places: 有的人, 有的時候, 有的地方."
+   ],
+   "examples": [
+    {
+     "hanzi": "海邊人很多，有的人在晒太陽，有的人在游泳。",
+     "pinyin": "Hǎibiān rén hěn duō, yǒude rén zài shài tàiyáng, yǒude rén zài yóuyǒng.",
+     "english": "There are lots of people at the seaside; some are sunbathing and some are swimming.",
+     "segs": [
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "晒",
+       "p": "shài",
+       "wordId": "b3-2-13"
+      },
+      {
+       "h": "太陽",
+       "p": "tàiyáng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "游泳",
+       "p": "yóuyǒng",
+       "wordId": "b2-6-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "昨天下雨了，有的地方雨很大，有的地方雨很小。",
+     "pinyin": "Zuótiān xià yǔ le, yǒude dìfāng yǔ hěn dà, yǒude dìfāng yǔ hěn xiǎo.",
+     "english": "It rained yesterday: in some places the rain was heavy, in others it was light.",
+     "segs": [
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "雨",
+       "p": "yǔ"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "雨",
+       "p": "yǔ"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "小",
+       "p": "xiǎo",
+       "wordId": "b2-4-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不同的茶，味道也不同，有的茶很濃，有的茶比較淡。",
+     "pinyin": "Bùtóng de chá, wèidào yě bùtóng, yǒude chá hěn nóng, yǒude chá bǐjiào dàn.",
+     "english": "Different teas taste different too; some teas are strong and some are rather light.",
+     "segs": [
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "濃",
+       "p": "nóng",
+       "wordId": "b3-5-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "淡",
+       "p": "dàn",
+       "wordId": "b3-5-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳早飯都吃麵包嗎？",
+     "pinyin": "Nǐ zǎofàn dōu chī miànbāo ma?",
+     "english": "Do you always eat bread for breakfast?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "早飯",
+       "p": "zǎofàn",
+       "wordId": "b2-8-8"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "麵包",
+       "p": "miànbāo",
+       "wordId": "b3-3-21"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "有的時候吃麵包，有的時候吃沙拉。",
+     "pinyin": "Yǒude shíhòu chī miànbāo, yǒude shíhòu chī shālā.",
+     "english": "Sometimes I eat bread, and sometimes I eat salad.",
+     "segs": [
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "麵包",
+       "p": "miànbāo",
+       "wordId": "b3-3-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有的",
+       "p": "yǒude",
+       "wordId": "b3-6-31"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "沙拉",
+       "p": "shālā",
+       "wordId": "b3-3-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "title": {
+    "en": "Doubled Vs + 地: doing it thoroughly",
+    "zh": "VsVs地 + V"
+   },
+   "pattern": "Vs + Vs + 地 + V",
+   "explanation": [
+    "A doubled stative verb plus **地** becomes an adverb that describes how an action is done, with extra emphasis: 好好地 \"properly, well\", 慢慢地 \"slowly\".",
+    "The most common ones are 好好地 and 慢慢地."
+   ],
+   "examples": [
+    {
+     "hanzi": "哥哥最近工作壓力很大，他得好好地休息。",
+     "pinyin": "Gēge zuìjìn gōngzuò yālì hěn dà, tā děi hǎohǎo de xiūxí.",
+     "english": "My older brother has been under a lot of work pressure lately; he needs to get a good rest.",
+     "segs": [
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "壓力",
+       "p": "yālì",
+       "wordId": "b3-6-5"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們明天見面以後，好好地聊聊吧。",
+     "pinyin": "Wǒmen míngtiān jiànmiàn yǐhòu, hǎohǎo de liáoliáo ba.",
+     "english": "After we meet tomorrow, let's have a good chat.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "見面",
+       "p": "jiànmiàn",
+       "wordId": "b3-4-27"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "聊聊",
+       "p": "liáoliáo"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞下個星期請同事吃飯，這個週末得好好地準備一下。",
+     "pinyin": "Gāo Lìyǎ xià ge xīngqí qǐng tóngshì chī fàn, zhè ge zhōumò děi hǎohǎo de zhǔnbèi yíxià.",
+     "english": "Gloria is inviting colleagues to dinner next week, so she has to prepare properly this weekend.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "下個星期",
+       "p": "xiàgexīngqí",
+       "wordId": "b2-2-26"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "吃飯",
+       "p": "chīfàn",
+       "wordId": "b1-9-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "得",
+       "p": "děi",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "準備",
+       "p": "zhǔnbèi",
+       "wordId": "b2-8-22"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "下雨了，我們應該慢慢地走。",
+     "pinyin": "Xià yǔ le, wǒmen yīnggāi mànmàn de zǒu.",
+     "english": "It's raining; we should walk slowly.",
+     "segs": [
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "應該",
+       "p": "yīnggāi",
+       "wordId": "b2-9-24"
+      },
+      {
+       "h": "慢慢",
+       "p": "mànmàn"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What was Wang Mingwen's work like when he first arrived?",
+   "options": [
+    "Very easy",
+    "Very busy; he often could not finish his work",
+    "He had no work",
+    "He worked only at night"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Who helps him when he can't understand a document?",
+   "options": [
+    "His boss",
+    "A translator",
+    "His colleagues",
+    "His family"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How many colleagues are in his department?",
+   "options": [
+    "Twenty-some",
+    "About five",
+    "More than a hundred",
+    "Exactly ten"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is he happy working there?",
+   "options": [
+    "The pay is very high",
+    "The hours are short",
+    "The office is close to home",
+    "The environment is good and colleagues are hardworking and help each other"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do the parents ask Jiawen to tell Mingwen?",
+   "options": [
+    "To come home soon",
+    "To take good care of himself",
+    "To call every day",
+    "To send money"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-14"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/3-6-text.mp3",
+    "duration": 121.67,
+    "bytes": 487165
+   }
+  }
+ }
+}

@@ -1,0 +1,2528 @@
+{
+ "schema": 1,
+ "id": "3-5",
+ "book": 3,
+ "lesson": 5,
+ "title": {
+  "zh": "烏龍茶很香",
+  "pinyin": "Wūlóngchá Hěn Xiāng",
+  "en": "Oolong Tea Is Very Aromatic"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Learn about Chinese tea-drinking customs.",
+    "Enumerate basic facts about tea.",
+    "Describe the taste of tea."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（王明文約高莉亞見面）",
+     "pinyin": "(Wáng Míngwén yuē Gāo Lìyǎ jiànmiàn)",
+     "english": "(Wang Mingwen invites Gloria to meet up.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.03
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "高莉亞，妳最近忙嗎？想約妳見面聊聊天。",
+     "pinyin": "Gāo Lìyǎ, nǐ zuìjìn máng ma? Xiǎng yuē nǐ jiànmiàn liáoliáotiān.",
+     "english": "Gloria, have you been busy lately? I'd like to meet up and chat.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "約",
+       "p": "yuē",
+       "wordId": "b3-4-26"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "見面",
+       "p": "jiànmiàn",
+       "wordId": "b3-4-27"
+      },
+      {
+       "h": "聊聊天",
+       "p": "liáoliáotiān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 5.03,
+      "end": 11.93
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "最近沒有以前那麼忙了。後天是週末，我跟何希都沒事。",
+     "pinyin": "Zuìjìn méiyǒu yǐqián nàme máng le. Hòutiān shì zhōumò, wǒ gēn Héxī dōu méi shì.",
+     "english": "I'm not as busy as I used to be. The day after tomorrow is the weekend, and neither Hexi nor I have anything on.",
+     "segs": [
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "以前",
+       "p": "yǐqián",
+       "wordId": "b3-1-13"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "後天",
+       "p": "hòutiān",
+       "wordId": "b3-5-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "週末",
+       "p": "zhōumò",
+       "wordId": "b1-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 12.6,
+      "end": 22.65
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "很高興你們可以一起來，就來我家喝茶吧！",
+     "pinyin": "Hěn gāoxìng nǐmen kěyǐ yìqǐ lái, jiù lái wǒ jiā hē chá ba!",
+     "english": "I'm glad you can both come. Come to my place for tea!",
+     "segs": [
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "喝茶",
+       "p": "hēchá",
+       "wordId": "b3-5-24"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 24.12,
+      "end": 30.6
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "N",
+     "hanzi": "（王明文家，有人敲門）",
+     "pinyin": "(Wáng Míngwén jiā, yǒu rén qiāomén)",
+     "english": "(At Wang Mingwen's home; someone knocks on the door.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 31.76,
+      "end": 36.08
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "高莉亞，何希，歡迎歡迎，請進。",
+     "pinyin": "Gāo Lìyǎ, Héxī, huānyíng huānyíng, qǐng jìn.",
+     "english": "Gloria, Hexi, welcome, welcome. Please come in.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請進",
+       "p": "qǐngjìn",
+       "wordId": "b2-7-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 36.9,
+      "end": 42.43
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "明文，你在喝什麼茶？聞起來很香。",
+     "pinyin": "Míngwén, nǐ zài hē shénme chá? Wén qǐlái hěn xiāng.",
+     "english": "Mingwen, what tea are you drinking? It smells wonderful.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "míngwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "聞",
+       "p": "wén",
+       "wordId": "b3-5-4"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "香",
+       "p": "xiāng",
+       "wordId": "b3-5-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 43.52,
+      "end": 50.37
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "我喝的是烏龍茶。妳要不要喝喝看？",
+     "pinyin": "Wǒ hē de shì wūlóngchá. Nǐ yào bú yào hēhēkàn?",
+     "english": "I'm drinking oolong tea. Would you like to try some?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "烏龍茶",
+       "p": "wūlóngchá",
+       "wordId": "b3-5-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "喝喝看",
+       "p": "hēhēkàn"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 51.43,
+      "end": 57.23
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "好啊！我還沒喝過臺灣茶，麻煩你給我一杯。",
+     "pinyin": "Hǎo a! Wǒ hái méi hēguò Táiwān chá, máfán nǐ gěi wǒ yì bēi.",
+     "english": "Sure! I haven't had Taiwanese tea yet. Could I trouble you for a cup?",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "啊",
+       "p": "a",
+       "wordId": "b3-1-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "喝過",
+       "p": "hēguò"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "麻煩",
+       "p": "máfán",
+       "wordId": "b3-5-5"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 57.94,
+      "end": 66.45
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "不麻煩！茶就是要跟朋友一起喝的。我這裡有烏龍茶跟紅茶，妳想喝哪一種？",
+     "pinyin": "Bù máfán! Chá jiùshì yào gēn péngyǒu yìqǐ hē de. Wǒ zhèlǐ yǒu wūlóngchá gēn hóngchá, nǐ xiǎng hē nǎ yì zhǒng?",
+     "english": "It's no trouble! Tea is meant to be drunk with friends. I have oolong tea and black tea here. Which would you like?",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "麻煩",
+       "p": "máfán",
+       "wordId": "b3-5-5"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "就是",
+       "p": "jiùshì"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "烏龍茶",
+       "p": "wūlóngchá",
+       "wordId": "b3-5-1"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 67.74,
+      "end": 81.13
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "這兩種茶的味道，有什麼不同？",
+     "pinyin": "Zhè liǎng zhǒng chá de wèidào, yǒu shéme bùtóng?",
+     "english": "What is the difference in taste between these two teas?",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "什麼",
+       "p": "shéme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 82.82,
+      "end": 88.19
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "紅茶喝起來味道比較濃，烏龍茶聞起來比較香，可是味道比紅茶淡一點。",
+     "pinyin": "Hóngchá hē qǐlái wèidào bǐjiào nóng, wūlóngchá wén qǐlái bǐjiào xiāng, kěshì wèidào bǐ hóngchá dàn yìdiǎn.",
+     "english": "Black tea tastes stronger. Oolong tea smells more fragrant, but its taste is a bit lighter than black tea.",
+     "segs": [
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "濃",
+       "p": "nóng",
+       "wordId": "b3-5-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "烏龍茶",
+       "p": "wūlóngchá",
+       "wordId": "b3-5-1"
+      },
+      {
+       "h": "聞",
+       "p": "wén",
+       "wordId": "b3-5-4"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "香",
+       "p": "xiāng",
+       "wordId": "b3-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "淡",
+       "p": "dàn",
+       "wordId": "b3-5-9"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 89.42,
+      "end": 100.81
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "B",
+     "hanzi": "我跟何希都喜歡比較香的茶，我們選烏龍茶。",
+     "pinyin": "Wǒ gēn Héxī dōu xǐhuān bǐjiào xiāng de chá, wǒmen xuǎn wūlóngchá.",
+     "english": "Hexi and I both like more fragrant tea, so we will choose oolong.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "香",
+       "p": "xiāng",
+       "wordId": "b3-5-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "選",
+       "p": "xuǎn",
+       "wordId": "b3-5-10"
+      },
+      {
+       "h": "烏龍茶",
+       "p": "wūlóngchá",
+       "wordId": "b3-5-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 101.92,
+      "end": 111.13
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "好。泡茶需要兩分多鐘，請等一下。",
+     "pinyin": "Hǎo. Pào chá xūyào liǎng fēn duō zhōng, qǐng děng yí xià.",
+     "english": "Okay. Brewing the tea takes a little over two minutes, so please wait a moment.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "泡",
+       "p": "pào",
+       "wordId": "b3-5-11"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "需要",
+       "p": "xūyào",
+       "wordId": "b2-9-13"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "分",
+       "p": "fēn",
+       "wordId": "b2-5-32"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "鐘",
+       "p": "zhōng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b2-4-21"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 112.43,
+      "end": 118.37
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "B",
+     "hanzi": "華人喝茶好像什麼東西都不加，是嗎？",
+     "pinyin": "Huárén hē chá hǎoxiàng shénme dōngxi dōu bù jiā, shì ma?",
+     "english": "It seems Chinese people don't add anything to their tea. Is that right?",
+     "segs": [
+      {
+       "h": "華人",
+       "p": "Huárén",
+       "wordId": "b3-5-12"
+      },
+      {
+       "h": "喝茶",
+       "p": "hēchá",
+       "wordId": "b3-5-24"
+      },
+      {
+       "h": "好像",
+       "p": "hǎoxiàng",
+       "wordId": "b3-3-24"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "加",
+       "p": "jiā",
+       "wordId": "b2-4-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 119.68,
+      "end": 126.26
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "是。妳了解華人喝茶的習慣，我就不用說明了。",
+     "pinyin": "Shì. Nǐ liǎojiě Huárén hē chá de xíguàn, wǒ jiù búyòng shuōmíng le.",
+     "english": "Yes. You already understand how Chinese people drink tea, so I don't need to explain.",
+     "segs": [
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "華人",
+       "p": "Huárén",
+       "wordId": "b3-5-12"
+      },
+      {
+       "h": "喝茶",
+       "p": "hēchá",
+       "wordId": "b3-5-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "習慣",
+       "p": "xíguàn",
+       "wordId": "b3-5-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "不用",
+       "p": "búyòng",
+       "wordId": "b3-5-14"
+      },
+      {
+       "h": "說明",
+       "p": "shuōmíng",
+       "wordId": "b3-5-15"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 127.63,
+      "end": 134.56
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "B",
+     "hanzi": "這些茶的名字真有趣！你是在哪裡買的？",
+     "pinyin": "Zhèxiē chá de míngzi zhēn yǒuqù! Nǐ shì zài nǎlǐ mǎi de?",
+     "english": "The names of these teas are so interesting! Where did you buy them?",
+     "segs": [
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "名字",
+       "p": "míngzi",
+       "wordId": "b1-1-8"
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "有趣",
+       "p": "yǒuqù",
+       "wordId": "b3-5-16"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 135.96,
+      "end": 142.76
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "這些茶不是在這裡買的，是我從臺灣帶來的。臺灣茶的品質非常好，妳喝喝看就知道了。味道怎麼樣？",
+     "pinyin": "Zhèxiē chá bú shì zài zhèlǐ mǎi de, shì wǒ cóng Táiwān dàilái de. Táiwān chá de pǐnzhí fēicháng hǎo, nǐ hēhēkàn jiù zhīdào le. Wèidào zěnmeyàng?",
+     "english": "I didn't buy these teas here; I brought them from Taiwan. The quality of Taiwanese tea is very good, and you'll see once you try it. How does it taste?",
+     "segs": [
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "品質",
+       "p": "pǐnzhí",
+       "wordId": "b3-5-17"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喝喝看",
+       "p": "hēhēkàn"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 144.27,
+      "end": 161.32
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "B",
+     "hanzi": "嗯⋯⋯，喝起來有一點苦，有一點甜，很特別。",
+     "pinyin": "En..., hē qǐlái yǒu yìdiǎn kǔ, yǒu yìdiǎn tián, hěn tèbié.",
+     "english": "Hmm... it tastes a little bitter and a little sweet. Very special.",
+     "segs": [
+      {
+       "h": "嗯",
+       "p": "en",
+       "wordId": "b3-5-18"
+      },
+      {
+       "h": "⋯",
+       "p": ""
+      },
+      {
+       "h": "⋯",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "有一點",
+       "p": "yǒuyìdiǎn",
+       "wordId": "b1-10-21"
+      },
+      {
+       "h": "苦",
+       "p": "kǔ",
+       "wordId": "b3-5-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有一點",
+       "p": "yǒuyìdiǎn",
+       "wordId": "b1-10-21"
+      },
+      {
+       "h": "甜",
+       "p": "tián",
+       "wordId": "b3-5-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 162.73,
+      "end": 171.89
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "這次妳喝的是味道比較淡，可是比較香的茶，要是有機會，我請妳喝味道濃一點的東方美人茶。",
+     "pinyin": "Zhè cì nǐ hē de shì wèidào bǐjiào dàn, kěshì bǐjiào xiāng de chá, yàoshì yǒu jīhuì, wǒ qǐng nǐ hē wèidào nóng yìdiǎn de dōngfāng měirénchá.",
+     "english": "The tea you're drinking this time is milder in taste but more fragrant. If there is a chance, I'll treat you to a stronger-tasting tea, Oriental Beauty tea.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "淡",
+       "p": "dàn",
+       "wordId": "b3-5-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "香",
+       "p": "xiāng",
+       "wordId": "b3-5-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要是",
+       "p": "yàoshì",
+       "wordId": "b3-5-22"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "機會",
+       "p": "jīhuì",
+       "wordId": "b2-10-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "濃",
+       "p": "nóng",
+       "wordId": "b3-5-8"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東方美人茶",
+       "p": "dōngfāngměirénchá",
+       "wordId": "b3-5-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 172.84,
+      "end": 186.89
+     }
+    }
+   ],
+   "setting": "Wang Mingwen invites Gloria and Hexi to his home for tea."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "A is not as ... as B",
+    "zh": "A 沒有 B 那麼 / 這麼……"
+   },
+   "pattern": "A + 沒有 + B + 那麼 / 這麼 + adjective",
+   "explanation": [
+    "This pattern says that A does not reach the level of B in the quality named by the adjective: \"A is not as ... as B\".",
+    "**那麼** and **這麼** both mean \"so / that\" before the adjective; **這麼** is used when B is something close to the speaker (as in 這裡的這麼漂亮)."
+   ],
+   "examples": [
+    {
+     "hanzi": "開車沒有坐飛機那麼快。",
+     "pinyin": "Kāi chē méiyǒu zuò fēijī nàme kuài.",
+     "english": "Driving is not as fast as flying.",
+     "segs": [
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "飛機",
+       "p": "fēijī",
+       "wordId": "b3-2-22"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我知道烤火雞沒有做沙拉那麼輕鬆。",
+     "pinyin": "Wǒ zhīdào kǎo huǒjī méiyǒu zuò shālā nàme qīngsōng.",
+     "english": "I know roasting a turkey isn't as easy as making a salad.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "烤火雞",
+       "p": "kǎohuǒjī",
+       "wordId": "b3-3-31"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "沙拉",
+       "p": "shālā",
+       "wordId": "b3-3-20"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "那裡的海邊沒有這裡的這麼漂亮。",
+     "pinyin": "Nàlǐ de hǎibiān méiyǒu zhèlǐ de zhème piàoliàng.",
+     "english": "The seaside there isn't as pretty as the one here.",
+     "segs": [
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "這麼",
+       "p": "zhème"
+      },
+      {
+       "h": "漂亮",
+       "p": "piàoliàng",
+       "wordId": "b2-7-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王明文的工作經驗沒有高莉亞的那麼多。",
+     "pinyin": "Wáng Míngwén de gōngzuò jīngyàn méiyǒu Gāo Lìyǎ de nàme duō.",
+     "english": "Wang Mingwen's work experience is not as much as Gloria's.",
+     "segs": [
+      {
+       "h": "王明文",
+       "p": "wángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "VV看: try doing it",
+    "zh": "VV看"
+   },
+   "pattern": "V + V + 看",
+   "explanation": [
+    "Repeating a one-syllable action verb and adding **看** means \"try doing it and see\". It is common in spoken Mandarin with verbs such as 吃, 喝, 做, 聽, 學, 寫, 穿, 逛 and 打."
+   ],
+   "examples": [
+    {
+     "hanzi": "果汁跟烏龍茶我都想喝喝看。",
+     "pinyin": "Guǒzhī gēn wūlóngchá wǒ dōu xiǎng hēhēkàn.",
+     "english": "I want to try both the juice and the oolong tea.",
+     "segs": [
+      {
+       "h": "果汁",
+       "p": "guǒzhī",
+       "wordId": "b2-8-10"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "烏龍茶",
+       "p": "wūlóngchá",
+       "wordId": "b3-5-1"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "喝喝看",
+       "p": "hēhēkàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這件衣服的樣子很好看，你穿穿看。",
+     "pinyin": "Zhè jiàn yīfú de yàngzi hěn hǎokàn, nǐ chuānchuānkàn.",
+     "english": "This garment looks nice; try it on.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "衣服",
+       "p": "yīfú",
+       "wordId": "b2-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "樣子",
+       "p": "yàngzi",
+       "wordId": "b2-5-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好看",
+       "p": "hǎokàn",
+       "wordId": "b2-5-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "穿穿看",
+       "p": "chuānchuānkàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞教了我怎麼烤火雞，我要做做看。",
+     "pinyin": "Gāo Lìyǎ jiāole wǒ zěnme kǎo huǒjī, wǒ yào zuòzuòkàn.",
+     "english": "Gloria taught me how to roast a turkey; I want to try making it.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "教了",
+       "p": "jiāole"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "烤火雞",
+       "p": "kǎohuǒjī",
+       "wordId": "b3-3-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "做做看",
+       "p": "zuòzuòkàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張家安告訴我日文也有漢字，所以我打算學學看。",
+     "pinyin": "Zhāng Jiā’ān gàosù wǒ Rìwén yě yǒu hànzì, suǒyǐ wǒ dǎsuàn xuéxuékàn.",
+     "english": "Zhang Jiaan told me that Japanese also has Chinese characters, so I plan to try learning it.",
+     "segs": [
+      {
+       "h": "張家安",
+       "p": "zhāngJiā’ān",
+       "wordId": "b3-1-28"
+      },
+      {
+       "h": "告訴",
+       "p": "gàosù"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "日文",
+       "p": "Rìwén"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "漢字",
+       "p": "hànzì"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "學學看",
+       "p": "xuéxuékàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Separable verbs"
+   },
+   "pattern": "V + (了 / number + measure word / duration / question word / modifier) + noun",
+   "explanation": [
+    "A separable verb is a verb + noun unit that behaves like a verb with its object, such as 吃飯, 喝茶, 學華語, 唱歌, 做飯, 跑步, 看電視, 上班, 上課, 上網, 照相, 見面, 畢業 and 結婚.",
+    "Other elements can be inserted between the two parts: the particle 了 (吃了飯), a number + measure word (喝了兩杯咖啡), a duration (上八個小時班), a question word (喝什麼茶) or a modifier (上華語課)."
+   ],
+   "examples": [
+    {
+     "hanzi": "他吃了飯以後，就去上班了。",
+     "pinyin": "Tā chīle fàn yǐhòu, jiù qù shàngbān le.",
+     "english": "After he ate, he went to work.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "吃了",
+       "p": "chīle"
+      },
+      {
+       "h": "飯",
+       "p": "fàn"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他下午喝了兩杯咖啡。",
+     "pinyin": "Tā xiàwǔ hēle liǎng bēi kāfēi.",
+     "english": "He drank two cups of coffee in the afternoon.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "喝了",
+       "p": "hēle"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "咖啡",
+       "p": "kāfēi",
+       "wordId": "b1-10-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張家安每天上八個小時班。",
+     "pinyin": "Zhāng Jiā’ān měi tiān shàng bā ge xiǎoshí bān.",
+     "english": "Zhang Jiaan works eight hours a day.",
+     "segs": [
+      {
+       "h": "張家安",
+       "p": "zhāngJiā’ān",
+       "wordId": "b3-1-28"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "八",
+       "p": "bā",
+       "wordId": "b1-7-24"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "班",
+       "p": "bān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你在喝什麼茶？",
+     "pinyin": "Nǐ zài hē shénme chá?",
+     "english": "What tea are you drinking?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "喝",
+       "p": "hē",
+       "wordId": "b1-10-6"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞每個星期都去上華語課。",
+     "pinyin": "Gāo Lìyǎ měi ge xīngqí dōu qù shàng Huáyǔ kè.",
+     "english": "Gloria goes to Mandarin class every week.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "課",
+       "p": "kè"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is Gloria free to visit this weekend?",
+   "options": [
+    "She is on vacation",
+    "She is less busy than before and has nothing on",
+    "She has quit her job",
+    "Hexi is away"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which tea do Gloria and Hexi choose, and why?",
+   "options": [
+    "Black tea, because it is stronger",
+    "Black tea, because it is cheaper",
+    "Oolong tea, because they like more fragrant tea",
+    "Oolong tea, because it is sweeter"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-13"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How long does it take to brew the tea?",
+   "options": [
+    "A little over two minutes",
+    "About ten minutes",
+    "Thirty seconds",
+    "An hour"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-14"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where did Wang Mingwen get the teas?",
+   "options": [
+    "A local supermarket",
+    "A tea shop near his home",
+    "A gift from Gloria",
+    "He brought them from Taiwan"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-18"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Wang Mingwen offer to serve if there is another chance?",
+   "options": [
+    "Black tea with milk",
+    "Oriental Beauty tea, which tastes stronger",
+    "Green tea",
+    "Coffee"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-20"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/3-5-text.mp3",
+    "duration": 187.21,
+    "bytes": 749341
+   }
+  }
+ }
+}

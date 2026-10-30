@@ -1,0 +1,1978 @@
+{
+ "schema": 1,
+ "id": "2-1",
+ "book": 2,
+ "lesson": 1,
+ "title": {
+  "zh": "今天天氣很好",
+  "pinyin": "Jīntiān Tiānqì Hěn Hǎo",
+  "en": "The Weather Is Nice Today"
+ },
+ "estMinutes": 12,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "List the four seasons",
+    "Describe the weather of the four seasons",
+    "Compare the weather of different places",
+    "Discuss the weather forecast"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "明文",
+      "pinyin": "Míngwén",
+      "en": "Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "麗莎",
+      "pinyin": "Lìshā",
+      "en": "Lisa"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（明文在公園看到麗莎）",
+     "pinyin": "(Míngwén zài gōngyuán kàndào Lìshā)",
+     "english": "(Mingwen sees Lisa in the park.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 3.75
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "麗莎，好久不見。妳來跑步嗎？",
+     "pinyin": "Lìshā, hǎojiǔ bújiàn. Nǐ lái pǎo bù ma?",
+     "english": "Lisa, long time no see. Did you come to run?",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "lìshā"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好久不見",
+       "p": "hǎojiǔbújiàn",
+       "wordId": "b1-5-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 4.48,
+      "end": 9.05
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "是啊！今天天氣很好，在這裡跑步真舒服。",
+     "pinyin": "Shì a! Jīntiān tiānqì hěn hǎo, zài zhèlǐ pǎo bù zhēn shūfú.",
+     "english": "Yes! The weather is lovely today. It's really pleasant running here.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 9.79,
+      "end": 17.41
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "這裡的夏天比臺灣的夏天舒服。",
+     "pinyin": "Zhèlǐ de xiàtiān bǐ Táiwān de xiàtiān shūfú.",
+     "english": "Summers here are more comfortable than summers in Taiwan.",
+     "segs": [
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.03,
+      "end": 22.35
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "臺灣天氣怎麼樣？",
+     "pinyin": "Táiwān tiānqì zěnmeyàng?",
+     "english": "What's the weather like in Taiwan?",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 22.85,
+      "end": 25.13
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "臺灣春天和秋天很舒服，不冷也不熱，可是夏天太熱了。",
+     "pinyin": "Táiwān chūntiān hàn qiūtiān hěn shūfú, bù lěng yě bú rè, kěshì xiàtiān tài rè le.",
+     "english": "Spring and autumn in Taiwan are very pleasant: not cold and not hot. But summer is too hot.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "春天",
+       "p": "chūntiān",
+       "wordId": "b2-1-7"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "秋天",
+       "p": "qiūtiān",
+       "wordId": "b2-1-8"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "冷",
+       "p": "lěng",
+       "wordId": "b2-1-9"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "了",
+       "p": "le"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 24.89,
+      "end": 35.55
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "冬天呢？下雪嗎？",
+     "pinyin": "Dōngtiān ne? Xià xuě ma?",
+     "english": "What about winter? Does it snow?",
+     "segs": [
+      {
+       "h": "冬天",
+       "p": "dōngtiān",
+       "wordId": "b2-1-11"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "下雪",
+       "p": "xiàxuě",
+       "wordId": "b2-1-23"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 36.11,
+      "end": 39.26
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "冬天不太冷，也不下雪，可是常常下雨。",
+     "pinyin": "Dōngtiān bú tài lěng, yě bú xià xuě, kěshì chángcháng xià yǔ.",
+     "english": "Winter isn't too cold, and it doesn't snow, but it often rains.",
+     "segs": [
+      {
+       "h": "冬天",
+       "p": "dōngtiān",
+       "wordId": "b2-1-11"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "冷",
+       "p": "lěng",
+       "wordId": "b2-1-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "下雪",
+       "p": "xiàxuě",
+       "wordId": "b2-1-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "常常",
+       "p": "chángcháng",
+       "wordId": "b1-6-14"
+      },
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.61,
+      "end": 45.69
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "下雨的時候，很麻煩。",
+     "pinyin": "Xià yǔ de shíhòu hěn máfán.",
+     "english": "It's a hassle when it rains.",
+     "segs": [
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "麻煩",
+       "p": "máfán",
+       "wordId": "b2-1-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 46.32,
+      "end": 48.93
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "對，下雨的時候我不能出來跑步。",
+     "pinyin": "Duì, xià yǔ de shíhòu wǒ bù néng chū lái pǎobù.",
+     "english": "Right. When it rains I can't come out to run.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b2-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 48.73,
+      "end": 55.3
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "天氣預報說明天可能會下雨。",
+     "pinyin": "Tiānqì yùbào shuō míngtiān kěnéng huì xià yǔ.",
+     "english": "The weather forecast says it might rain tomorrow.",
+     "segs": [
+      {
+       "h": "天氣預報",
+       "p": "tiānqìyùbào",
+       "wordId": "b2-1-25"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "可能",
+       "p": "kěnéng",
+       "wordId": "b2-1-18"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 55.8,
+      "end": 60.95
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "我希望明天是晴天。",
+     "pinyin": "Wǒ xīwàng míngtiān shì qíngtiān.",
+     "english": "I hope tomorrow is sunny.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "晴天",
+       "p": "qíngtiān",
+       "wordId": "b2-1-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 61.43,
+      "end": 64.85
+     }
+    }
+   ],
+   "setting": "Mingwen runs into Lisa jogging in the park, and they chat about the weather here and in Taiwan."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "A is more ... than B (comparison with 比)",
+    "zh": "比"
+   },
+   "pattern": "A + 比 + B + stative verb (adjective)",
+   "explanation": [
+    "**比** compares two things: A is more ... than B. The adjective comes right after B.",
+    "Do not put a degree adverb such as **很** or **真** before the adjective in a 比 sentence: 他比我很忙 is wrong; say 他比我忙."
+   ],
+   "examples": [
+    {
+     "hanzi": "這裡的夏天比臺灣的夏天舒服。",
+     "pinyin": "Zhèlǐ de xiàtiān bǐ Táiwān de xiàtiān shūfú.",
+     "english": "The summer here is more comfortable than summer in Taiwan.",
+     "segs": [
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這雙運動鞋比那雙運動鞋貴。",
+     "pinyin": "Zhè shuāng yùndòng xié bǐ nà shuāng yùndòng xié guì.",
+     "english": "This pair of sports shoes is more expensive than that pair.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "運動鞋",
+       "p": "yùndòngxié",
+       "wordId": "b1-8-13"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "今天比昨天熱。",
+     "pinyin": "Jīntiān bǐ zuótiān rè.",
+     "english": "Today is hotter than yesterday.",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "林小姐二十三歲，王小姐三十歲。王小姐比林小姐大。",
+     "pinyin": "Lín xiǎojiě èrshísān suì, Wáng xiǎojiě sānshí suì. Wáng xiǎojiě bǐ Lín xiǎojiě dà.",
+     "english": "Ms. Lin is twenty-three and Ms. Wang is thirty. Ms. Wang is older than Ms. Lin.",
+     "segs": [
+      {
+       "h": "林",
+       "p": "lín",
+       "wordId": "b1-7-4"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "二十三",
+       "p": "èrshísān"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "三十",
+       "p": "sānshí"
+      },
+      {
+       "h": "歲",
+       "p": "suì",
+       "wordId": "b1-8-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "比",
+       "p": "bǐ",
+       "wordId": "b2-1-6"
+      },
+      {
+       "h": "林",
+       "p": "Lín",
+       "wordId": "b1-7-4"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "太 ... 了: too / so ...",
+    "zh": "太⋯⋯了"
+   },
+   "pattern": "(S) + 太 + stative verb + 了",
+   "explanation": [
+    "**太 ... 了** means \"too\" or \"so\" and shows the speaker's judgment. It can be negative (太貴了, too expensive) or positive (太好了, wonderful!), depending on the adjective you choose."
+   ],
+   "examples": [
+    {
+     "hanzi": "天氣太舒服了。",
+     "pinyin": "Tiānqì tài shūfú le.",
+     "english": "The weather is so nice.",
+     "segs": [
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "了",
+       "p": "le"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "華語太難了。",
+     "pinyin": "Huáyǔ tài nán le.",
+     "english": "Mandarin is too hard.",
+     "segs": [
+      {
+       "h": "華語",
+       "p": "huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "難",
+       "p": "nán",
+       "wordId": "b1-10-3"
+      },
+      {
+       "h": "了",
+       "p": "le"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "牛肉麵太好吃了。",
+     "pinyin": "Niúròu miàn tài hǎochī le.",
+     "english": "The beef noodle soup is so delicious.",
+     "segs": [
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "了",
+       "p": "le"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我今天太累了。",
+     "pinyin": "Wǒ jīntiān tài lèi le.",
+     "english": "I am too tired today.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "了",
+       "p": "le"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "能: can / be able to (possibility)",
+    "zh": "能"
+   },
+   "pattern": "S + (adverb) + 能 + V (+ O)",
+   "explanation": [
+    "**能** says that something is possible given the circumstances (your time, the weather, your schedule). Like other auxiliary verbs it stands before the main verb.",
+    "Negate it with **不**: 不能. A yes/no question can use the pattern 能不能."
+   ],
+   "examples": [
+    {
+     "hanzi": "你要不要跟我們去打網球？",
+     "pinyin": "Nǐ yào bú yào gēn wǒmen qù dǎ wǎngqiú?",
+     "english": "Do you want to go play tennis with us?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我今天沒時間，不能跟你們去。",
+     "pinyin": "Wǒ jīntiān méi shíjiān, bù néng gēn nǐmen qù.",
+     "english": "I have no time today, so I can't go with you.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你休息一下吧！",
+     "pinyin": "Nǐ xiūxí yíxià ba!",
+     "english": "Take a break!",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我要練習華語，不能休息。",
+     "pinyin": "Wǒ yào liànxí Huáyǔ, bù néng xiūxí.",
+     "english": "I need to practice Mandarin, so I can't take a break.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "練習",
+       "p": "liànxí",
+       "wordId": "b1-10-18"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "休息",
+       "p": "xiūxí",
+       "wordId": "b1-10-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "下課以後，我們一起去吃牛肉麵，好不好？",
+     "pinyin": "Xiàkè yǐhòu, wǒmen yìqǐ qù chī niúròu miàn, hǎo bù hǎo?",
+     "english": "After class, let's go eat beef noodle soup together, okay?",
+     "segs": [
+      {
+       "h": "下課",
+       "p": "xiàkè",
+       "wordId": "b1-9-10"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好不好",
+       "p": "hǎobùhǎo",
+       "wordId": "b1-8-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我今天很忙，不能跟你們一起去。",
+     "pinyin": "Wǒ jīntiān hěn máng, bù néng gēn nǐmen yìqǐ qù.",
+     "english": "I'm very busy today, so I can't go with you.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明天你能不能跟我們一起去迪士尼樂園玩？",
+     "pinyin": "Míngtiān nǐ néng bù néng gēn wǒmen yìqǐ qù díshìní lèyuán wán?",
+     "english": "Can you go to Disneyland with us tomorrow?",
+     "segs": [
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "迪士尼樂園",
+       "p": "díshìnílèyuán",
+       "wordId": "b1-5-18"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "When the answer is shortened to a single word and the verb is left out, 可以 is used instead of 能: 明天你能不能……？ 可以。"
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "會: will probably (likelihood)",
+    "zh": "會"
+   },
+   "pattern": "S + (adverb) + 會 + V (+ O)",
+   "explanation": [
+    "In this lesson **會** expresses likelihood: what will probably happen. (The other meaning, \"know how to\", a learned skill, was taught in Book 1, Lesson 10.)",
+    "Like other auxiliary verbs it stands before the main verb. Negate it with **不**: 不會."
+   ],
+   "examples": [
+    {
+     "hanzi": "你今天晚上會去跳舞嗎？",
+     "pinyin": "Nǐ jīntiān wǎnshàng huì qù tiào wǔ ma?",
+     "english": "Will you go dancing tonight?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "跳舞",
+       "p": "tiàowǔ",
+       "wordId": "b1-6-18"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我一定會去。",
+     "pinyin": "Wǒ yídìng huì qù.",
+     "english": "I will definitely go.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文明天會跟我們一起去打網球嗎？",
+     "pinyin": "Míngwén míngtiān huì gēn wǒmen yìqǐ qù dǎ wǎngqiú ma?",
+     "english": "Will Mingwen go play tennis with us tomorrow?",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "一起",
+       "p": "yìqǐ",
+       "wordId": "b1-9-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "打",
+       "p": "dǎ",
+       "wordId": "b1-6-4"
+      },
+      {
+       "h": "網球",
+       "p": "wǎngqiú",
+       "wordId": "b1-6-5"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他明天不放假，可能不會去。",
+     "pinyin": "Tā míngtiān bú fàng jià, kěnéng bú huì qù.",
+     "english": "He doesn't have the day off tomorrow, so he probably won't go.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "明天",
+       "p": "míngtiān",
+       "wordId": "b1-8-5"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "放假",
+       "p": "fàngjià",
+       "wordId": "b1-5-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可能",
+       "p": "kěnéng",
+       "wordId": "b2-1-18"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你今天晚上做什麼？",
+     "pinyin": "Nǐ jīntiān wǎnshàng zuò shénme?",
+     "english": "What are you doing tonight?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我今天晚上可能會在家看電視。",
+     "pinyin": "Wǒ jīntiān wǎnshàng kěnéng huì zài jiā kàn diànshì.",
+     "english": "I will probably watch TV at home tonight.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "可能",
+       "p": "kěnéng",
+       "wordId": "b2-1-18"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b1-6-11"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b1-6-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你今天吃晚飯以後，會去跑步嗎？",
+     "pinyin": "Nǐ jīntiān chī wǎnfàn yǐhòu, huì qù pǎo bù ma?",
+     "english": "Will you go running after dinner today?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "晚飯",
+       "p": "wǎnfàn",
+       "wordId": "b1-9-25"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我不會去。",
+     "pinyin": "Wǒ bú huì qù.",
+     "english": "I won't.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does Mingwen meet Lisa?",
+   "options": [
+    "At school",
+    "In a park",
+    "At a coffee shop",
+    "At a gym"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-1"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which season does Mingwen say is too hot in Taiwan?",
+   "options": [
+    "Spring",
+    "Autumn",
+    "Summer",
+    "Winter"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is winter like in Taiwan, according to Mingwen?",
+   "options": [
+    "It is very cold and snows",
+    "It is not very cold and it often rains",
+    "It is hot and dry",
+    "It is very pleasant with no rain"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What can't Mingwen do when it rains?",
+   "options": [
+    "Go to work",
+    "Go shopping",
+    "Come out to run",
+    "Visit Taiwan"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does the weather forecast say?",
+   "options": [
+    "It will be sunny tomorrow",
+    "It might rain tomorrow",
+    "It will snow tomorrow",
+    "It will be hot tomorrow"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-11"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-1-text.mp3",
+    "duration": 65.17,
+    "bytes": 261164
+   }
+  }
+ }
+}

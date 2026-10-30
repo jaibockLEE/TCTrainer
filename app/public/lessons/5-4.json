@@ -1,0 +1,3444 @@
+{
+ "schema": 1,
+ "id": "5-4",
+ "book": 5,
+ "lesson": 4,
+ "title": {
+  "zh": "單車自在行",
+  "pinyin": "Dānchē Zìzài Xíng",
+  "en": "Free Spirit Cycling"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading introduces cycling in Taiwan, the \"Bicycle Kingdom\": family-friendly paths in Taitung and Taichung, two routes for history and nature lovers, and the Sun Moon Lake bikeway.",
+    "Listen for the place names and what makes each route special."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "騎自行車一直是很受歡迎的休閒活動。",
+     "pinyin": "Qí zìxíngchē yìzhí shì hěn shòuhuānyíng de xiūxián huódòng.",
+     "english": "Cycling has always been a very popular leisure activity.",
+     "segs": [
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "一直",
+       "p": "yìzhí",
+       "wordId": "b3-4-21"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "休閒",
+       "p": "xiūxián",
+       "wordId": "b4-5-5"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 5.45
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "尤其臺灣是有名的「自行車王國」，擁有捷安特、美利達等世界知名的自行車公司。",
+     "pinyin": "Yóuqí Táiwān shì yǒumíng de “zìxíngchē wángguó”, yǒngyǒu Jié’āntè, Měilìdá děng shìjiè zhīmíng de zìxíngchē gōngsī.",
+     "english": "Taiwan in particular is a famous \"Bicycle Kingdom\", home to world-famous bicycle companies such as Giant and Merida.",
+     "segs": [
+      {
+       "h": "尤其",
+       "p": "yóuqí",
+       "wordId": "b4-8-19"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "王國",
+       "p": "wángguó",
+       "wordId": "b5-4-2"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "擁有",
+       "p": "yǒngyǒu",
+       "wordId": "b5-4-3"
+      },
+      {
+       "h": "捷安特",
+       "p": "Jié’āntè",
+       "wordId": "b5-4-41"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "美利達",
+       "p": "Měilìdá",
+       "wordId": "b5-4-42"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "世界",
+       "p": "shìjiè",
+       "wordId": "b3-4-19"
+      },
+      {
+       "h": "知名",
+       "p": "zhīmíng",
+       "wordId": "b5-4-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 6.23,
+      "end": 17.46
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "臺灣地方不大，卻有著豐富多樣的地理環境，不管是哪種類型的單車騎士，",
+     "pinyin": "Táiwān dìfāng bú dà, què yǒuzhe fēngfù duōyàng de dìlǐ huánjìng, bùguǎn shì nǎ zhǒng lèixíng de dānchē qíshì,",
+     "english": "Taiwan is not a large place, yet it has a rich and varied geography, so whatever type of cyclist you are,",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "卻",
+       "p": "què"
+      },
+      {
+       "h": "有著",
+       "p": "yǒuzhe"
+      },
+      {
+       "h": "豐富",
+       "p": "fēngfù",
+       "wordId": "b4-4-7"
+      },
+      {
+       "h": "多樣",
+       "p": "duōyàng",
+       "wordId": "b5-4-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地理",
+       "p": "dìlǐ"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "類型",
+       "p": "lèixíng",
+       "wordId": "b5-1-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "單車",
+       "p": "dānchē",
+       "wordId": "b5-4-1"
+      },
+      {
+       "h": "騎士",
+       "p": "qíshì",
+       "wordId": "b5-4-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.34,
+      "end": 28.66
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "都可以在臺灣找到喜歡的路線。",
+     "pinyin": "dōu kěyǐ zài Táiwān zhǎodào xǐhuān de lùxiàn.",
+     "english": "you can find a route you like in Taiwan.",
+     "segs": [
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "找到",
+       "p": "zhǎodào",
+       "wordId": "b2-10-15"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 28.94,
+      "end": 33.01
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "臺東的關山環鎮自行車道是臺灣第一條自行車專用道。",
+     "pinyin": "Táidōng de Guānshān huánzhèn zìxíngchēdào shì Táiwān dì-yī tiáo zìxíngchē zhuānyòng dào.",
+     "english": "The Guanshan Township Loop Bike Path in Taitung is Taiwan's first bike path built just for bicycles.",
+     "segs": [
+      {
+       "h": "臺東",
+       "p": "Táidōng",
+       "wordId": "b4-9-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "關山",
+       "p": "Guānshān",
+       "wordId": "b5-4-43"
+      },
+      {
+       "h": "環鎮",
+       "p": "huánzhèn"
+      },
+      {
+       "h": "自行車道",
+       "p": "zìxíngchēdào"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "第一",
+       "p": "dì-yī"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "專用道",
+       "p": "zhuānyòngdào",
+       "wordId": "b5-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.91,
+      "end": 41.51
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "因為是自行車專用，路上不會出現汽車或是機車，相當安全，很適合親子旅遊。",
+     "pinyin": "Yīnwèi shì zìxíngchē zhuānyòng, lùshàng bú huì chūxiàn qìchē huòshì jīchē, xiāngdāng ānquán, hěn shìhé qīnzǐ lǚyóu.",
+     "english": "Because it is for bicycles only, no cars or scooters appear on the road, so it is quite safe and very suitable for family trips.",
+     "segs": [
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "專用",
+       "p": "zhuānyòng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "路上",
+       "p": "lùshàng"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "出現",
+       "p": "chūxiàn",
+       "wordId": "b5-2-36"
+      },
+      {
+       "h": "汽車",
+       "p": "qìchē",
+       "wordId": "b4-4-24"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "機車",
+       "p": "jīchē",
+       "wordId": "b4-4-35"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "安全",
+       "p": "ānquán",
+       "wordId": "b4-6-30"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "親子",
+       "p": "qīnzǐ",
+       "wordId": "b5-4-9"
+      },
+      {
+       "h": "旅遊",
+       "p": "lǚyóu",
+       "wordId": "b5-4-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 42.36,
+      "end": 54.14
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "在這裡，春、夏、秋、冬各有不同的鄉村風景，所以每到放假的時候，都會吸引許多人。",
+     "pinyin": "Zài zhèlǐ, chūn, xià, qiū, dōng gè yǒu bùtóng de xiāngcūn fēngjǐng, suǒyǐ měi dào fàngjià de shíhòu, dōu huì xīyǐn xǔduō rén.",
+     "english": "Here the countryside looks different in spring, summer, autumn and winter, so whenever there is a holiday, it attracts many people.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "春",
+       "p": "chūn"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "夏",
+       "p": "xià"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "秋",
+       "p": "qiū"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "冬",
+       "p": "dōng"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "鄉村",
+       "p": "xiāngcūn",
+       "wordId": "b5-4-11"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "放假",
+       "p": "fàngjià",
+       "wordId": "b4-9-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "吸引",
+       "p": "xīyǐn",
+       "wordId": "b4-5-6"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 55.39,
+      "end": 70.05
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "臺中的后豐鐵馬道原來是西部鐵道主要路線的一部分，長5.8公里。",
+     "pinyin": "Táizhōng de Hòufēng tiěmǎdào yuánlái shì xībù tiědào zhǔyào lùxiàn de yíbùfèn, cháng 5.8 gōnglǐ.",
+     "english": "The Houfeng Bikeway in Taichung was originally part of the main western railway line and is 5.8 kilometers long.",
+     "segs": [
+      {
+       "h": "臺中",
+       "p": "táizhōng",
+       "wordId": "b5-4-44"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "后豐",
+       "p": "Hòufēng",
+       "wordId": "b5-4-45"
+      },
+      {
+       "h": "鐵馬道",
+       "p": "tiěmǎdào"
+      },
+      {
+       "h": "原來",
+       "p": "yuánlái",
+       "wordId": "b4-10-20"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "西部",
+       "p": "xībù"
+      },
+      {
+       "h": "鐵道",
+       "p": "tiědào",
+       "wordId": "b5-3-1"
+      },
+      {
+       "h": "主要",
+       "p": "zhǔyào",
+       "wordId": "b5-1-6"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "一部分",
+       "p": "yíbùfèn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "長",
+       "p": "cháng",
+       "wordId": "b2-10-13"
+      },
+      {
+       "h": "5.8",
+       "p": "5.8"
+      },
+      {
+       "h": "公里",
+       "p": "gōnglǐ",
+       "wordId": "b5-4-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 71.17,
+      "end": 82.01
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "這條路線最有名的是花梁鋼橋，在寬廣的大甲溪上，相當壯觀。",
+     "pinyin": "Zhè tiáo lùxiàn zuì yǒumíng de shì Huāliáng Gāngqiáo, zài kuānguǎng de Dàjiǎxī shàng, xiāngdāng zhuàngguān.",
+     "english": "The most famous feature of this route is the Hualiang Steel Bridge, which spans the broad Dajia River and is quite magnificent.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "花梁鋼橋",
+       "p": "HuāliángGāngqiáo",
+       "wordId": "b5-4-46"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "寬廣",
+       "p": "kuānguǎng",
+       "wordId": "b5-4-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "大甲溪",
+       "p": "Dàjiǎxī",
+       "wordId": "b5-4-47"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "壯觀",
+       "p": "zhuàngguān",
+       "wordId": "b5-4-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 82.97,
+      "end": 92.75
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "另一個熱門景點是九號隧道，隧道裡面明亮，而且涼快。",
+     "pinyin": "Lìng yí ge rèmén jǐngdiǎn shì Jiǔhào Suìdào, suìdào lǐmiàn míngliàng, érqiě liángkuài.",
+     "english": "Another popular spot is Tunnel No. 9; inside the tunnel it is bright and cool.",
+     "segs": [
+      {
+       "h": "另",
+       "p": "lìng"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "熱門",
+       "p": "rèmén",
+       "wordId": "b5-4-16"
+      },
+      {
+       "h": "景點",
+       "p": "jǐngdiǎn",
+       "wordId": "b4-9-18"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "九號",
+       "p": "Jiǔhào"
+      },
+      {
+       "h": "隧道",
+       "p": "Suìdào",
+       "wordId": "b5-3-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "隧道",
+       "p": "suìdào",
+       "wordId": "b5-3-29"
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "明亮",
+       "p": "míngliàng",
+       "wordId": "b5-4-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "涼快",
+       "p": "liángkuài",
+       "wordId": "b5-4-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 93.63,
+      "end": 102.28
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "無論是騎在橋上，還是穿過隧道，都是很特別的經驗。",
+     "pinyin": "Wúlùn shì qízài qiáo shàng, háishì chuānguò suìdào, dōu shì hěn tèbié de jīngyàn.",
+     "english": "Whether you ride on the bridge or through the tunnel, it is a very special experience.",
+     "segs": [
+      {
+       "h": "無論",
+       "p": "wúlùn",
+       "wordId": "b5-1-4"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "騎在",
+       "p": "qízài"
+      },
+      {
+       "h": "橋",
+       "p": "qiáo"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "穿過",
+       "p": "chuānguò",
+       "wordId": "b5-4-19"
+      },
+      {
+       "h": "隧道",
+       "p": "suìdào",
+       "wordId": "b5-3-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 103.07,
+      "end": 110.61
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "對歷史古蹟和自然景色有興趣的人，則可以選擇下面這兩條路線：",
+     "pinyin": "Duì lìshǐ gǔjī hàn zìrán jǐngsè yǒu xìngqù de rén, zé kěyǐ xuǎnzé xiàmiàn zhè liǎng tiáo lùxiàn:",
+     "english": "People who are interested in historic sites and natural scenery can choose the following two routes:",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "古蹟",
+       "p": "gǔjī",
+       "wordId": "b5-4-20"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "自然",
+       "p": "zìrán",
+       "wordId": "b5-4-21"
+      },
+      {
+       "h": "景色",
+       "p": "jǐngsè",
+       "wordId": "b5-4-22"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "則",
+       "p": "zé"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "選擇",
+       "p": "xuǎnzé",
+       "wordId": "b4-9-10"
+      },
+      {
+       "h": "下面",
+       "p": "xiàmiàn",
+       "wordId": "b2-7-27"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "：",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 111.96,
+      "end": 121.1
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "北部─淡水河自行車道",
+     "pinyin": "Běibù- Dànshuǐhé zìxíngchēdào",
+     "english": "North: Tamsui River Bikeway",
+     "segs": [
+      {
+       "h": "北部",
+       "p": "běibù-",
+       "wordId": "b4-2-15"
+      },
+      {
+       "h": "─",
+       "p": ""
+      },
+      {
+       "h": "淡水河",
+       "p": "Dànshuǐhé",
+       "wordId": "b5-4-48"
+      },
+      {
+       "h": "自行車道",
+       "p": "zìxíngchēdào"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 122.31,
+      "end": 126.28
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "整條車道都在淡水河旁邊，不但能享受在河岸騎車的樂趣，",
+     "pinyin": "Zhěng tiáo chēdào dōu zài Dànshuǐhé pángbiān, búdàn néng xiǎngshòu zài hé’àn qíchē de lèqù,",
+     "english": "The whole bike path runs beside the Tamsui River, and you can not only enjoy the fun of riding along the riverbank,",
+     "segs": [
+      {
+       "h": "整",
+       "p": "zhěng",
+       "wordId": "b5-4-23"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "車道",
+       "p": "chēdào",
+       "wordId": "b5-4-7"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "淡水河",
+       "p": "Dànshuǐhé",
+       "wordId": "b5-4-48"
+      },
+      {
+       "h": "旁邊",
+       "p": "pángbiān",
+       "wordId": "b2-7-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不但",
+       "p": "búdàn",
+       "wordId": "b3-10-21"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "享受",
+       "p": "xiǎngshòu",
+       "wordId": "b4-7-25"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "河岸",
+       "p": "hé’àn",
+       "wordId": "b5-4-24"
+      },
+      {
+       "h": "騎車",
+       "p": "qíchē"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "樂趣",
+       "p": "lèqù",
+       "wordId": "b5-3-36"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 127.39,
+      "end": 135.44
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "也可以參觀附近的文化古蹟，像迪化街、臺北孔廟等，順便看看紅樹林自然保留區。",
+     "pinyin": "yě kěyǐ cānguān fùjìn de wénhuà gǔjī, xiàng Díhuàjiē, Táiběi Kǒngmiào děng, shùnbiàn kànkàn Hóngshùlín zìrán bǎoliúqū.",
+     "english": "but also visit nearby historic and cultural sites such as Dihua Street and the Taipei Confucius Temple, and on the way take a look at the Mangrove Nature Reserve.",
+     "segs": [
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "參觀",
+       "p": "cānguān",
+       "wordId": "b4-6-17"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "古蹟",
+       "p": "gǔjī",
+       "wordId": "b5-4-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "像",
+       "p": "xiàng",
+       "wordId": "b4-9-16"
+      },
+      {
+       "h": "迪化街",
+       "p": "Díhuàjiē",
+       "wordId": "b5-4-49"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "臺北孔廟",
+       "p": "TáiběiKǒngmiào",
+       "wordId": "b5-4-50"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "順便",
+       "p": "shùnbiàn",
+       "wordId": "b3-7-2"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "紅樹林自然保留區",
+       "p": "Hóngshùlínzìránbǎoliúqū",
+       "wordId": "b5-4-51"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 135.83,
+      "end": 148.57
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "淡水紅樹林有全球最大的水筆仔林區，是校外教學的熱門地點。",
+     "pinyin": "Dànshuǐ Hóngshùlín yǒu quánqiú zuì dà de Shuǐbǐzǐ línqū, shì xiàowài jiàoxué de rèmén dìdiǎn.",
+     "english": "The Tamsui mangroves have the largest stand of Kandelia mangroves in the world, and are a popular destination for school field trips.",
+     "segs": [
+      {
+       "h": "淡水",
+       "p": "dànshuǐ"
+      },
+      {
+       "h": "紅樹林",
+       "p": "Hóngshùlín"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "全球",
+       "p": "quánqiú",
+       "wordId": "b5-4-25"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "水筆仔林區",
+       "p": "Shuǐbǐzǐlínqū",
+       "wordId": "b5-4-52"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "校外教學",
+       "p": "xiàowàijiàoxué",
+       "wordId": "b5-4-26"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "熱門",
+       "p": "rèmén",
+       "wordId": "b5-4-16"
+      },
+      {
+       "h": "地點",
+       "p": "dìdiǎn",
+       "wordId": "b5-2-26"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 149.49,
+      "end": 158.66
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "南部─雙博自行車道",
+     "pinyin": "Nánbù- Shuāngbó zìxíngchēdào",
+     "english": "South: Shuangbo (Dual Museum) Bikeway",
+     "segs": [
+      {
+       "h": "南部",
+       "p": "nánbù-"
+      },
+      {
+       "h": "─",
+       "p": ""
+      },
+      {
+       "h": "雙博",
+       "p": "Shuāngbó"
+      },
+      {
+       "h": "自行車道",
+       "p": "zìxíngchēdào"
+      }
+     ],
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 159.56,
+      "end": 163.36
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "這條路線從臺南的臺灣歷史博物館出發。",
+     "pinyin": "Zhè tiáo lùxiàn cóng Táinán de Táiwān Lìshǐ Bówùguǎn chūfā.",
+     "english": "This route starts from the National Museum of Taiwan History in Tainan.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "臺南",
+       "p": "Táinán",
+       "wordId": "b5-4-53"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "臺灣歷史博物館",
+       "p": "TáiwānLìshǐBówùguǎn",
+       "wordId": "b5-4-54"
+      },
+      {
+       "h": "出發",
+       "p": "chūfā",
+       "wordId": "b5-4-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 164.4,
+      "end": 169.71
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "前面的路段有安平古堡、億載金城等有名的歷史建築，後面會經過河岸和海岸，",
+     "pinyin": "Qiánmiàn de lùduàn yǒu Ānpíng Gǔbǎo, Yìzǎijīnchéng děng yǒumíng de lìshǐ jiànzhú, hòumiàn huì jīngguò hé’àn hàn hǎi’àn,",
+     "english": "The first section has famous historic buildings such as Anping Fort and the Eternal Golden Castle, and the later section passes along the riverbank and the coast,",
+     "segs": [
+      {
+       "h": "前面",
+       "p": "qiánmiàn",
+       "wordId": "b2-7-22"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路段",
+       "p": "lùduàn",
+       "wordId": "b5-3-35"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "安平古堡",
+       "p": "ĀnpíngGǔbǎo",
+       "wordId": "b5-4-55"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "億載金城",
+       "p": "Yìzǎijīnchéng",
+       "wordId": "b5-4-56"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "後面",
+       "p": "hòumiàn",
+       "wordId": "b2-7-17"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "經過",
+       "p": "jīngguò",
+       "wordId": "b4-7-9"
+      },
+      {
+       "h": "河岸",
+       "p": "hé’àn",
+       "wordId": "b5-4-24"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "海岸",
+       "p": "hǎi’àn",
+       "wordId": "b4-9-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 170.42,
+      "end": 182.75
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "生態環境豐富。欣賞了歷史和自然景點，最後到達終點─奇美博物館。",
+     "pinyin": "shēngtài huánjìng fēngfù. Xīnshǎngle lìshǐ hàn zìrán jǐngdiǎn, zuìhòu dàodá zhōngdiǎn Qíměi Bówùguǎn.",
+     "english": "with a rich ecology. After enjoying the historical and natural sights, you finally arrive at the end point, the Chimei Museum.",
+     "segs": [
+      {
+       "h": "生態",
+       "p": "shēngtài",
+       "wordId": "b5-4-28"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "豐富",
+       "p": "fēngfù",
+       "wordId": "b4-4-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "欣賞了",
+       "p": "xīnshǎngle"
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "自然",
+       "p": "zìrán",
+       "wordId": "b5-4-21"
+      },
+      {
+       "h": "景點",
+       "p": "jǐngdiǎn",
+       "wordId": "b4-9-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "最後",
+       "p": "zuìhòu",
+       "wordId": "b3-10-3"
+      },
+      {
+       "h": "到達",
+       "p": "dàodá",
+       "wordId": "b5-4-29"
+      },
+      {
+       "h": "終點",
+       "p": "zhōngdiǎn",
+       "wordId": "b5-4-30"
+      },
+      {
+       "h": "─",
+       "p": ""
+      },
+      {
+       "h": "奇美博物館",
+       "p": "QíměiBówùguǎn",
+       "wordId": "b5-4-57"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 183.26,
+      "end": 194.58
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "還有，2012年CNNgo網站公布了全球十大最美的單車路線，日月潭環湖自行車道也在名單上。",
+     "pinyin": "Háiyǒu, 2012 nián CNNgo wǎngzhàn gōngbùle quánqiú shí dà zuì měi de dānchē lùxiàn, Rìyuètán huánhú zìxíngchēdào yě zài míngdān shàng.",
+     "english": "Also, in 2012 the CNNgo website announced the ten most beautiful cycling routes in the world, and the Sun Moon Lake round-the-lake bikeway was on the list.",
+     "segs": [
+      {
+       "h": "還有",
+       "p": "háiyǒu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "2012",
+       "p": "2012"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "CNNgo",
+       "p": "CNNgo"
+      },
+      {
+       "h": "網站",
+       "p": "wǎngzhàn"
+      },
+      {
+       "h": "公布了",
+       "p": "gōngbùle"
+      },
+      {
+       "h": "全球",
+       "p": "quánqiú",
+       "wordId": "b5-4-25"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "美",
+       "p": "měi",
+       "wordId": "b3-2-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "單車",
+       "p": "dānchē",
+       "wordId": "b5-4-1"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "日月潭",
+       "p": "Rìyuètán",
+       "wordId": "b5-3-54"
+      },
+      {
+       "h": "環湖",
+       "p": "huánhú"
+      },
+      {
+       "h": "自行車道",
+       "p": "zìxíngchēdào"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "名單",
+       "p": "míngdān",
+       "wordId": "b5-4-33"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 195.51,
+      "end": 209.92
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "車道沿著湖邊建造，可以邊騎邊欣賞日月潭美景。",
+     "pinyin": "Chēdào yánzhe húbiān jiànzào, kěyǐ biān qí biān xīnshǎng Rìyuètán měijǐng.",
+     "english": "The path is built along the lakeshore, so you can enjoy the beautiful view of Sun Moon Lake as you ride.",
+     "segs": [
+      {
+       "h": "車道",
+       "p": "chēdào",
+       "wordId": "b5-4-7"
+      },
+      {
+       "h": "沿著",
+       "p": "yánzhe",
+       "wordId": "b5-4-34"
+      },
+      {
+       "h": "湖邊",
+       "p": "húbiān"
+      },
+      {
+       "h": "建造",
+       "p": "jiànzào",
+       "wordId": "b5-3-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "邊",
+       "p": "biān"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "邊",
+       "p": "biān"
+      },
+      {
+       "h": "欣賞",
+       "p": "xīnshǎng",
+       "wordId": "b4-6-21"
+      },
+      {
+       "h": "日月潭",
+       "p": "Rìyuètán",
+       "wordId": "b5-3-54"
+      },
+      {
+       "h": "美景",
+       "p": "měijǐng",
+       "wordId": "b5-3-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 210.83,
+      "end": 217.69
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "其中最迷人的路段是四百公尺左右的水上自行車道，",
+     "pinyin": "Qízhōng zuì mírén de lùduàn shì sìbǎi gōngchǐ zuǒyòu de shuǐ shàng zìxíngchēdào,",
+     "english": "The most charming section is the lakeside bike path over the water, about four hundred meters long,",
+     "segs": [
+      {
+       "h": "其中",
+       "p": "qízhōng"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "迷人",
+       "p": "mírén",
+       "wordId": "b5-4-35"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路段",
+       "p": "lùduàn",
+       "wordId": "b5-3-35"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "四百",
+       "p": "sìbǎi"
+      },
+      {
+       "h": "公尺",
+       "p": "gōngchǐ",
+       "wordId": "b5-4-36"
+      },
+      {
+       "h": "左右",
+       "p": "zuǒyòu",
+       "wordId": "b4-2-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "自行車道",
+       "p": "zìxíngchēdào"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 218.58,
+      "end": 225.68
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "讓人好像騎進了風景明信片裡面一樣。",
+     "pinyin": "ràng rén hǎoxiàng qíjìnle fēngjǐng míngxìnpiàn lǐmiàn yíyàng.",
+     "english": "which makes you feel as if you had ridden into a scenic postcard.",
+     "segs": [
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "好像",
+       "p": "hǎoxiàng",
+       "wordId": "b3-3-24"
+      },
+      {
+       "h": "騎進了",
+       "p": "qíjìnle"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "明信片",
+       "p": "míngxìnpiàn",
+       "wordId": "b5-4-37"
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 226.42,
+      "end": 231.26
+     }
+    },
+    {
+     "id": "d1-25",
+     "speaker": "A",
+     "hanzi": "騎腳踏車繞日月潭一圈差不多三十公里，一般來說，只要半天就可以完成。",
+     "pinyin": "Qí jiǎotàchē rào Rìyuètán yì quān chābùduō sānshí gōnglǐ, yìbān láishuō, zhǐyào bàntiān jiù kěyǐ wánchéng.",
+     "english": "A bike ride around Sun Moon Lake is about thirty kilometers; generally speaking, it takes only half a day to finish.",
+     "segs": [
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "腳踏車",
+       "p": "jiǎotàchē",
+       "wordId": "b4-4-34"
+      },
+      {
+       "h": "繞",
+       "p": "rào",
+       "wordId": "b5-4-38"
+      },
+      {
+       "h": "日月潭",
+       "p": "Rìyuètán",
+       "wordId": "b5-3-54"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "圈",
+       "p": "quān",
+       "wordId": "b5-4-39"
+      },
+      {
+       "h": "差不多",
+       "p": "chābùduō",
+       "wordId": "b1-10-16"
+      },
+      {
+       "h": "三十",
+       "p": "sānshí"
+      },
+      {
+       "h": "公里",
+       "p": "gōnglǐ",
+       "wordId": "b5-4-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一般來說",
+       "p": "yìbānláishuō",
+       "wordId": "b4-10-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "只要",
+       "p": "zhǐyào",
+       "wordId": "b4-7-4"
+      },
+      {
+       "h": "半天",
+       "p": "bàntiān"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "完成",
+       "p": "wánchéng",
+       "wordId": "b5-3-33"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 232.15,
+      "end": 242.27
+     }
+    },
+    {
+     "id": "d1-26",
+     "speaker": "A",
+     "hanzi": "現在全球都重視環境保護，騎單車不僅是一種休閒活動，用自行車當作交通工具，",
+     "pinyin": "Xiànzài quánqiú dōu zhòngshì huánjìng bǎohù, qí dānchē bùjǐn shì yì zhǒng xiūxián huódòng, yòng zìxíngchē dàngzuò jiāotōng gōngjù,",
+     "english": "Now the whole world values environmental protection; cycling is not only a leisure activity, and using a bicycle as a means of transportation",
+     "segs": [
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "全球",
+       "p": "quánqiú",
+       "wordId": "b5-4-25"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "保護",
+       "p": "bǎohù",
+       "wordId": "b5-2-48"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "單車",
+       "p": "dānchē",
+       "wordId": "b5-4-1"
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "休閒",
+       "p": "xiūxián",
+       "wordId": "b4-5-5"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "當作",
+       "p": "dàngzuò",
+       "wordId": "b5-4-40"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "工具",
+       "p": "gōngjù",
+       "wordId": "b4-2-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 243.17,
+      "end": 254.94
+     }
+    },
+    {
+     "id": "d1-27",
+     "speaker": "A",
+     "hanzi": "更讓旅遊多一點綠色。歡迎你騎上鐵馬，認識臺灣的美好。",
+     "pinyin": "gèng ràng lǚyóu duō yìdiǎn lǜsè. Huānyíng nǐ qíshàng tiěmǎ, rènshì Táiwān de měihǎo.",
+     "english": "makes travel a little greener. You are welcome to get on your bike (鐵馬, literally \"iron horse\") and get to know the beauty of Taiwan.",
+     "segs": [
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "旅遊",
+       "p": "lǚyóu",
+       "wordId": "b5-4-10"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "綠色",
+       "p": "lǜsè"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "騎上",
+       "p": "qíshàng"
+      },
+      {
+       "h": "鐵馬",
+       "p": "tiěmǎ",
+       "wordId": "b5-4-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "美好",
+       "p": "měihǎo",
+       "wordId": "b4-1-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 255.25,
+      "end": 263.69
+     }
+    }
+   ],
+   "setting": "An essay about bike routes in Taiwan: the island's first bikes-only path, a railway turned bikeway, and two long routes through history and nature."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "yet, but (contrary to expectation)",
+    "zh": "卻"
+   },
+   "pattern": "A，（可是/但是）B + 卻 + V/Adj",
+   "explanation": [
+    "**卻** marks a result that is the opposite of what the first clause would lead you to expect: \"yet\", \"but in fact\". It sits after the subject and before the verb or adjective of the second clause.",
+    "It can be combined with 但是 or 可是 for emphasis, as in 可是早上卻下雨了."
+   ],
+   "examples": [
+    {
+     "hanzi": "臺灣地方不大，卻有著豐富多樣的地理環境。",
+     "pinyin": "Táiwān dìfāng bú dà, què yǒuzhe fēngfù duōyàng de dìlǐ huánjìng.",
+     "english": "Taiwan is not a large place, yet it has a rich and diverse geographical environment.",
+     "segs": [
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "卻",
+       "p": "què"
+      },
+      {
+       "h": "有著",
+       "p": "yǒuzhe"
+      },
+      {
+       "h": "豐富",
+       "p": "fēngfù",
+       "wordId": "b4-4-7"
+      },
+      {
+       "h": "多樣",
+       "p": "duōyàng",
+       "wordId": "b5-4-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地理",
+       "p": "dìlǐ"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "天氣預報說今天是晴天，可是早上卻下雨了。",
+     "pinyin": "Tiānqìyùbào shuō jīntiān shì qíngtiān, kěshì zǎoshàng què xiàyǔ le.",
+     "english": "The weather forecast said today would be sunny, but it rained in the morning after all.",
+     "segs": [
+      {
+       "h": "天氣預報",
+       "p": "Tiānqìyùbào",
+       "wordId": "b2-1-25"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "晴天",
+       "p": "qíngtiān",
+       "wordId": "b2-1-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "早上",
+       "p": "zǎoshàng",
+       "wordId": "b2-8-2"
+      },
+      {
+       "h": "卻",
+       "p": "què"
+      },
+      {
+       "h": "下雨",
+       "p": "xiàyǔ",
+       "wordId": "b2-1-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這間房子的地點很好，交通也方便，租金卻不貴，所以很快就有人租了。",
+     "pinyin": "Zhè jiān fángzi de dìdiǎn hěn hǎo, jiāotōng yě fāngbiàn, zūjīn què bú guì, suǒyǐ hěn kuài jiù yǒu rén zū le.",
+     "english": "This house is in a good location and has convenient transportation, yet the rent is not expensive, so someone rented it very quickly.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "Zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "間",
+       "p": "jiān",
+       "wordId": "b2-7-15"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地點",
+       "p": "dìdiǎn",
+       "wordId": "b5-2-26"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "租金",
+       "p": "zūjīn",
+       "wordId": "b4-3-24"
+      },
+      {
+       "h": "卻",
+       "p": "què"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "租",
+       "p": "zū",
+       "wordId": "b3-2-23"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ],
+   "watchOut": "Put 卻 after the subject: 他卻不來 (not 卻他不來)."
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "whenever it is [a time], always …",
+    "zh": "每到…，都…"
+   },
+   "pattern": "每到 + time，（S）都 + V",
+   "explanation": [
+    "**每到** + a time or occasion means \"whenever it comes to …\" or \"every time it is …\". The main clause says what happens each time, and usually contains **都** (\"always\", \"every time\").",
+    "The time word is often followed by 的時候, as in 每到放假的時候."
+   ],
+   "examples": [
+    {
+     "hanzi": "這條自行車道很適合親子旅遊。每到放假的時候，都會吸引許多人。",
+     "pinyin": "Zhè tiáo zìxíngchēdào hěn shìhé qīnzǐ lǚyóu. Měi dào fàngjià de shíhòu, dōu huì xīyǐn xǔduō rén.",
+     "english": "This bike path is very suitable for family trips. Whenever there is a holiday, it attracts a lot of people.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "Zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "自行車道",
+       "p": "zìxíngchēdào"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "親子",
+       "p": "qīnzǐ",
+       "wordId": "b5-4-9"
+      },
+      {
+       "h": "旅遊",
+       "p": "lǚyóu",
+       "wordId": "b5-4-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "每",
+       "p": "Měi"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "放假",
+       "p": "fàngjià",
+       "wordId": "b4-9-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "吸引",
+       "p": "xīyǐn",
+       "wordId": "b4-5-6"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "每到上下班的時候，這條路都會塞車，搭捷運比較不容易遲到。",
+     "pinyin": "Měi dào shàng xiàbān de shíhòu, zhè tiáo lù dōu huì sāichē, dā jiéyùn bǐjiào bù róngyì chídào.",
+     "english": "Every time it is rush hour, this road gets jammed, and taking the MRT makes it less likely that you will be late.",
+     "segs": [
+      {
+       "h": "每",
+       "p": "Měi"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "下班",
+       "p": "xiàbān",
+       "wordId": "b2-8-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "路",
+       "p": "lù"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "塞車",
+       "p": "sāichē",
+       "wordId": "b4-2-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "遲到",
+       "p": "chídào",
+       "wordId": "b4-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "每到比賽前一天，他都很緊張，總是擔心自己練習得不夠。",
+     "pinyin": "Měi dào bǐsài qián yìtiān, tā dōu hěn jǐnzhāng, zǒngshì dānxīn zìjǐ liànxí dé bú gòu.",
+     "english": "Every time it is the day before a competition, he gets very nervous and always worries that he hasn't practiced enough.",
+     "segs": [
+      {
+       "h": "每",
+       "p": "Měi"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "比賽",
+       "p": "bǐsài",
+       "wordId": "b3-9-21"
+      },
+      {
+       "h": "前",
+       "p": "qián"
+      },
+      {
+       "h": "一天",
+       "p": "yìtiān",
+       "wordId": "b2-8-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "緊張",
+       "p": "jǐnzhāng",
+       "wordId": "b3-10-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "總是",
+       "p": "zǒngshì",
+       "wordId": "b4-6-25"
+      },
+      {
+       "h": "擔心",
+       "p": "dānxīn",
+       "wordId": "b4-1-10"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "練習",
+       "p": "liànxí",
+       "wordId": "b1-10-18"
+      },
+      {
+       "h": "得",
+       "p": "dé",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "夠",
+       "p": "gòu",
+       "wordId": "b4-4-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "among them, of which",
+    "zh": "其中"
+   },
+   "pattern": "…，其中 + 最/一些…",
+   "explanation": [
+    "**其中** refers back to a group or whole that was just mentioned and picks out part of it: \"among them\", \"of which\". What follows is a part, an example or a superlative from that group.",
+    "It begins a new clause and replaces repeating the group noun."
+   ],
+   "examples": [
+    {
+     "hanzi": "日月潭環湖車道差不多三十公里，其中最迷人的路段是四百公尺左右的水上自行車道。",
+     "pinyin": "Rìyuètán huánhú chēdào chābùduō sānshí gōnglǐ, qízhōng zuì mírén de lùduàn shì sìbǎi gōngchǐ zuǒyòu de shuǐ shàng zìxíngchēdào.",
+     "english": "The bikeway around Sun Moon Lake is about thirty kilometers, and its most charming section is the lakeside bike path of about four hundred meters over the water.",
+     "segs": [
+      {
+       "h": "日月潭",
+       "p": "Rìyuètán",
+       "wordId": "b5-3-54"
+      },
+      {
+       "h": "環湖",
+       "p": "huánhú"
+      },
+      {
+       "h": "車道",
+       "p": "chēdào",
+       "wordId": "b5-4-7"
+      },
+      {
+       "h": "差不多",
+       "p": "chābùduō",
+       "wordId": "b1-10-16"
+      },
+      {
+       "h": "三十",
+       "p": "sānshí"
+      },
+      {
+       "h": "公里",
+       "p": "gōnglǐ",
+       "wordId": "b5-4-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "其中",
+       "p": "qízhōng"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "迷人",
+       "p": "mírén",
+       "wordId": "b5-4-35"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "路段",
+       "p": "lùduàn",
+       "wordId": "b5-3-35"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "四百",
+       "p": "sìbǎi"
+      },
+      {
+       "h": "公尺",
+       "p": "gōngchǐ",
+       "wordId": "b5-4-36"
+      },
+      {
+       "h": "左右",
+       "p": "zuǒyòu",
+       "wordId": "b4-2-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "水",
+       "p": "shuǐ",
+       "wordId": "b2-4-20"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "自行車道",
+       "p": "zìxíngchēdào"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "CNNgo網站公布了全球十大最美的單車路線，其中一條在臺灣。",
+     "pinyin": "CNNgo wǎngzhàn gōngbùle quánqiú shí dà zuì měi de dānchē lùxiàn, qízhōng yì tiáo zài Táiwān.",
+     "english": "The CNNgo website announced the ten most beautiful cycling routes in the world, and one of them is in Taiwan.",
+     "segs": [
+      {
+       "h": "CNNgo",
+       "p": "CNNgo"
+      },
+      {
+       "h": "網站",
+       "p": "wǎngzhàn"
+      },
+      {
+       "h": "公布了",
+       "p": "gōngbùle"
+      },
+      {
+       "h": "全球",
+       "p": "quánqiú",
+       "wordId": "b5-4-25"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "美",
+       "p": "měi",
+       "wordId": "b3-2-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "單車",
+       "p": "dānchē",
+       "wordId": "b5-4-1"
+      },
+      {
+       "h": "路線",
+       "p": "lùxiàn",
+       "wordId": "b4-4-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "其中",
+       "p": "qízhōng"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "條",
+       "p": "tiáo",
+       "wordId": "b4-4-11"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他買了很多紀念品帶回國送給朋友，其中最受歡迎的是臺灣茶。",
+     "pinyin": "Tā mǎi le hěnduō jìniànpǐn dài huí guó sòng gěi péngyǒu, qízhōng zuì shòuhuānyíng de shì Táiwān chá.",
+     "english": "He bought many souvenirs to take home as gifts for friends, and the most popular of them was Taiwanese tea.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "Tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "很多",
+       "p": "hěnduō"
+      },
+      {
+       "h": "紀念品",
+       "p": "jìniànpǐn",
+       "wordId": "b4-10-17"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "國",
+       "p": "guó"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "其中",
+       "p": "qízhōng"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is special about the Guanshan Township Loop Bike Path in Taitung?",
+   "options": [
+    "It is Taiwan's first bike path for bicycles only, so there are no cars or scooters",
+    "It is built on top of the sea",
+    "It is the longest path in Taiwan",
+    "It runs through a railway tunnel only"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-5"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What was the Houfeng Bikeway in Taichung originally?",
+   "options": [
+    "Part of the main route of the western railway",
+    "A river",
+    "A school playground",
+    "A road for cars"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is the most famous feature of the Houfeng route?",
+   "options": [
+    "The Chimei Museum",
+    "The Taipei Confucius Temple",
+    "A lake with floating bike paths",
+    "The Hualiang Steel Bridge over the Dajia River"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does the southern Dual Museum bike route end?",
+   "options": [
+    "At Dihua Street",
+    "At the Tamsui River",
+    "At the Chimei Museum",
+    "At Anping Fort"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-20"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How long does a bike ride around Sun Moon Lake usually take?",
+   "options": [
+    "About one hour",
+    "A whole week",
+    "About half a day",
+    "About three days"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-25"
+   ]
+  }
+ ],
+ "blurb": "An essay on the best bike paths in Taiwan, from Taitung to Sun Moon Lake.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-4-text.mp3",
+    "duration": 264.01,
+    "bytes": 1056524
+   }
+  }
+ }
+}

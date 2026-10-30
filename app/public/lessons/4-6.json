@@ -1,0 +1,3220 @@
+{
+ "schema": 1,
+ "id": "4-6",
+ "book": 4,
+ "lesson": 6,
+ "title": {
+  "zh": "臺北的特色",
+  "pinyin": "Táiběi de Tèsè",
+  "en": "The Features of Taipei"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe city scenes.",
+    "Compare differences among cities.",
+    "Talk about city life."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "高莉亞已經在臺北住了四個多月了，不管生活、工作都算是適應了。",
+     "pinyin": "Gāo Lìyǎ yǐjīng zài Táiběi zhùle sì ge duō yuè le, bùguǎn shēnghuó, gōngzuò dōu suànshì shìyìng le.",
+     "english": "Gloria Gao has already lived in Taipei for more than four months, and she has more or less adapted, both in daily life and at work.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "Gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "住了",
+       "p": "zhùle"
+      },
+      {
+       "h": "四",
+       "p": "sì",
+       "wordId": "b1-7-20"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不管",
+       "p": "bùguǎn",
+       "wordId": "b4-5-9"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "算是",
+       "p": "suànshì"
+      },
+      {
+       "h": "適應",
+       "p": "shìyìng",
+       "wordId": "b3-6-4"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 12.06
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "雖然高莉亞早就知道臺灣跟美國不一樣，但是她沒想到臺北還有很多特別的情形。",
+     "pinyin": "Suīrán Gāo Lìyǎ zǎo jiù zhīdào Táiwān gēn Měiguó bù yíyàng, dànshì tā méi xiǎngdào Táiběi hái yǒu hěn duō tèbié de qíngxíng.",
+     "english": "Although Gloria had long known that Taiwan is different from the United States, she hadn't expected Taipei to have so many special features.",
+     "segs": [
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "高",
+       "p": "Gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "一樣",
+       "p": "yíyàng",
+       "wordId": "b2-4-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "沒想到",
+       "p": "méixiǎngdào",
+       "wordId": "b4-2-32"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "特別",
+       "p": "tèbié",
+       "wordId": "b3-5-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "情形",
+       "p": "qíngxíng",
+       "wordId": "b3-4-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 13.39,
+      "end": 27.9
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "首先，在臺北會看到不同的建築，有中式的、日式的或是西式的，",
+     "pinyin": "Shǒuxiān, zài Táiběi huì kàndào bùtóng de jiànzhú, yǒu zhōngshì de, rìshì de huòshì xīshì de,",
+     "english": "First, in Taipei you can see different kinds of buildings: Chinese-style, Japanese-style, and Western-style.",
+     "segs": [
+      {
+       "h": "首先",
+       "p": "shǒuxiān",
+       "wordId": "b4-6-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "不同",
+       "p": "bùtóng",
+       "wordId": "b3-5-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "中式",
+       "p": "zhōngshì",
+       "wordId": "b4-6-4"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "日式",
+       "p": "rìshì",
+       "wordId": "b4-6-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "西式",
+       "p": "xīshì",
+       "wordId": "b4-6-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 29.35,
+      "end": 41.52
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "高莉亞聽說這跟臺灣的歷史有關係。",
+     "pinyin": "Gāo Lìyǎ tīngshuō zhè gēn Táiwān de lìshǐ yǒu guānxì.",
+     "english": "Gloria heard this is related to Taiwan's history.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "Gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "關係",
+       "p": "guānxì",
+       "wordId": "b4-6-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 42.89,
+      "end": 48.36
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "除了傳統的建築，也有現代的，最有名的就是臺北101大樓。",
+     "pinyin": "Chúle chuántǒng de jiànzhú, yě yǒu xiàndài de, zuì yǒumíng de jiùshì Táiběi 101 dàlóu.",
+     "english": "Besides traditional buildings, there are also modern ones; the most famous is Taipei 101.",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "有名",
+       "p": "yǒumíng",
+       "wordId": "b3-4-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "就是",
+       "p": "jiùshì"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "101",
+       "p": "101"
+      },
+      {
+       "h": "大樓",
+       "p": "dàlóu",
+       "wordId": "b4-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 49.63,
+      "end": 60.19
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "觀光客幾乎都會到最高一層樓去看看風景。",
+     "pinyin": "Guānguāng kè jīhū dōu huì dào zuì gāo yì céng lóu qù kànkàn fēngjǐng.",
+     "english": "Tourists almost all go to the top floor to look at the view.",
+     "segs": [
+      {
+       "h": "觀光客",
+       "p": "guānguāngkè",
+       "wordId": "b4-6-11"
+      },
+      {
+       "h": "幾乎",
+       "p": "jīhū",
+       "wordId": "b4-5-23"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "高",
+       "p": "gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "層",
+       "p": "céng",
+       "wordId": "b4-6-13"
+      },
+      {
+       "h": "樓",
+       "p": "lóu",
+       "wordId": "b2-8-12"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "風景",
+       "p": "fēngjǐng",
+       "wordId": "b3-2-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 61.05,
+      "end": 68.09
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "晚上，從上往下看，五顏六色的燈光讓臺北變得更美了。",
+     "pinyin": "Wǎnshàng, cóng shàng wǎng xià kàn, wǔyánliùsè de dēngguāng ràng Táiběi biàn de gèng měi le.",
+     "english": "At night, looking down from above, the colorful lights make Taipei even more beautiful.",
+     "segs": [
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "往",
+       "p": "wǎng",
+       "wordId": "b4-2-11"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "五顏六色",
+       "p": "wǔyánliùsè",
+       "wordId": "b4-6-35"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "燈光",
+       "p": "dēngguāng",
+       "wordId": "b4-6-14"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "變",
+       "p": "biàn",
+       "wordId": "b4-6-15"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "美",
+       "p": "měi",
+       "wordId": "b3-2-15"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 69.25,
+      "end": 78.97
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "臺北還有很多值得去參觀的地方，像博物館跟寺廟。",
+     "pinyin": "Táiběi hái yǒu hěn duō zhídé qù cānguān de dìfāng, xiàng bówùguǎn gēn sìmiào.",
+     "english": "Taipei has many other places worth visiting, such as museums and temples.",
+     "segs": [
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "值得",
+       "p": "zhídé",
+       "wordId": "b4-6-16"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "參觀",
+       "p": "cānguān",
+       "wordId": "b4-6-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "像",
+       "p": "xiàng",
+       "wordId": "b4-1-16"
+      },
+      {
+       "h": "博物館",
+       "p": "bówùguǎn",
+       "wordId": "b4-6-18"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "寺廟",
+       "p": "sìmiào",
+       "wordId": "b4-6-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 80.38,
+      "end": 90.05
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "在博物館，可以看到很多古物。",
+     "pinyin": "Zài bówùguǎn, kěyǐ kàndào hěn duō gǔwù.",
+     "english": "In museums, you can see many antiques.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "博物館",
+       "p": "bówùguǎn",
+       "wordId": "b4-6-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "古物",
+       "p": "gǔwù",
+       "wordId": "b4-6-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 91.57,
+      "end": 96.57
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "在寺廟，能欣賞傳統建築的特色，也能了解華人的宗教信仰。",
+     "pinyin": "Zài sìmiào, néng xīnshǎng chuántǒng jiànzhú de tèsè, yě néng liǎojiě Huárén de zōngjiào xìnyǎng.",
+     "english": "In temples, you can admire the features of traditional architecture and also learn about Chinese people's religious beliefs.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "寺廟",
+       "p": "sìmiào",
+       "wordId": "b4-6-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "欣賞",
+       "p": "xīnshǎng",
+       "wordId": "b4-6-21"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "華人",
+       "p": "Huárén",
+       "wordId": "b3-5-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "信仰",
+       "p": "xìnyǎng",
+       "wordId": "b4-6-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 97.88,
+      "end": 108.52
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "除了各式各樣的建築，還有一個讓高莉亞覺得非常有趣的現象，",
+     "pinyin": "Chúle gè shì gè yàng de jiànzhú, hái yǒu yí ge ràng Gāo Lìyǎ juéde fēicháng yǒuqù de xiànxiàng,",
+     "english": "Besides the many kinds of buildings, there is another phenomenon that Gloria finds very interesting:",
+     "segs": [
+      {
+       "h": "除了",
+       "p": "chúle",
+       "wordId": "b4-1-14"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "式",
+       "p": "shì"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "樣",
+       "p": "yàng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "高",
+       "p": "Gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "有趣",
+       "p": "yǒuqù",
+       "wordId": "b3-5-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "現象",
+       "p": "xiànxiàng",
+       "wordId": "b4-6-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 110.49,
+      "end": 120.98
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "就是到處可以看到餐廳跟飲料店。",
+     "pinyin": "jiùshì dàochù kěyǐ kàndào cāntīng gēn yǐnliào diàn.",
+     "english": "you can see restaurants and drink shops everywhere.",
+     "segs": [
+      {
+       "h": "就是",
+       "p": "jiùshì"
+      },
+      {
+       "h": "到處",
+       "p": "dàochù",
+       "wordId": "b3-2-12"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "飲料店",
+       "p": "yǐnliàodiàn",
+       "wordId": "b4-6-36"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 121.76,
+      "end": 127.45
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "而且總是有人在門口排隊，等著進去吃飯、等著外帶飲料。",
+     "pinyin": "Érqiě zǒngshì yǒu rén zài ménkǒu páiduì, děngzhe jìnqù chīfàn, děngzhe wàidài yǐnliào.",
+     "english": "Moreover, there are always people lining up at the door, waiting to go in to eat or waiting to buy drinks to take away.",
+     "segs": [
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "總是",
+       "p": "zǒngshì",
+       "wordId": "b4-6-25"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "門口",
+       "p": "ménkǒu"
+      },
+      {
+       "h": "排隊",
+       "p": "páiduì",
+       "wordId": "b4-6-26"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "等著",
+       "p": "děngzhe"
+      },
+      {
+       "h": "進去",
+       "p": "jìnqù"
+      },
+      {
+       "h": "吃飯",
+       "p": "chīfàn",
+       "wordId": "b1-9-19"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "等著",
+       "p": "děngzhe"
+      },
+      {
+       "h": "外帶",
+       "p": "wàidài",
+       "wordId": "b4-6-28"
+      },
+      {
+       "h": "飲料",
+       "p": "yǐnliào",
+       "wordId": "b2-4-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 128.56,
+      "end": 138.37
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "這個情形讓高莉亞覺得，「吃美食」對臺灣人來說，是非常重要的一件事。",
+     "pinyin": "Zhè ge qíngxíng ràng Gāo Lìyǎ juéde, chī měishí duì Táiwān rén lái shuō, shì fēicháng zhòngyào de yí jiàn shì.",
+     "english": "This situation makes Gloria feel that \"eating good food\" is a very important thing to Taiwanese people.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "情形",
+       "p": "qíngxíng",
+       "wordId": "b3-4-9"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "高",
+       "p": "Gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "件",
+       "p": "jiàn",
+       "wordId": "b2-2-4"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 139.86,
+      "end": 151.69
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "高莉亞還發現，跟很多大城市比起來，臺北是一個很安全的城市。",
+     "pinyin": "Gāo Lìyǎ hái fāxiàn, gēn hěn duō dà chéngshì bǐqǐlái, Táiběi shì yí ge hěn ānquán de chéngshì.",
+     "english": "Gloria also discovered that, compared with many big cities, Taipei is a very safe city.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "Gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "發現",
+       "p": "fāxiàn",
+       "wordId": "b3-8-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "比起來",
+       "p": "bǐqǐlái",
+       "wordId": "b4-6-37"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "安全",
+       "p": "ānquán",
+       "wordId": "b4-6-30"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 152.84,
+      "end": 163.48
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "她晚上可以去逛夜市，可以跟同事去喝酒，玩到半夜才回家都沒問題。",
+     "pinyin": "Tā wǎnshàng kěyǐ qù guàng yèshì, kěyǐ gēn tóngshì qù hējiǔ, wándào bànyè cái huíjiā dōu méi wèntí.",
+     "english": "In the evening she can go to the night market or go drinking with colleagues, and staying out until midnight before going home is no problem.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "逛",
+       "p": "guàng"
+      },
+      {
+       "h": "夜市",
+       "p": "yèshì",
+       "wordId": "b4-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "同事",
+       "p": "tóngshì",
+       "wordId": "b1-9-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "喝酒",
+       "p": "hējiǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "玩到",
+       "p": "wándào"
+      },
+      {
+       "h": "半夜",
+       "p": "bànyè",
+       "wordId": "b4-6-31"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "回家",
+       "p": "huíjiā",
+       "wordId": "b3-3-28"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 164.2,
+      "end": 176.59
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "臺北路上車很多，交通有點亂，但是臺灣人很友善，生活也很方便，",
+     "pinyin": "Táiběi lùshàng chē hěn duō, jiāotōng yǒu diǎn luàn, dànshì Táiwān rén hěn yǒushàn, shēnghuó yě hěn fāngbiàn,",
+     "english": "The roads in Taipei are full of cars and traffic is a bit chaotic, but Taiwanese people are very friendly and life is convenient too,",
+     "segs": [
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "路上",
+       "p": "lùshàng"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "亂",
+       "p": "luàn",
+       "wordId": "b4-6-32"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "但是",
+       "p": "dànshì",
+       "wordId": "b2-9-10"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "友善",
+       "p": "yǒushàn",
+       "wordId": "b3-10-29"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 177.63,
+      "end": 190.03
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "高莉亞認為臺北是一個適合居住的城市。",
+     "pinyin": "Gāo Lìyǎ rènwéi Táiběi shì yí ge shìhé jūzhù de chéngshì.",
+     "english": "so Gloria thinks Taipei is a city suitable for living in.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "Gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "認為",
+       "p": "rènwéi",
+       "wordId": "b4-4-17"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "居住",
+       "p": "jūzhù",
+       "wordId": "b4-6-33"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 190.73,
+      "end": 197.72
+     }
+    }
+   ],
+   "setting": "A short essay about what Gloria noticed in Taipei after more than four months."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "Completion-to-date with Double 了",
+    "zh": "了"
+   },
+   "pattern": "了",
+   "explanation": [
+    "The particle 了le is used twice in a sentence pattern that states the duration of an action (S+ [ 已經] +V + 了+ Duration + 了) at a time when the action remains ongoing. Note that the adverb 已經yǐjīng often precedes the verb (Example 1). The logical implication of this double了le particle sentence pattern differs from that of the (V+ 了+ Duration) sentence pattern presented in Lesson 8 of Book II, where only a single 了le particle is appended to the verb. That single 了le particle pattern expresses the duration of an action completed in the past that is not ongoing at the time the sentence is spoken (Example 2)."
+   ],
+   "examples": [
+    {
+     "hanzi": "我們學華語已經學了半年了。",
+     "pinyin": "Wǒmen xué Huáyǔ yǐjīng xuéle bàn nián le.",
+     "english": "We have studied Mandarin for half a year.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "學",
+       "p": "xué",
+       "wordId": "b1-10-1"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "學了",
+       "p": "xuéle"
+      },
+      {
+       "h": "半年",
+       "p": "bànnián",
+       "wordId": "b4-1-12"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞跟麗莎認識了五年了。",
+     "pinyin": "Gāo Lìyǎ gēn Lìshā rènshì le wǔ nián le.",
+     "english": "Gloria has known Lisa for five years.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "Gāo",
+       "wordId": "b4-6-12"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他已經騎了半個小時自行車了，還沒騎到捷運站。",
+     "pinyin": "Tā yǐjīng qíle bàn ge xiǎoshí zìxíngchē le, hái méi qídào jiéyùnzhàn.",
+     "english": "He has been riding a bicycle for half an hour and hasn’t gotten to the MRT station yet.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "騎了",
+       "p": "qíle"
+      },
+      {
+       "h": "半",
+       "p": "bàn",
+       "wordId": "b1-9-12"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "自行車",
+       "p": "zìxíngchē",
+       "wordId": "b4-4-19"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "騎到",
+       "p": "qídào"
+      },
+      {
+       "h": "捷運站",
+       "p": "jiéyùnzhàn",
+       "wordId": "b4-3-36"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我們逛了一個多小時了，妳累不累？",
+     "pinyin": "Wǒmen guàngle yí ge duō xiǎoshí le, nǐ lèi bú lèi?",
+     "english": "We have been shopping for over an hour, are you tired?",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "逛了",
+       "p": "guàngle"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不累，我想再逛逛賣衣服的店。",
+     "pinyin": "Bú lèi, wǒ xiǎng zài guàngguàng mài yīfú de diàn.",
+     "english": "[No, I am] not tired. I want to shop the clothing stores again.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "累",
+       "p": "lèi",
+       "wordId": "b1-4-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "逛逛",
+       "p": "guàngguàng"
+      },
+      {
+       "h": "賣",
+       "p": "mài",
+       "wordId": "b2-8-1"
+      },
+      {
+       "h": "衣服",
+       "p": "yīfú",
+       "wordId": "b2-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "店",
+       "p": "diàn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "A is related to B / A has something to do with B / A depends on B",
+    "zh": "A 跟 B 有關係"
+   },
+   "pattern": "A 跟 B 有關係",
+   "explanation": [
+    "The sentence pattern A 跟gēn B ( 沒) 有關係 (méi)yǒu guānxì makes or denies a logical connection between two situations, in which the second expresses a factor that affects or influences the first. In the affirmative form of the sentence pattern (Example 1), 有關係yǒu guānxì can at times be shortened to 有關yǒu guān (Example 2). The negative form of the sentence pattern concludes with 沒有關係méiyǒu guānxì (Example 3)."
+   ],
+   "examples": [
+    {
+     "hanzi": "牛肉麵的味道跟牛肉的品質有關係。",
+     "pinyin": "Niúròu miàn de wèidào gēn niúròu de pǐnzhí yǒu guānxì.",
+     "english": "The flavor of beef noodles is related to the quality of the beef.",
+     "segs": [
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "牛肉",
+       "p": "niúròu"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "品質",
+       "p": "pǐnzhí",
+       "wordId": "b3-5-17"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "關係",
+       "p": "guānxì",
+       "wordId": "b4-6-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在臺北買到珍珠奶茶很容易跟到處都有飲料店有關係。",
+     "pinyin": "Zài Táiběi mǎidào zhēnzhū nǎichá hěn róngyì gēn dàochù dōu yǒu yǐnliào diàn yǒu guānxì.",
+     "english": "That it is easy to buy Pearl Milk Tea in Taipei is connected with the ubiquity of beverage shops [there].",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "買到",
+       "p": "mǎidào"
+      },
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b4-5-22"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "到處",
+       "p": "dàochù",
+       "wordId": "b3-2-12"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "飲料店",
+       "p": "yǐnliàodiàn",
+       "wordId": "b4-6-36"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "關係",
+       "p": "guānxì",
+       "wordId": "b4-6-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "身體健康跟運動不運動有關。",
+     "pinyin": "Shēntǐ jiànkāng gēn yùndòng bú yùndòng yǒu guān.",
+     "english": "[One’s] physical health pertains to whether or not [one] exercises.",
+     "segs": [
+      {
+       "h": "身體",
+       "p": "shēntǐ",
+       "wordId": "b2-9-23"
+      },
+      {
+       "h": "健康",
+       "p": "jiànkāng",
+       "wordId": "b2-9-19"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "關",
+       "p": "guān"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你覺得人的個性跟住的地方的天氣有關嗎？",
+     "pinyin": "Nǐ juéde rén de gèxìng gēn zhù de dìfāng de tiānqì yǒu guān ma?",
+     "english": "Do you think that a person’s personality is related to the weather where they live?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "個性",
+       "p": "gèxìng",
+       "wordId": "b3-6-14"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "關",
+       "p": "guān"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我覺得個性跟天氣完全沒有關係。",
+     "pinyin": "Wǒ juéde gèxìng gēn tiānqì wánquán méiyǒu guānxì.",
+     "english": "I don’t think personality has any connection with weather.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "個性",
+       "p": "gèxìng",
+       "wordId": "b3-6-14"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "完全",
+       "p": "wánquán",
+       "wordId": "b4-4-27"
+      },
+      {
+       "h": "沒有",
+       "p": "méiyǒu"
+      },
+      {
+       "h": "關係",
+       "p": "guānxì",
+       "wordId": "b4-6-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Particle 著: to express an ongoing state",
+    "zh": "著"
+   },
+   "pattern": "著",
+   "explanation": [
+    "Appending the particle 著zhe to a verb expresses a continuing state or condition that remains uninterrupted throughout either a specified condition (Example 1), or dynamically ongoing at the static moment of description (Example 2). When the V+ particle 著zhe phrase appears before another verbal phrase (V 著+VP), it expresses the manner or circumstances in which the action takes place (Example 3), or that the ongoing state takes place simultaneously with the subsequent verbal phrase action (Example 4)."
+   ],
+   "examples": [
+    {
+     "hanzi": "你別一直坐著，我們出去運動吧。",
+     "pinyin": "Nǐ bié yìzhí zuòzhe, wǒmen chūqù yùndòng ba.",
+     "english": "Don’t just [continuously] sit there, let’s go out and exercise.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "別",
+       "p": "bié",
+       "wordId": "b3-8-21"
+      },
+      {
+       "h": "一直",
+       "p": "yìzhí",
+       "wordId": "b3-4-21"
+      },
+      {
+       "h": "坐著",
+       "p": "zuòzhe"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "出去",
+       "p": "chūqù",
+       "wordId": "b3-9-14"
+      },
+      {
+       "h": "運動",
+       "p": "yùndòng",
+       "wordId": "b1-6-1"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "外面下著雨，你還要去跑步嗎？",
+     "pinyin": "Wàimiàn xiàzhe yǔ, nǐ hái yào qù pǎobù ma?",
+     "english": "It’s raining continually outside. Do you still want to go for a run?",
+     "segs": [
+      {
+       "h": "外面",
+       "p": "wàimiàn",
+       "wordId": "b2-7-19"
+      },
+      {
+       "h": "下著",
+       "p": "xiàzhe"
+      },
+      {
+       "h": "雨",
+       "p": "yǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-10-6"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她喜歡看著電視吃飯。",
+     "pinyin": "Tā xǐhuān kànzhe diànshì chīfàn.",
+     "english": "She likes to eat while watching television.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "看著",
+       "p": "kànzhe"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b4-3-22"
+      },
+      {
+       "h": "吃飯",
+       "p": "chīfàn",
+       "wordId": "b1-9-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你不可以聽著音樂騎摩托車，太危險了。",
+     "pinyin": "Nǐ bù kěyǐ tīngzhe yīnyuè qí mótuōchē, tài wéixiǎn le.",
+     "english": "You cannot ride a motorcycle while listening to music, it is too dangerous.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "聽著",
+       "p": "tīngzhe"
+      },
+      {
+       "h": "音樂",
+       "p": "yīnyuè",
+       "wordId": "b1-6-7"
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "摩托車",
+       "p": "mótuōchē",
+       "wordId": "b4-4-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "危險",
+       "p": "wéixiǎn",
+       "wordId": "b4-4-26"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "Comparing A with B…",
+    "zh": "A 跟 B 比起來"
+   },
+   "pattern": "A 跟 B 比起來",
+   "explanation": [
+    "The sentence pattern A 跟gēn B 比起來bǐqǐlái is used to express the result of comparing two items or situations of inherently comparable type. The clause following 比起來bǐqǐlái expresses the result of the comparison, which can be in favor of either the first, A (Example 1) or the second, B (Example 2). Omitting the first item or situation to be compared before the 跟 gēn B portion of the initial part of the pattern stresses that the comparison result is in favor of A when A is mentioned in the subsequent part of the sentence (Example 3)."
+   ],
+   "examples": [
+    {
+     "hanzi": "珍珠奶茶跟木瓜牛奶比起來，外國人更喜歡珍珠奶茶。",
+     "pinyin": "Zhēnzhū nǎichá gēn mùguā niúnǎi bǐqǐlái, wàiguó rén gèng xǐhuān zhēnzhū nǎichá.",
+     "english": "Comparing bubble tea with papaya milk, foreigners prefer bubble tea.",
+     "segs": [
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b4-5-22"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "木瓜牛奶",
+       "p": "mùguāniúnǎi",
+       "wordId": "b4-5-20"
+      },
+      {
+       "h": "比起來",
+       "p": "bǐqǐlái",
+       "wordId": "b4-6-37"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "外國人",
+       "p": "wàiguórén",
+       "wordId": "b3-10-31"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "珍珠奶茶",
+       "p": "zhēnzhūnǎichá",
+       "wordId": "b4-5-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "捷運的車票跟公車的比起來，公車的便宜一點。",
+     "pinyin": "Jiéyùn de chēpiào gēn gōngchē de bǐqǐlái, gōngchē de piányí yìdiǎn.",
+     "english": "Comparing the MRT with public buses, bus fares are a bit cheaper.",
+     "segs": [
+      {
+       "h": "捷運",
+       "p": "jiéyùn",
+       "wordId": "b4-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "車票",
+       "p": "chēpiào",
+       "wordId": "b4-4-16"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "公車",
+       "p": "gōngchē",
+       "wordId": "b3-7-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "比起來",
+       "p": "bǐqǐlái",
+       "wordId": "b4-6-37"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "公車",
+       "p": "gōngchē",
+       "wordId": "b3-7-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這家的雞排跟那家的比起來，這家的比較酥脆。",
+     "pinyin": "Zhè jiā de jīpái gēn nà jiā de bǐqǐlái, zhè jiā de bǐjiào sūcuì.",
+     "english": "Comparing this place’s fried chicken cutlets with those at that one, this place’s are [crumbly] crispier.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "雞排",
+       "p": "jīpái",
+       "wordId": "b4-5-10"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "那",
+       "p": "nà",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "比起來",
+       "p": "bǐqǐlái",
+       "wordId": "b4-6-37"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "酥脆",
+       "p": "sūcuì"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "跟牛奶比起來，我覺得豆漿更好喝。",
+     "pinyin": "Gēn niúnǎi bǐqǐlái, wǒ juéde dòujiāng gèng hǎohē.",
+     "english": "In comparison with milk, I think soy milk is tastier [to drink].",
+     "segs": [
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "牛奶",
+       "p": "niúnǎi",
+       "wordId": "b2-4-2"
+      },
+      {
+       "h": "比起來",
+       "p": "bǐqǐlái",
+       "wordId": "b4-6-37"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "覺得",
+       "p": "juéde",
+       "wordId": "b1-10-11"
+      },
+      {
+       "h": "豆漿",
+       "p": "dòujiāng",
+       "wordId": "b4-4-1"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "好喝",
+       "p": "hǎohē",
+       "wordId": "b2-3-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "title": {
+    "en": "Longer/Later than expected with 才",
+    "zh": "才"
+   },
+   "pattern": "才",
+   "explanation": [
+    "Use of 才cái following the verb in a sentence indicates that the event happened later or took longer than anticipated, expected or desired (Example 1). It can also imply conditionality of an action by some other factor before it can be completed as anticipated (Example 2). In nominally identical situations, use of 就jiù (Example 4) in place of 才cái (Example 3) connotes the opposite subjective feeling or attitude toward the amount of time expended before an event takes place."
+   ],
+   "examples": [
+    {
+     "hanzi": "老師早就到了，你怎麼現在才來？",
+     "pinyin": "Lǎoshī zǎo jiù dào le, nǐ zěnme xiànzài cái lái?",
+     "english": "The teacher arrived long ago. How is it you just got here?",
+     "segs": [
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "早",
+       "p": "zǎo",
+       "wordId": "b3-3-12"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她今天九點十五分才來上班，讓老闆很不高興。",
+     "pinyin": "Tā jīntiān jiǔ diǎn shíwǔ fēn cái lái shàngbān, ràng lǎobǎn hěn bù gāoxìng.",
+     "english": "She didn't come to work until 9:15 today, making the boss very unhappy.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "九",
+       "p": "jiǔ",
+       "wordId": "b1-7-25"
+      },
+      {
+       "h": "點",
+       "p": "diǎn",
+       "wordId": "b2-3-8"
+      },
+      {
+       "h": "十五",
+       "p": "shíwǔ"
+      },
+      {
+       "h": "分",
+       "p": "fēn",
+       "wordId": "b2-5-32"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "上班",
+       "p": "shàngbān",
+       "wordId": "b2-8-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我去參觀了三次，才知道這是一棟日式建築。",
+     "pinyin": "Wǒ qù cānguānle sān cì, cái zhīdào zhè shì yí dòng rìshì jiànzhú.",
+     "english": "I [went to] visit[ed] this building three times before I realized it was a Japanese-style structure.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "參觀了",
+       "p": "cānguānle"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "知道",
+       "p": "zhīdào",
+       "wordId": "b3-4-12"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "棟",
+       "p": "dòng",
+       "wordId": "b4-3-2"
+      },
+      {
+       "h": "日式",
+       "p": "rìshì",
+       "wordId": "b4-6-5"
+      },
+      {
+       "h": "建築",
+       "p": "jiànzhú",
+       "wordId": "b4-6-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李小姐走了半個小時，才發現自己迷路了。",
+     "pinyin": "Lǐ xiǎojiě zǒule bàn ge xiǎoshí, cái fāxiàn zìjǐ mílù le.",
+     "english": "After walking for half an hour, Ms. Lee discovered that she was lost.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "走了",
+       "p": "zǒule"
+      },
+      {
+       "h": "半",
+       "p": "bàn",
+       "wordId": "b1-9-12"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b4-4-9"
+      },
+      {
+       "h": "發現",
+       "p": "fāxiàn",
+       "wordId": "b3-8-13"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "迷路",
+       "p": "mílù",
+       "wordId": "b4-1-11"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/4-6-text.mp3",
+    "duration": 198.04,
+    "bytes": 792637
+   }
+  }
+ }
+}

@@ -1,0 +1,2674 @@
+{
+ "schema": 1,
+ "id": "3-7",
+ "book": 3,
+ "lesson": 7,
+ "title": {
+  "zh": "我去歐洲出差",
+  "pinyin": "Wǒ Qù Ōuzhōu Chūchāi",
+  "en": "I Am Going to Europe on Business"
+ },
+ "estMinutes": 13,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe the nature and purpose of a business trip.",
+    "Describe the results of holding discussions with others.",
+    "Describe the surroundings and transportation of a certain locale."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "張家安",
+      "pinyin": "Zhāng Jiā’ān",
+      "en": "Zhang Jiaan"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "家安，好久沒看到妳，妳最近在忙什麼呢？",
+     "pinyin": "Jiāān, hǎojiǔ méi kàndào nǐ, nǐ zuìjìn zài máng shénme ne?",
+     "english": "Jiaan, I haven't seen you in a long time. What have you been busy with lately?",
+     "segs": [
+      {
+       "h": "家安",
+       "p": "jiāān"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好久",
+       "p": "hǎojiǔ"
+      },
+      {
+       "h": "沒看到",
+       "p": "méikàndào",
+       "wordId": "b3-7-23"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 7.03
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我去歐洲出差，順便去看看親戚。",
+     "pinyin": "Wǒ qù Ōuzhōu chūchāi, shùnbiàn qù kànkàn qīnqī.",
+     "english": "I went to Europe on a business trip, and visited relatives while I was at it.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "出差",
+       "p": "chūchāi",
+       "wordId": "b3-7-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "順便",
+       "p": "shùnbiàn",
+       "wordId": "b3-7-2"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "親戚",
+       "p": "qīnqī",
+       "wordId": "b3-7-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 8.22,
+      "end": 13.66
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "妳去了哪些國家？",
+     "pinyin": "Nǐ qùle nǎxiē guójiā?",
+     "english": "Which countries did you go to?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去了",
+       "p": "qùle"
+      },
+      {
+       "h": "哪些",
+       "p": "nǎxiē"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 15.15,
+      "end": 17.69
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我先去了德國，公司派我去跟一家貿易公司談合作的事。",
+     "pinyin": "Wǒ xiān qùle Déguó, gōngsī pài wǒ qù gēn yì jiā màoyì gōngsī tán hézuò de shì.",
+     "english": "I went to Germany first. The company sent me to discuss cooperation with a trading company.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "去了",
+       "p": "qùle"
+      },
+      {
+       "h": "德國",
+       "p": "Déguó",
+       "wordId": "b3-7-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "派",
+       "p": "pài",
+       "wordId": "b3-4-1"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "貿易",
+       "p": "màoyì",
+       "wordId": "b3-1-18"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "談",
+       "p": "tán",
+       "wordId": "b3-7-4"
+      },
+      {
+       "h": "合作",
+       "p": "hézuò",
+       "wordId": "b3-4-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.73,
+      "end": 27.85
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "你們談得怎麼樣？",
+     "pinyin": "Nǐmen tán de zěnmeyàng?",
+     "english": "How did the talks go?",
+     "segs": [
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "談",
+       "p": "tán",
+       "wordId": "b3-7-4"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 29.28,
+      "end": 31.69
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "談得很順利。我們兩家公司已經談好了，也決定以後怎麼合作了。",
+     "pinyin": "Tán de hěn shùnlì. Wǒmen liǎng jiā gōngsī yǐjīng tánhǎo le, yě juédìng yǐhòu zěnme hézuò le.",
+     "english": "Very smoothly. Our two companies have reached an agreement and have also decided how to cooperate in the future.",
+     "segs": [
+      {
+       "h": "談",
+       "p": "tán",
+       "wordId": "b3-7-4"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "順利",
+       "p": "shùnlì",
+       "wordId": "b3-7-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "已經",
+       "p": "yǐjīng",
+       "wordId": "b2-9-18"
+      },
+      {
+       "h": "談好了",
+       "p": "tánhǎole",
+       "wordId": "b3-7-24"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "決定",
+       "p": "juédìng",
+       "wordId": "b3-2-24"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "怎麼",
+       "p": "zěnme",
+       "wordId": "b3-2-20"
+      },
+      {
+       "h": "合作",
+       "p": "hézuò",
+       "wordId": "b3-4-17"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 32.66,
+      "end": 43.2
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "希望你們公司發展得越來越好。",
+     "pinyin": "Xīwàng nǐmen gōngsī fāzhǎn de yuèláiyuè hǎo.",
+     "english": "I hope your company keeps getting better and better.",
+     "segs": [
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 44.62,
+      "end": 49.83
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "我們公司的老闆希望以後能在德國投資，開分公司。",
+     "pinyin": "Wǒmen gōngsī de lǎobǎn xīwàng yǐhòu néng zài Déguó tóuzī, kāi fēngōngsī.",
+     "english": "The boss of our company hopes to invest in Germany in the future and open a branch office.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "德國",
+       "p": "Déguó",
+       "wordId": "b3-7-27"
+      },
+      {
+       "h": "投資",
+       "p": "tóuzī",
+       "wordId": "b3-7-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "開",
+       "p": "kāi",
+       "wordId": "b3-7-8"
+      },
+      {
+       "h": "分公司",
+       "p": "fēngōngsī",
+       "wordId": "b3-4-6"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 51.05,
+      "end": 59.74
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "妳會不會說德文？",
+     "pinyin": "Nǐ huì bú huì shuō Déwén?",
+     "english": "Can you speak German?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "說",
+       "p": "shuō",
+       "wordId": "b1-4-10"
+      },
+      {
+       "h": "德文",
+       "p": "Déwén",
+       "wordId": "b3-7-28"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 60.93,
+      "end": 63.82
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "不會，我只聽得懂幾句話。我是用英文跟他們溝通的。",
+     "pinyin": "Bú huì, wǒ zhǐ tīng de dǒng jǐ jù huà. Wǒ shì yòng Yīngwén gēn tāmen gōutōng de.",
+     "english": "No, I can only understand a few phrases. I communicated with them in English.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "聽",
+       "p": "tīng",
+       "wordId": "b1-6-6"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "懂",
+       "p": "dǒng",
+       "wordId": "b3-6-9"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "句",
+       "p": "jù",
+       "wordId": "b3-7-9"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "英文",
+       "p": "Yīngwén",
+       "wordId": "b2-10-18"
+      },
+      {
+       "h": "跟",
+       "p": "gēn",
+       "wordId": "b1-9-6"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "溝通",
+       "p": "gōutōng",
+       "wordId": "b3-7-11"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 64.75,
+      "end": 73.78
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "工作做完了以後，妳去哪裡看親戚？",
+     "pinyin": "Gōngzuò zuòwán le yǐhòu, nǐ qù nǎlǐ kàn qīnqī?",
+     "english": "After the work was done, where did you go to visit relatives?",
+     "segs": [
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "做完",
+       "p": "zuòwán"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "親戚",
+       "p": "qīnqī",
+       "wordId": "b3-7-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 74.98,
+      "end": 80.56
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "我去法國找我阿姨，有兩年多沒看到她和表妹了。",
+     "pinyin": "Wǒ qù Fǎguó zhǎo wǒ āyí, yǒu liǎng nián duō méi kàndào tā hàn biǎomèi le.",
+     "english": "I went to France to see my aunt. I hadn't seen her and my cousin for more than two years.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "法國",
+       "p": "Fǎguó",
+       "wordId": "b1-3-22"
+      },
+      {
+       "h": "找",
+       "p": "zhǎo",
+       "wordId": "b2-10-5"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "阿姨",
+       "p": "āyí",
+       "wordId": "b3-7-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "沒看到",
+       "p": "méikàndào",
+       "wordId": "b3-7-23"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "表妹",
+       "p": "biǎomèi",
+       "wordId": "b3-7-13"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 81.9,
+      "end": 89.99
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "妳阿姨住的地方離德國遠嗎？",
+     "pinyin": "Nǐ āyí zhù de dìfāng lí Déguó yuǎn ma?",
+     "english": "Is your aunt's home far from Germany?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "阿姨",
+       "p": "āyí",
+       "wordId": "b3-7-12"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "德國",
+       "p": "Déguó",
+       "wordId": "b3-7-27"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 91.08,
+      "end": 95.62
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "不遠。我從德國搭火車到阿姨家，才兩個多小時。",
+     "pinyin": "Bù yuǎn. Wǒ cóng Déguó dā huǒchē dào āyí jiā, cái liǎng ge duō xiǎoshí.",
+     "english": "Not far. From Germany it was only a little over two hours by train to my aunt's home.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "德國",
+       "p": "Déguó",
+       "wordId": "b3-7-27"
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "阿姨",
+       "p": "āyí",
+       "wordId": "b3-7-12"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b3-7-15"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "小時",
+       "p": "xiǎoshí"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 96.99,
+      "end": 106.29
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "聽說歐洲大城市的交通很方便，出門坐地鐵或是坐公車都很容易。",
+     "pinyin": "Tīngshuō Ōuzhōu dà chéngshì de jiāotōng hěn fāngbiàn, chūmén zuò dìtiě huòshì zuò gōngchē dōu hěn róngyì.",
+     "english": "I heard that traffic in the big European cities is very convenient, and going out by subway or bus is easy.",
+     "segs": [
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "交通",
+       "p": "jiāotōng",
+       "wordId": "b3-7-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "出門",
+       "p": "chūmén",
+       "wordId": "b2-2-25"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "地鐵",
+       "p": "dìtiě",
+       "wordId": "b3-7-17"
+      },
+      {
+       "h": "或是",
+       "p": "huòshì",
+       "wordId": "b3-3-25"
+      },
+      {
+       "h": "坐",
+       "p": "zuò",
+       "wordId": "b3-2-5"
+      },
+      {
+       "h": "公車",
+       "p": "gōngchē",
+       "wordId": "b3-7-18"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 107.6,
+      "end": 117.61
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "是啊！搭火車就可以從一個國家到其他國家。",
+     "pinyin": "Shì a! Dā huǒchē jiù kěyǐ cóng yí ge guójiā dào qítā guójiā.",
+     "english": "Yes! You can take a train from one country to another.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "搭",
+       "p": "dā",
+       "wordId": "b3-2-21"
+      },
+      {
+       "h": "火車",
+       "p": "huǒchē",
+       "wordId": "b3-7-14"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "其他",
+       "p": "qítā",
+       "wordId": "b3-7-19"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 118.63,
+      "end": 127.07
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "我對歐洲的文化有興趣，要是以後有機會去歐洲旅行，一定先請教妳。",
+     "pinyin": "Wǒ duì Ōuzhōu de wénhuà yǒu xìngqù, yàoshì yǐhòu yǒu jīhuì qù Ōuzhōu lǚxíng, yídìng xiān qǐngjiào nǐ.",
+     "english": "I'm interested in European culture. If I get the chance to travel to Europe, I will definitely ask you first.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要是",
+       "p": "yàoshì",
+       "wordId": "b3-5-22"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "機會",
+       "p": "jīhuì",
+       "wordId": "b2-10-11"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "先",
+       "p": "xiān",
+       "wordId": "b2-8-4"
+      },
+      {
+       "h": "請教",
+       "p": "qǐngjiào",
+       "wordId": "b3-7-21"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 128.11,
+      "end": 138.48
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "B",
+     "hanzi": "沒問題，我會好好地給你介紹一些好玩的地方。",
+     "pinyin": "Méiwèntí, wǒ huì hǎohǎo de gěi nǐ jièshào yìxiē hǎowán de dìfāng.",
+     "english": "No problem. I'll introduce some fun places to you properly.",
+     "segs": [
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "介紹",
+       "p": "jièshào",
+       "wordId": "b2-7-9"
+      },
+      {
+       "h": "一些",
+       "p": "yìxiē",
+       "wordId": "b2-10-16"
+      },
+      {
+       "h": "好玩",
+       "p": "hǎowán",
+       "wordId": "b3-7-22"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 139.48,
+      "end": 147.29
+     }
+    }
+   ],
+   "setting": "Wang Mingwen asks Zhang Jiaan about her business trip to Europe."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "V + 到: managing to do it",
+    "zh": "到 (complement)"
+   },
+   "pattern": "V + 到 (了);  沒 + V + 到;  V + 得 / 不 + 到",
+   "explanation": [
+    "**到** after a verb says that the aim of the action was reached: 看到 \"managed to see\", 買到 \"managed to buy\", 聽到 \"heard\". Add **了** to affirm it (買到了).",
+    "For the negative, put **沒** before the verb (沒買到). **V + 得到 / V + 不到** says whether it is possible to achieve the aim."
+   ],
+   "examples": [
+    {
+     "hanzi": "晚上在海邊可以看到天上有很多星星。",
+     "pinyin": "Wǎnshàng zài hǎibiān kěyǐ kàndào tiānshàng yǒu hěn duō xīngxing.",
+     "english": "At the seaside at night you can see lots of stars in the sky.",
+     "segs": [
+      {
+       "h": "晚上",
+       "p": "wǎnshàng",
+       "wordId": "b1-6-13"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "海邊",
+       "p": "hǎibiān",
+       "wordId": "b3-2-1"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "看到",
+       "p": "kàndào",
+       "wordId": "b3-2-28"
+      },
+      {
+       "h": "天上",
+       "p": "tiānshàng",
+       "wordId": "b3-2-17"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "星星",
+       "p": "xīngxing",
+       "wordId": "b3-2-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "老闆希望公司越來越好，我想我們做得到。",
+     "pinyin": "Lǎobǎn xīwàng gōngsī yuèláiyuè hǎo, wǒ xiǎng wǒmen zuò de dào.",
+     "english": "The boss hopes the company will get better and better; I think we can do it.",
+     "segs": [
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "得到",
+       "p": "dedào",
+       "wordId": "b3-6-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳今天去逛街，買到了什麼東西？",
+     "pinyin": "Nǐ jīntiān qù guàngjiē, mǎidào le shénme dōngxi?",
+     "english": "You went shopping today. What did you end up buying?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "逛街",
+       "p": "guàngjiē",
+       "wordId": "b2-2-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "買到",
+       "p": "mǎidào"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我逛了很久，可是什麼都沒買到。",
+     "pinyin": "Wǒ guàngle hěnjiǔ, kěshì shénme dōu méi mǎidào.",
+     "english": "I browsed for a long time but didn't buy anything.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "逛了",
+       "p": "guàngle"
+      },
+      {
+       "h": "很久",
+       "p": "hěnjiǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "買到",
+       "p": "mǎidào"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "好像有人在外面說話，妳聽到了嗎？",
+     "pinyin": "Hǎoxiàng yǒu rén zài wàimiàn shuōhuà, nǐ tīngdào le ma?",
+     "english": "It sounds like someone is talking outside. Did you hear it?",
+     "segs": [
+      {
+       "h": "好像",
+       "p": "hǎoxiàng",
+       "wordId": "b3-3-24"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "外面",
+       "p": "wàimiàn",
+       "wordId": "b2-7-19"
+      },
+      {
+       "h": "說話",
+       "p": "shuōhuà",
+       "wordId": "b1-10-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "聽到",
+       "p": "tīngdào"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我沒聽到。",
+     "pinyin": "Wǒ méi tīngdào.",
+     "english": "No, I didn't hear it.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "聽到",
+       "p": "tīngdào"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "V + 好: done properly, ready",
+    "zh": "好 (complement)"
+   },
+   "pattern": "V + 好 (了);  沒 + V + 好;  V + 得 / 不 + 好",
+   "explanation": [
+    "**好** after a verb says that the action has been carried out properly, or that the preparations for it are finished: 找好了, 想好了, 準備好了.",
+    "**沒 + V + 好** means it is not yet done properly or ready. **V + 得好 / V + 不好** says whether it can be done well.",
+    "Compare 完 (Lesson 6): 做完 means you have the ability, time or workload to finish something, while 做好 means it is finished to a satisfactory standard."
+   ],
+   "examples": [
+    {
+     "hanzi": "去歐洲旅行的資料我都找好了。",
+     "pinyin": "Qù Ōuzhōu lǚxíng de zīliào wǒ dōu zhǎohǎo le.",
+     "english": "I've found all the information for the trip to Europe.",
+     "segs": [
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "找好",
+       "p": "zhǎohǎo"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我表妹畢業以後的計畫都想好了。",
+     "pinyin": "Wǒ biǎomèi bìyè yǐhòu de jìhuà dōu xiǎnghǎo le.",
+     "english": "My cousin has thought through all her plans for after graduation.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "表妹",
+       "p": "biǎomèi",
+       "wordId": "b3-7-13"
+      },
+      {
+       "h": "畢業",
+       "p": "bìyè"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "計畫",
+       "p": "jìhuà",
+       "wordId": "b2-10-4"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "想好",
+       "p": "xiǎnghǎo"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳要去度假的東西都準備好了嗎？",
+     "pinyin": "Nǐ yào qù dùjià de dōngxi dōu zhǔnbèihǎo le ma?",
+     "english": "Have you got everything ready for your vacation?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "度假",
+       "p": "dùjià",
+       "wordId": "b3-1-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "準備好",
+       "p": "zhǔnbèihǎo"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我最近很忙，還沒準備好。",
+     "pinyin": "Wǒ zuìjìn hěn máng, hái méi zhǔnbèihǎo.",
+     "english": "I've been busy lately and haven't got everything ready yet.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "還",
+       "p": "hái",
+       "wordId": "b3-4-2"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "準備好",
+       "p": "zhǔnbèihǎo"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳的計畫，一個星期做得好做不好？",
+     "pinyin": "Nǐ de jìhuà , yí ge xīngqí zuò de hǎo zuò bù hǎo?",
+     "english": "Can you get your plan done well within a week?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "計畫",
+       "p": "jìhuà",
+       "wordId": "b2-10-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "沒問題，我做得好。",
+     "pinyin": "Méiwèntí, wǒ zuò de hǎo.",
+     "english": "No problem, I can do it well.",
+     "segs": [
+      {
+       "h": "沒問題",
+       "p": "méiwèntí",
+       "wordId": "b1-8-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "越來越: more and more",
+    "zh": "越來越 + Vs"
+   },
+   "pattern": "越來越 + Vs (+ 了)",
+   "explanation": [
+    "**越來越** + a stative verb means \"more and more ...\": the quality keeps increasing over time. The sentence often ends with **了**.",
+    "Typical adjectives are 好, 快, 多, 少, 冷, 熱, 淡, 便宜 and 好吃."
+   ],
+   "examples": [
+    {
+     "hanzi": "東西越來越貴了。",
+     "pinyin": "Dōngxi yuèláiyuè guì le.",
+     "english": "Things are getting more and more expensive.",
+     "segs": [
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "貴",
+       "p": "guì",
+       "wordId": "b1-10-25"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "喜歡吃沙拉的人越來越多了。",
+     "pinyin": "Xǐhuān chī shālā de rén yuèláiyuè duō le.",
+     "english": "More and more people like to eat salad.",
+     "segs": [
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "沙拉",
+       "p": "shālā",
+       "wordId": "b3-3-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "何希跑步跑得越來越快了。",
+     "pinyin": "Héxī pǎo bù pǎo de yuèláiyuè kuài le.",
+     "english": "Hexi is running faster and faster.",
+     "segs": [
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "跑",
+       "p": "pǎo"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這杯茶的味道越來越淡了。",
+     "pinyin": "Zhè bēi chá de wèidào yuèláiyuè dàn le.",
+     "english": "The taste of this cup of tea is getting weaker and weaker.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "杯",
+       "p": "bēi",
+       "wordId": "b1-10-7"
+      },
+      {
+       "h": "茶",
+       "p": "chá"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "味道",
+       "p": "wèidào",
+       "wordId": "b3-5-6"
+      },
+      {
+       "h": "越來越",
+       "p": "yuèláiyuè",
+       "wordId": "b3-7-25"
+      },
+      {
+       "h": "淡",
+       "p": "dàn",
+       "wordId": "b3-5-9"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "才: only, merely",
+    "zh": "才"
+   },
+   "pattern": "S + 才 + V + small amount / short time",
+   "explanation": [
+    "Here the adverb **才** says that an amount is small, or a time is short, compared with what you would expect: \"only\", \"merely\".",
+    "It goes before the verb phrase or the number: 才學了三個月, 才十塊錢."
+   ],
+   "examples": [
+    {
+     "hanzi": "王小姐才學了三個月德文。",
+     "pinyin": "Wáng xiǎojiě cái xuéle sān ge yuè Déwén.",
+     "english": "Miss Wang has studied German for only three months.",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b3-7-15"
+      },
+      {
+       "h": "學了",
+       "p": "xuéle"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "德文",
+       "p": "Déwén",
+       "wordId": "b3-7-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這些甜點才十塊錢，真便宜！",
+     "pinyin": "Zhèxiē tiándiǎn cái shí kuài qián, zhēn piányí!",
+     "english": "These desserts are only ten dollars; really cheap!",
+     "segs": [
+      {
+       "h": "這些",
+       "p": "zhèxiē"
+      },
+      {
+       "h": "甜點",
+       "p": "tiándiǎn",
+       "wordId": "b3-3-22"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b3-7-15"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "亞洲我才去過一次。",
+     "pinyin": "Yàzhōu wǒ cái qùguò yí cì.",
+     "english": "I've been to Asia only once.",
+     "segs": [
+      {
+       "h": "亞洲",
+       "p": "yàzhōu",
+       "wordId": "b2-10-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b3-7-15"
+      },
+      {
+       "h": "去過",
+       "p": "qùguò"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "公司派麗莎去歐洲出差，她才去了兩天就回來了。",
+     "pinyin": "Gōngsī pài Lìshā qù Ōuzhōu chūchāi, tā cái qùle liǎng tiān jiù huílái le.",
+     "english": "The company sent Lisa to Europe on a business trip, and she was back after only two days.",
+     "segs": [
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "派",
+       "p": "pài",
+       "wordId": "b3-4-1"
+      },
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "出差",
+       "p": "chūchāi",
+       "wordId": "b3-7-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "才",
+       "p": "cái",
+       "wordId": "b3-7-15"
+      },
+      {
+       "h": "去了",
+       "p": "qùle"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "天",
+       "p": "tiān"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "回來",
+       "p": "huílái",
+       "wordId": "b1-7-7"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why did Zhang Jiaan go to Germany first?",
+   "options": [
+    "To visit relatives",
+    "To study German",
+    "To buy a house",
+    "The company sent her to discuss cooperation with a trading company"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What language did she use to communicate with the Germans?",
+   "options": [
+    "English",
+    "German",
+    "Chinese",
+    "French"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-10"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Whom did she visit in France?",
+   "options": [
+    "Her parents",
+    "Her aunt and her cousin",
+    "Her old classmates",
+    "Her boss"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-12"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How long was the train ride from Germany to her aunt's home?",
+   "options": [
+    "Over six hours",
+    "About half an hour",
+    "A little over two hours",
+    "A whole day"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-14"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why does Wang Mingwen say he will ask Zhang Jiaan for advice?",
+   "options": [
+    "He is interested in European culture and may travel there",
+    "He wants to buy her car",
+    "He needs a job in Germany",
+    "He plans to learn German"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-17"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/3-7-text.mp3",
+    "duration": 147.61,
+    "bytes": 590941
+   }
+  }
+ }
+}

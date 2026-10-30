@@ -1,0 +1,1575 @@
+{
+ "schema": 1,
+ "id": "2-7",
+ "book": 2,
+ "lesson": 7,
+ "title": {
+  "zh": "超級市場在游泳池旁邊",
+  "pinyin": "Chāojí Shìchǎng Zài Yóuyǒngchí Pángbiān",
+  "en": "The Supermarket Is Next to the Swimming Pool"
+ },
+ "estMinutes": 12,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Identify locations and positions",
+    "Name common rooms of a house",
+    "Talk about the neighborhood and nearby facilities of a residence"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "麗莎",
+      "pinyin": "Lìshā",
+      "en": "Lisa"
+     },
+     "side": "right"
+    },
+    "C": {
+     "name": {
+      "zh": "何希",
+      "pinyin": "Héxī",
+      "en": "Hexi"
+     },
+     "side": "left"
+    },
+    "D": {
+     "name": {
+      "zh": "凱文",
+      "pinyin": "Kǎiwén",
+      "en": "Kevin"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（麗莎跟凱文一起去高莉亞和何希的新家）",
+     "pinyin": "(Lìshā gēn Kǎiwén yìqǐ qù Gāo Lìyǎ hé Héxī de xīn jiā)",
+     "english": "(Lisa and Kevin go together to Gloria and Hexi's new home.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 9.02
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "歡迎！歡迎你們來我家，請進。",
+     "pinyin": "Huānyíng! Huānyíng nǐmen lái wǒ jiā, qǐng jìn.",
+     "english": "Welcome! Welcome to our home. Please come in.",
+     "segs": [
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "請進",
+       "p": "qǐngjìn",
+       "wordId": "b2-7-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.03,
+      "end": 16.07
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "何希，好久不見。恭喜你們搬新家，這是送你們的禮物，希望你們喜歡。",
+     "pinyin": "Héxī, hǎojiǔ bújiàn. Gōngxǐ nǐmen bān xīn jiā, zhè shì sòng nǐmen de lǐwù, xīwàng nǐmen xǐhuān.",
+     "english": "Hexi, long time no see. Congratulations on your new home. This is a gift for you; I hope you like it.",
+     "segs": [
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好久不見",
+       "p": "hǎojiǔbújiàn",
+       "wordId": "b1-5-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "恭喜",
+       "p": "gōngxǐ",
+       "wordId": "b2-7-2"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "搬",
+       "p": "bān"
+      },
+      {
+       "h": "新",
+       "p": "xīn",
+       "wordId": "b2-7-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "送",
+       "p": "sòng",
+       "wordId": "b1-8-24"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "禮物",
+       "p": "lǐwù",
+       "wordId": "b1-8-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 17.11,
+      "end": 28.71
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "C",
+     "hanzi": "謝謝，你們太客氣了。",
+     "pinyin": "Xièxie, nǐmen tài kèqì le.",
+     "english": "Thank you. You're too kind.",
+     "segs": [
+      {
+       "h": "謝謝",
+       "p": "xièxie",
+       "wordId": "b1-7-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "客氣",
+       "p": "kèqì",
+       "wordId": "b2-7-4"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 29.51,
+      "end": 32.95
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "請你們到客廳吃水果和點心。",
+     "pinyin": "Qǐng nǐmen dào kètīng chī shuǐguǒ hàn diǎnxīn.",
+     "english": "Please come to the living room for some fruit and snacks.",
+     "segs": [
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "你們",
+       "p": "nǐmen"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "客廳",
+       "p": "kètīng",
+       "wordId": "b2-7-5"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "水果",
+       "p": "shuǐguǒ",
+       "wordId": "b2-7-6"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "點心",
+       "p": "diǎnxīn",
+       "wordId": "b2-7-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 33.83,
+      "end": 38.63
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "D",
+     "hanzi": "高莉亞，妳家又大又漂亮，給我們介紹一下吧！",
+     "pinyin": "Gāo Lìyǎ, nǐ jiā yòu dà yòu piàoliàng, gěi wǒmen jièshào yíxià ba!",
+     "english": "Gloria, your home is big and beautiful. Show us around!",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "又",
+       "p": "yòu",
+       "wordId": "b2-2-13"
+      },
+      {
+       "h": "漂亮",
+       "p": "piàoliàng",
+       "wordId": "b2-7-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "介紹",
+       "p": "jièshào",
+       "wordId": "b2-7-9"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.5,
+      "end": 47.35
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "好。這個房子的樓下有客廳和廚房，樓上有三個房間和一間浴室。",
+     "pinyin": "Hǎo. Zhèi ge fángzi de lóuxià yǒu kètīng hàn chúfáng, lóushàng yǒu sān ge fángjiān hàn yì jiān yùshì.",
+     "english": "Sure. Downstairs in this house there are the living room and the kitchen; upstairs there are three bedrooms and a bathroom.",
+     "segs": [
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "樓下",
+       "p": "lóuxià",
+       "wordId": "b2-7-11"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "客廳",
+       "p": "kètīng",
+       "wordId": "b2-7-5"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "廚房",
+       "p": "chúfáng",
+       "wordId": "b2-7-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "樓上",
+       "p": "lóushàng",
+       "wordId": "b2-7-13"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "三",
+       "p": "sān",
+       "wordId": "b1-7-19"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "房間",
+       "p": "fángjiān",
+       "wordId": "b2-7-14"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "間",
+       "p": "jiān",
+       "wordId": "b2-7-15"
+      },
+      {
+       "h": "浴室",
+       "p": "yùshì",
+       "wordId": "b2-7-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 48.28,
+      "end": 60.91
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "D",
+     "hanzi": "何希常去的游泳池離你家遠嗎？",
+     "pinyin": "Héxī cháng qù de yóu yǒng chí lí nǐ jiā yuǎn ma?",
+     "english": "Is the swimming pool that Hexi often goes to far from your home?",
+     "segs": [
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "游泳池",
+       "p": "yóuyǒngchí",
+       "wordId": "b2-6-14"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 62.14,
+      "end": 67.58
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "C",
+     "hanzi": "不遠，在我家的後面，走路只要幾分鐘。我家對面有個大公園，我常去那裡散步。",
+     "pinyin": "Bù yuǎn, zài wǒ jiā de hòumiàn, zǒulù zhǐyào jǐ fēnzhōng. Wǒ jiā duìmiàn yǒu ge dà gōngyuán, wǒ cháng qù nàlǐ sàn bù.",
+     "english": "It's not far. It's behind our house, and it takes only a few minutes to walk there. There's a big park across from our house, and I often go there for walks.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "後面",
+       "p": "hòumiàn",
+       "wordId": "b2-7-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "走路",
+       "p": "zǒulù",
+       "wordId": "b2-6-23"
+      },
+      {
+       "h": "只要",
+       "p": "zhǐyào"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "對面",
+       "p": "duìmiàn",
+       "wordId": "b2-7-18"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "常",
+       "p": "cháng"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "散步",
+       "p": "sànbù",
+       "wordId": "b2-7-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 68.73,
+      "end": 81.89
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "超級市場在哪裡？",
+     "pinyin": "Chāojí shìchǎng zài nǎlǐ?",
+     "english": "Where is the supermarket?",
+     "segs": [
+      {
+       "h": "超級市場",
+       "p": "chāojíshìchǎng",
+       "wordId": "b2-6-12"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 83.14,
+      "end": 86.43
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "在游泳池的旁邊，何希去游泳的時候，我去買菜，很方便。",
+     "pinyin": "Zài yóu yǒng chí de pángbiān, Héxī qù yóu yǒng de shíhòu, wǒ qù mǎi cài, hěn fāngbiàn.",
+     "english": "It's next to the swimming pool. When Hexi goes swimming, I go grocery shopping. It's very convenient.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "游泳池",
+       "p": "yóuyǒngchí",
+       "wordId": "b2-6-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "旁邊",
+       "p": "pángbiān",
+       "wordId": "b2-7-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "游泳",
+       "p": "yóuyǒng",
+       "wordId": "b2-6-22"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "買菜",
+       "p": "mǎicài",
+       "wordId": "b2-6-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 87.55,
+      "end": 96.64
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "D",
+     "hanzi": "住在這裡真方便，我也要搬到這裡來。",
+     "pinyin": "Zhù zài zhèlǐ zhēn fāngbiàn, wǒ yě yào bān dào zhèlǐ lái.",
+     "english": "Living here is really convenient. I want to move here too.",
+     "segs": [
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "真",
+       "p": "zhēn",
+       "wordId": "b2-1-3"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "搬到",
+       "p": "bāndào",
+       "wordId": "b2-6-18"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 97.89,
+      "end": 104.46
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "今天天氣很好，下午我們去外面散步吧！",
+     "pinyin": "Jīntiān tiānqì hěn hǎo, xiàwǔ wǒmen qù wàimiàn sàn bù ba!",
+     "english": "The weather is lovely today. Let's go for a walk outside this afternoon!",
+     "segs": [
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-8-14"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "外面",
+       "p": "wàimiàn",
+       "wordId": "b2-7-19"
+      },
+      {
+       "h": "散步",
+       "p": "sànbù",
+       "wordId": "b2-7-21"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "！",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 105.54,
+      "end": 111.87
+     }
+    }
+   ],
+   "setting": "Gloria and Hexi welcome Lisa and Kevin to their new home and show them around."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g2",
+   "title": {
+    "en": "Location: where something is",
+    "zh": "在"
+   },
+   "pattern": "N (place) + 在 + N + (的) + positional word",
+   "explanation": [
+    "**在** plus a location tells where something is. The location is a noun followed by a positional word, such as 旁邊 (next to), 對面 (opposite), 左邊 (left), 右邊 (right), 前面 (in front), 後面 (behind): 公園旁邊 = next to the park.",
+    "The 的 between the noun and the positional word is optional: 在銀行（的）左邊."
+   ],
+   "examples": [
+    {
+     "hanzi": "游泳池在哪裡？",
+     "pinyin": "Yóu yǒng chí zài nǎlǐ?",
+     "english": "Where is the swimming pool?",
+     "segs": [
+      {
+       "h": "游泳池",
+       "p": "yóuyǒngchí",
+       "wordId": "b2-6-14"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "游泳池在公園旁邊。",
+     "pinyin": "Yóu yǒng chí zài gōngyuán pángbiān.",
+     "english": "The swimming pool is next to the park.",
+     "segs": [
+      {
+       "h": "游泳池",
+       "p": "yóuyǒngchí",
+       "wordId": "b2-6-14"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "旁邊",
+       "p": "pángbiān",
+       "wordId": "b2-7-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "超級市場在哪裡？",
+     "pinyin": "Chāojí shìchǎng zài nǎlǐ?",
+     "english": "Where is the supermarket?",
+     "segs": [
+      {
+       "h": "超級市場",
+       "p": "chāojíshìchǎng",
+       "wordId": "b2-6-12"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "超級市場在餐廳對面。",
+     "pinyin": "Chāojí shìchǎng zài cāntīng duìmiàn.",
+     "english": "The supermarket is across from the restaurant.",
+     "segs": [
+      {
+       "h": "超級市場",
+       "p": "chāojíshìchǎng",
+       "wordId": "b2-6-12"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "餐廳",
+       "p": "cāntīng",
+       "wordId": "b1-9-5"
+      },
+      {
+       "h": "對面",
+       "p": "duìmiàn",
+       "wordId": "b2-7-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師家在哪裡？",
+     "pinyin": "Lǐ lǎoshī jiā zài nǎlǐ?",
+     "english": "Where is Teacher Li's home?",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師家在我家右邊。",
+     "pinyin": "Lǐ lǎoshī jiā zài wǒ jiā yòubiān.",
+     "english": "Teacher Li's home is to the right of my home.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "右邊",
+       "p": "yòubiān",
+       "wordId": "b2-7-25"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "咖啡店在哪裡？",
+     "pinyin": "Kāfēi diàn zài nǎlǐ?",
+     "english": "Where is the coffee shop?",
+     "segs": [
+      {
+       "h": "咖啡店",
+       "p": "kāfēidiàn",
+       "wordId": "b2-4-23"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "咖啡店在銀行（的）左邊。",
+     "pinyin": "Kāfēi diàn zài yínháng (de) zuǒbiān.",
+     "english": "The coffee shop is to the left of the bank.",
+     "segs": [
+      {
+       "h": "咖啡店",
+       "p": "kāfēidiàn",
+       "wordId": "b2-4-23"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "銀行",
+       "p": "yínháng",
+       "wordId": "b1-3-8"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "左邊",
+       "p": "zuǒbiān",
+       "wordId": "b2-7-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "幾: a few / ...-some",
+    "zh": "幾"
+   },
+   "pattern": "幾 + measure word;  十 + 幾 + measure word",
+   "explanation": [
+    "**幾** can stand for a small number from one to nine: 幾分鐘 means \"a few minutes\".",
+    "After 十 it gives a rough number between eleven and nineteen: 十幾個人 means somewhere from 11 to 19 people. It is a way to give a general number range."
+   ],
+   "examples": [
+    {
+     "hanzi": "游泳池很近，走路只要幾分鐘。",
+     "pinyin": "Yóu yǒng chí hěn jìn, zǒu lù zhǐyào jǐ fēnzhōng.",
+     "english": "The swimming pool is very close; it only takes a few minutes to walk there.",
+     "segs": [
+      {
+       "h": "游泳池",
+       "p": "yóuyǒngchí",
+       "wordId": "b2-6-14"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "走路",
+       "p": "zǒulù",
+       "wordId": "b2-6-23"
+      },
+      {
+       "h": "只要",
+       "p": "zhǐyào"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這個帽子要十幾塊錢。",
+     "pinyin": "Zhèi ge màozi yào shíjǐ kuài qián.",
+     "english": "This hat costs around eleven to nineteen dollars.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "帽子",
+       "p": "màozi",
+       "wordId": "b2-2-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "十幾",
+       "p": "shíjǐ"
+      },
+      {
+       "h": "塊",
+       "p": "kuài",
+       "wordId": "b2-5-18"
+      },
+      {
+       "h": "錢",
+       "p": "qián",
+       "wordId": "b2-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他有十幾雙鞋。",
+     "pinyin": "Tā yǒu shíjǐ shuāng xié.",
+     "english": "He has between eleven and nineteen pairs of shoes.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "十幾",
+       "p": "shíjǐ"
+      },
+      {
+       "h": "雙",
+       "p": "shuāng",
+       "wordId": "b1-8-12"
+      },
+      {
+       "h": "鞋",
+       "p": "xié"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Lisa bring to the new home?",
+   "options": [
+    "Fruit",
+    "A gift",
+    "A cake",
+    "Flowers"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is on the upper floor of the house?",
+   "options": [
+    "The living room and kitchen",
+    "Three bedrooms and a bathroom",
+    "A garage",
+    "Two bedrooms and a study"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where is the swimming pool in relation to Hexi's home?",
+   "options": [
+    "Across the street",
+    "Behind the house",
+    "Next to the supermarket only",
+    "Far away"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where is the supermarket?",
+   "options": [
+    "Next to the swimming pool",
+    "Across from the park",
+    "Behind Gloria's house",
+    "Next to the restaurant"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do they decide to do this afternoon?",
+   "options": [
+    "Go swimming",
+    "Go shopping",
+    "Take a walk outside",
+    "Watch a movie"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-13"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-7-text.mp3",
+    "duration": 112.19,
+    "bytes": 449228
+   }
+  }
+ }
+}

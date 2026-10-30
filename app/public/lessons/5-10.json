@@ -1,0 +1,3400 @@
+{
+ "schema": 1,
+ "id": "5-10",
+ "book": 5,
+ "lesson": 10,
+ "title": {
+  "zh": "木雕與油紙傘",
+  "pinyin": "Mùdiāo yǔ Yóuzhǐsǎn",
+  "en": "Wood Carvings and Oil-Paper Umbrellas"
+ },
+ "estMinutes": 15,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "About this reading",
+   "body": [
+    "This reading introduces two traditional crafts: woodcarving in Sanyi, Miaoli, and oil-paper umbrellas in Meinong, Kaohsiung. Both places are Hakka villages.",
+    "Listen for the materials, the history and how each craft has been kept alive."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "三義在臺灣苗栗縣，當地多山、林木豐富，尤其是樟木多，",
+     "pinyin": "Sānyì zài Táiwān Miáolì Xiàn, dāngdì duō shān, línmù fēngfù, yóuqí shì zhāngmù duō,",
+     "english": "Sanyi is in Miaoli County, Taiwan. The area is mountainous and rich in forests, especially camphor trees,",
+     "segs": [
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "苗栗",
+       "p": "Miáolì",
+       "wordId": "b5-5-51"
+      },
+      {
+       "h": "縣",
+       "p": "Xiàn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "山",
+       "p": "shān",
+       "wordId": "b3-9-16"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "林木",
+       "p": "línmù",
+       "wordId": "b5-10-1"
+      },
+      {
+       "h": "豐富",
+       "p": "fēngfù",
+       "wordId": "b4-4-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "尤其",
+       "p": "yóuqí",
+       "wordId": "b4-8-19"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "樟木",
+       "p": "zhāngmù",
+       "wordId": "b5-10-18"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 9.89
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "於是就成為木雕工藝發展的重要基礎。三義木雕從日治時期，發展至今已一百多年。",
+     "pinyin": "yúshì jiù chéngwéi mùdiāo gōngyì fāzhǎn de zhòngyào jīchǔ. Sānyì mùdiāo cóng Rìzhì shíqí, fāzhǎn zhìjīn yǐ yì bǎi duō nián.",
+     "english": "so it became an important foundation for the development of woodcarving. Sanyi woodcarving has developed for more than a hundred years, from the Japanese colonial period until now.",
+     "segs": [
+      {
+       "h": "於是",
+       "p": "yúshì"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "成為",
+       "p": "chéngwéi",
+       "wordId": "b5-3-31"
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "基礎",
+       "p": "jīchǔ",
+       "wordId": "b5-7-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "日治時期",
+       "p": "Rìzhìshíqí",
+       "wordId": "b5-2-51"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "至今",
+       "p": "zhìjīn",
+       "wordId": "b5-10-2"
+      },
+      {
+       "h": "已",
+       "p": "yǐ"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "百",
+       "p": "bǎi",
+       "wordId": "b1-7-35"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.6,
+      "end": 23.37
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "早期以雕刻神像為主，供應宗教需求。",
+     "pinyin": "Zǎoqí yǐ diāokè shénxiàng wéizhǔ, gōngyìng zōngjiào xūqiú.",
+     "english": "In the early period it focused mainly on carving statues of deities, supplying religious needs.",
+     "segs": [
+      {
+       "h": "早期",
+       "p": "zǎoqí",
+       "wordId": "b5-8-28"
+      },
+      {
+       "h": "以",
+       "p": "yǐ"
+      },
+      {
+       "h": "雕刻",
+       "p": "diāokè",
+       "wordId": "b5-10-3"
+      },
+      {
+       "h": "神像",
+       "p": "shénxiàng",
+       "wordId": "b5-10-4"
+      },
+      {
+       "h": "為主",
+       "p": "wéizhǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "供應",
+       "p": "gōngyìng",
+       "wordId": "b5-10-5"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "需求",
+       "p": "xūqiú",
+       "wordId": "b5-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 24.04,
+      "end": 29.85
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "1960年代後，隨著經濟起飛，民間對藝術品的需求提高，",
+     "pinyin": "1960 niándài hòu, suízhe jīngjì qǐfēi, mínjiān duì yìshùpǐn de xūqiú tígāo,",
+     "english": "After the 1960s, as the economy took off, public demand for artworks rose,",
+     "segs": [
+      {
+       "h": "1960",
+       "p": "1960"
+      },
+      {
+       "h": "年代",
+       "p": "niándài",
+       "wordId": "b5-9-13"
+      },
+      {
+       "h": "後",
+       "p": "hòu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "隨著",
+       "p": "suízhe",
+       "wordId": "b5-2-3"
+      },
+      {
+       "h": "經濟",
+       "p": "jīngjì",
+       "wordId": "b5-5-41"
+      },
+      {
+       "h": "起飛",
+       "p": "qǐfēi",
+       "wordId": "b5-10-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "民間",
+       "p": "mínjiān",
+       "wordId": "b5-5-6"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "藝術品",
+       "p": "yìshùpǐn"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "需求",
+       "p": "xūqiú",
+       "wordId": "b5-1-7"
+      },
+      {
+       "h": "提高",
+       "p": "tígāo",
+       "wordId": "b5-9-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 30.52,
+      "end": 38.85
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "木雕逐漸由宗教用品發展成多元的藝術形式，例如花鳥、動物、人物、山水等主題。",
+     "pinyin": "mùdiāo zhújiàn yóu zōngjiào yòngpǐn fāzhǎn chéng duōyuán de yìshù xíngshì, lìrú huāniǎo, dòngwù, rénwù, shānshuǐ děng zhǔtí.",
+     "english": "and woodcarving gradually developed from religious goods into diverse art forms, with themes such as flowers and birds, animals, people and landscapes.",
+     "segs": [
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "逐漸",
+       "p": "zhújiàn",
+       "wordId": "b5-8-30"
+      },
+      {
+       "h": "由",
+       "p": "yóu",
+       "wordId": "b5-10-24"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "用品",
+       "p": "yòngpǐn"
+      },
+      {
+       "h": "發展",
+       "p": "fāzhǎn",
+       "wordId": "b3-4-14"
+      },
+      {
+       "h": "成",
+       "p": "chéng"
+      },
+      {
+       "h": "多元",
+       "p": "duōyuán",
+       "wordId": "b5-10-7"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "藝術",
+       "p": "yìshù",
+       "wordId": "b5-9-15"
+      },
+      {
+       "h": "形式",
+       "p": "xíngshì"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "例如",
+       "p": "lìrú",
+       "wordId": "b5-6-6"
+      },
+      {
+       "h": "花鳥",
+       "p": "huāniǎo"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "動物",
+       "p": "dòngwù"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "人物",
+       "p": "rénwù"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "山水",
+       "p": "shānshuǐ"
+      },
+      {
+       "h": "等",
+       "p": "děng",
+       "wordId": "b4-9-17"
+      },
+      {
+       "h": "主題",
+       "p": "zhǔtí",
+       "wordId": "b5-10-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.15,
+      "end": 53.25
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "1980年代政府推動地方文化建設，三義正式成為「木雕之鄉」，並且成立木雕博物館，",
+     "pinyin": "1980 niándài zhèngfǔ tuīdòng dìfāng wénhuà jiànshè, Sānyì zhèngshì chéngwéi “mùdiāo zhī xiāng”, bìngqiě chénglì mùdiāo bówùguǎn,",
+     "english": "In the 1980s the government promoted local cultural development, and Sanyi officially became the \"Hometown of Woodcarving\" and set up a woodcarving museum,",
+     "segs": [
+      {
+       "h": "1980",
+       "p": "1980"
+      },
+      {
+       "h": "年代",
+       "p": "niándài",
+       "wordId": "b5-9-13"
+      },
+      {
+       "h": "政府",
+       "p": "zhèngfǔ"
+      },
+      {
+       "h": "推動",
+       "p": "tuīdòng",
+       "wordId": "b5-10-9"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "建設",
+       "p": "jiànshè",
+       "wordId": "b5-10-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "正式",
+       "p": "zhèngshì",
+       "wordId": "b5-10-11"
+      },
+      {
+       "h": "成為",
+       "p": "chéngwéi",
+       "wordId": "b5-3-31"
+      },
+      {
+       "h": "「",
+       "p": ""
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "鄉",
+       "p": "xiāng"
+      },
+      {
+       "h": "」",
+       "p": ""
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "並且",
+       "p": "bìngqiě",
+       "wordId": "b5-10-13"
+      },
+      {
+       "h": "成立",
+       "p": "chénglì",
+       "wordId": "b5-9-28"
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "博物館",
+       "p": "bówùguǎn",
+       "wordId": "b4-6-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 53.97,
+      "end": 66.82
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "收藏許多優秀的作品，吸引更多藝術家到三義來。",
+     "pinyin": "shōucáng xǔduō yōuxiù de zuòpǐn, xīyǐn gèng duō yìshùjiā dào Sānyì lái.",
+     "english": "which collects many excellent works and has attracted more artists to Sanyi.",
+     "segs": [
+      {
+       "h": "收藏",
+       "p": "shōucáng",
+       "wordId": "b5-6-43"
+      },
+      {
+       "h": "許多",
+       "p": "xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "優秀",
+       "p": "yōuxiù",
+       "wordId": "b5-10-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "作品",
+       "p": "zuòpǐn",
+       "wordId": "b5-8-38"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "吸引",
+       "p": "xīyǐn",
+       "wordId": "b4-5-6"
+      },
+      {
+       "h": "更",
+       "p": "gèng",
+       "wordId": "b3-10-14"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "藝術家",
+       "p": "yìshùjiā"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 67.33,
+      "end": 74.07
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "三義木雕特色是選用了材質不容易腐爛，而且帶天然香氣的樟木，適合雕刻。",
+     "pinyin": "Sānyì mùdiāo tèsè shì xuǎnyòngle cáizhí bù róngyì fǔlàn, érqiě dài tiānrán xiāngqì de zhāngmù, shìhé diāokè.",
+     "english": "A feature of Sanyi woodcarving is the use of camphor wood, which does not rot easily, has a natural fragrance, and is suitable for carving.",
+     "segs": [
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "選用了",
+       "p": "xuǎnyòngle"
+      },
+      {
+       "h": "材質",
+       "p": "cáizhí",
+       "wordId": "b5-10-15"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "腐爛",
+       "p": "fǔlàn",
+       "wordId": "b5-10-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "而且",
+       "p": "érqiě",
+       "wordId": "b3-10-22"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "天然",
+       "p": "tiānrán",
+       "wordId": "b5-9-45"
+      },
+      {
+       "h": "香氣",
+       "p": "xiāngqì",
+       "wordId": "b5-10-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "樟木",
+       "p": "zhāngmù",
+       "wordId": "b5-10-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "雕刻",
+       "p": "diāokè",
+       "wordId": "b5-10-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 75.11,
+      "end": 85.63
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "不論是傳統神像還是現代藝術品，三義木雕都展現了精細的雕刻工法，",
+     "pinyin": "Búlùn shì chuántǒng shénxiàng háishì xiàndài yìshùpǐn, Sānyì mùdiāo dōu zhǎnxiànle jīngxì de diāokè gōngfǎ,",
+     "english": "Whether traditional statues of deities or modern artworks, Sanyi woodcarvings all show fine carving techniques,",
+     "segs": [
+      {
+       "h": "不論",
+       "p": "búlùn"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "神像",
+       "p": "shénxiàng",
+       "wordId": "b5-10-4"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "藝術品",
+       "p": "yìshùpǐn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "展現了",
+       "p": "zhǎnxiànle"
+      },
+      {
+       "h": "精細",
+       "p": "jīngxì",
+       "wordId": "b5-10-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "雕刻",
+       "p": "diāokè",
+       "wordId": "b5-10-3"
+      },
+      {
+       "h": "工法",
+       "p": "gōngfǎ",
+       "wordId": "b5-10-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 86.12,
+      "end": 96.27
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "融合傳統宗教雕刻與現代創意的風格，因此非常受歡迎。",
+     "pinyin": "rónghé chuántǒng zōngjiào diāokè yǔ xiàndài chuàngyì de fēnggé, yīncǐ fēicháng shòuhuānyíng.",
+     "english": "blending the styles of traditional religious carving and modern creativity, and so they are very popular.",
+     "segs": [
+      {
+       "h": "融合",
+       "p": "rónghé",
+       "wordId": "b5-7-19"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "雕刻",
+       "p": "diāokè",
+       "wordId": "b5-10-3"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "創意",
+       "p": "chuàngyì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "風格",
+       "p": "fēnggé",
+       "wordId": "b5-9-36"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因此",
+       "p": "yīncǐ",
+       "wordId": "b5-3-42"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 96.92,
+      "end": 104.98
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "此外，三義的木雕藝術也結合了地方觀光，透過博物館的展覽，",
+     "pinyin": "Cǐwài, Sānyì de mùdiāo yìshù yě jiéhéle dìfāng guānguāng, tòuguò bówùguǎn de zhǎnlǎn,",
+     "english": "In addition, Sanyi's woodcarving art has also been combined with local tourism, through museum exhibitions,",
+     "segs": [
+      {
+       "h": "此外",
+       "p": "cǐwài",
+       "wordId": "b5-1-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "藝術",
+       "p": "yìshù",
+       "wordId": "b5-9-15"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "結合了",
+       "p": "jiéhéle"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "觀光",
+       "p": "guānguāng"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "透過",
+       "p": "tòuguò",
+       "wordId": "b5-7-22"
+      },
+      {
+       "h": "博物館",
+       "p": "bówùguǎn",
+       "wordId": "b4-6-18"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "展覽",
+       "p": "zhǎnlǎn",
+       "wordId": "b5-9-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 105.8,
+      "end": 114.74
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "木雕商品的販賣以及DIY的體驗活動，讓民眾能輕鬆接近這項傳統工藝，",
+     "pinyin": "mùdiāo shāngpǐn de fànmài yǐjí DIY de tǐyàn huódòng, ràng mínzhòng néng qīngsōng jiējìn zhè xiàng chuántǒng gōngyì,",
+     "english": "sales of woodcarving products and DIY experience activities, so that people can easily get close to this traditional craft,",
+     "segs": [
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "商品",
+       "p": "shāngpǐn"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "販賣",
+       "p": "fànmài",
+       "wordId": "b5-10-22"
+      },
+      {
+       "h": "以及",
+       "p": "yǐjí",
+       "wordId": "b5-6-5"
+      },
+      {
+       "h": "DIY",
+       "p": "DIY"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "體驗",
+       "p": "tǐyàn",
+       "wordId": "b5-9-32"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "民眾",
+       "p": "mínzhòng",
+       "wordId": "b5-5-21"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "輕鬆",
+       "p": "qīngsōng",
+       "wordId": "b3-2-4"
+      },
+      {
+       "h": "接近",
+       "p": "jiējìn"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "項",
+       "p": "xiàng",
+       "wordId": "b5-10-23"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 115.07,
+      "end": 124.98
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "展現文化與產業的結合。",
+     "pinyin": "zhǎnxiàn wénhuà yǔ chǎnyè de jiéhé.",
+     "english": "showing the combination of culture and industry.",
+     "segs": [
+      {
+       "h": "展現",
+       "p": "zhǎnxiàn",
+       "wordId": "b5-10-19"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "產業",
+       "p": "chǎnyè",
+       "wordId": "b5-9-24"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "結合",
+       "p": "jiéhé",
+       "wordId": "b5-9-34"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 125.4,
+      "end": 128.82
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "油紙傘是高雄美濃的特色工藝。",
+     "pinyin": "Yóuzhǐsǎn shì Gāoxióng Měinóng de tèsè gōngyì.",
+     "english": "The oil-paper umbrella is a specialty craft of Meinong in Kaohsiung.",
+     "segs": [
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "高雄美濃",
+       "p": "GāoxióngMěinóng",
+       "wordId": "b5-10-52"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "特色",
+       "p": "tèsè",
+       "wordId": "b4-6-1"
+      },
+      {
+       "h": "工藝",
+       "p": "gōngyì",
+       "wordId": "b5-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 129.83,
+      "end": 134.49
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "在清朝時，由福建泉州、漳州的移民把製作油紙傘的技術帶來臺灣。",
+     "pinyin": "Zài Qīngcháo shí, yóu Fújiàn Quánzhōu, Zhāngzhōu de yímín bǎ zhìzuò yóuzhǐsǎn de jìshù dàilái Táiwān.",
+     "english": "In the Qing dynasty, immigrants from Quanzhou and Zhangzhou in Fujian brought the technique of making oil-paper umbrellas to Taiwan.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "清朝",
+       "p": "Qīngcháo",
+       "wordId": "b5-10-53"
+      },
+      {
+       "h": "時",
+       "p": "shí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "由",
+       "p": "yóu",
+       "wordId": "b5-10-24"
+      },
+      {
+       "h": "福建泉州",
+       "p": "FújiànQuánzhōu",
+       "wordId": "b5-9-52"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "漳州",
+       "p": "Zhāngzhōu"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "移民",
+       "p": "yímín",
+       "wordId": "b5-7-10"
+      },
+      {
+       "h": "把",
+       "p": "bǎ",
+       "wordId": "b3-9-13"
+      },
+      {
+       "h": "製作",
+       "p": "zhìzuò",
+       "wordId": "b5-9-8"
+      },
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "帶來",
+       "p": "dàilái",
+       "wordId": "b4-10-15"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 135.06,
+      "end": 144.56
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "A",
+     "hanzi": "早期油紙傘是遮陽、遮雨的生活必需品，",
+     "pinyin": "Zǎoqí yóuzhǐsǎn shì zhēyáng, zhēyǔ de shēnghuó bìxūpǐn,",
+     "english": "In the early days, oil-paper umbrellas were a daily necessity for shade from the sun and shelter from the rain,",
+     "segs": [
+      {
+       "h": "早期",
+       "p": "zǎoqí",
+       "wordId": "b5-8-28"
+      },
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "遮陽",
+       "p": "zhēyáng",
+       "wordId": "b5-10-25"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "遮雨",
+       "p": "zhēyǔ",
+       "wordId": "b5-10-26"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生活",
+       "p": "shēnghuó",
+       "wordId": "b4-1-7"
+      },
+      {
+       "h": "必需品",
+       "p": "bìxūpǐn",
+       "wordId": "b5-10-27"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 145.1,
+      "end": 150.87
+     }
+    },
+    {
+     "id": "d1-17",
+     "speaker": "A",
+     "hanzi": "也是婚禮、慶典中象徵吉祥與圓滿的重要物品。",
+     "pinyin": "yě shì hūnlǐ, qìngdiǎn zhōng xiàngzhēng jíxiáng yǔ yuánmǎn de zhòngyào wùpǐn.",
+     "english": "and were also important items symbolizing good luck and completeness at weddings and celebrations.",
+     "segs": [
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "婚禮",
+       "p": "hūnlǐ"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "慶典",
+       "p": "qìngdiǎn",
+       "wordId": "b5-10-28"
+      },
+      {
+       "h": "中",
+       "p": "zhōng",
+       "wordId": "b2-4-5"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "吉祥",
+       "p": "jíxiáng",
+       "wordId": "b5-8-5"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "圓滿",
+       "p": "yuánmǎn",
+       "wordId": "b5-10-29"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "重要",
+       "p": "zhòngyào",
+       "wordId": "b2-9-20"
+      },
+      {
+       "h": "物品",
+       "p": "wùpǐn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 151.4,
+      "end": 158.31
+     }
+    },
+    {
+     "id": "d1-18",
+     "speaker": "A",
+     "hanzi": "由於美濃的氣候適合竹子生長，所以當地客家人用它來製作油紙傘。",
+     "pinyin": "Yóuyú Měinóng de qìhòu shìhé zhúzi shēngzhǎng, suǒyǐ dāngdì Kèjiā rén yòng tā lái zhìzuò yóuzhǐsǎn.",
+     "english": "Because Meinong's climate is suitable for growing bamboo, the local Hakka people used it to make oil-paper umbrellas.",
+     "segs": [
+      {
+       "h": "由於",
+       "p": "yóuyú",
+       "wordId": "b5-1-11"
+      },
+      {
+       "h": "美濃",
+       "p": "Měinóng"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "氣候",
+       "p": "qìhòu",
+       "wordId": "b5-10-30"
+      },
+      {
+       "h": "適合",
+       "p": "shìhé",
+       "wordId": "b3-10-27"
+      },
+      {
+       "h": "竹子",
+       "p": "zhúzi",
+       "wordId": "b5-10-31"
+      },
+      {
+       "h": "生長",
+       "p": "shēngzhǎng",
+       "wordId": "b5-8-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "客家人",
+       "p": "Kèjiārén",
+       "wordId": "b5-10-55"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "它",
+       "p": "tā",
+       "wordId": "b4-5-21"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "製作",
+       "p": "zhìzuò",
+       "wordId": "b5-9-8"
+      },
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 159.61,
+      "end": 168.81
+     }
+    },
+    {
+     "id": "d1-19",
+     "speaker": "A",
+     "hanzi": "傘骨用竹子，傘面用棉紙，再塗上桐油防水。",
+     "pinyin": "Sǎngǔ yòng zhúzi, sǎnmiàn yòng miánzhǐ, zài túshàng tóngyóu fángshuǐ.",
+     "english": "The ribs of the umbrella are bamboo and the canopy is cotton paper, which is then coated with tung oil to make it waterproof.",
+     "segs": [
+      {
+       "h": "傘骨",
+       "p": "sǎngǔ",
+       "wordId": "b5-10-32"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "竹子",
+       "p": "zhúzi",
+       "wordId": "b5-10-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "傘面",
+       "p": "sǎnmiàn",
+       "wordId": "b5-10-33"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "棉紙",
+       "p": "miánzhǐ",
+       "wordId": "b5-10-34"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "塗上",
+       "p": "túshàng",
+       "wordId": "b5-10-35"
+      },
+      {
+       "h": "桐油",
+       "p": "tóngyóu",
+       "wordId": "b5-10-36"
+      },
+      {
+       "h": "防水",
+       "p": "fángshuǐ",
+       "wordId": "b5-10-37"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 169.4,
+      "end": 176.92
+     }
+    },
+    {
+     "id": "d1-20",
+     "speaker": "A",
+     "hanzi": "傘面上有各種圖案，最吸引人的是牡丹、龍鳳和花鳥。",
+     "pinyin": "Sǎnmiàn shàng yǒu gè zhǒng tú'àn, zuì xīyǐn rén de shì mǔdān, lóngfèng hàn huāniǎo.",
+     "english": "There are all kinds of patterns on the canopy, and the most attractive are peonies, dragons and phoenixes, and flowers and birds.",
+     "segs": [
+      {
+       "h": "傘面",
+       "p": "sǎnmiàn",
+       "wordId": "b5-10-33"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "各",
+       "p": "gè",
+       "wordId": "b3-2-8"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "圖案",
+       "p": "tú'àn",
+       "wordId": "b5-10-38"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "最",
+       "p": "zuì",
+       "wordId": "b1-9-17"
+      },
+      {
+       "h": "吸引",
+       "p": "xīyǐn",
+       "wordId": "b4-5-6"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "牡丹",
+       "p": "mǔdān",
+       "wordId": "b5-10-39"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "龍鳳",
+       "p": "lóngfèng",
+       "wordId": "b5-10-40"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-6-8"
+      },
+      {
+       "h": "花鳥",
+       "p": "huāniǎo"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 177.73,
+      "end": 186.07
+     }
+    },
+    {
+     "id": "d1-21",
+     "speaker": "A",
+     "hanzi": "客家人勤勞、細心，製作出來的油紙傘，不僅堅固實用，也具有文化藝術價值。",
+     "pinyin": "Kèjiā rén qínláo, xìxīn, zhìzuò chūlái de yóuzhǐsǎn, bùjǐn jiāngù shíyòng, yě jùyǒu wénhuà yìshù jiàzhí.",
+     "english": "The Hakka people are hardworking and careful, and the oil-paper umbrellas they make are not only sturdy and practical but also have cultural and artistic value.",
+     "segs": [
+      {
+       "h": "客家人",
+       "p": "Kèjiārén",
+       "wordId": "b5-10-55"
+      },
+      {
+       "h": "勤勞",
+       "p": "qínláo",
+       "wordId": "b5-10-41"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "細心",
+       "p": "xìxīn",
+       "wordId": "b5-10-42"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "製作",
+       "p": "zhìzuò",
+       "wordId": "b5-9-8"
+      },
+      {
+       "h": "出來",
+       "p": "chūlái",
+       "wordId": "b2-1-17"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "不僅",
+       "p": "bùjǐn",
+       "wordId": "b5-3-39"
+      },
+      {
+       "h": "堅固",
+       "p": "jiāngù",
+       "wordId": "b5-10-43"
+      },
+      {
+       "h": "實用",
+       "p": "shíyòng",
+       "wordId": "b5-10-44"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "具有",
+       "p": "jùyǒu",
+       "wordId": "b5-8-9"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "藝術",
+       "p": "yìshù",
+       "wordId": "b5-9-15"
+      },
+      {
+       "h": "價值",
+       "p": "jiàzhí",
+       "wordId": "b5-3-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 186.75,
+      "end": 197.38
+     }
+    },
+    {
+     "id": "d1-22",
+     "speaker": "A",
+     "hanzi": "但1950年代後，因為出現了塑膠傘，讓油紙傘的需求減少，傳統技藝逐漸失傳。",
+     "pinyin": "Dàn 1950 niándài hòu, yīnwèi chūxiànle sùjiāo sǎn, ràng yóuzhǐsǎn de xūqiú jiǎnshǎo, chuántǒng jìyì zhújiàn shīchuán.",
+     "english": "But after the 1950s, with the appearance of plastic umbrellas, demand for oil-paper umbrellas fell, and the traditional skills were gradually lost.",
+     "segs": [
+      {
+       "h": "但",
+       "p": "dàn"
+      },
+      {
+       "h": "1950",
+       "p": "1950"
+      },
+      {
+       "h": "年代",
+       "p": "niándài",
+       "wordId": "b5-9-13"
+      },
+      {
+       "h": "後",
+       "p": "hòu"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "出現了",
+       "p": "chūxiànle"
+      },
+      {
+       "h": "塑膠",
+       "p": "sùjiāo"
+      },
+      {
+       "h": "傘",
+       "p": "sǎn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "需求",
+       "p": "xūqiú",
+       "wordId": "b5-1-7"
+      },
+      {
+       "h": "減少",
+       "p": "jiǎnshǎo",
+       "wordId": "b5-10-45"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "技藝",
+       "p": "jìyì"
+      },
+      {
+       "h": "逐漸",
+       "p": "zhújiàn",
+       "wordId": "b5-8-30"
+      },
+      {
+       "h": "失傳",
+       "p": "shīchuán",
+       "wordId": "b5-10-46"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 198.38,
+      "end": 209.44
+     }
+    },
+    {
+     "id": "d1-23",
+     "speaker": "A",
+     "hanzi": "近年來，在政府的推廣之下，美濃油紙傘成為工藝品與傳統文化的象徵，",
+     "pinyin": "Jìnniánlái, zài zhèngfǔ de tuīguǎng zhīxià, Měinóng yóuzhǐsǎn chéngwéi gōngyìpǐn yǔ chuántǒng wénhuà de xiàngzhēng,",
+     "english": "In recent years, with government promotion, Meinong oil-paper umbrellas have become a symbol of handicraft and traditional culture,",
+     "segs": [
+      {
+       "h": "近年來",
+       "p": "jìnniánlái",
+       "wordId": "b5-2-39"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "政府",
+       "p": "zhèngfǔ"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "推廣",
+       "p": "tuīguǎng",
+       "wordId": "b5-10-47"
+      },
+      {
+       "h": "之下",
+       "p": "zhīxià"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "美濃",
+       "p": "Měinóng"
+      },
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "成為",
+       "p": "chéngwéi",
+       "wordId": "b5-3-31"
+      },
+      {
+       "h": "工藝品",
+       "p": "gōngyìpǐn"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 210.12,
+      "end": 219.63
+     }
+    },
+    {
+     "id": "d1-24",
+     "speaker": "A",
+     "hanzi": "重新受到重視。油紙傘歷史很久，早期是一般日常用品，在臺灣由客家族群發揚光大，",
+     "pinyin": "chóngxīn shòudào zhòngshì. Yóuzhǐsǎn lìshǐ hěn jiǔ, zǎoqí shì yìbān rìcháng yòngpǐn, zài Táiwān yóu Kèjiā zúqún fāyáng guāngdà,",
+     "english": "and have regained importance. The oil-paper umbrella has a long history; in the early days it was an ordinary daily item, and in Taiwan the Hakka people have carried it forward,",
+     "segs": [
+      {
+       "h": "重新",
+       "p": "chóngxīn",
+       "wordId": "b5-9-38"
+      },
+      {
+       "h": "受到",
+       "p": "shòudào"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "歷史",
+       "p": "lìshǐ",
+       "wordId": "b4-6-7"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "久",
+       "p": "jiǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "早期",
+       "p": "zǎoqí",
+       "wordId": "b5-8-28"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "日常",
+       "p": "rìcháng",
+       "wordId": "b5-6-24"
+      },
+      {
+       "h": "用品",
+       "p": "yòngpǐn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "由",
+       "p": "yóu",
+       "wordId": "b5-10-24"
+      },
+      {
+       "h": "客家",
+       "p": "Kèjiā"
+      },
+      {
+       "h": "族群",
+       "p": "zúqún",
+       "wordId": "b4-9-6"
+      },
+      {
+       "h": "發揚光大",
+       "p": "fāyángguāngdà",
+       "wordId": "b5-10-48"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 219.91,
+      "end": 231.97
+     }
+    },
+    {
+     "id": "d1-25",
+     "speaker": "A",
+     "hanzi": "因此成為臺灣客家文化的代表之一。",
+     "pinyin": "yīncǐ chéngwéi Táiwān Kèjiā wénhuà de dàibiǎo zhī yī.",
+     "english": "so it has become one of the representatives of Taiwan's Hakka culture.",
+     "segs": [
+      {
+       "h": "因此",
+       "p": "yīncǐ",
+       "wordId": "b5-3-42"
+      },
+      {
+       "h": "成為",
+       "p": "chéngwéi",
+       "wordId": "b5-3-31"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "客家",
+       "p": "Kèjiā"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "代表",
+       "p": "dàibiǎo"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "一",
+       "p": "yī",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 232.5,
+      "end": 236.88
+     }
+    },
+    {
+     "id": "d1-26",
+     "speaker": "A",
+     "hanzi": "苗栗三義與高雄美濃都是客家庄，如果對客家文化有興趣，",
+     "pinyin": "Miáolì Sānyì yǔ Gāoxióng Měinóng dōu shì Kèjiā zhuāng, rúguǒ duì Kèjiā wénhuà yǒu xìngqù,",
+     "english": "Sanyi in Miaoli and Meinong in Kaohsiung are both Hakka villages; if you are interested in Hakka culture,",
+     "segs": [
+      {
+       "h": "苗栗",
+       "p": "Miáolì",
+       "wordId": "b5-5-51"
+      },
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "高雄美濃",
+       "p": "GāoxióngMěinóng",
+       "wordId": "b5-10-52"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "客家庄",
+       "p": "Kèjiāzhuāng",
+       "wordId": "b5-3-48"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "客家",
+       "p": "Kèjiā"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 237.97,
+      "end": 246.34
+     }
+    },
+    {
+     "id": "d1-27",
+     "speaker": "A",
+     "hanzi": "可以安排一趟客家文化之旅。",
+     "pinyin": "kěyǐ ānpái yí tàng Kèjiā wénhuà zhī lǚ.",
+     "english": "you can plan a Hakka culture trip.",
+     "segs": [
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "安排",
+       "p": "ānpái",
+       "wordId": "b3-9-23"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "趟",
+       "p": "tàng",
+       "wordId": "b4-9-14"
+      },
+      {
+       "h": "客家",
+       "p": "Kèjiā"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "之",
+       "p": "zhī",
+       "wordId": "b5-3-2"
+      },
+      {
+       "h": "旅",
+       "p": "lǚ"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 246.73,
+      "end": 250.66
+     }
+    }
+   ],
+   "setting": "An essay about two Hakka-area crafts: Sanyi woodcarving in Miaoli and Meinong oil-paper umbrellas in Kaohsiung."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "mainly …, primarily …",
+    "zh": "以…為主"
+   },
+   "pattern": "以 + N / V-phrase + 為主",
+   "explanation": [
+    "**以…為主** says that something is mainly or chiefly X: X is the main part, although other things may also be present. What stands between 以 and 為主 is the main content or focus.",
+    "It can modify a noun with 的, as in 以素食為主的餐廳 (\"a mostly vegetarian restaurant\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "三義木雕早期以雕刻神像為主，供應宗教需求。",
+     "pinyin": "Sānyì mùdiāo zǎoqí yǐ diāokè shénxiàng wéizhǔ, gōngyìng zōngjiào xūqiú.",
+     "english": "Early on, Sanyi woodcarving focused mainly on carving statues of deities, to meet religious needs.",
+     "segs": [
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "早期",
+       "p": "zǎoqí",
+       "wordId": "b5-8-28"
+      },
+      {
+       "h": "以",
+       "p": "yǐ"
+      },
+      {
+       "h": "雕刻",
+       "p": "diāokè",
+       "wordId": "b5-10-3"
+      },
+      {
+       "h": "神像",
+       "p": "shénxiàng",
+       "wordId": "b5-10-4"
+      },
+      {
+       "h": "為主",
+       "p": "wéizhǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "供應",
+       "p": "gōngyìng",
+       "wordId": "b5-10-5"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "需求",
+       "p": "xūqiú",
+       "wordId": "b5-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "鶯歌陶瓷業者早期以製作日常用的碗盤為主，後來開始製作藝術品。",
+     "pinyin": "Yīnggē táocí yè zhě zǎoqí yǐ zhìzuò rìcháng yòng de wǎnpán wéizhǔ, hòulái kāishǐ zhìzuò yìshùpǐn.",
+     "english": "Early on, Yingge ceramics makers mainly produced everyday bowls and plates, and later began making artworks.",
+     "segs": [
+      {
+       "h": "鶯歌",
+       "p": "Yīnggē",
+       "wordId": "b5-9-50"
+      },
+      {
+       "h": "陶瓷",
+       "p": "táocí",
+       "wordId": "b5-9-2"
+      },
+      {
+       "h": "業",
+       "p": "yè"
+      },
+      {
+       "h": "者",
+       "p": "zhě"
+      },
+      {
+       "h": "早期",
+       "p": "zǎoqí",
+       "wordId": "b5-8-28"
+      },
+      {
+       "h": "以",
+       "p": "yǐ"
+      },
+      {
+       "h": "製作",
+       "p": "zhìzuò",
+       "wordId": "b5-9-8"
+      },
+      {
+       "h": "日常",
+       "p": "rìcháng",
+       "wordId": "b5-6-24"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "碗盤",
+       "p": "wǎnpán"
+      },
+      {
+       "h": "為主",
+       "p": "wéizhǔ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "後來",
+       "p": "hòulái",
+       "wordId": "b4-7-5"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "製作",
+       "p": "zhìzuò",
+       "wordId": "b5-9-8"
+      },
+      {
+       "h": "藝術品",
+       "p": "yìshùpǐn"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "許多觀光客到臺灣旅遊，以品嚐道地臺灣美食為主。",
+     "pinyin": "Xǔduō guānguāngkè dào Táiwān lǚyóu, yǐ pǐncháng dàodì Táiwān měishí wéizhǔ.",
+     "english": "Many tourists who travel to Taiwan do so mainly to taste authentic Taiwanese food.",
+     "segs": [
+      {
+       "h": "許多",
+       "p": "Xǔduō",
+       "wordId": "b4-10-12"
+      },
+      {
+       "h": "觀光客",
+       "p": "guānguāngkè",
+       "wordId": "b4-6-11"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "旅遊",
+       "p": "lǚyóu",
+       "wordId": "b5-4-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "以",
+       "p": "yǐ"
+      },
+      {
+       "h": "品嚐",
+       "p": "pǐncháng",
+       "wordId": "b5-7-1"
+      },
+      {
+       "h": "道地",
+       "p": "dàodì",
+       "wordId": "b4-10-18"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "美食",
+       "p": "měishí",
+       "wordId": "b4-6-29"
+      },
+      {
+       "h": "為主",
+       "p": "wéizhǔ"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "regardless of …, all …",
+    "zh": "不論…都…"
+   },
+   "pattern": "不論 + A還是B / question word / A不A，都 + clause",
+   "explanation": [
+    "**不論** works like 無論 (Lesson 1) and 不管: it says the result is the same under any condition. It is followed by two options (A還是B), a question word, or an A不A question, and the main clause normally has **都**.",
+    "It is slightly more written than 不管."
+   ],
+   "examples": [
+    {
+     "hanzi": "不論是傳統神像還是現代藝術品，三義木雕都展現了精細的雕刻工法，融合傳統宗教雕刻與現代創意的風格，因此非常受歡迎。",
+     "pinyin": "Búlùn shì chuántǒng shénxiàng háishì xiàndài yìshùpǐn, Sānyì mùdiāo dōu zhǎnxiànle jīngxì de diāokè gōngfǎ, rónghé chuántǒng zōngjiào diāokè yǔ xiàndài chuàngyì de fēnggé, yīncǐ fēicháng shòuhuānyíng.",
+     "english": "Whether traditional statues of deities or modern artworks, Sanyi woodcarvings all show fine carving techniques, blending the styles of traditional religious carving and modern creativity, and are therefore very popular.",
+     "segs": [
+      {
+       "h": "不論",
+       "p": "Búlùn"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "神像",
+       "p": "shénxiàng",
+       "wordId": "b5-10-4"
+      },
+      {
+       "h": "還是",
+       "p": "háishì",
+       "wordId": "b2-3-6"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "藝術品",
+       "p": "yìshùpǐn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "三義",
+       "p": "Sānyì"
+      },
+      {
+       "h": "木雕",
+       "p": "mùdiāo",
+       "wordId": "b5-10-49"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "展現了",
+       "p": "zhǎnxiànle"
+      },
+      {
+       "h": "精細",
+       "p": "jīngxì",
+       "wordId": "b5-10-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "雕刻",
+       "p": "diāokè",
+       "wordId": "b5-10-3"
+      },
+      {
+       "h": "工法",
+       "p": "gōngfǎ",
+       "wordId": "b5-10-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "融合",
+       "p": "rónghé",
+       "wordId": "b5-7-19"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "宗教",
+       "p": "zōngjiào",
+       "wordId": "b4-6-22"
+      },
+      {
+       "h": "雕刻",
+       "p": "diāokè",
+       "wordId": "b5-10-3"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "現代",
+       "p": "xiàndài",
+       "wordId": "b4-6-10"
+      },
+      {
+       "h": "創意",
+       "p": "chuàngyì"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "風格",
+       "p": "fēnggé",
+       "wordId": "b5-9-36"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因此",
+       "p": "yīncǐ",
+       "wordId": "b5-3-42"
+      },
+      {
+       "h": "非常",
+       "p": "fēicháng",
+       "wordId": "b2-3-3"
+      },
+      {
+       "h": "受歡迎",
+       "p": "shòuhuānyíng",
+       "wordId": "b4-4-32"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不論哪一個祭典，都是原住民族對天地鬼神表達尊敬。",
+     "pinyin": "Búlùn nǎ yí gè jìdiǎn, dōu shì yuánzhùmínzú duì tiāndìguǐshén biǎodá zūnjìng.",
+     "english": "Whichever ceremony it is, it is the Indigenous peoples expressing respect to heaven, earth, spirits and gods.",
+     "segs": [
+      {
+       "h": "不論",
+       "p": "Búlùn"
+      },
+      {
+       "h": "哪",
+       "p": "nǎ",
+       "wordId": "b1-7-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "gè",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "祭典",
+       "p": "jìdiǎn",
+       "wordId": "b5-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "原住民族",
+       "p": "yuánzhùmínzú",
+       "wordId": "b4-9-1"
+      },
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "天地鬼神",
+       "p": "tiāndìguǐshén",
+       "wordId": "b5-6-2"
+      },
+      {
+       "h": "表達",
+       "p": "biǎodá",
+       "wordId": "b5-6-3"
+      },
+      {
+       "h": "尊敬",
+       "p": "zūnjìng",
+       "wordId": "b5-6-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "不論烹飪方式複雜不複雜，一般家庭都會自己做幾道年菜。",
+     "pinyin": "Búlùn pēngrèn fāngshì fùzá bú fùzá, yìbān jiātíng dōu huì zìjǐ zuò jǐ dào niáncài.",
+     "english": "Whether or not the cooking method is complicated, ordinary families will make a few New Year dishes themselves.",
+     "segs": [
+      {
+       "h": "不論",
+       "p": "Búlùn"
+      },
+      {
+       "h": "烹飪",
+       "p": "pēngrèn",
+       "wordId": "b5-7-16"
+      },
+      {
+       "h": "方式",
+       "p": "fāngshì",
+       "wordId": "b5-2-6"
+      },
+      {
+       "h": "複雜",
+       "p": "fùzá",
+       "wordId": "b4-8-12"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "複雜",
+       "p": "fùzá",
+       "wordId": "b4-8-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一般",
+       "p": "yìbān",
+       "wordId": "b5-1-16"
+      },
+      {
+       "h": "家庭",
+       "p": "jiātíng",
+       "wordId": "b4-8-15"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "道",
+       "p": "dào",
+       "wordId": "b5-8-7"
+      },
+      {
+       "h": "年菜",
+       "p": "niáncài",
+       "wordId": "b5-8-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "under …, with the help / support of …",
+    "zh": "在…之下"
+   },
+   "pattern": "在 + N + 之下，clause",
+   "explanation": [
+    "**在…之下** means \"under (the influence, support or conditions of) …\". The noun between 在 and 之下 is usually a condition, effort, leadership or promotion, as in 在政府的推廣之下. The clause that follows gives the result.",
+    "In speech 在…下 is also common."
+   ],
+   "examples": [
+    {
+     "hanzi": "近年來，在政府的推廣之下，美濃油紙傘成為工藝品與傳統文化的象徵，重新受到重視。",
+     "pinyin": "Jìnniánlái, zài zhèngfǔ de tuīguǎng zhīxià, Měinóng yóuzhǐsǎn chéngwéi gōngyìpǐn yǔ chuántǒng wénhuà de xiàngzhēng, chóngxīn shòudào zhòngshì.",
+     "english": "In recent years, with government promotion, Meinong oil-paper umbrellas have become a symbol of handicraft and traditional culture and have regained importance.",
+     "segs": [
+      {
+       "h": "近年來",
+       "p": "Jìnniánlái",
+       "wordId": "b5-2-39"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "政府",
+       "p": "zhèngfǔ"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "推廣",
+       "p": "tuīguǎng",
+       "wordId": "b5-10-47"
+      },
+      {
+       "h": "之下",
+       "p": "zhīxià"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "美濃",
+       "p": "Měinóng"
+      },
+      {
+       "h": "油紙傘",
+       "p": "yóuzhǐsǎn",
+       "wordId": "b5-10-50"
+      },
+      {
+       "h": "成為",
+       "p": "chéngwéi",
+       "wordId": "b5-3-31"
+      },
+      {
+       "h": "工藝品",
+       "p": "gōngyìpǐn"
+      },
+      {
+       "h": "與",
+       "p": "yǔ",
+       "wordId": "b5-5-1"
+      },
+      {
+       "h": "傳統",
+       "p": "chuántǒng",
+       "wordId": "b4-6-9"
+      },
+      {
+       "h": "文化",
+       "p": "wénhuà",
+       "wordId": "b3-7-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "象徵",
+       "p": "xiàngzhēng",
+       "wordId": "b5-5-39"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "重新",
+       "p": "chóngxīn",
+       "wordId": "b5-9-38"
+      },
+      {
+       "h": "受到",
+       "p": "shòudào"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在當地居民的支持之下，成立了藝術品展示中心，讓藍染技術可以傳承下去。",
+     "pinyin": "Zài dāngdì jūmín de zhī chí zhīxià, chénglìle yìshùpǐn zhǎnshì zhōngxīn, ràng lánrǎn jìshù kěyǐ chuánchéng xià qù.",
+     "english": "With the support of local residents, an art exhibition center was set up so that the indigo dyeing technique can be handed down.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "Zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "當地",
+       "p": "dāngdì",
+       "wordId": "b5-3-40"
+      },
+      {
+       "h": "居民",
+       "p": "jūmín",
+       "wordId": "b5-9-42"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "支",
+       "p": "zhī"
+      },
+      {
+       "h": "持",
+       "p": "chí"
+      },
+      {
+       "h": "之下",
+       "p": "zhīxià"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "成立了",
+       "p": "chénglìle"
+      },
+      {
+       "h": "藝術品",
+       "p": "yìshùpǐn"
+      },
+      {
+       "h": "展示",
+       "p": "zhǎnshì"
+      },
+      {
+       "h": "中心",
+       "p": "zhōngxīn"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "藍染",
+       "p": "lánrǎn",
+       "wordId": "b5-9-3"
+      },
+      {
+       "h": "技術",
+       "p": "jìshù",
+       "wordId": "b5-2-40"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ",
+       "wordId": "b3-3-7"
+      },
+      {
+       "h": "傳承",
+       "p": "chuánchéng",
+       "wordId": "b5-8-40"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "在全球都重視環境保護之下，騎單車是一項相當環保的休閒活動。",
+     "pinyin": "Zài quánqiú dōu zhòngshì huánjìng bǎohù zhīxià, qí dānchē shì yí xiàng xiāngdāng huán bǎo de xiūxián huódòng.",
+     "english": "With the whole world valuing environmental protection, cycling is a very eco-friendly leisure activity.",
+     "segs": [
+      {
+       "h": "在",
+       "p": "Zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "全球",
+       "p": "quánqiú",
+       "wordId": "b5-4-25"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "重視",
+       "p": "zhòngshì",
+       "wordId": "b4-8-16"
+      },
+      {
+       "h": "環境",
+       "p": "huánjìng",
+       "wordId": "b3-6-19"
+      },
+      {
+       "h": "保護",
+       "p": "bǎohù",
+       "wordId": "b5-2-48"
+      },
+      {
+       "h": "之下",
+       "p": "zhīxià"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "騎",
+       "p": "qí",
+       "wordId": "b4-4-18"
+      },
+      {
+       "h": "單車",
+       "p": "dānchē",
+       "wordId": "b5-4-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "項",
+       "p": "xiàng",
+       "wordId": "b5-10-23"
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "環",
+       "p": "huán"
+      },
+      {
+       "h": "保",
+       "p": "bǎo"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "休閒",
+       "p": "xiūxián",
+       "wordId": "b4-5-5"
+      },
+      {
+       "h": "活動",
+       "p": "huódòng",
+       "wordId": "b3-9-1"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why was Sanyi a good base for woodcarving?",
+   "options": [
+    "It is a big city",
+    "It has a large harbor",
+    "The area is mountainous and rich in forests, especially camphor trees",
+    "It has many bamboo forests"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-1"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What did Sanyi woodcarving mainly make in its early period?",
+   "options": [
+    "Photo frames for tourists",
+    "Statues of deities for religious needs",
+    "Bowls and plates",
+    "Plastic umbrellas"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is camphor wood chosen for carving?",
+   "options": [
+    "It grows only in Meinong",
+    "It does not rot easily and has a natural fragrance",
+    "It is the cheapest wood",
+    "It is very light and soft"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-8"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How is a Meinong oil-paper umbrella made?",
+   "options": [
+    "Bamboo ribs and a cotton-paper canopy coated with tung oil to make it waterproof",
+    "Iron ribs and a leather canopy",
+    "Plastic ribs and a cloth canopy",
+    "Camphor wood ribs and a silk canopy"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-19"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why did demand for oil-paper umbrellas fall after the 1950s?",
+   "options": [
+    "Plastic umbrellas appeared",
+    "Weddings stopped using umbrellas",
+    "Bamboo could no longer be grown",
+    "The Hakka people left Meinong"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-22"
+   ]
+  }
+ ],
+ "blurb": "An essay on Sanyi woodcarving and Meinong oil-paper umbrellas, two traditional crafts of Taiwan's Hakka villages.",
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/5-10-text.mp3",
+    "duration": 250.98,
+    "bytes": 1004396
+   }
+  }
+ }
+}

@@ -1,0 +1,1886 @@
+{
+ "schema": 1,
+ "id": "1-5",
+ "book": 1,
+ "lesson": 5,
+ "title": {
+  "zh": "歡迎你來",
+  "pinyin": "Huānyíng Nǐ Lái",
+  "en": "Welcome!"
+ },
+ "estMinutes": 10,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Introduce others",
+    "Express hospitality",
+    "Talk about plans for vacation"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "right"
+    },
+    "C": {
+     "name": {
+      "zh": "王家文",
+      "pinyin": "Wáng Jiāwén",
+      "en": "Wang Jiawen"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "Gloria，好久不見。",
+     "pinyin": "Gloria, hǎojiǔ bújiàn.",
+     "english": "Gloria, long time no see.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好久不見",
+       "p": "hǎojiǔbújiàn",
+       "wordId": "b1-5-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 3.25
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "你好，好久不見。",
+     "pinyin": "Nǐ hǎo, hǎojiǔ bújiàn.",
+     "english": "Hello, long time no see.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好久不見",
+       "p": "hǎojiǔbújiàn",
+       "wordId": "b1-5-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 4.34,
+      "end": 8.01
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "這是我弟弟王家文。家文，這是我朋友，Gloria。",
+     "pinyin": "Zhè shì wǒ dìdi, Wáng Jiāwén. Jiāwén, zhè shì wǒ péngyǒu, Gloria.",
+     "english": "This is my younger brother, Wang Jiawen. Jiawen, this is my friend, Gloria.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 8.76,
+      "end": 17.6
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "你好，家文，認識你很高興。",
+     "pinyin": "Nǐ hǎo, Jiāwén, rènshì nǐ hěn gāoxìng.",
+     "english": "Hello, Jiawen. Nice to meet you.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.86,
+      "end": 24.3
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "C",
+     "hanzi": "Gloria，我也很高興認識妳。",
+     "pinyin": "Gloria, wǒ yě hěn gāoxìng rènshì nǐ.",
+     "english": "Gloria, I am very happy to meet you too.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 25.6,
+      "end": 28.83
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "家文，你也在美國念書嗎？",
+     "pinyin": "Jiāwén, nǐ yě zài Měiguó niàn shū ma?",
+     "english": "Jiawen, do you study in the United States too?",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "念書",
+       "p": "niànshū",
+       "wordId": "b1-3-21"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 29.64,
+      "end": 33.8
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "C",
+     "hanzi": "不是，我平常住在臺灣。現在學校放假，我來美國玩。",
+     "pinyin": "Bú shì, wǒ píngcháng zhù zài Táiwān. Xiànzài xuéxiào fàngjià, wǒ lái Měiguó wán.",
+     "english": "No. I usually live in Taiwan. School is on vacation now, so I came to the United States to have fun.",
+     "segs": [
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "放假",
+       "p": "fàngjià",
+       "wordId": "b1-5-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 34.85,
+      "end": 41.59
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "歡迎你來美國。你想去哪裡玩？",
+     "pinyin": "Huānyíng nǐ lái Měiguó. Nǐ xiǎng qù nǎlǐ wán?",
+     "english": "Welcome to the United States. Where do you want to go?",
+     "segs": [
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 42.36,
+      "end": 47.27
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "C",
+     "hanzi": "我想去迪士尼樂園玩，也想去國家公園玩。",
+     "pinyin": "Wǒ xiǎng qù Díshìní lèyuán wán, yě xiǎng qù guójiā gōngyuán wán.",
+     "english": "I want to go to Disneyland, and I also want to go to a national park.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "迪士尼樂園",
+       "p": "Díshìnílèyuán",
+       "wordId": "b1-5-18"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 48.12,
+      "end": 52.83
+     }
+    }
+   ],
+   "setting": "Mingwen meets Gloria again and introduces his younger brother Jiawen."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "這是: introducing people",
+    "zh": "這是"
+   },
+   "pattern": "這是 + relationship + name",
+   "explanation": [
+    "Use **這是** to introduce someone: 這是我弟弟 \"This is my younger brother\". You can add the name after it.",
+    "The person you introduce says 你好 or 認識你很高興, and the other person answers with 我也很高興認識你."
+   ],
+   "examples": [
+    {
+     "hanzi": "這是我弟弟，王家文。",
+     "pinyin": "Zhè shì wǒ dìdi, Wáng Jiāwén.",
+     "english": "This is my younger brother, Wang Jiawen.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你好，家文。",
+     "pinyin": "Nǐ hǎo, Jiāwén.",
+     "english": "Hello, Jiawen.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria，這是我弟弟，王家文。",
+     "pinyin": "Gloria, zhè shì wǒ dìdi, Wáng Jiāwén.",
+     "english": "Gloria, this is my younger brother, Wang Jiawen.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "家文，你好，認識你很高興。",
+     "pinyin": "Jiāwén, nǐ hǎo, rènshì nǐ hěn gāoxìng.",
+     "english": "Jiawen, hello. Nice to meet you.",
+     "segs": [
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "這是我弟弟，Mark。Mark，這是我朋友，小美。",
+     "pinyin": "Zhè shì wǒ dìdi, Mark. Mark, zhè shì wǒ péngyǒu, Xiǎoměi.",
+     "english": "This is my younger brother, Mark. Mark, this is my friend, Xiaomei.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "弟弟",
+       "p": "dìdi",
+       "wordId": "b1-2-4"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Mark",
+       "p": "Mark"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "Mark",
+       "p": "mark"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "小美",
+       "p": "Xiǎoměi"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你好，Mark。很高興認識你。",
+     "pinyin": "Nǐ hǎo, Mark. Hěn gāoxìng rènshì nǐ.",
+     "english": "Hello, Mark. Nice to meet you.",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b1-1-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "Mark",
+       "p": "Mark"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "小美，我也很高興認識妳。",
+     "pinyin": "Xiǎoměi, wǒ yě hěn gāoxìng rènshì nǐ.",
+     "english": "Xiaomei, I am happy to meet you too.",
+     "segs": [
+      {
+       "h": "小美",
+       "p": "xiǎoměi"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "認識",
+       "p": "rènshì",
+       "wordId": "b1-5-3"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "住在: \"live in\"",
+    "zh": "住在"
+   },
+   "pattern": "S + 住在 + place",
+   "explanation": [
+    "**住在** means \"live in\" or \"live at\". The place comes right after it: 他住在臺灣 \"He lives in Taiwan\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "Mary住在哪裡（哪兒）？",
+     "pinyin": "Mary zhù zài nǎlǐ (nǎr)?",
+     "english": "Where does Mary live?",
+     "segs": [
+      {
+       "h": "Mary",
+       "p": "mary"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "哪兒",
+       "p": "nǎr",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Mary住在美國。",
+     "pinyin": "Mary zhù zài Měiguó.",
+     "english": "Mary lives in the United States.",
+     "segs": [
+      {
+       "h": "Mary",
+       "p": "mary"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你爸爸住在哪裡（哪兒）？",
+     "pinyin": "Nǐ bàba zhù zài nǎlǐ (nǎr)?",
+     "english": "Where does your father live?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "哪兒",
+       "p": "nǎr",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我爸爸住在臺灣。",
+     "pinyin": "Wǒ bàba zhù zài Táiwān.",
+     "english": "My father lives in Taiwan.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "爸爸",
+       "p": "bàba",
+       "wordId": "b1-4-1"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你哥哥住在哪裡（哪兒）？",
+     "pinyin": "Nǐ gēge zhù zài nǎlǐ (nǎr)?",
+     "english": "Where does your older brother live?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "哪兒",
+       "p": "nǎr",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我哥哥住在臺北。",
+     "pinyin": "Wǒ gēge zhù zài Táiběi.",
+     "english": "My older brother lives in Taipei.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "臺北",
+       "p": "Táiběi",
+       "wordId": "b1-5-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Mary和她先生住在哪裡（哪兒）？",
+     "pinyin": "Mary hàn tā xiānshēng zhù zài nǎlǐ (nǎr)?",
+     "english": "Where do Mary and her husband live?",
+     "segs": [
+      {
+       "h": "Mary",
+       "p": "mary"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-3-23"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "哪兒",
+       "p": "nǎr",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Mary和她先生住在美國加州。",
+     "pinyin": "Mary hàn tā xiānshēng zhù zài Měiguó Jiāzhōu.",
+     "english": "Mary and her husband live in California, in the United States.",
+     "segs": [
+      {
+       "h": "Mary",
+       "p": "mary"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-3-23"
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "美國",
+       "p": "Měiguó",
+       "wordId": "b1-1-18"
+      },
+      {
+       "h": "加州",
+       "p": "Jiāzhōu",
+       "wordId": "b1-5-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "Question words: 什麼, 哪裡, 誰",
+    "zh": "什麼 / 哪裡 / 誰"
+   },
+   "pattern": "replace the unknown part with 什麼 / 哪裡 (哪兒) / 誰",
+   "explanation": [
+    "A question word goes where the answer would go. **什麼** asks \"what\", **哪裡 (哪兒)** asks \"where\" and **誰** asks \"who\".",
+    "Question: 他叫什麼？  Answer: 他叫明文。 The word order does not change."
+   ],
+   "examples": [
+    {
+     "hanzi": "李老師教什麼？",
+     "pinyin": "Lǐ lǎoshī jiāo shénme?",
+     "english": "What does Teacher Li teach?",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "教",
+       "p": "jiāo",
+       "wordId": "b1-4-11"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "李老師教法文。",
+     "pinyin": "Lǐ lǎoshī jiāo Fǎwén.",
+     "english": "Teacher Li teaches French.",
+     "segs": [
+      {
+       "h": "李",
+       "p": "lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "老師",
+       "p": "lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "教",
+       "p": "jiāo",
+       "wordId": "b1-4-11"
+      },
+      {
+       "h": "法文",
+       "p": "Fǎwén",
+       "wordId": "b1-4-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王小美在哪裡（哪兒）念書？",
+     "pinyin": "Wáng Xiǎoměi zài nǎlǐ (nǎr) niàn shū?",
+     "english": "Where does Wang Xiaomei study?",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "小美",
+       "p": "Xiǎoměi"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "哪兒",
+       "p": "nǎr",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "念書",
+       "p": "niànshū",
+       "wordId": "b1-3-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她在臺灣念書。",
+     "pinyin": "Tā zài Táiwān niàn shū.",
+     "english": "She studies in Taiwan.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "念書",
+       "p": "niànshū",
+       "wordId": "b1-3-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你父母住在哪裡（哪兒）？",
+     "pinyin": "Nǐ fùmǔ zhù zài nǎlǐ (nǎr)?",
+     "english": "Where do your parents live?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "哪兒",
+       "p": "nǎr",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我父母住在臺灣。",
+     "pinyin": "Wǒ fùmǔ zhù zài Táiwān.",
+     "english": "My parents live in Taiwan.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "誰想去國家公園玩？",
+     "pinyin": "Shéi xiǎng qù guójiā gōngyuán wán?",
+     "english": "Who wants to go to the national park?",
+     "segs": [
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王家文想去。",
+     "pinyin": "Wáng Jiāwén xiǎng qù.",
+     "english": "Wang Jiawen wants to go.",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "家文",
+       "p": "Jiāwén"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "去: \"go to\" + purpose",
+    "zh": "去"
+   },
+   "pattern": "S + (想) + 去 + place + V",
+   "explanation": [
+    "**去** comes before the place you go to. A verb after the place says what you do there: 我想去法國念書 \"I want to go to France to study\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "Mark想去臺灣工作。",
+     "pinyin": "Mark xiǎng qù Táiwān gōngzuò.",
+     "english": "Mark wants to go to Taiwan to work.",
+     "segs": [
+      {
+       "h": "Mark",
+       "p": "mark"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我姊姊想去法國玩。",
+     "pinyin": "Wǒ jiějie xiǎng qù Fǎguó wán.",
+     "english": "My older sister wants to go to France to have fun.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "法國",
+       "p": "Fǎguó",
+       "wordId": "b1-3-22"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我朋友今天去國家公園玩。",
+     "pinyin": "Wǒ péngyǒu jīntiān qù guójiā gōngyuán wán.",
+     "english": "My friend is going to the national park today to have fun.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "朋友",
+       "p": "péngyǒu",
+       "wordId": "b1-5-2"
+      },
+      {
+       "h": "今天",
+       "p": "jīntiān",
+       "wordId": "b1-4-15"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "國家",
+       "p": "guójiā",
+       "wordId": "b1-5-15"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我女兒想去迪士尼樂園玩。",
+     "pinyin": "Wǒ nǚ’ér xiǎng qù Díshìní lèyuán wán.",
+     "english": "My daughter wants to go to Disneyland.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "女兒",
+       "p": "nǚ’ér",
+       "wordId": "b1-3-14"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "迪士尼樂園",
+       "p": "Díshìnílèyuán",
+       "wordId": "b1-5-18"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Who is Jiawen?",
+   "options": [
+    "Mingwen's older brother",
+    "Mingwen's younger brother",
+    "Gloria's younger brother",
+    "Mingwen's friend"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does Jiawen usually live?",
+   "options": [
+    "In the United States",
+    "In France",
+    "In Taiwan",
+    "In Japan"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is Jiawen in the United States now?",
+   "options": [
+    "His school is on vacation",
+    "He works there",
+    "He studies there",
+    "He is visiting his father"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does Jiawen want to go?",
+   "options": [
+    "A bank and a school",
+    "Disneyland and a national park",
+    "Only Disneyland",
+    "Taiwan"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-9"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-5-text.mp3",
+    "duration": 53.15,
+    "bytes": 213085
+   }
+  }
+ }
+}

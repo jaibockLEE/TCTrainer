@@ -1,0 +1,1232 @@
+{
+ "schema": 1,
+ "id": "1-3",
+ "book": 1,
+ "lesson": 3,
+ "title": {
+  "zh": "她不是學生",
+  "pinyin": "Tā Bú Shì Xuéshēng",
+  "en": "She Is Not a Student"
+ },
+ "estMinutes": 10,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Ask others if they are students",
+    "Ask others common occupations and work places",
+    "Describe marital status and family members"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "王明文",
+      "pinyin": "Wáng Míngwén",
+      "en": "Wang Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "Gloria",
+      "pinyin": "Gloria",
+      "en": "Gloria"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "Gloria，妳姊姊是學生嗎？",
+     "pinyin": "Gloria, nǐ jiějie shì xuéshēng ma?",
+     "english": "Gloria, is your older sister a student?",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "gloria"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.27
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "她不是學生，她大學畢業了。",
+     "pinyin": "Tā bú shì xuéshēng, tā dàxué bìyè le.",
+     "english": "She is not a student. She has graduated from university.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "大學",
+       "p": "dàxué",
+       "wordId": "b1-3-4"
+      },
+      {
+       "h": "畢業了",
+       "p": "bìyèle",
+       "wordId": "b1-3-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 4.75,
+      "end": 9.67
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "她在哪裡工作？",
+     "pinyin": "Tā zài nǎlǐ gōngzuò?",
+     "english": "Where does she work?",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.29,
+      "end": 12.65
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "我姊姊在銀行工作，她先生在電腦公司工作。",
+     "pinyin": "Wǒ jiějie zài yínháng gōngzuò, tā xiānshēng zài diànnǎo gōngsī gōngzuò.",
+     "english": "My older sister works at a bank, and her husband works at a computer company.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "銀行",
+       "p": "yínháng",
+       "wordId": "b1-3-8"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 13.54,
+      "end": 20.94
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "妳姊姊結婚了，他們有孩子嗎？",
+     "pinyin": "Nǐ jiějie jiéhūn le, tāmen yǒu háizi ma?",
+     "english": "Your older sister is married. Do they have children?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "結婚了",
+       "p": "jiéhūnle",
+       "wordId": "b1-3-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "孩子",
+       "p": "háizi",
+       "wordId": "b1-3-12"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.52,
+      "end": 26.93
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "他們有兩個孩子，一個兒子、一個女兒。兩個小孩都在小學念書。",
+     "pinyin": "Tāmen yǒu liǎng ge háizi, yí ge érzi, yí ge nǚ’ér. Liǎng ge xiǎohái dōu zài xiǎoxué niàn shū.",
+     "english": "They have two children, a son and a daughter. Both children go to elementary school.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "孩子",
+       "p": "háizi",
+       "wordId": "b1-3-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "兒子",
+       "p": "érzi",
+       "wordId": "b1-3-13"
+      },
+      {
+       "h": "、",
+       "p": ""
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "女兒",
+       "p": "nǚ’ér",
+       "wordId": "b1-3-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "小孩",
+       "p": "xiǎohái",
+       "wordId": "b1-3-15"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "小學",
+       "p": "xiǎoxué",
+       "wordId": "b1-3-17"
+      },
+      {
+       "h": "念書",
+       "p": "niànshū",
+       "wordId": "b1-3-21"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 27.83,
+      "end": 38.37
+     }
+    }
+   ],
+   "setting": "Mingwen asks Gloria about her older sister."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "不: \"not\"",
+    "zh": "不"
+   },
+   "pattern": "S + 不 + V",
+   "explanation": [
+    "**不** goes in front of a verb to make it negative: 我不是學生 \"I am not a student\".",
+    "It is pronounced **bù**, but before a fourth-tone syllable it changes to **bú**: bú shì, bú jiào."
+   ],
+   "examples": [
+    {
+     "hanzi": "我不是學生。",
+     "pinyin": "Wǒ bú shì xuéshēng.",
+     "english": "I am not a student.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我姊姊工作，我哥哥不工作。",
+     "pinyin": "Wǒ jiějie gōngzuò. Wǒ gēge bù gōngzuò.",
+     "english": "My older sister works; my older brother does not work.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "姊姊",
+       "p": "jiějie",
+       "wordId": "b1-2-8"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "Wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "哥哥",
+       "p": "gēge",
+       "wordId": "b1-2-10"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我不叫學文，我叫明文。",
+     "pinyin": "Wǒ bú jiào Xuéwén, wǒ jiào Míngwén.",
+     "english": "My name is not Xuewen; my name is Mingwen.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "學文",
+       "p": "Xuéwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "叫",
+       "p": "jiào",
+       "wordId": "b1-1-6"
+      },
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我不是美國人，我是法國人。",
+     "pinyin": "Wǒ bú shì Měiguó rén, wǒ shì Fǎguó rén.",
+     "english": "I am not American; I am French.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "美國人",
+       "p": "Měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "法國",
+       "p": "Fǎguó",
+       "wordId": "b1-3-22"
+      },
+      {
+       "h": "人",
+       "p": "rén",
+       "wordId": "b1-1-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "在: \"at, in\"",
+    "zh": "在"
+   },
+   "pattern": "S + 在 + place + V (+ O)",
+   "explanation": [
+    "**在** shows where something happens. The place goes before the verb: 我在銀行工作 \"I work at a bank\".",
+    "This is different from English, where the place comes after the verb."
+   ],
+   "examples": [
+    {
+     "hanzi": "我在電腦公司工作。",
+     "pinyin": "Wǒ zài diànnǎo gōngsī gōngzuò.",
+     "english": "I work at a computer company.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他在銀行工作。",
+     "pinyin": "Tā zài yínháng gōngzuò.",
+     "english": "He works at a bank.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "銀行",
+       "p": "yínháng",
+       "wordId": "b1-3-8"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我在小學工作。",
+     "pinyin": "Wǒ zài xiǎoxué gōngzuò.",
+     "english": "I work at an elementary school.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "小學",
+       "p": "xiǎoxué",
+       "wordId": "b1-3-17"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你在哪裡（哪兒）工作？",
+     "pinyin": "Nǐ zài nǎlǐ (nǎr) gōngzuò?",
+     "english": "Where do you work?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "（",
+       "p": ""
+      },
+      {
+       "h": "哪兒",
+       "p": "nǎr",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "）",
+       "p": ""
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "都: \"all, both\"",
+    "zh": "都"
+   },
+   "pattern": "plural subject + 都 + V;  S + 都 + 不 + V",
+   "explanation": [
+    "**都** means \"all\" or \"both\". It goes in front of the verb and refers to people or things already mentioned.",
+    "With a negative, put **都** before **不**: 他們都不是學生 \"None of them is a student\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "他們都是學生。",
+     "pinyin": "Tāmen dōu shì xuéshēng.",
+     "english": "They are all students.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "Gloria和Mary都姓Lee。",
+     "pinyin": "Gloria hàn Mary dōu xìng Lee.",
+     "english": "Gloria and Mary both have the family name Lee.",
+     "segs": [
+      {
+       "h": "Gloria",
+       "p": "Gloria"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-3-23"
+      },
+      {
+       "h": "Mary",
+       "p": "Mary"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "Lee",
+       "p": "Lee"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們都是臺灣人。",
+     "pinyin": "Tāmen dōu shì Táiwān rén.",
+     "english": "They are all Taiwanese.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "臺灣人",
+       "p": "Táiwānrén",
+       "wordId": "b1-1-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我先生和我都在銀行工作。",
+     "pinyin": "Wǒ xiānshēng hàn wǒ dōu zài yínháng gōngzuò.",
+     "english": "My husband and I both work at a bank.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-3-23"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "銀行",
+       "p": "yínháng",
+       "wordId": "b1-3-8"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們都不是學生。",
+     "pinyin": "Tāmen dōu bú shì xuéshēng.",
+     "english": "None of them is a student.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "學生",
+       "p": "xuéshēng",
+       "wordId": "b1-3-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們都不姓王。",
+     "pinyin": "Tāmen dōu bú xìng Wáng.",
+     "english": "None of them has the family name Wang.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "姓",
+       "p": "xìng",
+       "wordId": "b1-1-4"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "明文和小生都不是美國人。",
+     "pinyin": "Míngwén hàn Xiǎoshēng dōu bú shì Měiguó rén.",
+     "english": "Neither Mingwen nor Xiaosheng is American.",
+     "segs": [
+      {
+       "h": "明文",
+       "p": "Míngwén"
+      },
+      {
+       "h": "和",
+       "p": "hàn",
+       "wordId": "b1-3-23"
+      },
+      {
+       "h": "小生",
+       "p": "Xiǎoshēng"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "美國人",
+       "p": "Měiguórén",
+       "wordId": "b1-1-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他們都不在銀行工作。",
+     "pinyin": "Tāmen dōu bú zài yínháng gōngzuò.",
+     "english": "None of them works at a bank.",
+     "segs": [
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "銀行",
+       "p": "yínháng",
+       "wordId": "b1-3-8"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Is Gloria's older sister still a student?",
+   "options": [
+    "Yes",
+    "No, she has graduated from university",
+    "Yes, she is in high school",
+    "No, she is a teacher"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-2"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does Gloria's older sister work?",
+   "options": [
+    "At a school",
+    "At a computer company",
+    "At a bank",
+    "At a hospital"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Where does her husband work?",
+   "options": [
+    "At a computer company",
+    "At a bank",
+    "At a school",
+    "He does not work"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How many children do they have?",
+   "options": [
+    "One",
+    "Three",
+    "None",
+    "Two"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What do the children do?",
+   "options": [
+    "They go to elementary school",
+    "They work at a bank",
+    "They go to university",
+    "They are too young for school"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-6"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/1-3-text.mp3",
+    "duration": 38.69,
+    "bytes": 155293
+   }
+  }
+ }
+}

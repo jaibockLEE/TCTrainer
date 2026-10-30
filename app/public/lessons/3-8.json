@@ -1,0 +1,2321 @@
+{
+ "schema": 1,
+ "id": "3-8",
+ "book": 3,
+ "lesson": 8,
+ "title": {
+  "zh": "我做錯事了",
+  "pinyin": "Wǒ Zuòcuò Shì le",
+  "en": "I Made a Mistake"
+ },
+ "estMinutes": 14,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Talk about a mistake you made while at work.",
+    "Explain why the mistake happened at work.",
+    "Express your feelings."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "杜翔",
+      "pinyin": "Dù Xiáng",
+      "en": "Du Xiang"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "張家安",
+      "pinyin": "Zhāng Jiā’ān",
+      "en": "Zhang Jiaan"
+     },
+     "side": "right"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "A",
+     "hanzi": "家安，妳怎麼了？看起來心情不太好。",
+     "pinyin": "Jiā’ān, nǐ zěnmele? Kàn qǐlái xīnqíng bú tài hǎo.",
+     "english": "Jiaan, what's the matter? You don't look like you're in a good mood.",
+     "segs": [
+      {
+       "h": "家安",
+       "p": "jiā’ān"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "怎麼了",
+       "p": "zěnmele",
+       "wordId": "b2-9-27"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "起來",
+       "p": "qǐlái"
+      },
+      {
+       "h": "心情",
+       "p": "xīnqíng",
+       "wordId": "b3-8-2"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "好",
+       "p": "hǎo",
+       "wordId": "b3-1-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 6.88
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "B",
+     "hanzi": "我昨天在公司被經理罵了。",
+     "pinyin": "Wǒ zuótiān zài gōngsī bèi jīnglǐ mà le.",
+     "english": "Yesterday at the company I was scolded by the manager.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "被",
+       "p": "bèi",
+       "wordId": "b3-8-3"
+      },
+      {
+       "h": "經理",
+       "p": "jīnglǐ",
+       "wordId": "b3-8-4"
+      },
+      {
+       "h": "罵",
+       "p": "mà",
+       "wordId": "b3-8-5"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 8.23,
+      "end": 13.05
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "A",
+     "hanzi": "發生了什麼事？",
+     "pinyin": "Fāshēngle shénme shì?",
+     "english": "What happened?",
+     "segs": [
+      {
+       "h": "發生了",
+       "p": "fāshēngle"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 14.28,
+      "end": 16.34
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "B",
+     "hanzi": "唉！我昨天沒看清楚資料，寫錯了合約上面的價錢。",
+     "pinyin": "Āi! Wǒ zuótiān méi kàn qīngchǔ zīliào, xiěcuò le héyuē shàngmiàn de jiàqián.",
+     "english": "Sigh! Yesterday I didn't read the document carefully and wrote the wrong price in the contract.",
+     "segs": [
+      {
+       "h": "唉",
+       "p": "āi",
+       "wordId": "b3-8-7"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "看清楚",
+       "p": "kànqīngchǔ",
+       "wordId": "b3-8-30"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "寫錯",
+       "p": "xiěcuò"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "合約",
+       "p": "héyuē",
+       "wordId": "b3-8-9"
+      },
+      {
+       "h": "上面",
+       "p": "shàngmiàn",
+       "wordId": "b2-7-26"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "價錢",
+       "p": "jiàqián",
+       "wordId": "b3-8-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 17.11,
+      "end": 26.45
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "A",
+     "hanzi": "問題很嚴重嗎？",
+     "pinyin": "Wèntí hěn yánzhòng ma?",
+     "english": "Is it a serious problem?",
+     "segs": [
+      {
+       "h": "問題",
+       "p": "wèntí",
+       "wordId": "b3-8-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "嚴重",
+       "p": "yánzhòng",
+       "wordId": "b3-8-12"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 27.71,
+      "end": 29.98
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "B",
+     "hanzi": "還好我給經理看的時候，他發現我多寫了一個零。",
+     "pinyin": "Háihǎo wǒ gěi jīnglǐ kàn de shíhòu, tā fāxiàn wǒ duō xiěle yí ge líng.",
+     "english": "Luckily, when I showed it to the manager, he noticed that I had written an extra zero.",
+     "segs": [
+      {
+       "h": "還好",
+       "p": "háihǎo",
+       "wordId": "b3-6-6"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "經理",
+       "p": "jīnglǐ",
+       "wordId": "b3-8-4"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "發現",
+       "p": "fāxiàn",
+       "wordId": "b3-8-13"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "寫了",
+       "p": "xiěle"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "零",
+       "p": "líng",
+       "wordId": "b3-8-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 30.8,
+      "end": 38.99
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "A",
+     "hanzi": "哇！他生氣了吧？",
+     "pinyin": "Wa! Tā shēngqìle ba?",
+     "english": "Wow! He got angry, didn't he?",
+     "segs": [
+      {
+       "h": "哇",
+       "p": "wa",
+       "wordId": "b3-4-4"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "生氣了",
+       "p": "shēngqìle"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 39.63,
+      "end": 42.22
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "B",
+     "hanzi": "他很生氣，所以罵了我一頓。",
+     "pinyin": "Tā hěn shēngqì, suǒyǐ màle wǒ yí dùn.",
+     "english": "He was very angry, so he gave me a scolding.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "生氣",
+       "p": "shēngqì",
+       "wordId": "b3-8-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "罵了",
+       "p": "màle"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "頓",
+       "p": "dùn",
+       "wordId": "b3-8-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 43.33,
+      "end": 48.2
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "A",
+     "hanzi": "我了解妳的感覺，做錯事一定讓妳很不舒服。",
+     "pinyin": "Wǒ liǎojiě nǐ de gǎnjué, zuòcuò shì yídìng ràng nǐ hěn bù shūfú.",
+     "english": "I understand how you feel. Making a mistake must make you very uncomfortable.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "了解",
+       "p": "liǎojiě",
+       "wordId": "b3-4-10"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "感覺",
+       "p": "gǎnjué",
+       "wordId": "b3-8-17"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "做錯",
+       "p": "zuòcuò"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 49.16,
+      "end": 56.08
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "B",
+     "hanzi": "是啊！相當難過，如果我小心一點就不會發生這種問題了。",
+     "pinyin": "Shì a! Xiāngdāng nánguò, rúguǒ wǒ xiǎoxīn yìdiǎn jiù bú huì fāshēng zhè zhǒng wèntí le.",
+     "english": "Yes! I feel quite bad. If I had been a bit more careful, this kind of problem wouldn't have happened.",
+     "segs": [
+      {
+       "h": "是啊",
+       "p": "shìa",
+       "wordId": "b1-8-19"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "相當",
+       "p": "xiāngdāng",
+       "wordId": "b3-4-15"
+      },
+      {
+       "h": "難過",
+       "p": "nánguò",
+       "wordId": "b3-8-19"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "小心",
+       "p": "xiǎoxīn",
+       "wordId": "b3-8-20"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "會",
+       "p": "huì",
+       "wordId": "b2-1-19"
+      },
+      {
+       "h": "發生",
+       "p": "fāshēng",
+       "wordId": "b3-8-6"
+      },
+      {
+       "h": "這",
+       "p": "zhè",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "種",
+       "p": "zhǒng",
+       "wordId": "b3-2-9"
+      },
+      {
+       "h": "問題",
+       "p": "wèntí",
+       "wordId": "b3-8-11"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 57.19,
+      "end": 67.33
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "A",
+     "hanzi": "別難過了。我也有這樣的經驗。",
+     "pinyin": "Bié nánguò le. Wǒ yě yǒu zhèyàng de jīngyàn.",
+     "english": "Don't be sad. I've had a similar experience.",
+     "segs": [
+      {
+       "h": "別",
+       "p": "bié",
+       "wordId": "b3-8-21"
+      },
+      {
+       "h": "難過",
+       "p": "nánguò",
+       "wordId": "b3-8-19"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "這樣",
+       "p": "zhèyàng",
+       "wordId": "b3-3-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "經驗",
+       "p": "jīngyàn",
+       "wordId": "b3-4-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 68.55,
+      "end": 72.92
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "B",
+     "hanzi": "你做錯了什麼事？",
+     "pinyin": "Nǐ zuòcuò le shénme shì?",
+     "english": "What did you do wrong?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "做錯了",
+       "p": "zuòcuòle",
+       "wordId": "b3-8-29"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 73.71,
+      "end": 76.36
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "A",
+     "hanzi": "有一次，老闆讓我翻譯一份資料，我要交給他的時候，發現存在電腦裡面的檔案不見了。我來不及再做一份，就被老闆罵了一頓。",
+     "pinyin": "Yǒuyícì, lǎobǎn ràng wǒ fānyì yí fèn zīliào, wǒ yào jiāo gěi tā de shíhòu, fāxiàn cún zài diànnǎo lǐmiàn de dǎng’àn bújiànle. Wǒ láibùjí zài zuò yí fèn, jiù bèi lǎobǎn màle yí dùn.",
+     "english": "Once my boss had me translate a document. When I was about to hand it to him, I found that the file saved on my computer had disappeared. I didn't have time to make another copy, so I got a scolding from my boss.",
+     "segs": [
+      {
+       "h": "有一次",
+       "p": "yǒuyícì",
+       "wordId": "b3-8-31"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "翻譯",
+       "p": "fānyì",
+       "wordId": "b3-8-22"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "份",
+       "p": "fèn",
+       "wordId": "b3-8-23"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "交",
+       "p": "jiāo",
+       "wordId": "b3-8-24"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "時候",
+       "p": "shíhòu",
+       "wordId": "b2-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "發現",
+       "p": "fāxiàn",
+       "wordId": "b3-8-13"
+      },
+      {
+       "h": "存",
+       "p": "cún",
+       "wordId": "b3-8-25"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "裡面",
+       "p": "lǐmiàn",
+       "wordId": "b2-7-23"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "檔案",
+       "p": "dǎng’àn",
+       "wordId": "b3-8-26"
+      },
+      {
+       "h": "不見了",
+       "p": "bújiànle",
+       "wordId": "b3-8-32"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "來不及",
+       "p": "láibùjí",
+       "wordId": "b3-3-11"
+      },
+      {
+       "h": "再",
+       "p": "zài",
+       "wordId": "b2-5-27"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "份",
+       "p": "fèn",
+       "wordId": "b3-8-23"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "被",
+       "p": "bèi",
+       "wordId": "b3-8-3"
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "罵了",
+       "p": "màle"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "頓",
+       "p": "dùn",
+       "wordId": "b3-8-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 77.58,
+      "end": 96.8
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "B",
+     "hanzi": "現在大家都用電腦工作，雖然很方便，可是也很容易發生問題。",
+     "pinyin": "Xiànzài dàjiā dōu yòng diànnǎo gōngzuò, suīrán hěn fāngbiàn, kěshì yě hěn róngyì fāshēng wèntí.",
+     "english": "Everyone works on computers now. Although it is very convenient, problems also happen easily.",
+     "segs": [
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "雖然",
+       "p": "suīrán",
+       "wordId": "b2-5-17"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可是",
+       "p": "kěshì",
+       "wordId": "b1-6-9"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "容易",
+       "p": "róngyì",
+       "wordId": "b3-2-10"
+      },
+      {
+       "h": "發生",
+       "p": "fāshēng",
+       "wordId": "b3-8-6"
+      },
+      {
+       "h": "問題",
+       "p": "wèntí",
+       "wordId": "b3-8-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 97.94,
+      "end": 108.56
+     }
+    },
+    {
+     "id": "d1-15",
+     "speaker": "A",
+     "hanzi": "我現在給老闆資料以前，一定多檢查幾次，要不然工作可能就沒了。",
+     "pinyin": "Wǒ xiànzài gěi lǎobǎn zīliào yǐqián, yídìng duō jiǎnchá jǐ cì, yàobùrán gōngzuò kěnéng jiù méi le.",
+     "english": "Now, before I give my boss a document, I always check it several more times; otherwise I might lose my job.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "老闆",
+       "p": "lǎobǎn",
+       "wordId": "b3-7-6"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "以前",
+       "p": "yǐqián",
+       "wordId": "b3-1-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "多",
+       "p": "duō",
+       "wordId": "b2-9-12"
+      },
+      {
+       "h": "檢查",
+       "p": "jiǎnchá",
+       "wordId": "b3-8-27"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "次",
+       "p": "cì",
+       "wordId": "b3-2-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要不然",
+       "p": "yàobùrán",
+       "wordId": "b3-8-28"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "可能",
+       "p": "kěnéng",
+       "wordId": "b2-1-18"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b3-1-12"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 109.51,
+      "end": 119.57
+     }
+    },
+    {
+     "id": "d1-16",
+     "speaker": "B",
+     "hanzi": "對，每份資料都要看得很清楚，也要認真地檢查。",
+     "pinyin": "Duì, měi fèn zīliào dōu yào kàn de hěn qīngchǔ, yě yào rènzhēn de jiǎnchá.",
+     "english": "Right. Every document has to be read very clearly and checked carefully, too.",
+     "segs": [
+      {
+       "h": "對",
+       "p": "duì",
+       "wordId": "b3-4-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "每",
+       "p": "měi"
+      },
+      {
+       "h": "份",
+       "p": "fèn",
+       "wordId": "b3-8-23"
+      },
+      {
+       "h": "資料",
+       "p": "zīliào",
+       "wordId": "b3-6-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "清楚",
+       "p": "qīngchǔ",
+       "wordId": "b3-8-8"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "認真",
+       "p": "rènzhēn",
+       "wordId": "b3-6-20"
+      },
+      {
+       "h": "地",
+       "p": "de"
+      },
+      {
+       "h": "檢查",
+       "p": "jiǎnchá",
+       "wordId": "b3-8-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 120.68,
+      "end": 129.31
+     }
+    }
+   ],
+   "setting": "Du Xiang comforts Zhang Jiaan, who made a mistake at work and was scolded by her manager."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "V + 錯: got it wrong",
+    "zh": "錯 (complement)"
+   },
+   "pattern": "V + 錯 (了)",
+   "explanation": [
+    "**錯** after a verb says that the result of the action was wrong or mistaken: 聽錯 \"misheard\", 說錯 \"said the wrong thing\", 寫錯 \"wrote it wrong\", 送錯 \"delivered the wrong thing\".",
+    "It judges a result that has already happened, so it is used with the real, completed action. It is not used for what might go wrong (there is no V得錯)."
+   ],
+   "examples": [
+    {
+     "hanzi": "我們聽錯了時間，來得太晚了。",
+     "pinyin": "Wǒmen tīngcuò le shíjiān, lái de tài wǎn le.",
+     "english": "We misheard the time and arrived too late.",
+     "segs": [
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "聽錯",
+       "p": "tīngcuò"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "時間",
+       "p": "shíjiān",
+       "wordId": "b1-9-2"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "得",
+       "p": "de",
+       "wordId": "b2-5-12"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "晚",
+       "p": "wǎn",
+       "wordId": "b3-3-27"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "請你小心一點，別說錯話了。",
+     "pinyin": "Qǐng nǐ xiǎoxīn yìdiǎn, bié shuōcuò huà le.",
+     "english": "Please be a little more careful, and don't say the wrong thing.",
+     "segs": [
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "小心",
+       "p": "xiǎoxīn",
+       "wordId": "b3-8-20"
+      },
+      {
+       "h": "一點",
+       "p": "yìdiǎn",
+       "wordId": "b3-3-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "別",
+       "p": "bié",
+       "wordId": "b3-8-21"
+      },
+      {
+       "h": "說錯",
+       "p": "shuōcuò"
+      },
+      {
+       "h": "話",
+       "p": "huà"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我點了烏龍茶，服務員給了我紅茶，他送錯了。",
+     "pinyin": "Wǒ diǎnle wūlóngchá, fúwùyuán gěile wǒ hóngchá, tā sòngcuò le.",
+     "english": "I ordered oolong tea, but the waiter gave me black tea. He served the wrong one.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "點了",
+       "p": "diǎnle"
+      },
+      {
+       "h": "烏龍茶",
+       "p": "wūlóngchá",
+       "wordId": "b3-5-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "服務員",
+       "p": "fúwùyuán",
+       "wordId": "b2-3-23"
+      },
+      {
+       "h": "給了",
+       "p": "gěile"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "紅茶",
+       "p": "hóngchá",
+       "wordId": "b2-4-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "送錯",
+       "p": "sòngcuò"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "被: passive voice",
+    "zh": "被"
+   },
+   "pattern": "Object + 被 + (Agent) + V + 了",
+   "explanation": [
+    "**被** makes a passive sentence: the thing affected comes first, then 被, then the doer (who is sometimes left out), then the verb: 他被經理罵了 \"He was scolded by the manager\". The verb usually has **了** or another ending that shows the result.",
+    "To negate, put **沒** before 被 and leave out 了. The passive is mostly used for bad or unfortunate events."
+   ],
+   "examples": [
+    {
+     "hanzi": "他寫錯了合約，被部門的經理罵了。",
+     "pinyin": "Tā xiěcuò le héyuē, bèi bùmén de jīnglǐ mà le.",
+     "english": "He wrote the contract wrong and was scolded by his department manager.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "寫錯",
+       "p": "xiěcuò"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "合約",
+       "p": "héyuē",
+       "wordId": "b3-8-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "被",
+       "p": "bèi",
+       "wordId": "b3-8-3"
+      },
+      {
+       "h": "部門",
+       "p": "bùmén",
+       "wordId": "b3-6-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "經理",
+       "p": "jīnglǐ",
+       "wordId": "b3-8-4"
+      },
+      {
+       "h": "罵",
+       "p": "mà",
+       "wordId": "b3-8-5"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妹妹做錯了事，被媽媽罵了一頓。",
+     "pinyin": "Mèimei zuòcuò le shì, bèi māma màle yí dùn.",
+     "english": "My younger sister did something wrong and was given a scolding by Mom.",
+     "segs": [
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "做錯了",
+       "p": "zuòcuòle",
+       "wordId": "b3-8-29"
+      },
+      {
+       "h": "事",
+       "p": "shì",
+       "wordId": "b3-1-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "被",
+       "p": "bèi",
+       "wordId": "b3-8-3"
+      },
+      {
+       "h": "媽媽",
+       "p": "māma",
+       "wordId": "b1-4-2"
+      },
+      {
+       "h": "罵了",
+       "p": "màle"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "頓",
+       "p": "dùn",
+       "wordId": "b3-8-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我剛買的蛋糕被誰吃了？",
+     "pinyin": "Wǒ gāng mǎi de dàngāo bèi shéi chī le?",
+     "english": "Who ate the cake I just bought?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "剛",
+       "p": "gāng",
+       "wordId": "b3-4-25"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "蛋糕",
+       "p": "dàngāo",
+       "wordId": "b2-4-10"
+      },
+      {
+       "h": "被",
+       "p": "bèi",
+       "wordId": "b3-8-3"
+      },
+      {
+       "h": "誰",
+       "p": "shéi",
+       "wordId": "b1-5-21"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "請注意，他們在打球，別被他們的球打到。",
+     "pinyin": "Qǐng zhùyì, tāmen zài dǎqiú, bié bèi tāmen de qiú dǎdào.",
+     "english": "Be careful, they're playing ball; don't get hit by their ball.",
+     "segs": [
+      {
+       "h": "請",
+       "p": "qǐng",
+       "wordId": "b1-8-16"
+      },
+      {
+       "h": "注意",
+       "p": "zhùyì",
+       "wordId": "b2-9-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "打球",
+       "p": "dǎqiú"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "別",
+       "p": "bié",
+       "wordId": "b3-8-21"
+      },
+      {
+       "h": "被",
+       "p": "bèi",
+       "wordId": "b3-8-3"
+      },
+      {
+       "h": "他們",
+       "p": "tāmen",
+       "wordId": "b1-3-20"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "球",
+       "p": "qiú"
+      },
+      {
+       "h": "打到",
+       "p": "dǎdào"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "讓: make / cause someone to feel or do",
+    "zh": "讓"
+   },
+   "pattern": "S + 讓 + O + V / Vs",
+   "explanation": [
+    "The word **讓** has several meanings. In this lesson it says what an event or situation makes someone feel, or the result it brings: 讓大家都不舒服 \"makes everyone uncomfortable\", 讓我說明 \"had me explain\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "夏天的天氣太熱了，讓大家都不舒服。",
+     "pinyin": "Xiàtiān de tiānqì tài rè le, ràng dàjiā dōu bù shūfú.",
+     "english": "The summer weather is too hot and makes everyone uncomfortable.",
+     "segs": [
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "天氣",
+       "p": "tiānqì",
+       "wordId": "b2-1-1"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "熱",
+       "p": "rè",
+       "wordId": "b2-1-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "大家",
+       "p": "dàjiā",
+       "wordId": "b3-1-2"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "舒服",
+       "p": "shūfú",
+       "wordId": "b2-1-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "麗莎帶三明治給我，讓我很高興。",
+     "pinyin": "Lìshā dài sānmíngzhì gěi wǒ, ràng wǒ hěn gāoxìng.",
+     "english": "Lisa brought me a sandwich, which made me very happy.",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "三明治",
+       "p": "sānmíngzhì",
+       "wordId": "b2-4-15"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "高興",
+       "p": "gāoxìng",
+       "wordId": "b1-5-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "經理讓我說明去歐洲出差的情形。",
+     "pinyin": "Jīnglǐ ràng wǒ shuōmíng qù Ōuzhōu chūchāi de qíngxíng.",
+     "english": "The manager had me explain how the business trip to Europe went.",
+     "segs": [
+      {
+       "h": "經理",
+       "p": "jīnglǐ",
+       "wordId": "b3-8-4"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "說明",
+       "p": "shuōmíng",
+       "wordId": "b3-5-15"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "歐洲",
+       "p": "Ōuzhōu",
+       "wordId": "b3-7-26"
+      },
+      {
+       "h": "出差",
+       "p": "chūchāi",
+       "wordId": "b3-7-1"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "情形",
+       "p": "qíngxíng",
+       "wordId": "b3-4-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我要好好地照顧自己，讓父母放心。",
+     "pinyin": "Wǒ yào hǎohǎo de zhàogù zìjǐ, ràng fùmǔ fàngxīn.",
+     "english": "I must take good care of myself so that my parents can set their minds at ease.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "好好地",
+       "p": "hǎohǎode",
+       "wordId": "b3-6-32"
+      },
+      {
+       "h": "照顧",
+       "p": "zhàogù",
+       "wordId": "b3-6-26"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "父母",
+       "p": "fùmǔ",
+       "wordId": "b1-5-22"
+      },
+      {
+       "h": "放心",
+       "p": "fàngxīn",
+       "wordId": "b3-6-27"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "用: use (a tool or means)",
+    "zh": "用"
+   },
+   "pattern": "S + 用 + N + V",
+   "explanation": [
+    "**用 + noun + verb** tells what tool, material or means is used to do the action: 用信用卡付錢 \"pay with a credit card\", 用華語介紹 \"introduce in Mandarin\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "麗莎用信用卡付錢。",
+     "pinyin": "Lìshā yòng xìnyòngkǎ fùqián.",
+     "english": "Lisa pays with a credit card.",
+     "segs": [
+      {
+       "h": "麗莎",
+       "p": "Lìshā"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "信用卡",
+       "p": "xìnyòngkǎ",
+       "wordId": "b2-5-26"
+      },
+      {
+       "h": "付錢",
+       "p": "fùqián",
+       "wordId": "b2-5-28"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞用沒吃完的雞肉做了三明治。",
+     "pinyin": "Gāo Lìyǎ yòng méi chīwán de jīròu zuòle sānmíngzhì.",
+     "english": "Gloria made sandwiches from the leftover chicken.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "吃完",
+       "p": "chīwán"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "雞肉",
+       "p": "jīròu"
+      },
+      {
+       "h": "做了",
+       "p": "zuòle"
+      },
+      {
+       "h": "三明治",
+       "p": "sānmíngzhì",
+       "wordId": "b2-4-15"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "張家安用很便宜的價錢租了房子。",
+     "pinyin": "Zhāng Jiā’ān yòng hěn piányí de jiàqián zūle fángzi.",
+     "english": "Zhang Jiaan rented a house at a very cheap price.",
+     "segs": [
+      {
+       "h": "張家安",
+       "p": "zhāngJiā’ān",
+       "wordId": "b3-1-28"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "便宜",
+       "p": "piányí",
+       "wordId": "b2-2-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "價錢",
+       "p": "jiàqián",
+       "wordId": "b3-8-10"
+      },
+      {
+       "h": "租了",
+       "p": "zūle"
+      },
+      {
+       "h": "房子",
+       "p": "fángzi",
+       "wordId": "b2-7-10"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "老師讓我用華語介紹自己的興趣。",
+     "pinyin": "Lǎoshī ràng wǒ yòng Huáyǔ jièshào zìjǐ de xìngqù.",
+     "english": "The teacher had me introduce my interests in Mandarin.",
+     "segs": [
+      {
+       "h": "老師",
+       "p": "Lǎoshī",
+       "wordId": "b1-4-3"
+      },
+      {
+       "h": "讓",
+       "p": "ràng",
+       "wordId": "b3-8-18"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "用",
+       "p": "yòng",
+       "wordId": "b3-7-10"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "介紹",
+       "p": "jièshào",
+       "wordId": "b2-7-9"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "興趣",
+       "p": "xìngqù",
+       "wordId": "b3-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why was Zhang Jiaan scolded by her manager?",
+   "options": [
+    "She was late for work",
+    "She wrote the wrong price in a contract",
+    "She lost a file",
+    "She argued with a customer"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How did the mistake come to light?",
+   "options": [
+    "A customer complained",
+    "Du Xiang noticed it",
+    "She noticed it herself the next day",
+    "The manager saw she had written an extra zero"
+   ],
+   "answerIndex": 3,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What went wrong for Du Xiang once?",
+   "options": [
+    "The file saved on his computer disappeared before he handed it in",
+    "He translated the wrong document",
+    "He forgot to translate it",
+    "His boss lost the document"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-13"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Du Xiang do now before giving his boss a document?",
+   "options": [
+    "He asks a colleague to do it",
+    "He prints it twice",
+    "He checks it several times",
+    "He gives it in at once"
+   ],
+   "answerIndex": 2,
+   "lineRefs": [
+    "d1-15"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/3-8-text.mp3",
+    "duration": 129.63,
+    "bytes": 519037
+   }
+  }
+ }
+}

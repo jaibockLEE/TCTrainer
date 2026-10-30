@@ -1,0 +1,1972 @@
+{
+ "schema": 1,
+ "id": "2-10",
+ "book": 2,
+ "lesson": 10,
+ "title": {
+  "zh": "高莉亞想去臺灣",
+  "pinyin": "Gāo Lìyǎ Xiǎng Qù Táiwān",
+  "en": "Gloria Wants to Visit Taiwan"
+ },
+ "estMinutes": 10,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Describe on-going activities",
+    "Talk about future plans",
+    "Tell others your experiences"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "明文",
+      "pinyin": "Míngwén",
+      "en": "Mingwen"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（明文打電話給高莉亞）",
+     "pinyin": "(Míngwén dǎ diànhuà gěi Gāo Lìyǎ)",
+     "english": "(Mingwen phones Gloria.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 3.92
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "喂，高莉亞，好久不見。妳在家吧？在做什麼呢？",
+     "pinyin": "Wéi, Gāo Lìyǎ, hǎojiǔ bújiàn. Nǐ zài jiā ba? Zài zuò shénme ne?",
+     "english": "Hello, Gloria, long time no see. You're at home, right? What are you doing?",
+     "segs": [
+      {
+       "h": "喂",
+       "p": "wéi",
+       "wordId": "b1-7-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "高",
+       "p": "Gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "好久不見",
+       "p": "hǎojiǔbújiàn",
+       "wordId": "b1-5-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "吧",
+       "p": "ba",
+       "wordId": "b1-10-9"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 5.06,
+      "end": 12.68
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "我在看電視呢！明文，你最近怎麼樣？",
+     "pinyin": "Wǒ zài kàn diànshì ne! Míngwén, nǐ zuìjìn zěnmeyàng?",
+     "english": "I'm watching TV! Mingwen, how have you been lately?",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "看",
+       "p": "kàn",
+       "wordId": "b2-5-2"
+      },
+      {
+       "h": "電視",
+       "p": "diànshì",
+       "wordId": "b1-6-12"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "明文",
+       "p": "míngwén"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "怎麼樣",
+       "p": "zěnmeyàng",
+       "wordId": "b1-9-21"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 13.46,
+      "end": 20.21
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "我快畢業了，在寫畢業論文。",
+     "pinyin": "Wǒ kuài bìyè le, zài xiě bìyè lùnwén.",
+     "english": "I'm about to graduate, and I'm writing my graduation thesis.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "畢業了",
+       "p": "bìyèle",
+       "wordId": "b1-3-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "畢業",
+       "p": "bìyè"
+      },
+      {
+       "h": "論文",
+       "p": "lùnwén",
+       "wordId": "b2-10-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.37,
+      "end": 25.85
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "那麼，你最近一定很忙。畢業以後，你有什麼計畫？",
+     "pinyin": "Nàme, nǐ zuìjìn yídìng hěn máng. Bìyè yǐhòu, nǐ yǒu shénme jìhuà?",
+     "english": "Then you must be very busy lately. After you graduate, what are your plans?",
+     "segs": [
+      {
+       "h": "那麼",
+       "p": "nàme",
+       "wordId": "b2-3-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "最近",
+       "p": "zuìjìn",
+       "wordId": "b2-5-9"
+      },
+      {
+       "h": "一定",
+       "p": "yídìng",
+       "wordId": "b2-1-30"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "忙",
+       "p": "máng",
+       "wordId": "b1-4-4"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "畢業",
+       "p": "bìyè"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "計畫",
+       "p": "jìhuà",
+       "wordId": "b2-10-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 25.61,
+      "end": 35.58
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "我打算一畢業，就回臺灣找工作。",
+     "pinyin": "Wǒ dǎsuàn yí bìyè, jiù huí Táiwān zhǎo gōngzuò.",
+     "english": "I plan to go back to Taiwan and look for a job as soon as I graduate.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "畢業",
+       "p": "bìyè"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "找",
+       "p": "zhǎo",
+       "wordId": "b2-10-5"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 36.55,
+      "end": 41.57
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "希望你能找到一個自己喜歡的工作。",
+     "pinyin": "Xīwàng nǐ néng zhǎo dào yí ge zìjǐ xǐhuān de gōngzuò.",
+     "english": "I hope you can find a job you like.",
+     "segs": [
+      {
+       "h": "希望",
+       "p": "xīwàng",
+       "wordId": "b2-1-20"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "能",
+       "p": "néng",
+       "wordId": "b2-1-16"
+      },
+      {
+       "h": "找到",
+       "p": "zhǎodào",
+       "wordId": "b2-10-15"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "自己",
+       "p": "zìjǐ",
+       "wordId": "b1-10-12"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 42.91,
+      "end": 48.04
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "妳夏天有什麼計畫？",
+     "pinyin": "Nǐ xiàtiān yǒu shénme jìhuà?",
+     "english": "What are your plans for the summer?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "計畫",
+       "p": "jìhuà",
+       "wordId": "b2-10-4"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 49.46,
+      "end": 52.77
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "我打算休假，出國旅行。",
+     "pinyin": "Wǒ dǎsuàn xiūjià, chūguó lǚxíng.",
+     "english": "I plan to take a vacation and travel abroad.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "休假",
+       "p": "xiūjià",
+       "wordId": "b2-10-6"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "出國",
+       "p": "chūguó",
+       "wordId": "b2-10-7"
+      },
+      {
+       "h": "旅行",
+       "p": "lǚxíng",
+       "wordId": "b2-2-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 53.92,
+      "end": 58.03
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "妳去過亞洲嗎？想不想去臺灣看看？我帶妳去一些有意思的地方。",
+     "pinyin": "Nǐ qùguò Yàzhōu ma? Xiǎng bù xiǎng qù Táiwān kànkàn? Wǒ dài nǐ qù yìxiē yǒuyìsi de dìfāng.",
+     "english": "Have you been to Asia? Would you like to go and see Taiwan? I'll take you to some interesting places.",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去過",
+       "p": "qùguò"
+      },
+      {
+       "h": "亞洲",
+       "p": "Yàzhōu",
+       "wordId": "b2-10-9"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "看看",
+       "p": "kànkàn"
+      },
+      {
+       "h": "？",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "帶",
+       "p": "dài",
+       "wordId": "b2-8-18"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "一些",
+       "p": "yìxiē",
+       "wordId": "b2-10-16"
+      },
+      {
+       "h": "有意思",
+       "p": "yǒuyìsi",
+       "wordId": "b2-10-10"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 58.73,
+      "end": 69.53
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "這個機會太好了！我只去過日本，沒去過臺灣。",
+     "pinyin": "Zhèi ge jīhuì tài hǎo le! Wǒ zhǐ qùguò Rìběn, méi qùguò Táiwān.",
+     "english": "What a great opportunity! I've only been to Japan; I've never been to Taiwan.",
+     "segs": [
+      {
+       "h": "這",
+       "p": "zhèi",
+       "wordId": "b1-5-1"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "機會",
+       "p": "jīhuì",
+       "wordId": "b2-10-11"
+      },
+      {
+       "h": "太好了",
+       "p": "tàihǎole",
+       "wordId": "b1-9-22"
+      },
+      {
+       "h": "！",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "去過",
+       "p": "qùguò"
+      },
+      {
+       "h": "日本",
+       "p": "Rìběn",
+       "wordId": "b2-6-25"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "去過",
+       "p": "qùguò"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 70.9,
+      "end": 79.1
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "如果妳的假期很長，可以在臺灣上華語課。",
+     "pinyin": "Rúguǒ nǐ de jiàqí hěn cháng, kěyǐ zài Táiwān shàng Huáyǔ kè.",
+     "english": "If your vacation is long, you could take Mandarin classes in Taiwan.",
+     "segs": [
+      {
+       "h": "如果",
+       "p": "rúguǒ",
+       "wordId": "b2-4-16"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "假期",
+       "p": "jiàqí",
+       "wordId": "b2-10-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "長",
+       "p": "cháng",
+       "wordId": "b2-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "上",
+       "p": "shàng"
+      },
+      {
+       "h": "華語",
+       "p": "Huáyǔ",
+       "wordId": "b1-10-2"
+      },
+      {
+       "h": "課",
+       "p": "kè"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 80.55,
+      "end": 86.89
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "B",
+     "hanzi": "今年夏天不行，我的假期只有兩個星期，太短了。",
+     "pinyin": "Jīnnián xiàtiān bùxíng, wǒ de jiàqí zhǐ yǒu liǎng ge xīngqí, tài duǎn le.",
+     "english": "Not this summer. My vacation is only two weeks, which is too short.",
+     "segs": [
+      {
+       "h": "今年",
+       "p": "jīnnián",
+       "wordId": "b1-8-23"
+      },
+      {
+       "h": "夏天",
+       "p": "xiàtiān",
+       "wordId": "b2-1-5"
+      },
+      {
+       "h": "不行",
+       "p": "bùxíng",
+       "wordId": "b1-9-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "假期",
+       "p": "jiàqí",
+       "wordId": "b2-10-12"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "星期",
+       "p": "xīngqí"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "短",
+       "p": "duǎn",
+       "wordId": "b2-10-14"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 87.82,
+      "end": 95.91
+     }
+    },
+    {
+     "id": "d1-14",
+     "speaker": "A",
+     "hanzi": "沒關係，我回臺灣以後，妳什麼時候來都行。",
+     "pinyin": "Méiguānxì, wǒ huí Táiwān yǐhòu, nǐ shénme shíhòu lái dōu xíng.",
+     "english": "No problem. After I go back to Taiwan, you can come any time.",
+     "segs": [
+      {
+       "h": "沒關係",
+       "p": "méiguānxì"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "回",
+       "p": "huí",
+       "wordId": "b2-2-2"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b2-9-21"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "什麼時候",
+       "p": "shénmeshíhòu",
+       "wordId": "b1-7-26"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "行",
+       "p": "xíng",
+       "wordId": "b1-9-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 96.82,
+      "end": 103.65
+     }
+    }
+   ],
+   "setting": "Mingwen phones Gloria. They talk about their plans, and Mingwen invites her to visit Taiwan."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "在: an action in progress",
+    "zh": "在"
+   },
+   "pattern": "S + 在 + VP + (呢)",
+   "explanation": [
+    "Put **在** before a verb phrase to say the action is going on at the moment (or at a time you name): 他在看電視 = He is watching TV.",
+    "Sentence-final **呢** is optional and gives the sentence a lively, continuing feel."
+   ],
+   "examples": [
+    {
+     "hanzi": "你在做什麼？",
+     "pinyin": "Nǐ zài zuò shénme?",
+     "english": "What are you doing?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我在練習寫字。",
+     "pinyin": "Wǒ zài liànxí xiězì.",
+     "english": "I'm practicing writing characters.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "練習",
+       "p": "liànxí",
+       "wordId": "b1-10-18"
+      },
+      {
+       "h": "寫字",
+       "p": "xiězì",
+       "wordId": "b1-10-20"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你昨天下午在做什麼？",
+     "pinyin": "Nǐ zuótiān xiàwǔ zài zuò shénme?",
+     "english": "What were you doing yesterday afternoon?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我昨天下午在上課。",
+     "pinyin": "Wǒ zuótiān xiàwǔ zài shàng kè.",
+     "english": "I was in class yesterday afternoon.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "昨天",
+       "p": "zuótiān",
+       "wordId": "b2-1-27"
+      },
+      {
+       "h": "下午",
+       "p": "xiàwǔ",
+       "wordId": "b1-7-8"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "上課",
+       "p": "shàngkè",
+       "wordId": "b2-10-17"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "何希在做什麼？",
+     "pinyin": "Héxī zài zuò shénme?",
+     "english": "What is Hexi doing?",
+     "segs": [
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "他在玩電腦遊戲呢。",
+     "pinyin": "Tā zài wán diànnǎo yóuxì ne.",
+     "english": "He's playing computer games.",
+     "segs": [
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "電腦",
+       "p": "diànnǎo",
+       "wordId": "b1-3-10"
+      },
+      {
+       "h": "遊戲",
+       "p": "yóuxì",
+       "wordId": "b2-8-21"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王太太在做什麼？",
+     "pinyin": "Wáng tàitai zài zuò shénme?",
+     "english": "What is Mrs. Wang doing?",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "什麼",
+       "p": "shénme",
+       "wordId": "b1-1-7"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她在買東西呢。",
+     "pinyin": "Tā zài mǎi dōngxi ne.",
+     "english": "She's shopping.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b2-10-1"
+      },
+      {
+       "h": "買",
+       "p": "mǎi",
+       "wordId": "b1-8-15"
+      },
+      {
+       "h": "東西",
+       "p": "dōngxi",
+       "wordId": "b2-2-10"
+      },
+      {
+       "h": "呢",
+       "p": "ne"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "快(要) ... 了: about to",
+    "zh": "快（要）⋯⋯了"
+   },
+   "pattern": "(S) + 快（要） + VP + 了",
+   "explanation": [
+    "**快（要）... 了** says that something is going to happen very soon: 我快要畢業了 = I'm about to graduate. The 要 is optional."
+   ],
+   "examples": [
+    {
+     "hanzi": "高莉亞快到家了。",
+     "pinyin": "Gāo Lìyǎ kuài dào jiā le.",
+     "english": "Gloria is almost home.",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "春天快到了。",
+     "pinyin": "Chūntiān kuài dào le.",
+     "english": "Spring is coming soon.",
+     "segs": [
+      {
+       "h": "春天",
+       "p": "chūntiān",
+       "wordId": "b2-1-7"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "何希的生日快要到了。",
+     "pinyin": "Héxī de shēngrì kuài yào dào le.",
+     "english": "Hexi's birthday is coming soon.",
+     "segs": [
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "生日",
+       "p": "shēngrì",
+       "wordId": "b1-8-2"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "英文課快要開始了。",
+     "pinyin": "Yīngwén kè kuài yào kāishǐ le.",
+     "english": "English class is about to begin.",
+     "segs": [
+      {
+       "h": "英文",
+       "p": "yīngwén",
+       "wordId": "b2-10-18"
+      },
+      {
+       "h": "課",
+       "p": "kè"
+      },
+      {
+       "h": "快",
+       "p": "kuài",
+       "wordId": "b2-10-2"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "一 A 就 B: as soon as A, B",
+    "zh": "一A就B"
+   },
+   "pattern": "S1 + 一 + VP 1，S2 + 就 + VP 2;  S + 一 + VP 1，(S) + 就 + VP 2",
+   "explanation": [
+    "Event B follows right after event A. **一** goes before the first verb phrase and **就** before the second: 他一來，我就走 (I'll leave as soon as he arrives).",
+    "When both clauses have the same subject, it is often said only once, before 一."
+   ],
+   "examples": [
+    {
+     "hanzi": "我一下課，就回家。",
+     "pinyin": "Wǒ yí xià kè, jiù huíjiā.",
+     "english": "I go home as soon as class is over.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "一下",
+       "p": "yíxià",
+       "wordId": "b1-10-5"
+      },
+      {
+       "h": "課",
+       "p": "kè"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "回家",
+       "p": "huíjiā"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我一起床，就洗澡。",
+     "pinyin": "Wǒ yì qǐchuáng, jiù xǐzǎo.",
+     "english": "I take a shower as soon as I get up.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "起床",
+       "p": "qǐchuáng",
+       "wordId": "b2-8-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "洗澡",
+       "p": "xǐzǎo",
+       "wordId": "b2-8-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王明文打算一回國，就找工作。",
+     "pinyin": "Wáng Míngwén dǎsuàn yì huíguó, jiù zhǎo gōngzuò.",
+     "english": "Wang Mingwen plans to look for a job as soon as he returns to his country.",
+     "segs": [
+      {
+       "h": "王明文",
+       "p": "wángMíngwén",
+       "wordId": "b1-1-17"
+      },
+      {
+       "h": "打算",
+       "p": "dǎsuàn",
+       "wordId": "b2-9-25"
+      },
+      {
+       "h": "一",
+       "p": "yì",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "回國",
+       "p": "huíguó"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "找",
+       "p": "zhǎo",
+       "wordId": "b2-10-5"
+      },
+      {
+       "h": "工作",
+       "p": "gōngzuò",
+       "wordId": "b1-3-7"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "平常李先生一到家，李太太就開始做飯。",
+     "pinyin": "Píngcháng Lǐ xiānshēng yí dàojiā, Lǐ tàitai jiù kāishǐ zuòfàn.",
+     "english": "Normally Mrs. Li starts cooking as soon as Mr. Li gets home.",
+     "segs": [
+      {
+       "h": "平常",
+       "p": "píngcháng",
+       "wordId": "b1-5-5"
+      },
+      {
+       "h": "李",
+       "p": "Lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "到家",
+       "p": "dàojiā"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "李",
+       "p": "Lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "就",
+       "p": "jiù",
+       "wordId": "b2-4-17"
+      },
+      {
+       "h": "開始",
+       "p": "kāishǐ",
+       "wordId": "b2-9-26"
+      },
+      {
+       "h": "做飯",
+       "p": "zuòfàn",
+       "wordId": "b1-10-23"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "過: have done before",
+    "zh": "過"
+   },
+   "pattern": "S + V + 過 + O;  S + 沒 + V + 過 + O",
+   "explanation": [
+    "**過** after a verb says that the subject has had that experience at some time in the past: 我去過日本 = I have been to Japan.",
+    "Negate it with **沒** before the verb: 我沒去過日本 (I have never been to Japan)."
+   ],
+   "examples": [
+    {
+     "hanzi": "我看過他寫的書。",
+     "pinyin": "Wǒ kànguò tā xiě de shū.",
+     "english": "I have read the book he wrote.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "看過",
+       "p": "kànguò"
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "書",
+       "p": "shū"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我以前吃過李太太做的紅燒魚。",
+     "pinyin": "Wǒ yǐqián chīguò Lǐ tàitai zuò de hóngshāo yú.",
+     "english": "I have eaten the braised fish Mrs. Li makes before.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "以前",
+       "p": "yǐqián"
+      },
+      {
+       "h": "吃過",
+       "p": "chīguò"
+      },
+      {
+       "h": "李",
+       "p": "Lǐ",
+       "wordId": "b1-4-14"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "紅燒魚",
+       "p": "hóngshāoyú",
+       "wordId": "b2-3-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我沒喝過臺灣啤酒。",
+     "pinyin": "Wǒ méi hēguò Táiwān píjiǔ.",
+     "english": "I have never tried Taiwan beer.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "喝過",
+       "p": "hēguò"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "啤酒",
+       "p": "píjiǔ",
+       "wordId": "b2-3-19"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "何希沒吃過牛肉麵。",
+     "pinyin": "Héxī méi chīguò niúròumiàn.",
+     "english": "Hexi has never eaten beef noodle soup.",
+     "segs": [
+      {
+       "h": "何希",
+       "p": "Héxī"
+      },
+      {
+       "h": "沒",
+       "p": "méi",
+       "wordId": "b1-2-11"
+      },
+      {
+       "h": "吃過",
+       "p": "chīguò"
+      },
+      {
+       "h": "牛肉麵",
+       "p": "niúròumiàn",
+       "wordId": "b1-9-16"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is Mingwen busy lately?",
+   "options": [
+    "He is looking for a job",
+    "He is writing his graduation thesis",
+    "He is traveling",
+    "He is moving"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-4"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Mingwen plan to do as soon as he graduates?",
+   "options": [
+    "Go back to Taiwan and look for a job",
+    "Travel abroad",
+    "Study in Japan",
+    "Take a long vacation"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-6"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What are Gloria's plans for the summer?",
+   "options": [
+    "Take a vacation and travel abroad",
+    "Study Mandarin in Taiwan",
+    "Look for a new job",
+    "Stay at home"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Which country has Gloria visited in Asia?",
+   "options": [
+    "Taiwan",
+    "Japan",
+    "Korea",
+    "China"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why can't Gloria take Mandarin classes in Taiwan this summer?",
+   "options": [
+    "She is too busy",
+    "Her vacation is only two weeks",
+    "She does not like Taiwan",
+    "It is too hot"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-13"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-10-text.mp3",
+    "duration": 103.97,
+    "bytes": 416396
+   }
+  }
+ }
+}

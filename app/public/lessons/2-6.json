@@ -1,0 +1,2299 @@
+{
+ "schema": 1,
+ "id": "2-6",
+ "book": 2,
+ "lesson": 6,
+ "title": {
+  "zh": "我們下個月搬家",
+  "pinyin": "Wǒmen Xià Ge Yuè Bānjiā",
+  "en": "We Are Moving Next Month"
+ },
+ "estMinutes": 12,
+ "intro": [
+  {
+   "kind": "text",
+   "title": "In this lesson you will learn to",
+   "body": [
+    "Talk about directions and locations",
+    "Describe distance between two places (e.g., near or far)",
+    "List the facilities nearby"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "speakers": {
+    "A": {
+     "name": {
+      "zh": "凱文",
+      "pinyin": "Kǎiwén",
+      "en": "Kevin"
+     },
+     "side": "left"
+    },
+    "B": {
+     "name": {
+      "zh": "高莉亞",
+      "pinyin": "Gāo Lìyǎ",
+      "en": "Gloria Gao"
+     },
+     "side": "right"
+    },
+    "N": {
+     "name": {
+      "zh": "旁白",
+      "pinyin": "Pángbái",
+      "en": "Narrator"
+     },
+     "side": "left"
+    }
+   },
+   "lines": [
+    {
+     "id": "d1-1",
+     "speaker": "N",
+     "hanzi": "（高莉亞跟同事凱文聊天）",
+     "pinyin": "(Gāo Lìyǎ gēn tóngshì Kǎiwén liáotiān)",
+     "english": "(Gloria is chatting with her coworker Kevin.)",
+     "practice": false,
+     "audio": {
+      "track": "text",
+      "start": 0.23,
+      "end": 4.64
+     }
+    },
+    {
+     "id": "d1-2",
+     "speaker": "A",
+     "hanzi": "聽說妳下個月搬家？",
+     "pinyin": "Tīng shuō nǐ xià ge yuè bān jiā?",
+     "english": "I heard you're moving next month?",
+     "segs": [
+      {
+       "h": "聽說",
+       "p": "tīngshuō",
+       "wordId": "b2-3-28"
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "下",
+       "p": "xià"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "月",
+       "p": "yuè",
+       "wordId": "b1-8-6"
+      },
+      {
+       "h": "搬家",
+       "p": "bānjiā",
+       "wordId": "b2-6-17"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 6.0,
+      "end": 9.45
+     }
+    },
+    {
+     "id": "d1-3",
+     "speaker": "B",
+     "hanzi": "是，我現在住在南區，離公司太遠了。",
+     "pinyin": "Shì, wǒ xiànzài zhù zài nánqū, lí gōngsī tài yuǎn le.",
+     "english": "Yes. I live in the South District now, and it's too far from the company.",
+     "segs": [
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "住在",
+       "p": "zhùzài",
+       "wordId": "b1-5-6"
+      },
+      {
+       "h": "南區",
+       "p": "nánqū",
+       "wordId": "b2-6-1"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "了",
+       "p": "le",
+       "wordId": "b2-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 10.08,
+      "end": 17.02
+     }
+    },
+    {
+     "id": "d1-4",
+     "speaker": "A",
+     "hanzi": "妳要搬到哪裡？",
+     "pinyin": "Nǐ yào bān dào nǎlǐ?",
+     "english": "Where are you moving to?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "搬到",
+       "p": "bāndào",
+       "wordId": "b2-6-18"
+      },
+      {
+       "h": "哪裡",
+       "p": "nǎlǐ",
+       "wordId": "b1-3-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 18.07,
+      "end": 20.63
+     }
+    },
+    {
+     "id": "d1-5",
+     "speaker": "B",
+     "hanzi": "我要從南區搬到東區，城市公園附近，那裡離公司比較近。",
+     "pinyin": "Wǒ yào cóng nánqū bān dào dōngqū, chéngshì gōngyuán fùjìn, nàlǐ lí gōngsī bǐjiào jìn.",
+     "english": "I'm moving from the South District to the East District, near City Park. It's closer to the company there.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "南區",
+       "p": "nánqū",
+       "wordId": "b2-6-1"
+      },
+      {
+       "h": "搬到",
+       "p": "bāndào",
+       "wordId": "b2-6-18"
+      },
+      {
+       "h": "東區",
+       "p": "dōngqū",
+       "wordId": "b2-6-5"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "城市",
+       "p": "chéngshì",
+       "wordId": "b2-6-6"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "比較",
+       "p": "bǐjiào",
+       "wordId": "b2-2-11"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 21.3,
+      "end": 31.15
+     }
+    },
+    {
+     "id": "d1-6",
+     "speaker": "A",
+     "hanzi": "從那裡到公司，妳開車要開多久？",
+     "pinyin": "Cóng nàlǐ dào gōngsī, nǐ kāi chē yào kāi duō jiǔ?",
+     "english": "How long does it take you to drive from there to the company?",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "開",
+       "p": "kāi"
+      },
+      {
+       "h": "多久",
+       "p": "duōjiǔ",
+       "wordId": "b2-6-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 32.0,
+      "end": 38.04
+     }
+    },
+    {
+     "id": "d1-7",
+     "speaker": "B",
+     "hanzi": "開車只要十五分鐘。",
+     "pinyin": "Kāi chē zhǐ yào shíwǔ fēnzhōng.",
+     "english": "It only takes fifteen minutes by car.",
+     "segs": [
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "十五",
+       "p": "shíwǔ"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 38.76,
+      "end": 41.72
+     }
+    },
+    {
+     "id": "d1-8",
+     "speaker": "A",
+     "hanzi": "不錯，離公司很近。",
+     "pinyin": "Búcuò, lí gōngsī hěn jìn.",
+     "english": "Not bad. That's very close to the company.",
+     "segs": [
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 42.24,
+      "end": 45.68
+     }
+    },
+    {
+     "id": "d1-9",
+     "speaker": "B",
+     "hanzi": "那裡附近有兩家超級市場，買菜很方便。",
+     "pinyin": "Nàlǐ fùjìn yǒu liǎng jiā chāojí shìchǎng, mǎi cài hěn fāngbiàn.",
+     "english": "There are two supermarkets nearby, so buying groceries is very convenient.",
+     "segs": [
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "附近",
+       "p": "fùjìn",
+       "wordId": "b2-6-7"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "超級市場",
+       "p": "chāojíshìchǎng",
+       "wordId": "b2-6-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "買菜",
+       "p": "mǎicài",
+       "wordId": "b2-6-21"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "方便",
+       "p": "fāngbiàn",
+       "wordId": "b2-2-12"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 46.36,
+      "end": 52.76
+     }
+    },
+    {
+     "id": "d1-10",
+     "speaker": "A",
+     "hanzi": "妳先生也喜歡那裡嗎？",
+     "pinyin": "Nǐ xiānshēng yě xǐhuān nàlǐ ma?",
+     "english": "Does your husband like it there too?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 53.79,
+      "end": 57.36
+     }
+    },
+    {
+     "id": "d1-11",
+     "speaker": "B",
+     "hanzi": "很喜歡。那個社區有一個很大的游泳池，因為我先生愛游泳，所以我們搬到那裡以後，他天天都可以去游泳。",
+     "pinyin": "Hěn xǐhuān. Nèi ge shèqū yǒu yí ge hěn dà de yóu yǒng chí, yīnwèi wǒ xiānshēng ài yóu yǒng, suǒyǐ wǒmen bān dào nàlǐ yǐhòu, tā tiāntiān dōu kěyǐ qù yóu yǒng.",
+     "english": "Very much. The neighborhood has a very big swimming pool. My husband loves swimming, so after we move there he can go swimming every day.",
+     "segs": [
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "。",
+       "p": ""
+      },
+      {
+       "h": "那",
+       "p": "nèi",
+       "wordId": "b1-9-14"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "社區",
+       "p": "shèqū",
+       "wordId": "b2-6-13"
+      },
+      {
+       "h": "有",
+       "p": "yǒu",
+       "wordId": "b1-2-1"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "大",
+       "p": "dà",
+       "wordId": "b2-1-28"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "游泳池",
+       "p": "yóuyǒngchí",
+       "wordId": "b2-6-14"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "因為",
+       "p": "yīnwèi",
+       "wordId": "b2-2-15"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "愛",
+       "p": "ài",
+       "wordId": "b2-3-4"
+      },
+      {
+       "h": "游泳",
+       "p": "yóuyǒng",
+       "wordId": "b2-6-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "所以",
+       "p": "suǒyǐ",
+       "wordId": "b2-2-16"
+      },
+      {
+       "h": "我們",
+       "p": "wǒmen"
+      },
+      {
+       "h": "搬到",
+       "p": "bāndào",
+       "wordId": "b2-6-18"
+      },
+      {
+       "h": "那裡",
+       "p": "nàlǐ",
+       "wordId": "b2-6-8"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "他",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "天天",
+       "p": "tiāntiān",
+       "wordId": "b2-6-15"
+      },
+      {
+       "h": "都",
+       "p": "dōu",
+       "wordId": "b1-3-16"
+      },
+      {
+       "h": "可以",
+       "p": "kěyǐ"
+      },
+      {
+       "h": "去",
+       "p": "qù",
+       "wordId": "b1-5-14"
+      },
+      {
+       "h": "游泳",
+       "p": "yóuyǒng",
+       "wordId": "b2-6-22"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 58.19,
+      "end": 75.27
+     }
+    },
+    {
+     "id": "d1-12",
+     "speaker": "A",
+     "hanzi": "東區不錯，我現在住的地方離公司也很遠，我也想搬到東區。",
+     "pinyin": "Dōngqū búcuò, wǒ xiànzài zhù de dìfāng lí gōngsī yě hěn yuǎn, wǒ yě xiǎng bān dào dōngqū.",
+     "english": "The East District is nice. The place where I live now is also far from the company, and I'd like to move to the East District too.",
+     "segs": [
+      {
+       "h": "東區",
+       "p": "dōngqū",
+       "wordId": "b2-6-5"
+      },
+      {
+       "h": "不錯",
+       "p": "búcuò",
+       "wordId": "b1-10-13"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "現在",
+       "p": "xiànzài",
+       "wordId": "b1-5-7"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "地方",
+       "p": "dìfāng",
+       "wordId": "b2-6-16"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "也",
+       "p": "yě",
+       "wordId": "b1-2-9"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "搬到",
+       "p": "bāndào",
+       "wordId": "b2-6-18"
+      },
+      {
+       "h": "東區",
+       "p": "dōngqū",
+       "wordId": "b2-6-5"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 76.15,
+      "end": 87.08
+     }
+    },
+    {
+     "id": "d1-13",
+     "speaker": "B",
+     "hanzi": "我搬家以後，歡迎你來我家玩。",
+     "pinyin": "Wǒ bānjiā yǐhòu, huānyíng nǐ lái wǒ jiā wán.",
+     "english": "After I move, you're welcome to come to my place.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "搬家",
+       "p": "bānjiā",
+       "wordId": "b2-6-17"
+      },
+      {
+       "h": "以後",
+       "p": "yǐhòu",
+       "wordId": "b1-7-10"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "歡迎",
+       "p": "huānyíng",
+       "wordId": "b1-5-12"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "來",
+       "p": "lái",
+       "wordId": "b1-5-10"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "玩",
+       "p": "wán",
+       "wordId": "b1-5-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ],
+     "audio": {
+      "track": "text",
+      "start": 88.08,
+      "end": 92.52
+     }
+    }
+   ],
+   "setting": "Gloria tells her coworker Kevin about her move to a new neighborhood next month."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g1",
+   "title": {
+    "en": "離: distance from",
+    "zh": "離"
+   },
+   "pattern": "place A + 離 + place B + (adverb) + 遠 / 近",
+   "explanation": [
+    "**離** (\"away from\") gives the distance between two places. The sentence is about A: A is far from (遠) or close to (近) B.",
+    "Ask with 遠不遠 or with 嗎: 你家離學校遠不遠？"
+   ],
+   "examples": [
+    {
+     "hanzi": "你家離學校遠不遠？",
+     "pinyin": "Nǐ jiā lí xuéxiào yuǎn bù yuǎn?",
+     "english": "Is your home far from the school?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我家離學校不太遠。",
+     "pinyin": "Wǒ jiā lí xuéxiào bú tài yuǎn.",
+     "english": "My home is not very far from the school.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "不",
+       "p": "bú",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "太",
+       "p": "tài",
+       "wordId": "b2-1-12"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "你家離公園遠不遠？",
+     "pinyin": "Nǐ jiā lí gōngyuán yuǎn bù yuǎn?",
+     "english": "Is your home far from the park?",
+     "segs": [
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我家離公園很近。",
+     "pinyin": "Wǒ jiā lí gōngyuán hěn jìn.",
+     "english": "My home is very close to the park.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "公園",
+       "p": "gōngyuán",
+       "wordId": "b1-5-16"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "學校離超級市場很近。",
+     "pinyin": "Xuéxiào lí chāojí shìchǎng hěn jìn.",
+     "english": "The school is very close to the supermarket.",
+     "segs": [
+      {
+       "h": "學校",
+       "p": "xuéxiào",
+       "wordId": "b1-5-8"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "超級市場",
+       "p": "chāojíshìchǎng",
+       "wordId": "b2-6-12"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "近",
+       "p": "jìn",
+       "wordId": "b2-6-9"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "小美家離你家遠嗎？",
+     "pinyin": "Xiǎoměi jiā lí nǐ jiā yuǎn ma?",
+     "english": "Is Xiaomei's home far from yours?",
+     "segs": [
+      {
+       "h": "小美",
+       "p": "xiǎoměi"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "嗎",
+       "p": "ma",
+       "wordId": "b1-2-6"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "小美家離我家不遠。",
+     "pinyin": "Xiǎoměi jiā lí wǒ jiā bù yuǎn.",
+     "english": "Xiaomei's home is not far from mine.",
+     "segs": [
+      {
+       "h": "小美",
+       "p": "xiǎoměi"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "離",
+       "p": "lí",
+       "wordId": "b2-6-2"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "不",
+       "p": "bù",
+       "wordId": "b1-3-2"
+      },
+      {
+       "h": "遠",
+       "p": "yuǎn",
+       "wordId": "b2-6-3"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "title": {
+    "en": "從 ... 到 ...: from ... to ...",
+    "zh": "從⋯⋯到⋯⋯"
+   },
+   "pattern": "從 + place A + 到 + place B，(travel time)",
+   "explanation": [
+    "**從 ... 到 ...** marks the two ends of a trip: from A to B. In this lesson it is used with travel time: 從這裡到學校，開車要一個鐘頭 (It takes an hour to drive from here to school).",
+    "Ask how long with 要 + verb + 多久; answer with a length of time: 開車要開十五分鐘."
+   ],
+   "examples": [
+    {
+     "hanzi": "從你家到公司，開車要開多久？",
+     "pinyin": "Cóng nǐ jiā dào gōngsī, kāi chē yào kāi duō jiǔ?",
+     "english": "How long does it take to drive from your home to the company?",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "公司",
+       "p": "gōngsī",
+       "wordId": "b1-3-11"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "開",
+       "p": "kāi"
+      },
+      {
+       "h": "多久",
+       "p": "duōjiǔ",
+       "wordId": "b2-6-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "開車要開十五分鐘。",
+     "pinyin": "Kāi chē yào kāi shíwǔ fēnzhōng.",
+     "english": "It takes fifteen minutes to drive.",
+     "segs": [
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "開",
+       "p": "kāi"
+      },
+      {
+       "h": "十五",
+       "p": "shíwǔ"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "從你家到超級市場，走路要走多久？",
+     "pinyin": "Cóng nǐ jiā dào chāojí shìchǎng, zǒu lù yào zǒu duō jiǔ?",
+     "english": "How long does it take to walk from your home to the supermarket?",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "你",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "超級市場",
+       "p": "chāojíshìchǎng",
+       "wordId": "b2-6-12"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "走路",
+       "p": "zǒulù",
+       "wordId": "b2-6-23"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "走",
+       "p": "zǒu"
+      },
+      {
+       "h": "多久",
+       "p": "duōjiǔ",
+       "wordId": "b2-6-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "走路只要十分鐘。",
+     "pinyin": "Zǒu lù zhǐ yào shí fēnzhōng.",
+     "english": "It only takes ten minutes to walk.",
+     "segs": [
+      {
+       "h": "走路",
+       "p": "zǒulù",
+       "wordId": "b2-6-23"
+      },
+      {
+       "h": "只",
+       "p": "zhǐ",
+       "wordId": "b1-2-12"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "十",
+       "p": "shí",
+       "wordId": "b1-7-34"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "從這裡到小美家，開車要開多久？",
+     "pinyin": "Cóng zhèlǐ dào Xiǎoměi jiā, kāi chē yào kāi duō jiǔ?",
+     "english": "How long does it take to drive from here to Xiaomei's home?",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "小美",
+       "p": "Xiǎoměi"
+      },
+      {
+       "h": "家",
+       "p": "jiā",
+       "wordId": "b1-9-15"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "開",
+       "p": "kāi"
+      },
+      {
+       "h": "多久",
+       "p": "duōjiǔ",
+       "wordId": "b2-6-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "五分鐘。",
+     "pinyin": "Wǔ fēnzhōng.",
+     "english": "Five minutes.",
+     "segs": [
+      {
+       "h": "五",
+       "p": "wǔ",
+       "wordId": "b1-7-21"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "從這裡到迪士尼樂園，開車要開多久？",
+     "pinyin": "Cóng zhèlǐ dào Díshìní lèyuán, kāi chē yào kāi duō jiǔ?",
+     "english": "How long does it take to drive from here to Disneyland?",
+     "segs": [
+      {
+       "h": "從",
+       "p": "cóng",
+       "wordId": "b2-6-4"
+      },
+      {
+       "h": "這裡",
+       "p": "zhèlǐ",
+       "wordId": "b2-1-2"
+      },
+      {
+       "h": "到",
+       "p": "dào",
+       "wordId": "b2-6-10"
+      },
+      {
+       "h": "迪士尼樂園",
+       "p": "Díshìnílèyuán",
+       "wordId": "b1-5-18"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "開車",
+       "p": "kāichē",
+       "wordId": "b2-6-19"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "開",
+       "p": "kāi"
+      },
+      {
+       "h": "多久",
+       "p": "duōjiǔ",
+       "wordId": "b2-6-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "四十分鐘。",
+     "pinyin": "Sìshí fēnzhōng.",
+     "english": "Forty minutes.",
+     "segs": [
+      {
+       "h": "四十",
+       "p": "sìshí"
+      },
+      {
+       "h": "分鐘",
+       "p": "fēnzhōng",
+       "wordId": "b2-6-11"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "title": {
+    "en": "How long: time-duration"
+   },
+   "pattern": "S + V + O，V + length of time",
+   "explanation": [
+    "A length of time (一個鐘頭 one hour, 兩年 two years, 十分鐘 ten minutes) goes after the verb and says how long the action lasts.",
+    "When the verb has an object, the verb is repeated: 我每天看電視，看一個鐘頭 (I watch TV for an hour every day). Ask with 多久 or with 幾 + measure word: 你要跑多久？ 寫幾個鐘頭？"
+   ],
+   "examples": [
+    {
+     "hanzi": "妳跑步，要跑多久？",
+     "pinyin": "Nǐ pǎo bù, yào pǎo duō jiǔ?",
+     "english": "How long are you going to run?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "跑步",
+       "p": "pǎobù",
+       "wordId": "b1-6-16"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "跑",
+       "p": "pǎo"
+      },
+      {
+       "h": "多久",
+       "p": "duōjiǔ",
+       "wordId": "b2-6-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我要跑一個鐘頭。",
+     "pinyin": "Wǒ yào pǎo yí ge zhōngtóu.",
+     "english": "I'm going to run for an hour.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "跑",
+       "p": "pǎo"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "鐘頭",
+       "p": "zhōngtóu",
+       "wordId": "b2-6-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "妳想在臺灣住幾年？",
+     "pinyin": "Nǐ xiǎng zài Táiwān zhù jǐ nián?",
+     "english": "How many years do you want to live in Taiwan?",
+     "segs": [
+      {
+       "h": "妳",
+       "p": "nǐ",
+       "wordId": "b1-2-5"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我想在臺灣住兩年。",
+     "pinyin": "Wǒ xiǎng zài Táiwān zhù liǎng nián.",
+     "english": "I want to live in Taiwan for two years.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "想",
+       "p": "xiǎng",
+       "wordId": "b1-5-13"
+      },
+      {
+       "h": "在",
+       "p": "zài",
+       "wordId": "b1-3-5"
+      },
+      {
+       "h": "臺灣",
+       "p": "Táiwān",
+       "wordId": "b1-1-19"
+      },
+      {
+       "h": "住",
+       "p": "zhù"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "年",
+       "p": "nián",
+       "wordId": "b1-9-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高小姐游泳，要游多久？",
+     "pinyin": "Gāo xiǎojiě yóu yǒng, yào yóu duō jiǔ?",
+     "english": "How long is Ms. Gao going to swim?",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "游泳",
+       "p": "yóuyǒng",
+       "wordId": "b2-6-22"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "游",
+       "p": "yóu"
+      },
+      {
+       "h": "多久",
+       "p": "duōjiǔ",
+       "wordId": "b2-6-20"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她要游兩個鐘頭。",
+     "pinyin": "Tā yào yóu liǎng ge zhōngtóu.",
+     "english": "She is going to swim for two hours.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "要",
+       "p": "yào",
+       "wordId": "b1-9-4"
+      },
+      {
+       "h": "游",
+       "p": "yóu"
+      },
+      {
+       "h": "兩",
+       "p": "liǎng",
+       "wordId": "b1-2-2"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "鐘頭",
+       "p": "zhōngtóu",
+       "wordId": "b2-6-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "高莉亞每天寫字，寫幾個鐘頭？",
+     "pinyin": "Gāo Lìyǎ měitiān xiě zì, xiě jǐ ge zhōngtóu?",
+     "english": "How many hours a day does Gloria practice writing characters?",
+     "segs": [
+      {
+       "h": "高",
+       "p": "gāo"
+      },
+      {
+       "h": "莉亞",
+       "p": "Lìyǎ"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "寫字",
+       "p": "xiězì",
+       "wordId": "b1-10-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "幾",
+       "p": "jǐ"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "鐘頭",
+       "p": "zhōngtóu",
+       "wordId": "b2-6-24"
+      },
+      {
+       "h": "？",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "她每天寫字，寫一個鐘頭。",
+     "pinyin": "Tā měitiān xiě zì, xiě yí ge zhōngtóu.",
+     "english": "She practices writing characters for an hour every day.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "每天",
+       "p": "měitiān",
+       "wordId": "b1-4-6"
+      },
+      {
+       "h": "寫字",
+       "p": "xiězì",
+       "wordId": "b1-10-20"
+      },
+      {
+       "h": "，",
+       "p": ""
+      },
+      {
+       "h": "寫",
+       "p": "xiě"
+      },
+      {
+       "h": "一",
+       "p": "yí",
+       "wordId": "b1-2-7"
+      },
+      {
+       "h": "個",
+       "p": "ge",
+       "wordId": "b1-2-3"
+      },
+      {
+       "h": "鐘頭",
+       "p": "zhōngtóu",
+       "wordId": "b2-6-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "title": {
+    "en": "Verbs and clauses that modify a noun with 的",
+    "zh": "的"
+   },
+   "pattern": "V + 的 + N;  VP + 的 + N;  clause + 的 + N",
+   "explanation": [
+    "Verbs, verb phrases and whole clauses can describe a noun if 的 comes between them and the noun: 住的地方 (the place where one lives), 認識王先生的人 (the people who know Mr. Wang), 他現在住的地方 (the place where he lives now).",
+    "In English this is a relative clause (\"the apple she gave me\"). In Mandarin the describing part always comes before the noun."
+   ],
+   "examples": [
+    {
+     "hanzi": "她給我的蘋果很好吃。",
+     "pinyin": "Tā gěi wǒ de píngguǒ hěn hǎochī.",
+     "english": "The apple she gave me is delicious.",
+     "segs": [
+      {
+       "h": "她",
+       "p": "tā",
+       "wordId": "b1-3-1"
+      },
+      {
+       "h": "給",
+       "p": "gěi",
+       "wordId": "b2-1-29"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "蘋果",
+       "p": "píngguǒ",
+       "wordId": "b2-6-26"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "好吃",
+       "p": "hǎochī",
+       "wordId": "b1-9-18"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "王先生開的車是日本車。",
+     "pinyin": "Wáng xiānshēng kāi de chē shì Rìběn chē.",
+     "english": "The car Mr. Wang drives is a Japanese car.",
+     "segs": [
+      {
+       "h": "王",
+       "p": "wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "先生",
+       "p": "xiānshēng",
+       "wordId": "b1-3-9"
+      },
+      {
+       "h": "開",
+       "p": "kāi"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "日本",
+       "p": "Rìběn",
+       "wordId": "b2-6-25"
+      },
+      {
+       "h": "車",
+       "p": "chē"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "穿白裙子的小姐是我妹妹。",
+     "pinyin": "Chuān bái qúnzi de xiǎojiě shì wǒ mèimei.",
+     "english": "The young woman in the white skirt is my younger sister.",
+     "segs": [
+      {
+       "h": "穿",
+       "p": "chuān",
+       "wordId": "b2-5-8"
+      },
+      {
+       "h": "白",
+       "p": "bái"
+      },
+      {
+       "h": "裙子",
+       "p": "qúnzi",
+       "wordId": "b2-5-14"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "小姐",
+       "p": "xiǎojiě",
+       "wordId": "b1-7-5"
+      },
+      {
+       "h": "是",
+       "p": "shì",
+       "wordId": "b1-1-9"
+      },
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "妹妹",
+       "p": "mèimei",
+       "wordId": "b1-2-14"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    },
+    {
+     "hanzi": "我很喜歡吃王太太做的紅燒魚。",
+     "pinyin": "Wǒ hěn xǐhuān chī Wáng tàitai zuò de hóngshāo yú.",
+     "english": "I really like the braised fish that Mrs. Wang makes.",
+     "segs": [
+      {
+       "h": "我",
+       "p": "wǒ",
+       "wordId": "b1-1-3"
+      },
+      {
+       "h": "很",
+       "p": "hěn",
+       "wordId": "b1-4-5"
+      },
+      {
+       "h": "喜歡",
+       "p": "xǐhuān",
+       "wordId": "b1-4-8"
+      },
+      {
+       "h": "吃",
+       "p": "chī",
+       "wordId": "b1-8-17"
+      },
+      {
+       "h": "王",
+       "p": "Wáng",
+       "wordId": "b1-1-5"
+      },
+      {
+       "h": "太太",
+       "p": "tàitai",
+       "wordId": "b1-6-20"
+      },
+      {
+       "h": "做",
+       "p": "zuò",
+       "wordId": "b1-6-2"
+      },
+      {
+       "h": "的",
+       "p": "de"
+      },
+      {
+       "h": "紅燒魚",
+       "p": "hóngshāoyú",
+       "wordId": "b2-3-24"
+      },
+      {
+       "h": "。",
+       "p": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generate": {
+  "speakLines": 3,
+  "maxExercises": 36
+ },
+ "steps": [
+  {
+   "id": "comprehension:d1-q1",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why is Gloria moving?",
+   "options": [
+    "Her house is too small",
+    "Her current home is too far from the company",
+    "She changed jobs",
+    "Her husband wants a bigger garden"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-3"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q2",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "How long will Gloria's drive to work be from the new home?",
+   "options": [
+    "Five minutes",
+    "Fifteen minutes",
+    "Thirty minutes",
+    "An hour"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-7"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q3",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What is near Gloria's new home?",
+   "options": [
+    "Two supermarkets",
+    "A university",
+    "A night market",
+    "A train station"
+   ],
+   "answerIndex": 0,
+   "lineRefs": [
+    "d1-9"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q4",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "Why does Gloria's husband like the new neighborhood?",
+   "options": [
+    "It is quiet",
+    "It has a big swimming pool and he loves swimming",
+    "It is near his office",
+    "It has a big park"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-11"
+   ]
+  },
+  {
+   "id": "comprehension:d1-q5",
+   "type": "comprehension",
+   "phase": "dialogue",
+   "attempt": 0,
+   "dialogueId": "d1",
+   "question": "What does Kevin say about the place he lives in now?",
+   "options": [
+    "He loves it",
+    "It is far from the company and he wants to move to the East District",
+    "He is moving abroad",
+    "He is moving to the South District"
+   ],
+   "answerIndex": 1,
+   "lineRefs": [
+    "d1-12"
+   ]
+  }
+ ],
+ "audio": {
+  "tracks": {
+   "text": {
+    "src": "lessons/audio/2-6-text.mp3",
+    "duration": 92.84,
+    "bytes": 371852
+   }
+  }
+ }
+}
