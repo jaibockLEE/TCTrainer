@@ -1,0 +1,146 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Wǒ Yǒu Liǎng ge Dìdi"
+ },
+ "setting": "Gloria and Mingwen talk about their brothers and sisters.",
+ "english": {
+  "d1-1": "Mingwen, hello.",
+  "d1-2": "Hello, Gloria.",
+  "d1-3": "Mingwen, do you have brothers and sisters?",
+  "d1-4": "I have one older sister and two younger brothers. And you?",
+  "d1-5": "I also have one older sister.",
+  "d1-6": "Do you have an older brother?",
+  "d1-7": "I have no older brothers and no younger brothers. I only have one older sister."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "有 / 沒有: \"to have\" and \"to not have\"",
+    "zh": "有 / 沒有"
+   },
+   "2": {
+    "en": "嗎: yes/no questions",
+    "zh": "嗎"
+   },
+   "3": {
+    "en": "個: the general measure word",
+    "zh": "個"
+   },
+   "4": {
+    "en": "也: \"also\"",
+    "zh": "也"
+   }
+  },
+  "pattern": {
+   "1": "S + 有 + O;  S + 沒有 + O",
+   "2": "statement + 嗎？",
+   "3": "number + 個 + noun",
+   "4": "S + 也 + V + O"
+  },
+  "explanation": {
+   "1": [
+    "**有** means \"to have\". To say \"do not have\", put **沒** in front of it: 沒有.",
+    "**沒有** is the only way to negate 有. Do not say 不有."
+   ],
+   "2": [
+    "Put **嗎** at the end of a statement to turn it into a yes/no question. The word order does not change."
+   ],
+   "3": [
+    "Chinese puts a measure word between a number and a noun. **個** is the most common one.",
+    "For \"two\" before a measure word, use **兩**, not 二: 兩個弟弟."
+   ],
+   "4": [
+    "**也** means \"also\" or \"too\". It goes after the subject and before the verb."
+   ]
+  },
+  "examples_en": {
+   "我有哥哥。": "I have an older brother.",
+   "我有妹妹。": "I have a younger sister.",
+   "我沒有哥哥。": "I do not have an older brother.",
+   "Gloria沒有哥哥，也沒有弟弟。": "Gloria has no older brother and no younger brother.",
+   "Gloria只有一個姊姊。": "Gloria has only one older sister.",
+   "你是美國人嗎？": "Are you American?",
+   "你叫明文嗎？": "Is your name Mingwen?",
+   "你有哥哥嗎？": "Do you have an older brother?",
+   "你有姊姊嗎？": "Do you have an older sister?",
+   "你有兄弟姊妹嗎？": "Do you have brothers and sisters?",
+   "一個哥哥": "one older brother",
+   "兩個哥哥": "two older brothers",
+   "一個妹妹": "one younger sister",
+   "兩個妹妹": "two younger sisters",
+   "我有一個姊姊。": "I have one older sister.",
+   "我有兩個弟弟。": "I have two younger brothers.",
+   "他姓王，我也姓王。": "His family name is Wang. Mine is Wang too.",
+   "他有一個姊姊，我也有一個姊姊。": "He has an older sister, and I have an older sister too.",
+   "明文有姊姊，Gloria也有姊姊。": "Mingwen has an older sister, and Gloria has an older sister too.",
+   "我是臺灣人，他也是臺灣人。": "I am Taiwanese, and he is Taiwanese too.",
+   "Gloria是美國人，Mary也是。": "Gloria is American, and Mary is too."
+  },
+  "fix_pinyin": {
+   "jiějiě": "jiějie",
+   ", Wǒ yě yǒu": ", wǒ yě yǒu"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "How many younger brothers does Mingwen have?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "None"
+   ],
+   "answer": 1,
+   "refs": [
+    "兩個弟弟"
+   ]
+  },
+  {
+   "q": "How many older sisters does Gloria have?",
+   "options": [
+    "None",
+    "Two",
+    "One",
+    "Three"
+   ],
+   "answer": 2,
+   "refs": [
+    "我只有一個姊姊"
+   ]
+  },
+  {
+   "q": "Does Gloria have an older brother?",
+   "options": [
+    "Yes, one",
+    "No",
+    "Yes, two",
+    "The dialogue does not say"
+   ],
+   "answer": 1,
+   "refs": [
+    "我沒有哥哥"
+   ]
+  },
+  {
+   "q": "Who has an older sister?",
+   "options": [
+    "Only Mingwen",
+    "Only Gloria",
+    "Both of them",
+    "Neither of them"
+   ],
+   "answer": 2,
+   "refs": [
+    "我有一個姊姊",
+    "我也有一個姊姊"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   23.72,
+   55.64
+  ]
+ }
+}

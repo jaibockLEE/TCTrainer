@@ -1,0 +1,178 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Wǒ Gǎnmào Le"
+ },
+ "setting": "Gloria has a cold and sees a doctor; the next day she tells her coworker Lisa what happened.",
+ "english": {
+  "d1-2": "Hello, doctor!",
+  "d1-3": "Gloria, what's wrong?",
+  "d1-4": "After I got up this morning I felt very unwell. My head hurts a lot, and my stomach hurts a little too. I don't feel like eating anything.",
+  "d1-5": "Do you have a runny nose? Are you coughing?",
+  "d1-6": "I have a runny nose, but I'm not coughing.",
+  "d1-7": "You don't have a fever either. Let me take a look.",
+  "d1-9": "You have a cold. Drink plenty of water and get plenty of rest. You don't need to take medicine.",
+  "d1-11": "Why didn't you come to work yesterday?",
+  "d1-12": "I got sick again.",
+  "d1-13": "Did you go to see a doctor?",
+  "d1-14": "Yes. I went to the hospital near my home, and the doctor said I have a cold.",
+  "d1-15": "How do you feel now?",
+  "d1-16": "Much better already. I feel that health is so important. From now on I have to exercise often and look after my body.",
+  "d1-17": "That's right. Exercise is very important; we should all exercise more.",
+  "d1-18": "So I plan to start next week and go swimming with Hexi every day.",
+  "d1-1": "(At the hospital)",
+  "d1-8": "(After the doctor has examined Gloria)",
+  "d1-10": "(At the company)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(zài yīyuàn)"
+  },
+  "d1-8": {
+   "pinyin": "(Yīshēng kànle Gāo Lìyǎ yǐhòu)"
+  },
+  "d1-10": {
+   "pinyin": "(zài gōngsī)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "多 / 少 before a verb: more / less",
+    "zh": "多 / 少"
+   },
+   "2": {
+    "en": "沒(有): did not",
+    "zh": "沒"
+   },
+   "3": {
+    "en": "又: again",
+    "zh": "又"
+   }
+  },
+  "pattern": {
+   "1": "多 / 少 + V + (O)",
+   "2": "S + 沒 + V + (O)",
+   "3": "S + 又 + V + (O) + 了"
+  },
+  "explanation": {
+   "1": [
+    "**多** and **少** go before a verb to say do more or do less of something: 多吃青菜，少吃肉 (Eat more vegetables and less meat). It often sounds like advice.",
+    "To make it milder, put **一點** before the object: 多喝一點水 (drink a bit more water)."
+   ],
+   "2": [
+    "To say that an action did not happen, put **沒** (or 沒有) before the verb and leave out 了: 我今天沒吃早飯 (I didn't eat breakfast today).",
+    "Compare: 我吃早飯了 (I ate breakfast) and 我沒吃早飯 (I didn't eat breakfast). The question is V + O + 了嗎?"
+   ],
+   "3": [
+    "**又** says that an action has happened again. It goes before the verb, and the sentence usually ends with 了: 我又生病了 = I'm sick again.",
+    "又 describes a repetition that has already happened, such as someone who was here this morning and is here again now: 又來了."
+   ]
+  },
+  "examples_en": {
+   "多喝水。": "Drink more water.",
+   "多吃水果。": "Eat more fruit.",
+   "今天太熱，你應該多喝一點水。": "It's too hot today; you should drink a bit more water.",
+   "今天晚上我的朋友來吃晚飯，我應該多做一點菜。": "My friends are coming for dinner tonight, so I should cook a bit more food.",
+   "你今天吃早飯了嗎？": "Did you eat breakfast today?",
+   "我今天沒吃早飯。": "I didn't eat breakfast today.",
+   "你昨天去上課了嗎？": "Did you go to class yesterday?",
+   "我昨天沒去上課。": "I didn't go to class yesterday.",
+   "他們上午休息了嗎？": "Did they take a break this morning?",
+   "他們上午太忙，都沒休息。": "They were too busy this morning, so none of them took a break.",
+   "他昨天跟你們去看電影了嗎？": "Did he go to the movies with you yesterday?",
+   "他昨天沒跟我們去。": "He didn't go with us yesterday."
+  },
+  "add_examples": {
+   "3": [
+    {
+     "hanzi": "他又來了。",
+     "pinyin": "Tā yòu lái le.",
+     "english": "He is here again."
+    },
+    {
+     "hanzi": "高莉亞昨天又生病了。",
+     "pinyin": "Gāo Lìyǎ zuótiān yòu shēngbìng le.",
+     "english": "Gloria was sick again yesterday."
+    },
+    {
+     "hanzi": "我昨天吃牛肉麵，今天又吃牛肉麵了。",
+     "pinyin": "Wǒ zuótiān chī niúròumiàn, jīntiān yòu chī niúròumiàn le.",
+     "english": "I ate beef noodle soup yesterday, and today I ate it again."
+    },
+    {
+     "hanzi": "他早上去學校，下午又去了。",
+     "pinyin": "Tā zǎoshàng qù xuéxiào, xiàwǔ yòu qù le.",
+     "english": "He went to school in the morning and went again in the afternoon."
+    }
+   ]
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Which symptom does Gloria NOT have?",
+   "options": [
+    "A headache",
+    "A slight stomachache",
+    "A runny nose",
+    "A cough"
+   ],
+   "answer": 3,
+   "refs": [
+    "沒咳嗽"
+   ]
+  },
+  {
+   "q": "Does Gloria have a fever?",
+   "options": [
+    "Yes, a high one",
+    "Yes, a slight one",
+    "No",
+    "The doctor does not say"
+   ],
+   "answer": 2,
+   "refs": [
+    "也沒發燒"
+   ]
+  },
+  {
+   "q": "What does the doctor tell Gloria to do?",
+   "options": [
+    "Take medicine every day",
+    "Drink plenty of water and rest",
+    "Go to the hospital again",
+    "Stay home for a week"
+   ],
+   "answer": 1,
+   "refs": [
+    "要多喝水，多休息"
+   ]
+  },
+  {
+   "q": "Why didn't Gloria go to work yesterday?",
+   "options": [
+    "She was sick",
+    "She had a day off",
+    "She was traveling",
+    "She was moving"
+   ],
+   "answer": 0,
+   "refs": [
+    "我又生病了"
+   ]
+  },
+  {
+   "q": "What does Gloria plan to do starting next week?",
+   "options": [
+    "Run every morning",
+    "Swim with Hexi every day",
+    "Take a vacation",
+    "Visit the doctor weekly"
+   ],
+   "answer": 1,
+   "refs": [
+    "每天跟何希一起去游泳"
+   ]
+  }
+ ]
+}

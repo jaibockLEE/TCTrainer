@@ -1,0 +1,165 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Huānyíng Xīn Tóngxué"
+ },
+ "setting": "On the first day of a new semester, Teacher Lin welcomes her students and a new classmate arrives.",
+ "split": {
+  "d1-15": [
+   "Hello, everyone. My family name is Zhang and my given name is Jiaan: the 家 of 家人 (family) and the 安 of 平安 (peace). I work at a trading company.",
+   "My hobby is photography, and I have collected many photos of birds and cats."
+  ]
+ },
+ "english": {
+  "d1-1": "(The first day of the semester.)",
+  "d1-2": "Hello, everyone. Today is the first day of this semester.",
+  "d1-3": "Teacher Lin, it has been a long time.",
+  "d1-4": "What did you all do during the summer?",
+  "d1-5": "My husband and I went to Mexico on vacation. We had a wonderful time.",
+  "d1-6": "My company is busiest in the summer, and I worked overtime almost every week.",
+  "d1-7": "That sounds like hard work!",
+  "d1-8": "(Someone knocks on the door.)",
+  "d1-9": "Excuse me, is this Room 102?",
+  "d1-10": "Yes, please come in. What can I do for you?",
+  "d1-11": "I'm here for the Mandarin class. Are you Teacher Lin?",
+  "d1-12": "I am Teacher Lin. Welcome, welcome. Have you studied Mandarin before?",
+  "d1-13": "I studied for a little more than two years. Last month I changed jobs and moved here from the east. I want to keep studying Mandarin.",
+  "d1-14": "Would you please introduce yourself?",
+  "d1-15": "Hello, everyone. My family name is Zhang and my given name is Jiaan: the 家 of 家人 (family) and the 安 of 平安 (peace). I work at a trading company. My hobby is photography, and I have collected many photos of birds and cats.",
+  "d1-16": "Zhang Jiaan, nice to meet you. My name is Gloria Gao, and I work at a company that sells mobile phones.",
+  "d1-17": "A warm welcome to our new classmate. Now let us begin class."
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Xuéqí de dì-yī tiān)"
+  },
+  "d1-8": {
+   "pinyin": "(Yǒu rén qiāomén)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "Ordinal numbers with 第",
+    "zh": "第"
+   },
+   "2": {
+    "en": "就: emphasis (\"exactly\", \"right there\")",
+    "zh": "就"
+   },
+   "3": {
+    "en": "以前 / 以後: before / after",
+    "zh": "以前 / 以後"
+   },
+   "4": {
+    "en": "多: \"and a bit more\"",
+    "zh": "多"
+   }
+  },
+  "pattern": {
+   "1": "第 + number (+ measure word / noun)",
+   "2": "S + 就 + 是 / 在 + ...",
+   "3": "以前 / 以後 + clause;  clause + 以前 / 以後",
+   "4": "number + measure word + 多 (+ noun);  number (十, 百...) + 多 + measure word + noun"
+  },
+  "explanation": {
+   "1": [
+    "Put **第** before a whole number to turn it into an ordinal: 第一 (first), 第二 (second), 第三 (third). The word after the number is a measure word or a noun.",
+    "With the floors of a building **第** is not needed: 一樓 is the first (ground) floor and 二樓 the second."
+   ],
+   "2": [
+    "**就** gives a sentence an affirmative, emphatic tone. It goes right before the verb and stresses the person, place or situation that follows: \"it is exactly that\"."
+   ],
+   "3": [
+    "In this lesson **以前** (before, previously) describes something that happened in the past, or that was not the case in the past (examples 1 and 6). **以後** (afterwards, in the future) points to something that may happen later (examples 2 and 4).",
+    "You have also met them after a clause: **以後** means \"after that happened\" (她回來以後 \"after she comes back\") and **以前** means \"before that happened\" (上班以前 \"before going to work\")."
+   ],
+   "4": [
+    "**多** after a number means \"a bit more than\". After a number + measure word (三年多, 一個多星期) it means more than that unit but less than the next whole unit: 兩年多 is over two years but under three.",
+    "After a round number such as 十 or 百 (二十多塊錢, 一百多個學生) it means more than that number but less than the next step up: 二十多 is 21 to 29."
+   ]
+  },
+  "examples_en": {
+   "這個星期是五月的第三個星期。": "This week is the third week of May.",
+   "第二件衣服比第一件便宜。": "The second piece of clothing is cheaper than the first.",
+   "高莉亞是今天第一個到公司的人。": "Gloria was the first person to arrive at the company today.",
+   "他喝了一杯咖啡，又喝了第二杯。": "He drank one cup of coffee and then a second cup.",
+   "那位先生是張先生嗎？": "Is that gentleman Mr. Zhang?",
+   "是，他就是張先生。": "Yes, he is Mr. Zhang.",
+   "穿白衣服的小姐就是麗莎。": "The young woman in white is Lisa.",
+   "高莉亞的家在公園附近嗎？": "Is Gloria's home near the park?",
+   "是，她家就在公園附近。": "Yes, her home is right near the park.",
+   "請問賣手機的店在哪裡？": "Excuse me, where is the store that sells mobile phones?",
+   "就在對面。": "It's right across the way.",
+   "我以前沒吃過牛肉麵。": "I have never eaten beef noodles before.",
+   "我希望以後有機會去日本旅行。": "I hope that in the future I will have a chance to travel to Japan.",
+   "你要不要跟我一起去度假？": "Do you want to go on vacation with me?",
+   "我在寫論文，以後再跟你去吧。": "I'm writing my thesis right now; let's go together some other time.",
+   "你現在覺得做飯很有意思吧？": "You find cooking interesting now, do you?",
+   "是啊！可是我以前不喜歡做飯。": "Yes! But I didn't like cooking before.",
+   "王明文念書的時候，在美國住了三年多。": "Wang Mingwen lived in the U.S. for a little over three years while he was in school.",
+   "因為要請朋友吃飯，他準備了一個多星期。": "He was inviting friends to dinner, so he spent more than a week preparing.",
+   "雖然這件外套五百多塊錢，可是樣子真好看。": "Although this coat cost over five hundred dollars, it really looks good.",
+   "那個城市每年有一百多天會下雨。": "That city has more than a hundred days of rain every year."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What did Gloria do over the summer?",
+   "options": [
+    "She worked overtime every week",
+    "She went to Mexico on vacation with her husband",
+    "She studied Mandarin in Taiwan",
+    "She stayed home and rested"
+   ],
+   "answer": 1,
+   "refs": [
+    "墨西哥度假"
+   ]
+  },
+  {
+   "q": "Why does Du Xiang say he worked overtime almost every week?",
+   "options": [
+    "He changed jobs",
+    "His boss was away",
+    "His company is busiest in the summer",
+    "He was preparing for an exam"
+   ],
+   "answer": 2,
+   "refs": [
+    "夏天的時候最忙"
+   ]
+  },
+  {
+   "q": "How long did Zhang Jiaan study Mandarin before?",
+   "options": [
+    "A little more than two years",
+    "Two months",
+    "She has never studied it",
+    "Just last month"
+   ],
+   "answer": 0,
+   "refs": [
+    "學了兩年多"
+   ]
+  },
+  {
+   "q": "What is Zhang Jiaan's hobby?",
+   "options": [
+    "Cooking",
+    "Swimming",
+    "Collecting mobile phones",
+    "Photography"
+   ],
+   "answer": 3,
+   "refs": [
+    "我的興趣是照相"
+   ]
+  }
+ ],
+ "audio": {
+  "no_clip": [
+   "d1-8"
+  ]
+ }
+}

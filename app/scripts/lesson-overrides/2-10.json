@@ -1,0 +1,160 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Gāo Lìyǎ Xiǎng Qù Táiwān"
+ },
+ "setting": "Mingwen phones Gloria. They talk about their plans, and Mingwen invites her to visit Taiwan.",
+ "english": {
+  "d1-2": "Hello, Gloria, long time no see. You're at home, right? What are you doing?",
+  "d1-3": "I'm watching TV! Mingwen, how have you been lately?",
+  "d1-4": "I'm about to graduate, and I'm writing my graduation thesis.",
+  "d1-5": "Then you must be very busy lately. After you graduate, what are your plans?",
+  "d1-6": "I plan to go back to Taiwan and look for a job as soon as I graduate.",
+  "d1-7": "I hope you can find a job you like.",
+  "d1-8": "What are your plans for the summer?",
+  "d1-9": "I plan to take a vacation and travel abroad.",
+  "d1-10": "Have you been to Asia? Would you like to go and see Taiwan? I'll take you to some interesting places.",
+  "d1-11": "What a great opportunity! I've only been to Japan; I've never been to Taiwan.",
+  "d1-12": "If your vacation is long, you could take Mandarin classes in Taiwan.",
+  "d1-13": "Not this summer. My vacation is only two weeks, which is too short.",
+  "d1-14": "No problem. After I go back to Taiwan, you can come any time.",
+  "d1-1": "(Mingwen phones Gloria.)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Míngwén dǎ diànhuà gěi Gāo Lìyǎ)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "在: an action in progress",
+    "zh": "在"
+   },
+   "2": {
+    "en": "快(要) ... 了: about to",
+    "zh": "快（要）⋯⋯了"
+   },
+   "3": {
+    "en": "一 A 就 B: as soon as A, B",
+    "zh": "一A就B"
+   },
+   "4": {
+    "en": "過: have done before",
+    "zh": "過"
+   }
+  },
+  "pattern": {
+   "1": "S + 在 + VP + (呢)",
+   "2": "(S) + 快（要） + VP + 了",
+   "3": "S1 + 一 + VP 1，S2 + 就 + VP 2;  S + 一 + VP 1，(S) + 就 + VP 2",
+   "4": "S + V + 過 + O;  S + 沒 + V + 過 + O"
+  },
+  "explanation": {
+   "1": [
+    "Put **在** before a verb phrase to say the action is going on at the moment (or at a time you name): 他在看電視 = He is watching TV.",
+    "Sentence-final **呢** is optional and gives the sentence a lively, continuing feel."
+   ],
+   "2": [
+    "**快（要）... 了** says that something is going to happen very soon: 我快要畢業了 = I'm about to graduate. The 要 is optional."
+   ],
+   "3": [
+    "Event B follows right after event A. **一** goes before the first verb phrase and **就** before the second: 他一來，我就走 (I'll leave as soon as he arrives).",
+    "When both clauses have the same subject, it is often said only once, before 一."
+   ],
+   "4": [
+    "**過** after a verb says that the subject has had that experience at some time in the past: 我去過日本 = I have been to Japan.",
+    "Negate it with **沒** before the verb: 我沒去過日本 (I have never been to Japan)."
+   ]
+  },
+  "examples_en": {
+   "你在做什麼？": "What are you doing?",
+   "我在練習寫字。": "I'm practicing writing characters.",
+   "你昨天下午在做什麼？": "What were you doing yesterday afternoon?",
+   "我昨天下午在上課。": "I was in class yesterday afternoon.",
+   "何希在做什麼？": "What is Hexi doing?",
+   "他在玩電腦遊戲呢。": "He's playing computer games.",
+   "王太太在做什麼？": "What is Mrs. Wang doing?",
+   "她在買東西呢。": "She's shopping.",
+   "高莉亞快到家了。": "Gloria is almost home.",
+   "春天快到了。": "Spring is coming soon.",
+   "何希的生日快要到了。": "Hexi's birthday is coming soon.",
+   "英文課快要開始了。": "English class is about to begin.",
+   "我一下課，就回家。": "I go home as soon as class is over.",
+   "我一起床，就洗澡。": "I take a shower as soon as I get up.",
+   "王明文打算一回國，就找工作。": "Wang Mingwen plans to look for a job as soon as he returns to his country.",
+   "平常李先生一到家，李太太就開始做飯。": "Normally Mrs. Li starts cooking as soon as Mr. Li gets home.",
+   "我看過他寫的書。": "I have read the book he wrote.",
+   "我以前吃過李太太做的紅燒魚。": "I have eaten the braised fish Mrs. Li makes before.",
+   "我沒喝過臺灣啤酒。": "I have never tried Taiwan beer.",
+   "何希沒吃過牛肉麵。": "Hexi has never eaten beef noodle soup."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Why is Mingwen busy lately?",
+   "options": [
+    "He is looking for a job",
+    "He is writing his graduation thesis",
+    "He is traveling",
+    "He is moving"
+   ],
+   "answer": 1,
+   "refs": [
+    "在寫畢業論文"
+   ]
+  },
+  {
+   "q": "What does Mingwen plan to do as soon as he graduates?",
+   "options": [
+    "Go back to Taiwan and look for a job",
+    "Travel abroad",
+    "Study in Japan",
+    "Take a long vacation"
+   ],
+   "answer": 0,
+   "refs": [
+    "回臺灣找工作"
+   ]
+  },
+  {
+   "q": "What are Gloria's plans for the summer?",
+   "options": [
+    "Take a vacation and travel abroad",
+    "Study Mandarin in Taiwan",
+    "Look for a new job",
+    "Stay at home"
+   ],
+   "answer": 0,
+   "refs": [
+    "出國旅行"
+   ]
+  },
+  {
+   "q": "Which country has Gloria visited in Asia?",
+   "options": [
+    "Taiwan",
+    "Japan",
+    "Korea",
+    "China"
+   ],
+   "answer": 1,
+   "refs": [
+    "只去過日本"
+   ]
+  },
+  {
+   "q": "Why can't Gloria take Mandarin classes in Taiwan this summer?",
+   "options": [
+    "She is too busy",
+    "Her vacation is only two weeks",
+    "She does not like Taiwan",
+    "It is too hot"
+   ],
+   "answer": 1,
+   "refs": [
+    "只有兩個星期"
+   ]
+  }
+ ]
+}

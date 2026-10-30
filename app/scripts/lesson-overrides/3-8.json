@@ -1,0 +1,143 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Wǒ Zuòcuò Shì le"
+ },
+ "setting": "Du Xiang comforts Zhang Jiaan, who made a mistake at work and was scolded by her manager.",
+ "english": {
+  "d1-1": "Jiaan, what's the matter? You don't look like you're in a good mood.",
+  "d1-2": "Yesterday at the company I was scolded by the manager.",
+  "d1-3": "What happened?",
+  "d1-4": "Sigh! Yesterday I didn't read the document carefully and wrote the wrong price in the contract.",
+  "d1-5": "Is it a serious problem?",
+  "d1-6": "Luckily, when I showed it to the manager, he noticed that I had written an extra zero.",
+  "d1-7": "Wow! He got angry, didn't he?",
+  "d1-8": "He was very angry, so he gave me a scolding.",
+  "d1-9": "I understand how you feel. Making a mistake must make you very uncomfortable.",
+  "d1-10": "Yes! I feel quite bad. If I had been a bit more careful, this kind of problem wouldn't have happened.",
+  "d1-11": "Don't be sad. I've had a similar experience.",
+  "d1-12": "What did you do wrong?",
+  "d1-13": "Once my boss had me translate a document. When I was about to hand it to him, I found that the file saved on my computer had disappeared. I didn't have time to make another copy, so I got a scolding from my boss.",
+  "d1-14": "Everyone works on computers now. Although it is very convenient, problems also happen easily.",
+  "d1-15": "Now, before I give my boss a document, I always check it several more times; otherwise I might lose my job.",
+  "d1-16": "Right. Every document has to be read very clearly and checked carefully, too."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "V + 錯: got it wrong",
+    "zh": "錯 (complement)"
+   },
+   "2": {
+    "en": "被: passive voice",
+    "zh": "被"
+   },
+   "3": {
+    "en": "讓: make / cause someone to feel or do",
+    "zh": "讓"
+   },
+   "4": {
+    "en": "用: use (a tool or means)",
+    "zh": "用"
+   }
+  },
+  "pattern": {
+   "1": "V + 錯 (了)",
+   "2": "Object + 被 + (Agent) + V + 了",
+   "3": "S + 讓 + O + V / Vs",
+   "4": "S + 用 + N + V"
+  },
+  "explanation": {
+   "1": [
+    "**錯** after a verb says that the result of the action was wrong or mistaken: 聽錯 \"misheard\", 說錯 \"said the wrong thing\", 寫錯 \"wrote it wrong\", 送錯 \"delivered the wrong thing\".",
+    "It judges a result that has already happened, so it is used with the real, completed action. It is not used for what might go wrong (there is no V得錯)."
+   ],
+   "2": [
+    "**被** makes a passive sentence: the thing affected comes first, then 被, then the doer (who is sometimes left out), then the verb: 他被經理罵了 \"He was scolded by the manager\". The verb usually has **了** or another ending that shows the result.",
+    "To negate, put **沒** before 被 and leave out 了. The passive is mostly used for bad or unfortunate events."
+   ],
+   "3": [
+    "The word **讓** has several meanings. In this lesson it says what an event or situation makes someone feel, or the result it brings: 讓大家都不舒服 \"makes everyone uncomfortable\", 讓我說明 \"had me explain\"."
+   ],
+   "4": [
+    "**用 + noun + verb** tells what tool, material or means is used to do the action: 用信用卡付錢 \"pay with a credit card\", 用華語介紹 \"introduce in Mandarin\"."
+   ]
+  },
+  "examples_en": {
+   "我們聽錯了時間，來得太晚了。": "We misheard the time and arrived too late.",
+   "請你小心一點，別說錯話了。": "Please be a little more careful, and don't say the wrong thing.",
+   "我點了烏龍茶，服務員給了我紅茶，他送錯了。": "I ordered oolong tea, but the waiter gave me black tea. He served the wrong one.",
+   "他寫錯了合約，被部門的經理罵了。": "He wrote the contract wrong and was scolded by his department manager.",
+   "妹妹做錯了事，被媽媽罵了一頓。": "My younger sister did something wrong and was given a scolding by Mom.",
+   "我剛買的蛋糕被誰吃了？": "Who ate the cake I just bought?",
+   "請注意，他們在打球，別被他們的球打到。": "Be careful, they're playing ball; don't get hit by their ball.",
+   "夏天的天氣太熱了，讓大家都不舒服。": "The summer weather is too hot and makes everyone uncomfortable.",
+   "麗莎帶三明治給我，讓我很高興。": "Lisa brought me a sandwich, which made me very happy.",
+   "經理讓我說明去歐洲出差的情形。": "The manager had me explain how the business trip to Europe went.",
+   "我要好好地照顧自己，讓父母放心。": "I must take good care of myself so that my parents can set their minds at ease.",
+   "麗莎用信用卡付錢。": "Lisa pays with a credit card.",
+   "高莉亞用沒吃完的雞肉做了三明治。": "Gloria made sandwiches from the leftover chicken.",
+   "張家安用很便宜的價錢租了房子。": "Zhang Jiaan rented a house at a very cheap price.",
+   "老師讓我用華語介紹自己的興趣。": "The teacher had me introduce my interests in Mandarin."
+  },
+  "fix_pinyin": {
+   "sheí": "shéi",
+   "zhùyì ,tāmen": "zhùyì, tāmen",
+   "Lìyà": "Lìyǎ"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Why was Zhang Jiaan scolded by her manager?",
+   "options": [
+    "She was late for work",
+    "She wrote the wrong price in a contract",
+    "She lost a file",
+    "She argued with a customer"
+   ],
+   "answer": 1,
+   "refs": [
+    "寫錯了合約上面的價錢"
+   ]
+  },
+  {
+   "q": "How did the mistake come to light?",
+   "options": [
+    "A customer complained",
+    "Du Xiang noticed it",
+    "She noticed it herself the next day",
+    "The manager saw she had written an extra zero"
+   ],
+   "answer": 3,
+   "refs": [
+    "多寫了一個零"
+   ]
+  },
+  {
+   "q": "What went wrong for Du Xiang once?",
+   "options": [
+    "The file saved on his computer disappeared before he handed it in",
+    "He translated the wrong document",
+    "He forgot to translate it",
+    "His boss lost the document"
+   ],
+   "answer": 0,
+   "refs": [
+    "檔案不見了"
+   ]
+  },
+  {
+   "q": "What does Du Xiang do now before giving his boss a document?",
+   "options": [
+    "He asks a colleague to do it",
+    "He prints it twice",
+    "He checks it several times",
+    "He gives it in at once"
+   ],
+   "answer": 2,
+   "refs": [
+    "多檢查幾次"
+   ]
+  }
+ ]
+}

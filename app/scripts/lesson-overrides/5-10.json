@@ -1,0 +1,181 @@
+{
+ "title": {
+  "zh": "木雕與油紙傘",
+  "pinyin": "Mùdiāo yǔ Yóuzhǐsǎn",
+  "en": "Wood Carvings and Oil-Paper Umbrellas"
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "三義在臺灣苗栗縣，當地多山、林木豐富，尤其是樟木多，": "Sanyi is in Miaoli County, Taiwan. The area is mountainous and rich in forests, especially camphor trees,",
+  "於是就成為木雕工藝發展的重要基礎。三義木雕從日治時期，發展至今已一百多年。": "so it became an important foundation for the development of woodcarving. Sanyi woodcarving has developed for more than a hundred years, from the Japanese colonial period until now.",
+  "早期以雕刻神像為主，供應宗教需求。": "In the early period it focused mainly on carving statues of deities, supplying religious needs.",
+  "1960年代後，隨著經濟起飛，民間對藝術品的需求提高，": "After the 1960s, as the economy took off, public demand for artworks rose,",
+  "木雕逐漸由宗教用品發展成多元的藝術形式，例如花鳥、動物、人物、山水等主題。": "and woodcarving gradually developed from religious goods into diverse art forms, with themes such as flowers and birds, animals, people and landscapes.",
+  "1980年代政府推動地方文化建設，三義正式成為「木雕之鄉」，並且成立木雕博物館，": "In the 1980s the government promoted local cultural development, and Sanyi officially became the \"Hometown of Woodcarving\" and set up a woodcarving museum,",
+  "收藏許多優秀的作品，吸引更多藝術家到三義來。": "which collects many excellent works and has attracted more artists to Sanyi.",
+  "三義木雕特色是選用了材質不容易腐爛，而且帶天然香氣的樟木，適合雕刻。": "A feature of Sanyi woodcarving is the use of camphor wood, which does not rot easily, has a natural fragrance, and is suitable for carving.",
+  "不論是傳統神像還是現代藝術品，三義木雕都展現了精細的雕刻工法，": "Whether traditional statues of deities or modern artworks, Sanyi woodcarvings all show fine carving techniques,",
+  "融合傳統宗教雕刻與現代創意的風格，因此非常受歡迎。": "blending the styles of traditional religious carving and modern creativity, and so they are very popular.",
+  "此外，三義的木雕藝術也結合了地方觀光，透過博物館的展覽，": "In addition, Sanyi's woodcarving art has also been combined with local tourism, through museum exhibitions,",
+  "木雕商品的販賣以及DIY的體驗活動，讓民眾能輕鬆接近這項傳統工藝，": "sales of woodcarving products and DIY experience activities, so that people can easily get close to this traditional craft,",
+  "展現文化與產業的結合。": "showing the combination of culture and industry.",
+  "油紙傘是高雄美濃的特色工藝。": "The oil-paper umbrella is a specialty craft of Meinong in Kaohsiung.",
+  "在清朝時，由福建泉州、漳州的移民把製作油紙傘的技術帶來臺灣。": "In the Qing dynasty, immigrants from Quanzhou and Zhangzhou in Fujian brought the technique of making oil-paper umbrellas to Taiwan.",
+  "早期油紙傘是遮陽、遮雨的生活必需品，": "In the early days, oil-paper umbrellas were a daily necessity for shade from the sun and shelter from the rain,",
+  "也是婚禮、慶典中象徵吉祥與圓滿的重要物品。": "and were also important items symbolizing good luck and completeness at weddings and celebrations.",
+  "由於美濃的氣候適合竹子生長，所以當地客家人用它來製作油紙傘。": "Because Meinong's climate is suitable for growing bamboo, the local Hakka people used it to make oil-paper umbrellas.",
+  "傘骨用竹子，傘面用棉紙，再塗上桐油防水。": "The ribs of the umbrella are bamboo and the canopy is cotton paper, which is then coated with tung oil to make it waterproof.",
+  "傘面上有各種圖案，最吸引人的是牡丹、龍鳳和花鳥。": "There are all kinds of patterns on the canopy, and the most attractive are peonies, dragons and phoenixes, and flowers and birds.",
+  "客家人勤勞、細心，製作出來的油紙傘，不僅堅固實用，也具有文化藝術價值。": "The Hakka people are hardworking and careful, and the oil-paper umbrellas they make are not only sturdy and practical but also have cultural and artistic value.",
+  "但1950年代後，因為出現了塑膠傘，讓油紙傘的需求減少，傳統技藝逐漸失傳。": "But after the 1950s, with the appearance of plastic umbrellas, demand for oil-paper umbrellas fell, and the traditional skills were gradually lost.",
+  "近年來，在政府的推廣之下，美濃油紙傘成為工藝品與傳統文化的象徵，": "In recent years, with government promotion, Meinong oil-paper umbrellas have become a symbol of handicraft and traditional culture,",
+  "重新受到重視。油紙傘歷史很久，早期是一般日常用品，在臺灣由客家族群發揚光大，": "and have regained importance. The oil-paper umbrella has a long history; in the early days it was an ordinary daily item, and in Taiwan the Hakka people have carried it forward,",
+  "因此成為臺灣客家文化的代表之一。": "so it has become one of the representatives of Taiwan's Hakka culture.",
+  "苗栗三義與高雄美濃都是客家庄，如果對客家文化有興趣，": "Sanyi in Miaoli and Meinong in Kaohsiung are both Hakka villages; if you are interested in Hakka culture,",
+  "可以安排一趟客家文化之旅。": "you can plan a Hakka culture trip."
+ },
+ "setting": "An essay about two Hakka-area crafts: Sanyi woodcarving in Miaoli and Meinong oil-paper umbrellas in Kaohsiung.",
+ "blurb": "An essay on Sanyi woodcarving and Meinong oil-paper umbrellas, two traditional crafts of Taiwan's Hakka villages.",
+ "intro_body": [
+  "This reading introduces two traditional crafts: woodcarving in Sanyi, Miaoli, and oil-paper umbrellas in Meinong, Kaohsiung. Both places are Hakka villages.",
+  "Listen for the materials, the history and how each craft has been kept alive."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "以…為主",
+   "en": "mainly …, primarily …",
+   "pattern": "以 + N / V-phrase + 為主",
+   "explanation": [
+    "**以…為主** says that something is mainly or chiefly X: X is the main part, although other things may also be present. What stands between 以 and 為主 is the main content or focus.",
+    "It can modify a noun with 的, as in 以素食為主的餐廳 (\"a mostly vegetarian restaurant\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "三義木雕早期以雕刻神像為主，供應宗教需求。",
+     "english": "Early on, Sanyi woodcarving focused mainly on carving statues of deities, to meet religious needs."
+    },
+    {
+     "hanzi": "鶯歌陶瓷業者早期以製作日常用的碗盤為主，後來開始製作藝術品。",
+     "english": "Early on, Yingge ceramics makers mainly produced everyday bowls and plates, and later began making artworks."
+    },
+    {
+     "hanzi": "許多觀光客到臺灣旅遊，以品嚐道地臺灣美食為主。",
+     "english": "Many tourists who travel to Taiwan do so mainly to taste authentic Taiwanese food."
+    }
+   ]
+  },
+  {
+   "zh": "不論…都…",
+   "en": "regardless of …, all …",
+   "pattern": "不論 + A還是B / question word / A不A，都 + clause",
+   "explanation": [
+    "**不論** works like 無論 (Lesson 1) and 不管: it says the result is the same under any condition. It is followed by two options (A還是B), a question word, or an A不A question, and the main clause normally has **都**.",
+    "It is slightly more written than 不管."
+   ],
+   "examples": [
+    {
+     "hanzi": "不論是傳統神像還是現代藝術品，三義木雕都展現了精細的雕刻工法，融合傳統宗教雕刻與現代創意的風格，因此非常受歡迎。",
+     "english": "Whether traditional statues of deities or modern artworks, Sanyi woodcarvings all show fine carving techniques, blending the styles of traditional religious carving and modern creativity, and are therefore very popular."
+    },
+    {
+     "hanzi": "不論哪一個祭典，都是原住民族對天地鬼神表達尊敬。",
+     "english": "Whichever ceremony it is, it is the Indigenous peoples expressing respect to heaven, earth, spirits and gods."
+    },
+    {
+     "hanzi": "不論烹飪方式複雜不複雜，一般家庭都會自己做幾道年菜。",
+     "english": "Whether or not the cooking method is complicated, ordinary families will make a few New Year dishes themselves."
+    }
+   ]
+  },
+  {
+   "zh": "在…之下",
+   "en": "under …, with the help / support of …",
+   "pattern": "在 + N + 之下，clause",
+   "explanation": [
+    "**在…之下** means \"under (the influence, support or conditions of) …\". The noun between 在 and 之下 is usually a condition, effort, leadership or promotion, as in 在政府的推廣之下. The clause that follows gives the result.",
+    "In speech 在…下 is also common."
+   ],
+   "examples": [
+    {
+     "hanzi": "近年來，在政府的推廣之下，美濃油紙傘成為工藝品與傳統文化的象徵，重新受到重視。",
+     "english": "In recent years, with government promotion, Meinong oil-paper umbrellas have become a symbol of handicraft and traditional culture and have regained importance."
+    },
+    {
+     "hanzi": "在當地居民的支持之下，成立了藝術品展示中心，讓藍染技術可以傳承下去。",
+     "english": "With the support of local residents, an art exhibition center was set up so that the indigo dyeing technique can be handed down."
+    },
+    {
+     "hanzi": "在全球都重視環境保護之下，騎單車是一項相當環保的休閒活動。",
+     "english": "With the whole world valuing environmental protection, cycling is a very eco-friendly leisure activity."
+    }
+   ]
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "Why was Sanyi a good base for woodcarving?",
+   "options": [
+    "It is a big city",
+    "It has a large harbor",
+    "The area is mountainous and rich in forests, especially camphor trees",
+    "It has many bamboo forests"
+   ],
+   "answer": 2,
+   "refs": [
+    "林木豐富"
+   ]
+  },
+  {
+   "q": "What did Sanyi woodcarving mainly make in its early period?",
+   "options": [
+    "Photo frames for tourists",
+    "Statues of deities for religious needs",
+    "Bowls and plates",
+    "Plastic umbrellas"
+   ],
+   "answer": 1,
+   "refs": [
+    "雕刻神像為主"
+   ]
+  },
+  {
+   "q": "Why is camphor wood chosen for carving?",
+   "options": [
+    "It grows only in Meinong",
+    "It does not rot easily and has a natural fragrance",
+    "It is the cheapest wood",
+    "It is very light and soft"
+   ],
+   "answer": 1,
+   "refs": [
+    "不容易腐爛"
+   ]
+  },
+  {
+   "q": "How is a Meinong oil-paper umbrella made?",
+   "options": [
+    "Bamboo ribs and a cotton-paper canopy coated with tung oil to make it waterproof",
+    "Iron ribs and a leather canopy",
+    "Plastic ribs and a cloth canopy",
+    "Camphor wood ribs and a silk canopy"
+   ],
+   "answer": 0,
+   "refs": [
+    "傘骨用竹子"
+   ]
+  },
+  {
+   "q": "Why did demand for oil-paper umbrellas fall after the 1950s?",
+   "options": [
+    "Plastic umbrellas appeared",
+    "Weddings stopped using umbrellas",
+    "Bamboo could no longer be grown",
+    "The Hakka people left Meinong"
+   ],
+   "answer": 0,
+   "refs": [
+    "塑膠傘"
+   ]
+  }
+ ]
+}

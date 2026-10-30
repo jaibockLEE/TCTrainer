@@ -1,0 +1,157 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Hóngshāo Yú Fēicháng Hǎochī"
+ },
+ "setting": "Mingwen, Gloria and Lisa order dinner at a restaurant.",
+ "english": {
+  "d1-2": "Gloria, this restaurant makes its braised fish really well. It's very delicious.",
+  "d1-3": "I like fish best. I love every kind of fish.",
+  "d1-4": "Lisa, would you like tofu or green vegetables?",
+  "d1-5": "I'd like tofu, and I'd like green vegetables too.",
+  "d1-6": "Okay. Let's order one braised fish, one fried tofu, one plate of stir-fried greens and three bowls of rice. What else would you like?",
+  "d1-7": "Let's order a bowl of hot and sour soup! It's both sour and spicy, and really good!",
+  "d1-8": "Great! I'd like hot and sour soup too. And I want a bottle of beer.",
+  "d1-9": "I heard the buns at this restaurant are pretty good.",
+  "d1-10": "In that case, let's also order two red bean buns. How about that?",
+  "d1-11": "Okay. Miss, we'd like to order.",
+  "d1-12": "Excuse me, what would the three of you like to order?",
+  "d1-1": "(Mingwen, Gloria and Lisa are having dinner at a restaurant.)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Míngwén, Gāo Lìyǎ, Lìshā zài cāntīng chī wǎnfàn)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "Question words with 都: every / none",
+    "zh": "都"
+   },
+   "2": {
+    "en": "A 還是 B: or (choice questions)",
+    "zh": "還是"
+   },
+   "3": {
+    "en": "吧: making a suggestion",
+    "zh": "吧"
+   }
+  },
+  "pattern": {
+   "1": "S + question word (+ noun) + 都 + V;  question word + 都 + 不 + V + O",
+   "2": "S + A + 還是 + B ?",
+   "3": "sentence + 吧"
+  },
+  "explanation": {
+   "1": [
+    "A question word (什麼, 誰, 哪裡, 什麼時候 ...) placed before **都** stops asking a question and means \"every / any\": 什麼魚都愛吃 = I love every kind of fish. With 不 it means \"none / not any\": 什麼菜都不會做 = I can't cook any dish.",
+    "If the question word belongs to the object, the whole phrase (question word + noun) moves in front of the verb: 什麼魚都吃, not 都吃什麼魚."
+   ],
+   "2": [
+    "**還是** offers two choices in a question: \"A or B?\" The person answering picks one of them.",
+    "The answer simply names the choice: 你喜歡春天還是夏天？ 我喜歡春天。"
+   ],
+   "3": [
+    "**吧** at the end of a sentence turns it into a suggestion (\"let's ...\", \"how about ...\") and softens the tone of the speaker.",
+    "It often comes after a question has offered the choices: 我們點紅燒魚還是炒青菜？ 我們點炒青菜吧！"
+   ]
+  },
+  "examples_en": {
+   "你喜歡吃魚嗎？": "Do you like to eat fish?",
+   "喜歡，我什麼魚都愛吃。": "Yes, I love every kind of fish.",
+   "你會做什麼菜？": "What dishes can you cook?",
+   "我什麼菜都不會做。": "I can't cook any dish at all.",
+   "今天誰做晚飯？": "Who is cooking dinner today?",
+   "誰都不要做。": "Nobody wants to cook.",
+   "他什麼時候在家？": "When is he at home?",
+   "他什麼時候都在家。": "He is at home any time.",
+   "你喜歡春天還是夏天？": "Do you like spring or summer?",
+   "我喜歡春天。": "I like spring.",
+   "你要買背包還是帽子？": "Do you want to buy a backpack or a hat?",
+   "我要買背包。": "I want to buy a backpack.",
+   "你要吃什麼？白飯還是包子？": "What do you want to eat? Rice or steamed buns?",
+   "我要吃白飯。": "I want rice.",
+   "你做（飯）還是她做（飯）？": "Will you cook, or will she?",
+   "我做。": "I will.",
+   "我們點紅燒魚還是炒青菜？": "Shall we order the braised fish or the stir-fried greens?",
+   "我們點炒青菜吧！": "Let's order the stir-fried greens!",
+   "我們下午去打網球，好不好？": "Let's go play tennis this afternoon, okay?",
+   "我下午沒有時間。我們現在去吧！": "I don't have time this afternoon. Let's go now!",
+   "我們上網買還是去百貨公司買？": "Shall we buy it online or go and buy it at the department store?",
+   "我們上網買吧！": "Let's buy it online!",
+   "我們什麼時候去？": "When shall we go?",
+   "我們明天去吧！": "Let's go tomorrow!"
+  },
+  "fix_pinyin": {
+   " ?": "?"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What does Gloria like to eat best?",
+   "options": [
+    "Tofu",
+    "Fish",
+    "Buns",
+    "Green vegetables"
+   ],
+   "answer": 1,
+   "refs": [
+    "最喜歡吃魚"
+   ]
+  },
+  {
+   "q": "What does Lisa choose between tofu and green vegetables?",
+   "options": [
+    "Only tofu",
+    "Only green vegetables",
+    "Both",
+    "Neither"
+   ],
+   "answer": 2,
+   "refs": [
+    "想吃豆腐，也想吃青菜"
+   ]
+  },
+  {
+   "q": "How does Gloria describe the hot and sour soup?",
+   "options": [
+    "Sweet and light",
+    "Both sour and spicy",
+    "Salty and oily",
+    "Too hot to drink"
+   ],
+   "answer": 1,
+   "refs": [
+    "又酸又辣"
+   ]
+  },
+  {
+   "q": "What does Lisa order to drink?",
+   "options": [
+    "A bottle of beer",
+    "A cup of tea",
+    "A glass of juice",
+    "Soup only"
+   ],
+   "answer": 0,
+   "refs": [
+    "一瓶啤酒"
+   ]
+  },
+  {
+   "q": "What does Lisa suggest ordering for the buns?",
+   "options": [
+    "Two meat buns",
+    "Two red bean buns",
+    "One vegetable bun",
+    "Three steamed buns"
+   ],
+   "answer": 1,
+   "refs": [
+    "兩個豆沙包"
+   ]
+  }
+ ]
+}

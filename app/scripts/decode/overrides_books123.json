@@ -1,0 +1,4 @@
+{
+ "2-3": {"fix_hanzi": {"也點一碗酸辣湯吧": "點一碗酸辣湯吧"}, "note": "Read-aloud page has an extra 也 vs the Text page (checked on page image p49)"},
+ "2-4": {"fix_hanzi": {"您要冰的還是熱的": "您要熱的還是冰的", "您呢？您要喝什麼": "您要喝什麼", "我跟麗莎一樣": "我跟她一樣", "妳要不要一塊": "妳要不要"}, "note": "Read-aloud page swaps 冰/熱 vs the Text page (page image p54)"}
+}

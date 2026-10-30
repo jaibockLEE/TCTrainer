@@ -1,0 +1,161 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Wǒ Qù Ōuzhōu Chūchāi"
+ },
+ "setting": "Wang Mingwen asks Zhang Jiaan about her business trip to Europe.",
+ "english": {
+  "d1-1": "Jiaan, I haven't seen you in a long time. What have you been busy with lately?",
+  "d1-2": "I went to Europe on a business trip, and visited relatives while I was at it.",
+  "d1-3": "Which countries did you go to?",
+  "d1-4": "I went to Germany first. The company sent me to discuss cooperation with a trading company.",
+  "d1-5": "How did the talks go?",
+  "d1-6": "Very smoothly. Our two companies have reached an agreement and have also decided how to cooperate in the future.",
+  "d1-7": "I hope your company keeps getting better and better.",
+  "d1-8": "The boss of our company hopes to invest in Germany in the future and open a branch office.",
+  "d1-9": "Can you speak German?",
+  "d1-10": "No, I can only understand a few phrases. I communicated with them in English.",
+  "d1-11": "After the work was done, where did you go to visit relatives?",
+  "d1-12": "I went to France to see my aunt. I hadn't seen her and my cousin for more than two years.",
+  "d1-13": "Is your aunt's home far from Germany?",
+  "d1-14": "Not far. From Germany it was only a little over two hours by train to my aunt's home.",
+  "d1-15": "I heard that traffic in the big European cities is very convenient, and going out by subway or bus is easy.",
+  "d1-16": "Yes! You can take a train from one country to another.",
+  "d1-17": "I'm interested in European culture. If I get the chance to travel to Europe, I will definitely ask you first.",
+  "d1-18": "No problem. I'll introduce some fun places to you properly."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "V + 到: managing to do it",
+    "zh": "到 (complement)"
+   },
+   "2": {
+    "en": "V + 好: done properly, ready",
+    "zh": "好 (complement)"
+   },
+   "3": {
+    "en": "越來越: more and more",
+    "zh": "越來越 + Vs"
+   },
+   "4": {
+    "en": "才: only, merely",
+    "zh": "才"
+   }
+  },
+  "pattern": {
+   "1": "V + 到 (了);  沒 + V + 到;  V + 得 / 不 + 到",
+   "2": "V + 好 (了);  沒 + V + 好;  V + 得 / 不 + 好",
+   "3": "越來越 + Vs (+ 了)",
+   "4": "S + 才 + V + small amount / short time"
+  },
+  "explanation": {
+   "1": [
+    "**到** after a verb says that the aim of the action was reached: 看到 \"managed to see\", 買到 \"managed to buy\", 聽到 \"heard\". Add **了** to affirm it (買到了).",
+    "For the negative, put **沒** before the verb (沒買到). **V + 得到 / V + 不到** says whether it is possible to achieve the aim."
+   ],
+   "2": [
+    "**好** after a verb says that the action has been carried out properly, or that the preparations for it are finished: 找好了, 想好了, 準備好了.",
+    "**沒 + V + 好** means it is not yet done properly or ready. **V + 得好 / V + 不好** says whether it can be done well.",
+    "Compare 完 (Lesson 6): 做完 means you have the ability, time or workload to finish something, while 做好 means it is finished to a satisfactory standard."
+   ],
+   "3": [
+    "**越來越** + a stative verb means \"more and more ...\": the quality keeps increasing over time. The sentence often ends with **了**.",
+    "Typical adjectives are 好, 快, 多, 少, 冷, 熱, 淡, 便宜 and 好吃."
+   ],
+   "4": [
+    "Here the adverb **才** says that an amount is small, or a time is short, compared with what you would expect: \"only\", \"merely\".",
+    "It goes before the verb phrase or the number: 才學了三個月, 才十塊錢."
+   ]
+  },
+  "examples_en": {
+   "晚上在海邊可以看到天上有很多星星。": "At the seaside at night you can see lots of stars in the sky.",
+   "老闆希望公司越來越好，我想我們做得到。": "The boss hopes the company will get better and better; I think we can do it.",
+   "妳今天去逛街，買到了什麼東西？": "You went shopping today. What did you end up buying?",
+   "我逛了很久，可是什麼都沒買到。": "I browsed for a long time but didn't buy anything.",
+   "好像有人在外面說話，妳聽到了嗎？": "It sounds like someone is talking outside. Did you hear it?",
+   "我沒聽到。": "No, I didn't hear it.",
+   "去歐洲旅行的資料我都找好了。": "I've found all the information for the trip to Europe.",
+   "我表妹畢業以後的計畫都想好了。": "My cousin has thought through all her plans for after graduation.",
+   "妳要去度假的東西都準備好了嗎？": "Have you got everything ready for your vacation?",
+   "我最近很忙，還沒準備好。": "I've been busy lately and haven't got everything ready yet.",
+   "妳的計畫，一個星期做得好做不好？": "Can you get your plan done well within a week?",
+   "沒問題，我做得好。": "No problem, I can do it well.",
+   "東西越來越貴了。": "Things are getting more and more expensive.",
+   "喜歡吃沙拉的人越來越多了。": "More and more people like to eat salad.",
+   "何希跑步跑得越來越快了。": "Hexi is running faster and faster.",
+   "這杯茶的味道越來越淡了。": "The taste of this cup of tea is getting weaker and weaker.",
+   "王小姐才學了三個月德文。": "Miss Wang has studied German for only three months.",
+   "這些甜點才十塊錢，真便宜！": "These desserts are only ten dollars; really cheap!",
+   "亞洲我才去過一次。": "I've been to Asia only once.",
+   "公司派麗莎去歐洲出差，她才去了兩天就回來了。": "The company sent Lisa to Europe on a business trip, and she was back after only two days."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Why did Zhang Jiaan go to Germany first?",
+   "options": [
+    "To visit relatives",
+    "To study German",
+    "To buy a house",
+    "The company sent her to discuss cooperation with a trading company"
+   ],
+   "answer": 3,
+   "refs": [
+    "公司派我去跟一家貿易公司談合作"
+   ]
+  },
+  {
+   "q": "What language did she use to communicate with the Germans?",
+   "options": [
+    "English",
+    "German",
+    "Chinese",
+    "French"
+   ],
+   "answer": 0,
+   "refs": [
+    "用英文跟他們溝通"
+   ]
+  },
+  {
+   "q": "Whom did she visit in France?",
+   "options": [
+    "Her parents",
+    "Her aunt and her cousin",
+    "Her old classmates",
+    "Her boss"
+   ],
+   "answer": 1,
+   "refs": [
+    "我去法國找我阿姨"
+   ]
+  },
+  {
+   "q": "How long was the train ride from Germany to her aunt's home?",
+   "options": [
+    "Over six hours",
+    "About half an hour",
+    "A little over two hours",
+    "A whole day"
+   ],
+   "answer": 2,
+   "refs": [
+    "才兩個多小時"
+   ]
+  },
+  {
+   "q": "Why does Wang Mingwen say he will ask Zhang Jiaan for advice?",
+   "options": [
+    "He is interested in European culture and may travel there",
+    "He wants to buy her car",
+    "He needs a job in Germany",
+    "He plans to learn German"
+   ],
+   "answer": 0,
+   "refs": [
+    "對歐洲的文化有興趣"
+   ]
+  }
+ ]
+}

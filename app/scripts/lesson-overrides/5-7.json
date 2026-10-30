@@ -1,0 +1,187 @@
+{
+ "title": {
+  "zh": "臺灣味",
+  "pinyin": "Táiwān Wèi",
+  "en": "Taiwanese Flavor"
+ },
+ "fix_pinyin": {
+  "jiāoliú rónghé": "jiāoliú yǔ rónghé"
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "品嚐美食，不僅是來臺旅客的重要活動之一，也是臺灣人日常生活的一部分。": "Savoring good food is not only one of the important activities for visitors to Taiwan, it is also part of Taiwanese people's daily life.",
+  "臺灣美食受歡迎的原因主要是食物多樣、滋味豐富，而且常常創新，": "Taiwanese food is popular mainly because the dishes are varied and rich in flavor, and they are often innovative,",
+  "帶給人們許多驚喜與歡樂。": "bringing people many surprises and much joy.",
+  "「臺灣美食」的形成，來自深厚多樣的飲食文化傳統。": "The formation of \"Taiwanese food\" comes from a deep and diverse tradition of food culture.",
+  "除了原本居住在臺灣的原住民族，從16世紀開始，": "Besides the Indigenous peoples who originally lived in Taiwan, since the 16th century",
+  "就一直有從臺灣以外的地方來的大量移民。": "there has been a continuous stream of large numbers of immigrants from places outside Taiwan.",
+  "他們在不同時期，因為不同原因來到臺灣，同時帶來了各地的飲食習慣。": "They came to Taiwan in different periods and for different reasons, and at the same time brought the eating habits of their home regions.",
+  "此外，早期的荷蘭人、日本人，還有後來因全球化而接觸到的許多國家，": "In addition, the early Dutch and Japanese, and the many countries that Taiwan came into contact with later through globalization,",
+  "也都對臺灣飲食的食材應用、味道變化與烹飪技術等方面，產生了重要的影響。": "have also all had an important influence on the use of ingredients, changes in flavor, and cooking techniques in Taiwanese food.",
+  "各地文化的交流與融合，給臺灣飲食建立了一個寬廣的基礎，": "The exchange and blending of cultures from many places gave Taiwanese food a broad foundation,",
+  "慢慢地形成了既傳統又創新的「臺灣味」。": "and slowly formed the \"Taiwanese flavor\" (臺灣味), which is both traditional and innovative.",
+  "比方說「珍珠奶茶」，就是融合了古今中外的食材與技術，產生的創新飲料。": "For example, \"bubble tea\" is an innovative drink that blends ingredients and techniques from past and present, China and abroad.",
+  "道地的「臺灣味」，可以透過不同的方式去品嚐，": "The authentic \"Taiwanese flavor\" can be tasted in different ways,",
+  "包括夜市小吃、餐廳的家常菜與精緻料理。": "including night market snacks, and home-style dishes and refined cuisine in restaurants.",
+  "其中，夜市是最有特色，也是最容易感受到「臺灣味」的地方。": "Among these, the night market is the place with the most character, and where it is easiest to experience the \"Taiwanese flavor\".",
+  "差不多每一個城市都有夜市，規模雖然不一樣，但是都能品嚐到當地的特色美食，": "Almost every city has a night market, and although their sizes differ, in all of them you can taste the local specialty foods",
+  "感受不同的地方文化。很多夜市，除了食物，也常有玩樂與購物的攤子，非常熱鬧有趣。": "and experience different local cultures. Many night markets, besides food, also often have stalls for games and shopping, and are very lively and fun.",
+  "臺灣人喜歡逛夜市，因為夜市不只是夜市，而且是在辛苦工作之後，": "Taiwanese people like to go to night markets, because a night market is not just a night market, but also a place where, after hard work,",
+  "可以輕鬆自在地與家人朋友吃喝玩樂，花點小錢，得到一點快樂時光的地方。": "you can relax and eat, drink and have fun with family and friends, spend a little money, and get a bit of happy time.",
+  "「幸福感」就常常在逛夜市時，一點一滴地進入臺灣人與外國旅客的心中。": "A sense of \"happiness\" often enters the hearts of Taiwanese people and foreign visitors bit by bit as they stroll through a night market.",
+  "「臺灣味」代表的不僅是飲食，也是文化。": "What the \"Taiwanese flavor\" stands for is not only food but also culture.",
+  "更有趣的是，它的內容不是固定不變的，而是不斷創新、不斷形成的，總是讓人期待。": "More interestingly, its content is not fixed and unchanging, but is constantly being created and formed, and always gives people something to look forward to.",
+  "透過美食獨特的魅力，「臺灣味」與世界各地的人們緊密連結，大家不僅品嚐了美食，": "Through the unique charm of food, the \"Taiwanese flavor\" is closely connected with people all over the world, and everyone not only tastes the food,",
+  "也擁有了共同的記憶與情感。": "but also shares common memories and feelings."
+ },
+ "setting": "An essay about what gives Taiwanese food its \"Taiwanese flavor\" (臺灣味): history, cultural exchange and the night market.",
+ "blurb": "An essay on the \"Taiwanese flavor\": how immigration and exchange shaped Taiwan's food, and why night markets matter.",
+ "intro_body": [
+  "This reading explains how Taiwan's food culture was formed by Indigenous peoples, immigrants and contact with other countries, and why the night market is the best place to taste the \"Taiwanese flavor\" (臺灣味).",
+  "Listen for the reasons Taiwanese food is so popular."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "因…而…",
+   "en": "because of … (and so) …",
+   "pattern": "因 + cause + 而 + result",
+   "explanation": [
+    "**因…而…** links a cause to a result in written style. The cause goes between 因 and 而 (usually a noun or a short phrase such as 因全球化 or 因科技發展), and the result follows 而.",
+    "Compare 因為…所以…, which links two full clauses; 因…而… packs the cause into a short phrase."
+   ],
+   "examples": [
+    {
+     "hanzi": "近年來因全球化而接觸到的許多國家，也都對臺灣飲食的食材應用、味道變化與烹飪技術等方面，產生了重要的影響。",
+     "english": "Many countries that Taiwan has come into contact with in recent years through globalization have also had an important influence on the use of ingredients, changes in flavor and cooking techniques in Taiwanese food."
+    },
+    {
+     "hanzi": "我們因科技發展而有了更便利的生活。",
+     "english": "Thanks to the development of technology, we have a more convenient life."
+    },
+    {
+     "hanzi": "許多外國旅客因參加媽祖遶境活動而體驗到臺灣的宗教文化。",
+     "english": "Many foreign travelers got to experience Taiwan's religious culture because they took part in the Mazu procession."
+    }
+   ]
+  },
+  {
+   "zh": "既…又…",
+   "en": "both … and …",
+   "pattern": "既 + A，又 + B",
+   "explanation": [
+    "**既…又…** joins two qualities or actions that are both true of the same subject: \"both … and …\". A and B have the same kind of structure (two adjectives, or two verb phrases).",
+    "The two parts usually add up to one overall impression, for example 既好吃又便宜."
+   ],
+   "examples": [
+    {
+     "hanzi": "各地文化的交流與融合，給臺灣飲食建立了一個寬廣的基礎，慢慢地形成了既傳統又創新的「臺灣味」。",
+     "english": "The exchange and blending of cultures from many places gave Taiwanese food a broad foundation, slowly forming a \"Taiwanese flavor\" that is both traditional and innovative."
+    },
+    {
+     "hanzi": "臺灣夜市的各種小吃，既好吃又便宜。",
+     "english": "The various snacks at Taiwan's night markets are both delicious and cheap."
+    },
+    {
+     "hanzi": "在臺灣坐火車旅行，既可以欣賞窗外美景，又能感受到小鎮的氣氛。",
+     "english": "Traveling by train in Taiwan, you can both enjoy the scenery outside the window and feel the atmosphere of the small towns."
+    }
+   ]
+  },
+  {
+   "zh": "…不只是…，而且是…",
+   "en": "not just …, but also …",
+   "pattern": "A不只是A，而且是 + B",
+   "explanation": [
+    "This pattern repeats a noun and then says what else it is: **A不只是A，而且是B** means \"A is not just A, it is also B\". The second part gives the deeper or fuller meaning.",
+    "It is a good way to say that something has a larger role than its name suggests."
+   ],
+   "examples": [
+    {
+     "hanzi": "因為夜市不只是夜市，而且是在辛苦工作之後，可以輕鬆自在地與家人朋友吃喝玩樂，花點小錢，得到一點快樂時光的地方。",
+     "english": "Because a night market is not just a night market; it is also a place where, after hard work, you can relax and eat, drink and have fun with family and friends, spend a little money, and get a bit of happy time."
+    },
+    {
+     "hanzi": "旅行不只是旅行，而且是感受生活與體驗文化的活動。",
+     "english": "Travel is not just travel; it is also an activity of feeling life and experiencing culture."
+    },
+    {
+     "hanzi": "辦公室不只是辦公室，而且是一個了解人個性的地方。",
+     "english": "An office is not just an office; it is also a place to learn about people's personalities."
+    }
+   ]
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "Why is Taiwanese food popular, according to the text?",
+   "options": [
+    "It is varied, rich in flavor and often innovative",
+    "It uses only Indigenous recipes",
+    "It is served only at night",
+    "It is always very cheap"
+   ],
+   "answer": 0,
+   "refs": [
+    "食物多樣"
+   ]
+  },
+  {
+   "q": "Where does \"Taiwanese food\" come from, according to the text?",
+   "options": [
+    "One single immigrant group",
+    "Recipes written in the 20th century",
+    "A deep, diverse tradition of food culture shaped by many peoples and exchanges",
+    "Foreign restaurants only"
+   ],
+   "answer": 2,
+   "refs": [
+    "來自深厚多樣的飲食文化傳統"
+   ]
+  },
+  {
+   "q": "Which innovative drink is given as an example?",
+   "options": [
+    "Sugarcane juice",
+    "Bubble tea (珍珠奶茶)",
+    "Hot soy milk",
+    "Plain green tea"
+   ],
+   "answer": 1,
+   "refs": [
+    "珍珠奶茶"
+   ]
+  },
+  {
+   "q": "Where is it easiest to experience the \"Taiwanese flavor\"?",
+   "options": [
+    "At a convenience store",
+    "At a night market",
+    "At a school",
+    "At a train station"
+   ],
+   "answer": 1,
+   "refs": [
+    "夜市是最有特色"
+   ]
+  },
+  {
+   "q": "Why do Taiwanese people like to go to night markets?",
+   "options": [
+    "Night markets are the only place to buy groceries",
+    "They can relax after hard work and enjoy food and fun with family and friends for a little money",
+    "Night markets close very early",
+    "They must go there for work"
+   ],
+   "answer": 1,
+   "refs": [
+    "辛苦工作之後"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   29.6,
+   244.6
+  ]
+ }
+}

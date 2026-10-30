@@ -1,0 +1,186 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Wǒmen Xià Ge Yuè Bānjiā"
+ },
+ "setting": "Gloria tells her coworker Kevin about her move to a new neighborhood next month.",
+ "english": {
+  "d1-2": "I heard you're moving next month?",
+  "d1-3": "Yes. I live in the South District now, and it's too far from the company.",
+  "d1-4": "Where are you moving to?",
+  "d1-5": "I'm moving from the South District to the East District, near City Park. It's closer to the company there.",
+  "d1-6": "How long does it take you to drive from there to the company?",
+  "d1-7": "It only takes fifteen minutes by car.",
+  "d1-8": "Not bad. That's very close to the company.",
+  "d1-9": "There are two supermarkets nearby, so buying groceries is very convenient.",
+  "d1-10": "Does your husband like it there too?",
+  "d1-11": "Very much. The neighborhood has a very big swimming pool. My husband loves swimming, so after we move there he can go swimming every day.",
+  "d1-12": "The East District is nice. The place where I live now is also far from the company, and I'd like to move to the East District too.",
+  "d1-13": "After I move, you're welcome to come to my place.",
+  "d1-1": "(Gloria is chatting with her coworker Kevin.)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Gāo Lìyǎ gēn tóngshì Kǎiwén liáotiān)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "離: distance from",
+    "zh": "離"
+   },
+   "2": {
+    "en": "從 ... 到 ...: from ... to ...",
+    "zh": "從⋯⋯到⋯⋯"
+   },
+   "3": {
+    "en": "How long: time-duration"
+   },
+   "4": {
+    "en": "Verbs and clauses that modify a noun with 的",
+    "zh": "的"
+   }
+  },
+  "pattern": {
+   "1": "place A + 離 + place B + (adverb) + 遠 / 近",
+   "2": "從 + place A + 到 + place B，(travel time)",
+   "3": "S + V + O，V + length of time",
+   "4": "V + 的 + N;  VP + 的 + N;  clause + 的 + N"
+  },
+  "explanation": {
+   "1": [
+    "**離** (\"away from\") gives the distance between two places. The sentence is about A: A is far from (遠) or close to (近) B.",
+    "Ask with 遠不遠 or with 嗎: 你家離學校遠不遠？"
+   ],
+   "2": [
+    "**從 ... 到 ...** marks the two ends of a trip: from A to B. In this lesson it is used with travel time: 從這裡到學校，開車要一個鐘頭 (It takes an hour to drive from here to school).",
+    "Ask how long with 要 + verb + 多久; answer with a length of time: 開車要開十五分鐘."
+   ],
+   "3": [
+    "A length of time (一個鐘頭 one hour, 兩年 two years, 十分鐘 ten minutes) goes after the verb and says how long the action lasts.",
+    "When the verb has an object, the verb is repeated: 我每天看電視，看一個鐘頭 (I watch TV for an hour every day). Ask with 多久 or with 幾 + measure word: 你要跑多久？ 寫幾個鐘頭？"
+   ],
+   "4": [
+    "Verbs, verb phrases and whole clauses can describe a noun if 的 comes between them and the noun: 住的地方 (the place where one lives), 認識王先生的人 (the people who know Mr. Wang), 他現在住的地方 (the place where he lives now).",
+    "In English this is a relative clause (\"the apple she gave me\"). In Mandarin the describing part always comes before the noun."
+   ]
+  },
+  "examples_en": {
+   "你家離學校遠不遠？": "Is your home far from the school?",
+   "我家離學校不太遠。": "My home is not very far from the school.",
+   "你家離公園遠不遠？": "Is your home far from the park?",
+   "我家離公園很近。": "My home is very close to the park.",
+   "學校離超級市場很近。": "The school is very close to the supermarket.",
+   "小美家離你家遠嗎？": "Is Xiaomei's home far from yours?",
+   "小美家離我家不遠。": "Xiaomei's home is not far from mine.",
+   "從你家到公司，開車要開多久？": "How long does it take to drive from your home to the company?",
+   "開車要開十五分鐘。": "It takes fifteen minutes to drive.",
+   "從你家到超級市場，走路要走多久？": "How long does it take to walk from your home to the supermarket?",
+   "走路只要十分鐘。": "It only takes ten minutes to walk.",
+   "從這裡到小美家，開車要開多久？": "How long does it take to drive from here to Xiaomei's home?",
+   "五分鐘。": "Five minutes.",
+   "從這裡到迪士尼樂園，開車要開多久？": "How long does it take to drive from here to Disneyland?",
+   "四十分鐘。": "Forty minutes.",
+   "妳跑步，要跑多久？": "How long are you going to run?",
+   "我要跑一個鐘頭。": "I'm going to run for an hour.",
+   "妳想在臺灣住幾年？": "How many years do you want to live in Taiwan?",
+   "我想在臺灣住兩年。": "I want to live in Taiwan for two years.",
+   "高小姐游泳，要游多久？": "How long is Ms. Gao going to swim?",
+   "她要游兩個鐘頭。": "She is going to swim for two hours.",
+   "高莉亞每天寫字，寫幾個鐘頭？": "How many hours a day does Gloria practice writing characters?",
+   "她每天寫字，寫一個鐘頭。": "She practices writing characters for an hour every day."
+  },
+  "add_examples": {
+   "4": [
+    {
+     "hanzi": "她給我的蘋果很好吃。",
+     "pinyin": "Tā gěi wǒ de píngguǒ hěn hǎochī.",
+     "english": "The apple she gave me is delicious."
+    },
+    {
+     "hanzi": "王先生開的車是日本車。",
+     "pinyin": "Wáng xiānshēng kāi de chē shì Rìběn chē.",
+     "english": "The car Mr. Wang drives is a Japanese car."
+    },
+    {
+     "hanzi": "穿白裙子的小姐是我妹妹。",
+     "pinyin": "Chuān bái qúnzi de xiǎojiě shì wǒ mèimei.",
+     "english": "The young woman in the white skirt is my younger sister."
+    },
+    {
+     "hanzi": "我很喜歡吃王太太做的紅燒魚。",
+     "pinyin": "Wǒ hěn xǐhuān chī Wáng tàitai zuò de hóngshāo yú.",
+     "english": "I really like the braised fish that Mrs. Wang makes."
+    }
+   ]
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Why is Gloria moving?",
+   "options": [
+    "Her house is too small",
+    "Her current home is too far from the company",
+    "She changed jobs",
+    "Her husband wants a bigger garden"
+   ],
+   "answer": 1,
+   "refs": [
+    "離公司太遠了"
+   ]
+  },
+  {
+   "q": "How long will Gloria's drive to work be from the new home?",
+   "options": [
+    "Five minutes",
+    "Fifteen minutes",
+    "Thirty minutes",
+    "An hour"
+   ],
+   "answer": 1,
+   "refs": [
+    "只要十五分鐘"
+   ]
+  },
+  {
+   "q": "What is near Gloria's new home?",
+   "options": [
+    "Two supermarkets",
+    "A university",
+    "A night market",
+    "A train station"
+   ],
+   "answer": 0,
+   "refs": [
+    "兩家超級市場"
+   ]
+  },
+  {
+   "q": "Why does Gloria's husband like the new neighborhood?",
+   "options": [
+    "It is quiet",
+    "It has a big swimming pool and he loves swimming",
+    "It is near his office",
+    "It has a big park"
+   ],
+   "answer": 1,
+   "refs": [
+    "愛游泳"
+   ]
+  },
+  {
+   "q": "What does Kevin say about the place he lives in now?",
+   "options": [
+    "He loves it",
+    "It is far from the company and he wants to move to the East District",
+    "He is moving abroad",
+    "He is moving to the South District"
+   ],
+   "answer": 1,
+   "refs": [
+    "我也想搬到東區"
+   ]
+  }
+ ]
+}

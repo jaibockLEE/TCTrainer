@@ -1,0 +1,167 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Wǒ de Huáyǔ Jìnbù le"
+ },
+ "setting": "At the end of the semester, Teacher Lin returns the exams and the students talk about their progress.",
+ "split": {
+  "d1-4": [
+   "At the start of this semester I remember often writing wrong characters.",
+   "This time I wrote only two characters wrong, and my listening and writing have both improved. I am so happy!"
+  ],
+  "d1-6": [
+   "I've been traveling on business a lot recently and didn't have much time for homework, so I didn't do very well on the exam.",
+   "But I know more characters than before, and my tones are more accurate than before."
+  ]
+ },
+ "english": {
+  "d1-1": "Everyone, this semester is almost over. I'm returning your last exam papers. Please look at them carefully.",
+  "d1-2": "Wow! I'm so nervous. I don't know how I did.",
+  "d1-3": "You're the hardest-working student. Don't worry.",
+  "d1-4": "At the start of this semester I remember often writing wrong characters. This time I wrote only two characters wrong, and my listening and writing have both improved. I am so happy!",
+  "d1-5": "I think Chinese characters are too hard to write, and speaking is easier. Now I speak more fluently than before and can say longer sentences.",
+  "d1-6": "I've been traveling on business a lot recently and didn't have much time for homework, so I didn't do very well on the exam. But I know more characters than before, and my tones are more accurate than before.",
+  "d1-7": "You all work hard in class and your exam results are good. As long as you keep studying, your Mandarin will certainly get better and better.",
+  "d1-8": "I really like learning Mandarin. It is not only interesting but also very useful. I will study hard.",
+  "d1-9": "I agree with Du Xiang. My supervisor told me that because I can speak Mandarin, the company may send me to work in Taiwan.",
+  "d1-10": "If you go to Taiwan, you can work and study Mandarin at the same time, and your Mandarin will certainly improve very fast.",
+  "d1-11": "That's right. Taiwan is a very good place to learn Mandarin, with very good teachers and schools.",
+  "d1-12": "I've heard that Taiwan not only has many fun places but also many special snacks, and Taiwanese people are very friendly to foreigners.",
+  "d1-13": "That sounds really good. I hope I get a chance to go and see Taiwan."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "The 把 construction (2)",
+    "zh": "把 + O + V給 / V到 / V在"
+   },
+   "2": {
+    "en": "不知道……: \"I wonder if / how ...\"",
+    "zh": "不知道……"
+   },
+   "3": {
+    "en": "更: even more",
+    "zh": "更"
+   },
+   "4": {
+    "en": "不但……，而且……: not only ... but also ...",
+    "zh": "不但……，而且……"
+   }
+  },
+  "pattern": {
+   "1": "S + 把 + O + V給 / V到 / V在 + person / place",
+   "2": "(S) + 不知道 + A-not-A / question word ...",
+   "3": "S + 更 + Vs / V phrase",
+   "4": "(S) 不但 A，而且 B"
+  },
+  "explanation": {
+   "1": [
+    "This lesson combines **把** with the patterns **V給** (give to), **V到** (move to) and **V在** (put at). Without 把 such a sentence just states a fact.",
+    "With **把** it stresses that the subject has done something to the object, often moved it somewhere: 把書還給麗莎 \"return the book to Lisa\", 把錢存在銀行 \"put money in the bank\"."
+   ],
+   "2": [
+    "**不知道……** introduces an indirect question, often one that does not expect an answer: \"I don't know whether ...\" or, more naturally, \"I wonder if / how ...\".",
+    "When it begins a sentence, the subject 我 is usually left out.",
+    "The rest of the sentence must be an A-not-A question (會不會, 喜歡不喜歡) or contain a question word (怎麼樣, 怎麼, 什麼)."
+   ],
+   "3": [
+    "The adverb **更** means \"even more\": it compares a degree with one that has already been mentioned or is understood. It comes before an adjective or a verb phrase: 更用功, 更喜歡打棒球, 更不喜歡割草."
+   ],
+   "4": [
+    "**不但……，而且……** means \"not only ... but also ...\": the second clause adds something stronger or greater than the first.",
+    "If both clauses have the same subject, it comes before 不但; if the subjects differ, the first subject comes after 不但."
+   ]
+  },
+  "examples_en": {
+   "我應該把這份合約拿給主管看看。": "I should give this contract to my supervisor to look over.",
+   "王老闆還沒把公司搬到南部，他打算明年再搬。": "Boss Wang hasn't yet moved the company to the south; he plans to move it next year.",
+   "很多人喜歡把錢存在銀行裡面。": "Many people like to keep their money in a bank.",
+   "你把書還給麗莎了嗎？": "Have you returned the book to Lisa?",
+   "不知道老師明天會不會考試。": "I wonder whether the teacher will give a test tomorrow.",
+   "我想不會，因為我們還沒學完這一課。": "I don't think so, because we haven't finished this lesson yet.",
+   "我要去出差，不知道歐洲的天氣怎麼樣。": "I'm going on a business trip; I wonder what the weather is like in Europe.",
+   "聽說最近越來越冷。": "I heard it's been getting colder and colder lately.",
+   "何希買了一條裙子送給高莉亞，不知道她喜歡不喜歡。": "Hexi bought a skirt as a gift for Gloria, but doesn't know whether she will like it.",
+   "那塊蛋糕看起來很好吃，但是不知道味道怎麼樣。": "That piece of cake looks delicious, but I don't know how it tastes.",
+   "我姐姐不喜歡打掃房子，更不喜歡割草。": "My older sister does not like cleaning the house, and likes mowing the lawn even less.",
+   "考試的時候，你別緊張，要不然壓力更大了。": "When you take an exam, don't get nervous, or the pressure will be even greater.",
+   "高莉亞學到這本書以後，她更用功了。": "After Gloria studied up to this book, she became even more diligent.",
+   "雖然Frank覺得玩電腦遊戲有趣，但是更喜歡打棒球。": "Although Frank finds playing computer games fun, he likes playing baseball even more.",
+   "這個週末，他們不但要整理客廳，而且要打掃院子。": "This weekend they will not only tidy the living room but also clean the yard.",
+   "去臺灣學華語，不但能了解臺灣文化，而且能認識臺灣朋友。": "Going to Taiwan to study Mandarin lets you not only understand Taiwanese culture but also get to know Taiwanese friends.",
+   "那個城市的交通很好，不但地鐵方便，而且公車也方便。": "That city's transportation is very good: not only is the subway convenient, but the buses are convenient too.",
+   "張先生寫錯了合約，不但被主管罵了，而且也被老闆罵了。": "Mr. Zhang wrote the contract wrong. He was scolded not only by his supervisor but also by the boss."
+  },
+  "fix_pinyin": {
+   "gēng dà": "gèng dà",
+   "mà le, yě bèi": "mà le, érqiě yě bèi"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What does Teacher Lin do at the start of the lesson?",
+   "options": [
+    "She gives a new test",
+    "She returns the last exam papers",
+    "She announces the holidays",
+    "She assigns homework"
+   ],
+   "answer": 1,
+   "refs": [
+    "考卷還給大家"
+   ]
+  },
+  {
+   "q": "How has Gloria improved?",
+   "options": [
+    "She now wrote only two characters wrong, and her listening and writing improved",
+    "She now speaks without mistakes",
+    "She finished the book early",
+    "She learned a new language"
+   ],
+   "answer": 0,
+   "refs": [
+    "只寫錯了兩個字"
+   ]
+  },
+  {
+   "q": "Why did Zhang Jiaan not do well on the exam?",
+   "options": [
+    "She was ill",
+    "She did not like the class",
+    "She traveled on business and had little time for homework",
+    "She missed the exam"
+   ],
+   "answer": 2,
+   "refs": [
+    "沒有太多的時間寫作業"
+   ]
+  },
+  {
+   "q": "Why might the company send Gloria to Taiwan?",
+   "options": [
+    "Because she can speak Mandarin",
+    "Because she asked for a vacation",
+    "Because she knows the CEO",
+    "Because she has family there"
+   ],
+   "answer": 0,
+   "refs": [
+    "公司可能把我派到臺灣去工作"
+   ]
+  },
+  {
+   "q": "What does Du Xiang say about Taiwan?",
+   "options": [
+    "It is too expensive",
+    "It is hard to find teachers",
+    "It has fun places and special snacks, and people are friendly to foreigners",
+    "It is very cold"
+   ],
+   "answer": 2,
+   "refs": [
+    "特別的小吃"
+   ]
+  }
+ ]
+}

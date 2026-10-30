@@ -1,0 +1,186 @@
+{
+ "title": {
+  "zh": "住宅的類型",
+  "pinyin": "Zhùzhái de Lèixíng",
+  "en": "Types of Housing"
+ },
+ "drop_hanzi": [
+  "比較一下四種房屋類型："
+ ],
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "來臺灣的國際朋友，無論是學習還是工作，租房子都是很重要的事。": "For international friends who come to Taiwan, whether to study or to work, renting a place to live is a very important matter.",
+  "臺灣的房屋類型主要有公寓、華廈、大樓和透天厝，這些房子各有特色，": "The main types of housing in Taiwan are 公寓 (low-rise apartments), 華廈 (mid-rise buildings), 大樓 (high-rise buildings) and 透天厝 (townhouses). Each of these has its own features,",
+  "適合不同需求的人。": "and they suit people with different needs.",
+  "這篇文章說明了這四種房屋類型的特色，讓大家認識一下臺灣的居住環境。": "This article explains the features of these four types of housing, so that everyone can get to know Taiwan's living environment a little better.",
+  "公寓": "Low-rise apartments (公寓)",
+  "公寓有四層或是五層，每層有兩戶。": "A 公寓 has four or five floors, with two households on each floor.",
+  "由於屋齡老，設備比較舊，也沒有電梯，所以公寓的租金比較便宜，適合預算不高的人。": "Because the buildings are old, the facilities are rather dated, and there is no elevator, the rent for a 公寓 is relatively cheap, which suits people on a limited budget.",
+  "此外，公寓一般都在生活機能良好的地區，附近很容易找到餐廳、便利商店和超市。": "In addition, 公寓 are generally in areas with good amenities, where restaurants, convenience stores and supermarkets are easy to find nearby.",
+  "交通也方便，通常公車站、捷運站都有。": "Transportation is convenient too, as there are usually bus stops and MRT stations.",
+  "不過，公寓的住戶一般要自己處理垃圾，而且公寓停車位少，甚至完全沒有。": "However, residents of a 公寓 usually have to deal with their own garbage, and parking spaces are few, or there are none at all.",
+  "華廈": "Mid-rise buildings (華廈)",
+  "華廈的高度大約是六層到十二層，一定有電梯。": "A 華廈 is roughly six to twelve floors high and always has an elevator.",
+  "華廈比公寓新，設備比較現代，一般有停車位。": "A 華廈 is newer than a 公寓, its facilities are more modern, and it generally has parking spaces.",
+  "有的有垃圾集中處理區，有的沒有。": "Some have a centralized garbage disposal area, and some do not.",
+  "租金比公寓高，可是比大樓便宜，適合需要電梯，但是不想付太多房租的人。": "The rent is higher than for a 公寓 but cheaper than for a 大樓, so it suits people who need an elevator but don't want to pay too much rent.",
+  "大樓": "High-rise buildings (大樓)",
+  "大樓通常超過十層，有電梯、管理員、垃圾處理系統，有些還有健身房、游泳池，": "A 大樓 usually has more than ten floors, with an elevator, a building manager and a garbage disposal system, and some also have a gym and a swimming pool,",
+  "甚至連KTV都有。安全管理相當良好，有24小時警衛，住戶需要用門禁卡才能進大樓，": "and some even have a KTV room. Security management is quite good, with 24-hour guards, and residents need an access card to enter the building,",
+  "甚至到自己住的樓層也得用。": "and even to reach the floor where they live.",
+  "但是大樓的管理費高，如果房東不付管理費，住戶就要自己付了。": "But the management fee for a 大樓 is high; if the landlord does not pay it, the residents have to pay it themselves.",
+  "重視安全和設備充足，而且預算比較高的人，可以考慮住在大樓裡。": "People who value safety and ample facilities, and whose budget is relatively high, can consider living in a 大樓.",
+  "透天厝": "Townhouses (透天厝)",
+  "透天厝是獨棟建築，通常是兩層到四層，有獨立的大門、自己的院子和車庫，": "A 透天厝 is a detached building, usually two to four floors, with its own front gate, its own yard and a garage,",
+  "適合一般家庭居住。透天厝的空間大，環境安靜，生活比較自由。": "suitable for an ordinary family to live in. A 透天厝 has a lot of space, a quiet environment, and a fairly free way of life.",
+  "不過，很多透天厝都在郊區，大眾交通工具少，一般來說，大部分的住戶都自己開車。": "However, many 透天厝 are in the suburbs where there is little public transportation, so generally speaking most residents drive themselves.",
+  "此外，垃圾也需要住戶自己處理。": "In addition, residents also have to handle their own garbage.",
+  "希望這篇文章能幫助大家更了解臺灣的居住環境，租房子的時候，": "I hope this article helps everyone understand Taiwan's living environment better, so that when you rent a place,",
+  "每個人可以根據自己的需求選擇最適合自己的房屋。": "each person can choose the home that best suits them according to their own needs."
+ },
+ "setting": "An essay that compares the four main types of housing in Taiwan for people who plan to rent.",
+ "blurb": "An essay comparing apartments, mid-rise buildings, high-rise buildings and townhouses in Taiwan.",
+ "intro_body": [
+  "This reading compares four kinds of Taiwanese housing: 公寓 (low-rise apartments), 華廈 (mid-rise buildings), 大樓 (high-rise buildings) and 透天厝 (townhouses).",
+  "Listen for the number of floors, the rent, and who each type suits best."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "無論…都…",
+   "en": "no matter what / whether A or B…, all the same",
+   "pattern": "無論 + A還是B / question word，都 + clause",
+   "explanation": [
+    "**無論** introduces a condition and says the result is the same under every choice or circumstance. It is followed either by two options (**A還是B**) or by a question word such as 什麼, 哪, 幾 or 怎麼樣.",
+    "The main clause normally has **都** (sometimes **也**), meaning \"in every case\"."
+   ],
+   "examples": [
+    {
+     "hanzi": "來臺灣的外國朋友，無論是學習還是工作，租房子都是很重要的事。",
+     "english": "For foreign friends who come to Taiwan, whether to study or to work, renting a place to live is very important."
+    },
+    {
+     "hanzi": "無論是買房子還是租房子，都要仔細考慮附近的環境。",
+     "english": "Whether you buy a home or rent one, you need to think carefully about the surrounding area."
+    },
+    {
+     "hanzi": "無論做什麼運動，都可以給自己帶來健康。",
+     "english": "No matter what kind of exercise you do, it can bring you health."
+    }
+   ],
+   "watch_out": "Keep 都 (or 也) in the result clause. Without it a 無論 sentence sounds unfinished."
+  },
+  {
+   "zh": "此外",
+   "en": "in addition, also",
+   "pattern": "…。此外，（也）…",
+   "explanation": [
+    "**此外** adds one more point to what has just been said. It begins a new clause or sentence, usually after a full stop or comma, and is often followed by **也** or **還**.",
+    "It is a fairly written, formal way to add information (like \"in addition\" or \"besides this\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "公寓的租金比較便宜，適合預算不高的人。此外，公寓一般都在生活機能良好的地區。",
+     "english": "The rent for a 公寓 is relatively cheap, which suits people on a tight budget. In addition, 公寓 are generally in areas with good amenities."
+    },
+    {
+     "hanzi": "臺灣的悠遊卡相當方便，又可以搭捷運，又可以租自行車。此外，也能在便利商店買東西。",
+     "english": "Taiwan's EasyCard is very convenient: you can ride the MRT with it and also rent a bicycle. In addition, you can use it to buy things at convenience stores."
+    },
+    {
+     "hanzi": "參加臺灣人的婚禮，送紅包要注意數字。此外，也要說祝福的話，比方說，「百年好合、早生貴子」。",
+     "english": "When you attend a Taiwanese wedding, pay attention to the amount when you give a red envelope. In addition, you should say words of blessing, for example 「百年好合、早生貴子」."
+    }
+   ]
+  },
+  {
+   "zh": "甚至",
+   "en": "even (to the point of…)",
+   "pattern": "A，（而且）甚至 + B　/　甚至連 + N + 都/也 + …",
+   "explanation": [
+    "**甚至** introduces a more extreme or surprising example that goes beyond what was just mentioned. The example it introduces is the strongest one in the list.",
+    "It is often combined with **連…都/也** (\"even …\"), as in 甚至連KTV都有 in the text."
+   ],
+   "examples": [
+    {
+     "hanzi": "公寓的住戶一般要自己處理垃圾，而且公寓停車位少，甚至完全沒有。",
+     "english": "Residents of a 公寓 generally have to deal with their own garbage, and parking spaces are few, or even nonexistent."
+    },
+    {
+     "hanzi": "他太喜歡喝珍珠奶茶了，有的時候甚至一天可以喝五、六杯。",
+     "english": "He likes bubble tea so much that sometimes he can even drink five or six cups in a day."
+    },
+    {
+     "hanzi": "王明文常常加班，甚至連週末都去公司整理資料。",
+     "english": "Wang Mingwen often works overtime, and even goes to the office on weekends to organize documents."
+    }
+   ]
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "Why is the rent for a 公寓 relatively cheap?",
+   "options": [
+    "The building is old, the equipment is dated and there is no elevator",
+    "It is far out in the suburbs",
+    "It has its own yard and garage",
+    "It has 24-hour security guards"
+   ],
+   "answer": 0,
+   "refs": [
+    "由於屋齡老"
+   ]
+  },
+  {
+   "q": "Which type of housing suits people who need an elevator but do not want to pay too much rent?",
+   "options": [
+    "公寓 (low-rise apartment)",
+    "大樓 (high-rise building)",
+    "透天厝 (townhouse)",
+    "華廈 (mid-rise building)"
+   ],
+   "answer": 3,
+   "refs": [
+    "適合需要電梯"
+   ]
+  },
+  {
+   "q": "What do residents of a 大樓 need in order to enter the building?",
+   "options": [
+    "A door access card",
+    "Nothing; anyone can walk in",
+    "A parking permit",
+    "A key to the front gate only"
+   ],
+   "answer": 0,
+   "refs": [
+    "門禁卡"
+   ]
+  },
+  {
+   "q": "Why do most residents of a 透天厝 drive themselves?",
+   "options": [
+    "The rent is very high",
+    "Many of them are in the suburbs, where there is little public transportation",
+    "The houses have no front gate",
+    "Parking is not allowed"
+   ],
+   "answer": 1,
+   "refs": [
+    "大眾交通工具少"
+   ]
+  },
+  {
+   "q": "What does the author hope readers will do after reading?",
+   "options": [
+    "Move out of a 公寓",
+    "Choose the home that best suits their own needs",
+    "Buy a house in Taipei",
+    "Apply for a parking space"
+   ],
+   "answer": 1,
+   "refs": [
+    "根據自己的需求"
+   ]
+  }
+ ]
+}

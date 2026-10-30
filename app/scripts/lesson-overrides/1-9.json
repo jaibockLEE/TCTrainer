@@ -1,0 +1,196 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Nǐ Xīngqíwǔ Yǒu Shíjiān Ma?"
+ },
+ "setting": "Gloria introduces her coworker Lisa to Mingwen, and they make plans for dinner.",
+ "english": {
+  "d1-1": "Gloria, long time no see.",
+  "d1-2": "Hello. Mingwen, this is my coworker, Lisa.",
+  "d1-3": "Lisa, nice to meet you.",
+  "d1-4": "Nice to meet you too.",
+  "d1-5": "Mingwen, on Saturday evening we are going to eat at Meiwei Restaurant. Do you want to come with us?",
+  "d1-6": "Saturday will not work. How about Friday?",
+  "d1-7": "Friday is fine too. Lisa, are you free on Friday?",
+  "d1-8": "No problem.",
+  "d1-9": "Great! Mingwen, what time do you finish class?",
+  "d1-10": "I finish class at five o'clock.",
+  "d1-11": "How about we meet at the restaurant at 6:30 on Friday evening?",
+  "d1-12": "Great! The beef noodles at that restaurant are the best. See you on Friday."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "Days of the week",
+    "zh": "星期"
+   },
+   "2": {
+    "en": "Word order for dates"
+   },
+   "3": {
+    "en": "Telling the time"
+   },
+   "4": {
+    "en": "跟 ... 一起: \"together with\"",
+    "zh": "跟 ... 一起"
+   }
+  },
+  "pattern": {
+   "1": "星期 + number;  今天星期幾？",
+   "2": "year + 年 + month + 月 + day + 號 + weekday + time of day",
+   "3": "number + 點 (鐘);  number + 點 + number + 分;  number + 點半",
+   "4": "S + 跟 + person + 一起 + V (+ O)"
+  },
+  "explanation": {
+   "1": [
+    "Days of the week are **星期** plus a number: 星期一 (Monday) ... 星期六 (Saturday). Sunday is 星期天 or 星期日.",
+    "To ask, say 星期幾? and answer by replacing 幾 with the day."
+   ],
+   "2": [
+    "Chinese dates go from the largest unit to the smallest: year, month, day, weekday, then the time of day.",
+    "A year is read digit by digit followed by **年**: 二〇二一年 is \"two zero two one\"."
+   ],
+   "3": [
+    "**點** (or 點鐘) is \"o'clock\", **分** is \"minute\", and **半** is \"half\", that is thirty minutes.",
+    "For two o'clock say **兩** 點, not 二點. 分 can be left out when the minutes have two syllables: 四點二十."
+   ],
+   "4": [
+    "**跟** + person means \"with someone\". **一起** means \"together\" and is usually used with it: 我跟朋友一起吃飯 \"I eat with a friend\"."
+   ]
+  },
+  "examples_en": {
+   "今天星期幾？": "What day of the week is today?",
+   "今天星期三。": "Today is Wednesday.",
+   "明文的生日是星期幾？": "What day of the week is Mingwen's birthday?",
+   "他的生日是星期天。": "His birthday is on Sunday.",
+   "五月六號是星期幾？": "What day of the week is May 6?",
+   "五月六號是星期二。": "May 6 is a Tuesday.",
+   "你平常星期幾去打網球？": "What day of the week do you usually go and play tennis?",
+   "我平常星期五去打網球。": "I usually go and play tennis on Fridays.",
+   "我常常跟我弟弟一起運動。": "I often exercise with my younger brother.",
+   "張先生每天跟他太太一起吃晚飯。": "Mr. Zhang has dinner with his wife every day.",
+   "家文跟明文一起去買運動鞋。": "Jiawen goes with Mingwen to buy sports shoes.",
+   "我跟我朋友一起去吃大餐。": "I am going to have a big meal with my friend.",
+   "Gloria跟我們一起去跑步。": "Gloria goes running with us."
+  },
+  "add_examples": {
+   "2": [
+    {
+     "hanzi": "二〇二一年九月十八號星期六晚上",
+     "english": "Saturday evening, September 18, 2021",
+     "pinyin": "èr líng èr yī nián jiǔyuè shíbā hào xīngqíliù wǎnshàng"
+    },
+    {
+     "hanzi": "二〇二一年五月四號",
+     "english": "May 4, 2021",
+     "pinyin": "èr líng èr yī nián wǔyuè sì hào"
+    }
+   ],
+   "3": [
+    {
+     "hanzi": "現在幾點？",
+     "english": "What time is it now?",
+     "pinyin": "Xiànzài jǐ diǎn?"
+    },
+    {
+     "hanzi": "現在十點二十分。",
+     "english": "It is 10:20 now.",
+     "pinyin": "Xiànzài shí diǎn èrshí fēn."
+    },
+    {
+     "hanzi": "兩點十分",
+     "english": "2:10",
+     "pinyin": "liǎng diǎn shí fēn"
+    },
+    {
+     "hanzi": "七點五分",
+     "english": "7:05",
+     "pinyin": "qī diǎn wǔ fēn"
+    },
+    {
+     "hanzi": "一點半",
+     "english": "1:30",
+     "pinyin": "yì diǎn bàn"
+    },
+    {
+     "hanzi": "兩點半",
+     "english": "2:30",
+     "pinyin": "liǎng diǎn bàn"
+    }
+   ]
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Who is Lisa?",
+   "options": [
+    "Mingwen's sister",
+    "Gloria's coworker",
+    "Gloria's teacher",
+    "Mingwen's classmate"
+   ],
+   "answer": 1,
+   "refs": [
+    "我同事Lisa"
+   ]
+  },
+  {
+   "q": "Which day does Mingwen say will not work?",
+   "options": [
+    "Friday",
+    "Saturday",
+    "Sunday",
+    "Thursday"
+   ],
+   "answer": 1,
+   "refs": [
+    "星期六不行"
+   ]
+  },
+  {
+   "q": "When do they decide to meet?",
+   "options": [
+    "Friday at 5:00",
+    "Friday evening at 6:30",
+    "Saturday evening at 6:30",
+    "Saturday at 5:00"
+   ],
+   "answer": 1,
+   "refs": [
+    "六點半在餐廳見"
+   ]
+  },
+  {
+   "q": "What time does Mingwen finish class?",
+   "options": [
+    "Four o'clock",
+    "Five o'clock",
+    "Six o'clock",
+    "Six thirty"
+   ],
+   "answer": 1,
+   "refs": [
+    "我五點下課"
+   ]
+  },
+  {
+   "q": "What is the best dish at that restaurant?",
+   "options": [
+    "Beef noodles",
+    "Fried rice",
+    "Dumplings",
+    "Soup"
+   ],
+   "answer": 0,
+   "refs": [
+    "牛肉麵最好吃"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   22.38,
+   95.6
+  ]
+ }
+}

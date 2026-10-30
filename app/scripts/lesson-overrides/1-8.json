@@ -1,0 +1,180 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Zhù Nǐ Shēngrì Kuàilè"
+ },
+ "setting": "Jiawen and his older brother Mingwen talk about Jiawen's birthday.",
+ "english": {
+  "d1-1": "Big brother, what is the date tomorrow?",
+  "d1-2": "Tomorrow is August 11. Oh! Tomorrow is your birthday.",
+  "d1-3": "Yes! Tomorrow is my seventeenth birthday.",
+  "d1-4": "Jiawen, happy birthday. What birthday present do you want?",
+  "d1-5": "I want a pair of sports shoes. Is that OK?",
+  "d1-6": "OK. We will go and buy them this evening. What else do you want?",
+  "d1-7": "Will you treat me to a big meal? OK?",
+  "d1-8": "OK, no problem.",
+  "d1-9": "Thank you, big brother."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "Months and days",
+    "zh": "月 / 號"
+   },
+   "2": {
+    "en": "Asking the date and age with 幾",
+    "zh": "幾月幾號 / 幾歲"
+   },
+   "3": {
+    "en": "Tag questions: 好不好？ 可以嗎？",
+    "zh": "好不好 / 可以嗎"
+   }
+  },
+  "pattern": {
+   "1": "number + 月 + number + 號 (日)",
+   "2": "今天是幾月幾號？  今天是 + month + 月 + day + 號。  S + 今年 + 幾歲？",
+   "3": "statement, + 好不好 / 好嗎 / 可以嗎 / 可以不可以？"
+  },
+  "explanation": {
+   "1": [
+    "Months are the number plus **月**: 一月 (January), 二月 (February) ... 十二月 (December).",
+    "Days are the number plus **號**: 十號 is the 10th. **日** means the same but is more formal and mostly written."
+   ],
+   "2": [
+    "**幾** means \"how many\" or \"which number\". To answer, replace 幾 with the number: 今天是幾月幾號？ 今天是二月七號。",
+    "For age use **幾歲** and answer with the number plus **歲**: 她今年十八歲 \"She is eighteen this year\"."
+   ],
+   "3": [
+    "A tag question is a short question added after a statement. Use it to make a suggestion, to ask permission or to check that the other person agrees.",
+    "Answers: 好 \"OK\", 可以 \"you may\", 沒問題 \"no problem\"."
+   ]
+  },
+  "examples_en": {
+   "今天是幾月幾號？": "What is the date today?",
+   "今天是三月六號。": "Today is March 6.",
+   "明文的生日是幾月幾號？": "What is the date of Mingwen's birthday?",
+   "明文的生日是八月十一號。": "Mingwen's birthday is August 11.",
+   "李先生的生日是幾月幾號？": "What is the date of Mr. Li's birthday?",
+   "十月十號。": "October 10.",
+   "美美的生日是九月幾號？": "What day in September is Meimei's birthday?",
+   "九月二十六號。": "September 26.",
+   "小美今年幾歲？": "How old is Xiaomei this year?",
+   "小美今年十八歲。": "Xiaomei is eighteen this year.",
+   "我二十歲。你呢？": "I am twenty. And you?",
+   "二十三歲。": "Twenty-three.",
+   "今天是我的生日。": "Today is my birthday.",
+   "祝你生日快樂！你今年幾歲？": "Happy birthday! How old are you this year?",
+   "今天是我妹妹的生日。": "Today is my younger sister's birthday.",
+   "她幾歲？你送她什麼生日禮物？": "How old is she? What birthday present will you give her?",
+   "我請你去吃大餐，好不好？": "I will treat you to a big meal, okay?",
+   "好。謝謝！": "OK. Thank you!",
+   "我們去打網球，好不好？": "Let's go and play tennis, okay?",
+   "好。我們什麼時候去？": "OK. When shall we go?",
+   "媽媽，我想去公園玩，可以嗎？": "Mom, I want to go and play in the park. May I?",
+   "可以，你現在去嗎？": "Yes. Are you going now?",
+   "請你下午給我打電話，好不好？": "Please call me this afternoon, okay?",
+   "好。沒問題。": "OK. No problem."
+  },
+  "add_examples": {
+   "1": [
+    {
+     "hanzi": "十一月",
+     "english": "November",
+     "pinyin": "shíyīyuè"
+    },
+    {
+     "hanzi": "十二月",
+     "english": "December",
+     "pinyin": "shí’èryuè"
+    },
+    {
+     "hanzi": "一月十號",
+     "english": "January 10",
+     "pinyin": "yīyuè shí hào"
+    },
+    {
+     "hanzi": "二月九號",
+     "english": "February 9",
+     "pinyin": "èryuè jiǔ hào"
+    },
+    {
+     "hanzi": "八月十七號",
+     "english": "August 17",
+     "pinyin": "bāyuè shíqī hào"
+    },
+    {
+     "hanzi": "十一月二十號",
+     "english": "November 20",
+     "pinyin": "shíyīyuè èrshí hào"
+    }
+   ]
+  }
+ },
+ "comprehension": [
+  {
+   "q": "When is Jiawen's birthday?",
+   "options": [
+    "August 7",
+    "August 11",
+    "November 8",
+    "October 10"
+   ],
+   "answer": 1,
+   "refs": [
+    "八月十一號"
+   ]
+  },
+  {
+   "q": "How old will Jiawen be?",
+   "options": [
+    "Seventeen",
+    "Eighteen",
+    "Sixteen",
+    "Twenty"
+   ],
+   "answer": 0,
+   "refs": [
+    "十七歲"
+   ]
+  },
+  {
+   "q": "What present does Jiawen want?",
+   "options": [
+    "A mobile phone",
+    "A computer",
+    "A pair of sports shoes",
+    "A book"
+   ],
+   "answer": 2,
+   "refs": [
+    "一雙運動鞋"
+   ]
+  },
+  {
+   "q": "When will they go to buy it?",
+   "options": [
+    "Tomorrow morning",
+    "This evening",
+    "On the weekend",
+    "Next week"
+   ],
+   "answer": 1,
+   "refs": [
+    "今天晚上去買"
+   ]
+  },
+  {
+   "q": "What else does Jiawen ask for?",
+   "options": [
+    "To be treated to a big meal",
+    "A trip to Taiwan",
+    "A birthday party",
+    "A new computer"
+   ],
+   "answer": 0,
+   "refs": [
+    "請我去吃大餐"
+   ]
+  }
+ ]
+}

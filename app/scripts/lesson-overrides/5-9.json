@@ -1,0 +1,181 @@
+{
+ "title": {
+  "zh": "陶瓷與藍染",
+  "pinyin": "Táocí yǔ Lánrǎn",
+  "en": "Ceramics and Indigo Dyeing"
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "臺灣新北市有兩個知名的傳統工藝小城市－鶯歌與三峽。": "New Taipei City, Taiwan, has two well-known small cities of traditional crafts: Yingge and Sanxia.",
+  "鶯歌是臺灣的陶瓷之都，陶瓷文化已有兩百多年。": "Yingge is Taiwan's ceramics capital, and its ceramics culture is more than two hundred years old.",
+  "十九世紀初，福建泉州有一個姓吳的家族來到鶯歌，發現這裡的黏土適合製作陶器，": "In the early nineteenth century, a family surnamed Wu came from Quanzhou, Fujian, to Yingge and found that the clay here was suitable for making pottery,",
+  "因此開始了鶯歌的製陶工業。": "and so began Yingge's pottery industry.",
+  "到了二十世紀初，引進現代技術，讓陶瓷品質提高了許多。": "By the beginning of the twentieth century, modern technology had been introduced, which improved the quality of the ceramics a great deal.",
+  "1950到1980年代，是鶯歌陶瓷的黃金時期，製作的陶瓷有日用、建築、工業與藝術等各種類型，": "The 1950s to the 1980s were the golden age of Yingge ceramics; the ceramics made included all kinds, for daily use, construction, industry and art,",
+  "包括日常用的碗盤、花瓶，和建築用的磁磚、衛浴設備等產品，外銷到世界各地。": "including bowls, plates and vases for everyday use, and tiles and bathroom fixtures for construction, which were exported all over the world.",
+  "但到了1990年代，因為低價陶瓷進口，加上人工成本提高，鶯歌許多工廠關閉，": "But by the 1990s, because of cheap imported ceramics and rising labor costs, many factories in Yingge closed,",
+  "陶瓷產業逐漸沒落。": "and the ceramics industry gradually declined.",
+  "為了保存陶藝文化，政府在2000年成立「鶯歌陶瓷博物館」，改造鶯歌老街，": "In order to preserve the ceramics culture, the government set up the Yingge Ceramics Museum in 2000 and renovated Yingge Old Street,",
+  "同時舉辦展覽、陶藝DIY體驗活動，吸引了許多觀光客。": "and also held exhibitions and ceramics DIY experience activities, which attracted many tourists.",
+  "鶯歌的陶瓷產品五花八門，小自茶具、碗盤，大至陶瓷藝術品，樣樣都能讓你驚喜。": "Yingge's ceramic products are extremely varied, from small items such as tea sets and bowls to large ones such as ceramic artworks, and every one of them can delight you.",
+  "現在的鶯歌結合傳統工藝與現代設計，由小鎮轉變成具有新風格的文創城市，": "Today's Yingge combines traditional craftsmanship with modern design and has changed from a small town into a cultural and creative city with a new style,",
+  "也讓大家重新認識陶瓷的魅力。": "and it has also let everyone rediscover the charm of ceramics.",
+  "三峽是臺灣最早開始藍染工藝的地方。": "Sanxia is the place in Taiwan where the craft of indigo dyeing began earliest.",
+  "「藍染」是一種利用植物的顏色把布染成藍色的工藝。": "\"Indigo dyeing\" (藍染) is a craft that uses the color of plants to dye cloth blue.",
+  "十九世紀初，許多從福建安溪來的人移居到三峽。": "In the early nineteenth century, many people from Anxi, Fujian, moved to Sanxia.",
+  "三峽地區適合藍染原料馬藍（大菁）生長，再加上附近有乾淨的河水，": "The Sanxia area is suitable for the growth of the indigo plant (馬藍), the raw material for indigo dyeing, and there is also clean river water nearby,",
+  "居民就用家鄉的藍染技術，開始做生意。": "so the residents used the indigo dyeing techniques of their hometown to start doing business.",
+  "十九世紀中至二十世紀初，是三峽藍染工藝最繁榮的時期。": "From the mid-nineteenth century to the early twentieth century was the most prosperous period of Sanxia's indigo dyeing craft.",
+  "1970年後，外國的化學染料引進臺灣，取代了天然的藍染，讓三峽染布業受到嚴重的影響。": "After 1970, foreign chemical dyes were introduced to Taiwan and replaced natural indigo dyeing, which seriously affected Sanxia's cloth-dyeing industry.",
+  "近年來，隨著傳統工藝受到重視，三峽藍染也重新受到注意。": "In recent years, as traditional crafts have been given more attention, Sanxia indigo dyeing has also been noticed again.",
+  "關心三峽在地文化的居民發起各種活動，希望傳承三峽藍染的技術。": "Residents who care about Sanxia's local culture have started various activities, hoping to pass on the techniques of Sanxia indigo dyeing.",
+  "後來又成立了「藍染展示中心」，民眾可以參觀染布工藝品、參加DIY體驗活動，": "Later an \"Indigo Dyeing Exhibition Center\" was also set up, where people can view dyed craft items and take part in DIY experience activities,",
+  "而且在每年夏天舉辦「藍染節」。": "and an \"Indigo Dyeing Festival\" is held every summer.",
+  "今天的三峽藍染不只是一種傳統工藝，更象徵文化的傳承與創新。": "Today, Sanxia indigo dyeing is not just a traditional craft but even more a symbol of cultural inheritance and innovation."
+ },
+ "setting": "An essay about two craft towns in New Taipei City: Yingge (ceramics) and Sanxia (indigo dyeing), their history, decline and revival.",
+ "blurb": "An essay on Yingge ceramics and Sanxia indigo dyeing: how two craft towns rose, declined and found new life.",
+ "intro_body": [
+  "This reading introduces two traditional-craft towns in New Taipei City: Yingge, the ceramics capital, and Sanxia, where indigo dyeing began.",
+  "Listen for the dates, and for how each town renewed its craft."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "小自…，大至…",
+   "en": "from as small as … to as large as …",
+   "pattern": "小自 + A，大至 + B，（都/樣樣）…",
+   "explanation": [
+    "**小自 A，大至 B** names the two ends of a range, \"from the smallest A to the largest B\", which tells the listener that everything in between is included. A and B are the smallest and the biggest example.",
+    "A summing-up clause often follows with 都 or 樣樣 (\"every one of them\"), as in 都得仔細準備好."
+   ],
+   "examples": [
+    {
+     "hanzi": "鶯歌陶瓷產品五花八門，小自茶具、碗盤，大至陶瓷藝術品，樣樣都能讓你驚喜。",
+     "english": "Yingge's ceramic products are extremely varied, ranging from small items like tea sets and bowls to large ones like ceramic artworks, and every one of them can delight you."
+    },
+    {
+     "hanzi": "出國旅行前，小自日常衣物，大至機票、護照，都得仔細準備好。",
+     "english": "Before traveling abroad, everything from everyday clothes to plane tickets and passports must be prepared carefully."
+    },
+    {
+     "hanzi": "參加媽祖遶境時會感受到人情味，因為小自飲料、紀念品，大至到當地人家裡休息，當地信徒都會提供。",
+     "english": "When you take part in the Mazu procession you can feel the human warmth, because the local believers provide everything from drinks and souvenirs to a place to rest in their own homes."
+    }
+   ]
+  },
+  {
+   "zh": "由…V成",
+   "en": "from A, V into B",
+   "pattern": "（S）+ 由 + A + V成 + B",
+   "explanation": [
+    "**由** marks the starting point or the material: \"from\", \"out of\". **V成** shows what it turns into. **由 A V成 B** says that A has been turned into, or has developed into, B.",
+    "It can also be used in the passive-style 是…由…V成的 (\"is formed from … by …\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "鶯歌結合傳統工藝與現代設計，由小鎮轉變成具有新風格的文創城市。",
+     "english": "Yingge combines traditional craftsmanship with modern design and has changed from a small town into a cultural and creative city with a new style."
+    },
+    {
+     "hanzi": "臺灣本島的鐵道，由東、西、南、北各主要路線連接成完整的鐵路網。",
+     "english": "The railways of Taiwan's main island are joined up, from the main routes in the east, west, south and north, into a complete rail network."
+    },
+    {
+     "hanzi": "臺灣的美食是由多樣的傳統飲食文化，不同的食材與烹飪方式融合成的。",
+     "english": "Taiwan's cuisine has been formed by blending diverse traditional food cultures with different ingredients and cooking methods."
+    }
+   ]
+  },
+  {
+   "zh": "把…V成",
+   "en": "turn A into B",
+   "pattern": "S + 把 + A + V成 + B",
+   "explanation": [
+    "The **把** sentence puts the thing being changed (A) before the verb. The verb describes the action that changes it (染, 改造, 製作), and **成** introduces what it becomes (B).",
+    "Compare 發展成 and 連接成 in Lesson 3: here the subject deliberately changes A into B."
+   ],
+   "examples": [
+    {
+     "hanzi": "「藍染」是一種利用植物的顏色把布染成藍色的工藝。",
+     "english": "\"Indigo dyeing\" is a craft that uses the color of plants to dye cloth blue."
+    },
+    {
+     "hanzi": "老闆計畫把老舊的公寓一樓改造成設備良好的健身房。",
+     "english": "The owner plans to convert the ground floor of the old apartment building into a well-equipped gym."
+    },
+    {
+     "hanzi": "到鶯歌的觀光客能自己體驗怎麼把黏土製作成一個杯子。",
+     "english": "Tourists who come to Yingge can experience for themselves how to make clay into a cup."
+    }
+   ],
+   "watch_out": "A 把 sentence needs a result after the verb: 把黏土製作成杯子, not just 把黏土製作."
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "What did the Wu family find when they came to Yingge in the early nineteenth century?",
+   "options": [
+    "A river full of fish",
+    "The local clay was suitable for making pottery",
+    "A museum",
+    "A large ceramics factory"
+   ],
+   "answer": 1,
+   "refs": [
+    "黏土適合製作陶器"
+   ]
+  },
+  {
+   "q": "Why did Yingge's ceramics industry decline in the 1990s?",
+   "options": [
+    "Everyone moved to Sanxia",
+    "There was no more clay",
+    "Cheap imported ceramics and rising labor costs closed many factories",
+    "The government banned pottery"
+   ],
+   "answer": 2,
+   "refs": [
+    "低價陶瓷進口"
+   ]
+  },
+  {
+   "q": "What did the government do to preserve Yingge's ceramics culture?",
+   "options": [
+    "It closed all remaining factories",
+    "It set up the Yingge Ceramics Museum, renovated the old street and held exhibitions and DIY activities",
+    "It imported cheap ceramics",
+    "It stopped tourists from visiting"
+   ],
+   "answer": 1,
+   "refs": [
+    "鶯歌陶瓷博物館"
+   ]
+  },
+  {
+   "q": "Why did Sanxia become a place for indigo dyeing?",
+   "options": [
+    "There was a large ceramics industry",
+    "Chemical dyes were invented there",
+    "It had no rivers",
+    "The area suited the indigo plant and had clean river water, and settlers brought dyeing skills from their hometown"
+   ],
+   "answer": 3,
+   "refs": [
+    "適合藍染原料馬藍"
+   ]
+  },
+  {
+   "q": "What happened to Sanxia's dyeing industry after 1970?",
+   "options": [
+    "Foreign chemical dyes replaced natural indigo and seriously hurt the industry",
+    "It moved to Yingge",
+    "It stopped using cloth",
+    "It reached its most prosperous period"
+   ],
+   "answer": 0,
+   "refs": [
+    "外國的化學染料"
+   ]
+  }
+ ]
+}

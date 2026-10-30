@@ -1,0 +1,176 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Zhōumò de Huódòng"
+ },
+ "setting": "Gloria and Hexi plan a weekend of looking after her sister's children.",
+ "split": {
+  "d1-10": [
+   "No problem. Frank usually likes helping his dad mow the lawn.",
+   "With Nicole helping too, I can take down those paintings and photos and wipe them properly."
+  ],
+  "d1-14": [
+   "Good idea! In the morning we could go to the little hill nearby.",
+   "We'll climb up, enjoy the view from the top and then walk slowly back down. It would take about two hours or so."
+  ]
+ },
+ "english": {
+  "d1-1": "I'm back. Hexi, where are you?",
+  "d1-2": "I'm upstairs in the study.",
+  "d1-3": "Please come down. I have something to tell you.",
+  "d1-4": "I'm sorting out some documents. Why don't you come up?",
+  "d1-5": "(Gloria walks upstairs.)",
+  "d1-6": "My sister says she has to go to New York on business next week and has no one to look after her children, so she'd like us to take care of them for a while.",
+  "d1-7": "The children would come to our house on the weekend, right?",
+  "d1-8": "Yes. Would it bother you to have them here?",
+  "d1-9": "No. But we clean the house every weekend, so let's have them help.",
+  "d1-10": "No problem. Frank usually likes helping his dad mow the lawn. With Nicole helping too, I can take down those paintings and photos and wipe them properly.",
+  "d1-11": "After we finish cleaning, shall we have a barbecue in the yard?",
+  "d1-12": "The children will certainly like a barbecue. They can help carry the barbecue things outside.",
+  "d1-13": "Staying home all weekend is a bit boring. Let's take them out for some fun on Sunday!",
+  "d1-14": "Good idea! In the morning we could go to the little hill nearby. We'll climb up, enjoy the view from the top and then walk slowly back down. It would take about two hours or so.",
+  "d1-15": "Next weekend there seems to be a baseball game in the neighborhood. After we come down the hill, we can take them to watch the game.",
+  "d1-16": "Good. Frank loves playing baseball.",
+  "d1-17": "I think if we plan it this way, they will be very happy."
+ },
+ "lines": {
+  "d1-5": {
+   "pinyin": "(Gāo Lìyǎ zǒu dào lóushàng)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "Directional complement + 來 / 去",
+    "zh": "方向補語 來 / 去"
+   },
+   "2": {
+    "en": "Action verb + directional complement",
+    "zh": "V + 方向補語 + 來 / 去"
+   },
+   "3": {
+    "en": "Topic sentences"
+   },
+   "4": {
+    "en": "The 把 construction (1)",
+    "zh": "把"
+   }
+  },
+  "pattern": {
+   "1": "V (上, 下, 進, 出, 回, 過) + 來 / 去",
+   "2": "V + 進 / 出 / 回 / 過... + 來 / 去;  V + DV + place + 來 / 去",
+   "3": "Topic，comment",
+   "4": "S + 把 + O + V + directional verb + 來 / 去"
+  },
+  "explanation": {
+   "1": [
+    "Here **來** and **去** are not \"come to do\" or \"go to do\" something (來學校學華語). They show the direction of a movement: **來** moves toward the speaker or a reference point, **去** moves away from it.",
+    "They follow a directional verb such as 上, 下, 進, 出, 回 or 過: 下去 \"go down\", 進去 \"go in\", 出去 \"go out\", 回來 \"come back\"."
+   ],
+   "2": [
+    "Putting an action verb in front of a directional complement says how the movement is done and in which direction it ends up: 走進來 \"walk in (toward me)\", 跑回來 \"run back\", 走過去 \"walk over\".",
+    "If the verb is followed by a place, the place goes between the directional verb and 來 / 去, not after it: 開進學校來 \"drive into the school\"."
+   ],
+   "3": [
+    "In Mandarin, a person, thing or event can be put at the front of the sentence as the topic, and the rest of the sentence comments on it. This signals emphasis, explanation or assessment of the topic.",
+    "If the topic is plural, **都** is needed in the comment: 桌子和椅子，妳都擦一擦吧."
+   ],
+   "4": [
+    "English has no direct equivalent of **把**, but it is like taking something and doing something to it that changes its position or state: 把垃圾拿出去 \"take the trash out\".",
+    "In this lesson the pattern is **把 + object + V + directional complement + 來 / 去**. The object after 把 must be definite, a specific thing both speakers know about, not just any member of a class.",
+    "To negate a 把 sentence, put **沒**, **不** or **別** before 把."
+   ]
+  },
+  "examples_en": {
+   "媽媽做好飯了，我們下去吃吧。": "Mom has finished cooking. Let's go down and eat.",
+   "老闆請我進去談談。": "The boss asked me to go in and talk.",
+   "下雨了，我們別出去吧。": "It's raining; let's not go outside.",
+   "妳今天什麼時候回來？": "When are you coming back today?",
+   "我今天要加班，大概七點多回來。": "I have to work overtime today. I'll probably be back a little after seven.",
+   "爸爸割完了草，從院子走進來休息。": "After Dad finished mowing the lawn, he walked in from the yard to rest.",
+   "那個小孩子是從哪裡跑回來的？": "Where did that child run back from?",
+   "林老師坐在那裡，我走過去跟她說話。": "Teacher Lin is sitting over there; I'll walk over and talk to her.",
+   "你的車不可以開進學校來。": "You can't drive your car into the school.",
+   "這些德文資料，你看得懂看不懂？": "These German materials: can you read and understand them?",
+   "南瓜派和烤肉，何希都吃完了。": "The pumpkin pie and the barbecue: Hexi has finished all of it.",
+   "你有兄弟姊妹嗎？": "Do you have any brothers or sisters?",
+   "哥哥、弟弟，我都有，可是沒有姊姊、妹妹。": "Older and younger brothers I have, but I have no older or younger sisters.",
+   "阿姨，我可以幫妳做什麼？": "Auntie, what can I do to help you?",
+   "桌子和椅子，妳都擦一擦吧。": "The table and the chairs: wipe them all down.",
+   "請你把這些垃圾拿出去。": "Please take this trash out.",
+   "我沒時間上樓去，麻煩你把資料拿下來，好嗎？": "I don't have time to go upstairs. Could I trouble you to bring the documents down?",
+   "服務員把客人點的咖啡送過去。": "The waiter took the coffee the guest ordered over to them.",
+   "老闆對我說：「你可以把公司的車開回家去。」": "The boss said to me: \"You may drive the company car home.\""
+  },
+  "fix_pinyin": {
+   "jěimèi": "jiěmèi"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Where is Hexi at the beginning?",
+   "options": [
+    "In the yard",
+    "At the office",
+    "Upstairs in the study",
+    "In the kitchen"
+   ],
+   "answer": 2,
+   "refs": [
+    "我在樓上書房"
+   ]
+  },
+  {
+   "q": "Why does Gloria's sister need help?",
+   "options": [
+    "She is moving house",
+    "She is going to New York on business and has no one to look after her children",
+    "She is ill",
+    "She has a baseball game"
+   ],
+   "answer": 1,
+   "refs": [
+    "去紐約出差"
+   ]
+  },
+  {
+   "q": "What will Gloria do with Nicole's help?",
+   "options": [
+    "Take down the paintings and photos and wipe them",
+    "Mow the lawn",
+    "Cook the barbecue",
+    "Climb the hill"
+   ],
+   "answer": 0,
+   "refs": [
+    "拿下來好好地擦一擦"
+   ]
+  },
+  {
+   "q": "Where do they plan to take the children on Sunday morning?",
+   "options": [
+    "To a baseball game",
+    "To the beach",
+    "To the library",
+    "To the little hill nearby"
+   ],
+   "answer": 3,
+   "refs": [
+    "去附近的小山玩玩"
+   ]
+  },
+  {
+   "q": "Which sport does Frank love?",
+   "options": [
+    "Swimming",
+    "Baseball",
+    "Basketball",
+    "Running"
+   ],
+   "answer": 1,
+   "refs": [
+    "Frank非常喜歡打棒球"
+   ]
+  }
+ ]
+}

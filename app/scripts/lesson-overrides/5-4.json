@@ -1,0 +1,185 @@
+{
+ "title": {
+  "zh": "單車自在行",
+  "pinyin": "Dānchē Zìzài Xíng",
+  "en": "Free Spirit Cycling"
+ },
+ "fix_pinyin": {
+  " —— ": " "
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "騎自行車一直是很受歡迎的休閒活動。": "Cycling has always been a very popular leisure activity.",
+  "尤其臺灣是有名的「自行車王國」，擁有捷安特、美利達等世界知名的自行車公司。": "Taiwan in particular is a famous \"Bicycle Kingdom\", home to world-famous bicycle companies such as Giant and Merida.",
+  "臺灣地方不大，卻有著豐富多樣的地理環境，不管是哪種類型的單車騎士，": "Taiwan is not a large place, yet it has a rich and varied geography, so whatever type of cyclist you are,",
+  "都可以在臺灣找到喜歡的路線。": "you can find a route you like in Taiwan.",
+  "臺東的關山環鎮自行車道是臺灣第一條自行車專用道。": "The Guanshan Township Loop Bike Path in Taitung is Taiwan's first bike path built just for bicycles.",
+  "因為是自行車專用，路上不會出現汽車或是機車，相當安全，很適合親子旅遊。": "Because it is for bicycles only, no cars or scooters appear on the road, so it is quite safe and very suitable for family trips.",
+  "在這裡，春、夏、秋、冬各有不同的鄉村風景，所以每到放假的時候，都會吸引許多人。": "Here the countryside looks different in spring, summer, autumn and winter, so whenever there is a holiday, it attracts many people.",
+  "臺中的后豐鐵馬道原來是西部鐵道主要路線的一部分，長5.8公里。": "The Houfeng Bikeway in Taichung was originally part of the main western railway line and is 5.8 kilometers long.",
+  "這條路線最有名的是花梁鋼橋，在寬廣的大甲溪上，相當壯觀。": "The most famous feature of this route is the Hualiang Steel Bridge, which spans the broad Dajia River and is quite magnificent.",
+  "另一個熱門景點是九號隧道，隧道裡面明亮，而且涼快。": "Another popular spot is Tunnel No. 9; inside the tunnel it is bright and cool.",
+  "無論是騎在橋上，還是穿過隧道，都是很特別的經驗。": "Whether you ride on the bridge or through the tunnel, it is a very special experience.",
+  "對歷史古蹟和自然景色有興趣的人，則可以選擇下面這兩條路線：": "People who are interested in historic sites and natural scenery can choose the following two routes:",
+  "北部─淡水河自行車道": "North: Tamsui River Bikeway",
+  "整條車道都在淡水河旁邊，不但能享受在河岸騎車的樂趣，": "The whole bike path runs beside the Tamsui River, and you can not only enjoy the fun of riding along the riverbank,",
+  "也可以參觀附近的文化古蹟，像迪化街、臺北孔廟等，順便看看紅樹林自然保留區。": "but also visit nearby historic and cultural sites such as Dihua Street and the Taipei Confucius Temple, and on the way take a look at the Mangrove Nature Reserve.",
+  "淡水紅樹林有全球最大的水筆仔林區，是校外教學的熱門地點。": "The Tamsui mangroves have the largest stand of Kandelia mangroves in the world, and are a popular destination for school field trips.",
+  "南部─雙博自行車道": "South: Shuangbo (Dual Museum) Bikeway",
+  "這條路線從臺南的臺灣歷史博物館出發。": "This route starts from the National Museum of Taiwan History in Tainan.",
+  "前面的路段有安平古堡、億載金城等有名的歷史建築，後面會經過河岸和海岸，": "The first section has famous historic buildings such as Anping Fort and the Eternal Golden Castle, and the later section passes along the riverbank and the coast,",
+  "生態環境豐富。欣賞了歷史和自然景點，最後到達終點─奇美博物館。": "with a rich ecology. After enjoying the historical and natural sights, you finally arrive at the end point, the Chimei Museum.",
+  "還有，2012年CNNgo網站公布了全球十大最美的單車路線，日月潭環湖自行車道也在名單上。": "Also, in 2012 the CNNgo website announced the ten most beautiful cycling routes in the world, and the Sun Moon Lake round-the-lake bikeway was on the list.",
+  "車道沿著湖邊建造，可以邊騎邊欣賞日月潭美景。": "The path is built along the lakeshore, so you can enjoy the beautiful view of Sun Moon Lake as you ride.",
+  "其中最迷人的路段是四百公尺左右的水上自行車道，": "The most charming section is the lakeside bike path over the water, about four hundred meters long,",
+  "讓人好像騎進了風景明信片裡面一樣。": "which makes you feel as if you had ridden into a scenic postcard.",
+  "騎腳踏車繞日月潭一圈差不多三十公里，一般來說，只要半天就可以完成。": "A bike ride around Sun Moon Lake is about thirty kilometers; generally speaking, it takes only half a day to finish.",
+  "現在全球都重視環境保護，騎單車不僅是一種休閒活動，用自行車當作交通工具，": "Now the whole world values environmental protection; cycling is not only a leisure activity, and using a bicycle as a means of transportation",
+  "更讓旅遊多一點綠色。歡迎你騎上鐵馬，認識臺灣的美好。": "makes travel a little greener. You are welcome to get on your bike (鐵馬, literally \"iron horse\") and get to know the beauty of Taiwan."
+ },
+ "setting": "An essay about bike routes in Taiwan: the island's first bikes-only path, a railway turned bikeway, and two long routes through history and nature.",
+ "blurb": "An essay on the best bike paths in Taiwan, from Taitung to Sun Moon Lake.",
+ "intro_body": [
+  "This reading introduces cycling in Taiwan, the \"Bicycle Kingdom\": family-friendly paths in Taitung and Taichung, two routes for history and nature lovers, and the Sun Moon Lake bikeway.",
+  "Listen for the place names and what makes each route special."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "卻",
+   "en": "yet, but (contrary to expectation)",
+   "pattern": "A，（可是/但是）B + 卻 + V/Adj",
+   "explanation": [
+    "**卻** marks a result that is the opposite of what the first clause would lead you to expect: \"yet\", \"but in fact\". It sits after the subject and before the verb or adjective of the second clause.",
+    "It can be combined with 但是 or 可是 for emphasis, as in 可是早上卻下雨了."
+   ],
+   "examples": [
+    {
+     "hanzi": "臺灣地方不大，卻有著豐富多樣的地理環境。",
+     "english": "Taiwan is not a large place, yet it has a rich and diverse geographical environment."
+    },
+    {
+     "hanzi": "天氣預報說今天是晴天，可是早上卻下雨了。",
+     "english": "The weather forecast said today would be sunny, but it rained in the morning after all."
+    },
+    {
+     "hanzi": "這間房子的地點很好，交通也方便，租金卻不貴，所以很快就有人租了。",
+     "english": "This house is in a good location and has convenient transportation, yet the rent is not expensive, so someone rented it very quickly."
+    }
+   ],
+   "watch_out": "Put 卻 after the subject: 他卻不來 (not 卻他不來)."
+  },
+  {
+   "zh": "每到…，都…",
+   "en": "whenever it is [a time], always …",
+   "pattern": "每到 + time，（S）都 + V",
+   "explanation": [
+    "**每到** + a time or occasion means \"whenever it comes to …\" or \"every time it is …\". The main clause says what happens each time, and usually contains **都** (\"always\", \"every time\").",
+    "The time word is often followed by 的時候, as in 每到放假的時候."
+   ],
+   "examples": [
+    {
+     "hanzi": "這條自行車道很適合親子旅遊。每到放假的時候，都會吸引許多人。",
+     "english": "This bike path is very suitable for family trips. Whenever there is a holiday, it attracts a lot of people."
+    },
+    {
+     "hanzi": "每到上下班的時候，這條路都會塞車，搭捷運比較不容易遲到。",
+     "english": "Every time it is rush hour, this road gets jammed, and taking the MRT makes it less likely that you will be late."
+    },
+    {
+     "hanzi": "每到比賽前一天，他都很緊張，總是擔心自己練習得不夠。",
+     "english": "Every time it is the day before a competition, he gets very nervous and always worries that he hasn't practiced enough."
+    }
+   ]
+  },
+  {
+   "zh": "其中",
+   "en": "among them, of which",
+   "pattern": "…，其中 + 最/一些…",
+   "explanation": [
+    "**其中** refers back to a group or whole that was just mentioned and picks out part of it: \"among them\", \"of which\". What follows is a part, an example or a superlative from that group.",
+    "It begins a new clause and replaces repeating the group noun."
+   ],
+   "examples": [
+    {
+     "hanzi": "日月潭環湖車道差不多三十公里，其中最迷人的路段是四百公尺左右的水上自行車道。",
+     "english": "The bikeway around Sun Moon Lake is about thirty kilometers, and its most charming section is the lakeside bike path of about four hundred meters over the water."
+    },
+    {
+     "hanzi": "CNNgo網站公布了全球十大最美的單車路線，其中一條在臺灣。",
+     "english": "The CNNgo website announced the ten most beautiful cycling routes in the world, and one of them is in Taiwan."
+    },
+    {
+     "hanzi": "他買了很多紀念品帶回國送給朋友，其中最受歡迎的是臺灣茶。",
+     "english": "He bought many souvenirs to take home as gifts for friends, and the most popular of them was Taiwanese tea."
+    }
+   ]
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "What is special about the Guanshan Township Loop Bike Path in Taitung?",
+   "options": [
+    "It is Taiwan's first bike path for bicycles only, so there are no cars or scooters",
+    "It is built on top of the sea",
+    "It is the longest path in Taiwan",
+    "It runs through a railway tunnel only"
+   ],
+   "answer": 0,
+   "refs": [
+    "第一條自行車專用道"
+   ]
+  },
+  {
+   "q": "What was the Houfeng Bikeway in Taichung originally?",
+   "options": [
+    "Part of the main route of the western railway",
+    "A river",
+    "A school playground",
+    "A road for cars"
+   ],
+   "answer": 0,
+   "refs": [
+    "西部鐵道主要路線的一部分"
+   ]
+  },
+  {
+   "q": "What is the most famous feature of the Houfeng route?",
+   "options": [
+    "The Chimei Museum",
+    "The Taipei Confucius Temple",
+    "A lake with floating bike paths",
+    "The Hualiang Steel Bridge over the Dajia River"
+   ],
+   "answer": 3,
+   "refs": [
+    "花梁鋼橋"
+   ]
+  },
+  {
+   "q": "Where does the southern Dual Museum bike route end?",
+   "options": [
+    "At Dihua Street",
+    "At the Tamsui River",
+    "At the Chimei Museum",
+    "At Anping Fort"
+   ],
+   "answer": 2,
+   "refs": [
+    "最後到達終點"
+   ]
+  },
+  {
+   "q": "How long does a bike ride around Sun Moon Lake usually take?",
+   "options": [
+    "About one hour",
+    "A whole week",
+    "About half a day",
+    "About three days"
+   ],
+   "answer": 2,
+   "refs": [
+    "只要半天"
+   ]
+  }
+ ]
+}

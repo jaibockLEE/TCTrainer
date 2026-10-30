@@ -1,0 +1,177 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Wǒ Yào Yì Bēi Rè Kāfēi"
+ },
+ "setting": "Gloria and Lisa order drinks and food at a coffee shop.",
+ "english": {
+  "d1-2": "Miss, I'd like a cup of coffee with milk and no sugar.",
+  "d1-3": "Certainly. Would you like it hot or iced?",
+  "d1-4": "Hot.",
+  "d1-5": "Would you like a large, a medium or a small cup?",
+  "d1-6": "A large one.",
+  "d1-7": "What would you like to drink?",
+  "d1-8": "I'd like a small iced black tea.",
+  "d1-9": "Anything else?",
+  "d1-10": "I'd also like a piece of cake. Lisa, would you like some?",
+  "d1-11": "Cake is too sweet. I want something salty. Miss, do you have chicken sandwiches?",
+  "d1-12": "Yes. If you order a chicken sandwich, we'll give you a free drink.",
+  "d1-13": "Okay, I'll have one.",
+  "d1-14": "Miss, I'll have the same as her: a chicken sandwich.",
+  "d1-15": "Miss, we'd also like two glasses of iced water.",
+  "d1-16": "Okay: one large hot coffee with milk and no sugar, one small iced black tea, one piece of cake, two chicken sandwiches and two glasses of iced water. Please wait a moment; it'll be right out.",
+  "d1-1": "(Gloria and Lisa are at a coffee shop.)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Gāo Lìyǎ hé Lìshā zài kāfēi diàn)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "的 with the noun left out",
+    "zh": "⋯⋯的"
+   },
+   "2": {
+    "en": "如果 ..., 就 ...: if ..., then ...",
+    "zh": "如果⋯⋯，就⋯⋯"
+   },
+   "3": {
+    "en": "A 跟 B 一樣: A is the same as B",
+    "zh": "A跟B一樣"
+   }
+  },
+  "pattern": {
+   "1": "modifier + 的  (the noun after 的 is left out)",
+   "2": "如果 + condition，(S) + 就 + (adverb) + V (+ O)",
+   "3": "A + 跟 + B + 一樣 (+ adjective / verb phrase)"
+  },
+  "explanation": {
+   "1": [
+    "When it is clear from the context which noun is meant, you can drop the noun after **的**: 冰的 means the iced one (冰的牛奶), 小杯的 means the small-cup one."
+   ],
+   "2": [
+    "**如果** introduces a condition and can stand before or after the subject of the first clause. **就** goes before the verb (and before any other adverb) of the second clause and introduces the consequence.",
+    "Example from the book: 如果下雨，我就不去公園 (If it rains, I won't go to the park)."
+   ],
+   "3": [
+    "**A 跟 B 一樣** says that two people or things are alike. Add a description after 一樣 to say in what way: 一樣貴 (just as expensive).",
+    "When the two are alike in what they do, a verb phrase with **都** often follows: 我跟她一樣，都喜歡逛街 (She and I are the same: we both like shopping)."
+   ]
+  },
+  "examples_en": {
+   "麗莎，妳要喝牛奶嗎？": "Lisa, would you like to drink milk?",
+   "要，我要喝冰的。": "Yes, I'd like the iced kind.",
+   "您要大杯的紅茶還是小杯的？": "Would you like a large cup of black tea or a small one?",
+   "我要小杯的。": "I'd like a small one.",
+   "大的電腦很好，小的也不錯。妳要買大的還是小的？": "Big computers are good, and small ones are not bad either. Do you want to buy a big one or a small one?",
+   "我要買小的。": "I want to buy a small one.",
+   "妳想吃哪一個包子？甜的還是鹹的？": "Which bun would you like? A sweet one or a savory one?",
+   "甜的。": "A sweet one.",
+   "如果您點一個雞肉三明治，我們就送您一杯飲料。": "If you order a chicken sandwich, we'll give you a free drink.",
+   "明文如果要請我吃晚飯，我就一定去。": "If Mingwen wants to treat me to dinner, I will definitely go.",
+   "如果下雨，我就不去公園。": "If it rains, I won't go to the park.",
+   "如果媽媽今天不做晚飯，我就去美味餐廳吃。": "If Mom isn't cooking dinner today, I'll go eat at Měiwèi Restaurant.",
+   "我媽媽跟明文的媽媽一樣，都在小學教書。": "My mother is just like Mingwen's mother: both teach at an elementary school.",
+   "王先生跟張先生一樣，都喜歡吃蛋糕。": "Mr. Wang is the same as Mr. Zhang: both like to eat cake.",
+   "李老師跟王老師一樣忙。": "Teacher Li is just as busy as Teacher Wang."
+  },
+  "drop_examples": [
+   "他的太陽眼鏡跟我的一樣貴。7.3"
+  ],
+  "add_examples": {
+   "3": [
+    {
+     "hanzi": "他的太陽眼鏡跟我的一樣貴。",
+     "pinyin": "Tā de tàiyáng yǎnjìng gēn wǒ de yíyàng guì.",
+     "english": "His sunglasses are just as expensive as mine."
+    }
+   ]
+  }
+ },
+ "comprehension": [
+  {
+   "q": "How does Gloria want her coffee?",
+   "options": [
+    "Black with sugar",
+    "With milk and no sugar",
+    "Iced with sugar",
+    "With cream and sugar"
+   ],
+   "answer": 1,
+   "refs": [
+    "加牛奶，不加糖"
+   ]
+  },
+  {
+   "q": "What does Lisa order to drink?",
+   "options": [
+    "A large hot coffee",
+    "A small iced black tea",
+    "A large iced water",
+    "A medium hot tea"
+   ],
+   "answer": 1,
+   "refs": [
+    "我要一杯小杯的冰紅茶"
+   ]
+  },
+  {
+   "q": "Why doesn't Lisa want the cake?",
+   "options": [
+    "She is full",
+    "It is too expensive",
+    "It is too sweet",
+    "She does not like cake"
+   ],
+   "answer": 2,
+   "refs": [
+    "蛋糕太甜了"
+   ]
+  },
+  {
+   "q": "What do you get free if you order a chicken sandwich?",
+   "options": [
+    "A piece of cake",
+    "A drink",
+    "A second sandwich",
+    "Nothing"
+   ],
+   "answer": 1,
+   "refs": [
+    "送您一杯飲料"
+   ]
+  },
+  {
+   "q": "How many chicken sandwiches do they order in the end?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "None"
+   ],
+   "answer": 1,
+   "refs": [
+    "兩個雞肉三明治"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   21.45,
+   121.0
+  ]
+ },
+ "split_n": {
+  "d1-16": {
+   "cuts": [
+    16
+   ],
+   "en": [
+    "Okay: one large hot coffee with milk and no sugar.",
+    "One small iced black tea, one piece of cake, two chicken sandwiches and two glasses of iced water. Please wait a moment; it'll be right out."
+   ]
+  }
+ }
+}

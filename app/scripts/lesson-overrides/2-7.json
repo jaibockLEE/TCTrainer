@@ -1,0 +1,136 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Chāojí Shìchǎng Zài Yóuyǒngchí Pángbiān"
+ },
+ "setting": "Gloria and Hexi welcome Lisa and Kevin to their new home and show them around.",
+ "english": {
+  "d1-2": "Welcome! Welcome to our home. Please come in.",
+  "d1-3": "Hexi, long time no see. Congratulations on your new home. This is a gift for you; I hope you like it.",
+  "d1-4": "Thank you. You're too kind.",
+  "d1-5": "Please come to the living room for some fruit and snacks.",
+  "d1-6": "Gloria, your home is big and beautiful. Show us around!",
+  "d1-7": "Sure. Downstairs in this house there are the living room and the kitchen; upstairs there are three bedrooms and a bathroom.",
+  "d1-8": "Is the swimming pool that Hexi often goes to far from your home?",
+  "d1-9": "It's not far. It's behind our house, and it takes only a few minutes to walk there. There's a big park across from our house, and I often go there for walks.",
+  "d1-10": "Where is the supermarket?",
+  "d1-11": "It's next to the swimming pool. When Hexi goes swimming, I go grocery shopping. It's very convenient.",
+  "d1-12": "Living here is really convenient. I want to move here too.",
+  "d1-13": "The weather is lovely today. Let's go for a walk outside this afternoon!",
+  "d1-1": "(Lisa and Kevin go together to Gloria and Hexi's new home.)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Lìshā gēn Kǎiwén yìqǐ qù Gāo Lìyǎ hé Héxī de xīn jiā)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "2": {
+    "en": "Location: where something is",
+    "zh": "在"
+   },
+   "3": {
+    "en": "幾: a few / ...-some",
+    "zh": "幾"
+   }
+  },
+  "pattern": {
+   "2": "N (place) + 在 + N + (的) + positional word",
+   "3": "幾 + measure word;  十 + 幾 + measure word"
+  },
+  "explanation": {
+   "2": [
+    "**在** plus a location tells where something is. The location is a noun followed by a positional word, such as 旁邊 (next to), 對面 (opposite), 左邊 (left), 右邊 (right), 前面 (in front), 後面 (behind): 公園旁邊 = next to the park.",
+    "The 的 between the noun and the positional word is optional: 在銀行（的）左邊."
+   ],
+   "3": [
+    "**幾** can stand for a small number from one to nine: 幾分鐘 means \"a few minutes\".",
+    "After 十 it gives a rough number between eleven and nineteen: 十幾個人 means somewhere from 11 to 19 people. It is a way to give a general number range."
+   ]
+  },
+  "examples_en": {
+   "游泳池在哪裡？": "Where is the swimming pool?",
+   "游泳池在公園旁邊。": "The swimming pool is next to the park.",
+   "超級市場在哪裡？": "Where is the supermarket?",
+   "超級市場在餐廳對面。": "The supermarket is across from the restaurant.",
+   "李老師家在哪裡？": "Where is Teacher Li's home?",
+   "李老師家在我家右邊。": "Teacher Li's home is to the right of my home.",
+   "咖啡店在哪裡？": "Where is the coffee shop?",
+   "咖啡店在銀行（的）左邊。": "The coffee shop is to the left of the bank.",
+   "游泳池很近，走路只要幾分鐘。": "The swimming pool is very close; it only takes a few minutes to walk there.",
+   "這個帽子要十幾塊錢。": "This hat costs around eleven to nineteen dollars.",
+   "他有十幾雙鞋。": "He has between eleven and nineteen pairs of shoes."
+  },
+  "omit": [
+   1
+  ]
+ },
+ "comprehension": [
+  {
+   "q": "What does Lisa bring to the new home?",
+   "options": [
+    "Fruit",
+    "A gift",
+    "A cake",
+    "Flowers"
+   ],
+   "answer": 1,
+   "refs": [
+    "送你們的禮物"
+   ]
+  },
+  {
+   "q": "What is on the upper floor of the house?",
+   "options": [
+    "The living room and kitchen",
+    "Three bedrooms and a bathroom",
+    "A garage",
+    "Two bedrooms and a study"
+   ],
+   "answer": 1,
+   "refs": [
+    "樓上有三個房間和一間浴室"
+   ]
+  },
+  {
+   "q": "Where is the swimming pool in relation to Hexi's home?",
+   "options": [
+    "Across the street",
+    "Behind the house",
+    "Next to the supermarket only",
+    "Far away"
+   ],
+   "answer": 1,
+   "refs": [
+    "在我家的後面"
+   ]
+  },
+  {
+   "q": "Where is the supermarket?",
+   "options": [
+    "Next to the swimming pool",
+    "Across from the park",
+    "Behind Gloria's house",
+    "Next to the restaurant"
+   ],
+   "answer": 0,
+   "refs": [
+    "在游泳池的旁邊"
+   ]
+  },
+  {
+   "q": "What do they decide to do this afternoon?",
+   "options": [
+    "Go swimming",
+    "Go shopping",
+    "Take a walk outside",
+    "Watch a movie"
+   ],
+   "answer": 2,
+   "refs": [
+    "去外面散步"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "title": {
+  "zh": "建築和生活的改變",
+  "pinyin": "Jiànzhù hàn Shēnghuó de Gǎibiàn",
+  "en": "Architecture and Lifestyle Changes"
+ },
+ "fix_pinyin": {
+  "“ ㄇ” ": ""
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "臺灣的居住空間和公共建築，隨著社會和科技的發展有了很大的改變，": "Taiwan's living spaces and public buildings have changed greatly along with the development of society and technology;",
+  "房子不但是人們生活的地方，而且可以看出一個地區的勞動文化和生活方式。": "a house is not only a place where people live, it also shows the working culture and way of life of a region.",
+  "以前，臺灣有很多三合院，這種傳統住宅主要強調大家庭的生活，": "In the past, Taiwan had many 三合院 (three-sided courtyard houses). This traditional kind of dwelling mainly stressed life in a large family,",
+  "「三代同堂」的家人住在一起。": "with \"three generations under one roof\" living together.",
+  "三合院看起來像一個「ㄇ」的形狀，三面是房屋，中間有一個廣場。": "A 三合院 looks like the shape \"ㄇ\", with buildings on three sides and a courtyard in the middle.",
+  "除了收穫的時候可以晒稻穀，平常家人也可以在廣場上一起做很多事情，": "Besides drying rice during the harvest, family members could also do many things together in the courtyard in ordinary times;",
+  "小孩子在那裡跑來跑去，大人也會在那裡做家事或是跟家人、鄰居喝茶聊天。": "children ran back and forth there, and adults would do housework there or drink tea and chat with family and neighbors.",
+  "日治時期，日本人在臺灣蓋了許多居住用的日式房子，日本式的房子是木造的，": "During the Japanese colonial period, the Japanese built many Japanese-style houses for living in, and these houses were made of wood;",
+  "蓋的方法和用的材料可以防止潮溼，調節溫度，讓人住起來覺得很舒服。": "the way they were built and the materials used could prevent dampness and regulate temperature, making them very comfortable to live in.",
+  "都市化以後，搬到城市工作的人越來越多，於是有了公寓和大樓。": "After urbanization, more and more people moved to the cities to work, and so apartments and high-rise buildings appeared.",
+  "這樣的房子可以住很多人，而且地點一般靠近公司、學校和商業區，交通便利，": "Such buildings can house many people, and they are generally close to companies, schools and business districts, with convenient transportation,",
+  "生活機能相當良好。不過，也因為大樓裡住戶多，鄰居可能互相都不認識。": "and quite good amenities. However, because a high-rise has many residents, neighbors may not know one another.",
+  "另外，為了適合小家庭或者單身住戶居住，": "In addition, to suit small families and people living alone,",
+  "現代的住宅越來越重視功能和空間的利用，比方說，開放式的廚房除了做飯，": "modern housing pays more and more attention to function and the use of space; for example, an open kitchen is used not only for cooking,",
+  "還有飯廳、客廳的功能。": "but also serves as a dining room and living room.",
+  "除了住宅，公共建築也越來越重要了。": "Besides housing, public buildings have also become more and more important.",
+  "以前，傳統市場或是廟口是大家見面談話、建立情感的地方，現在，": "In the past, traditional markets or temple fronts were places where everyone met, talked and built relationships; now,",
+  "住宅區附近出現了公共的圖書館、健身房、社區中心，讓人們可以參加各種活動，互相認識。": "public libraries, gyms and community centers have appeared near residential areas, so that people can join all kinds of activities and get to know one another.",
+  "近年來，在建築技術方面，融入了智慧系統和綠建築的概念，": "In recent years, in terms of building technology, the ideas of smart systems and green buildings have been brought in.",
+  "智慧系統的科技設備讓生活更方便，比方說，手機可以調節燈光，": "The technological equipment of a smart system makes life more convenient; for example, a phone can adjust the lights",
+  "也可以控制電器設備的開關。": "and can also control the switches of electrical appliances.",
+  "綠建築則裝置了許多保護環境的設備，這些設備不但可以保護環境，還可以省電、省水。": "Green buildings, on the other hand, are fitted with many devices that protect the environment; these devices not only protect the environment but also save electricity and water.",
+  "從三合院到大樓、從傳統市場到社區中心，臺灣的建築反映了人們生活習慣的改變。": "From courtyard houses to high-rises, and from traditional markets to community centers, Taiwan's buildings reflect changes in people's way of life.",
+  "未來，建築還會繼續發展，給人們帶來更好的生活品質。": "In the future, architecture will keep developing and bring people a better quality of life."
+ },
+ "setting": "An essay on how housing and public buildings in Taiwan have changed from courtyard houses to smart, green buildings.",
+ "blurb": "How Taiwan's homes and public buildings have changed, from courtyard houses to smart green buildings.",
+ "intro_body": [
+  "This reading follows Taiwan's buildings through time: the traditional 三合院 (three-sided courtyard house), Japanese-style wooden houses, apartments and high-rises, and today's smart and green buildings.",
+  "Listen for how each kind of building matched the way people lived."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "V來V去",
+   "en": "V back and forth / over and over",
+   "pattern": "V + 來 + V + 去",
+   "explanation": [
+    "Repeating a verb in the frame **V來V去** shows an action that goes back and forth or is repeated again and again. With movement verbs (跑, 走) it means moving back and forth; with verbs like 看, 想 or 吃 it means doing something many times.",
+    "The sentence often goes on to a result or decision, frequently with 還是 (\"still\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "家人可以在廣場上一起做很多事情，小孩子在那裡跑來跑去，大人在那裡喝茶聊天。",
+     "english": "Family members could do many things together in the courtyard: children ran back and forth there, while adults drank tea and chatted."
+    },
+    {
+     "hanzi": "小張想租一個合適的房子，他看來看去，還是決定住在大樓裡，因為覺得有管理員比較安全。",
+     "english": "Xiao Zhang wanted to rent a suitable home. After looking and looking, he still decided to live in a high-rise, because he felt that having a building manager was safer."
+    },
+    {
+     "hanzi": "他緊張的時候，總是一個人在院子走來走去。",
+     "english": "When he is nervous, he always paces back and forth by himself in the yard."
+    }
+   ],
+   "watch_out": "The same verb appears on both sides: 看來看去, 想來想去. Two different verbs do not fit this frame."
+  },
+  {
+   "zh": "於是",
+   "en": "so, and so, thereupon",
+   "pattern": "Clause 1，於是 + Clause 2",
+   "explanation": [
+    "**於是** links two events in which the second follows from, or is a reaction to, the first: \"and so\", \"thereupon\". The first clause gives a situation; the second says what happened or what someone decided next.",
+    "It is common in narration of past events. 所以 states a cause and effect more directly, while 於是 moves the story forward."
+   ],
+   "examples": [
+    {
+     "hanzi": "都市化以後，搬到城市工作的人越來越多，於是有了公寓和大樓。",
+     "english": "After urbanization, more and more people moved to the city to work, and so low-rise and high-rise apartment buildings appeared."
+    },
+    {
+     "hanzi": "他學會了華語，於是決定到臺灣去工作。",
+     "english": "He learned Mandarin, so he decided to go and work in Taiwan."
+    },
+    {
+     "hanzi": "今天天氣變冷了，於是大家都穿上了外套。",
+     "english": "The weather turned cold today, so everyone put on a coat."
+    }
+   ]
+  },
+  {
+   "zh": "則",
+   "en": "while, on the other hand (contrast)",
+   "pattern": "A…，B則…",
+   "explanation": [
+    "**則** marks a contrast between two subjects or two things: \"while\", \"whereas\". It comes right after the second subject (B則…), and the two clauses are usually parallel.",
+    "It is a written-style word, common in essays and reports."
+   ],
+   "examples": [
+    {
+     "hanzi": "智慧系統的科技設備讓生活更方便，綠建築則裝置了許多保護環境的設備。",
+     "english": "The technological equipment of a smart system makes life more convenient, while green buildings are fitted with many devices that protect the environment."
+    },
+    {
+     "hanzi": "三合院強調大家庭一起生活，大樓則適合單身或小家庭居住。",
+     "english": "Courtyard houses emphasize a big family living together, whereas high-rise buildings suit singles or small families."
+    },
+    {
+     "hanzi": "我喜歡住在熱鬧的城市，他則喜歡住在安靜的鄉下。",
+     "english": "I like living in a lively city, while he prefers living in the quiet countryside."
+    }
+   ]
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "How is a traditional 三合院 laid out?",
+   "options": [
+    "One tall building with a garden on the roof",
+    "A row of shops along a street",
+    "Buildings on three sides with a courtyard in the middle",
+    "Four houses around a swimming pool"
+   ],
+   "answer": 2,
+   "refs": [
+    "三面是房屋"
+   ]
+  },
+  {
+   "q": "Why were the Japanese-style wooden houses comfortable to live in?",
+   "options": [
+    "The way they were built and their materials prevented dampness and regulated temperature",
+    "They had elevators",
+    "They were built on top of a mountain",
+    "They were made of concrete"
+   ],
+   "answer": 0,
+   "refs": [
+    "防止潮溼"
+   ]
+  },
+  {
+   "q": "What happened after urbanization, according to the text?",
+   "options": [
+    "People stopped living in cities",
+    "All markets were closed",
+    "Courtyard houses became more popular",
+    "More people moved to cities to work, and apartments and high-rises appeared"
+   ],
+   "answer": 3,
+   "refs": [
+    "都市化以後"
+   ]
+  },
+  {
+   "q": "What downside of living in a high-rise does the text mention?",
+   "options": [
+    "The rent is always very low",
+    "It has no public transportation nearby",
+    "With so many residents, neighbors may not know one another",
+    "It is too far from schools"
+   ],
+   "answer": 2,
+   "refs": [
+    "鄰居可能互相都不認識"
+   ]
+  },
+  {
+   "q": "What do green buildings do?",
+   "options": [
+    "They let phones control the lights",
+    "They have devices that protect the environment and save electricity and water",
+    "They are only built in the countryside",
+    "They use only wood as building material"
+   ],
+   "answer": 1,
+   "refs": [
+    "綠建築則"
+   ]
+  }
+ ]
+}

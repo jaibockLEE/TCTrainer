@@ -1,0 +1,137 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Gǎn’ēn Jié"
+ },
+ "setting": "Lisa and Gloria plan a Thanksgiving gathering for friends who cannot go home.",
+ "english": {
+  "d1-1": "Hi, Gloria! What are you thinking about?",
+  "d1-2": "Lisa, I'm thinking about how to spend Thanksgiving.",
+  "d1-3": "There are only ten days from now until Thanksgiving. You'd better decide quickly!",
+  "d1-4": "I'd like to invite foreign friends who can't go home to my house. Celebrating together is livelier.",
+  "d1-5": "Great! Can I come? I've been very busy with work lately and don't have time to go home for the holiday.",
+  "d1-6": "You're very welcome! I'm going to cook lots of dishes and I'm afraid I won't have enough time. Could you come a bit early to help?",
+  "d1-7": "No problem. You could ask each friend to bring a little something to eat; that would make things a bit easier.",
+  "d1-8": "That's a good suggestion. I'll roast a turkey and make mashed potatoes and a salad. I'll ask my friends to bring bread, desserts, drinks and fruit.",
+  "d1-9": "I'll bring a pumpkin pie. Pumpkins in autumn are delicious.",
+  "d1-10": "I heard Du Xiang is very good at making bread, so I'll ask him to bring the bread.",
+  "d1-11": "Ask Zhang Jiaan too. It seems she isn't planning to go back home either.",
+  "d1-12": "If she comes, ask her to bring drinks or fruit.",
+  "d1-13": "This year's Thanksgiving is sure to be really fun!",
+  "d1-14": "Celebrating the holiday with friends makes me happy, too."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "從……到……: from ... to ... (time)",
+    "zh": "從……到……"
+   },
+   "2": {
+    "en": "早 / 晚 + 一點: a bit earlier / later",
+    "zh": "早 / 晚 + 一點 + V"
+   },
+   "3": {
+    "en": "Vs + 一點: a bit more / less",
+    "zh": "Vs + 一點"
+   }
+  },
+  "pattern": {
+   "1": "從 + start time + 到 + end time",
+   "2": "S + 早 / 晚 + 一點 + V",
+   "3": "Vs + 一點"
+  },
+  "explanation": {
+   "1": [
+    "This pattern gives the beginning and end of a stretch of time: \"from ... to ...\".",
+    "You already know **從 place A 到 place B** for locations (Book 2, Lesson 6); here the two ends are times."
+   ],
+   "2": [
+    "**早** or **晚** placed before **一點** forms an adverbial phrase meaning \"a bit earlier\" or \"a bit later\" than usual or than planned. It goes before the verb."
+   ],
+   "3": [
+    "Putting **一點** after a stative verb (an adjective) means the quality is \"a bit more\" or \"a bit less\" than expected or than something else."
+   ]
+  },
+  "examples_en": {
+   "從現在到晚上，我都不要吃東西。": "I don't want to eat anything from now until tonight.",
+   "從2020年到2022年，張先生都在貿易公司工作。": "Mr. Zhang worked at a trading company from 2020 to 2022.",
+   "星期五晚上，從七點到八點半，我要上課。": "On Friday evenings I have class from seven to eight-thirty.",
+   "媽媽從上個星期到今天，都在準備感恩節的烤火雞。": "From last week until today, Mom has been preparing the roast turkey for Thanksgiving.",
+   "快要下雨了，我得早一點回家。": "It's about to rain; I'd better go home a little earlier.",
+   "明天有很多事，我應該早一點去公司。": "I have a lot to do tomorrow, so I should go to the office a bit earlier.",
+   "高莉亞現在不在家，你晚一點給她打電話。": "Gloria isn't home right now; call her a bit later.",
+   "客人五點到，我晚一點再烤麵包。": "The guests arrive at five, so I will bake the bread a little later.",
+   "今年夏天比去年夏天熱一點。": "This summer is a bit hotter than last summer.",
+   "週末的時候不做飯，媽媽輕鬆一點。": "On weekends when she doesn't cook, Mom has it a little easier.",
+   "我想住得離公司近一點，所以打算搬家。": "I want to live a bit closer to the company, so I plan to move.",
+   "雖然這件衣服貴一點，可是穿起來比較舒服。": "Although this garment is a little more expensive, it is more comfortable to wear."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What is Gloria thinking about?",
+   "options": [
+    "What to cook for dinner",
+    "How to spend Thanksgiving",
+    "Where to go on vacation",
+    "How to find a new job"
+   ],
+   "answer": 1,
+   "refs": [
+    "我在想怎麼過感恩節"
+   ]
+  },
+  {
+   "q": "How many days are there until Thanksgiving?",
+   "options": [
+    "Seven",
+    "Fourteen",
+    "Twenty",
+    "Ten"
+   ],
+   "answer": 3,
+   "refs": [
+    "只有十天"
+   ]
+  },
+  {
+   "q": "What will Lisa bring?",
+   "options": [
+    "A pumpkin pie",
+    "Bread",
+    "Drinks",
+    "A salad"
+   ],
+   "answer": 0,
+   "refs": [
+    "我帶南瓜派"
+   ]
+  },
+  {
+   "q": "Why does Gloria ask Du Xiang to bring the bread?",
+   "options": [
+    "He lives close by",
+    "He has a large oven",
+    "He asked to",
+    "He is very good at making bread"
+   ],
+   "answer": 3,
+   "refs": [
+    "杜翔很會做麵包"
+   ]
+  },
+  {
+   "q": "What will Zhang Jiaan be asked to bring if she comes?",
+   "options": [
+    "Dessert",
+    "Turkey",
+    "Drinks or fruit",
+    "Potatoes"
+   ],
+   "answer": 2,
+   "refs": [
+    "飲料或是水果"
+   ]
+  }
+ ]
+}

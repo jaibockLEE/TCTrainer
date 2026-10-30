@@ -1,0 +1,153 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Gōngsī Pài Wǒ Dào Zhèlǐ Gōngzuò"
+ },
+ "setting": "Wang Mingwen phones Gloria after his company has sent him to work in the U.S.",
+ "english": {
+  "d1-1": "Hello! May I ask, is this Gloria?",
+  "d1-2": "Speaking. Who is this?",
+  "d1-3": "It's Wang Mingwen. Do you still remember me?",
+  "d1-4": "Wow! Wang Mingwen, of course I remember. Are you traveling in the U.S.?",
+  "d1-5": "No, my company has sent me to work at its branch office in the U.S.",
+  "d1-6": "What company do you work for now?",
+  "d1-7": "I work at a technology company. Because I understand the situation in the U.S. fairly well, the company sent me here.",
+  "d1-8": "That's great! How long will you be here?",
+  "d1-9": "The company hopes I will be here for at least a year.",
+  "d1-10": "I know that Taiwan has developed quite well in computer technology, and many companies are famous.",
+  "d1-11": "Yes! Our company works with companies in many countries, and our products are sold all over the world.",
+  "d1-12": "You went back to Taiwan right after you graduated. I thought you would keep working in Taiwan.",
+  "d1-13": "Although Taiwan is great, work experience in the U.S. will be of help to my future.",
+  "d1-14": "You've only just arrived. Is work busy?",
+  "d1-15": "The first month was very busy; this month it is a bit easier.",
+  "d1-16": "Well then, when you have free time, let's arrange a time to meet."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "還: still",
+    "zh": "還"
+   },
+   "2": {
+    "en": "對: to, toward",
+    "zh": "對"
+   },
+   "3": {
+    "en": "V + 到: up to, until",
+    "zh": "V + 到"
+   },
+   "4": {
+    "en": "對……有 + N: have (interest, experience...) in",
+    "zh": "S + 對……有 + N"
+   }
+  },
+  "pattern": {
+   "1": "S + 還 + V / Vs;  S + 還 + 不 / 沒 + V",
+   "2": "S + 對 + person / thing + V",
+   "3": "V + 到 + place / time",
+   "4": "S + 對 + topic + (很) 有 + noun"
+  },
+  "explanation": {
+   "1": [
+    "The adverb **還** here means \"still\": an action goes on or a situation remains. It comes before the verb or verb phrase: 我還想喝咖啡 \"I still want to drink coffee\".",
+    "With 不 or 沒 it means \"still not\" or \"not yet\": 我還不知道他的名字 \"I still don't know his name\".",
+    "This is a new meaning of 還. In Book 1, Lesson 6 it meant \"also, in addition\"."
+   ],
+   "2": [
+    "The preposition **對** introduces the person or thing that an action or attitude is directed at: \"to\", \"toward\", \"regarding\"."
+   ],
+   "3": [
+    "**到** after a verb marks the end point of the action. The end point can be a place (搬到這裡 \"move here\") or a time (學到明年 \"study until next year\")."
+   ],
+   "4": [
+    "This pattern describes a person's attitude toward, or relation to, a thing or topic. **有 + an abstract noun** (幫助 \"help\", 興趣 \"interest\", 經驗 \"experience\", 好處 \"benefit\") works like a stative verb, so a degree adverb can go before it: 林老師對教華語很有經驗 \"Teacher Lin has a lot of experience teaching Mandarin\".",
+    "The degree word can also sit inside the noun phrase: 張家安對照相有很大的興趣 \"Zhang Jiaan is greatly interested in photography\"."
+   ]
+  },
+  "examples_en": {
+   "已經五月了，天氣還很冷。": "It's already May and the weather is still cold.",
+   "時間還早，我想晚一點出門。": "It's still early; I'd like to leave a bit later.",
+   "你還頭痛嗎？要不要去看醫生？": "Do you still have a headache? Do you want to see a doctor?",
+   "雖然工作很忙，但是我還想繼續學華語。": "Although work is busy, I still want to keep studying Mandarin.",
+   "我對爸爸說：「生日快樂」。": "I said \"Happy birthday\" to Dad.",
+   "下課了，老師對大家說再見。": "Class was over, and the teacher said goodbye to everyone.",
+   "媽媽對自己的身體很注意。": "Mom pays close attention to her own health.",
+   "那家餐廳的服務員對我們很客氣。": "The waiters at that restaurant are very polite to us.",
+   "張家安從東部搬到這裡。": "Zhang Jiaan moved here from the east.",
+   "王明文希望找到一個喜歡的工作。": "Wang Mingwen hopes to find a job he likes.",
+   "張家安打算繼續學華語學到明年。": "Zhang Jiaan plans to keep studying Mandarin until next year.",
+   "從這裡搭飛機搭到那裡差不多三個小時。": "It takes almost three hours to fly from here to there.",
+   "運動對身體健康有幫助。": "Exercise is good for your health.",
+   "哥哥對電腦遊戲很有興趣。": "My older brother is very interested in computer games.",
+   "有工作經驗對未來找工作有幫助。": "Having work experience helps when looking for a job in the future.",
+   "我對教書沒有經驗。": "I have no experience teaching."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Why did Wang Mingwen come to the U.S.?",
+   "options": [
+    "To travel",
+    "To study",
+    "His company sent him to work at its U.S. branch",
+    "To visit Gloria"
+   ],
+   "answer": 2,
+   "refs": [
+    "公司派我來美國"
+   ]
+  },
+  {
+   "q": "How long does the company want him to stay?",
+   "options": [
+    "At least a year",
+    "Three months",
+    "Six months",
+    "Two weeks"
+   ],
+   "answer": 0,
+   "refs": [
+    "至少來這裡一年"
+   ]
+  },
+  {
+   "q": "Why was Wang Mingwen the one sent?",
+   "options": [
+    "He is the youngest",
+    "He speaks German",
+    "He asked to go",
+    "He understands the situation in the U.S. fairly well"
+   ],
+   "answer": 3,
+   "refs": [
+    "對美國的情形比較了解"
+   ]
+  },
+  {
+   "q": "How is his work now?",
+   "options": [
+    "It is easier than the first month",
+    "It is still extremely busy",
+    "He has no work yet",
+    "He has changed companies"
+   ],
+   "answer": 0,
+   "refs": [
+    "這個月輕鬆一點"
+   ]
+  },
+  {
+   "q": "What does Gloria suggest at the end?",
+   "options": [
+    "Having dinner tonight",
+    "Fixing a time to meet when he has free time",
+    "Visiting his company",
+    "Calling again next year"
+   ],
+   "answer": 1,
+   "refs": [
+    "再約時間見面"
+   ]
+  }
+ ]
+}

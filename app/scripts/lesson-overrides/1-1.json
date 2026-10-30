@@ -1,0 +1,155 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Nín Hǎo"
+ },
+ "setting": "Two people meet for the first time and introduce themselves.",
+ "english": {
+  "d1-1": "Hello.",
+  "d1-2": "Hello.",
+  "d1-3": "My family name is Wang. May I ask what your family name is?",
+  "d1-4": "My family name is Lee, and my given name is Gloria. What is your name?",
+  "d1-5": "My name is Mingwen. May I ask what country you are from?",
+  "d1-6": "I am American. And you?",
+  "d1-7": "I am Taiwanese."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "姓 and 叫: saying your name",
+    "zh": "姓 / 叫"
+   },
+   "2": {
+    "en": "是: \"to be\"",
+    "zh": "是"
+   },
+   "3": {
+    "en": "什麼: \"what\" in questions",
+    "zh": "什麼"
+   }
+  },
+  "pattern": {
+   "1": "S + 姓 + family name;  S + 叫 + given name / full name",
+   "2": "S + 是 + name / nationality",
+   "3": "S + V + 什麼名字 / 什麼"
+  },
+  "explanation": {
+   "1": [
+    "**姓** is a verb. It is followed by a family name: 我姓王 means \"My family name is Wang\".",
+    "**叫** is a verb. It is followed by a given name or a full name: 我叫明文 means \"My name is Mingwen\"."
+   ],
+   "2": [
+    "**是** links two things that are the same. In this lesson it is followed by a name or a nationality."
+   ],
+   "3": [
+    "**什麼** means \"what\". In Chinese the question word stays where the answer would go, so the word order is the same as in a statement.",
+    "In this lesson 什麼名字 asks for a name, and 姓什麼 asks for a family name."
+   ]
+  },
+  "examples_en": {
+   "我姓王。": "My family name is Wang.",
+   "我姓Lee。": "My family name is Lee.",
+   "我姓張。": "My family name is Zhang.",
+   "我叫明文。": "My name is Mingwen.",
+   "我叫Gloria。": "My name is Gloria.",
+   "我叫王明文。": "My full name is Wang Mingwen.",
+   "我姓Lee，叫Gloria。": "My family name is Lee and my given name is Gloria.",
+   "我是明文。": "I am Mingwen.",
+   "我是Gloria Lee。": "I am Gloria Lee.",
+   "我是臺灣人。": "I am Taiwanese.",
+   "Gloria Lee是美國人。": "Gloria Lee is American.",
+   "請問您叫什麼名字？": "May I ask what your name is?",
+   "他叫什麼名字？": "What is his name?",
+   "明文姓什麼？": "What is Mingwen's family name?",
+   "Gloria姓什麼？": "What is Gloria's family name?",
+   "明文姓王。": "Mingwen's family name is Wang.",
+   "Gloria姓Lee。": "Gloria's family name is Lee."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What is Mingwen's family name?",
+   "options": [
+    "Wang",
+    "Lee",
+    "Zhang",
+    "Gloria"
+   ],
+   "answer": 0,
+   "refs": [
+    "我姓王"
+   ]
+  },
+  {
+   "q": "What is Gloria's family name?",
+   "options": [
+    "Wang",
+    "Lee",
+    "Mingwen",
+    "Zhang"
+   ],
+   "answer": 1,
+   "refs": [
+    "我姓Lee"
+   ]
+  },
+  {
+   "q": "Where is Gloria from?",
+   "options": [
+    "Taiwan",
+    "France",
+    "The United States",
+    "Japan"
+   ],
+   "answer": 2,
+   "refs": [
+    "我是美國人"
+   ]
+  },
+  {
+   "q": "Where is Mingwen from?",
+   "options": [
+    "The United States",
+    "Taiwan",
+    "Canada",
+    "Korea"
+   ],
+   "answer": 1,
+   "refs": [
+    "我是臺灣人"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   17.7,
+   43.44
+  ],
+  "boundaries": [
+   [
+    18.63,
+    19.44
+   ],
+   [
+    20.52,
+    21.12
+   ],
+   [
+    24.39,
+    25.22
+   ],
+   [
+    30.73,
+    31.5
+   ],
+   [
+    36.26,
+    37.27
+   ],
+   [
+    40.31,
+    41.22
+   ]
+  ]
+ }
+}

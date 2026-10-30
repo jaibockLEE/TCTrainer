@@ -1,0 +1,182 @@
+{
+ "title": {
+  "zh": "原住民族的祭典",
+  "pinyin": "Yuánzhùmínzú de Jìdiǎn",
+  "en": "Indigenous Peoples Festivals"
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "臺灣的原住民族有十六個族群，因為各族群的傳統習俗和生活方式不同，": "Taiwan has sixteen Indigenous peoples. Because each group's traditional customs and way of life are different,",
+  "所以對天地鬼神表達尊敬以及感謝的方式也有些不同。": "the ways in which they express respect and gratitude to heaven, earth, spirits and gods also differ somewhat.",
+  "例如：": "For example:",
+  "阿美族的豐年祭、賽夏族的祖靈祭、布農族的射耳祭、排灣族的五年祭、雅美族（達悟族）的飛魚祭等。": "the Amis Harvest Festival, the Saisiyat Ancestral Spirit Ceremony, the Bunun Ear-Shooting Festival, the Paiwan Five-Year Ceremony, the Yami (Tao) Flying Fish Festival, and so on.",
+  "這些祭典不僅表現出族群對自然的尊敬，也包含祖先的智慧，": "These ceremonies not only show each group's respect for nature, but also contain the wisdom of their ancestors,",
+  "讓文化一代一代地傳下去。": "allowing the culture to be handed down from generation to generation.",
+  "不同族群的祭典各有特色，以下介紹幾個祭典。": "The ceremonies of different groups each have their own features; here are a few of them.",
+  "阿美族─豐年祭": "Amis: Harvest Festival",
+  "阿美族人口多，部落規模大，各種祭典活動非常多，以每年的豐年祭最盛大，": "The Amis have a large population and large tribal communities, and they hold a great many kinds of ceremonies, of which the annual Harvest Festival is the grandest",
+  "也最具代表性。豐年祭是阿美族人在每年收穫後，為了感謝天地而舉行的祭典。": "and the most representative. The Harvest Festival is a ceremony the Amis hold every year after the harvest, to thank heaven and earth.",
+  "從七月開始，各部落根據收穫的時間決定祭典的日期，大概進行一天到七天。": "Starting in July, each tribe decides the date of the ceremony according to its harvest time, and it lasts roughly one to seven days.",
+  "慶祝的活動，除了大家一起唱歌跳舞，還有比賽，像賽跑、拔河、射箭等。": "The celebrations include, besides everyone singing and dancing together, competitions such as foot races, tug-of-war and archery.",
+  "豐年祭不但有宗教、文化的意義，同時也增進族人的凝聚力。": "The Harvest Festival not only has religious and cultural meaning, but also strengthens the cohesion of the people.",
+  "賽夏族─祖靈祭": "Saisiyat: Ancestral Spirit Ceremony",
+  "在賽夏族的文化裡，祖靈信仰是保佑族人的主要力量，影響族人日常生活和運氣，": "In Saisiyat culture, belief in ancestral spirits is the main force that protects the people, affecting their daily life and luck,",
+  "如果有族人出遠門就會用酒、肉來祭祀祖靈。": "and if someone is going on a long journey, wine and meat are used to make offerings to the ancestral spirits.",
+  "祖靈祭在春季與秋季舉行，春季在農曆六月稻米播種後；": "The Ancestral Spirit Ceremony is held in spring and autumn; the spring one is after the rice is sown in the sixth lunar month,",
+  "秋季在農曆十一月農作物收穫時，目的是祭祀族中過世的祖先。": "and the autumn one is in the eleventh lunar month when the crops are harvested; its purpose is to make offerings to the clan's ancestors who have passed away.",
+  "祖靈祭的儀式是男性家長用手沾祭匙裡的水，碰每一個家人的嘴，代表祖先的保佑。": "In the ritual, the male head of the family dips his hand in the water in the offering spoon and touches the mouth of each family member, which represents the ancestors' blessing.",
+  "雅美族（達悟族）─飛魚祭": "Yami (Tao): Flying Fish Festival",
+  "雅美族是臺灣唯一在本島以外的原住民族，在臺東東邊的蘭嶼島上，": "The Yami are the only Indigenous people of Taiwan who live outside the main island, on Orchid Island (Lanyu) east of Taitung,",
+  "有明顯的海洋文化特質。": "where they have clear characteristics of a maritime culture.",
+  "雅美族的飛魚祭，從每年農曆二月到三月開始舉行。": "The Yami Flying Fish Festival begins each year between the second and third months of the lunar calendar.",
+  "飛魚是蘭嶼島上這個時期主要的食物，飛魚祭包括三個階段。": "Flying fish are the main food on Orchid Island at this time of year, and the Flying Fish Festival has three stages.",
+  "招魚祭是為了祈求收獲豐富。飛魚收藏祭是把晒乾的飛魚收藏起來。": "The Calling Fish ceremony is held to pray for a rich catch. The Flying Fish Storage ceremony is for putting away the sun-dried flying fish.",
+  "終食祭在中秋節前後舉行，是最後一次享用飛魚。": "The Final Meal ceremony is held around the Mid-Autumn Festival and is the last time the flying fish are enjoyed.",
+  "飛魚祭除了延續雅美族人的文化，也包含對自然環境的尊敬，和生態保育的觀念。": "Besides continuing Yami culture, the Flying Fish Festival also includes respect for the natural environment and the idea of ecological conservation."
+ },
+ "setting": "An essay introducing Taiwan's Indigenous peoples and three of their ceremonies: the Amis Harvest Festival, the Saisiyat Ancestral Spirit Ceremony and the Yami Flying Fish Festival.",
+ "blurb": "An essay on Taiwan's Indigenous peoples' ceremonies: harvest, ancestors and flying fish.",
+ "intro_body": [
+  "This reading introduces Taiwan's Indigenous peoples and three of their important ceremonies: the Amis Harvest Festival, the Saisiyat Ancestral Spirit Ceremony and the Yami (Tao) Flying Fish Festival.",
+  "Listen for when each ceremony is held and what it is for."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "一M一M地V",
+   "en": "V one M after another",
+   "pattern": "一 + measure word + 一 + measure word + 地 + V",
+   "explanation": [
+    "Repeating a measure word as **一M一M地** describes something happening in succession, one unit after another: generation after generation (一代一代), family after family (一家一家), stop after stop (一站一站).",
+    "**地** joins this adverbial phrase to the verb, and 下去 often follows when the action continues over time."
+   ],
+   "examples": [
+    {
+     "hanzi": "這些祭典包含祖先的智慧，讓文化一代一代地傳下去。",
+     "english": "These ceremonies contain the wisdom of the ancestors, allowing the culture to be passed down from one generation to the next."
+    },
+    {
+     "hanzi": "因為附近的環境越來越不好，這裡的住戶一家一家地搬走。",
+     "english": "Because the surrounding environment is getting worse and worse, the residents here are moving away one family after another."
+    },
+    {
+     "hanzi": "我打算夏天的時候，坐東部鐵路從花蓮到臺東，一站一站地玩下去。",
+     "english": "This summer I plan to take the eastern railway from Hualien to Taitung, enjoying it stop by stop."
+    }
+   ]
+  },
+  {
+   "zh": "以…最…",
+   "en": "among …, … is the most …",
+   "pattern": "在 + group + 中，以 + A + 最 + Adj / V",
+   "explanation": [
+    "**以 A 最…** picks out A as the one that is the most … within a group or category. The group is often stated first with 在…中, then 以 introduces the winner.",
+    "It is a written-style pattern; in speech you would say 在…裡，A最…."
+   ],
+   "examples": [
+    {
+     "hanzi": "阿美族人口多，部落規模大。各種祭典活動非常多，以每年的豐年祭最盛大，也最具代表性。",
+     "english": "The Amis have a large population and large tribal communities. They hold a great many ceremonies, of which the annual Harvest Festival is the grandest and the most representative."
+    },
+    {
+     "hanzi": "在臺灣的房屋類型中，以公寓的租金最便宜。",
+     "english": "Among the types of housing in Taiwan, the rent is cheapest for a low-rise apartment."
+    },
+    {
+     "hanzi": "在臺灣的宗教活動中，以媽祖遶境參加的人數最多。",
+     "english": "Among religious events in Taiwan, the Mazu procession has the largest number of participants."
+    }
+   ]
+  },
+  {
+   "zh": "為了…而…",
+   "en": "in order to …",
+   "pattern": "為了 + purpose + 而 + action",
+   "explanation": [
+    "**為了** introduces the purpose or goal, and **而** links it to the action taken to reach it: \"[action] in order to [purpose]\". In this written-style pattern the purpose phrase comes before 而.",
+    "The whole 為了…而… phrase can modify a noun with 的, as in 為了感謝天地而舉行的祭典."
+   ],
+   "examples": [
+    {
+     "hanzi": "豐年祭是阿美族人為了感謝天地而舉行的祭典。",
+     "english": "The Harvest Festival is a ceremony that the Amis hold in order to thank heaven and earth."
+    },
+    {
+     "hanzi": "這條鐵路是為了運送發電的機器而建造的。",
+     "english": "This railway was built in order to transport machinery for power generation."
+    },
+    {
+     "hanzi": "她為了住得安全而選擇管理良好的大樓。",
+     "english": "She chose a well-managed high-rise in order to live safely."
+    }
+   ],
+   "watch_out": "Here 而 does not mean \"and\": it marks the action that serves the purpose."
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "How many Indigenous peoples does the text say Taiwan has?",
+   "options": [
+    "Twenty",
+    "Sixteen",
+    "Twelve",
+    "Eight"
+   ],
+   "answer": 1,
+   "refs": [
+    "十六個族群"
+   ]
+  },
+  {
+   "q": "What is the Amis Harvest Festival held for?",
+   "options": [
+    "To welcome tourists",
+    "To start the rice planting",
+    "To celebrate the new year",
+    "To thank heaven and earth after the harvest"
+   ],
+   "answer": 3,
+   "refs": [
+    "為了感謝天地"
+   ]
+  },
+  {
+   "q": "In the Saisiyat ceremony described, what does the male head of the family do?",
+   "options": [
+    "He shoots an arrow at an ear",
+    "He dips his hand in the water in the offering spoon and touches each family member's mouth",
+    "He walks around the island",
+    "He catches a flying fish"
+   ],
+   "answer": 1,
+   "refs": [
+    "男性家長"
+   ]
+  },
+  {
+   "q": "What makes the Yami (Tao) people different from the other Indigenous peoples of Taiwan?",
+   "options": [
+    "They live in the highest mountains",
+    "They do not hold any ceremonies",
+    "They are the largest group",
+    "They are the only one living outside the main island, on Orchid Island"
+   ],
+   "answer": 3,
+   "refs": [
+    "唯一在本島以外"
+   ]
+  },
+  {
+   "q": "What does the Flying Fish Festival include besides continuing Yami culture?",
+   "options": [
+    "A rice-planting ritual",
+    "Respect for the natural environment and the idea of ecological conservation",
+    "A tug-of-war contest",
+    "A bicycle race"
+   ],
+   "answer": 1,
+   "refs": [
+    "生態保育的觀念"
+   ]
+  }
+ ]
+}

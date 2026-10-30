@@ -1,0 +1,183 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Xué Huáyǔ Nán Bù Nán?"
+ },
+ "setting": "Lisa and Gloria take a coffee break and talk about learning Chinese.",
+ "english": {
+  "d1-1": "Gloria, take a break. Let us go and have a cup of coffee.",
+  "d1-2": "OK. I have been very busy today, and I need to take a break now.",
+  "d1-3": "(In the lounge.)",
+  "d1-4": "How is your Chinese study going now?",
+  "d1-5": "I think I am doing quite well.",
+  "d1-6": "Is learning Chinese hard?",
+  "d1-7": "I think speaking is not hard, but writing characters is a little hard.",
+  "d1-8": "How many characters can you write?",
+  "d1-9": "About thirty characters. I can also write my Chinese name.",
+  "d1-10": "Who do you usually practice speaking with?",
+  "d1-11": "I often chat with Mingwen to practice my Chinese."
+ },
+ "lines": {
+  "d1-3": {
+   "pinyin": "(Xiūxí shì)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "得: how well someone does something",
+    "zh": "得"
+   },
+   "2": {
+    "en": "有一點: \"a little\"",
+    "zh": "有一點"
+   },
+   "3": {
+    "en": "會: \"can, know how to\"",
+    "zh": "會"
+   },
+   "4": {
+    "en": "多少 and 幾: \"how many\"",
+    "zh": "多少 / 幾"
+   }
+  },
+  "pattern": {
+   "1": "S + V + O, V + 得 + adjective",
+   "2": "S + 有一點 + adjective",
+   "3": "S + 會 + V (+ O);  S + 不會 + V;  S + 會不會 + V?",
+   "4": "S + V + 多少 (+ measure word) + N;  S + V + 幾 + measure word + N"
+  },
+  "explanation": {
+   "1": [
+    "To say how well someone does something, repeat the verb: first verb + object, then verb + **得** + a describing word. 她唱歌，唱得很好 \"She sings very well\".",
+    "The question is 怎麼樣 or 好不好: 他跳得怎麼樣？ The negative puts 不 before the describing word: 唱得不好."
+   ],
+   "2": [
+    "**有一點** (often shortened to 有點) means \"a little\" or \"somewhat\". It is used before an adjective that has a negative feeling: 有一點難 \"a little hard\", 有點貴 \"a bit expensive\".",
+    "Do not use it with a positive word: you cannot say 有一點好吃."
+   ],
+   "3": [
+    "**會** means \"can\" in the sense of a skill you have learned. It goes before the main verb.",
+    "Negative: **不會**. Question: 會不會 or add 嗎."
+   ],
+   "4": [
+    "Both **多少** and **幾** ask \"how many\" or \"how much\". 多少 can be used for any amount and the measure word can be left out.",
+    "**幾** is used for small numbers (under about ten) and always needs a measure word: 幾個弟弟."
+   ]
+  },
+  "examples_en": {
+   "Gloria學華語，學得怎麼樣？": "How is Gloria doing at learning Chinese?",
+   "她學華語，學得不錯。": "She is learning Chinese quite well.",
+   "林小姐唱歌，唱得好不好？": "Does Ms. Lin sing well?",
+   "她唱得不好。": "She does not sing well.",
+   "你妹妹跳舞，跳得怎麼樣？": "How well does your younger sister dance?",
+   "跳得很好。": "She dances very well.",
+   "李老師寫字，寫得很快嗎？": "Does Teacher Li write characters fast?",
+   "李老師寫得很快。你呢？": "Teacher Li writes fast. And you?",
+   "法文難不難？": "Is French hard?",
+   "我覺得法文有一點難。": "I think French is a little hard.",
+   "你的工作忙不忙？": "Is your work busy?",
+   "我的工作有一點忙。": "My work is a little busy.",
+   "你今天怎麼樣？": "How are you today?",
+   "不錯，可是有點累。": "Not bad, but a little tired.",
+   "這雙運動鞋怎麼樣？": "How are these sports shoes?",
+   "這雙運動鞋不錯，可是有點貴。": "These sports shoes are good, but a little expensive.",
+   "Lisa會不會說華語？": "Can Lisa speak Chinese?",
+   "Lisa不會說華語。": "Lisa cannot speak Chinese.",
+   "李小姐會不會跳舞？": "Can Ms. Li dance?",
+   "李小姐會跳舞，她很喜歡跳舞。": "Ms. Li can dance, and she likes dancing very much.",
+   "誰會說法文？": "Who can speak French?",
+   "張先生和張太太都會說法文。": "Mr. Zhang and Mrs. Zhang can both speak French.",
+   "你會不會做飯？": "Can you cook?",
+   "我會做飯，我常常自己在家做飯。": "I can cook. I often cook at home myself.",
+   "你會寫多少字？": "How many characters can you write?",
+   "差不多一百個字。": "About one hundred characters.",
+   "李老師有多少學生？": "How many students does Teacher Li have?",
+   "李老師有三十五個學生。": "Teacher Li has thirty-five students.",
+   "那個學校有二十位老師。": "That school has twenty teachers.",
+   "你有多少朋友？": "How many friends do you have?",
+   "我有三十個朋友。": "I have thirty friends.",
+   "明文有幾個弟弟？": "How many younger brothers does Mingwen have?",
+   "他有兩個弟弟。": "He has two younger brothers.",
+   "家文有幾雙運動鞋？": "How many pairs of sports shoes does Jiawen have?",
+   "家文有五雙運動鞋。": "Jiawen has five pairs of sports shoes.",
+   "Lisa要喝幾杯咖啡？": "How many cups of coffee does Lisa want?",
+   "Lisa只要喝一杯咖啡。": "Lisa only wants one cup of coffee.",
+   "你要送你妹妹幾個禮物？": "How many presents do you want to give your younger sister?",
+   "我只要送她一個禮物。": "I only want to give her one present."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What do Lisa and Gloria go to do?",
+   "options": [
+    "Have coffee",
+    "Go shopping",
+    "Write characters",
+    "Have lunch"
+   ],
+   "answer": 0,
+   "refs": [
+    "去喝杯咖啡"
+   ]
+  },
+  {
+   "q": "How does Gloria think her Chinese is?",
+   "options": [
+    "Pretty good",
+    "Not good at all",
+    "She has not started",
+    "Perfect"
+   ],
+   "answer": 0,
+   "refs": [
+    "學得不錯"
+   ]
+  },
+  {
+   "q": "What does Gloria find a little hard?",
+   "options": [
+    "Speaking",
+    "Listening",
+    "Writing characters",
+    "Singing"
+   ],
+   "answer": 2,
+   "refs": [
+    "寫字有一點難"
+   ]
+  },
+  {
+   "q": "About how many characters can Gloria write?",
+   "options": [
+    "About ten",
+    "About thirty",
+    "About one hundred",
+    "About three hundred"
+   ],
+   "answer": 1,
+   "refs": [
+    "差不多三十個字"
+   ]
+  },
+  {
+   "q": "Who does Gloria practice speaking with?",
+   "options": [
+    "Lisa",
+    "Mingwen",
+    "Her teacher",
+    "Jiawen"
+   ],
+   "answer": 1,
+   "refs": [
+    "跟明文聊天"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   23.2,
+   81.87
+  ]
+ }
+}

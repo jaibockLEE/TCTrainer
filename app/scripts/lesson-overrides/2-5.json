@@ -1,0 +1,156 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Zhèi Jiàn Wàitào Zěnmeyàng?"
+ },
+ "setting": "Gloria and Lisa shop for clothes at a department store and pay at the counter.",
+ "english": {
+  "d1-2": "Look, how about this coat?",
+  "d1-3": "The style is good, and the color is nice too.",
+  "d1-4": "The blue one looks nice, but I'd like to buy a black one.",
+  "d1-5": "Do you wear a medium?",
+  "d1-6": "I've put on weight lately. Medium is too small; I have to wear a large.",
+  "d1-7": "What do you think of this skirt? I'd like to buy a white skirt.",
+  "d1-8": "It looks very nice. Try it on!",
+  "d1-9": "Although this skirt looks nice, it's too expensive: it's 120 dollars.",
+  "d1-10": "Then how about these long pants?",
+  "d1-12": "Excuse me, how much is it altogether?",
+  "d1-13": "Two sweatshirts, one pair of long pants and one coat: 116 dollars and 50 cents altogether. Would you like to pay by card or in cash?",
+  "d1-14": "By card. This is my credit card.",
+  "d1-15": "Here are your things. Thank you! Please come again.",
+  "d1-1": "(Gloria and Lisa are at a department store.)",
+  "d1-11": "(Gloria and Lisa are going to pay.)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Gāo Lìyǎ hé Lìshā zài bǎihuò gōngsī)"
+  },
+  "d1-11": {
+   "pinyin": "(Gāo Lìyǎ hé Lìshā yào fù qián)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "了: a new situation",
+    "zh": "了"
+   },
+   "2": {
+    "en": "雖然 ..., 可是 ...: although ..., but ...",
+    "zh": "雖然⋯⋯，可是⋯⋯"
+   },
+   "3": {
+    "en": "Money: 塊, 毛, 分"
+   }
+  },
+  "pattern": {
+   "1": "S + stative verb + 了;  S + (adverb) + V + (O) + 了",
+   "2": "雖然 + clause 1，可是 + clause 2",
+   "3": "number + 塊 (+ number + 毛) (+ 錢)"
+  },
+  "explanation": {
+   "1": [
+    "Sentence-final **了** says that something has changed or that there is a new situation: 天氣冷了 = It has gotten cold.",
+    "With a negative it means \"not any more\": 我不想買這條裙子了 = I don't want to buy this skirt any more."
+   ],
+   "2": [
+    "**雖然 ... 可是 ...** come as a pair and join two clauses: \"although ..., (yet) ...\". 雖然 comes first.",
+    "Mandarin normally uses both words together, where English uses only one of \"although\" or \"but\"."
+   ],
+   "3": [
+    "In Taiwan, **塊** (kuài) is the dollar, **毛** (máo) is ten cents and **分** (fēn) is one cent.",
+    "In casual speech 錢 and the last unit are often left out: 一塊五 means one dollar fifty, 四塊五 means four dollars fifty.",
+    "Examples of amounts: 五分 ($0.05), 一毛 ($0.10), 兩毛五 ($0.25), 五塊二 ($5.20), 九塊 ($9.00), 十七塊五 ($17.50), 一百零六塊 ($106). When a unit is skipped in the middle of an amount, say 零: 六塊零五分 ($6.05), 一百一十塊零五分 ($110.05)."
+   ]
+  },
+  "examples_en": {
+   "我不想買這條裙子了。": "I don't want to buy this skirt any more.",
+   "天氣冷了。": "The weather has gotten cold.",
+   "這家咖啡店的咖啡便宜了。": "The coffee at this coffee shop has gotten cheaper.",
+   "莉亞會做酸辣湯了。": "Gloria can make hot and sour soup now.",
+   "你要買這條長褲嗎？": "Do you want to buy these long pants?",
+   "我不買。雖然我喜歡這條長褲，可是這條長褲太小了。": "I won't. Although I like these pants, they are too small.",
+   "你喜歡自己做飯嗎？": "Do you like to cook for yourself?",
+   "雖然我很喜歡自己做飯，可是我做得不好。": "Although I really like cooking for myself, I don't cook well.",
+   "這件外套很好看，舒服嗎？": "This coat looks nice. Is it comfortable?",
+   "雖然這件外套很好看，可是不舒服。": "Although this coat looks nice, it isn't comfortable.",
+   "今天是小美的生日。你要給小美買生日禮物嗎？": "Today is Xiaomei's birthday. Are you going to buy her a birthday present?",
+   "雖然我很想給小美買生日禮物，可是我沒有錢。": "Although I really want to buy Xiaomei a birthday present, I have no money.",
+   "這件外套多少錢？": "How much does this coat cost?",
+   "這件外套五十塊錢。": "This coat costs fifty dollars.",
+   "三個包子一共多少錢？": "How much do three steamed buns cost altogether?",
+   "一個包子一塊五，三個一共四塊五。": "One bun is one dollar fifty, so three buns are four dollars fifty altogether.",
+   "這條裙子和這件運動衫一共多少錢？": "How much do this skirt and this sweatshirt cost altogether?",
+   "一共七十四塊五毛錢。": "It is seventy-four dollars and fifty cents in total.",
+   "一件外套、兩條長褲一共多少錢？": "How much do one coat and two pairs of long pants cost altogether?",
+   "一共一百零二塊。": "It is one hundred and two dollars in total."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Why does Gloria need a large size?",
+   "options": [
+    "Medium is sold out",
+    "She has put on weight",
+    "She likes loose clothes",
+    "It is for her husband"
+   ],
+   "answer": 1,
+   "refs": [
+    "我最近胖了"
+   ]
+  },
+  {
+   "q": "What color coat does Gloria want to buy?",
+   "options": [
+    "Blue",
+    "White",
+    "Black",
+    "Red"
+   ],
+   "answer": 2,
+   "refs": [
+    "想買一件黑色的"
+   ]
+  },
+  {
+   "q": "Why doesn't Lisa buy the white skirt?",
+   "options": [
+    "It is too small",
+    "It is too expensive",
+    "It is the wrong color",
+    "She has one already"
+   ],
+   "answer": 1,
+   "refs": [
+    "太貴了，要一百二十塊錢"
+   ]
+  },
+  {
+   "q": "How much do they pay altogether?",
+   "options": [
+    "120 dollars",
+    "116 dollars 50 cents",
+    "102 dollars",
+    "74 dollars 50 cents"
+   ],
+   "answer": 1,
+   "refs": [
+    "一共一百一十六塊五毛錢"
+   ]
+  },
+  {
+   "q": "How does Gloria pay?",
+   "options": [
+    "In cash",
+    "By credit card",
+    "With a gift card",
+    "She does not pay"
+   ],
+   "answer": 1,
+   "refs": [
+    "這是我的信用卡"
+   ]
+  }
+ ]
+}

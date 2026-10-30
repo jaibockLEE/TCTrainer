@@ -1,0 +1,27 @@
+{
+ "_comment": "english_by_hanzi = AI-written draft translations (the book has no English for dialogue lines), keyed by the exact line hanzi.",
+ "setting": "Wang Jiawen meets Gloria at the airport when she arrives in Taiwan.",
+ "title": {
+  "pinyin": "Huānyíng Nǐ Lái Táiwān"
+ },
+ "english_by_hanzi": {
+  "高莉亞，妳好。歡迎妳來臺灣！": "Gloria, hello. Welcome to Taiwan!",
+  "家文，謝謝你來機場接我。讓你等這麼久，真不好意思。": "Jiawen, thank you for coming to the airport to pick me up. I'm really sorry to have kept you waiting so long.",
+  "沒關係。妳所有的行李都在這裡吧，推車看起來有點重，我推吧！": "No problem. All your luggage is here, right? The cart looks a bit heavy; let me push it!",
+  "謝謝，麻煩你了。坐了十幾個小時的飛機，還有時差，我累得不得了。": "Thanks, sorry for the trouble. After more than ten hours on the plane, plus the time difference, I'm exhausted.",
+  "妳餓不餓？要不要先吃點東西再去臺北？": "Are you hungry? Do you want to eat something first before heading to Taipei?",
+  "我在飛機上吃得很飽，現在一點都不餓，只是有點渴，我想買瓶水。不過我沒有臺幣，得先在機場換一點錢。": "I ate plenty on the plane and I'm not at all hungry now, just a little thirsty; I'd like to buy a bottle of water. But I don't have any Taiwan dollars, so I need to change some money at the airport first.",
+  "機場換錢很方便，從這裡往前走，然後右轉就看到銀行了。": "Changing money at the airport is easy. Walk straight ahead from here, then turn right and you'll see the bank.",
+  "（王家文帶高莉亞去換好了錢）": "(Wang Jiawen takes Gloria Gao to change her money.)",
+  "請妳在這個出口等一下，我去停車場把車開過來。": "Please wait here at this exit for a moment. I'll go to the parking lot and bring the car over.",
+  "從桃園機場到臺北遠不遠？": "Is it far from Taoyuan Airport to Taipei?",
+  "不遠。桃園也在臺灣的北部，如果不塞車的話，開車一個小時左右就到了。": "Not far. Taoyuan is also in northern Taiwan; if there's no traffic jam, it takes about an hour by car.",
+  "除了開車，還可以搭巴士或是機場捷運。": "Besides driving, you can also take a bus or the airport MRT.",
+  "沒想到這麼近，也有這麼多交通工具，真方便！": "I didn't expect it to be this close, and with so many ways to get there, too. How convenient!",
+  "到了臺北以後，我先送妳去旅館，讓妳休息一下。": "After we get to Taipei, I'll take you to your hotel first so you can rest a bit.",
+  "謝謝你幫我訂好了旅館，讓我省了很多時間，你真細心。": "Thank you for booking the hotel for me. You saved me a lot of time. You're so thoughtful.",
+  "不客氣。妳是我哥哥的好朋友，而且是第一次來臺灣，一定要好好地接待妳啊！": "You're welcome. You're my older brother's good friend, and it's your first time in Taiwan, so I must take good care of you!",
+  "我在飛機上吃得很飽，現在一點都不餓，只是有點渴，我想買瓶水。": "I ate plenty on the plane and I'm not at all hungry now, just a little thirsty; I'd like to buy a bottle of water.",
+  "不過我沒有臺幣，得先在機場換一點錢。": "But I don't have any Taiwan dollars, so I need to change some money at the airport first."
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "title": {
+  "zh": "鐵道之旅",
+  "pinyin": "Tiědào zhī Lǚ",
+  "en": "Railway Adventures"
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "想好好欣賞臺灣之美，但是不想讓計畫受到交通和天氣影響的話，建議你坐上火車，": "If you want to enjoy the beauty of Taiwan properly but don't want your plans to be affected by traffic and weather, I suggest you take a train",
+  "來一趟輕鬆自在的鐵道旅行。": "for a relaxing, carefree railway trip.",
+  "臺灣本島的鐵道，東、西、南、北各主要路線連接成完整的環島鐵路網，": "The railways on Taiwan's main island, with their main routes in the east, west, south and north, connect into a complete round-the-island rail network,",
+  "旅客可以根據自己的時間和興趣，安排適合自己的旅行計畫，相當便利。": "and travelers can arrange travel plans that suit themselves according to their own time and interests, which is quite convenient.",
+  "再加上臺灣鐵路已經有一百多年的歷史，一些支線的車站充滿古意，各有各的特色，": "On top of that, Taiwan's railways have more than a hundred years of history, and the stations on some branch lines are full of old-time charm, each with its own character.",
+  "對第一次到臺灣旅行的人來說，搭支線觀光小火車是相當新奇、有趣的經驗。": "For people traveling to Taiwan for the first time, taking a sightseeing train on a branch line is a very novel and interesting experience.",
+  "如果打算到平溪放天燈，可以利用臺鐵平溪支線。": "If you plan to go to Pingxi to release sky lanterns, you can take the Pingxi branch line of the Taiwan Railway.",
+  "平溪支線原來的目的是運送煤，沒想到現在發展成有重要觀光價值的鐵道支線。": "The Pingxi branch line was originally meant for carrying coal, but who would have thought it would now develop into a branch line with major tourist value.",
+  "這條路線不但有山、水、瀑布等美景，還能感受小鎮的氣氛，非常受觀光客歡迎。": "This route not only has beautiful scenery such as mountains, water and waterfalls, but also lets you feel the atmosphere of a small town, and it is very popular with tourists.",
+  "要是你想參觀有名的客家庄，可以在新竹轉內灣支線。": "If you want to visit a famous Hakka village, you can change to the Neiwan branch line at Hsinchu.",
+  "隨著火車慢慢往前走，窗外的風景讓人有回到以前的感覺。": "As the train slowly moves forward, the scenery outside the window gives you the feeling of going back to the past.",
+  "還有，來到內灣，當然非嚐嚐客家美食不可，讓肚子也滿載而歸。": "Also, when you get to Neiwan, you absolutely must try the Hakka food, so that your stomach goes home full too.",
+  "連接彰化、南投的集集線是臺鐵最長的支線。": "The Jiji Line, which connects Changhua and Nantou, is the longest branch line of the Taiwan Railway.",
+  "這條鐵路當初建造的原因是為了運送日月潭水庫發電需要的機器，": "The original reason for building this railway was to transport the machinery needed for power generation at the Sun Moon Lake reservoir,",
+  "後來因為附近有綠色隧道、老街和歷史建築等豐富的觀光資源，越來越有名，": "but later, because the area nearby has rich tourism resources such as the green tunnel, old streets and historic buildings, it became more and more famous,",
+  "成為臺灣最早的觀光鐵道。": "and became Taiwan's earliest sightseeing railway.",
+  "除了上面提到的鐵路支線，想利用有限的時間完成環島旅行的人，": "Besides the branch lines mentioned above, for people who want to complete a trip around the island in a limited amount of time,",
+  "「環島之星」是不錯的選擇。": "the \"Around the Island Star\" is a good choice.",
+  "這種火車會在幾個有特色的車站停留，旅客可以下車玩玩、逛逛再上車；": "This kind of train stops at several distinctive stations, where passengers can get off to have fun and stroll around before getting back on;",
+  "一些特別的路段火車還會開得很慢，讓旅客一邊欣賞美景，一邊照相，": "on some special stretches of track the train even runs very slowly, letting passengers enjoy the scenery and take photos at the same time,",
+  "享受鐵道之旅的樂趣。另外，根據選擇的路線，在車上能吃到不同種類的鐵路便當，": "and enjoy the pleasure of the railway trip. In addition, depending on the route you choose, you can eat different kinds of railway lunch boxes on the train,",
+  "讓你用味道留下旅行的記憶。": "so that you keep a memory of the trip through taste.",
+  "鐵路不僅是交通工具，也跟當地的文化、歷史和社會發展有緊密的關係，因此，": "Railways are not only a means of transportation; they are also closely connected with local culture, history and social development, so",
+  "火車永遠有其他交通工具比不上的魅力。": "trains will always have a charm that other means of transportation cannot match.",
+  "計畫一趟火車旅行吧，臺灣的鐵道之旅一定不會讓你失望！": "Plan a train trip! A railway journey in Taiwan will surely not let you down!"
+ },
+ "setting": "An essay recommending train travel in Taiwan, including three scenic branch lines and the Around the Island Star train.",
+ "blurb": "An essay that recommends railway trips around Taiwan: branch lines, old towns and train lunch boxes.",
+ "intro_body": [
+  "This reading recommends traveling around Taiwan by train. It introduces the Pingxi, Neiwan and Jiji branch lines and the \"Around the Island Star\" tourist train.",
+  "Listen for what makes each line special."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "V成",
+   "en": "V into / V so that it becomes",
+   "pattern": "V + 成 + new result",
+   "explanation": [
+    "After a verb, **成** shows that the action changes something into a new form or state: \"turn into\", \"become\", \"form\". The word after 成 names the result.",
+    "Typical verbs are 發展成, 變成, 連接成 and 做成. The pattern describes a change; it is not the same as 是 (\"is\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "臺灣本島的鐵道，東、西、南、北各主要路線連接成完整的環島鐵路網。",
+     "english": "The railways on Taiwan's main island, with their main routes in the east, west, south and north, are linked into a complete round-the-island rail network."
+    },
+    {
+     "hanzi": "平溪支線原來的目的是運送煤，沒想到現在發展成有重要觀光價值的鐵道支線。",
+     "english": "The Pingxi branch line was originally meant for carrying coal; no one expected that it would now develop into a branch line of major tourist value."
+    },
+    {
+     "hanzi": "很多大家認為是垃圾的東西，如果好好整理，也能變成有用的資源。",
+     "english": "Many things that people consider garbage can also turn into useful resources if they are sorted out properly."
+    }
+   ]
+  },
+  {
+   "zh": "不僅…也…",
+   "en": "not only … but also …",
+   "pattern": "不僅 + A，也 + B",
+   "explanation": [
+    "**不僅** introduces a first fact and **也** (or 還, 而且) adds a second one that goes beyond it: \"not only A, but also B\". It means almost the same as 不但…也…, but 不僅 sounds more formal and is typical of writing.",
+    "The two parts are usually parallel in form."
+   ],
+   "examples": [
+    {
+     "hanzi": "鐵路不僅是交通工具，也跟當地的文化、歷史和社會發展有緊密的關係。",
+     "english": "Railways are not only a means of transportation; they are also closely connected with local culture, history and social development."
+    },
+    {
+     "hanzi": "他不僅會說華語和英語，法語、德語也都說得很好。",
+     "english": "He can not only speak Mandarin and English; he speaks French and German very well too."
+    },
+    {
+     "hanzi": "到臺灣東部旅行不僅可以看到美麗的風景，也能參觀原住民族部落，了解原住民族的文化。",
+     "english": "Traveling in eastern Taiwan, you can not only see beautiful scenery but also visit Indigenous villages and learn about Indigenous cultures."
+    }
+   ]
+  },
+  {
+   "zh": "比不上",
+   "en": "cannot compare with, no match for",
+   "pattern": "A + 比不上 + B",
+   "explanation": [
+    "**比不上** says that A cannot compare with, or is not as good as, B. It is a potential complement (the negative of 比得上) and already contains the idea of comparison, so it takes no 很 or other degree word.",
+    "B can be a noun or a longer phrase, as in 其他交通工具比不上的魅力 (\"a charm that other means of transport cannot match\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "火車永遠有其他交通工具比不上的魅力。",
+     "english": "Trains will always have a charm that no other means of transportation can match."
+    },
+    {
+     "hanzi": "公寓的租金雖然比較便宜，但是安全管理比不上大樓。",
+     "english": "Although the rent for a low-rise apartment is cheaper, its security management is no match for that of a high-rise."
+    },
+    {
+     "hanzi": "對他來說，世界最貴的餐廳、最好吃的菜都比不上媽媽做的菜的味道。",
+     "english": "To him, even the world's most expensive restaurants and the most delicious dishes cannot compare with the taste of his mother's cooking."
+    }
+   ]
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "What was the Pingxi branch line originally built for?",
+   "options": [
+    "Carrying coal",
+    "Carrying lunch boxes",
+    "Carrying machinery for a power plant",
+    "Carrying tourists to the lantern festival"
+   ],
+   "answer": 0,
+   "refs": [
+    "原來的目的是運送煤"
+   ]
+  },
+  {
+   "q": "Where do you change trains to take the Neiwan branch line?",
+   "options": [
+    "Hsinchu",
+    "Changhua",
+    "Pingxi",
+    "Nantou"
+   ],
+   "answer": 0,
+   "refs": [
+    "在新竹轉內灣支線"
+   ]
+  },
+  {
+   "q": "What is special about the Jiji Line?",
+   "options": [
+    "It is the longest branch line of the Taiwan Railway and became Taiwan's earliest sightseeing railway",
+    "It is the only line that goes all the way around the island",
+    "It is the newest branch line",
+    "It carries only passengers going to Hsinchu"
+   ],
+   "answer": 0,
+   "refs": [
+    "臺鐵最長的支線",
+    "最早的觀光鐵道"
+   ]
+  },
+  {
+   "q": "What can passengers do on the \"Around the Island Star\" train?",
+   "options": [
+    "Travel only at night",
+    "Skip all the stations in between",
+    "Get off at distinctive stations to look around, then get back on",
+    "Buy a ticket only for the branch lines"
+   ],
+   "answer": 2,
+   "refs": [
+    "可以下車玩玩"
+   ]
+  },
+  {
+   "q": "Why, according to the ending, do trains have a charm other transportation cannot match?",
+   "options": [
+    "Railways are closely tied to local culture, history and social development",
+    "They only run through cities",
+    "They are always cheaper than buses",
+    "They never run late"
+   ],
+   "answer": 0,
+   "refs": [
+    "緊密的關係"
+   ]
+  }
+ ],
+ "fix_pinyin": {
+  "dāngrán yě fēi": "dāngrán fēi"
+ }
+}

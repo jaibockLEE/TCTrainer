@@ -1,0 +1,186 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Gāo Lìyǎ de Yì Tiān"
+ },
+ "setting": "A narrator describes a typical day in Gloria's life: work, the evening at home, and a busy weekend ahead.",
+ "split_n": {
+  "d1-1": {
+   "cuts": [
+    22
+   ],
+   "en": [
+    "Gloria works for a company that sells cell phones. The company has thirty-some people.",
+    "She has a few Taiwanese coworkers, and Gloria likes to speak Mandarin with them."
+   ]
+  },
+  "d1-2": {
+   "cuts": [
+    25,
+    46,
+    70
+   ],
+   "en": [
+    "Gloria gets up at six thirty in the morning. After getting up, she first showers and washes her hair, and then eats breakfast.",
+    "She usually eats an egg and drinks a glass of juice. After breakfast she drives to work.",
+    "At lunch break she often eats a hamburger and drinks cola at the restaurant on the first floor of the company building,",
+    "and sometimes she also has an ice cream. She gets off work at five and leaves the office at five thirty."
+   ]
+  },
+  "d1-3": {
+   "cuts": [
+    31,
+    60
+   ],
+   "en": [
+    "After getting home, Gloria first takes the dog out for a walk, about twenty-some minutes, and then goes home to make dinner.",
+    "Her husband Hexi often cooks with her. After dinner, Gloria likes to listen to some music and read a little.",
+    "Hexi often goes online to watch movies and play computer games."
+   ]
+  },
+  "d1-4": {
+   "cuts": [
+    16
+   ],
+   "en": [
+    "This Saturday Gloria's friends are coming for dinner,",
+    "so she has to prepare dinner with Hexi, and they will certainly both be very busy this weekend."
+   ]
+  }
+ },
+ "english": {},
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "先 ..., 然後 ...: first ..., then ...",
+    "zh": "先⋯⋯，然後⋯⋯"
+   },
+   "2": {
+    "en": "了: a completed action",
+    "zh": "了"
+   },
+   "3": {
+    "en": "Doubling a verb: V(一)V"
+   }
+  },
+  "pattern": {
+   "1": "S + 先 + VP 1，然後 + VP 2",
+   "2": "S + V + O + 了;  S + V + 了 + number + measure word + O",
+   "3": "V + V (+ O);  V + 一 + V (+ O)"
+  },
+  "explanation": {
+   "1": [
+    "This pattern puts two events in order. **先** goes before the first verb phrase and **然後** before the second: 我平常先買菜，然後去運動 (I usually go grocery shopping first and then go exercise)."
+   ],
+   "2": [
+    "Sentence-final **了** says that an action has been completed or has already happened: 我昨天買書了.",
+    "When the object has a number or quantity, 了 moves to right after the verb: 我喝了一杯咖啡.",
+    "In a sequence of two actions, the first can be V + 了 + O and the second follows: 我看了朋友（以後），要去游泳. The words 就 (before the second verb phrase) and 以後 (after the first) are often added and may also be left out."
+   ],
+   "3": [
+    "Repeating a verb makes the action casual, brief and easy: 聽聽音樂 is \"listen to a bit of music\". It also softens a request or command.",
+    "A one-syllable verb is simply doubled (看看, 聽聽). With a verb-object word, the first part is doubled: 散散步, 聊聊天."
+   ]
+  },
+  "examples_en": {
+   "我先帶狗去散步，然後回家做晚飯。": "I take the dog for a walk first, and then go home to make dinner.",
+   "我想先去銀行，然後去學校。": "I want to go to the bank first and then to school.",
+   "麗莎想先去跑步，然後給她媽媽打電話。": "Lisa wants to go for a run first and then call her mother.",
+   "我昨天先去朋友家，然後去買菜。": "Yesterday I went to a friend's home first and then went grocery shopping.",
+   "我昨天買書了。": "I bought books yesterday.",
+   "高莉亞回家了。": "Gloria went home.",
+   "王老師吃中飯了。": "Teacher Wang had his lunch.",
+   "他去哪裡了？": "Where did he go?",
+   "他去學校了。": "He went to school.",
+   "我今天早上喝了一杯咖啡。": "I drank a cup of coffee this morning.",
+   "他吃了三個蘋果。": "He ate three apples.",
+   "我昨天看了一個電影。": "I watched a movie yesterday.",
+   "你昨天買了幾雙鞋？": "How many pairs of shoes did you buy yesterday?",
+   "我買了兩雙。": "I bought two pairs.",
+   "我看了朋友（以後），要去游泳。": "After I visit my friend, I'm going swimming.",
+   "他今天下了班，（就）去朋友家喝啤酒。": "After work today he will go to his friend's home for a beer.",
+   "王太太每天早上吃了早飯去散步。": "Mrs. Wang goes for a walk after breakfast every morning.",
+   "家文明天下了課去打網球。": "Jiawen will go play tennis after class tomorrow.",
+   "高莉亞晚上常常聽聽音樂、看看書。": "In the evenings Gloria often listens to some music and reads a bit.",
+   "何希常常上網，看看電影、玩玩電腦遊戲。": "Hexi often goes online to watch some movies and play some computer games.",
+   "週末，我喜歡跟朋友散散步、聊聊天。": "On weekends I like to take a walk and chat with friends.",
+   "小美想看看我的新外套。": "Xiaomei wants to take a look at my new coat."
+  },
+  "watch_out": {
+   "2": "了 marks a completed action, not simply the past: it can also be used with future events, as in 家文明天下了課去打網球 (Jiawen will play tennis after class tomorrow)."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What kind of company does Gloria work for?",
+   "options": [
+    "A restaurant",
+    "A company that sells cell phones",
+    "A school",
+    "A hospital"
+   ],
+   "answer": 1,
+   "refs": [
+    "賣手機的公司"
+   ]
+  },
+  {
+   "q": "What does Gloria usually eat for breakfast?",
+   "options": [
+    "Noodles and tea",
+    "An egg and a glass of juice",
+    "A hamburger and cola",
+    "Rice and soup"
+   ],
+   "answer": 1,
+   "refs": [
+    "吃一個蛋"
+   ]
+  },
+  {
+   "q": "What does Gloria do first when she gets home?",
+   "options": [
+    "Makes dinner",
+    "Reads a book",
+    "Takes the dog for a walk",
+    "Watches a movie"
+   ],
+   "answer": 2,
+   "refs": [
+    "先帶狗出去散步"
+   ]
+  },
+  {
+   "q": "What does Hexi often do after dinner?",
+   "options": [
+    "Watches movies and plays computer games online",
+    "Goes running",
+    "Reads and listens to music",
+    "Walks the dog"
+   ],
+   "answer": 0,
+   "refs": [
+    "看看電影"
+   ]
+  },
+  {
+   "q": "Why will Gloria and Hexi be busy this weekend?",
+   "options": [
+    "They are moving house",
+    "Their friends are coming for dinner",
+    "They are going on a trip",
+    "They both have to work"
+   ],
+   "answer": 1,
+   "refs": [
+    "朋友要來吃晚飯"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   20.54,
+   136.5
+  ]
+ }
+}

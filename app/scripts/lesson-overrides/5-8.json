@@ -1,0 +1,180 @@
+{
+ "title": {
+  "zh": "臺灣節慶美食",
+  "pinyin": "Táiwān Jiéqìng Měishí",
+  "en": "Taiwan's Festival Cuisine"
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "臺灣人很重視傳統節慶，每個節慶都有獨特的美食，也都會放假，": "Taiwanese people attach great importance to traditional festivals; each festival has its own distinctive food, and there is a day off too,",
+  "讓大家能與家人團聚，一起品嚐美食，好好地過節。": "so that everyone can reunite with family, enjoy good food together, and celebrate the festival properly.",
+  "春節是慶祝農曆新年的節日，對臺灣人來說，總是要到春節才會有過新年的感覺，": "The Spring Festival is the holiday that celebrates the lunar new year; for Taiwanese people, it only really feels like the new year once the Spring Festival arrives,",
+  "所以也把「春節」叫作「過年」，是傳統節日中最重要的，假期也最長。": "so the Spring Festival is also called 過年 (\"passing the year\"); it is the most important of the traditional holidays and has the longest vacation.",
+  "過年的美食，有年菜，還有特別的點心。": "The foods of the New Year include the New Year's dishes (年菜) and also a special treat.",
+  "「年菜」是用比較貴的食材與複雜的烹飪方式做的菜，很多在過年時才吃得到，": "\"New Year's dishes\" are dishes made with relatively expensive ingredients and complicated cooking methods, and many can only be eaten at New Year,",
+  "不但要味道好，還要有吉祥的象徵意義，常常跟同音字有關。": "and they should not only taste good but also carry an auspicious symbolic meaning, often related to homophones.",
+  "比方說，除夕時的年夜飯，一定要有一道用整條「魚」做的菜，象徵「年年有餘（魚）」。": "For example, the New Year's Eve dinner must have a dish made from a whole fish (魚), symbolizing \"a surplus every year\" (年年有餘).",
+  "特別的點心是「年糕」，除了美味，最重要的是具有「年年高（糕）升」的象徵意義。": "The special treat is the \"New Year cake\" (年糕): besides being delicious, what matters most is that it symbolizes \"rising higher every year\" (年年高升).",
+  "過完春節，冬天也就過去了。接下來的節慶，就是春季的清明節。": "After the Spring Festival, winter is over too. The next festival is Tomb-Sweeping Day in spring.",
+  "臺灣人在清明節掃墓祭祖，同時也要品嚐潤餅。": "On Tomb-Sweeping Day, Taiwanese people sweep tombs and honor their ancestors, and also eat 潤餅 (spring rolls).",
+  "潤餅的外面是薄薄的餅，裡面包的主要是春天的季節蔬菜，象徵春天萬物的生長。": "A 潤餅 has a thin wrapper on the outside, and what is wrapped inside is mainly seasonal spring vegetables, symbolizing the growth of all things in spring.",
+  "夏天，端午節到了，代表性的美食就是「粽子」。": "In summer, when the Dragon Boat Festival arrives, the representative food is the \"zongzi\" (粽子, rice dumpling).",
+  "粽子大多是用竹葉包糯米、豬肉等多種食材做成的，種類與味道相當多樣。": "Most zongzi are made by wrapping sticky rice, pork and many other ingredients in bamboo leaves, and the varieties and flavors are quite diverse.",
+  "無論哪一種粽子，都要經過長時間的蒸煮，不但好吃也比較能保存。": "Whichever kind of zongzi it is, it must be steamed or boiled for a long time, so it is not only tasty but also keeps better.",
+  "此外，人們還會在門上掛菖蒲與艾草、在屋子裡灑雄黃粉來除蟲。": "In addition, people also hang calamus and mugwort on their doors and sprinkle realgar powder in the house to get rid of insects.",
+  "從這些習俗，可以看到早期臺灣人，在夏季時對食物與環境衛生的了解與重視。": "From these customs, we can see that early Taiwanese people understood and valued food and environmental hygiene in summer.",
+  "中秋節是秋天的節日，天氣逐漸涼爽，又能看到一年中最圓的月亮，": "The Mid-Autumn Festival is an autumn holiday; the weather gradually turns cool, and you can see the roundest moon of the year,",
+  "很適合全家人一起「賞月」。不可缺少的美食是「月餅」，一種像月亮一樣圓的甜點。": "so it is very suitable for the whole family to \"admire the moon\" together. The indispensable food is the \"mooncake\" (月餅), a sweet treat as round as the moon.",
+  "中秋節是傳統節慶裡，最有詩意的一個節日，詩人為中秋節的月亮寫了許多詩詞，": "The Mid-Autumn Festival is the most poetic of the traditional festivals, and poets have written many poems about its moon;",
+  "比較有名的作品，臺灣人大多都能背誦。": "most Taiwanese people can recite the better-known works.",
+  "這點詩意，讓臺灣人在中秋節傳承的文化就不僅是月餅，也是生活的美感。": "This touch of poetry means that what Taiwanese people pass on at Mid-Autumn is not only mooncakes but also an appreciation of beauty in life.",
+  "臺灣節慶的魅力，來自美食與內在的意義。": "The charm of Taiwan's festivals comes from the food and the meaning within.",
+  "人們透過不同季節的節日和食物，與自然、祖先、家人對話。": "Through the festivals and foods of the different seasons, people hold a conversation with nature, their ancestors and their families.",
+  "反映了臺灣人對自然環境的了解與尊重，對家人的情感，以及對美好生活的期待。": "It reflects Taiwanese people's understanding of and respect for the natural environment, their feelings for their families, and their hopes for a good life."
+ },
+ "setting": "An essay about Taiwan's traditional festivals and their foods: New Year dishes, tomb-sweeping spring rolls, Dragon Boat zongzi and Mid-Autumn mooncakes.",
+ "blurb": "An essay on the foods of four Taiwanese festivals and what they symbolize.",
+ "intro_body": [
+  "This reading goes through the year: Spring Festival (春節), Tomb-Sweeping Day (清明節), Dragon Boat Festival (端午節) and Mid-Autumn Festival (中秋節), and explains the food that goes with each.",
+  "Listen for the symbolic meaning of the dishes."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "把…V作…",
+   "en": "regard / call / treat A as B",
+   "pattern": "S + 把 + A + 叫作/當作/看作 + B",
+   "explanation": [
+    "In this **把** sentence, the object A is moved in front of the verb, and the verb ends in **作** (also written 做) to say what A is called, treated as or regarded as. Typical verbs are 叫作 (call), 當作 (treat as) and 看作 (regard as).",
+    "B is the name, role or status given to A."
+   ],
+   "examples": [
+    {
+     "hanzi": "所以也把「春節」叫作「過年」。",
+     "english": "So people also call the \"Spring Festival\" 「過年」, \"passing the year\"."
+    },
+    {
+     "hanzi": "感恩節時，美國人把火雞當作感謝的象徵。",
+     "english": "At Thanksgiving, Americans treat the turkey as a symbol of gratitude."
+    },
+    {
+     "hanzi": "我的同事對我很好，我把他們看作家人。",
+     "english": "My colleagues are very good to me; I regard them as family."
+    }
+   ]
+  },
+  {
+   "zh": "跟…有關",
+   "en": "be related to …",
+   "pattern": "A + 跟 + B + 有關",
+   "explanation": [
+    "**A跟B有關** says that A is connected with, or has to do with, B. 跟 can be replaced by 與 in more formal writing.",
+    "The negative is 跟…沒有關係 (or 無關). As a modifier it becomes 有關的 + noun (\"related …\")."
+   ],
+   "examples": [
+    {
+     "hanzi": "年菜吉祥的象徵意義，常常跟同音字有關。",
+     "english": "The auspicious symbolic meanings of New Year dishes are often related to homophones."
+    },
+    {
+     "hanzi": "阿美族各部落舉行豐年祭的日期跟收穫的時間有關。",
+     "english": "The date on which each Amis tribe holds its Harvest Festival is related to the time of its harvest."
+    },
+    {
+     "hanzi": "居住空間和公共建築的改變跟社會和科技的發展有關。",
+     "english": "Changes in living spaces and public buildings are related to the development of society and technology."
+    }
+   ]
+  },
+  {
+   "zh": "為 [A] V 了…",
+   "en": "do … for A",
+   "pattern": "S + 為 + A + V + 了 + …",
+   "explanation": [
+    "**為** (wèi, fourth tone) introduces the person or thing that an action is done for: \"for\", \"on behalf of\". The 為 phrase goes before the verb, and 了 marks the completed action.",
+    "It is written style; in speech you would often say 給 or 替."
+   ],
+   "examples": [
+    {
+     "hanzi": "詩人為中秋的月亮寫了許多詩詞。",
+     "english": "Poets have written many poems for the moon of the Mid-Autumn Festival."
+    },
+    {
+     "hanzi": "大家為新同事準備了飲料和甜點，歡迎他成為我們公司的員工。",
+     "english": "Everyone prepared drinks and desserts for the new colleague, welcoming him as a member of our company."
+    },
+    {
+     "hanzi": "我為外國朋友安排了一趟鐵道之旅，讓他坐火車看看臺灣各地的風景。",
+     "english": "I arranged a railway trip for my foreign friend, so that he could take the train and see the scenery of different parts of Taiwan."
+    }
+   ],
+   "watch_out": "Do not confuse 為 (for someone) with 為了 (in order to), which is followed by a purpose."
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "Which traditional holiday is the most important and has the longest vacation?",
+   "options": [
+    "Tomb-Sweeping Day (清明節)",
+    "The Mid-Autumn Festival (中秋節)",
+    "The Dragon Boat Festival (端午節)",
+    "The Spring Festival (春節)"
+   ],
+   "answer": 3,
+   "refs": [
+    "最重要的"
+   ]
+  },
+  {
+   "q": "What does the dish made with a whole fish at the New Year's Eve dinner symbolize?",
+   "options": [
+    "A long vacation",
+    "\"Rising higher every year\", because of the word 糕",
+    "\"A surplus every year\" (年年有餘), because 魚 sounds like 餘",
+    "Good health on the road"
+   ],
+   "answer": 2,
+   "refs": [
+    "年年有餘"
+   ]
+  },
+  {
+   "q": "What do Taiwanese people eat on Tomb-Sweeping Day, besides sweeping tombs?",
+   "options": [
+    "年糕 (New Year cake)",
+    "粽子 (rice dumplings)",
+    "月餅 (mooncakes)",
+    "潤餅 (spring rolls)"
+   ],
+   "answer": 3,
+   "refs": [
+    "品嚐潤餅"
+   ]
+  },
+  {
+   "q": "What is the representative food of the Dragon Boat Festival?",
+   "options": [
+    "粽子 (zongzi)",
+    "年糕 (New Year cake)",
+    "潤餅 (spring rolls)",
+    "月餅 (mooncakes)"
+   ],
+   "answer": 0,
+   "refs": [
+    "代表性的美食"
+   ]
+  },
+  {
+   "q": "Why is Mid-Autumn called the most poetic of the traditional festivals?",
+   "options": [
+    "It is held in spring",
+    "Poets have written many poems about its moon, and many are still recited",
+    "It has the longest vacation",
+    "People do not eat anything special"
+   ],
+   "answer": 1,
+   "refs": [
+    "詩人為中秋節的月亮"
+   ]
+  }
+ ]
+}

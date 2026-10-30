@@ -1,0 +1,205 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Wǒ Xiǎng Gěi Bàba Māma Mǎi Lǐwù"
+ },
+ "setting": "Jiawen tells his older brother Mingwen that he is going home to Taiwan next week and wants to buy gifts for his family.",
+ "english": {
+  "d1-2": "Big brother, I'm going back to Taiwan next week. This Saturday I'd like to go and buy gifts for Mom and Dad.",
+  "d1-3": "What do you want to buy for them?",
+  "d1-4": "I want to buy a hat for Dad, a piece of clothing for Mom, and also two boxes of chocolate.",
+  "d1-5": "Do you want to shop online? Buying things at an online store is more convenient.",
+  "d1-6": "Things in online stores are both good and cheap. But because I like strolling around the shops, I'd like to go and buy at the department store.",
+  "d1-7": "Okay. I'm free this weekend, so let's go to the department store.",
+  "d1-8": "I'd also like to buy a backpack for our older sister.",
+  "d1-9": "Right, she likes to travel, so a backpack is very useful. We could also buy her sunglasses.",
+  "d1-10": "What time shall we leave on Saturday?",
+  "d1-11": "One o'clock in the afternoon, okay?",
+  "d1-12": "Okay, thanks, big brother.",
+  "d1-1": "(Jiawen and Mingwen want to buy gifts for their family.)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Jiāwén hé Míngwén yào gěi jiārén mǎi lǐwù)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "給: for (someone)",
+    "zh": "給"
+   },
+   "2": {
+    "en": "Time words: day, week, month, year"
+   },
+   "3": {
+    "en": "又 ... 又 ...: both ... and ...",
+    "zh": "又⋯⋯又⋯⋯"
+   },
+   "4": {
+    "en": "因為 ..., 所以 ...: because ..., so ...",
+    "zh": "因為⋯⋯，所以⋯⋯"
+   }
+  },
+  "pattern": {
+   "1": "S + 給 + someone + V + O",
+   "2": "上 / 這 / 下 + 個 + 星期 (禮拜) / 月;  去年, 今年, 明年",
+   "3": "S + 又 + stative verb 1 + 又 + stative verb 2",
+   "4": "因為 + cause clause，所以 + result clause"
+  },
+  "explanation": {
+   "1": [
+    "As a preposition, **給** introduces the person an action is done for: 給我弟弟買 = buy (something) for my younger brother. The 給 phrase goes before the main verb.",
+    "給 can also be a verb meaning \"to give\"; in this pattern it is a preposition."
+   ],
+   "2": [
+    "Days: 昨天 (yesterday), 今天 (today), 明天 (tomorrow).",
+    "Weeks: 上個星期 / 上個禮拜 (last week), 這個星期 / 這個禮拜 (this week), 下個星期 / 下個禮拜 (next week).",
+    "Months: 上個月 (last month), 這個月 (this month), 下個月 (next month).",
+    "Years: 去年 (last year), 今年 (this year), 明年 (next year).",
+    "Time words usually go after the subject or at the start of the sentence, before the verb."
+   ],
+   "3": [
+    "**又 ... 又 ...** links two stative verbs (adjectives) that describe the same thing. Both are positive (又便宜又好吃, cheap and tasty) or both are negative (又貴又難吃, expensive and awful)."
+   ],
+   "4": [
+    "**因為 ... 所以 ...** links a cause and its result. The cause always comes first.",
+    "Mandarin often uses both words together, where English uses only one of \"because\" or \"so\"."
+   ]
+  },
+  "examples_en": {
+   "我要給我弟弟買一雙運動鞋。": "I'm going to buy a pair of sports shoes for my younger brother.",
+   "高莉亞想給她先生買手機。": "Gloria wants to buy a cell phone for her husband.",
+   "我要給我父母做晚飯。": "I'm going to cook dinner for my parents.",
+   "明文想給家文做牛肉麵。": "Mingwen wants to cook beef noodle soup for Jiawen.",
+   "網路商店的東西又好又便宜。": "The goods in online stores are both good and cheap.",
+   "這雙運動鞋又便宜又舒服。": "This pair of sports shoes is both cheap and comfortable.",
+   "李老師寫字寫得又快又好。": "Teacher Li writes both quickly and well.",
+   "這家餐廳的牛肉麵又好吃又便宜。": "This restaurant's beef noodle soup is both delicious and cheap.",
+   "你為什麼買巧克力？": "Why did you buy chocolate?",
+   "因為我父母都很喜歡吃巧克力，所以我想送他們一盒巧克力。": "Because my parents both like chocolate, I want to give them a box of chocolate.",
+   "你為什麼不跟朋友去吃晚飯？": "Why don't you go to dinner with your friends?",
+   "因為我今天太忙，所以不能跟朋友去吃晚飯。": "Because I'm too busy today, I can't go to dinner with my friends.",
+   "王小姐為什麼喜歡上網買東西？": "Why does Ms. Wang like to shop online?",
+   "因為網路商店的東西很便宜，所以王小姐常常上網買東西。": "Because the things in online stores are cheap, Ms. Wang often shops online.",
+   "高莉亞今天為什麼請明文吃晚飯？": "Why is Gloria treating Mingwen to dinner today?",
+   "因為今天是明文的生日，所以她請明文去吃晚飯。": "Because today is Mingwen's birthday, she is treating Mingwen to dinner."
+  },
+  "add_examples": {
+   "2": [
+    {
+     "hanzi": "家文什麼時候回臺灣？",
+     "pinyin": "Jiāwén shénme shíhòu huí Táiwān?",
+     "english": "When is Jiawen going back to Taiwan?"
+    },
+    {
+     "hanzi": "家文下個星期三回臺灣。",
+     "pinyin": "Jiāwén xià ge xīngqísān huí Táiwān.",
+     "english": "Jiawen is going back to Taiwan next Wednesday."
+    },
+    {
+     "hanzi": "高莉亞今年的生日是星期幾？",
+     "pinyin": "Gāo Lìyǎ jīnnián de shēngrì shì xīngqí jǐ?",
+     "english": "What day of the week is Gloria's birthday this year?"
+    },
+    {
+     "hanzi": "高莉亞今年的生日是星期六。",
+     "pinyin": "Gāo Lìyǎ jīnnián de shēngrì shì xīngqíliù.",
+     "english": "Gloria's birthday this year is on a Saturday."
+    },
+    {
+     "hanzi": "麗莎昨天跟誰一起跑步？",
+     "pinyin": "Lìshā zuótiān gēn shéi yìqǐ pǎobù?",
+     "english": "Who did Lisa go running with yesterday?"
+    },
+    {
+     "hanzi": "麗莎昨天跟家文一起跑步。",
+     "pinyin": "Lìshā zuótiān gēn Jiāwén yìqǐ pǎobù.",
+     "english": "Lisa went running with Jiawen yesterday."
+    },
+    {
+     "hanzi": "明文什麼時候要去迪士尼樂園玩？",
+     "pinyin": "Míngwén shénme shíhòu yào qù Díshìní lèyuán wán?",
+     "english": "When is Mingwen going to Disneyland?"
+    },
+    {
+     "hanzi": "明文下個月五號要去迪士尼樂園玩。",
+     "pinyin": "Míngwén xià ge yuè wǔ hào yào qù Díshìní lèyuán wán.",
+     "english": "Mingwen is going to Disneyland on the fifth of next month."
+    }
+   ]
+  },
+  "fix_pinyin": {
+   "Gloria ": "Gāo Lìyǎ ",
+   "Lisa ": "Lìshā ",
+   "sheí": "shéi"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "When is Jiawen going back to Taiwan?",
+   "options": [
+    "Next week",
+    "Next month",
+    "This Saturday",
+    "Tomorrow"
+   ],
+   "answer": 0,
+   "refs": [
+    "下個星期回臺灣"
+   ]
+  },
+  {
+   "q": "What does Jiawen want to buy for his father?",
+   "options": [
+    "A backpack",
+    "A hat",
+    "Chocolate",
+    "Sunglasses"
+   ],
+   "answer": 1,
+   "refs": [
+    "給爸爸買一個帽子"
+   ]
+  },
+  {
+   "q": "Why does Jiawen want to go to the department store instead of shopping online?",
+   "options": [
+    "It is cheaper",
+    "It is closer",
+    "He likes strolling around the shops",
+    "Online stores have no hats"
+   ],
+   "answer": 2,
+   "refs": [
+    "因為我喜歡逛街"
+   ]
+  },
+  {
+   "q": "What does Mingwen suggest buying for their sister besides a backpack?",
+   "options": [
+    "Chocolate",
+    "A skirt",
+    "A hat",
+    "Sunglasses"
+   ],
+   "answer": 3,
+   "refs": [
+    "太陽眼鏡"
+   ]
+  },
+  {
+   "q": "What time will they leave on Saturday?",
+   "options": [
+    "One in the afternoon",
+    "Ten in the morning",
+    "Noon",
+    "Six in the evening"
+   ],
+   "answer": 0,
+   "refs": [
+    "下午一點"
+   ]
+  }
+ ]
+}

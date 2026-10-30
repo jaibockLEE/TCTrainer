@@ -1,0 +1,172 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Tóngshì Duì Wǒ Hěn Hǎo"
+ },
+ "setting": "Wang Mingwen phones Wang Jiawen to talk about his new job abroad.",
+ "english": {
+  "d1-1": "Hello, Jiawen, it's me. Are Mom and Dad well?",
+  "d1-2": "Everything is fine with us. And you? How is work?",
+  "d1-3": "When I first arrived I was very busy, and often couldn't finish my work. But now I've adjusted.",
+  "d1-4": "Wow! You must be under a lot of pressure.",
+  "d1-5": "Luckily my colleagues are all very warm-hearted and willing to help me.",
+  "d1-6": "It sounds like your colleagues are very good to you!",
+  "d1-7": "They are! If there are documents I can't understand when listening or reading, my colleagues help me work them out together.",
+  "d1-8": "How many colleagues are in your department?",
+  "d1-9": "There are twenty-some colleagues, and everyone is young. Their personalities differ—some are lively, some are friendly—but they are all easy to get along with.",
+  "d1-10": "You are very satisfied with your current job, aren't you?",
+  "d1-11": "The working environment here is very good, my colleagues are all hardworking and help each other, so I am happy working here.",
+  "d1-12": "I think you were right to decide to work in the U.S.",
+  "d1-13": "Since I came here I've gained a lot of experience, and I'm sure it will be good for my future.",
+  "d1-14": "Mom and Dad asked me to tell you to take good care of yourself.",
+  "d1-15": "Please tell Mom and Dad not to worry; I will take care of myself."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "Complement 完: finish doing",
+    "zh": "完"
+   },
+   "2": {
+    "en": "Complement 懂: understand",
+    "zh": "懂"
+   },
+   "3": {
+    "en": "Potential: can / cannot achieve the result",
+    "zh": "V 得 / 不 + complement"
+   },
+   "4": {
+    "en": "有的……，有的……: some ..., others ...",
+    "zh": "有的……，有的……"
+   },
+   "5": {
+    "en": "Doubled Vs + 地: doing it thoroughly",
+    "zh": "VsVs地 + V"
+   }
+  },
+  "pattern": {
+   "1": "V + 完 (+ 了);  沒 + V + 完",
+   "2": "聽 / 看 + 懂 (+ 了);  沒 + 聽 / 看 + 懂",
+   "3": "V + 得 / 不 + complement (完, 懂, 到, 好...)",
+   "4": "(noun) 有的 + A，有的 + B",
+   "5": "Vs + Vs + 地 + V"
+  },
+  "explanation": {
+   "1": [
+    "**完** after an action verb means the action is finished. Add **了** to state that it is done: 吃完了.",
+    "To say it has not been finished (yet), put **沒** before the verb: 沒看完 \"have not finished reading\"."
+   ],
+   "2": [
+    "**懂** after 聽 \"listen\" or 看 \"read\" says that you understood what you heard or read: 聽懂, 看懂.",
+    "Add **了** to say that you did understand (聽懂了); put **沒** before the verb to say you did not (沒聽懂)."
+   ],
+   "3": [
+    "Inserting **得** or **不** between a verb and its result complement says whether that result is possible: 聽得懂 \"can understand (by listening)\", 聽不懂 \"cannot understand\".",
+    "A yes/no question can be asked with 嗎 or in the A-not-A form: 你做得完嗎？ / 你看得懂看不懂？"
+   ],
+   "4": [
+    "**有的……，有的……** splits a group into parts and describes each one: \"some ..., others ...\". The parts may add up to the whole, but not necessarily.",
+    "The noun that follows 有的 is often people, times or places: 有的人, 有的時候, 有的地方."
+   ],
+   "5": [
+    "A doubled stative verb plus **地** becomes an adverb that describes how an action is done, with extra emphasis: 好好地 \"properly, well\", 慢慢地 \"slowly\".",
+    "The most common ones are 好好地 and 慢慢地."
+   ]
+  },
+  "examples_en": {
+   "他吃完了三明治，又點了一塊蛋糕。": "He finished his sandwich and then ordered a piece of cake.",
+   "你什麼時候去上班？": "When are you going to work?",
+   "我喝完了咖啡就出門。": "I'll head out as soon as I finish my coffee.",
+   "我工作很忙，所以還沒看完那本書。": "I'm busy with work, so I haven't finished reading that book yet.",
+   "你們的南瓜派賣完了嗎？": "Have you sold out of your pumpkin pie?",
+   "沒賣完，還有一個。": "Not sold out; there is still one left.",
+   "那位同學唱的日文歌，我沒聽懂。": "I didn't understand the Japanese song that classmate sang.",
+   "老師今天教的華語，你都聽懂了嗎？": "Did you understand everything the teacher taught today?",
+   "有的聽懂了，有的沒聽懂。": "I understood some of it, and some I did not.",
+   "那本介紹茶的書，你看懂了嗎？": "Did you understand that book about tea?",
+   "我看懂了。": "I understood it.",
+   "他看不懂「東方美人茶」這幾個字。": "He cannot make sense of the characters 「東方美人茶」.",
+   "這碗湯太多了，我喝不完。": "This bowl of soup is too much; I can't finish it.",
+   "快要下班了，你做得完這些工作嗎？": "It's almost time to get off work. Can you finish this work?",
+   "還有半個小時，我做得完。": "There is still half an hour. I can finish it.",
+   "你聽得懂那個法國人說的話嗎？": "Can you understand what that French person is saying?",
+   "太難了，我聽不懂。": "It's too hard; I can't understand.",
+   "海邊人很多，有的人在晒太陽，有的人在游泳。": "There are lots of people at the seaside; some are sunbathing and some are swimming.",
+   "昨天下雨了，有的地方雨很大，有的地方雨很小。": "It rained yesterday: in some places the rain was heavy, in others it was light.",
+   "不同的茶，味道也不同，有的茶很濃，有的茶比較淡。": "Different teas taste different too; some teas are strong and some are rather light.",
+   "妳早飯都吃麵包嗎？": "Do you always eat bread for breakfast?",
+   "有的時候吃麵包，有的時候吃沙拉。": "Sometimes I eat bread, and sometimes I eat salad.",
+   "哥哥最近工作壓力很大，他得好好地休息。": "My older brother has been under a lot of work pressure lately; he needs to get a good rest.",
+   "我們明天見面以後，好好地聊聊吧。": "After we meet tomorrow, let's have a good chat.",
+   "高莉亞下個星期請同事吃飯，這個週末得好好地準備一下。": "Gloria is inviting colleagues to dinner next week, so she has to prepare properly this weekend.",
+   "下雨了，我們應該慢慢地走。": "It's raining; we should walk slowly."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What was Wang Mingwen's work like when he first arrived?",
+   "options": [
+    "Very easy",
+    "Very busy; he often could not finish his work",
+    "He had no work",
+    "He worked only at night"
+   ],
+   "answer": 1,
+   "refs": [
+    "工作常常沒做完"
+   ]
+  },
+  {
+   "q": "Who helps him when he can't understand a document?",
+   "options": [
+    "His boss",
+    "A translator",
+    "His colleagues",
+    "His family"
+   ],
+   "answer": 2,
+   "refs": [
+    "同事幫忙一起解決"
+   ]
+  },
+  {
+   "q": "How many colleagues are in his department?",
+   "options": [
+    "Twenty-some",
+    "About five",
+    "More than a hundred",
+    "Exactly ten"
+   ],
+   "answer": 0,
+   "refs": [
+    "二十幾位同事"
+   ]
+  },
+  {
+   "q": "Why is he happy working there?",
+   "options": [
+    "The pay is very high",
+    "The hours are short",
+    "The office is close to home",
+    "The environment is good and colleagues are hardworking and help each other"
+   ],
+   "answer": 3,
+   "refs": [
+    "工作環境很好"
+   ]
+  },
+  {
+   "q": "What do the parents ask Jiawen to tell Mingwen?",
+   "options": [
+    "To come home soon",
+    "To take good care of himself",
+    "To call every day",
+    "To send money"
+   ],
+   "answer": 1,
+   "refs": [
+    "好好地照顧自己"
+   ]
+  }
+ ]
+}

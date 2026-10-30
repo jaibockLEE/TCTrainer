@@ -1,0 +1,152 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Hǎibiān de Fēngjǐng Hěn Piàoliàng"
+ },
+ "setting": "Lisa asks Gloria how her seaside vacation went.",
+ "english": {
+  "d1-1": "I heard you went on vacation again. How was your vacation?",
+  "d1-2": "This vacation was both fun and relaxing.",
+  "d1-3": "What did you do there?",
+  "d1-4": "We went swimming every day, and one day we even took a boat out to learn scuba diving and saw fish of all colors in the sea.",
+  "d1-5": "That sounds really interesting. Is scuba diving hard?",
+  "d1-6": "It's not easy, but the instructor taught very well, so I picked it up quickly.",
+  "d1-7": "Last weekend was a holiday. The beach must have been crowded?",
+  "d1-8": "There were people everywhere at the beach. Where we live, in winter everyone wants to go to the seaside to sunbathe.",
+  "d1-9": "How was the hotel you stayed in?",
+  "d1-10": "The hotel we stayed in was very close to the beach. You could see the sea from the hotel, and the view was beautiful.",
+  "d1-11": "I imagine it was beautiful at night, too.",
+  "d1-12": "It was! At the beach we strolled and looked at the stars in the sky at the same time, and felt very relaxed.",
+  "d1-13": "How did you get there?",
+  "d1-14": "We flew there and then rented a car to get to the hotel. It was very convenient.",
+  "d1-15": "I've decided to go on vacation there on my next holiday, too."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "V + 起來: how something seems",
+    "zh": "V + 起來"
+   },
+   "2": {
+    "en": "一邊……，一邊……: while doing A, doing B",
+    "zh": "一邊……，一邊……"
+   },
+   "3": {
+    "en": "怎麼: how (to do something)",
+    "zh": "怎麼"
+   },
+   "4": {
+    "en": "是……的: focusing on a detail",
+    "zh": "是……的"
+   }
+  },
+  "pattern": {
+   "1": "V + 起來 + comment",
+   "2": "S + 一邊 + V1，一邊 + V2",
+   "3": "怎麼 + V",
+   "4": "S + 是 + (time / place / manner / person) + V + 的"
+  },
+  "explanation": {
+   "1": [
+    "**V + 起來** gives the speaker's judgment or impression of something, based on doing the verb: 看起來 (looks), 聽起來 (sounds), 吃起來 / 喝起來 (tastes), 聞起來 (smells), 穿起來 (feels to wear), 寫起來 (is to write).",
+    "The comment that follows is usually an adjective phrase: 看起來很累 \"looks tired\", 寫起來不容易 \"is not easy to write\"."
+   ],
+   "2": [
+    "**一邊……，一邊……** expresses two actions that go on at the same time: \"while doing A, also doing B\".",
+    "The subject comes once, before the first 一邊, and each 一邊 is followed by a verb phrase."
+   ],
+   "3": [
+    "**怎麼** before a verb asks about the way something is done or achieved: \"how\". It can be in a direct question (怎麼寫？) or inside a statement (想學怎麼做 \"wants to learn how to make\")."
+   ],
+   "4": [
+    "This pattern puts the focus on one detail of an event that has already happened: who, when, where or how. **是** goes right before the detail being emphasized and **的** goes at the end of the sentence.",
+    "The negative **不** always goes before **是**, as in 我不是坐飛機去的 \"I did not go by plane\"."
+   ]
+  },
+  "examples_en": {
+   "這杯紅茶喝起來不甜。": "This cup of black tea does not taste sweet.",
+   "這雙運動鞋穿起來很舒服。": "These sneakers are very comfortable to wear.",
+   "媽媽看起來很累。": "Mom looks tired.",
+   "「難」這個字寫起來不容易。": "The character 「難」 is not easy to write.",
+   "媽媽一邊做飯，一邊唱歌。": "Mom sings while she cooks.",
+   "爸爸常常一邊開車，一邊聽音樂。": "Dad often listens to music while he drives.",
+   "我跟同事一邊工作，一邊聊天。": "My colleagues and I chat while we work.",
+   "我坐在公園，一邊休息，一邊看天上的星星。": "I sat in the park, resting and looking at the stars in the sky.",
+   "王老師，請問「海」這個字怎麼寫？": "Teacher Wang, may I ask how the character 「海」 is written?",
+   "高莉亞想學怎麼做紅燒魚。": "Gloria wants to learn how to make red-braised fish.",
+   "你打算怎麼去南部旅行？開車還是坐飛機？": "How are you planning to travel to the south? By car or by plane?",
+   "你可以給我介紹一下，怎麼上網買東西嗎？": "Could you show me how to buy things online?",
+   "張家安是去工作的。": "Zhang Jiaan went for work.",
+   "我上個月是去墨西哥度假的。": "It was last month that I went to Mexico on vacation.",
+   "高莉亞是什麼時候去看醫生的？": "When was it that Gloria went to see the doctor?",
+   "是誰打電話給你的？": "Who was it that called you?"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "How does Gloria describe her vacation?",
+   "options": [
+    "Boring and tiring",
+    "Both fun and relaxing",
+    "Expensive but short",
+    "Crowded and noisy"
+   ],
+   "answer": 1,
+   "refs": [
+    "又好玩又輕鬆"
+   ]
+  },
+  {
+   "q": "What did Gloria learn to do on the boat trip?",
+   "options": [
+    "Fishing",
+    "Sailing",
+    "Scuba diving",
+    "Surfing"
+   ],
+   "answer": 2,
+   "refs": [
+    "學潛水"
+   ]
+  },
+  {
+   "q": "Why was the view from the hotel beautiful?",
+   "options": [
+    "It was close to the beach and you could see the sea",
+    "It was on a mountain",
+    "It was in the middle of the city",
+    "It had a large garden"
+   ],
+   "answer": 0,
+   "refs": [
+    "離海邊很近"
+   ]
+  },
+  {
+   "q": "How did Gloria and her husband get to the hotel?",
+   "options": [
+    "They drove all the way",
+    "They took a train",
+    "They took a bus",
+    "They flew, then rented a car"
+   ],
+   "answer": 3,
+   "refs": [
+    "搭飛機去的"
+   ]
+  },
+  {
+   "q": "What does Lisa decide at the end?",
+   "options": [
+    "To go on vacation to the same place next holiday",
+    "To stay home next holiday",
+    "To learn scuba diving at home",
+    "To rent a car"
+   ],
+   "answer": 0,
+   "refs": [
+    "我決定下個假期"
+   ]
+  }
+ ]
+}

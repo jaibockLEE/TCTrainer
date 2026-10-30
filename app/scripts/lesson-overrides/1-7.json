@@ -1,0 +1,253 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Qǐngwèn Nín Shì Něi Wèi?"
+ },
+ "setting": "Gloria phones Taiyi Bank to reach Ms. Lin. Ms. Li, a staff member of the bank, answers.",
+ "english": {
+  "d1-1": "Hello, this is Taiyi Bank.",
+  "d1-2": "Hello! May I ask if Ms. Lin Meimei is in?",
+  "d1-3": "Ms. Lin is not in the office right now. May I ask who is calling?",
+  "d1-4": "I am Gloria from Beidian Company. May I ask when Ms. Lin will be back?",
+  "d1-5": "Gloria, Ms. Lin will be back in the afternoon.",
+  "d1-6": "Sorry to trouble you. Please ask her to call me when she is back.",
+  "d1-7": "May I ask what your mobile phone number is?",
+  "d1-8": "My mobile phone number is (517) 360-4259.",
+  "d1-9": "All right, Gloria.",
+  "d1-10": "Thank you!",
+  "d1-11": "You are welcome. Goodbye."
+ },
+ "lines": {
+  "d1-8": {
+   "hanzi": "我的手機號碼是（五一七）三六零四二五九。",
+   "segs": [
+    [
+     "我",
+     "wǒ"
+    ],
+    [
+     "的",
+     "de"
+    ],
+    [
+     "手機",
+     "shǒujī"
+    ],
+    [
+     "號碼",
+     "hàomǎ"
+    ],
+    [
+     "是",
+     "shì"
+    ],
+    [
+     "（",
+     ""
+    ],
+    [
+     "五",
+     "wǔ"
+    ],
+    [
+     "一",
+     "yī"
+    ],
+    [
+     "七",
+     "qī"
+    ],
+    [
+     "）",
+     ""
+    ],
+    [
+     "三",
+     "sān"
+    ],
+    [
+     "六",
+     "liù"
+    ],
+    [
+     "零",
+     "líng"
+    ],
+    [
+     "四",
+     "sì"
+    ],
+    [
+     "二",
+     "èr"
+    ],
+    [
+     "五",
+     "wǔ"
+    ],
+    [
+     "九",
+     "jiǔ"
+    ],
+    [
+     "。",
+     ""
+    ]
+   ]
+  }
+ },
+ "speakers": {
+  "李小姐": {
+   "pinyin": "Lǐ xiǎojiě",
+   "en": "Ms. Li"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "Numbers 0-100",
+    "zh": "數字"
+   },
+   "2": {
+    "en": "給 ... 打電話: \"call someone\"",
+    "zh": "給 ... 打電話"
+   },
+   "3": {
+    "en": "以後: \"after\"",
+    "zh": "以後"
+   }
+  },
+  "pattern": {
+   "1": "零 一 二 三 四 五 六 七 八 九 十;  十一, 十二 ... 二十, 二十一 ... 九十九, 一百",
+   "2": "S + 給 + person + 打電話",
+   "3": "event 1 + 以後, event 2"
+  },
+  "explanation": {
+   "1": [
+    "The numbers 1-10 are 一 二 三 四 五 六 七 八 九 十. Zero is **零**. For 11-19 say 十 plus the digit (十一); for 20-99 say the tens digit, 十, and the last digit (二十五); 100 is 一百.",
+    "To count things with a measure word, \"two\" is **兩**, not 二: 兩個學生 \"two students\". When you just count (一, 二, 三) or say a number, use 二."
+   ],
+   "2": [
+    "**給** means \"to\" or \"for\" here. The person you call comes after it and before the verb phrase: 我給朋友打電話 \"I call a friend\"."
+   ],
+   "3": [
+    "**以後** goes at the end of the first event and means \"after that\": 聽音樂以後 \"after listening to music\". The second event follows."
+   ]
+  },
+  "examples_en": {
+   "林美美給誰打電話？": "Who did Lin Meimei call?",
+   "林美美給她父母打電話。": "Lin Meimei called her parents.",
+   "誰給你打電話？": "Who called you?",
+   "李小姐給我打電話。": "Ms. Li called me.",
+   "家文上午給誰打電話？": "Who did Jiawen call this morning?",
+   "家文上午給Gloria打電話。": "Jiawen called Gloria this morning.",
+   "張太太今天給誰打電話？": "Who did Mrs. Zhang call today?",
+   "張太太今天給她女兒打電話。": "Mrs. Zhang called her daughter today.",
+   "聽音樂以後，明文和家文想去跳舞。": "After listening to music, Mingwen and Jiawen want to go dancing.",
+   "他平常跑步以後，常常去朋友家。": "After running, he often goes to a friend's house.",
+   "李太太打網球以後，想看電視。": "After playing tennis, Mrs. Li wants to watch TV.",
+   "她父母晚上看電視以後，常常去跑步。": "After watching TV in the evening, her parents often go for a run."
+  },
+  "add_examples": {
+   "1": [
+    {
+     "hanzi": "十一",
+     "english": "eleven (11)",
+     "pinyin": "shíyī"
+    },
+    {
+     "hanzi": "二十",
+     "english": "twenty (20)",
+     "pinyin": "èrshí"
+    },
+    {
+     "hanzi": "二十五",
+     "english": "twenty-five (25)",
+     "pinyin": "èrshíwǔ"
+    },
+    {
+     "hanzi": "九十九",
+     "english": "ninety-nine (99)",
+     "pinyin": "jiǔshíjiǔ"
+    },
+    {
+     "hanzi": "一百",
+     "english": "one hundred (100)",
+     "pinyin": "yìbǎi"
+    },
+    {
+     "hanzi": "兩個學生",
+     "english": "two students",
+     "pinyin": "liǎng ge xuéshēng"
+    }
+   ]
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Where does Ms. Li work?",
+   "options": [
+    "At Beidian Company",
+    "At Taiyi Bank",
+    "At a school",
+    "At a restaurant"
+   ],
+   "answer": 1,
+   "refs": [
+    "台一銀行"
+   ]
+  },
+  {
+   "q": "Is Ms. Lin in the office?",
+   "options": [
+    "Yes",
+    "No, she is not in right now",
+    "She is on the phone",
+    "She is at home"
+   ],
+   "answer": 1,
+   "refs": [
+    "現在不在辦公室"
+   ]
+  },
+  {
+   "q": "When will Ms. Lin be back?",
+   "options": [
+    "In the morning",
+    "In the afternoon",
+    "In the evening",
+    "Tomorrow"
+   ],
+   "answer": 1,
+   "refs": [
+    "下午回來"
+   ]
+  },
+  {
+   "q": "Where does Gloria work?",
+   "options": [
+    "At Taiyi Bank",
+    "At Beidian Company",
+    "At a school",
+    "At a restaurant"
+   ],
+   "answer": 1,
+   "refs": [
+    "北電公司"
+   ]
+  },
+  {
+   "q": "What does Gloria ask Ms. Li to do?",
+   "options": [
+    "Ask Ms. Lin to call her back",
+    "Send her an email",
+    "Give her a new number",
+    "Come to her office"
+   ],
+   "answer": 0,
+   "refs": [
+    "給我打電話"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "_comment": "Book 3 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook3). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin, the pinyin of the add_examples sentences (their pinyin is not printed in the book), and grammar.fix_pinyin (printed typos).",
+ "title": {
+  "pinyin": "Wūlóngchá Hěn Xiāng"
+ },
+ "setting": "Wang Mingwen invites Gloria and Hexi to his home for tea.",
+ "english": {
+  "d1-1": "(Wang Mingwen invites Gloria to meet up.)",
+  "d1-2": "Gloria, have you been busy lately? I'd like to meet up and chat.",
+  "d1-3": "I'm not as busy as I used to be. The day after tomorrow is the weekend, and neither Hexi nor I have anything on.",
+  "d1-4": "I'm glad you can both come. Come to my place for tea!",
+  "d1-5": "(At Wang Mingwen's home; someone knocks on the door.)",
+  "d1-6": "Gloria, Hexi, welcome, welcome. Please come in.",
+  "d1-7": "Mingwen, what tea are you drinking? It smells wonderful.",
+  "d1-8": "I'm drinking oolong tea. Would you like to try some?",
+  "d1-9": "Sure! I haven't had Taiwanese tea yet. Could I trouble you for a cup?",
+  "d1-10": "It's no trouble! Tea is meant to be drunk with friends. I have oolong tea and black tea here. Which would you like?",
+  "d1-11": "What is the difference in taste between these two teas?",
+  "d1-12": "Black tea tastes stronger. Oolong tea smells more fragrant, but its taste is a bit lighter than black tea.",
+  "d1-13": "Hexi and I both like more fragrant tea, so we will choose oolong.",
+  "d1-14": "Okay. Brewing the tea takes a little over two minutes, so please wait a moment.",
+  "d1-15": "It seems Chinese people don't add anything to their tea. Is that right?",
+  "d1-16": "Yes. You already understand how Chinese people drink tea, so I don't need to explain.",
+  "d1-17": "The names of these teas are so interesting! Where did you buy them?",
+  "d1-18": "I didn't buy these teas here; I brought them from Taiwan. The quality of Taiwanese tea is very good, and you'll see once you try it. How does it taste?",
+  "d1-19": "Hmm... it tastes a little bitter and a little sweet. Very special.",
+  "d1-20": "The tea you're drinking this time is milder in taste but more fragrant. If there is a chance, I'll treat you to a stronger-tasting tea, Oriental Beauty tea."
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Wáng Míngwén yuē Gāo Lìyǎ jiànmiàn)"
+  },
+  "d1-5": {
+   "pinyin": "(Wáng Míngwén jiā, yǒu rén qiāomén)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "A is not as ... as B",
+    "zh": "A 沒有 B 那麼 / 這麼……"
+   },
+   "2": {
+    "en": "VV看: try doing it",
+    "zh": "VV看"
+   },
+   "3": {
+    "en": "Separable verbs"
+   }
+  },
+  "pattern": {
+   "1": "A + 沒有 + B + 那麼 / 這麼 + adjective",
+   "2": "V + V + 看",
+   "3": "V + (了 / number + measure word / duration / question word / modifier) + noun"
+  },
+  "explanation": {
+   "1": [
+    "This pattern says that A does not reach the level of B in the quality named by the adjective: \"A is not as ... as B\".",
+    "**那麼** and **這麼** both mean \"so / that\" before the adjective; **這麼** is used when B is something close to the speaker (as in 這裡的這麼漂亮)."
+   ],
+   "2": [
+    "Repeating a one-syllable action verb and adding **看** means \"try doing it and see\". It is common in spoken Mandarin with verbs such as 吃, 喝, 做, 聽, 學, 寫, 穿, 逛 and 打."
+   ],
+   "3": [
+    "A separable verb is a verb + noun unit that behaves like a verb with its object, such as 吃飯, 喝茶, 學華語, 唱歌, 做飯, 跑步, 看電視, 上班, 上課, 上網, 照相, 見面, 畢業 and 結婚.",
+    "Other elements can be inserted between the two parts: the particle 了 (吃了飯), a number + measure word (喝了兩杯咖啡), a duration (上八個小時班), a question word (喝什麼茶) or a modifier (上華語課)."
+   ]
+  },
+  "examples_en": {
+   "開車沒有坐飛機那麼快。": "Driving is not as fast as flying.",
+   "我知道烤火雞沒有做沙拉那麼輕鬆。": "I know roasting a turkey isn't as easy as making a salad.",
+   "那裡的海邊沒有這裡的這麼漂亮。": "The seaside there isn't as pretty as the one here.",
+   "王明文的工作經驗沒有高莉亞的那麼多。": "Wang Mingwen's work experience is not as much as Gloria's.",
+   "果汁跟烏龍茶我都想喝喝看。": "I want to try both the juice and the oolong tea.",
+   "這件衣服的樣子很好看，你穿穿看。": "This garment looks nice; try it on.",
+   "高莉亞教了我怎麼烤火雞，我要做做看。": "Gloria taught me how to roast a turkey; I want to try making it.",
+   "張家安告訴我日文也有漢字，所以我打算學學看。": "Zhang Jiaan told me that Japanese also has Chinese characters, so I plan to try learning it."
+  },
+  "add_examples": {
+   "3": [
+    {
+     "hanzi": "他吃了飯以後，就去上班了。",
+     "pinyin": "Tā chīle fàn yǐhòu, jiù qù shàngbān le.",
+     "english": "After he ate, he went to work."
+    },
+    {
+     "hanzi": "他下午喝了兩杯咖啡。",
+     "pinyin": "Tā xiàwǔ hēle liǎng bēi kāfēi.",
+     "english": "He drank two cups of coffee in the afternoon."
+    },
+    {
+     "hanzi": "張家安每天上八個小時班。",
+     "pinyin": "Zhāng Jiā’ān měi tiān shàng bā ge xiǎoshí bān.",
+     "english": "Zhang Jiaan works eight hours a day."
+    },
+    {
+     "hanzi": "你在喝什麼茶？",
+     "pinyin": "Nǐ zài hē shénme chá?",
+     "english": "What tea are you drinking?"
+    },
+    {
+     "hanzi": "高莉亞每個星期都去上華語課。",
+     "pinyin": "Gāo Lìyǎ měi ge xīngqí dōu qù shàng Huáyǔ kè.",
+     "english": "Gloria goes to Mandarin class every week."
+    }
+   ]
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Why is Gloria free to visit this weekend?",
+   "options": [
+    "She is on vacation",
+    "She is less busy than before and has nothing on",
+    "She has quit her job",
+    "Hexi is away"
+   ],
+   "answer": 1,
+   "refs": [
+    "最近沒有以前那麼忙"
+   ]
+  },
+  {
+   "q": "Which tea do Gloria and Hexi choose, and why?",
+   "options": [
+    "Black tea, because it is stronger",
+    "Black tea, because it is cheaper",
+    "Oolong tea, because they like more fragrant tea",
+    "Oolong tea, because it is sweeter"
+   ],
+   "answer": 2,
+   "refs": [
+    "我們選烏龍茶"
+   ]
+  },
+  {
+   "q": "How long does it take to brew the tea?",
+   "options": [
+    "A little over two minutes",
+    "About ten minutes",
+    "Thirty seconds",
+    "An hour"
+   ],
+   "answer": 0,
+   "refs": [
+    "兩分多鐘"
+   ]
+  },
+  {
+   "q": "Where did Wang Mingwen get the teas?",
+   "options": [
+    "A local supermarket",
+    "A tea shop near his home",
+    "A gift from Gloria",
+    "He brought them from Taiwan"
+   ],
+   "answer": 3,
+   "refs": [
+    "我從臺灣帶來的"
+   ]
+  },
+  {
+   "q": "What does Wang Mingwen offer to serve if there is another chance?",
+   "options": [
+    "Black tea with milk",
+    "Oriental Beauty tea, which tastes stronger",
+    "Green tea",
+    "Coffee"
+   ],
+   "answer": 1,
+   "refs": [
+    "東方美人茶"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Nǐ Píngcháng Xǐhuān Zuò Shénme?"
+ },
+ "setting": "Gloria and Jiawen talk about what they like to do.",
+ "english": {
+  "d1-1": "Jiawen, do you like sports?",
+  "d1-2": "I like sports. I usually like to run.",
+  "d1-3": "What does your older brother usually like to do?",
+  "d1-4": "He usually likes to run, and on weekends he likes to play tennis. And you?",
+  "d1-5": "I do not like sports. I like singing, listening to music and dancing.",
+  "d1-6": "My older brother and I like singing too, but neither of us likes dancing.",
+  "d1-7": "I also like watching TV. In the evening I often watch TV at home.",
+  "d1-8": "When I am in Taiwan, I like to go to the park to run in the evening."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "還: \"also, in addition\"",
+    "zh": "還"
+   },
+   "2": {
+    "en": "Time + 在 + place + verb",
+    "zh": "在"
+   },
+   "3": {
+    "en": "也 and 都 together",
+    "zh": "也 / 都"
+   }
+  },
+  "pattern": {
+   "1": "S + V1 + O1, 還 + V2 + O2",
+   "2": "S + time word + 在 + place + V (+ O)",
+   "3": "S + 也 + 都 + (不 / 沒) + V"
+  },
+  "explanation": {
+   "1": [
+    "**還** adds one more thing to what you have already said: 我喜歡唱歌，還喜歡跳舞 \"I like singing, and I also like dancing\".",
+    "It goes before the second verb."
+   ],
+   "2": [
+    "The time word comes after the subject and before **在**: 我晚上在家看電視 \"In the evening I watch TV at home\".",
+    "The order is: who, when, where, what."
+   ],
+   "3": [
+    "Adverbs such as **也** and **都** go before the verb. When both are used, **也** comes first: 我們也都喜歡跳舞 \"We all like dancing too\"."
+   ]
+  },
+  "examples_en": {
+   "我喜歡唱歌、聽音樂，還喜歡跳舞。": "I like singing and listening to music, and I also like dancing.",
+   "他喜歡跑步，還喜歡打網球。": "He likes running, and he also likes playing tennis.",
+   "王明文有兩個美國朋友，還有一個法國朋友。": "Wang Mingwen has two American friends, and also one French friend.",
+   "Gloria喜歡在家看電視，還喜歡在家聽音樂。": "Gloria likes watching TV at home, and also likes listening to music at home.",
+   "我想去迪士尼樂園玩，你呢？": "I want to go to Disneyland. And you?",
+   "我也想去，我還想去國家公園。": "I want to go too, and I also want to go to a national park.",
+   "我晚上常常在家看電視。": "I often watch TV at home in the evening.",
+   "王明文上午在公園做什麼？": "What does Wang Mingwen do in the park in the morning?",
+   "王明文上午在公園打網球。": "Wang Mingwen plays tennis in the park in the morning.",
+   "Gloria週末常常做什麼？": "What does Gloria often do on weekends?",
+   "Gloria週末常常在朋友家跳舞。": "Gloria often dances at a friend's house on weekends.",
+   "你妹妹上午在哪裡（哪兒）跑步？": "Where does your younger sister run in the morning?",
+   "我妹妹上午在學校跑步。": "My younger sister runs at school in the morning.",
+   "王先生和王太太每天都很忙。": "Mr. Wang and Mrs. Wang are both very busy every day.",
+   "他們喜歡跳舞，我們也都喜歡跳舞。": "They like dancing, and we all like dancing too.",
+   "他們沒有哥哥，我們也都沒有哥哥。": "They have no older brothers, and none of us has an older brother either.",
+   "家文週末想去國家公園，可是明文和Gloria都不想去。": "Jiawen wants to go to a national park on the weekend, but neither Mingwen nor Gloria wants to go."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "What does Jiawen usually like to do?",
+   "options": [
+    "Swim",
+    "Run",
+    "Play tennis",
+    "Watch TV"
+   ],
+   "answer": 1,
+   "refs": [
+    "我平常喜歡跑步"
+   ]
+  },
+  {
+   "q": "What does Jiawen's older brother like to do on weekends?",
+   "options": [
+    "Play tennis",
+    "Sing",
+    "Watch TV",
+    "Dance"
+   ],
+   "answer": 0,
+   "refs": [
+    "週末喜歡去打網球"
+   ]
+  },
+  {
+   "q": "Does Gloria like sports?",
+   "options": [
+    "Yes, very much",
+    "No, she does not",
+    "She only likes tennis",
+    "The dialogue does not say"
+   ],
+   "answer": 1,
+   "refs": [
+    "我不喜歡運動"
+   ]
+  },
+  {
+   "q": "What does Gloria often do at home in the evening?",
+   "options": [
+    "Sing",
+    "Run",
+    "Watch TV",
+    "Dance"
+   ],
+   "answer": 2,
+   "refs": [
+    "常常在家看電視"
+   ]
+  },
+  {
+   "q": "Which activity do neither Jiawen nor his brother like?",
+   "options": [
+    "Singing",
+    "Running",
+    "Dancing",
+    "Watching TV"
+   ],
+   "answer": 2,
+   "refs": [
+    "都不喜歡跳舞"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Huānyíng Nǐ Lái"
+ },
+ "setting": "Mingwen meets Gloria again and introduces his younger brother Jiawen.",
+ "english": {
+  "d1-1": "Gloria, long time no see.",
+  "d1-2": "Hello, long time no see.",
+  "d1-3": "This is my younger brother, Wang Jiawen. Jiawen, this is my friend, Gloria.",
+  "d1-4": "Hello, Jiawen. Nice to meet you.",
+  "d1-5": "Gloria, I am very happy to meet you too.",
+  "d1-6": "Jiawen, do you study in the United States too?",
+  "d1-7": "No. I usually live in Taiwan. School is on vacation now, so I came to the United States to have fun.",
+  "d1-8": "Welcome to the United States. Where do you want to go?",
+  "d1-9": "I want to go to Disneyland, and I also want to go to a national park."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "這是: introducing people",
+    "zh": "這是"
+   },
+   "2": {
+    "en": "住在: \"live in\"",
+    "zh": "住在"
+   },
+   "3": {
+    "en": "Question words: 什麼, 哪裡, 誰",
+    "zh": "什麼 / 哪裡 / 誰"
+   },
+   "4": {
+    "en": "去: \"go to\" + purpose",
+    "zh": "去"
+   }
+  },
+  "pattern": {
+   "1": "這是 + relationship + name",
+   "2": "S + 住在 + place",
+   "3": "replace the unknown part with 什麼 / 哪裡 (哪兒) / 誰",
+   "4": "S + (想) + 去 + place + V"
+  },
+  "explanation": {
+   "1": [
+    "Use **這是** to introduce someone: 這是我弟弟 \"This is my younger brother\". You can add the name after it.",
+    "The person you introduce says 你好 or 認識你很高興, and the other person answers with 我也很高興認識你."
+   ],
+   "2": [
+    "**住在** means \"live in\" or \"live at\". The place comes right after it: 他住在臺灣 \"He lives in Taiwan\"."
+   ],
+   "3": [
+    "A question word goes where the answer would go. **什麼** asks \"what\", **哪裡 (哪兒)** asks \"where\" and **誰** asks \"who\".",
+    "Question: 他叫什麼？  Answer: 他叫明文。 The word order does not change."
+   ],
+   "4": [
+    "**去** comes before the place you go to. A verb after the place says what you do there: 我想去法國念書 \"I want to go to France to study\"."
+   ]
+  },
+  "examples_en": {
+   "這是我弟弟，王家文。": "This is my younger brother, Wang Jiawen.",
+   "你好，家文。": "Hello, Jiawen.",
+   "Gloria，這是我弟弟，王家文。": "Gloria, this is my younger brother, Wang Jiawen.",
+   "家文，你好，認識你很高興。": "Jiawen, hello. Nice to meet you.",
+   "這是我弟弟，Mark。Mark，這是我朋友，小美。": "This is my younger brother, Mark. Mark, this is my friend, Xiaomei.",
+   "你好，Mark。很高興認識你。": "Hello, Mark. Nice to meet you.",
+   "小美，我也很高興認識妳。": "Xiaomei, I am happy to meet you too.",
+   "Mary住在哪裡（哪兒）？": "Where does Mary live?",
+   "Mary住在美國。": "Mary lives in the United States.",
+   "你爸爸住在哪裡（哪兒）？": "Where does your father live?",
+   "我爸爸住在臺灣。": "My father lives in Taiwan.",
+   "你哥哥住在哪裡（哪兒）？": "Where does your older brother live?",
+   "我哥哥住在臺北。": "My older brother lives in Taipei.",
+   "Mary和她先生住在哪裡（哪兒）？": "Where do Mary and her husband live?",
+   "Mary和她先生住在美國加州。": "Mary and her husband live in California, in the United States.",
+   "李老師教什麼？": "What does Teacher Li teach?",
+   "李老師教法文。": "Teacher Li teaches French.",
+   "王小美在哪裡（哪兒）念書？": "Where does Wang Xiaomei study?",
+   "她在臺灣念書。": "She studies in Taiwan.",
+   "你父母住在哪裡（哪兒）？": "Where do your parents live?",
+   "我父母住在臺灣。": "My parents live in Taiwan.",
+   "誰想去國家公園玩？": "Who wants to go to the national park?",
+   "王家文想去。": "Wang Jiawen wants to go.",
+   "Mark想去臺灣工作。": "Mark wants to go to Taiwan to work.",
+   "我姊姊想去法國玩。": "My older sister wants to go to France to have fun.",
+   "我朋友今天去國家公園玩。": "My friend is going to the national park today to have fun.",
+   "我女兒想去迪士尼樂園玩。": "My daughter wants to go to Disneyland."
+  },
+  "fix_pinyin": {
+   "Mark. hěn": "Mark. Hěn"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Who is Jiawen?",
+   "options": [
+    "Mingwen's older brother",
+    "Mingwen's younger brother",
+    "Gloria's younger brother",
+    "Mingwen's friend"
+   ],
+   "answer": 1,
+   "refs": [
+    "這是我弟弟"
+   ]
+  },
+  {
+   "q": "Where does Jiawen usually live?",
+   "options": [
+    "In the United States",
+    "In France",
+    "In Taiwan",
+    "In Japan"
+   ],
+   "answer": 2,
+   "refs": [
+    "我平常住在臺灣"
+   ]
+  },
+  {
+   "q": "Why is Jiawen in the United States now?",
+   "options": [
+    "His school is on vacation",
+    "He works there",
+    "He studies there",
+    "He is visiting his father"
+   ],
+   "answer": 0,
+   "refs": [
+    "學校放假"
+   ]
+  },
+  {
+   "q": "Where does Jiawen want to go?",
+   "options": [
+    "A bank and a school",
+    "Disneyland and a national park",
+    "Only Disneyland",
+    "Taiwan"
+   ],
+   "answer": 1,
+   "refs": [
+    "迪士尼樂園"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   20.34,
+   72.64
+  ]
+ }
+}

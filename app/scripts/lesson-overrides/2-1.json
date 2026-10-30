@@ -1,0 +1,167 @@
+{
+ "_comment": "Book 2 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example and the comprehension questions are AI-written by Claude (Sonnet 5.5) for this app; the book's printed English for grammar was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook2). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin (the book prints none), the pinyin of the add_examples sentences where noted, and grammar.fix_pinyin (printed typos and English name romanisations such as 'Gloria' replaced by the pinyin of the Chinese name). Hanzi taken from the Text page instead of the Read-aloud page (see research/lesson-mode-books123.md section 5): 2-3 d1-7; 2-4 d1-3, d1-7, d1-10, d1-14.",
+ "title": {
+  "pinyin": "Jīntiān Tiānqì Hěn Hǎo"
+ },
+ "setting": "Mingwen runs into Lisa jogging in the park, and they chat about the weather here and in Taiwan.",
+ "english": {
+  "d1-2": "Lisa, long time no see. Did you come to run?",
+  "d1-3": "Yes! The weather is lovely today. It's really pleasant running here.",
+  "d1-4": "Summers here are more comfortable than summers in Taiwan.",
+  "d1-5": "What's the weather like in Taiwan?",
+  "d1-6": "Spring and autumn in Taiwan are very pleasant: not cold and not hot. But summer is too hot.",
+  "d1-7": "What about winter? Does it snow?",
+  "d1-8": "Winter isn't too cold, and it doesn't snow, but it often rains.",
+  "d1-9": "It's a hassle when it rains.",
+  "d1-10": "Right. When it rains I can't come out to run.",
+  "d1-11": "The weather forecast says it might rain tomorrow.",
+  "d1-12": "I hope tomorrow is sunny.",
+  "d1-1": "(Mingwen sees Lisa in the park.)"
+ },
+ "lines": {
+  "d1-1": {
+   "pinyin": "(Míngwén zài gōngyuán kàndào Lìshā)"
+  }
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "A is more ... than B (comparison with 比)",
+    "zh": "比"
+   },
+   "2": {
+    "en": "太 ... 了: too / so ...",
+    "zh": "太⋯⋯了"
+   },
+   "3": {
+    "en": "能: can / be able to (possibility)",
+    "zh": "能"
+   },
+   "4": {
+    "en": "會: will probably (likelihood)",
+    "zh": "會"
+   }
+  },
+  "pattern": {
+   "1": "A + 比 + B + stative verb (adjective)",
+   "2": "(S) + 太 + stative verb + 了",
+   "3": "S + (adverb) + 能 + V (+ O)",
+   "4": "S + (adverb) + 會 + V (+ O)"
+  },
+  "explanation": {
+   "1": [
+    "**比** compares two things: A is more ... than B. The adjective comes right after B.",
+    "Do not put a degree adverb such as **很** or **真** before the adjective in a 比 sentence: 他比我很忙 is wrong; say 他比我忙."
+   ],
+   "2": [
+    "**太 ... 了** means \"too\" or \"so\" and shows the speaker's judgment. It can be negative (太貴了, too expensive) or positive (太好了, wonderful!), depending on the adjective you choose."
+   ],
+   "3": [
+    "**能** says that something is possible given the circumstances (your time, the weather, your schedule). Like other auxiliary verbs it stands before the main verb.",
+    "Negate it with **不**: 不能. A yes/no question can use the pattern 能不能."
+   ],
+   "4": [
+    "In this lesson **會** expresses likelihood: what will probably happen. (The other meaning, \"know how to\", a learned skill, was taught in Book 1, Lesson 10.)",
+    "Like other auxiliary verbs it stands before the main verb. Negate it with **不**: 不會."
+   ]
+  },
+  "examples_en": {
+   "這裡的夏天比臺灣的夏天舒服。": "The summer here is more comfortable than summer in Taiwan.",
+   "這雙運動鞋比那雙運動鞋貴。": "This pair of sports shoes is more expensive than that pair.",
+   "今天比昨天熱。": "Today is hotter than yesterday.",
+   "林小姐二十三歲，王小姐三十歲。王小姐比林小姐大。": "Ms. Lin is twenty-three and Ms. Wang is thirty. Ms. Wang is older than Ms. Lin.",
+   "天氣太舒服了。": "The weather is so nice.",
+   "華語太難了。": "Mandarin is too hard.",
+   "牛肉麵太好吃了。": "The beef noodle soup is so delicious.",
+   "我今天太累了。": "I am too tired today.",
+   "你要不要跟我們去打網球？": "Do you want to go play tennis with us?",
+   "我今天沒時間，不能跟你們去。": "I have no time today, so I can't go with you.",
+   "你休息一下吧！": "Take a break!",
+   "我要練習華語，不能休息。": "I need to practice Mandarin, so I can't take a break.",
+   "下課以後，我們一起去吃牛肉麵，好不好？": "After class, let's go eat beef noodle soup together, okay?",
+   "我今天很忙，不能跟你們一起去。": "I'm very busy today, so I can't go with you.",
+   "明天你能不能跟我們一起去迪士尼樂園玩？": "Can you go to Disneyland with us tomorrow?",
+   "你今天晚上會去跳舞嗎？": "Will you go dancing tonight?",
+   "我一定會去。": "I will definitely go.",
+   "明文明天會跟我們一起去打網球嗎？": "Will Mingwen go play tennis with us tomorrow?",
+   "他明天不放假，可能不會去。": "He doesn't have the day off tomorrow, so he probably won't go.",
+   "你今天晚上做什麼？": "What are you doing tonight?",
+   "我今天晚上可能會在家看電視。": "I will probably watch TV at home tonight.",
+   "你今天吃晚飯以後，會去跑步嗎？": "Will you go running after dinner today?",
+   "我不會去。": "I won't."
+  },
+  "drop_examples": [
+   "可以。"
+  ],
+  "watch_out": {
+   "3": "When the answer is shortened to a single word and the verb is left out, 可以 is used instead of 能: 明天你能不能……？ 可以。"
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Where does Mingwen meet Lisa?",
+   "options": [
+    "At school",
+    "In a park",
+    "At a coffee shop",
+    "At a gym"
+   ],
+   "answer": 1,
+   "refs": [
+    "在公園看到麗莎"
+   ]
+  },
+  {
+   "q": "Which season does Mingwen say is too hot in Taiwan?",
+   "options": [
+    "Spring",
+    "Autumn",
+    "Summer",
+    "Winter"
+   ],
+   "answer": 2,
+   "refs": [
+    "夏天太熱了"
+   ]
+  },
+  {
+   "q": "What is winter like in Taiwan, according to Mingwen?",
+   "options": [
+    "It is very cold and snows",
+    "It is not very cold and it often rains",
+    "It is hot and dry",
+    "It is very pleasant with no rain"
+   ],
+   "answer": 1,
+   "refs": [
+    "常常下雨"
+   ]
+  },
+  {
+   "q": "What can't Mingwen do when it rains?",
+   "options": [
+    "Go to work",
+    "Go shopping",
+    "Come out to run",
+    "Visit Taiwan"
+   ],
+   "answer": 2,
+   "refs": [
+    "不能出來跑步"
+   ]
+  },
+  {
+   "q": "What does the weather forecast say?",
+   "options": [
+    "It will be sunny tomorrow",
+    "It might rain tomorrow",
+    "It will snow tomorrow",
+    "It will be hot tomorrow"
+   ],
+   "answer": 1,
+   "refs": [
+    "明天可能會下雨"
+   ]
+  }
+ ]
+}

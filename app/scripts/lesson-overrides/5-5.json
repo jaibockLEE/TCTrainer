@@ -1,0 +1,279 @@
+{
+ "title": {
+  "zh": "與媽祖同行",
+  "pinyin": "Yǔ Māzǔ Tóngxíng",
+  "en": "Traveling with Mazu"
+ },
+ "lines": {
+  "d1-14": {
+   "segs": [
+    [
+     "一共",
+     "yígòng"
+    ],
+    [
+     "要",
+     "yào"
+    ],
+    [
+     "走",
+     "zǒu"
+    ],
+    [
+     "340",
+     "sānbǎi sìshí"
+    ],
+    [
+     "公里",
+     "gōnglǐ"
+    ],
+    [
+     "，",
+     ""
+    ],
+    [
+     "路上",
+     "lùshàng"
+    ],
+    [
+     "也",
+     "yě"
+    ],
+    [
+     "是",
+     "shì"
+    ],
+    [
+     "有",
+     "yǒu"
+    ],
+    [
+     "很",
+     "hěn"
+    ],
+    [
+     "多",
+     "duō"
+    ],
+    [
+     "信徒",
+     "xìntú"
+    ],
+    [
+     "準備",
+     "zhǔnbèi"
+    ],
+    [
+     "飲食",
+     "yǐnshí"
+    ],
+    [
+     "和",
+     "hàn"
+    ],
+    [
+     "住",
+     "zhù"
+    ],
+    [
+     "的",
+     "de"
+    ],
+    [
+     "地方",
+     "dìfāng"
+    ],
+    [
+     "，",
+     ""
+    ],
+    [
+     "非常",
+     "fēicháng"
+    ],
+    [
+     "熱鬧",
+     "rènào"
+    ],
+    [
+     "。",
+     ""
+    ]
+   ],
+   "pinyin": "yígòng yào zǒu sānbǎi sìshí gōnglǐ, lùshàng yě shì yǒu hěn duō xìntú zhǔnbèi yǐnshí hàn zhù de dìfāng, fēicháng rènào."
+  }
+ },
+ "_comment": "Book 5 has no line-level English. english_by_hanzi, setting, blurb, intro_body, grammar_notes (explanations, pattern formulas, English for examples; the book gives English only for example 1 of each pattern) and comprehension are AI-written by Claude (Sonnet 5.5) for this app, adapted from the paragraph-level English printed in Textbook5 (Text in English) where one exists. Example pinyin/segs are generated (pypinyin + vocabulary).",
+ "english_by_hanzi": {
+  "媽祖信仰是臺灣最具代表性的民間信仰之一，": "The Mazu faith is one of the most representative folk beliefs in Taiwan,",
+  "「白沙屯媽祖進香」與「大甲媽祖遶境」是其中最盛大的兩個宗教活動。": "and the \"Baishatun Mazu Pilgrimage\" and the \"Dajia Mazu Procession\" are the two grandest religious events among them.",
+  "這兩個活動常吸引百萬信徒和遊客，跟著媽祖的鑾轎走幾百公里的路，": "These two events often attract a million believers and visitors, who follow Mazu's palanquin for hundreds of kilometers,",
+  "無論男女、地位高低、有錢沒錢都互相幫助，大家一起努力走完行程，": "and regardless of gender, social status, or whether they are rich or poor, everyone helps one another and strives together to finish the journey,",
+  "看出民間信仰的力量。": "which shows the power of folk belief.",
+  "白沙屯媽祖進香特別的是沒有固定的路線，轎夫按照媽祖指示的方向前進，": "What is special about the Baishatun Mazu pilgrimage is that there is no fixed route; the palanquin bearers move in the direction Mazu indicates,",
+  "從苗栗的白沙屯拱天宮出發，到雲林北港的朝天宮。": "starting from Gongtian Temple in Baishatun, Miaoli, and going to Chaotian Temple in Beigang, Yunlin.",
+  "每天的行程都充滿著未知。媽祖每到一個地方，當地的信徒就會放鞭炮歡迎媽祖，": "Each day's itinerary is full of the unknown. Everywhere Mazu goes, the local believers set off firecrackers to welcome her,",
+  "各地的民眾也會準備飲料、食物，還有一些保佑平安的紀念品給經過的信徒，": "and people in each place also prepare drinks, food, and some souvenirs that bring blessings of safety for the believers passing through,",
+  "有的人還會讓參加活動的人到自己家休息，充滿了人情味。": "and some people even let the participants come and rest in their own homes, which is full of human warmth.",
+  "大甲媽祖的遶境活動則有固定的路線，整個行程九天八夜。": "The Dajia Mazu procession, by contrast, has a fixed route, and the whole journey lasts nine days and eight nights.",
+  "每年元宵節時，按照媽祖的指示決定起駕的時間，": "Every year at the Lantern Festival, the time for setting out is decided according to Mazu's instructions;",
+  "在農曆三月從臺中大甲鎮瀾宮出發，到嘉義新港奉天宮，然後再走回大甲，": "in the third lunar month the procession sets out from Zhenlan Temple in Dajia, Taichung, goes to Fengtian Temple in Xingang, Chiayi, and then walks back to Dajia,",
+  "一共要走340公里，路上也是有很多信徒準備飲食和住的地方，非常熱鬧。": "a total of 340 kilometers, and along the way too there are many believers who prepare food and places to stay, so it is very lively.",
+  "這兩個盛大的宗教活動，不但有宗教的意義，還有安慰人心的作用。": "These two grand religious events not only have religious meaning but also have the effect of comforting people's hearts.",
+  "參加的信徒，用跟著媽祖走的方法來祈求媽祖的保佑。": "The believers who take part use the method of following along with Mazu to pray for her protection.",
+  "有的人更虔誠，當媽祖鑾轎經過的時候，還會跪在地上，鑽過媽祖的鑾轎。": "Some are even more devout; when Mazu's palanquin passes by, they kneel on the ground and crawl under it.",
+  "現在也有很多外國遊客特別來參加這個活動，感受不同的文化。": "Nowadays many foreign visitors also come specially to join the event and experience a different culture.",
+  "隨著社會的進步，媽祖進香、遶境的活動也跟著創新，": "With the progress of society, the Mazu pilgrimage and procession events have also innovated along with it;",
+  "主辦的寺廟為了吸引更多的年輕人參加，設計了各種應用程式，讓參加的人下載，": "to attract more young people to take part, the host temples have designed various apps for participants to download,",
+  "隨時可以查到媽祖進香或遶境活動的路線和時間，還有直播服務，": "so that they can check the route and schedule of the pilgrimage or procession at any time, and there is also a live-streaming service,",
+  "在手機上就可以跟著媽祖走。": "so you can follow Mazu on your phone.",
+  "另外，也有很多跟活動有關的商品，像衣服、帽子，讓媽祖跟我們的生活更近。": "In addition, there are many products related to the events, such as clothes and hats, bringing Mazu closer to our lives.",
+  "白沙屯媽祖進香與大甲媽祖遶境活動各有特色，但都是臺灣文化重要的象徵，": "The Baishatun Mazu pilgrimage and the Dajia Mazu procession each have their own features, but both are important symbols of Taiwanese culture;",
+  "不僅有宗教和歷史的意義，也促進了地方經濟，增進了人與人的感情。": "they have not only religious and historical meaning, but also promote the local economy and strengthen feelings between people."
+ },
+ "setting": "An essay about Taiwan's two grandest Mazu pilgrimages, the Baishatun pilgrimage and the Dajia procession, and how they are changing.",
+ "blurb": "An essay about Taiwan's two big Mazu pilgrimages and why millions of people follow the goddess on foot.",
+ "intro_body": [
+  "This reading explains two large religious events devoted to Mazu, a goddess widely worshipped in Taiwan: the Baishatun Mazu pilgrimage and the Dajia Mazu procession.",
+  "Listen for how the two routes differ and how technology is being added to the tradition."
+ ],
+ "grammar_notes": [
+  {
+   "zh": "最…之一",
+   "en": "one of the most …",
+   "pattern": "最 + Adj / V-phrase + 的 + N + 之一",
+   "explanation": [
+    "**之一** means \"one of (them)\". Placed after a group noun, it says that the thing is one member of that group. With **最** it gives \"one of the most …\".",
+    "The group noun is plural in meaning, but Chinese does not mark the plural. 之一 is written style and ends the noun phrase."
+   ],
+   "examples": [
+    {
+     "hanzi": "媽祖信仰是臺灣最具代表性的民間信仰之一。",
+     "english": "The Mazu faith is one of the most representative folk beliefs in Taiwan."
+    },
+    {
+     "hanzi": "平溪是臺灣最受外國觀光客歡迎的景點之一。",
+     "english": "Pingxi is one of the attractions in Taiwan that are most popular with foreign tourists."
+    },
+    {
+     "hanzi": "我覺得很多人在餐廳門口排隊等著進去吃飯，是臺灣最有趣的現象之一。",
+     "english": "I think that many people lining up at restaurant doors, waiting to go in and eat, is one of the most interesting phenomena in Taiwan."
+    }
+   ],
+   "watch_out": "Put the group noun before 之一 (景點之一); do not add 一個 or 其中 as well."
+  },
+  {
+   "zh": "用…來V",
+   "en": "use … to V",
+   "pattern": "用 + means / tool / method + 來 + V",
+   "explanation": [
+    "The **用** phrase names the tool, material or method, and **來** introduces the purpose, that is, what is done with it: \"use X to do Y\".",
+    "It is often used when explaining how something is done or what something is for."
+   ],
+   "examples": [
+    {
+     "hanzi": "參加的信徒，用跟著媽祖走的方法來祈求媽祖的保佑。",
+     "english": "The believers who take part use the method of following along with Mazu to pray for her protection and blessing."
+    },
+    {
+     "hanzi": "在早期，當地的人們用鐵道來運送煤。",
+     "english": "In the early days, local people used the railway to transport coal."
+    },
+    {
+     "hanzi": "現在可以用手機來查媽祖遶境的路線。",
+     "english": "Now you can use a mobile phone to look up the route of the Mazu procession."
+    }
+   ]
+  },
+  {
+   "zh": "隨著…，…也…",
+   "en": "as / along with …, … also …",
+   "pattern": "隨著 + development / change，S + 也 + V",
+   "explanation": [
+    "**隨著** introduces a change or process that happens at the same time (\"as\", \"along with\", \"in step with\"). The main clause then says what changes accordingly, often with **也** or 越來越.",
+    "The noun after 隨著 usually names a process, such as 進步, 發展 or 影響."
+   ],
+   "examples": [
+    {
+     "hanzi": "隨著社會的進步，媽祖進香、遶境的活動也跟著創新。",
+     "english": "With the progress of society, the Mazu pilgrimage and procession events have also innovated."
+    },
+    {
+     "hanzi": "隨著國際化的影響，臺灣的飲食文化也更多樣了。",
+     "english": "With the influence of internationalization, Taiwan's food culture has also become more diverse."
+    },
+    {
+     "hanzi": "隨著網路的普遍，在網路上買東西也越來越流行了。",
+     "english": "As the Internet became widespread, buying things online has also become more and more popular."
+    }
+   ]
+  }
+ ],
+ "comprehension": [
+  {
+   "q": "What is distinctive about the Baishatun Mazu pilgrimage?",
+   "options": [
+    "It takes place only in Taichung",
+    "It is only for foreign visitors",
+    "It has no fixed route; the bearers go in the direction Mazu indicates",
+    "It always takes exactly nine days"
+   ],
+   "answer": 2,
+   "refs": [
+    "沒有固定的路線"
+   ]
+  },
+  {
+   "q": "How long does the Dajia Mazu procession last?",
+   "options": [
+    "Nine days and eight nights",
+    "Three days and two nights",
+    "Two weeks",
+    "One day"
+   ],
+   "answer": 0,
+   "refs": [
+    "九天八夜"
+   ]
+  },
+  {
+   "q": "What do local believers do when Mazu arrives at a place during the Baishatun pilgrimage?",
+   "options": [
+    "They hold a bicycle race",
+    "They set off firecrackers to welcome her",
+    "They close all the temples",
+    "They ask the travelers to leave"
+   ],
+   "answer": 1,
+   "refs": [
+    "放鞭炮歡迎媽祖"
+   ]
+  },
+  {
+   "q": "Why have the host temples designed apps?",
+   "options": [
+    "To sell tickets to the temples",
+    "To replace the procession",
+    "To count the number of believers",
+    "To attract more young people to take part"
+   ],
+   "answer": 3,
+   "refs": [
+    "吸引更多的年輕人參加"
+   ]
+  },
+  {
+   "q": "What does the ending say these events also do?",
+   "options": [
+    "Replace other festivals",
+    "Keep foreigners away",
+    "Make roads longer",
+    "Promote the local economy and strengthen feelings between people"
+   ],
+   "answer": 3,
+   "refs": [
+    "促進了地方經濟"
+   ]
+  }
+ ]
+}

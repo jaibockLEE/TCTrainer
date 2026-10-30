@@ -1,0 +1,141 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Tā Bú Shì Xuéshēng"
+ },
+ "setting": "Mingwen asks Gloria about her older sister.",
+ "english": {
+  "d1-1": "Gloria, is your older sister a student?",
+  "d1-2": "She is not a student. She has graduated from university.",
+  "d1-3": "Where does she work?",
+  "d1-4": "My older sister works at a bank, and her husband works at a computer company.",
+  "d1-5": "Your older sister is married. Do they have children?",
+  "d1-6": "They have two children, a son and a daughter. Both children go to elementary school."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "不: \"not\"",
+    "zh": "不"
+   },
+   "2": {
+    "en": "在: \"at, in\"",
+    "zh": "在"
+   },
+   "3": {
+    "en": "都: \"all, both\"",
+    "zh": "都"
+   }
+  },
+  "pattern": {
+   "1": "S + 不 + V",
+   "2": "S + 在 + place + V (+ O)",
+   "3": "plural subject + 都 + V;  S + 都 + 不 + V"
+  },
+  "explanation": {
+   "1": [
+    "**不** goes in front of a verb to make it negative: 我不是學生 \"I am not a student\".",
+    "It is pronounced **bù**, but before a fourth-tone syllable it changes to **bú**: bú shì, bú jiào."
+   ],
+   "2": [
+    "**在** shows where something happens. The place goes before the verb: 我在銀行工作 \"I work at a bank\".",
+    "This is different from English, where the place comes after the verb."
+   ],
+   "3": [
+    "**都** means \"all\" or \"both\". It goes in front of the verb and refers to people or things already mentioned.",
+    "With a negative, put **都** before **不**: 他們都不是學生 \"None of them is a student\"."
+   ]
+  },
+  "examples_en": {
+   "我不是學生。": "I am not a student.",
+   "我姊姊工作，我哥哥不工作。": "My older sister works; my older brother does not work.",
+   "我不叫學文，我叫明文。": "My name is not Xuewen; my name is Mingwen.",
+   "我不是美國人，我是法國人。": "I am not American; I am French.",
+   "我在電腦公司工作。": "I work at a computer company.",
+   "他在銀行工作。": "He works at a bank.",
+   "我在小學工作。": "I work at an elementary school.",
+   "你在哪裡（哪兒）工作？": "Where do you work?",
+   "他們都是學生。": "They are all students.",
+   "Gloria和Mary都姓Lee。": "Gloria and Mary both have the family name Lee.",
+   "他們都是臺灣人。": "They are all Taiwanese.",
+   "我先生和我都在銀行工作。": "My husband and I both work at a bank.",
+   "他們都不是學生。": "None of them is a student.",
+   "他們都不姓王。": "None of them has the family name Wang.",
+   "明文和小生都不是美國人。": "Neither Mingwen nor Xiaosheng is American.",
+   "他們都不在銀行工作。": "None of them works at a bank."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Is Gloria's older sister still a student?",
+   "options": [
+    "Yes",
+    "No, she has graduated from university",
+    "Yes, she is in high school",
+    "No, she is a teacher"
+   ],
+   "answer": 1,
+   "refs": [
+    "她大學畢業了"
+   ]
+  },
+  {
+   "q": "Where does Gloria's older sister work?",
+   "options": [
+    "At a school",
+    "At a computer company",
+    "At a bank",
+    "At a hospital"
+   ],
+   "answer": 2,
+   "refs": [
+    "在銀行工作"
+   ]
+  },
+  {
+   "q": "Where does her husband work?",
+   "options": [
+    "At a computer company",
+    "At a bank",
+    "At a school",
+    "He does not work"
+   ],
+   "answer": 0,
+   "refs": [
+    "在電腦公司工作"
+   ]
+  },
+  {
+   "q": "How many children do they have?",
+   "options": [
+    "One",
+    "Three",
+    "None",
+    "Two"
+   ],
+   "answer": 3,
+   "refs": [
+    "他們有兩個孩子"
+   ]
+  },
+  {
+   "q": "What do the children do?",
+   "options": [
+    "They go to elementary school",
+    "They work at a bank",
+    "They go to university",
+    "They are too young for school"
+   ],
+   "answer": 0,
+   "refs": [
+    "在小學念書"
+   ]
+  }
+ ],
+ "audio": {
+  "window": [
+   21.39,
+   59.23
+  ]
+ }
+}

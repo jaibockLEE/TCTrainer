@@ -1,0 +1,142 @@
+{
+ "_comment": "Book 1 has no line-level English for the dialogue. english (every dialogue line and stage direction), setting, grammar titles/patterns/explanations, the English of every published grammar example, and comprehension are AI-written by Claude (Sonnet 5.5) for this app, kept simple for beginners; the book's printed English for grammar (explanations and examples) was used as a reference, not copied. Hanzi, dialogue pinyin and grammar-example pinyin are the book's own (decoded Textbook1). Authored by Claude and not reviewed by a human: title.pinyin, the stage-direction pinyin of 1-10 d1-3 (the book prints it: xiūxí shì), the speaker pinyin/English of 李小姐 (1-7), the pinyin of the add_examples sentences (not printed as sentences in the book; numbers, months and time words follow the book's own tables), and grammar.fix_pinyin (printed typos). 1-7 d1-8: the book prints the letter O for zero (its number table lists 'O / 零', zhuyin ㄌㄧㄥˊ); hanzi changed to 零 and segs given in lines.",
+ "title": {
+  "pinyin": "Wǒ Bàba Zài Diànnǎo Gōngsī Gōngzuò"
+ },
+ "setting": "Gloria asks Mingwen where his parents work.",
+ "english": {
+  "d1-1": "Mingwen, may I ask where your father and mother work?",
+  "d1-2": "My father works at a computer company. My mother is an elementary school teacher.",
+  "d1-3": "Is your father's work busy?",
+  "d1-4": "His work is very busy, and he is very tired every day.",
+  "d1-5": "What about your mother?",
+  "d1-6": "She likes children. She says teaching is not tiring.",
+  "d1-7": "My father is a teacher too. He teaches French at a university."
+ },
+ "grammar": {
+  "title": {
+   "1": {
+    "en": "Yes-no questions with V不V"
+   },
+   "2": {
+    "en": "呢: \"and you?\"",
+    "zh": "呢"
+   },
+   "3": {
+    "en": "的: possession",
+    "zh": "的"
+   }
+  },
+  "pattern": {
+   "1": "S + V + 不 + V (+ O);  S + 有沒有 + O",
+   "2": "statement, + person + 呢？",
+   "3": "owner + 的 + thing"
+  },
+  "explanation": {
+   "1": [
+    "Besides 嗎, you can ask a question by saying the verb twice, the second time with **不**: 忙不忙? \"Busy or not busy?\"",
+    "For 有 the second part is **沒有**: 你有沒有電腦? \"Do you have a computer?\""
+   ],
+   "2": [
+    "After you have said something, **呢** lets you ask the same question back: 我姓王，您呢？ \"My family name is Wang. And you?\""
+   ],
+   "3": [
+    "**的** goes between the owner and the thing owned: Gloria的電腦 \"Gloria's computer\".",
+    "After a pronoun, 的 can be left out for family members and close relationships: 我妹妹, 他兒子."
+   ]
+  },
+  "examples_en": {
+   "他們忙不忙？": "Are they busy?",
+   "你今天累不累？": "Are you tired today?",
+   "你是不是學生？": "Are you a student?",
+   "Nancy喜歡不喜歡教書？": "Does Nancy like teaching?",
+   "你有沒有電腦？": "Do you have a computer?",
+   "你哥哥有沒有孩子？": "Does your older brother have children?",
+   "他有沒有兄弟姊妹？": "Does he have brothers and sisters?",
+   "王小文有沒有姊姊？": "Does Wang Xiaowen have an older sister?",
+   "我姓王，您呢？": "My family name is Wang. And you?",
+   "我姓李。": "My family name is Li.",
+   "我叫小文，您呢？": "My name is Xiaowen. And you?",
+   "我叫Gloria。": "My name is Gloria.",
+   "我是臺灣人，你呢？": "I am Taiwanese. And you?",
+   "我是美國人。": "I am American.",
+   "我有兩個弟弟，你呢？": "I have two younger brothers. And you?",
+   "我沒有弟弟，我有一個妹妹。": "I have no younger brothers; I have one younger sister.",
+   "Gloria的電腦": "Gloria's computer",
+   "明文的老師": "Mingwen's teacher",
+   "我的名字": "my name",
+   "我喜歡我的工作。": "I like my job.",
+   "我妹妹": "my younger sister",
+   "他兒子": "his son",
+   "大文的姊姊": "Dawen's older sister",
+   "大文的姐姐教法文。": "Dawen's older sister teaches French."
+  }
+ },
+ "comprehension": [
+  {
+   "q": "Where does Mingwen's father work?",
+   "options": [
+    "At a university",
+    "At a computer company",
+    "At a bank",
+    "At an elementary school"
+   ],
+   "answer": 1,
+   "refs": [
+    "我爸爸在電腦公司工作"
+   ]
+  },
+  {
+   "q": "What does Mingwen's mother do?",
+   "options": [
+    "She is an elementary school teacher",
+    "She works at a computer company",
+    "She is a university teacher",
+    "She does not work"
+   ],
+   "answer": 0,
+   "refs": [
+    "我媽媽是小學老師"
+   ]
+  },
+  {
+   "q": "How is Mingwen's father every day?",
+   "options": [
+    "Very tired",
+    "Always free",
+    "Not tired",
+    "Always at home"
+   ],
+   "answer": 0,
+   "refs": [
+    "每天都很累"
+   ]
+  },
+  {
+   "q": "What does Mingwen's mother say about teaching?",
+   "options": [
+    "It is very tiring",
+    "It is not tiring",
+    "It is boring",
+    "It is too busy"
+   ],
+   "answer": 1,
+   "refs": [
+    "教書不累"
+   ]
+  },
+  {
+   "q": "What does Gloria's father teach?",
+   "options": [
+    "English",
+    "Chinese",
+    "French",
+    "Japanese"
+   ],
+   "answer": 2,
+   "refs": [
+    "教法文"
+   ]
+  }
+ ]
+}
