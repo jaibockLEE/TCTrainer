@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
-    "dexie": "^4.4.6",
+    "dexie": "^4.4.7",
     "hanzi-writer": "^3.7.3",
     "hanzi-writer-data": "^2.0.1",
     "react": "^19.2.8",
