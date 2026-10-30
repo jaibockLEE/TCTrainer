@@ -12,6 +12,8 @@
 .gl-exit { min-width: 48px; min-height: 48px; }
 .gl-bar { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
 .gl-bar span { display: block; height: 100%; background: var(--good); border-radius: 6px; transition: width 0.3s ease; }
+/* scrolling a line into view (active line while playing) must clear the sticky top bar above */
+.gl-line { scroll-margin-top: 72px; }
 .gl-hearts { display: inline-flex; gap: 2px; font-size: 1.1rem; }
 .gl-heart { color: var(--again); }
 .gl-heart-lost { color: var(--muted); }

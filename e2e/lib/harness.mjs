@@ -69,7 +69,14 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
 export const text = (page, sel) => page.$eval(sel, (e) => e.innerText.replace(/\n+/g, ' | ')).catch(() => null)
 export const exists = (page, sel) => page.$(sel).then((e) => !!e)
 export async function clickText(page, t, sel = 'button') {
-  for (const el of await page.$$(sel)) if ((await el.evaluate((e) => e.textContent)).includes(t)) { await el.click(); return }
+  for (const el of await page.$$(sel)) {
+    if (!(await el.evaluate((e) => e.textContent)).includes(t)) continue
+    // Centre it first: puppeteer only scrolls "if needed", which can leave the button right under the
+    // sticky lesson top bar (.gl-top) or footer, so the click would land on that bar instead.
+    await el.evaluate((e) => e.scrollIntoView({ block: 'center', inline: 'nearest' }))
+    await el.click()
+    return
+  }
   throw new Error('no element with text ' + t)
 }
 /** Leaves the Summary: closes the day-complete celebration if it is up, then taps Done. */
