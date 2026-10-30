@@ -59,7 +59,8 @@ for (const file of files) {
   const steps = Math.min(cap, (lesson.steps?.length ?? 0) + vocab + Math.min(lines, 12) + 4)
   index.push({
     id: lesson.id, book: lesson.book, lesson: lesson.lesson, title: lesson.title,
-    bytes: statSync(resolve(dir, file)).size, audioBytes, hasAudio: tracks.length > 0, steps,
+    // Size as the LF file the deployed (Linux) build serves; Windows checkouts are CRLF.
+    bytes: Buffer.byteLength(readFileSync(resolve(dir, file), 'utf8').replace(/\r\n/g, '\n'), 'utf8'), audioBytes, hasAudio: tracks.length > 0, steps,
   })
 }
 

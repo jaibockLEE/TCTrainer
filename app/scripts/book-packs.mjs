@@ -2,7 +2,7 @@
 // size and content hash, for the per-book offline downloads.
 // Writes public/books.json. Runs automatically before `vite build`.
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -25,9 +25,12 @@ function info(url) {
     const path = resolve(pub, url)
     if (!existsSync(path)) fileInfo.set(url, null)
     else {
-      const body = readFileSync(path)
+      let body = readFileSync(path)
+      // Windows checkouts turn text files into CRLF; hash and size them as the LF files the
+      // deployed (Linux) build serves, so books.json comes out the same on every machine.
+      if (url.endsWith('.json')) body = Buffer.from(body.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')
       // md5, like the service worker's revisions, so files can be matched across versions.
-      fileInfo.set(url, [url, createHash('md5').update(body).digest('hex'), statSync(path).size])
+      fileInfo.set(url, [url, createHash('md5').update(body).digest('hex'), body.length])
     }
   }
   return fileInfo.get(url)
