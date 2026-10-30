@@ -1,0 +1,171 @@
+// XP UI: the Home level bar, the Summary level meter and level-up card, the "Show XP and levels" setting,
+// 320px overflow and the Guided panel's Continue button not sitting under the tab bar.
+import { resolve } from 'node:path'
+import { ARTIFACTS, check, clickText, dbDump, env, exists, leaveSummary, newPage, openLessonPage, playRun, text, wait } from './harness.mjs'
+
+const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `xp-${name}.png`) })
+
+/** Puts `xp` on today's day record in the app's own database (the app must have opened it already). */
+async function seedXp(page, xp) {
+  await page.evaluate((xp) => new Promise((res, rej) => {
+    const r = indexedDB.open('tctrainer')
+    r.onerror = () => rej(r.error)
+    r.onsuccess = () => {
+      const db = r.result
+      const d = new Date()
+      const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+      const tx = db.transaction('days', 'readwrite')
+      const store = tx.objectStore('days')
+      const g = store.get(date)
+      g.onsuccess = () => store.put({ date, answers: {}, finished: [], ...(g.result ?? {}), xp })
+      tx.oncomplete = () => { db.close(); res() }
+      tx.onerror = () => rej(tx.error)
+    }
+  }), xp)
+}
+
+const home = async (page) => {
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await page.waitForSelector('.xp-card:not(.xp-loading)', { timeout: 10000 }).catch(() => {})
+  await wait(500)
+}
+const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+
+export async function xp() {
+  const T = env.target
+  console.log('\n== XP: level bar, Summary, setting, layout ==')
+  const ctx = await env.browser.createBrowserContext()
+  let page = await newPage(ctx, { tag: 'XP' })
+
+  // ---- a brand-new account -------------------------------------------------------------
+  await home(page)
+  check('Home shows the XP card', await exists(page, '.xp-card'))
+  const fresh = await text(page, '.xp-card')
+  check('new account: level label and an honest first-level line', /(Level \d+|Getting started) · \w/.test(fresh ?? '') && /first level is \d+ XP/.test(fresh ?? ''), fresh ?? '')
+  const bar = await page.$eval('.xp-card [role="progressbar"]', (e) => ({
+    now: e.getAttribute('aria-valuenow'), min: e.getAttribute('aria-valuemin'), max: e.getAttribute('aria-valuemax'), label: e.getAttribute('aria-valuetext'),
+  })).catch(() => null)
+  check('XP bar is a progressbar with min/max/now and a text label', !!bar && bar.min === '0' && Number(bar.max) > 0 && bar.now === '0' && /(Level|Getting started) · /.test(bar.label ?? ''), JSON.stringify(bar))
+  const filled = await page.$eval('.xp-card .goal-step-bar span', (e) => e.getBoundingClientRect().width).catch(() => 0)
+  check('new account: the bar starts visibly filled (but aria-valuenow is 0)', filled > 4, `width=${filled}`)
+  check('the XP card sits directly under the daily goal', await page.evaluate(() => document.querySelector('.daily-goal')?.nextElementSibling?.classList.contains('xp-card') ?? false))
+  const pressure = /lose|lost|streak|expire|hurry|ends in|countdown/i.test(fresh ?? '')
+  check('XP card has no pressure copy', !pressure, fresh ?? '')
+  await snap(page, 'home-fresh-light-390')
+
+  // ---- nothing is covered by the tab bar when scrolled to the end ---------------------------
+  await page.waitForSelector('.guided-continue', { timeout: 5000 }).catch(() => {})
+  const endGap = await page.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight)
+    const last = document.querySelector('.home').lastElementChild.getBoundingClientRect()
+    return { lastBottom: Math.round(last.bottom), tabsTop: Math.round(document.querySelector('nav.tabs').getBoundingClientRect().top) }
+  })
+  check('scrolled to the end, the last panel clears the tab bar', endGap.lastBottom <= endGap.tabsTop, JSON.stringify(endGap))
+
+  // ---- Continue is not under the tab bar on the first screen at 390x844 (goal already chosen) ----
+  const gp = await newPage(ctx, { tag: 'XPgp' })
+  await gp.goto(env.base + '/')
+  await gp.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ dailyGoal: 40 })))
+  await home(gp)
+  await gp.waitForSelector('.guided-continue', { timeout: 5000 }).catch(() => {})
+  const cover = await gp.evaluate(() => {
+    const b = document.querySelector('.guided-continue')
+    if (!b) return null
+    window.scrollTo(0, 0)
+    const r = b.getBoundingClientRect()
+    const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+    const tabs = document.querySelector('nav.tabs').getBoundingClientRect()
+    return { bottom: Math.round(r.bottom), tabsTop: Math.round(tabs.top), vh: innerHeight, hit: at === b || b.contains(at) }
+  })
+  check('Continue is fully above the tab bar and hit-testable on first load at 390x844', !!cover && cover.hit && cover.bottom <= cover.tabsTop, JSON.stringify(cover))
+  await snap(gp, 'home-goal-chosen-light-390')
+  await gp.close()
+
+  // ---- seeded XP changes the level ---------------------------------------------------------
+  await seedXp(page, 1200)
+  await home(page)
+  const seeded = await text(page, '.xp-card')
+  check('seeded 1200 XP: level and "XP to level" show, no first-level line', /Level [1-9]\d* · /.test(seeded ?? '') && /\d+ XP to level \d+/.test(seeded ?? '') && !/first level/.test(seeded ?? ''), seeded ?? '')
+  check('seeded: progressbar value is inside its range', await page.$eval('.xp-card [role="progressbar"]', (e) => Number(e.getAttribute('aria-valuenow')) > 0 && Number(e.getAttribute('aria-valuenow')) <= Number(e.getAttribute('aria-valuemax'))))
+  await snap(page, 'home-seeded-light-390')
+  await seedXp(page, 0)
+
+  // ---- 320px, light and dark ---------------------------------------------------------------
+  for (const scheme of ['light', 'dark']) {
+    const p = await newPage(ctx, { tag: `XP320${scheme}`, width: 320, height: 640, scheme })
+    await home(p)
+    check(`no horizontal overflow at 320px (${scheme}, new account)`, await noOverflow(p))
+    await snap(p, `home-fresh-${scheme}-320`)
+    await seedXp(p, 1200); await home(p)
+    check(`no horizontal overflow at 320px (${scheme}, with XP)`, await noOverflow(p))
+    await snap(p, `home-seeded-${scheme}-320`)
+    await seedXp(p, 0)
+    await p.close()
+  }
+  const dark = await newPage(ctx, { tag: 'XPdark', scheme: 'dark' })
+  await home(dark)
+  await snap(dark, 'home-fresh-dark-390')
+  await dark.close()
+
+  // ---- a guided run changes lifetime XP; the Summary shows the level move --------------------
+  const beforeDump = await dbDump(page)
+  const before = (beforeDump.days ?? []).reduce((n, d) => n + (d.xp ?? 0), 0)
+  await openLessonPage(page, T.book, T.lesson)
+  await page.click('.guided-card .primary')
+  await page.waitForSelector('.guided', { timeout: 10000 })
+  await wait(500)
+  let speak = 0
+  await playRun(page, {
+    prefix: 'xp', overflow: false, netWords: [],
+    decide: (step) => (step.type === 'speak-line' ? ['selfreport-yes', 'skip'][speak++ % 2] : 'correct'),
+  })
+  check('run reached the Summary', await exists(page, '.gl-summary'))
+  await page.waitForSelector('.xp-run', { timeout: 10000 }).catch(() => {})
+  check('Summary shows the level meter as a progressbar', await exists(page, '.gl-summary .xp-run [role="progressbar"]'))
+  await page.waitForSelector('.levelup-card', { timeout: 6000 }).catch(() => {})
+  // A first run completes the day: the celebration covers the Summary until it is closed.
+  if (await exists(page, '.celebration-continue')) { await page.click('.celebration-continue'); await wait(400) }
+  const card = await text(page, '.levelup-card')
+  check('a new account levels up in its first run: dismissible card, in an aria-live region, with level and tier', /Level up!/.test(card ?? '') && /(Level \d+|Getting started) · /.test(card ?? '') && (await exists(page, '.xp-live[aria-live="polite"] .levelup-card')), card ?? '')
+  check('level-up is not full screen or a dialog', !(await exists(page, '.levelup-card[role="dialog"]')) && (await page.$eval('.levelup-card', (e) => e.getBoundingClientRect().height < innerHeight / 2)))
+  await snap(page, 'summary-levelup-light-390')
+  await page.click('.levelup-card button').catch(() => {})
+  check('the level-up card can be dismissed', !(await exists(page, '.levelup-card')))
+  const afterDump = await dbDump(page)
+  const after = (afterDump.days ?? []).reduce((n, d) => n + (d.xp ?? 0), 0)
+  check('lifetime XP in IndexedDB grew after the run', after > before, `${before} -> ${after}`)
+  await leaveSummary(page)
+  await home(page)
+  const afterText = await text(page, '.xp-card')
+  check('back on Home the XP card shows the new level and no first-level line', /Level [1-9]\d* · /.test(afterText ?? '') && !/first level/.test(afterText ?? ''), afterText ?? '')
+  await snap(page, 'home-after-run-light-390')
+
+  // ---- the setting hides all XP UI ---------------------------------------------------------
+  await clickText(page, 'Settings', '.tabs button')
+  await page.waitForFunction(() => [...document.querySelectorAll('label')].some((l) => /Show XP and levels/.test(l.textContent)), { timeout: 5000 })
+  const on = await page.evaluate(() => [...document.querySelectorAll('label')].find((l) => /Show XP and levels/.test(l.textContent)).querySelector('input').checked)
+  check('"Show XP and levels" is on by default', on)
+  await page.evaluate(() => [...document.querySelectorAll('label')].find((l) => /Show XP and levels/.test(l.textContent)).querySelector('input').click())
+  await clickText(page, 'Study', '.tabs button')
+  await page.waitForSelector('.daily-goal')
+  await wait(300)
+  check('with the setting off, the XP card is gone from Home', !(await exists(page, '.xp-card')))
+  await ctx.close()
+
+  // Summary with XP hidden: its own page so the setting is set before the run.
+  const ctx2 = await env.browser.createBrowserContext()
+  const p2 = await newPage(ctx2, { tag: 'XPoff' })
+  await p2.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await p2.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ showXp: false })))
+  await openLessonPage(p2, T.book, T.lesson)
+  await p2.click('.guided-card .primary')
+  await p2.waitForSelector('.guided', { timeout: 10000 })
+  await wait(500)
+  let sp = 0
+  await playRun(p2, { prefix: 'xpoff', overflow: false, netWords: [], decide: (step) => (step.type === 'speak-line' ? ['selfreport-yes', 'skip'][sp++ % 2] : 'correct') })
+  await wait(2500)
+  const sum = await text(p2, '.gl-summary')
+  check('with the setting off, the Summary has no XP, level or level-up', !!sum && !/XP|Level up|Level \d/.test(sum) && !(await exists(p2, '.xp-run')) && !(await exists(p2, '.levelup-card')), (sum ?? '').slice(0, 300))
+  await ctx2.close()
+}

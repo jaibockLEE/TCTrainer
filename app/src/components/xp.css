@@ -1,0 +1,32 @@
+/* XP: the Home level card, the Summary level meter and the level-up card. Colours come from the theme variables. */
+.xp-card { padding: 10px 16px; margin-bottom: 12px; min-height: 60px; }
+.xp-loading { min-height: 60px; }
+.xp-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.xp-level { font-size: 1rem; overflow-wrap: anywhere; }
+.xp-detail { color: var(--muted); font-size: 0.8rem; line-height: 1.3; overflow-wrap: anywhere; }
+.xp-track { margin-top: 6px; }
+.xp-track .goal-step-bar { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+.xp-track .goal-step-bar span { background: var(--learned); }
+.xp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.xp-run { margin: 4px 0 0; }
+.xp-levelup-line { margin: 8px 0 0; font-weight: 700; }
+.xp-live { margin-top: 8px; }
+.xp-live:empty { margin: 0; }
+
+.levelup-card {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px;
+  background: color-mix(in srgb, var(--learned) 12%, var(--surface)); border: 1px solid var(--learned);
+  animation: levelup-in 0.3s ease-out;
+}
+.levelup-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.levelup-title { overflow-wrap: anywhere; }
+.levelup-body { color: var(--muted); font-size: 0.9rem; }
+.levelup-close { min-height: 44px; padding: 8px 12px; flex-shrink: 0; }
+@keyframes levelup-in { from { opacity: 0; transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .levelup-card { animation: none; }
+  .xp-track .goal-step-bar span { transition: none; }
+}
+.gl-stats strong > span { color: inherit; font-size: inherit; }

@@ -3,19 +3,21 @@
 import { useEffect, useRef } from 'react'
 import { playWord } from '../../lib/audio'
 import { playSfx } from '../../lib/sfx'
+import { useSettings } from '../../lib/settings'
 import type { Completion, DailyProgress } from '../../lib/goal'
 import type { RunSummary } from '../../lib/lesson/runner'
 import type { Word } from '../../lib/vocab'
 import { Celebration } from '../Celebration'
 import { GoalRecap } from '../DailyGoal'
 import { Reading } from '../Reading'
+import { CountUp, RunXp } from '../RunXp'
 
 const duration = (ms: number) => {
   const s = Math.round(ms / 1000)
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-export function Summary({ summary, partial, title, missed, completion, recap, onCloseCelebration, onDone }: {
+export function Summary({ summary, partial, title, missed, completion, recap, startXp, endXp, onCloseCelebration, onDone }: {
   summary: RunSummary
   /** Left early: nothing is marked complete. */
   partial: boolean
@@ -23,9 +25,13 @@ export function Summary({ summary, partial, title, missed, completion, recap, on
   missed: Word[]
   completion: Completion | null
   recap: DailyProgress | null
+  /** Lifetime XP before the run, and after it was recorded (null until known). */
+  startXp: number | null
+  endXp: number | null
   onCloseCelebration: () => void
   onDone: () => void
 }) {
+  const { showXp } = useSettings()
   const done = useRef<HTMLButtonElement>(null)
   useEffect(() => { if (!completion) done.current?.focus() }, [completion])
   const sounded = useRef(false)
@@ -35,6 +41,10 @@ export function Summary({ summary, partial, title, missed, completion, recap, on
     playSfx('complete')
   }, [partial])
   const b = summary.xpBreakdown
+  // Lesson XP is only part of what a run earns (new words, the daily-goal cheer); the ledger has the real figure.
+  const known = startXp !== null && endXp !== null
+  const gained = known ? Math.max(0, endXp - startXp) : summary.xp
+  const extra = known ? gained - summary.xp : 0
   const pct = Math.round(summary.accuracy * 100)
 
   return (
@@ -43,25 +53,32 @@ export function Summary({ summary, partial, title, missed, completion, recap, on
       <h2 id="gl-sum-title">{partial ? 'Lesson ended early' : 'Lesson complete!'}</h2>
       <p className="note">{title}{partial ? ' · This lesson was not marked complete, but your answers are saved.' : ''}</p>
 
-      <ul className="gl-stats">
+      <ul className={`gl-stats${showXp ? '' : ' two'}`}>
         <li><strong>{summary.graded ? `${pct}%` : '-'}</strong><span>first try</span></li>
-        <li><strong>{summary.xp}</strong><span>XP</span></li>
+        {showXp && <li><strong>{known ? <CountUp value={gained} /> : '…'}</strong><span>XP</span></li>}
         <li><strong>{duration(summary.durationMs)}</strong><span>time</span></li>
       </ul>
 
-      <div className="panel">
+      {showXp && <div className="panel">
         <h3>XP</h3>
         <dl className="gl-xp">
           <div><dt>Answers</dt><dd>{b.answers}</dd></div>
           {b.completion > 0 && <div><dt>Lesson complete</dt><dd>+{b.completion}</dd></div>}
           {b.flawless > 0 && <div><dt>Flawless</dt><dd>+{b.flawless}</dd></div>}
           {b.repeatDiscount !== 0 && <div><dt>Repeat today (half)</dt><dd>{b.repeatDiscount}</dd></div>}
-          <div className="gl-xp-total"><dt>Total</dt><dd>{summary.xp}</dd></div>
+          {extra > 0 && <div><dt>New words and daily goal</dt><dd>+{extra}</dd></div>}
+          <div className="gl-xp-total"><dt>Total</dt><dd>{gained}</dd></div>
         </dl>
+        {extra < 0 && <p className="note">Bonus XP is paused for today. Extra practice still helps you learn.</p>}
+        {known && <RunXp startXp={startXp} endXp={endXp} />}
         {summary.heartsOff && <p className="note">No bonus XP: you continued without hearts.</p>}
-        {summary.heartsEnabled && <p className="note">{summary.heartsLeft} heart{summary.heartsLeft === 1 ? '' : 's'} left.</p>}
-        {summary.skipped > 0 && <p className="note">{summary.skipped} speaking step{summary.skipped === 1 ? '' : 's'} skipped.</p>}
-      </div>
+      </div>}
+      {(summary.heartsEnabled || summary.skipped > 0) && (
+        <div className="panel">
+          {summary.heartsEnabled && <p className="note">{summary.heartsLeft} heart{summary.heartsLeft === 1 ? '' : 's'} left.</p>}
+          {summary.skipped > 0 && <p className="note">{summary.skipped} speaking step{summary.skipped === 1 ? '' : 's'} skipped.</p>}
+        </div>
+      )}
 
       {missed.length > 0 && (
         <div className="panel">

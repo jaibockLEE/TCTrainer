@@ -123,6 +123,7 @@
 .gl-summary > .note { text-align: center; }
 .gl-stats { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
 .gl-stats strong { display: block; font-size: 1.8rem; }
+.gl-stats.two { grid-template-columns: repeat(2, 1fr); }
 .gl-stats span { color: var(--muted); font-size: 0.85rem; }
 .gl-xp { margin: 0; }
 .gl-xp > div { display: flex; justify-content: space-between; padding: 4px 0; }

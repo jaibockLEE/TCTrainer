@@ -12,6 +12,7 @@ import { useLessonProgress } from '../lib/lesson/complete'
 import { DailyGoal } from './DailyGoal'
 import { GuidedPanel } from './GuidedPanel'
 import { OfflineChip } from './OfflineBooks'
+import { XpBar } from './XpBar'
 
 /** Stability (days) after which a word counts as mastered. */
 const MASTERED_DAYS = 21
@@ -81,6 +82,7 @@ export function Home({ onStart, onOpenLesson, onGuided }: Props) {
   return (
     <section className="home">
       <DailyGoal progress={progress} />
+      <XpBar />
       <GuidedPanel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} />
       <div className="today panel">
         <h2>Study</h2>

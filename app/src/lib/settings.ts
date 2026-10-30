@@ -24,6 +24,8 @@ export interface Settings {
   lessonHearts: boolean
   /** Short sounds for right/wrong answers and lesson events. */
   soundEffects: boolean
+  /** Show XP, levels and the XP bar (on by default; off hides all XP UI). */
+  showXp: boolean
 }
 
 const KEY = 'tctrainer.settings'
@@ -41,6 +43,7 @@ const DEFAULTS: Settings = {
   notifyAsked: false,
   lessonHearts: true,
   soundEffects: true,
+  showXp: true,
 }
 
 function load(): Settings {

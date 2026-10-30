@@ -6,12 +6,13 @@ import { db, today } from '../../lib/db'
 import { dailyProgress, type Completion, type DailyProgress } from '../../lib/goal'
 import {
   buildPlan, exitLesson, finishLesson, getClipPlayer, getLessonProgress, gradeStep, hashSeed, initRun, isExerciseStep,
-  isTeachStep, LessonLoadError, loadLesson, mulberry32, runReducer, summarize, xpFor,
+  isTeachStep, LessonLoadError, applyRepeatDiscount, priorRunsToday, loadLesson, mulberry32, runReducer, summarize, xpFor,
   type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type StepResponse,
 } from '../../lib/lesson'
 import { syncNotifications } from '../../lib/notifications'
 import { recordLessonAnswer } from '../../lib/progress'
 import { getSettings } from '../../lib/settings'
+import { getLifetimeXp } from '../../lib/xp'
 import { WORDS, WORDS_BY_ID, lessonKey } from '../../lib/vocab'
 import { canRecord } from '../../lib/voice'
 import { OutOfHearts } from './OutOfHearts'
@@ -41,7 +42,8 @@ interface Loaded {
   lesson: LessonFile
   plan: PlanStep[]
   seed: number
-  repeatToday: boolean
+  /** Earlier runs of this lesson today (XP taper). */
+  repeatToday: number
 }
 
 type Load = { status: 'loading' } | { status: 'error'; message: string } | ({ status: 'ready' } & Loaded)
@@ -67,7 +69,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
         speakAvailable: canRecord,
         knownWordIds: new Set(review.map((c) => c.wordId)),
       })
-      return { lesson: file, plan, seed, repeatToday: !!progress && today(progress.completedAt) === today() }
+      return { lesson: file, plan, seed, repeatToday: priorRunsToday(progress) }
     })().then(
       (r) => { if (live) setLoad({ status: 'ready', ...r }) },
       (e: unknown) => {
@@ -121,6 +123,9 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const [check, setCheck] = useState<{ ready: boolean; check: () => void }>({ ready: false, check: () => {} })
   const [celebration, setCelebration] = useState<Completion | null>(null)
   const [recap, setRecap] = useState<DailyProgress | null>(null)
+  /** Lifetime XP when the run began, and once it has been finalized (for the Summary's level bar). */
+  const [startXp, setStartXp] = useState<number | null>(null)
+  const [endXp, setEndXp] = useState<number | null>(null)
 
   const latest = useRef(state)
   useEffect(() => { latest.current = state })
@@ -128,6 +133,8 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const recordedXp = useRef(0)
   const answeredKey = useRef('')
   const finalized = useRef(false)
+
+  useEffect(() => { getLifetimeXp().then(setStartXp).catch(() => {}) }, [])
 
   // The clip player: created, preloaded and disposed with the run.
   useEffect(() => {
@@ -162,7 +169,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     const verdict = gradeStep(cur, response)
     const hinted = meta.hintsUsed > 0
     dispatch({ type: 'ANSWER', result: { correct: verdict.correct, ms: meta.ms, verdict, hintsUsed: hinted }, now: Date.now() })
-    const xp = verdict.correct ? xpFor(cur, cur.attempt, hinted) : 0
+    const xp = verdict.correct ? applyRepeatDiscount(xpFor(cur, cur.attempt, hinted), repeatToday) : 0
     recordedXp.current += xp
     const kind = cur.type === 'speak-line' ? 'speaking' : 'lesson'
     pending.current = pending.current.then(async () => {
@@ -174,7 +181,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       const left = s.hearts - 1
       setAnnounce(`You lost a heart, ${left} left.`)
     } else setAnnounce('')
-  }, [])
+  }, [repeatToday])
 
   const onContinue = useCallback(() => {
     setAnnounce('')
@@ -212,7 +219,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
             lessonId: lesson.id,
             accuracy: sum.accuracy,
             xp: sum.xp,
-            bonusXp: Math.max(0, sum.xp - recordedXp.current),
+            bonusXp: sum.xp - recordedXp.current,
             missed: missedIds,
           })
           : await exitLesson()
@@ -220,6 +227,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
         setCelebration(completion)
         setRecap(await dailyProgress())
       } catch { /* the summary still shows */ }
+      try { setEndXp(await getLifetimeXp()) } catch { /* no XP bar then */ }
     })()
   }, [ended, lesson.id, missedIds])
 
@@ -240,6 +248,8 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
         missed={missed}
         completion={celebration}
         recap={recap}
+        startXp={startXp}
+        endXp={endXp}
         onCloseCelebration={() => setCelebration(null)}
         onDone={onDone}
       />

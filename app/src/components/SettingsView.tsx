@@ -94,6 +94,10 @@ export function SettingsView() {
           <input type="checkbox" checked={s.soundEffects} onChange={(e) => updateSettings({ soundEffects: e.target.checked })} />
           Sound effects
         </label>
+        <label className="radio">
+          <input type="checkbox" checked={s.showXp} onChange={(e) => updateSettings({ showXp: e.target.checked })} />
+          Show XP and levels
+        </label>
         <label className="row">
           Daily goal
           <select value={s.dailyGoal ?? DEFAULT_GOAL} onChange={(e) => updateSettings({ dailyGoal: Number(e.target.value) })}>
