@@ -15,3 +15,6 @@ __pycache__/
 # Raw textbook PDFs and publisher audio (several GB; the app ships the transcoded copies in app/public/lessons)
 sources/audio/
 sources/books/
+
+# Per-machine Claude Code overrides
+.claude/settings.local.json
