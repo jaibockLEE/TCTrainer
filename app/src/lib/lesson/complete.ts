@@ -3,7 +3,7 @@
 // this module runs once when a lesson ends.
 import { useEffect, useState } from 'react'
 import { checkDayComplete, type Completion } from '../goal'
-import { db, type LessonProgress } from '../db'
+import { db, today, type LessonProgress } from '../db'
 import { recordLessonAnswer, recordLessonRun } from '../progress'
 
 export interface LessonResult {
@@ -12,10 +12,18 @@ export interface LessonResult {
   accuracy: number
   /** XP for the whole run (added to the lesson's total). */
   xp: number
-  /** XP not yet added to today's record through recordLessonAnswer (completion bonuses). Default 0. */
+  /** XP not yet added to today's record through recordLessonAnswer (completion bonuses, or a negative correction when the repeat taper cut the run). Default 0. */
   bonusXp?: number
   /** Word ids missed in this run, with how many times. */
   missed?: Record<string, number>
+}
+
+/** Finished runs of this lesson on the local day of `now` (drives the repeat taper in lib/lesson/xp.ts). */
+export function priorRunsToday(p: LessonProgress | undefined, now = new Date()): number {
+  if (!p) return 0
+  const date = today(now)
+  if (p.runsToday) return p.runsToday.date === date ? p.runsToday.n : 0
+  return today(p.completedAt) === date ? 1 : 0
 }
 
 /** The lesson's record after one more finished run (pure). */
@@ -27,6 +35,7 @@ export function mergeLessonProgress(prev: LessonProgress | undefined, r: LessonR
     bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, r.accuracy),
     lastAccuracy: r.accuracy,
     xpTotal: (prev?.xpTotal ?? 0) + r.xp,
+    runsToday: { date: today(now), n: priorRunsToday(prev, now) + 1 },
     missed: r.missed ?? {},
   }
 }

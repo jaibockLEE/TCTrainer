@@ -1,10 +1,12 @@
 // Backup files: download everything this device knows about the student,
 // and restore it (replacing the device's progress) on this or another device.
 import { db, daysFromReviews, type DayRecord, type LessonProgress, type ReviewEntry, type StudyCard } from './db'
+import { backfillDays } from './xp/backfill'
 import { getSettings, updateSettings, type Settings } from './settings'
 
 const VOICE_KEY = 'tctrainer.voice'
-export const BACKUP_FORMAT = 3
+/** 4: days may carry xpBy/xpBackfill and lessons runsToday (all optional). Marker only; 1-3 still load. */
+export const BACKUP_FORMAT = 4
 
 export interface Backup {
   app: 'tc-trainer'
@@ -60,7 +62,7 @@ export class BackupError extends Error {}
 /**
  * Checks a parsed backup file and returns it with dates restored. Accepts the
  * current format and older ones (format 1: cards, reviews and settings only;
- * format 2: no lessons).
+ * format 2: no lessons; formats below 4 get review XP estimated).
  */
 export function parseBackup(raw: unknown): { backup: Backup; summary: BackupSummary } {
   const data = raw as Partial<Backup> | null
@@ -84,7 +86,12 @@ export function parseBackup(raw: unknown): { backup: Backup; summary: BackupSumm
     return { ...r, reviewedAt } as ReviewEntry
   })
   const rebuiltDays = !Array.isArray(data.days)
-  const days = rebuiltDays ? daysFromReviews(reviews) : (data.days as DayRecord[]).filter((d) => d && typeof d.date === 'string')
+  let days = rebuiltDays ? daysFromReviews(reviews) : (data.days as DayRecord[]).filter((d) => d && typeof d.date === 'string')
+  // Before format 4 there was no review XP: estimate it for the restored days (the Dexie upgrade doesn't run on restore).
+  if ((data.format ?? 1) < 4) {
+    const changed = new Map(backfillDays(days, reviews).map((d) => [d.date, d]))
+    days = [...days.map((d) => changed.get(d.date) ?? d), ...[...changed.values()].filter((d) => !days.some((x) => x.date === d.date))]
+  }
 
   const lessons = (Array.isArray(data.lessons) ? data.lessons : []).flatMap((l) => {
     const completedAt = toDate(l?.completedAt)

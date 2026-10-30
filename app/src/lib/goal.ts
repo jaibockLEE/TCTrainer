@@ -15,6 +15,8 @@ import { EXERCISES, type Exercise } from './exercises'
 import { emptyDay, exerciseProgress } from './progress'
 import { getSettings } from './settings'
 import { dueCards } from './srs'
+import { creditXp, XP_GOAL } from './xp/award'
+import { notifyXpChanged } from './xp/events'
 import { addDays, dayCounts, DAY_RULE, streaks, type Streak } from './streak'
 
 export const REVIEW_CAP = 50
@@ -100,6 +102,8 @@ export interface Completion {
   streak: Streak
   /** This completion earned a streak freeze. */
   earnedFreeze: boolean
+  /** Cheer XP granted for completing the goal (0 if already granted today). Never affects the streak. */
+  goalXp?: number
 }
 
 /**
@@ -113,9 +117,14 @@ export async function checkDayComplete(now = new Date()): Promise<Completion | n
   const { day, status } = await todayStatus(now)
   if (!status.complete || (day.rule === DAY_RULE && day.complete)) return null
   const before = await streakNow(now)
-  await db.days.put({ ...day, rule: DAY_RULE, complete: true })
+  const done: DayRecord = { ...day, rule: DAY_RULE, complete: true }
+  let goalXp = 0
+  // The cheer is XP only: it is written to the day's xp fields, never to what dayCounts/DAY_RULE read.
+  if (!done.xpBy?.goal) { try { goalXp = creditXp(done, 'goal', XP_GOAL) } catch { /* best effort */ } }
+  await db.days.put(done)
+  if (goalXp) notifyXpChanged()
   const streak = await streakNow(now)
-  return { stats: await dayStats(now, day.lessonMs ?? 0), streak, earnedFreeze: streak.freezes > before.freezes }
+  return { stats: await dayStats(now, day.lessonMs ?? 0), streak, earnedFreeze: streak.freezes > before.freezes, goalXp }
 }
 
 async function countedDays(): Promise<Set<string>> {

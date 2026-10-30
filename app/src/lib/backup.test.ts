@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BackupError, parseBackup } from './backup'
+import { BACKUP_FORMAT, BackupError, parseBackup } from './backup'
 
 const card = { id: 'b1-1-1:pinyin', wordId: 'b1-1-1', skill: 'pinyin', due: '2026-10-07T10:00:00.000Z', last_review: '2026-10-06T10:00:00.000Z',
   stability: 2, difficulty: 5, elapsed_days: 0, scheduled_days: 1, learning_steps: 0, reps: 1, lapses: 0, state: 2, introduced: '2026-10-06' }
@@ -65,5 +65,28 @@ describe('guided-lesson time in backups', () => {
     const days = [{ date: '2026-10-06', answers: { lesson: 22 }, finished: [], rule: 2, complete: true, lessonMs: 312000, lessonRuns: 1 }]
     const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 3, cards: [], reviews: [], days, lessons: [], settings: {} })))
     expect(backup.days[0]).toMatchObject({ lessonMs: 312000, lessonRuns: 1, complete: true })
+  })
+})
+
+describe('format 4 (XP)', () => {
+  const dueReview = (day: string) => ({ ...review(day), stateBefore: 2, rating: 3 })
+  it('round-trips the optional day and lesson XP fields and exports format 4', () => {
+    expect(BACKUP_FORMAT).toBe(4)
+    const days = [{ date: '2026-10-06', answers: {}, finished: [], xp: 40, xpBy: { lesson: 30, review: 10 }, xpBackfill: true }]
+    const lessons = [{ lessonId: '1-1', completedAt: '2026-10-06T10:00:00.000Z', runs: 2, bestAccuracy: 1, lastAccuracy: 1, xpTotal: 30, runsToday: { date: '2026-10-06', n: 2 }, missed: {} }]
+    const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 4, cards: [], reviews: [dueReview('2026-10-06')], days, lessons, settings: {} })))
+    expect(backup.format).toBe(4)
+    expect(backup.days).toEqual(days) // flagged day: not estimated again
+    expect(backup.lessons[0].runsToday).toEqual({ date: '2026-10-06', n: 2 })
+  })
+  it('estimates review XP for days of older backups, keeping existing XP', () => {
+    const days = [{ date: '2026-10-06', answers: { pinyin: 1 }, finished: [], xp: 25 }]
+    const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 3, cards: [], reviews: [dueReview('2026-10-06')], days, lessons: [], settings: {} })))
+    expect(backup.days).toHaveLength(1)
+    expect(backup.days[0]).toMatchObject({ xp: 28, xpBy: { review: 3 }, xpBackfill: true })
+  })
+  it('estimates for rebuilt days of format 1 files', () => {
+    const { backup } = parseBackup(JSON.parse(JSON.stringify({ cards: [], reviews: [dueReview('2026-10-05')], settings: {} })))
+    expect(backup.days[0]).toMatchObject({ xp: 3, xpBackfill: true })
   })
 })

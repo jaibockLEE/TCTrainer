@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { Card, Grade, State } from 'ts-fsrs'
+import { backfillDays } from './xp/backfill'
 
 /** Flashcard skills, then one skill per exercise. */
 export type Skill = 'recognition' | 'recall' | 'listening' | 'pinyin' | 'meaning' | 'speaking' | 'writing'
@@ -28,6 +29,9 @@ export interface ReviewEntry {
   durationMs: number
 }
 
+export type XpSource = 'lesson' | 'review' | 'learn' | 'goal'
+export type XpBy = Partial<Record<XpSource, number>>
+
 /** What the student did on one day, for the daily goal and the streak. */
 export interface DayRecord {
   /** Local date, YYYY-MM-DD. */
@@ -42,6 +46,10 @@ export interface DayRecord {
   complete?: boolean
   /** Guided-lesson XP earned this day (absent: 0). Doesn't affect the day-complete rule. */
   xp?: number
+  /** Where this day's XP came from (absent: not tracked; xp is the total). */
+  xpBy?: XpBy
+  /** Set once review XP was estimated from this day's stored reviews (Dexie v4 upgrade or restore of an older backup). */
+  xpBackfill?: boolean
   /** Active time in guided lessons this day, ms (absent: 0). Counts toward the recall part of the goal. */
   lessonMs?: number
   /** Guided-lesson runs finished this day (absent: 0). A finished run counts toward the recall part of the goal. */
@@ -59,6 +67,8 @@ export interface LessonProgress {
   bestAccuracy: number
   lastAccuracy: number
   xpTotal: number
+  /** Finished runs on `date` (local), for the repeat-day XP taper. Absent on older records. */
+  runsToday?: { date: string; n: number }
   /** Word ids missed in the latest run, with how many times. */
   missed: Record<string, number>
 }
@@ -99,6 +109,15 @@ db.version(2).stores({ days: 'date' }).upgrade(async (tx) => {
 
 // Version 3 adds per-lesson completion records for guided lessons (a new, empty table).
 db.version(3).stores({ lessons: 'lessonId, completedAt' })
+
+// Version 4 estimates review XP for existing days (see xp/backfill.ts). No schema change.
+db.version(4).stores({}).upgrade(async (tx) => {
+  const reviews = await tx.table<ReviewEntry>('reviews').toArray()
+  if (!reviews.length) return
+  const days = tx.table<DayRecord>('days')
+  const changed = backfillDays(await days.toArray(), reviews)
+  if (changed.length) await days.bulkPut(changed)
+})
 
 export function today(d = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0')

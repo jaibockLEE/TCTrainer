@@ -3,6 +3,8 @@ import { db, today, type Skill, type StudyCard } from './db'
 import { getSettings } from './settings'
 import { skillsFor, type Exercise } from './exercises'
 import { recordAnswer } from './progress'
+import { creditInTransaction, reviewXpFor } from './xp/ledger'
+import { notifyXpChanged } from './xp/events'
 import { STUDY_WORDS, WORDS } from './vocab'
 
 /**
@@ -241,15 +243,24 @@ export async function weakCards(limit = 20, now = new Date()): Promise<StudyCard
     .slice(0, limit)
 }
 
-export async function rate(card: StudyCard, grade: Grade, durationMs: number, now = new Date()) {
+/**
+ * Rates a card. Review XP (xp/award.ts) is credited in the same transaction unless `award` is
+ * false (guided lessons pay their own XP for the answer). XP problems never fail the answer.
+ */
+export async function rate(card: StudyCard, grade: Grade, durationMs: number, now = new Date(), award = true) {
   const { card: next } = scheduler.next(card, now, grade)
   const updated: StudyCard = { ...card, ...next }
   if (card.skill === 'writing') Object.assign(updated, writingProgress(card, grade))
+  let credited = 0
   await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
     await db.cards.put(updated)
+    let xp = 0
+    if (award) { try { xp = await reviewXpFor(card, grade, now) } catch { /* best effort */ } }
     await db.reviews.add({ cardId: card.id, rating: grade, stateBefore: card.state, reviewedAt: now, durationMs })
     await recordAnswer(card.skill, now)
+    if (xp > 0) credited = await creditInTransaction('review', xp, now)
   })
+  if (credited !== 0) notifyXpChanged()
   return updated
 }
 

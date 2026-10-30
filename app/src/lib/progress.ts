@@ -3,6 +3,8 @@
 import { db, today, type DayRecord, type Skill } from './db'
 import { exerciseOf, type Exercise } from './exercises'
 import { DAY_RULE } from './streak'
+import { creditXp } from './xp/award'
+import { notifyXpChanged } from './xp/events'
 
 /** Answers in one exercise that count it as done for the day (as does finishing a session). */
 export const GOAL_ANSWERS = 10
@@ -21,16 +23,18 @@ export async function recordAnswer(skill: Skill, now = new Date()) {
 
 /**
  * Guided-lesson answers (`lesson`, or `speaking` for speak-line steps) and XP
- * for the day. Answers rated through rate() are counted there already.
+ * for the day (the quiet cap applies; a negative xp is a correction). Answers rated through rate() are counted there already.
  */
 export async function recordLessonAnswer(kind: 'lesson' | 'speaking', n: number, xp: number, now = new Date()) {
   const date = today(now)
+  let credited = 0
   await db.transaction('rw', db.days, async () => {
     const day = (await db.days.get(date)) ?? emptyDay(date)
     day.answers[kind] = (day.answers[kind] ?? 0) + n
-    day.xp = (day.xp ?? 0) + xp
+    try { credited = creditXp(day, 'lesson', xp) } catch { /* XP is best effort */ }
     await db.days.put(day)
   })
+  if (credited !== 0) notifyXpChanged()
 }
 
 /** Adds active guided-lesson time to the day. */

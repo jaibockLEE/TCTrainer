@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   HEARTS, MAX_RETRIES, XP_COMPLETION, XP_CORRECT, XP_FLAWLESS, XP_RETRY, XP_SPEAK,
-  applyRepeatDiscount, bonusXp, heartCostFor, xpFor,
+  applyRepeatDiscount, repeatFactor, bonusXp, heartCostFor, xpFor,
 } from './xp.ts'
 
 describe('constants', () => {
@@ -48,5 +48,13 @@ describe('applyRepeatDiscount', () => {
     expect(applyRepeatDiscount(100, true)).toBe(50)
     expect(applyRepeatDiscount(33, true)).toBe(17)
     expect(applyRepeatDiscount(0, true)).toBe(0)
+  })
+})
+
+describe('repeat taper', () => {
+  it('is 100%, 50%, 25%, then 0 for earlier runs of the same lesson today', () => {
+    expect([0, 1, 2, 3, 9].map(repeatFactor)).toEqual([1, 0.5, 0.25, 0, 0])
+    expect([0, 1, 2, 3].map((n) => applyRepeatDiscount(100, n))).toEqual([100, 50, 25, 0])
+    expect(applyRepeatDiscount(10, 2)).toBe(3)
   })
 })

@@ -1,6 +1,6 @@
 // Guided-lesson scoring constants and XP rules. Pure; no DOM, erasable syntax only.
 // Exports: HEARTS, MAX_RETRIES, XP_CORRECT, XP_SPEAK, XP_RETRY, XP_COMPLETION, XP_FLAWLESS,
-// heartCostFor, xpFor, bonusXp, applyRepeatDiscount, Bonus.
+// heartCostFor, xpFor, bonusXp, applyRepeatDiscount, repeatFactor, REPEAT_FACTORS, Bonus.
 import type { ExerciseStep } from './steps.ts'
 
 /** Hearts per run (local to the run, no refill). */
@@ -41,7 +41,15 @@ export function bonusXp(o: { flawless: boolean; heartsOff: boolean }): Bonus {
   return { completion: XP_COMPLETION, flawless: o.flawless ? XP_FLAWLESS : 0 }
 }
 
-/** A repeat completion on the same local day earns half XP, rounded. */
-export function applyRepeatDiscount(xp: number, repeatToday: boolean): number {
-  return repeatToday ? Math.round(xp / 2) : xp
+/** Share of XP a run earns after `priorRuns` earlier runs of the same lesson on the same local day: 100%, 50%, 25%, then 0. */
+export const REPEAT_FACTORS: readonly number[] = [1, 0.5, 0.25]
+export function repeatFactor(priorRuns: number): number {
+  const n = Math.max(0, Math.floor(priorRuns))
+  return n < REPEAT_FACTORS.length ? REPEAT_FACTORS[n] : 0
+}
+
+/** A repeat of the same lesson on the same local day earns less XP, rounded. `true` means one earlier run. */
+export function applyRepeatDiscount(xp: number, repeatToday: boolean | number): number {
+  const prior = repeatToday === true ? 1 : repeatToday === false ? 0 : repeatToday
+  return Math.round(xp * repeatFactor(prior))
 }

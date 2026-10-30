@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { goalStatus } from '../goal'
 import { emptyDay, exerciseProgress } from '../progress'
-import { mergeLessonProgress } from './complete'
+import { mergeLessonProgress, priorRunsToday } from './complete'
 
 const now = new Date('2026-10-06T12:00:00Z')
 
 describe('mergeLessonProgress', () => {
   it('starts a record on the first run', () => {
     expect(mergeLessonProgress(undefined, { lessonId: '4-5', accuracy: 0.8, xp: 150, missed: { a: 2 } }, now))
-      .toEqual({ lessonId: '4-5', completedAt: now, runs: 1, bestAccuracy: 0.8, lastAccuracy: 0.8, xpTotal: 150, missed: { a: 2 } })
+      .toEqual({ lessonId: '4-5', completedAt: now, runs: 1, bestAccuracy: 0.8, lastAccuracy: 0.8, xpTotal: 150, missed: { a: 2 }, runsToday: { date: '2026-10-06', n: 1 } })
   })
   it('keeps the best accuracy, sums XP and counts runs', () => {
     const first = mergeLessonProgress(undefined, { lessonId: '4-5', accuracy: 0.9, xp: 100 }, now)
@@ -29,5 +29,20 @@ describe('lesson answers and the daily goal', () => {
   it('speaking answers advance the recall rule', () => {
     const day = { ...emptyDay('2026-10-06'), answers: { lesson: 12, speaking: 10 } }
     expect(goalStatus(day, 0, 0, 20).complete).toBe(true)
+  })
+})
+
+describe('priorRunsToday', () => {
+  const run = { lessonId: '4-5', accuracy: 1, xp: 10 }
+  it('counts finished runs on the same local day and resets the next day', () => {
+    expect(priorRunsToday(undefined, now)).toBe(0)
+    const one = mergeLessonProgress(undefined, run, now)
+    const two = mergeLessonProgress(one, run, now)
+    expect([priorRunsToday(one, now), priorRunsToday(two, now)]).toEqual([1, 2])
+    expect(priorRunsToday(two, new Date('2026-10-07T12:00:00Z'))).toBe(0)
+    expect(mergeLessonProgress(two, run, new Date('2026-10-07T12:00:00Z')).runsToday).toEqual({ date: '2026-10-07', n: 1 })
+  })
+  it('falls back to completedAt for records from before runsToday', () => {
+    expect(priorRunsToday({ lessonId: 'x', completedAt: now, runs: 3, bestAccuracy: 1, lastAccuracy: 1, xpTotal: 0, missed: {} }, now)).toBe(1)
   })
 })

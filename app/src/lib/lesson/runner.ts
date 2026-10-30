@@ -61,7 +61,8 @@ export interface RunState {
   /** Raw XP: answers plus completion bonuses, before the repeat-day discount (see summarize). */
   xp: number
   bonus: Bonus
-  repeatToday: boolean
+  /** Earlier runs of this lesson today (true = 1); scales XP via repeatFactor. */
+  repeatToday: boolean | number
   startedAt: number
   finishedAt: number | null
   seed: number
@@ -84,8 +85,8 @@ export interface InitOptions {
   hearts?: boolean
   /** Default HEARTS (5). */
   maxHearts?: number
-  /** A repeat completion on the same local day earns half XP (applied in summarize). */
-  repeatToday?: boolean
+  /** Earlier runs of this lesson today: 50% XP, then 25%, then 0 (applied in summarize). true = one. */
+  repeatToday?: boolean | number
 }
 
 export function isTeachStep(s: PlanStep): s is TeachStep {

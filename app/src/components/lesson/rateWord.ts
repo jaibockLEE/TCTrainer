@@ -4,6 +4,8 @@ import { db, type Skill } from '../../lib/db'
 import { gradeChoice } from '../../lib/grading'
 import { newCard, rate } from '../../lib/srs'
 import type { VocabMode } from '../../lib/lesson/steps'
+import { XP_NEW_WORD } from '../../lib/xp/award'
+import { recordXp } from '../../lib/xp/ledger'
 import { WORDS_BY_ID } from '../../lib/vocab'
 
 const SKILL: Record<VocabMode, Skill> = {
@@ -34,11 +36,14 @@ export async function rateVocabAttempt(
   const grade = gradeChoice(correct, ms)
   const existing = await db.cards.get(`${wordId}:${skill}`)
   if (!existing) {
-    await rate(newCard(wordId, skill, now), grade, ms, now)
+    // A word with no card of any skill is first introduced here: +XP_NEW_WORD, once per word ever.
+    const isNewWord = (await db.cards.where('wordId').equals(wordId).count().catch(() => 1)) === 0
+    await rate(newCard(wordId, skill, now), grade, ms, now, false)
+    if (isNewWord) await recordXp('learn', XP_NEW_WORD, now)
     return true
   }
   if (+existing.due <= +now || !correct) {
-    await rate(existing, grade, ms, now)
+    await rate(existing, grade, ms, now, false)
     return true
   }
   return false
