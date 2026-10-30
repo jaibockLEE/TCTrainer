@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only token; nothing here needs to write to the repo.
+permissions:
+  contents: read
+
+# A newer push to the same branch/PR supersedes the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: app/.node-version
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            app/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix app
+      # Worker typecheck + tests, then app lint + unit tests + lesson validation + build.
+      - run: npm run check
+      # public/books.json and public/lessons/index.json are generated and committed;
+      # fail if the build would change them (someone changed lessons without rebuilding).
+      - name: Generated files are up to date
+        run: git diff --exit-code -- app/public/books.json app/public/lessons/index.json
+
+  e2e:
+    name: Browser smoke test
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: app/.node-version
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            app/package-lock.json
+            e2e/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix app
+      - run: npm run build --prefix app
+      - name: Cache Chromium for puppeteer
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: puppeteer-${{ runner.os }}-${{ hashFiles('e2e/package-lock.json') }}
+      - run: npm ci --prefix e2e
+      - run: npm run smoke --prefix e2e
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-artifacts
+          path: e2e/artifacts
+          if-no-files-found: ignore
+          retention-days: 7

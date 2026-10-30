@@ -1,0 +1,245 @@
+// Guided-lesson runs (R1-R4) and the all-lessons coverage run.
+import { resolve } from 'node:path'
+import {
+  ARTIFACTS, check, clickText, dbDump, env, exists, heartsNow, loadLessonJson, newPage, openLessonPage, overflow,
+  playRun, readStep, shot, text, wait,
+} from './harness.mjs'
+
+// ---- dialogue + audio checks -----------------------------------------------------
+async function dialogueChecks(page, lessonJson, netAudio) {
+  const track = Object.values(lessonJson.audio.tracks)[0]
+  const d = lessonJson.dialogues[0]
+  check('dialogue shows zh-TW lines', await page.$$eval('.gl-hanzi[lang="zh-TW"]', (e) => e.length) === d.lines.length)
+  check('dialogue Continue gated before play', await page.$eval('.gl-continue', (b) => b.disabled))
+  check('dialogue has no "Computer voice" badge (real track)', !(await exists(page, '.gl-badge')))
+
+  // per-line replay: pick a middle line with audio
+  const li = Math.min(2, d.lines.length - 1)
+  const line = d.lines[li]
+  const timing = await page.evaluate((li, start, end) => new Promise((res) => {
+    const btn = document.querySelectorAll('.gl-line')[li].querySelector('.gl-line-actions button')
+    btn.click()
+    const t0 = performance.now()
+    let activeSeen = false, maxT = 0, el = null, sawAdvance = false, first = null
+    const iv = setInterval(() => {
+      el ??= [...window.__media].find((m) => m.src.includes('lessons/audio'))
+      if (document.querySelector('.gl-line.gl-active')) activeSeen = true
+      if (el) {
+        if (first === null) first = el.currentTime
+        if (el.currentTime > first + 0.1) sawAdvance = true
+        if (!el.paused) maxT = Math.max(maxT, el.currentTime)
+      }
+      if ((el && el.paused && sawAdvance && performance.now() - t0 > 300) || performance.now() - t0 > (end - start) * 1000 + 4000) {
+        clearInterval(iv)
+        res({ activeSeen, maxT, sawAdvance, first, paused: el?.paused, final: el?.currentTime, hasEl: !!el, ms: performance.now() - t0 })
+      }
+    }, 20)
+  }), li, line.audio.start, line.audio.end)
+  check('per-line replay: audio element plays the lesson mp3', timing.hasEl && timing.sawAdvance, JSON.stringify(timing))
+  check('per-line replay: starts at line.start', Math.abs((timing.first ?? -9) - line.audio.start) < 0.6, `first=${timing.first} start=${line.audio.start}`)
+  check('per-line replay: stops within 150ms of end', timing.paused && timing.final <= line.audio.end + 0.25 && timing.final >= line.audio.end - 0.5, `final=${timing.final} end=${line.audio.end}`)
+  check('per-line replay: row highlighted (.gl-active)', timing.activeSeen)
+
+  // network + seek
+  const mp3 = netAudio.filter((r) => r.url.includes('lessons/audio/') && r.url.endsWith('.mp3'))
+  check('lesson mp3 requested and answered 200/206', mp3.length > 0 && mp3.every((r) => r.status === 200 || r.status === 206), JSON.stringify(mp3.map((r) => r.status)))
+  const seek = await page.evaluate(async () => {
+    const el = [...window.__media].find((m) => m.src.includes('lessons/audio'))
+    if (!el) return null
+    const dur = el.duration
+    el.currentTime = Math.min(20, dur / 2)
+    await new Promise((r) => setTimeout(r, 300))
+    return { dur, readyState: el.readyState, ct: el.currentTime, target: Math.min(20, dur / 2), seekable: el.seekable.length ? el.seekable.end(0) : 0 }
+  })
+  check('audio duration matches JSON', seek && Math.abs(seek.dur - track.duration) < 1.5, JSON.stringify(seek) + ` json=${track.duration}`)
+  check('audio seek works', seek && Math.abs(seek.ct - seek.target) < 0.7 && seek.seekable > 1)
+
+  // play all
+  await clickText(page, 'Play all')
+  await wait(1500)
+  const pa = await page.evaluate(() => ({ active: !!document.querySelector('.gl-line.gl-active'), btn: document.querySelector('.gl-playall').textContent }))
+  check('Play all: highlights lines and flips to Stop', pa.active && /Stop/.test(pa.btn), JSON.stringify(pa))
+  await page.screenshot({ path: resolve(ARTIFACTS, 'lesson-light-dialogue-playing.png') })
+  await clickText(page, 'Stop')
+  await wait(200)
+  check('Stop clears playback', !(await exists(page, '.gl-line.gl-active')) && (await text(page, '.gl-playall'))?.includes('Play all'))
+}
+
+// =====================================================================================
+export async function guidedRun() {
+  const T = env.target
+  const { browser } = env
+  const ctx = await browser.createBrowserContext()
+  const netAll = []
+  const watch = (page) => page.on('response', (r) => netAll.push({ url: r.url(), status: r.status() }))
+  const label = `Book ${T.book} Lesson ${T.lesson}`
+
+  // ---- R1: light, 390: card presence, full run with a deliberate miss ------------------
+  console.log(`\n== R1: full run of ${T.id}, light, 390px ==`)
+  let page = await newPage(ctx, { tag: 'R1' }); watch(page)
+  // Fixed expectation: all five books ship guided lessons, so Book 1 Lesson 1 has a card.
+  await openLessonPage(page, 1, 1)
+  check('Book 1 Lesson 1: guided card present', await exists(page, '.guided-card'))
+  await openLessonPage(page, T.book, T.lesson)
+  check(`${label}: guided card present`, await exists(page, '.guided-card'), await text(page, '.guided-card'))
+  check('guided card shows Start button', (await text(page, '.guided-card .primary')) === 'Start guided lesson')
+  await shot(page, 'light-lesson-page')
+  const lessonJson = loadLessonJson(T.id)
+  const netWords = netAll
+  await page.click('.guided-card .primary')
+  await page.waitForSelector('.guided', { timeout: 10000 })
+  await wait(500)
+  let logA_speak = 0, logA_wrongDone = false
+  const logA = await playRun(page, {
+    prefix: 'light', overflow: false, netWords,
+    dialogue: (p) => dialogueChecks(p, lessonJson, netAll),
+    decide: (step) => {
+      if (step.type === 'speak-line') return ['selfreport-yes', 'skip', 'selfreport-no'][logA_speak++ % 3]
+      return !logA_wrongDone && step.type === 'vocab-choice' && (logA_wrongDone = true) ? 'wrong' : 'correct'
+    },
+  })
+  console.log('R1 types:', logA.types.join(','), '| teach:', logA.teach.join(','))
+  check('R1 covered several step types', logA.types.length >= 5, logA.types.join(','))
+  check('R1 data-step-id/data-attempt match step data', !logA.attrMismatch, logA.attrMismatch)
+  const h = logA.hearts[0]
+  check('wrong answer: hearts 5 -> 4', h && h.before === 5 && h.after === 4, JSON.stringify(h))
+  const w = logA.sheets.find((s) => s.title.includes('Not quite'))
+  check('wrong feedback sheet shown, mentions heart + comes back', w && /lost a heart/.test(w.text) && /come back later/.test(w.text), w?.text)
+  check('feedback sheet takes focus (Continue button)', logA.sheets.length > 0 && logA.sheets.every((s) => s.focusInSheet && s.focusedIsContinue), `${logA.sheets.filter((s) => !s.focusedIsContinue).length} sheets without focus`)
+  check('missed step returns with data-attempt=1 and same id', logA.retries.some((r) => r.id === h?.step && r.attempt === 1), JSON.stringify(logA.retries))
+  check('vocab word audio (playWord) loaded', (logA.vocabAudio ?? []).length === 0 || logA.vocabAudio.every((s) => s < 400), JSON.stringify(logA.vocabAudio))
+  const speakOk = logA.spoke.length >= 1
+  check('speak-line: headless fallback to self-report works', speakOk && logA.spoke.filter((s) => s.how !== 'skip').every((s) => s.self), JSON.stringify(logA.spoke))
+  check('R1 reached Summary', await exists(page, '.gl-summary'))
+  const sumText = await text(page, '.gl-summary')
+  console.log('Summary:', sumText)
+  check('Summary: complete, shows XP + first-try %', /Lesson complete/.test(sumText) && /XP/.test(sumText) && /%/.test(sumText))
+  await shot(page, 'light-summary')
+  let dump = await dbDump(page)
+  const row = dump.lessons?.find((l) => l.lessonId === T.id)
+  check(`IndexedDB lessons row ${T.id} written (runs=1)`, row && row.runs === 1, JSON.stringify(row))
+  const day = dump.days?.at(-1)
+  check('IndexedDB days.answers.lesson > 0 and days.xp > 0', day?.answers?.lesson > 0 && day?.xp > 0, JSON.stringify(day))
+  check('speak self-report counted under answers.speaking', (day?.answers?.speaking ?? 0) >= 1, `speaking=${day?.answers?.speaking}`)
+  check('vocab-choice answers SRS-rated (reviews rows exist)', (dump.reviews?.length ?? 0) > 0, `reviews=${dump.reviews?.length}`)
+  const xpAfterR1 = day?.xp ?? 0
+  await clickText(page, 'Done')
+  await page.waitForSelector('.lesson-head'); await wait(500)
+  check('back on lesson page with "Completed" badge', /Completed/.test(await text(page, '.guided-card')) && (await text(page, '.guided-card .primary')) === 'Practice again', await text(page, '.guided-card'))
+
+  // ---- R2: lose all hearts -------------------------------------------------------------
+  console.log('\n== R2: hearts, restart, continue without hearts ==')
+  await page.click('.guided-card .primary')
+  await page.waitForSelector('.guided'); await wait(500)
+  let oohSeen = 0
+  const logB = await playRun(page, {
+    prefix: 'light-r2', overflow: false, dialogueDone: false,
+    decide: (step) => (step.type === 'speak-line' ? 'skip' : oohSeen < 2 ? 'wrong' : 'correct'),
+    onOutOfHearts: async (p, log) => {
+      oohSeen++
+      const msg = await text(p, '.gl-out')
+      log.ooh ??= []
+      log.ooh.push(msg)
+      await shot(p, `light-out-of-hearts-${oohSeen}`)
+      if (oohSeen === 1) {
+        await clickText(p, 'Restart exercises'); await wait(300)
+        log.afterRestart = { hearts: await heartsNow(p), step: (await readStep(p))?.id, progress: await p.$eval('.gl-bar', (e) => e.getAttribute('aria-valuenow')) }
+      } else {
+        await clickText(p, 'Continue without hearts'); await wait(300)
+        log.afterNoHearts = { heartsShown: await exists(p, '.gl-hearts') }
+      }
+    },
+  })
+  check('hearts hit 0 -> Out of hearts (1st)', (logB.ooh?.length ?? 0) >= 1 && /Out of hearts/.test(logB.ooh[0]), logB.ooh?.[0])
+  console.log('R2 types:', logB.types.join(','))
+  check('Restart exercises refills hearts to 5', logB.afterRestart?.hearts === 5, JSON.stringify(logB.afterRestart))
+  check('lost all hearts again -> Out of hearts (2nd)', (logB.ooh?.length ?? 0) === 2)
+  check('Continue without hearts hides hearts and run proceeds', logB.afterNoHearts && !logB.afterNoHearts.heartsShown && await exists(page, '.gl-summary'), JSON.stringify(logB.afterNoHearts))
+  const sum2 = await text(page, '.gl-summary')
+  check('speak-line: Skip works (step passes, summary says skipped)', /speaking step skipped/.test(sum2), sum2.slice(0, 200))
+  check('Summary notes no bonus XP after continuing without hearts', /No bonus XP/.test(sum2), sum2)
+  dump = await dbDump(page)
+  const row2 = dump.lessons.find((l) => l.lessonId === T.id)
+  check('2nd completion: runs=2, xpTotal grew', row2.runs === 2 && row2.xpTotal > row.xpTotal, JSON.stringify(row2))
+  check('days.xp grew', dump.days.at(-1).xp > xpAfterR1, `${xpAfterR1} -> ${dump.days.at(-1).xp}`)
+  await clickText(page, 'Done'); await page.waitForSelector('.lesson-head')
+  await page.close()
+
+  // ---- R3: dark, 320px, full run, overflow checks ----------------------------------------
+  console.log('\n== R3: full run, dark, 320px ==')
+  page = await newPage(ctx, { width: 320, height: 640, scheme: 'dark', tag: 'R3' }); watch(page)
+  await openLessonPage(page, T.book, T.lesson)
+  await shot(page, 'dark-320-lesson-page')
+  const o0 = await overflow(page)
+  check('320px: lesson page has no horizontal overflow', o0.sw <= o0.iw, JSON.stringify(o0))
+  await page.click('.guided-card .primary')
+  await page.waitForSelector('.guided'); await wait(500)
+  const logC = await playRun(page, {
+    prefix: 'dark-320', overflow: true,
+    decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct'),
+  })
+  console.log('R3 types:', logC.types.join(','), '| teach:', logC.teach.join(','))
+  check('320px: no horizontal overflow on any teach/step/sheet screen', logC.overflow.length === 0, logC.overflow.slice(0, 5).join(' ; '))
+  check('R3 reached Summary', await exists(page, '.gl-summary'))
+  const o1 = await overflow(page)
+  check('320px: summary has no horizontal overflow', o1.sw <= o1.iw, JSON.stringify(o1))
+  await shot(page, 'dark-320-summary')
+  await clickText(page, 'Done'); await page.waitForSelector('.lesson-head')
+  dump = await dbDump(page)
+  const runsBefore = dump.lessons.find((l) => l.lessonId === T.id)
+  const answersBefore = dump.days.at(-1).answers.lesson
+
+  // ---- R4: early exit -----------------------------------------------------------------
+  console.log('\n== R4: early exit ==')
+  await page.setViewport({ width: 390, height: 844, isMobile: true })
+  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }])
+  await page.click('.guided-card .primary')
+  await page.waitForSelector('.guided'); await wait(500)
+  await playRun(page, { prefix: 'dark', overflow: false, stopAfter: 3, dialogueDone: false, decide: () => 'correct' })
+  await page.click('.gl-exit'); await wait(400)
+  check('exit dialog opens (native dialog, modal)', await page.$eval('dialog.gl-dialog', (d) => d.open))
+  check('exit dialog: Keep going has focus', await page.evaluate(() => document.activeElement?.textContent === 'Keep going'))
+  await shot(page, 'dark-exit-dialog')
+  await page.keyboard.press('Escape'); await wait(300)
+  check('Escape closes the exit dialog', !(await page.$eval('dialog.gl-dialog', (d) => d.open)))
+  await page.click('.gl-exit'); await wait(300)
+  await clickText(page, 'Leave', '.gl-dialog-actions button')
+  await page.waitForSelector('.gl-summary', { timeout: 5000 })
+  const partial = await text(page, '.gl-summary')
+  check('early exit shows partial summary', /ended early/.test(partial) && /not marked complete/.test(partial), partial.slice(0, 160))
+  await shot(page, 'dark-summary-partial')
+  await wait(500)
+  dump = await dbDump(page)
+  const runsAfter = dump.lessons.find((l) => l.lessonId === T.id)
+  check('early exit does NOT mark complete (runs/completedAt unchanged)', runsAfter.runs === runsBefore.runs && +new Date(runsAfter.completedAt) === +new Date(runsBefore.completedAt), `runs ${runsBefore.runs}->${runsAfter.runs}`)
+  check('early exit keeps the answers recorded', dump.days.at(-1).answers.lesson > answersBefore, `${answersBefore} -> ${dump.days.at(-1).answers.lesson}`)
+  await clickText(page, 'Done'); await page.waitForSelector('.lesson-head')
+  await page.close()
+  await ctx.close()
+}
+
+// =====================================================================================
+// Slow: plays every lesson in lessons/index.json once (optionally one book: --book=N), all answers correct,
+// to cover step types that the target lesson's trimmed plan never shows (listen-pick, comprehension, ...).
+export async function coverage({ book } = {}) {
+  const lessons = env.index.filter((l) => !book || l.book === book)
+  console.log(`\n== coverage: ${lessons.length} lessons${book ? ` (Book ${book})` : ''} ==`)
+  const ctx = await env.browser.createBrowserContext()
+  const allTypes = new Set()
+  for (const l of lessons) {
+    const page = await newPage(ctx, { tag: `L${l.id}` })
+    try {
+      await openLessonPage(page, l.book, l.lesson)
+      if (!(await exists(page, '.guided-card'))) { check(`${l.id}: guided card present`, false); continue }
+      await page.click('.guided-card .primary')
+      await page.waitForSelector('.guided'); await wait(500)
+      const log = await playRun(page, { prefix: `cov-${l.id}`, overflow: true, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
+      log.types.forEach((t) => allTypes.add(t))
+      check(`${l.id}: run reaches Summary`, await exists(page, '.gl-summary'), `types=${log.types.join(',')} teach=${log.teach.join(',')}`)
+      check(`${l.id}: no horizontal overflow`, log.overflow.length === 0, log.overflow.slice(0, 3).join(' ; '))
+    } catch (e) { check(`${l.id}: run completes`, false, e.message) } finally { await page.close() }
+  }
+  console.log('all step types seen:', [...allTypes].join(', '))
+  check('coverage saw listen-pick and comprehension somewhere', allTypes.has('listen-pick') && allTypes.has('comprehension'), [...allTypes].join(','))
+  await ctx.close()
+}

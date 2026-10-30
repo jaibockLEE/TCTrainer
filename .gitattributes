@@ -1,0 +1,8 @@
+# Let git normalise line endings for text files; never touch binaries.
+* text=auto
+*.mp3 binary
+*.png binary
+*.apkg binary
+*.pdf binary
+*.sh text eol=lf
+.githooks/* text eol=lf

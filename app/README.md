@@ -301,6 +301,25 @@ npm run typecheck
 npx wrangler dev --test-scheduled   # local Worker; GET /__scheduled runs the cron
 ```
 
+## Testing and CI
+
+From the repository root:
+
+```sh
+npm ci && npm ci --prefix app   # once; also points git at .githooks/
+npm run check                   # Worker typecheck + tests, app lint + tests + lesson validation + build
+```
+
+`npm run check` is what CI runs, and `.githooks/pre-push` runs it before every
+`git push` (skip once with `git push --no-verify`). GitHub Actions
+(`.github/workflows/ci.yml`) runs it on every pull request and on pushes to
+`main`, then runs the browser smoke test in `e2e/` (see `e2e/README.md`). CI
+also fails if the build would change the committed `public/books.json` or
+`public/lessons/index.json`, which means a lesson was edited without
+rebuilding. Cloudflare deploys `main` after a push, but its build does not run
+the tests, so protect `main` on GitHub (Settings → Branches → require the
+"Lint, test, build" check) and merge through pull requests.
+
 ## Project layout
 
 ```

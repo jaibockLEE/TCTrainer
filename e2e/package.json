@@ -1,0 +1,21 @@
+{
+  "name": "tctrainer-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser smoke tests for the built TC Trainer app (isolated from the app's own dependencies).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "smoke": "node smoke.mjs",
+    "smoke:lesson": "node smoke.mjs --only=lesson",
+    "smoke:full": "node smoke.mjs --full"
+  },
+  "dependencies": {
+    "puppeteer": "^24.0.0"
+  },
+  "allowScripts": {
+    "puppeteer@24.43.1": true
+  }
+}

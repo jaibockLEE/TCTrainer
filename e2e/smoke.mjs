@@ -1,0 +1,53 @@
+// Browser smoke tests against the production build in ../app/dist.
+//   node smoke.mjs                  default CI set: guided run + Dexie upgrade/backups + offline
+//   node smoke.mjs --only=lesson    guided run only   (also: dexie | offline | coverage)
+//   node smoke.mjs --full           default set + play every lesson in lessons/index.json (slow; --book=N limits it)
+// Env: E2E_PORT (default: any free port), E2E_LESSON (e.g. 4-5), E2E_CHROME (path to a Chrome/Chromium binary).
+// Exits non-zero when any check fails.
+import { DIST, check, env, errors, launchBrowser, loadIndex, pickTarget, results } from './lib/harness.mjs'
+import { startServer } from './lib/server.mjs'
+
+const args = process.argv.slice(2)
+const flag = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3)
+const only = flag('only')
+const full = args.includes('--full')
+const book = Number(flag('book')) || undefined
+const want = (s) => (only ? only === s : s !== 'coverage' || full)
+
+const started = Date.now()
+let server
+try {
+  env.index = loadIndex()
+  env.target = pickTarget(env.index)
+  server = await startServer(DIST, Number(process.env.E2E_PORT) || 0)
+  env.base = server.url
+  console.log(`serving ${DIST} at ${env.base}; target lesson ${env.target.id}`)
+  await launchBrowser()
+
+  const suites = [
+    ['lesson', async () => (await import('./lib/lesson.mjs')).guidedRun()],
+    ['dexie', async () => (await import('./lib/data.mjs')).dexie()],
+    ['offline', async () => (await import('./lib/data.mjs')).offline()],
+    ['coverage', async () => (await import('./lib/lesson.mjs')).coverage({ book })],
+  ]
+  for (const [name, run] of suites) {
+    if (!want(name)) continue
+    const t0 = Date.now()
+    try { await run() } catch (e) { check(`suite "${name}" ran to completion`, false, e?.stack?.split('\n').slice(0, 3).join(' | ') ?? String(e)) }
+    console.log(`  (suite ${name}: ${((Date.now() - t0) / 1000).toFixed(0)}s)`)
+  }
+
+  console.log('\n== console / page errors ==')
+  for (const e of errors) console.log('  ' + e)
+  check('no console errors, page errors or unhandled rejections', errors.length === 0, `${errors.length} captured`)
+} catch (e) {
+  check('setup', false, e?.stack ?? String(e))
+} finally {
+  await env.browser?.close().catch(() => {})
+  await server?.close().catch(() => {})
+}
+
+const failed = results.filter((r) => !r.ok)
+console.log(`\n${failed.length ? 'FAIL' : 'PASS'}: ${results.length - failed.length} passed, ${failed.length} failed of ${results.length} checks in ${((Date.now() - started) / 1000).toFixed(0)}s`)
+for (const f of failed) console.log('  FAILED: ' + f.name + (f.detail ? '  -- ' + String(f.detail).slice(0, 300) : ''))
+process.exit(failed.length ? 1 : 0)

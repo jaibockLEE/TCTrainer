@@ -13,7 +13,8 @@
     "audio": "node --env-file-if-exists=.env.local scripts/generate-audio.mjs",
     "audio:edge": "python scripts/generate_audio_edge.py",
     "lessons": "node scripts/build-lessons.mjs",
-    "packs": "node scripts/book-packs.mjs"
+    "packs": "node scripts/book-packs.mjs",
+    "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
