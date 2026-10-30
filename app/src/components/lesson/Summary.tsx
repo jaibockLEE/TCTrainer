@@ -2,6 +2,7 @@
 // completed today's goal) the Celebration followed by the goal recap.
 import { useEffect, useRef } from 'react'
 import { playWord } from '../../lib/audio'
+import { playSfx } from '../../lib/sfx'
 import type { Completion, DailyProgress } from '../../lib/goal'
 import type { RunSummary } from '../../lib/lesson/runner'
 import type { Word } from '../../lib/vocab'
@@ -27,6 +28,12 @@ export function Summary({ summary, partial, title, missed, completion, recap, on
 }) {
   const done = useRef<HTMLButtonElement>(null)
   useEffect(() => { if (!completion) done.current?.focus() }, [completion])
+  const sounded = useRef(false)
+  useEffect(() => {
+    if (partial || sounded.current) return
+    sounded.current = true
+    playSfx('complete')
+  }, [partial])
   const b = summary.xpBreakdown
   const pct = Math.round(summary.accuracy * 100)
 

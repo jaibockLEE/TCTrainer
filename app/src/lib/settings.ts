@@ -22,6 +22,8 @@ export interface Settings {
   notifyAsked: boolean
   /** Guided lessons: 5 hearts per run (off: no hearts, no bonus XP). */
   lessonHearts: boolean
+  /** Short sounds for right/wrong answers and lesson events. */
+  soundEffects: boolean
 }
 
 const KEY = 'tctrainer.settings'
@@ -38,6 +40,7 @@ const DEFAULTS: Settings = {
   reminderTime: '12:00',
   notifyAsked: false,
   lessonHearts: true,
+  soundEffects: true,
 }
 
 function load(): Settings {

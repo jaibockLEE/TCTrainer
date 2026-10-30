@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { playSfx } from '../../lib/sfx'
 
 /** Shown when the last heart is gone: try the exercises again, or carry on without hearts. */
 export function OutOfHearts({ onRestart, onContinue, onLeave }: {
@@ -7,7 +8,13 @@ export function OutOfHearts({ onRestart, onContinue, onLeave }: {
   onLeave: () => void
 }) {
   const first = useRef<HTMLButtonElement>(null)
-  useEffect(() => { first.current?.focus() }, [])
+  const sounded = useRef(false)
+  useEffect(() => {
+    first.current?.focus()
+    if (sounded.current) return
+    sounded.current = true
+    playSfx('heart-lost')
+  }, [])
   return (
     <section className="gl-out" role="alertdialog" aria-labelledby="gl-out-title" aria-describedby="gl-out-desc">
       <div className="gl-out-icon" aria-hidden="true">💔</div>

@@ -2,6 +2,7 @@
 // and the feedback sheet that follows each graded answer.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { playWord } from '../../lib/audio'
+import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
 import type { Verdict } from '../../lib/lesson/grade'
 import type { ExerciseStep } from '../../lib/lesson/steps'
@@ -120,6 +121,16 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
   useEffect(() => {
     shownAt.current = Date.now()
     button.current?.focus({ preventScroll: true })
+  }, [])
+
+  // One verdict sound per sheet (remounted per answer). The ref stops strict-mode's
+  // double-invoked effect from playing twice; a lost heart gets its own combined sound.
+  const sounded = useRef(false)
+  useEffect(() => {
+    if (sounded.current) return
+    sounded.current = true
+    playSfx(verdict.correct ? 'correct' : heartLost ? 'heart-lost' : 'wrong')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Enter/Space continue when focus is not on another control. A short guard stops the key
