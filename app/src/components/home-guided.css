@@ -1,0 +1,23 @@
+/* Home: the Guided lessons panel and the per-row Guided button. */
+.guided-panel h2 { margin-bottom: 4px; }
+.guided-next { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 12px; }
+.guided-next .where { color: var(--muted); font-size: 0.85rem; }
+.guided-next .title { font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.guided-next .hint { color: var(--muted); font-size: 0.85rem; }
+.guided-continue { width: 100%; min-height: 48px; }
+.guided-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.guided-picker { margin-top: 12px; }
+.guided-picker > summary { cursor: pointer; padding: 8px 0; font-weight: 600; min-height: 24px; }
+.guided-book { border-top: 1px solid var(--border); }
+.guided-book > summary { cursor: pointer; padding: 10px 0; display: flex; gap: 8px; align-items: baseline; min-height: 24px; }
+.guided-book .count { color: var(--muted); font-size: 0.85rem; margin-left: auto; }
+.guided-grid { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.guided-lesson {
+  width: 100%; min-height: 44px; padding: 6px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; line-height: 1.2;
+}
+.guided-lesson small { color: var(--muted); font-size: 0.75rem; }
+.guided-lesson.done { border-color: var(--good); }
+.guided-lesson.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lesson-guided { flex-shrink: 0; min-height: 36px; padding: 4px 10px; font-size: 0.85rem; border-radius: 8px; }
+.lesson-list li .lesson-open { min-width: 0; }

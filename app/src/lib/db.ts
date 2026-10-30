@@ -42,6 +42,10 @@ export interface DayRecord {
   complete?: boolean
   /** Guided-lesson XP earned this day (absent: 0). Doesn't affect the day-complete rule. */
   xp?: number
+  /** Active time in guided lessons this day, ms (absent: 0). Counts toward the recall part of the goal. */
+  lessonMs?: number
+  /** Guided-lesson runs finished this day (absent: 0). A finished run counts toward the recall part of the goal. */
+  lessonRuns?: number
 }
 
 /** What the student has done in a guided lesson. */

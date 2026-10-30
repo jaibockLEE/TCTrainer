@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { wasFull } from '../lib/barMemory'
 import { today } from '../lib/db'
-import { DAILY_GOALS, goalFractions, overallFraction, type DailyProgress, type GoalStatus } from '../lib/goal'
+import { DAILY_GOALS, LESSON_RECALL_MINUTES, goalFractions, overallFraction, type DailyProgress, type GoalStatus } from '../lib/goal'
 import { GOAL_ANSWERS } from '../lib/progress'
 import { updateSettings } from '../lib/settings'
 import { FREEZE_EVERY, MAX_FREEZES } from '../lib/streak'
@@ -25,6 +25,12 @@ function Step({ id, done, label, detail, progress, doneText = 'Done' }: { id: st
   )
 }
 
+/** Active lesson time as "under 1 min" / "3 min". */
+export function lessonMinutesText(ms: number): string {
+  const m = Math.floor(ms / 60_000)
+  return m < 1 ? 'under 1 min' : `${m} min`
+}
+
 /** The three parts of today's goal, with bars that fill up as they're shown. */
 export function GoalSteps({ status }: { status: GoalStatus }) {
   const { reviews, recall, answers } = status
@@ -44,8 +50,9 @@ export function GoalSteps({ status }: { status: GoalStatus }) {
       <Step
         id={`${date}:recall`}
         done={recall.ok}
-        label="Speak or write"
-        detail={`${Math.round(recall.progress * GOAL_ANSWERS)} of ${GOAL_ANSWERS} answers in Speaking or Writing`}
+        label="Speak, write or guided lesson"
+        doneText={recall.lessonRuns > 0 ? 'Done (guided lesson finished)' : recall.lessonMs >= LESSON_RECALL_MINUTES * 60_000 ? `Done (${LESSON_RECALL_MINUTES} min of guided lessons)` : 'Done'}
+        detail={`${Math.round(recall.speakWrite * GOAL_ANSWERS)} of ${GOAL_ANSWERS} answers in Speaking or Writing. Or finish a guided lesson, or do ${LESSON_RECALL_MINUTES} min of one (Guided lessons: ${lessonMinutesText(recall.lessonMs)} today).`}
         progress={fraction.recall}
       />
       <Step

@@ -4,8 +4,10 @@
 //     REVIEW_CAP reviews today, so a backlog after a break can't block a day).
 //     Spaced repetition only keeps words if they're reviewed when due.
 //  2. Recall: a Speaking or Writing exercise is done (GOAL_ANSWERS answers or
-//     a finished session). Producing a word builds stronger memory than
-//     recognizing it.
+//     a finished session), or guided-lesson work: a finished guided run today
+//     or LESSON_RECALL_MINUTES of active lesson time. Producing a word builds
+//     stronger memory than recognizing it, and guided lessons have the
+//     student produce words too.
 //  3. Answers: at least the student's chosen number of answers today.
 import { State } from 'ts-fsrs'
 import { db, today, type DayRecord, type Skill } from './db'
@@ -16,6 +18,9 @@ import { dueCards } from './srs'
 import { addDays, dayCounts, DAY_RULE, streaks, type Streak } from './streak'
 
 export const REVIEW_CAP = 50
+/** Minutes of active guided-lesson time that satisfy the recall part of the goal. */
+export const LESSON_RECALL_MINUTES = 5
+const LESSON_RECALL_MS = LESSON_RECALL_MINUTES * 60_000
 export const DAILY_GOALS = [20, 40, 60] as const
 /** Used until the student picks a goal. */
 export const DEFAULT_GOAL = 20
@@ -24,16 +29,20 @@ const ALL_SKILLS: Skill[] = ['recognition', 'recall', 'listening', 'pinyin', 'me
 export interface GoalStatus {
   /** Reviews still due, and reviews answered today. */
   reviews: { left: number; done: number; ok: boolean }
-  /** The further along of Speaking and Writing, 0–1. */
-  recall: { progress: number; ok: boolean }
+  /** The furthest along of Speaking, Writing and guided-lesson work, 0–1. */
+  recall: { progress: number; ok: boolean; lessonMs: number; lessonRuns: number; speakWrite: number }
   answers: { count: number; goal: number; ok: boolean }
   complete: boolean
 }
 
 export function goalStatus(day: DayRecord | undefined, dueReviews: number, reviewsDone: number, goal: number): GoalStatus {
   const reviews = { left: dueReviews, done: reviewsDone, ok: dueReviews === 0 || reviewsDone >= REVIEW_CAP }
-  const progress = Math.max(exerciseProgress(day, 'speaking'), exerciseProgress(day, 'writing'))
-  const recall = { progress, ok: progress >= 1 }
+  const lessonMs = day?.lessonMs ?? 0
+  const lessonRuns = day?.lessonRuns ?? 0
+  const lesson = lessonRuns > 0 ? 1 : Math.min(1, lessonMs / LESSON_RECALL_MS)
+  const speakWrite = Math.max(exerciseProgress(day, 'speaking'), exerciseProgress(day, 'writing'))
+  const progress = Math.max(speakWrite, lesson)
+  const recall = { progress, ok: progress >= 1, lessonMs, lessonRuns, speakWrite }
   const count = day ? Object.values(day.answers).reduce((a, b) => a + b, 0) : 0
   const answers = { count, goal, ok: count >= goal }
   return { reviews, recall, answers, complete: reviews.ok && recall.ok && answers.ok }
@@ -72,15 +81,18 @@ export interface DayStats {
   answers: number
   /** Share of today's answers that were right, 0–1. */
   accuracy: number
+  /** Review time plus guided-lesson time. */
   minutes: number
+  /** Of those, minutes in guided lessons. */
+  lessonMinutes: number
 }
 
-async function dayStats(now: Date): Promise<DayStats> {
+async function dayStats(now: Date, lessonMs = 0): Promise<DayStats> {
   const answered = await db.reviews.where('reviewedAt').between(startOfDay(now), now, true, true).toArray()
   const right = answered.filter((r) => r.rating !== 1).length
   // An answer left open for long (the student walked away) counts as a minute at most.
   const ms = answered.reduce((t, r) => t + Math.min(r.durationMs, 60_000), 0)
-  return { answers: answered.length, accuracy: answered.length ? right / answered.length : 0, minutes: Math.max(1, Math.round(ms / 60_000)) }
+  return { answers: answered.length, accuracy: answered.length ? right / answered.length : 0, minutes: Math.max(1, Math.round((ms + lessonMs) / 60_000)), lessonMinutes: Math.round(lessonMs / 60_000) }
 }
 
 export interface Completion {
@@ -103,7 +115,7 @@ export async function checkDayComplete(now = new Date()): Promise<Completion | n
   const before = await streakNow(now)
   await db.days.put({ ...day, rule: DAY_RULE, complete: true })
   const streak = await streakNow(now)
-  return { stats: await dayStats(now), streak, earnedFreeze: streak.freezes > before.freezes }
+  return { stats: await dayStats(now, day.lessonMs ?? 0), streak, earnedFreeze: streak.freezes > before.freezes }
 }
 
 async function countedDays(): Promise<Set<string>> {

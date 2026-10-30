@@ -7,7 +7,10 @@ import { EXERCISES, type Exercise } from '../lib/exercises'
 import { dailyProgress, type DailyProgress } from '../lib/goal'
 import { exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
+import type { LessonIndexEntry } from '../lib/lesson/load'
+import { useLessonProgress } from '../lib/lesson/complete'
 import { DailyGoal } from './DailyGoal'
+import { GuidedPanel } from './GuidedPanel'
 import { OfflineChip } from './OfflineBooks'
 
 /** Stability (days) after which a word counts as mastered. */
@@ -20,14 +23,29 @@ function progressLabel(mastered: number, learned: number, learning: number, tota
 interface Props {
   onStart: (title: string, cards: StudyCard[], options?: SessionOptions) => void
   onOpenLesson: (book: number, lesson: number) => void
+  onGuided: (book: number, lesson: number) => void
 }
 
-export function Home({ onStart, onOpenLesson }: Props) {
+export function Home({ onStart, onOpenLesson, onGuided }: Props) {
   const settings = useSettings()
   const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
   const [weak, setWeak] = useState<StudyCard[]>([])
   const [cards, setCards] = useState<StudyCard[]>([])
   const [progress, setProgress] = useState<DailyProgress | null>(null)
+  /** Lessons with a guided version; empty until loaded, or when offline and not cached. */
+  const [guidedIndex, setGuidedIndex] = useState<LessonIndexEntry[]>([])
+  const lessonProgress = useLessonProgress()
+  const guidedIds = new Set(guidedIndex.map((e) => lessonKey(e.book, e.lesson)))
+
+  useEffect(() => {
+    let live = true
+    // Loaded on demand so the guided-lesson code stays out of the main bundle.
+    import('../lib/lesson/load')
+      .then((m) => m.loadLessonIndex())
+      .then((rows) => { if (live) setGuidedIndex(rows) })
+      .catch(() => {})
+    return () => { live = false }
+  }, [])
 
   useEffect(() => {
     let canceled = false
@@ -63,6 +81,7 @@ export function Home({ onStart, onOpenLesson }: Props) {
   return (
     <section className="home">
       <DailyGoal progress={progress} />
+      <GuidedPanel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} />
       <div className="today panel">
         <h2>Study</h2>
         <ul className="exercise-list">
@@ -152,6 +171,11 @@ export function Home({ onStart, onOpenLesson }: Props) {
                         </span>
                         <span className="lesson-count">{learned}/{ids.length}</span>
                       </button>
+                      {guidedIds.has(key) && (
+                        <button className="secondary lesson-guided" onClick={() => onGuided(l.book, l.lesson)} aria-label={`Guided lesson, Book ${l.book} lesson ${l.lesson}`}>
+                          Guided{lessonProgress.has(key) ? ' ✓' : ''}
+                        </button>
+                      )}
                     </li>
                   )
                 })}

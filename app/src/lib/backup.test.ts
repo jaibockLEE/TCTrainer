@@ -59,3 +59,11 @@ describe('parseBackup', () => {
     expect(() => parseBackup({ app: 'tc-trainer', format: 99, cards: [], reviews: [] })).toThrow(/newer version/)
   })
 })
+
+describe('guided-lesson time in backups', () => {
+  it('keeps lessonMs and lessonRuns on day records', () => {
+    const days = [{ date: '2026-10-06', answers: { lesson: 22 }, finished: [], rule: 2, complete: true, lessonMs: 312000, lessonRuns: 1 }]
+    const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 3, cards: [], reviews: [], days, lessons: [], settings: {} })))
+    expect(backup.days[0]).toMatchObject({ lessonMs: 312000, lessonRuns: 1, complete: true })
+  })
+})

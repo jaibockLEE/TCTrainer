@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react'
 import { checkDayComplete, type Completion } from '../goal'
 import { db, type LessonProgress } from '../db'
-import { recordLessonAnswer } from '../progress'
+import { recordLessonAnswer, recordLessonRun } from '../progress'
 
 export interface LessonResult {
   lessonId: string
@@ -39,6 +39,7 @@ export async function finishLesson(result: LessonResult, now = new Date()): Prom
   await db.transaction('rw', db.lessons, async () => {
     await db.lessons.put(mergeLessonProgress(await db.lessons.get(result.lessonId), result, now))
   })
+  await recordLessonRun(now)
   if (result.bonusXp) await recordLessonAnswer('lesson', 0, result.bonusXp, now)
   return checkDayComplete(now)
 }

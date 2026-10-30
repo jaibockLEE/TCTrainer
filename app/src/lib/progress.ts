@@ -33,6 +33,27 @@ export async function recordLessonAnswer(kind: 'lesson' | 'speaking', n: number,
   })
 }
 
+/** Adds active guided-lesson time to the day. */
+export async function recordLessonTime(ms: number, now = new Date()) {
+  if (!(ms > 0)) return
+  const date = today(now)
+  await db.transaction('rw', db.days, async () => {
+    const day = (await db.days.get(date)) ?? emptyDay(date)
+    day.lessonMs = (day.lessonMs ?? 0) + Math.round(ms)
+    await db.days.put(day)
+  })
+}
+
+/** Notes a finished guided-lesson run on the day. */
+export async function recordLessonRun(now = new Date()) {
+  const date = today(now)
+  await db.transaction('rw', db.days, async () => {
+    const day = (await db.days.get(date)) ?? emptyDay(date)
+    day.lessonRuns = (day.lessonRuns ?? 0) + 1
+    await db.days.put(day)
+  })
+}
+
 export async function recordFinished(exercise: Exercise, now = new Date()) {
   const date = today(now)
   await db.transaction('rw', db.days, async () => {

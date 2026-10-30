@@ -26,6 +26,7 @@ try {
 
   const suites = [
     ['lesson', async () => (await import('./lib/lesson.mjs')).guidedRun()],
+    ['home', async () => (await import('./lib/home.mjs')).homeGuided()],
     ['dexie', async () => (await import('./lib/data.mjs')).dexie()],
     ['offline', async () => (await import('./lib/data.mjs')).offline()],
     ['coverage', async () => (await import('./lib/lesson.mjs')).coverage({ book })],
@@ -33,7 +34,7 @@ try {
   for (const [name, run] of suites) {
     if (!want(name)) continue
     const t0 = Date.now()
-    try { await run() } catch (e) { check(`suite "${name}" ran to completion`, false, e?.stack?.split('\n').slice(0, 3).join(' | ') ?? String(e)) }
+    try { await run() } catch (e) { check(`suite "${name}" ran to completion`, false, e?.stack?.split('\n').slice(0, 10).join(' | ') ?? String(e)) }
     console.log(`  (suite ${name}: ${((Date.now() - t0) / 1000).toFixed(0)}s)`)
   }
 
@@ -49,5 +50,5 @@ try {
 
 const failed = results.filter((r) => !r.ok)
 console.log(`\n${failed.length ? 'FAIL' : 'PASS'}: ${results.length - failed.length} passed, ${failed.length} failed of ${results.length} checks in ${((Date.now() - started) / 1000).toFixed(0)}s`)
-for (const f of failed) console.log('  FAILED: ' + f.name + (f.detail ? '  -- ' + String(f.detail).slice(0, 300) : ''))
+for (const f of failed) console.log('  FAILED: ' + f.name + (f.detail ? '  -- ' + String(f.detail).slice(0, 1600) : ''))
 process.exit(failed.length ? 1 : 0)
