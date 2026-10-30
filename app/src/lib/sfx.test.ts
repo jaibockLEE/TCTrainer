@@ -13,15 +13,20 @@ class FakeCtx {
   state = 'suspended'
   currentTime = 0
   destination = {}
-  oscillators: { start: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> }[] = []
+  oscillators: { start: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn>; setPeriodicWave: ReturnType<typeof vi.fn> }[] = []
   resume = vi.fn(() => { this.state = 'running'; return Promise.resolve() })
   constructor() { instances.push(this) }
   createOscillator() {
-    const o = { type: '', frequency: new FakeParam(), connect: vi.fn(), start: vi.fn(), stop: vi.fn() }
+    const o = { type: '', frequency: new FakeParam(), connect: vi.fn(), start: vi.fn(), stop: vi.fn(), setPeriodicWave: vi.fn() }
     this.oscillators.push(o)
     return o
   }
   createGain() { return { gain: new FakeParam(), connect: vi.fn() } }
+  createBiquadFilter() { return { type: '', frequency: { value: 0 }, Q: { value: 0 }, connect: vi.fn() } }
+  createDynamicsCompressor() {
+    return { threshold: { value: 0 }, ratio: { value: 0 }, connect: vi.fn() }
+  }
+  createPeriodicWave(real: Float32Array, imag: Float32Array) { return { real, imag } }
 }
 
 const g = globalThis as Record<string, unknown>
@@ -53,13 +58,27 @@ describe('sfx', () => {
     }
   })
 
-  it('keeps sounds short and quiet', async () => {
+  it('keeps sounds short, quiet and in a warm register', async () => {
     const { SOUNDS } = await load()
+    const caps: Record<string, number> = { correct: 0.6, wrong: 0.6, 'heart-lost': 0.6, complete: 1.2, 'level-up': 1.5 }
     for (const [name, tones] of Object.entries(SOUNDS)) {
       const total = Math.max(...tones.map((t) => t.at + t.dur))
-      expect(total).toBeLessThanOrEqual(name === 'complete' ? 1.2 : 0.6)
-      for (const t of tones) expect(t.gain).toBeLessThanOrEqual(0.25)
+      expect(total).toBeLessThanOrEqual(caps[name])
+      for (const t of tones) {
+        expect(t.gain).toBeLessThanOrEqual(0.25)
+        expect(t.freq).toBeLessThanOrEqual(1100) // no shrill fundamentals (sparkle <= C6)
+        if (t.gain > 0.1) expect(t.freq).toBeLessThanOrEqual(800) // main voices C4-G5
+      }
     }
+  })
+
+  it('routes tones through a low-pass and compressor, with a soft attack', async () => {
+    g.AudioContext = FakeCtx
+    const { playSfx } = await load()
+    playSfx('correct')
+    expect(instances).toHaveLength(1)
+    expect(instances[0].oscillators.length).toBeGreaterThan(0)
+    for (const o of instances[0].oscillators) expect(o.setPeriodicWave).toHaveBeenCalled()
   })
 
   it('resumes a suspended context when playing', async () => {

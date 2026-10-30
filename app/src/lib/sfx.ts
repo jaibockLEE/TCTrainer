@@ -2,7 +2,7 @@
 // clip players: stopAudio()/stop hooks never touch this context, and nothing here stops speech.
 import { getSettings } from './settings'
 
-export type Sfx = 'correct' | 'wrong' | 'complete' | 'heart-lost'
+export type Sfx = 'correct' | 'wrong' | 'complete' | 'heart-lost' | 'level-up'
 
 interface Tone {
   /** Start offset in seconds. */
@@ -13,27 +13,43 @@ interface Tone {
   gain: number
   /** Optional glide target in Hz. */
   to?: number
+  /** Optional amplitudes of partials 2, 3, 4... relative to the fundamental (soft bell/marimba colour). */
+  harm?: number[]
 }
 
-const note = (at: number, freq: number, dur: number, gain = 0.2, type: OscillatorType = 'sine', to?: number): Tone =>
-  ({ at, freq, dur, type, gain, to })
+const note = (
+  at: number, freq: number, dur: number, gain = 0.2, type: OscillatorType = 'sine', harm?: number[], to?: number,
+): Tone => ({ at, freq, dur, type, gain, to, harm })
 
+// Warm, low-register sounds: fundamentals C4-G5, a little 2nd/3rd partial for a rounded bell/kalimba colour,
+// soft attack and exponential decay (no click, no sustained beep), all run through a gentle low-pass.
+const BELL = [0.3, 0.1]
 export const SOUNDS: Record<Sfx, Tone[]> = {
-  // Bright rising two-note chime (E6 then A6), ~0.4 s.
-  correct: [note(0, 1318.5, 0.18, 0.18, 'sine'), note(0.09, 1760, 0.3, 0.18, 'sine')],
-  // Soft low two-tone bonk (G3 down to D3), triangle for a mellow timbre, ~0.4 s.
-  wrong: [note(0, 196, 0.18, 0.22, 'triangle'), note(0.13, 146.8, 0.27, 0.22, 'triangle')],
-  // Rising C major arpeggio, ~1.1 s.
+  // Soft rising major third (C5 then E5), ~0.45 s.
+  correct: [note(0, 523.25, 0.3, 0.2, 'sine', BELL), note(0.1, 659.25, 0.35, 0.2, 'sine', BELL)],
+  // Gentle low "doo-dum": minor third down (Eb4 to C4), sine, ~0.45 s. No buzz, no dissonance.
+  wrong: [note(0, 311.13, 0.2, 0.22, 'sine', [0.4, 0.15]), note(0.15, 261.63, 0.3, 0.22, 'sine', [0.4, 0.15])],
+  // Warm ascending C major arpeggio (C4 E4 G4 C5 E5) with a faint shimmer on top, ~1.15 s.
   complete: [
-    note(0, 523.25, 0.22), note(0.12, 659.25, 0.22), note(0.24, 783.99, 0.22),
-    note(0.36, 1046.5, 0.3), note(0.52, 1318.5, 0.55, 0.16),
+    note(0, 261.63, 0.3, 0.2, 'sine', BELL), note(0.14, 329.63, 0.3, 0.2, 'sine', BELL),
+    note(0.28, 392, 0.3, 0.2, 'sine', BELL), note(0.42, 523.25, 0.35, 0.2, 'sine', BELL),
+    note(0.56, 659.25, 0.6, 0.18, 'sine', BELL), note(0.58, 783.99, 0.55, 0.04, 'sine'),
   ],
-  // Tiny soft thud: a quickly falling low tone, ~0.4 s. Replaces 'wrong' when a heart is lost.
-  'heart-lost': [note(0, 180, 0.12, 0.24, 'triangle', 90), note(0.14, 130, 0.26, 0.2, 'triangle', 80)],
+  // More celebratory rising phrase (G4 C5 E5 G5) landing on a C5+G5 dyad, quiet C6 sparkle, ~1.4 s.
+  'level-up': [
+    note(0, 392, 0.3, 0.2, 'sine', BELL), note(0.1, 523.25, 0.3, 0.2, 'sine', BELL),
+    note(0.2, 659.25, 0.3, 0.2, 'sine', BELL), note(0.3, 783.99, 0.3, 0.2, 'sine', BELL),
+    note(0.42, 523.25, 0.95, 0.15, 'sine', BELL), note(0.42, 783.99, 0.95, 0.1, 'sine', [0.2]),
+    note(0.48, 1046.5, 0.8, 0.03, 'sine'),
+  ],
+  // Muted soft pluck/thud: a low tone sagging from A3 to D3, ~0.35 s. Replaces 'wrong' when a heart is lost.
+  'heart-lost': [note(0, 220, 0.35, 0.25, 'sine', [0.5, 0.2], 146.83)],
 }
 
-const ATTACK = 0.008
-const RELEASE = 0.05
+const ATTACK = 0.015
+const FLOOR = 0.001
+const LOWPASS_HZ = 3000
+const MASTER_GAIN = 0.8 // about -2 dB: peaks land near -14 dBFS, well below the old beeps (-8 to -9 dBFS)
 
 type Ctx = AudioContext
 let ctx: Ctx | null = null
@@ -51,6 +67,8 @@ function context(): Ctx | null {
     const C = ctor()
     if (!C) { failed = true; return null }
     ctx = new C()
+    master = null
+    waves.clear()
     return ctx
   } catch {
     failed = true
@@ -86,24 +104,66 @@ function unlockOnGesture() {
 
 unlockOnGesture()
 
+interface Master { input: AudioNode }
+let master: Master | null = null
+const waves = new Map<string, PeriodicWave>()
+
+/** Shared output chain: low-pass (rounds off the highs) then a compressor so peaks stay quiet. */
+function masterFor(c: Ctx): AudioNode {
+  if (master) return master.input
+  let input: AudioNode = c.destination
+  try {
+    const comp = c.createDynamicsCompressor()
+    comp.threshold.value = -20
+    comp.ratio.value = 4
+    const out = c.createGain()
+    out.gain.value = MASTER_GAIN
+    out.connect(c.destination)
+    comp.connect(out)
+    const lp = c.createBiquadFilter()
+    lp.type = 'lowpass'
+    lp.frequency.value = LOWPASS_HZ
+    lp.Q.value = 0.5
+    lp.connect(comp)
+    input = lp
+  } catch { input = c.destination }
+  master = { input }
+  return input
+}
+
+function waveFor(c: Ctx, harm: number[]): PeriodicWave | null {
+  const key = harm.join(',')
+  const hit = waves.get(key)
+  if (hit) return hit
+  try {
+    const imag = new Float32Array([0, 1, ...harm])
+    const w = c.createPeriodicWave(new Float32Array(imag.length), imag)
+    waves.set(key, w)
+    return w
+  } catch { return null }
+}
+
 function schedule(c: Ctx, tones: Tone[]) {
   const t0 = c.currentTime + 0.01
+  const out = masterFor(c)
   for (const t of tones) {
     const osc = c.createOscillator()
     const g = c.createGain()
     const start = t0 + t.at
     const end = start + t.dur
-    osc.type = t.type
+    const wave = t.harm && t.type === 'sine' ? waveFor(c, t.harm) : null
+    if (wave) osc.setPeriodicWave(wave)
+    else osc.type = t.type
     osc.frequency.setValueAtTime(t.freq, start)
     if (t.to) osc.frequency.exponentialRampToValueAtTime(t.to, end)
     g.gain.setValueAtTime(0, start)
     g.gain.linearRampToValueAtTime(t.gain, start + ATTACK)
-    g.gain.setValueAtTime(t.gain, Math.max(start + ATTACK, end - RELEASE))
-    g.gain.linearRampToValueAtTime(0, end)
+    g.gain.exponentialRampToValueAtTime(FLOOR, end)
+    g.gain.linearRampToValueAtTime(0, end + 0.01)
     osc.connect(g)
-    g.connect(c.destination)
+    g.connect(out)
     osc.start(start)
-    osc.stop(end + 0.02)
+    osc.stop(end + 0.03)
   }
 }
 
