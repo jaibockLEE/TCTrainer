@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'vitest'
+import { heardMatches } from '../voice'
+import { gradeStep, MATCH_MAX_MISTAKES, normalizeZh, SENTENCE_TONE_PASS, type SpeakResponse } from './grade'
+import type { ExerciseStep } from './steps'
+
+type Of<T extends ExerciseStep['type']> = Extract<ExerciseStep, { type: T }>
+const base = { id: 'x', phase: 'dialogue' as const, attempt: 0 }
+const t = (h: string, p = h) => ({ h, p })
+
+describe('normalizeZh', () => {
+  it('strips spaces and Chinese and ASCII punctuation, and unifies 台/臺', () => {
+    expect(normalizeZh('你 好，嗎？！、。')).toBe('你好嗎')
+    expect(normalizeZh('台灣, 臺灣.')).toBe('臺灣臺灣')
+    expect(normalizeZh('「不管」…（都）')).toBe('不管都')
+    expect(normalizeZh('')).toBe('')
+  })
+  it('agrees with voice.ts normalization on its character set', () => {
+    for (const [a, b] of [['台北', '臺北'], ['你，好。', '你好'], ['好 嗎？', '好嗎'], ['好!', '好']]) {
+      expect(normalizeZh(a) === normalizeZh(b)).toBe(true)
+      expect(heardMatches([a], b)).toBe(true)
+    }
+  })
+})
+
+describe('choice steps', () => {
+  const vc: Of<'vocab-choice'> = { ...base, type: 'vocab-choice', wordId: 'w', mode: 'hanzi-meaning', options: ['a', 'b', 'c', 'd'], answer: 'b' }
+  const tc: Of<'translate-choice'> = { ...base, type: 'translate-choice', lineId: 'l', hanzi: '好', pinyin: 'hǎo', options: ['x', 'y'], answer: 'y' }
+  it('vocab-choice and translate-choice compare the option text exactly', () => {
+    expect(gradeStep(vc, { picked: 'b' })).toEqual({ correct: true, expected: 'b' })
+    expect(gradeStep(vc, { picked: 'B' })).toEqual({ correct: false, expected: 'b' })
+    expect(gradeStep(tc, { picked: 'y' }).correct).toBe(true)
+    expect(gradeStep(tc, { picked: 'x' }).correct).toBe(false)
+  })
+  it('a response of the wrong shape is wrong, not an exception', () => {
+    expect(gradeStep(vc, { index: 1 }).correct).toBe(false)
+    expect(gradeStep(vc, { placed: [] }).correct).toBe(false)
+  })
+  it('cloze compares with the blanked chunk', () => {
+    const c: Of<'cloze'> = { ...base, type: 'cloze', segs: [t('我'), t('都'), t('。', '')], blank: 1, options: ['都', '才'], english: 'I all' }
+    expect(gradeStep(c, { picked: '都' })).toEqual({ correct: true, expected: '都' })
+    expect(gradeStep(c, { picked: '才' }).correct).toBe(false)
+  })
+  it('listen-pick and comprehension compare the index; expected follows ask', () => {
+    const opts = [{ hanzi: '甲', pinyin: 'jiǎ', english: 'A' }, { hanzi: '乙', pinyin: 'yǐ', english: 'B' }, { hanzi: '丙', pinyin: 'bǐng', english: 'C' }]
+    const lp: Of<'listen-pick'> = { ...base, type: 'listen-pick', lineId: 'l', ask: 'line', options: opts, answerIndex: 2 }
+    expect(gradeStep(lp, { index: 2 })).toEqual({ correct: true, expected: '丙' })
+    expect(gradeStep(lp, { index: 0 }).correct).toBe(false)
+    expect(gradeStep({ ...lp, ask: 'translation' }, { index: 1 })).toEqual({ correct: false, expected: 'C' })
+    const cp: Of<'comprehension'> = { ...base, type: 'comprehension', dialogueId: 'd', question: 'q', options: ['p', 'q'], answerIndex: 1 }
+    expect(gradeStep(cp, { index: 1 })).toEqual({ correct: true, expected: 'q' })
+    expect(gradeStep(cp, { index: 0 }).correct).toBe(false)
+  })
+})
+
+describe('word-order', () => {
+  const wo: Of<'word-order'> = {
+    ...base, type: 'word-order', prompt: { english: 'Is it good?' },
+    answer: [t('你'), t('好'), t('嗎')], bank: [t('你'), t('好'), t('嗎'), t('不')], accept: ['您好嗎'],
+  }
+  it('accepts the exact order', () => expect(gradeStep(wo, { placed: [t('你'), t('好'), t('嗎')] })).toEqual({ correct: true, expected: '你好嗎' }))
+  it('ignores punctuation tiles', () => expect(gradeStep(wo, { placed: [t('你'), t('好'), { h: '，', p: '' }, t('嗎'), { h: '？', p: '' }] }).correct).toBe(true))
+  it('accepts a listed alternative', () => expect(gradeStep(wo, { placed: [t('您'), t('好'), t('嗎')] }).correct).toBe(true))
+  it('accepts tiles that join to the same text with different chunking', () => {
+    const w2: Of<'word-order'> = { ...wo, answer: [t('夜市'), t('好')], accept: undefined }
+    expect(gradeStep(w2, { placed: [t('夜'), t('市'), t('好')] }).correct).toBe(true)
+  })
+  it('same tiles in a wrong order is a near miss and wrong', () => {
+    expect(gradeStep(wo, { placed: [t('好'), t('你'), t('嗎')] })).toEqual({ correct: false, expected: '你好嗎', nearMiss: true })
+  })
+  it('an extra tile or a missing tile is wrong and not a near miss', () => {
+    expect(gradeStep(wo, { placed: [t('你'), t('好'), t('嗎'), t('不')] })).toEqual({ correct: false, expected: '你好嗎' })
+    expect(gradeStep(wo, { placed: [t('你'), t('好')] }).nearMiss).toBeUndefined()
+  })
+  it('nothing placed is wrong', () => expect(gradeStep(wo, { placed: [] })).toEqual({ correct: false, expected: '你好嗎' }))
+  it('台 and 臺 are the same', () => {
+    const w3: Of<'word-order'> = { ...wo, answer: [t('台灣')], accept: undefined }
+    expect(gradeStep(w3, { placed: [t('臺灣')] }).correct).toBe(true)
+  })
+})
+
+describe('match-pairs', () => {
+  const mp: Of<'match-pairs'> = { ...base, type: 'match-pairs', rightKind: 'english', pairs: [{ id: 'a', left: '好', right: 'good' }, { id: 'b', left: '大', right: 'big' }, { id: 'c', left: '小', right: 'small' }] }
+  it('passes with up to the allowed number of wrong pairings once all are matched', () => {
+    expect(MATCH_MAX_MISTAKES).toBe(2)
+    expect(gradeStep(mp, { mistakes: 0, matched: 3 }).correct).toBe(true)
+    expect(gradeStep(mp, { mistakes: 2, matched: 3 })).toMatchObject({ correct: true, mistakes: 2 })
+  })
+  it('fails with 3 mistakes or when pairs are left unmatched', () => {
+    expect(gradeStep(mp, { mistakes: 3, matched: 3 }).correct).toBe(false)
+    expect(gradeStep(mp, { mistakes: 0, matched: 2 }).correct).toBe(false)
+  })
+  it('lists the pairs as the expected answer', () => expect(gradeStep(mp, { mistakes: 0, matched: 3 }).expected).toBe('好 = good; 大 = big; 小 = small'))
+})
+
+describe('speak-line', () => {
+  const sp: Of<'speak-line'> = { ...base, phase: 'speak', type: 'speak-line', lineId: 'l', hanzi: '你好嗎', pinyin: 'nǐ hǎo ma', english: 'How are you?' }
+  const r = (o: Partial<SpeakResponse>): SpeakResponse => ({ tonesRight: 0, tonesChecked: 0, attempts: 1, usedHint: false, ...o })
+  it('passes at or above the 0.6 tone ratio and fails below', () => {
+    expect(SENTENCE_TONE_PASS).toBe(0.6)
+    expect(gradeStep(sp, r({ tonesRight: 3, tonesChecked: 5 })).correct).toBe(true)
+    expect(gradeStep(sp, r({ tonesRight: 5, tonesChecked: 5 })).correct).toBe(true)
+    expect(gradeStep(sp, r({ tonesRight: 5, tonesChecked: 9 })).correct).toBe(false)
+    expect(gradeStep(sp, r({ tonesRight: 0, tonesChecked: 3 })).correct).toBe(false)
+    expect(gradeStep(sp, r({ tonesRight: 2, tonesChecked: 3 })).correct).toBe(true)
+  })
+  it('a hint or a second try does not fail a passing ratio', () => {
+    expect(gradeStep(sp, r({ tonesRight: 3, tonesChecked: 3, usedHint: true, attempts: 3 })).correct).toBe(true)
+  })
+  it('speech recognition hearing another sentence fails even with good tones', () => {
+    expect(gradeStep(sp, r({ tonesRight: 3, tonesChecked: 3, recognized: false })).correct).toBe(false)
+  })
+  it('nothing measured: asks for a self-report, then uses it', () => {
+    expect(gradeStep(sp, r({}))).toEqual({ correct: false, expected: '你好嗎', needsSelfReport: true })
+    expect(gradeStep(sp, r({ selfReport: true }))).toEqual({ correct: true, expected: '你好嗎' })
+    expect(gradeStep(sp, r({ selfReport: false })).correct).toBe(false)
+  })
+  it('recognition alone, with no tones to check, decides', () => {
+    expect(gradeStep(sp, r({ recognized: true })).correct).toBe(true)
+  })
+  it('a wrong-shaped response asks for a self-report', () => {
+    expect(gradeStep(sp, { picked: 'x' }).needsSelfReport).toBe(true)
+  })
+})

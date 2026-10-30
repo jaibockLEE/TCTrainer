@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "4-5",
+  "book": 4,
+  "lesson": 5,
+  "title": { "zh": "夜市", "pinyin": "Yèshì", "en": "The Night Market" },
+  "blurb": "Two friends talk about what makes Taiwan's night markets special.",
+  "estMinutes": 10,
+  "audio": { "tracks": { "text": { "src": "lessons/audio/4-5-text.mp3", "duration": 214.6, "bytes": 1717000 } } },
+  "intro": [
+    { "kind": "text", "title": "Before you listen", "body": ["Night markets open at dusk and stay busy past midnight."] },
+    { "kind": "vocab", "wordIds": ["b4-5-1", "b4-5-2", "b4-5-3", "b4-5-4"] },
+    { "kind": "grammar", "grammarId": "g1" },
+    { "kind": "dialogue", "dialogueId": "d1" }
+  ],
+  "dialogues": [{
+    "id": "d1",
+    "setting": "Xiao Mei and Dawei are walking to a night market.",
+    "speakers": {
+      "A": { "name": { "zh": "小美", "pinyin": "Xiǎoměi", "en": "Xiao Mei" }, "side": "left" },
+      "B": { "name": { "zh": "大偉", "pinyin": "Dàwěi", "en": "Dawei" }, "side": "right" }
+    },
+    "lines": [
+      {
+        "id": "d1-1", "speaker": "A",
+        "hanzi": "你喜歡逛夜市嗎？", "pinyin": "Nǐ xǐhuān guàng yèshì ma?", "english": "Do you like going to night markets?",
+        "segs": [
+          { "h": "你", "p": "nǐ" }, { "h": "喜歡", "p": "xǐhuān" }, { "h": "逛", "p": "guàng" },
+          { "h": "夜市", "p": "yèshì", "wordId": "b4-5-1" }, { "h": "嗎", "p": "ma" }, { "h": "？", "p": "" }
+        ],
+        "audio": { "track": "text", "start": 2.31, "end": 4.9 }
+      },
+      {
+        "id": "d1-2", "speaker": "B",
+        "hanzi": "喜歡！不管幾點去，那裡都很熱鬧。", "pinyin": "Xǐhuān! Bùguǎn jǐ diǎn qù, nàlǐ dōu hěn rènào.", "english": "I do! No matter what time you go, it's lively there.",
+        "segs": [
+          { "h": "喜歡", "p": "xǐhuān" }, { "h": "！", "p": "" },
+          { "h": "不管", "p": "bùguǎn", "wordId": "b4-5-9" }, { "h": "幾", "p": "jǐ" }, { "h": "點", "p": "diǎn" },
+          { "h": "去", "p": "qù" }, { "h": "，", "p": "" }, { "h": "那裡", "p": "nàlǐ" },
+          { "h": "都", "p": "dōu" }, { "h": "很", "p": "hěn" }, { "h": "熱鬧", "p": "rènào" }, { "h": "。", "p": "" }
+        ],
+        "audio": { "track": "text", "start": 5.4, "end": 9.85 }
+      }
+    ]
+  }],
+  "grammar": [{
+    "id": "g1",
+    "title": { "zh": "不管…都…", "en": "No matter… (all the same)" },
+    "pattern": "不管 + question word / A還是B，都 + clause",
+    "explanation": ["Use **不管** to say the result is the same under any condition. The second clause nearly always has **都** or **也**."],
+    "examples": [{ "hanzi": "不管幾點去，那裡都很熱鬧。", "pinyin": "Bùguǎn jǐ diǎn qù, nàlǐ dōu hěn rènào.", "english": "No matter when you go, it's lively.", "lineRef": "d1-2" }],
+    "watchOut": "Don't drop 都: 不管下雨，我去 is incomplete."
+  }],
+  "steps": [
+    {
+      "id": "cloze:g1-1", "type": "cloze", "phase": "grammar", "attempt": 0,
+      "segs": [{ "h": "不管", "p": "bùguǎn" }, { "h": "天氣", "p": "tiānqì" }, { "h": "怎麼樣", "p": "zěnmeyàng" }, { "h": "，", "p": "" }, { "h": "我", "p": "wǒ" }, { "h": "都", "p": "dōu" }, { "h": "去", "p": "qù" }, { "h": "。", "p": "" }],
+      "blank": 5, "options": ["都", "才", "就", "還"], "english": "No matter the weather, I'm going.",
+      "explain": "不管 clauses are answered by 都 (or 也)."
+    },
+    {
+      "id": "word-order:g1-2", "type": "word-order", "phase": "grammar", "attempt": 0,
+      "prompt": { "english": "No matter what time you go, it's lively." },
+      "answer": [{ "h": "不管", "p": "bùguǎn" }, { "h": "幾", "p": "jǐ" }, { "h": "點", "p": "diǎn" }, { "h": "去", "p": "qù" }, { "h": "，", "p": "" }, { "h": "都", "p": "dōu" }, { "h": "很", "p": "hěn" }, { "h": "熱鬧", "p": "rènào" }],
+      "bank": [{ "h": "不管", "p": "bùguǎn" }, { "h": "幾", "p": "jǐ" }, { "h": "點", "p": "diǎn" }, { "h": "去", "p": "qù" }, { "h": "，", "p": "" }, { "h": "都", "p": "dōu" }, { "h": "很", "p": "hěn" }, { "h": "熱鬧", "p": "rènào" }, { "h": "才", "p": "cái" }]
+    },
+    {
+      "id": "comprehension:d1-q1", "type": "comprehension", "phase": "dialogue", "attempt": 0,
+      "dialogueId": "d1", "question": "When is the night market lively, according to Dawei?",
+      "options": ["Only on weekends", "At any hour", "Only after midnight"], "answerIndex": 1, "lineRefs": ["d1-2"]
+    }
+  ],
+  "generate": { "speakLines": 3, "maxExercises": 36 }
+}

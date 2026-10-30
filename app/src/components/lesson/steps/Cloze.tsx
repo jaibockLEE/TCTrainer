@@ -1,0 +1,44 @@
+// cloze: a sentence with one word missing; pick the word. Response: { picked: hanzi }.
+import { useState } from 'react'
+import type { ExerciseStep } from '../../../lib/lesson/steps'
+import {
+  ChoiceList, Hanzi, Mixed, PlayButton, Prompt, SegLine, segsText, useClip, useStopwatch, usePromptFocus,
+  type StepProps,
+} from './common'
+
+type Step = Extract<ExerciseStep, { type: 'cloze' }>
+
+export function Cloze({ step, player, onAnswer, feedback }: StepProps<Step>) {
+  const elapsed = useStopwatch()
+  const focusRef = usePromptFocus()
+  const [picked, setPicked] = useState<string | null>(null)
+  // Sentence is shown in full text, so audio is on request only.
+  const clip = useClip(player, step.audio, step.tts ?? segsText(step.segs), false)
+  const right = step.segs[step.blank].h
+  const graded = feedback !== null
+  return (
+    <div className="st">
+      <Prompt focusRef={focusRef}>Fill in the missing word</Prompt>
+      <div className="st-stimulus">
+        <SegLine
+          segs={step.segs}
+          blank={step.blank}
+          fill={picked}
+          fillState={graded ? (picked === right ? 'right' : 'wrong') : 'selected'}
+        />
+        <p className="st-english"><Mixed text={step.english} /></p>
+        <PlayButton busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label="Play sentence" />
+      </div>
+      <ChoiceList
+        items={step.options.map((o) => ({ key: o, content: <Hanzi text={o} /> }))}
+        label="Answers"
+        graded={graded}
+        rightIndex={step.options.indexOf(right)}
+        onChoose={(i) => {
+          setPicked(step.options[i])
+          onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: 0 })
+        }}
+      />
+    </div>
+  )
+}

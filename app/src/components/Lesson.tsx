@@ -4,8 +4,10 @@ import { playWord } from '../lib/audio'
 import { db, type StudyCard } from '../lib/db'
 import type { SessionOptions } from '../App'
 import { EXERCISES, type Exercise } from '../lib/exercises'
+import { useLessonProgress } from '../lib/lesson/complete'
+import type { LessonIndexEntry } from '../lib/lesson/load'
 import { lessonPractice } from '../lib/srs'
-import { findLesson } from '../lib/vocab'
+import { findLesson, lessonKey } from '../lib/vocab'
 import { Reading } from './Reading'
 
 interface Props {
@@ -13,11 +15,25 @@ interface Props {
   lesson: number
   onBack: () => void
   onStart: (title: string, cards: StudyCard[], options?: SessionOptions) => void
+  onGuided: (book: number, lesson: number) => void
 }
 
-export function Lesson({ book, lesson, onBack, onStart }: Props) {
+export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
   const l = findLesson(book, lesson)!
   const [cards, setCards] = useState<StudyCard[]>([])
+  /** This lesson's guided version, when the index lists one. */
+  const [guided, setGuided] = useState<LessonIndexEntry | null>(null)
+  const progress = useLessonProgress().get(lessonKey(book, lesson))
+
+  useEffect(() => {
+    let live = true
+    // Loaded on demand so the guided-lesson code stays out of the main bundle.
+    import('../lib/lesson/load')
+      .then((m) => m.loadLessonIndex())
+      .then((rows) => { if (live) setGuided(rows.find((r) => r.book === book && r.lesson === lesson) ?? null) })
+      .catch(() => {})
+    return () => { live = false }
+  }, [book, lesson])
 
   useEffect(() => {
     const ids = l.words.map((w) => w.repeatOf ?? w.id)
@@ -44,6 +60,21 @@ export function Lesson({ book, lesson, onBack, onStart }: Props) {
         <button className="ghost" onClick={onBack} aria-label="Back">←</button>
         <h2>Book {l.book} · Lesson {lesson}</h2>
       </header>
+      {guided && (
+        <div className="panel guided-card">
+          <h3>Guided lesson</h3>
+          <p className="guided-title"><span lang="zh-TW">{guided.title.zh}</span> · {guided.title.en}</p>
+          <div className="guided-meta">
+            <span>~{guided.steps} steps</span>
+            <span>{guided.hasAudio ? 'With audio' : 'Computer voice'}</span>
+            {progress && <span>Completed ✓</span>}
+            {progress && <span>Best {Math.round(progress.bestAccuracy * 100)}%</span>}
+            {progress && <span>{progress.runs} run{progress.runs === 1 ? '' : 's'}</span>}
+          </div>
+          {!navigator.onLine && <p className="note">Needs a connection (save Book {book} offline to use it anywhere).</p>}
+          <button className="primary" onClick={() => onGuided(book, lesson)}>{progress ? 'Practice again' : 'Start guided lesson'}</button>
+        </div>
+      )}
       <div className="panel lesson-practice">
         <h3>Practice all {l.words.length} words</h3>
         <div className="lesson-exercises">

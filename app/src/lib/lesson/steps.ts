@@ -1,0 +1,42 @@
+// Guided-lesson step union: every step is a fully resolved, JSON-serializable
+// object, whether authored (LessonFile.steps) or generated (buildPlan).
+// Exports (types only): Phase, TeachStep, VocabMode, ExerciseStep, PlanStep, AuthoredStep.
+import type { Block, ClipRef, Seg } from './types.ts'
+
+export type Phase = Block   // where in the run a step is placed
+
+interface StepBase {
+  /** Stable within a plan: `${type}:${ref}`; a requeued copy keeps the id and bumps `attempt`. */
+  id: string
+  phase: Phase
+  /** 0 on first showing; incremented each time it is requeued after a mistake. */
+  attempt: number
+  /** Optional authored explanation shown in the feedback sheet after answering. */
+  explain?: string
+}
+
+// ---- Teaching steps: no grading, no hearts, no requeue -------------------
+export type TeachStep =
+  | (StepBase & { type: 'intro-vocab'; wordIds: string[]; note?: string })
+  | (StepBase & { type: 'intro-text'; title: string; body: string[]; image?: string })
+  | (StepBase & { type: 'intro-grammar'; grammarId: string })
+  | (StepBase & { type: 'dialogue'; dialogueId: string })
+
+// ---- Exercise steps ------------------------------------------------------
+export type VocabMode = 'hanzi-meaning' | 'hanzi-pinyin' | 'meaning-hanzi' | 'audio-meaning' | 'audio-pinyin' | 'audio-hanzi'
+
+export type ExerciseStep =
+  | (StepBase & { type: 'vocab-choice'; wordId: string; mode: VocabMode; options: string[]; answer: string })
+  | (StepBase & { type: 'match-pairs'; pairs: { id: string; left: string; right: string }[]; rightKind: 'pinyin' | 'english' })
+  | (StepBase & { type: 'cloze'; lineId?: string; segs: Seg[]; blank: number; options: string[]; english: string; audio?: ClipRef; tts?: string })
+  | (StepBase & { type: 'word-order'; lineId?: string; prompt: { english: string } | { audio: ClipRef; tts?: string };
+      answer: Seg[]; bank: Seg[]; accept?: string[] })
+  | (StepBase & { type: 'listen-pick'; lineId: string; audio?: ClipRef; tts?: string; ask: 'line' | 'translation';
+      options: { hanzi: string; pinyin: string; english: string }[]; answerIndex: number })
+  | (StepBase & { type: 'translate-choice'; lineId: string; hanzi: string; pinyin: string; options: string[]; answer: string })
+  | (StepBase & { type: 'comprehension'; dialogueId: string; question: string; options: string[]; answerIndex: number; lineRefs?: string[] })
+  | (StepBase & { type: 'speak-line'; lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string })
+
+export type PlanStep = TeachStep | ExerciseStep
+/** What may appear in LessonFile.steps: authored exercises whose options are written out. */
+export type AuthoredStep = Extract<ExerciseStep, { type: 'cloze' | 'word-order' | 'comprehension' | 'translate-choice' | 'vocab-choice' }>

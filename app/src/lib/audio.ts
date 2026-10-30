@@ -32,8 +32,21 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
   return voices.find((v) => v.voiceURI === chosen) ?? voices[0]
 }
 
+const stopHooks = new Set<() => void>()
+
+/** Registers extra playback (e.g. lesson clips) that `stopAudio` should silence too. Returns an unregister function. */
+export function registerStopHook(fn: () => void): () => void {
+  stopHooks.add(fn)
+  return () => { stopHooks.delete(fn) }
+}
+
+function runStopHooks() {
+  for (const fn of stopHooks) fn()
+}
+
 /** Stops any word audio that's playing (e.g. before recording, so the microphone doesn't hear it). */
 export function stopAudio() {
+  runStopHooks()
   current?.pause()
   if ('speechSynthesis' in window) speechSynthesis.cancel()
 }
@@ -60,10 +73,30 @@ export function speakText(text: string) {
   speechSynthesis.speak(u)
 }
 
+/**
+ * Like `speakText`, but resolves when the utterance ends (or errors, or is cancelled).
+ * `rate` is the speech rate (default 0.85). Resolves at once when speech is unavailable.
+ */
+export function speakTextAsync(text: string, rate = 0.85): Promise<void> {
+  if (!('speechSynthesis' in window) || !text) return Promise.resolve()
+  return new Promise<void>((resolve) => {
+    speechSynthesis.cancel()
+    const u = new SpeechSynthesisUtterance(text)
+    const voice = pickVoice()
+    if (voice) u.voice = voice
+    u.lang = voice?.lang ?? 'zh-TW'
+    u.rate = rate
+    u.onend = () => resolve()
+    u.onerror = () => resolve()
+    speechSynthesis.speak(u)
+  })
+}
+
 export async function playWord(word: Word | string) {
   const w = typeof word === 'string' ? WORDS_BY_ID.get(word)! : word
   const id = w.repeatOf ?? w.id
   await manifestReady
+  runStopHooks()
   current?.pause()
   if ('speechSynthesis' in window) speechSynthesis.cancel()
   if (hasRecording(id)) {

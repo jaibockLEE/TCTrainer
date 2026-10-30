@@ -1,0 +1,144 @@
+/* Guided lesson shell and teaching screens (WP-F1). Uses only index.css variables. */
+.app.guided-app { padding-bottom: 0; }
+.guided { display: flex; flex-direction: column; min-height: 100dvh; }
+.gl-loading { padding: 20vh 0; text-align: center; }
+.gl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* top bar */
+.gl-top {
+  position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px;
+  background: var(--bg); padding: 8px 0;
+}
+.gl-exit { min-width: 48px; min-height: 48px; }
+.gl-bar { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.gl-bar span { display: block; height: 100%; background: var(--good); border-radius: 6px; transition: width 0.3s ease; }
+.gl-hearts { display: inline-flex; gap: 2px; font-size: 1.1rem; }
+.gl-heart { color: var(--again); }
+.gl-heart-lost { color: var(--muted); }
+
+.gl-body { flex: 1; display: flex; flex-direction: column; padding: 8px 0 24px; scroll-padding-bottom: 180px; }
+/* The sticky footer / feedback sheet is in normal flow after the body, so it can only cover content
+   when the page scrolls under it; keep a clear band under the last option. */
+.gl-step { padding-bottom: 16px; scroll-margin-bottom: 180px; }
+.gl-step { display: flex; flex-direction: column; flex: 1; }
+
+/* bottom bars */
+.gl-footer, .gl-sheet {
+  position: sticky; bottom: 0; z-index: 5; background: var(--bg);
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+}
+.gl-continue { width: 100%; min-height: 52px; font-size: 1.05rem; }
+.gl-gate { text-align: center; margin: 6px 0 0; }
+.gl-sheet {
+  border-top: 3px solid; padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  margin: 0 -16px; animation: gl-slide 0.2s ease-out;
+}
+.gl-sheet-right { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
+.gl-sheet-wrong { border-color: var(--again); background: color-mix(in srgb, var(--again) 14%, var(--bg)); }
+.gl-sheet-title { margin: 0 0 4px; font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.gl-sheet-right .gl-sheet-title { color: var(--good); }
+.gl-sheet-wrong .gl-sheet-title { color: var(--again); }
+.gl-sheet-answer { margin: 4px 0; }
+.gl-sheet-note { margin: 4px 0; color: var(--muted); font-size: 0.9rem; }
+.gl-sheet .gl-continue { margin-top: 10px; }
+@keyframes gl-slide { from { transform: translateY(100%); } to { transform: none; } }
+
+.gl-mini {
+  min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 1.05rem;
+}
+
+/* exit dialog */
+.gl-dialog {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  padding: 20px; max-width: min(92vw, 380px);
+}
+.gl-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+.gl-dialog h2 { margin-bottom: 8px; }
+.gl-dialog-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+.gl-dialog-actions button { min-height: 48px; }
+
+/* teaching */
+.gl-teach-wrap { flex: 1; display: flex; flex-direction: column; outline: none; }
+.gl-teach, .gl-dialogue { flex: 1; }
+.gl-teach-title { font-size: 1.3rem; margin: 4px 0 12px; }
+.gl-sub { color: var(--muted); font-weight: 400; font-size: 0.9em; }
+.gl-para { line-height: 1.5; margin: 8px 0; }
+.gl-image { max-width: 100%; border-radius: 10px; margin: 8px 0; }
+.gl-english { color: var(--muted); }
+.gl-hanzi-lg { font-size: 2.2rem; line-height: 1.2; }
+.gl-hanzi-md { font-size: 1.6rem; line-height: 1.25; }
+.gl-vocab, .gl-examples, .gl-lines, .gl-missed { list-style: none; margin: 0; padding: 0; }
+.gl-vocab-card, .gl-example {
+  display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.gl-vocab-main, .gl-example-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gl-vocab-card .play.small, .gl-example .play.small { min-width: 48px; min-height: 48px; flex-shrink: 0; }
+.gl-pattern {
+  font-size: 1.25rem; font-weight: 600; text-align: center; padding: 14px 12px; margin: 8px 0 12px;
+  background: var(--surface-2); border-radius: 12px;
+}
+.gl-watch {
+  margin-top: 14px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--hard); background: color-mix(in srgb, var(--hard) 12%, var(--surface));
+}
+.gl-watch p { margin: 4px 0 0; }
+
+/* dialogue */
+.gl-setting { margin-top: 0; }
+.gl-dialogue-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.gl-dialogue-bar button { min-height: 44px; }
+.gl-dialogue-bar .secondary[aria-pressed='true'] { border-color: var(--accent); }
+.gl-badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.gl-line { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; max-width: 92%; }
+.gl-left { align-self: flex-start; align-items: flex-start; }
+.gl-right { align-self: flex-end; align-items: flex-end; margin-left: auto; }
+.gl-lines { display: flex; flex-direction: column; }
+.gl-speaker { font-size: 0.8rem; color: var(--muted); padding: 0 6px; }
+.gl-bubble {
+  display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 16px;
+  background: var(--surface); border: 2px solid var(--border);
+}
+.gl-active .gl-bubble { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.gl-line-text {
+  background: none; border: none; padding: 4px; text-align: left; display: flex; flex-direction: column; gap: 2px;
+  min-height: 44px; justify-content: center;
+}
+.gl-hanzi { font-size: 1.35rem; line-height: 1.3; }
+.gl-line-actions { display: flex; flex-direction: column; gap: 4px; }
+
+/* out of hearts, errors */
+.gl-out, .gl-error { text-align: center; padding-top: 16vh; }
+.gl-out-icon { font-size: 3rem; }
+.gl-out-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.gl-out-actions button { min-height: 52px; }
+.gl-leave { font-size: 1rem; }
+
+/* summary */
+.gl-summary { padding-top: 4vh; }
+.gl-summary h2 { font-size: 1.5rem; text-align: center; }
+.gl-summary > .note { text-align: center; }
+.gl-stats { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.gl-stats strong { display: block; font-size: 1.8rem; }
+.gl-stats span { color: var(--muted); font-size: 0.85rem; }
+.gl-xp { margin: 0; }
+.gl-xp > div { display: flex; justify-content: space-between; padding: 4px 0; }
+.gl-xp dt, .gl-xp dd { margin: 0; }
+.gl-xp-total { border-top: 1px solid var(--border); margin-top: 4px; font-weight: 700; }
+.gl-missed li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 0; border-top: 1px solid var(--border); }
+.gl-missed li:first-child { border-top: none; }
+.gl-summary .done-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.gl-summary .done-actions button { min-height: 52px; }
+
+/* entry card on the lesson page */
+.guided-card { display: flex; flex-direction: column; gap: 6px; border-color: var(--accent); }
+.guided-card h3 { margin: 0; }
+.guided-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; }
+.guided-meta span { background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
+.guided-card .primary { min-height: 48px; margin-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-sheet { animation: none; }
+  .gl-bar span { transition: none; }
+}

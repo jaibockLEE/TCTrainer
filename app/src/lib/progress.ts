@@ -19,6 +19,20 @@ export async function recordAnswer(skill: Skill, now = new Date()) {
   })
 }
 
+/**
+ * Guided-lesson answers (`lesson`, or `speaking` for speak-line steps) and XP
+ * for the day. Answers rated through rate() are counted there already.
+ */
+export async function recordLessonAnswer(kind: 'lesson' | 'speaking', n: number, xp: number, now = new Date()) {
+  const date = today(now)
+  await db.transaction('rw', db.days, async () => {
+    const day = (await db.days.get(date)) ?? emptyDay(date)
+    day.answers[kind] = (day.answers[kind] ?? 0) + n
+    day.xp = (day.xp ?? 0) + xp
+    await db.days.put(day)
+  })
+}
+
 export async function recordFinished(exercise: Exercise, now = new Date()) {
   const date = today(now)
   await db.transaction('rw', db.days, async () => {

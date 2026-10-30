@@ -1,0 +1,47 @@
+// Guided-lesson scoring constants and XP rules. Pure; no DOM, erasable syntax only.
+// Exports: HEARTS, MAX_RETRIES, XP_CORRECT, XP_SPEAK, XP_RETRY, XP_COMPLETION, XP_FLAWLESS,
+// heartCostFor, xpFor, bonusXp, applyRepeatDiscount, Bonus.
+import type { ExerciseStep } from './steps.ts'
+
+/** Hearts per run (local to the run, no refill). */
+export const HEARTS = 5
+/** A wrong step is requeued at most this many times (so at most 3 showings). */
+export const MAX_RETRIES = 2
+/** XP for a first-try correct answer. */
+export const XP_CORRECT = 10
+/** XP for a first-try pass on a speak-line step. */
+export const XP_SPEAK = 15
+/** XP for a correct answer on a requeued retry. */
+export const XP_RETRY = 4
+/** Bonus for finishing the run. */
+export const XP_COMPLETION = 20
+/** Extra bonus when there were no wrong answers and no hearts were lost. */
+export const XP_FLAWLESS = 10
+
+/** Hearts a wrong answer costs: speak-line never costs one, everything else (match-pairs included) at most one. */
+export function heartCostFor(step: { type: ExerciseStep['type'] }): 0 | 1 {
+  return step.type === 'speak-line' ? 0 : 1
+}
+
+/**
+ * XP for a correct answer. A hinted answer (text revealed in a listening step) earns nothing,
+ * as if it were wrong, but is not penalised otherwise.
+ */
+export function xpFor(step: { type: ExerciseStep['type'] }, attempt: number, hintsUsed = false): number {
+  if (hintsUsed) return 0
+  if (attempt > 0) return XP_RETRY
+  return step.type === 'speak-line' ? XP_SPEAK : XP_CORRECT
+}
+
+export interface Bonus { completion: number; flawless: number }
+
+/** Completion bonuses; "continue without hearts" removes both. */
+export function bonusXp(o: { flawless: boolean; heartsOff: boolean }): Bonus {
+  if (o.heartsOff) return { completion: 0, flawless: 0 }
+  return { completion: XP_COMPLETION, flawless: o.flawless ? XP_FLAWLESS : 0 }
+}
+
+/** A repeat completion on the same local day earns half XP, rounded. */
+export function applyRepeatDiscount(xp: number, repeatToday: boolean): number {
+  return repeatToday ? Math.round(xp / 2) : xp
+}

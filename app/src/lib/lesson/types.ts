@@ -1,0 +1,121 @@
+// Guided-lesson content schema: the shape of public/lessons/<book>-<lesson>.json.
+// Pure types plus LESSON_SCHEMA; no runtime dependencies (Node can import it).
+// Exports: LESSON_SCHEMA, ClipRef, AudioTrack, Seg, Speaker, DialogueLine,
+// Dialogue, GrammarExample, GrammarNote, IntroCard, Block, GenerateConfig, LessonFile.
+// Step types live in steps.ts; the validator in validate.ts.
+import type { AuthoredStep } from './steps.ts'
+
+export const LESSON_SCHEMA = 1
+
+/** A span of a named audio track, in seconds. */
+export interface ClipRef { track: string; start: number; end: number }
+
+export interface AudioTrack {
+  /** Path under public/, e.g. "lessons/audio/4-5-text.mp3". Must be inside lessons/audio/ (see 1.4). */
+  src: string
+  /** Total seconds; build script checks every ClipRef end <= duration. */
+  duration: number
+  bytes: number
+}
+
+/** One word-sized chunk of a sentence. Chinese has no spaces, so segmentation is authored. */
+export interface Seg {
+  /** Hanzi (or punctuation: then `p` is ""). */
+  h: string
+  /** Pinyin with tone marks for this chunk, syllables joined without spaces if >1 e.g. "yèshì". */
+  p: string
+  /** Set when the chunk is a vocabulary word of this or an earlier lesson (words.json id). */
+  wordId?: string
+}
+
+export interface Speaker {
+  name: { zh: string; pinyin: string; en: string }
+  /** Which side the bubble sits on. */
+  side: 'left' | 'right'
+}
+
+export interface DialogueLine {
+  /** Unique in the lesson, e.g. "d1-3". */
+  id: string
+  speaker: string // key into Dialogue.speakers
+  hanzi: string
+  pinyin: string // whole line, space-separated words, as printed in the book
+  english: string
+  /** Segmentation. join(h) must equal hanzi (build script checks). Required for cloze / word-order / speak. */
+  segs?: Seg[]
+  audio?: ClipRef
+  /** Text to give TTS when there is no clip, if `hanzi` is misread (cf. data/speech-overrides.json). */
+  tts?: string
+  /** Set false to keep the line out of generated exercises (too long, idiom, etc.). Default true. */
+  practice?: boolean
+}
+
+export interface Dialogue {
+  id: string // "d1"
+  title?: { zh: string; en: string }
+  /** One-line English scene setting shown above the bubbles. */
+  setting?: string
+  speakers: Record<string, Speaker>
+  lines: DialogueLine[]
+}
+
+export interface GrammarExample {
+  hanzi: string; pinyin: string; english: string
+  segs?: Seg[]
+  audio?: ClipRef
+  /** If the example is a dialogue line, its id (audio/segs then come from the line). */
+  lineRef?: string
+}
+
+export interface GrammarNote {
+  id: string // "g1"
+  title: { zh?: string; en: string }
+  /** Pattern formula shown large, e.g. "不管 + Q-word / A還是B，都 + V". */
+  pattern: string
+  /** Paragraphs; **bold** and nothing else is interpreted. */
+  explanation: string[]
+  examples: GrammarExample[]
+  /** Common mistake / contrast, shown in a warning-colored box. */
+  watchOut?: string
+}
+
+/** Cards shown before any question. */
+export type IntroCard =
+  | { kind: 'vocab'; wordIds: string[]; note?: string }          // 3-4 words, each with a play button
+  | { kind: 'text'; title: string; body: string[]; image?: string } // culture/context blurb
+  | { kind: 'grammar'; grammarId: string }
+  | { kind: 'dialogue'; dialogueId: string }
+
+export type Block = 'vocab' | 'dialogue' | 'grammar' | 'speak'
+
+export interface GenerateConfig {
+  /** Order of practice blocks. Default ['vocab','dialogue','grammar','speak']. */
+  flow?: Block[]
+  /** Hard cap on graded steps in one run. Default 36. */
+  maxExercises?: number
+  /** Words per intro-vocab card. Default 4. */
+  introBatch?: number
+  /** Speak-line steps to include (picks the shortest practice-able lines, max 8 syllables). Default 3. */
+  speakLines?: number
+  /** Word ids that must never appear as a distractor (near-synonyms of an answer). */
+  neverDistract?: string[]
+}
+
+export interface LessonFile {
+  schema: typeof LESSON_SCHEMA
+  /** lessonKey(book, lesson), e.g. "4-5" */
+  id: string
+  book: number
+  lesson: number
+  title: { zh: string; pinyin: string; en: string }
+  /** Shown on the start screen. */
+  blurb?: string
+  estMinutes: number
+  audio?: { tracks: Record<string, AudioTrack> }
+  intro: IntroCard[]
+  dialogues: Dialogue[]
+  grammar: GrammarNote[]
+  /** Hand-written steps only. Generated ones are never stored here. */
+  steps?: AuthoredStep[]
+  generate?: GenerateConfig
+}

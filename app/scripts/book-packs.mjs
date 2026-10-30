@@ -2,7 +2,7 @@
 // size and content hash, for the per-book offline downloads.
 // Writes public/books.json. Runs automatically before `vite build`.
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -33,6 +33,9 @@ function info(url) {
   return fileInfo.get(url)
 }
 
+const lessonDir = resolve(pub, 'lessons')
+const lessonFiles = existsSync(lessonDir) ? readdirSync(lessonDir).filter((f) => /^\d+-\d+\.json$/.test(f)) : []
+
 const books = [...new Set(words.map((w) => w.book))].sort((a, b) => a - b).map((book) => {
   const mine = words.filter((w) => w.book === book)
   const urls = new Set()
@@ -40,9 +43,17 @@ const books = [...new Set(words.map((w) => w.book))].sort((a, b) => a - b).map((
     urls.add(`audio/${w.repeatOf ?? w.id}.mp3`)
     for (const c of writtenForm(w).match(CJK) ?? []) urls.add(`hanzi/${c}.json`)
   }
+  // Guided lessons: each lesson's JSON and its audio tracks.
+  let lessons = 0
+  for (const f of lessonFiles) {
+    if (!f.startsWith(`${book}-`)) continue
+    urls.add(`lessons/${f}`)
+    lessons++
+    for (const t of Object.values(JSON.parse(readFileSync(resolve(pub, 'lessons', f), 'utf8')).audio?.tracks ?? {})) urls.add(t.src)
+  }
   const files = [...urls].map(info).filter(Boolean)
-  return { book, words: mine.length, bytes: files.reduce((n, f) => n + f[2], 0), files }
+  return { book, words: mine.length, lessons, bytes: files.reduce((n, f) => n + f[2], 0), files }
 })
 
 writeFileSync(resolve(pub, 'books.json'), JSON.stringify({ books }) + '\n')
-for (const b of books) console.log(`Book ${b.book}: ${b.files.length} files, ${(b.bytes / 1048576).toFixed(1)} MB`)
+for (const b of books) console.log(`Book ${b.book}: ${b.files.length} files (${b.lessons} guided lessons), ${(b.bytes / 1048576).toFixed(1)} MB`)

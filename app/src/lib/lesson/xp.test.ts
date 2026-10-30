@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest'
+import {
+  HEARTS, MAX_RETRIES, XP_COMPLETION, XP_CORRECT, XP_FLAWLESS, XP_RETRY, XP_SPEAK,
+  applyRepeatDiscount, bonusXp, heartCostFor, xpFor,
+} from './xp.ts'
+
+describe('constants', () => {
+  it('match the design', () => {
+    expect([HEARTS, MAX_RETRIES, XP_CORRECT, XP_SPEAK, XP_RETRY, XP_COMPLETION, XP_FLAWLESS]).toEqual([5, 2, 10, 15, 4, 20, 10])
+  })
+})
+
+describe('heartCostFor', () => {
+  it('is 0 for speak-line and 1 for everything else', () => {
+    expect(heartCostFor({ type: 'speak-line' })).toBe(0)
+    expect(heartCostFor({ type: 'match-pairs' })).toBe(1)
+    expect(heartCostFor({ type: 'cloze' })).toBe(1)
+    expect(heartCostFor({ type: 'vocab-choice' })).toBe(1)
+  })
+})
+
+describe('xpFor', () => {
+  it('pays 10 first try, 15 for speak-line, 4 on any retry', () => {
+    expect(xpFor({ type: 'cloze' }, 0)).toBe(10)
+    expect(xpFor({ type: 'speak-line' }, 0)).toBe(15)
+    expect(xpFor({ type: 'cloze' }, 1)).toBe(4)
+    expect(xpFor({ type: 'cloze' }, 2)).toBe(4)
+  })
+  it('pays nothing when a hint was used', () => {
+    expect(xpFor({ type: 'listen-pick' }, 0, true)).toBe(0)
+    expect(xpFor({ type: 'listen-pick' }, 1, true)).toBe(0)
+  })
+})
+
+describe('bonusXp', () => {
+  it('gives 20, plus 10 when flawless', () => {
+    expect(bonusXp({ flawless: false, heartsOff: false })).toEqual({ completion: 20, flawless: 0 })
+    expect(bonusXp({ flawless: true, heartsOff: false })).toEqual({ completion: 20, flawless: 10 })
+  })
+  it('gives nothing without hearts', () => {
+    expect(bonusXp({ flawless: true, heartsOff: true })).toEqual({ completion: 0, flawless: 0 })
+  })
+})
+
+describe('applyRepeatDiscount', () => {
+  it('halves and rounds on a repeat day only', () => {
+    expect(applyRepeatDiscount(100, false)).toBe(100)
+    expect(applyRepeatDiscount(100, true)).toBe(50)
+    expect(applyRepeatDiscount(33, true)).toBe(17)
+    expect(applyRepeatDiscount(0, true)).toBe(0)
+  })
+})

@@ -213,6 +213,58 @@ a recording fall back to the device's built-in Chinese voice.
 `src/data/speech-overrides.json` makes the voice say a same-sounding
 character for words it would otherwise misread (e.g. 和 as hàn).
 
+## Guided lessons
+
+A guided lesson walks through one textbook lesson the way a language app does:
+new-word cards, the dialogue with line-by-line audio, a grammar note, then
+generated exercises (word quizzes, matching, cloze, word order, listen-and-pick,
+translate, who-said-it, speak-a-line). Wrong answers cost a heart (5 per run,
+no timer; Settings can turn hearts off) and come back later in the run. Finishing
+a run writes a record to the `lessons` table, adds to the day's answers and XP
+(it does not change the day-complete rule), and rates the word cards that
+`vocab-choice` steps touch. Leaving early keeps the answers but does not mark
+the lesson complete. Only **Book 4 (lessons 1-10)** has lesson files so far; a
+lesson without one simply shows no "Guided lesson" card.
+
+**The English translations of the dialogues are draft, AI-written text and have
+not been reviewed by a person.** The hanzi and pinyin come from the textbook PDF;
+the grammar notes are parsed from it and some are omitted where parsing failed.
+Check them before relying on them.
+
+How a lesson is built (all of this runs on the author's machine; none of it ships):
+
+```sh
+# Python tools use the venv at ../.work/lessonmode/venv (pymupdf, pypinyin, faster-whisper, numpy, av)
+../.work/lessonmode/venv/Scripts/python.exe scripts/lesson-draft.py --book 4 --lesson 5   # text: PDF -> public/lessons/4-5.json
+../.work/lessonmode/venv/Scripts/python.exe scripts/lesson-audio.py --book 4 --lesson 5   # audio: cut, QA, mono 32 kbps MP3 + clip times
+npm run lessons                                                                             # validate everything, write lessons/index.json
+```
+
+* `scripts/lesson-draft.py` reads `../sources/books/Textbook<N>.pdf`. The book
+  has no English for the dialogues, so those come from
+  `scripts/lesson-overrides/<book>-<lesson>.json` (`english`, plus optional
+  `setting`, `title`, `speakers`, per-line fixes, grammar edits and `audio`
+  hints). A missing translation is left empty so validation fails instead of
+  shipping a gap.
+* `scripts/lesson-audio.py` takes the book's Text track from `../sources/audio/`
+  (far too large to ship), finds line boundaries by silence, checks each line
+  with a speech-to-text round trip, and writes one CBR mono MP3 per lesson to
+  `public/lessons/audio/` with `{start, end}` offsets in the JSON. A lesson that
+  fails the check ships no audio and the app uses the computer voice.
+* `npm run lessons` (also the first step of `npm run build`) validates each
+  lesson file and its audio. `npm run packs` then lists each lesson's JSON and
+  track in its book's offline pack, so "Save offline" also saves the lessons.
+  `lessons/index.json` is precached with the app.
+* Lessons are plain data (`src/lib/lesson/types.ts`); the exercises are generated
+  from them when a run starts (`generate.ts`), so a lesson with no audio or no
+  dialogue still produces the word block.
+
+Smoke test (real browser, production build): from `../.work/`, `node lesson-mode.mjs`
+(needs `npm run build` first). It plays Book 4 Lesson 5, checks hearts, audio,
+saved progress, backups, the database upgrade and offline use, and saves screenshots
+to `../.work/shots/`. `--only=lesson|dexie|offline` runs one part; `--only=coverage`
+plays every Book 4 lesson (slow).
+
 ## Deploying for free
 
 The app is deployed on Cloudflare Workers (free plan) by Workers Builds from
@@ -278,5 +330,12 @@ tools/tune.ts               dev-only tone-checker accuracy harness
 src/lib/distractors.ts      wrong answers for the multiple-choice quizzes
 src/components/Review.tsx   study session: shows each card with its exercise
 src/components/exercises/   Choice, Speak, Write and Flashcard exercises
+src/lib/lesson/            guided lessons: types, validate/load, plan generation, grading, run state, clips, completion
+src/components/lesson/     guided-lesson screens (GuidedLesson, StepFrame, Teach, DialoguePlayer, Summary, steps/)
+scripts/build-lessons.mjs   validates public/lessons/*.json, writes lessons/index.json
+scripts/lesson-draft.py     textbook PDF → lesson JSON (authoring; see Guided lessons)
+scripts/lesson-audio.py     lesson audio: cut, QA, transcode, clip times (authoring)
+scripts/lesson-overrides/   hand-written English and fixes per lesson
+public/lessons/             lesson JSON and one audio track per lesson (Book 4 so far)
 public/hanzi/               stroke data (Make Me a Hanzi, Arphic Public License)
 ```

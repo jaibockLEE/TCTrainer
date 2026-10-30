@@ -1,0 +1,90 @@
+/* Guided-lesson exercise steps (WP-F2). Uses only index.css variables. */
+.st { display: flex; flex-direction: column; gap: 16px; align-items: stretch; width: 100%; }
+.st-prompt { margin: 0; font-size: 1rem; font-weight: 600; color: var(--muted); outline: none; }
+.st-hanzi { font-family: 'PingFang TC', 'Noto Serif TC', 'Noto Sans TC', 'Microsoft JhengHei', serif; }
+.st-stimulus { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 8px 0; }
+.st-stimulus .st-hanzi { font-size: clamp(2.6rem, 14vw, 4.5rem); line-height: 1.15; }
+.st-stimulus .reading { font-size: 1.2rem; }
+.st-english { font-size: 1.25rem; text-align: center; margin: 0; }
+.st-hr { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.st-hr-md .st-hanzi { font-size: 1.5rem; }
+.st-hr-lg .st-hanzi { font-size: 2.2rem; }
+.st-hr .reading { font-size: 0.95rem; }
+
+/* choices */
+.st-choices { gap: 10px; }
+.st-option { min-height: 56px; width: 100%; }
+.st-option-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.st-option .st-hanzi { font-size: 1.5rem; }
+.st-option.st-selected { border-color: var(--accent); }
+.st-mark { font-weight: 700; margin-left: auto; }
+.st-option.st-right .st-mark { color: var(--good); }
+.st-option.st-wrong .st-mark { color: var(--again); }
+
+/* audio */
+.st-clip-controls { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 8px 0; }
+.st-play {
+  min-width: 48px; min-height: 48px; border-radius: 50%; border: 2px solid var(--border);
+  background: var(--surface-2); font-size: 1.3rem; display: grid; place-items: center;
+}
+.st-play-lg { min-width: 88px; min-height: 88px; font-size: 2.2rem; background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.st-busy { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+.st-hint { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.st-hint-btn { min-height: 44px; }
+.st-transcript {
+  border: 1px dashed var(--border); border-radius: 10px; padding: 8px 12px; text-align: center;
+  display: flex; flex-direction: column; gap: 4px; align-items: center; width: 100%;
+}
+
+/* sentences */
+.st-seg-line { text-align: center; }
+.st-sentence { font-size: clamp(1.6rem, 8vw, 2.4rem); margin: 0; line-height: 1.5; font-family: 'PingFang TC', 'Noto Serif TC', 'Noto Sans TC', 'Microsoft JhengHei', serif; }
+.st-sentence-reading { margin: 2px 0 0; font-size: 1rem; }
+.st-blank {
+  display: inline-block; min-width: 2.4em; border-bottom: 3px solid var(--accent); margin: 0 4px; text-align: center;
+}
+.st-blank.st-right { border-color: var(--good); color: var(--good); }
+.st-blank.st-wrong { border-color: var(--again); color: var(--again); }
+
+/* tiles (word-order) */
+.st-answer-row {
+  min-height: 76px; border-radius: 12px; border: 2px dashed var(--border); padding: 8px; background: var(--surface);
+}
+.st-answer-row.st-right { border-color: var(--good); }
+.st-answer-row.st-wrong { border-color: var(--again); }
+.st-tiles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.st-tile {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  min-width: 48px; min-height: 52px; padding: 6px 12px; border-radius: 10px;
+  border: 2px solid var(--border); background: var(--surface); box-shadow: 0 2px 0 var(--border);
+}
+.st-tile .st-hanzi { font-size: 1.4rem; line-height: 1.2; }
+.st-tile .reading { font-size: 0.7rem; color: var(--muted); }
+.st-tile.st-right { border-color: var(--good); }
+.st-tile.st-wrong { border-color: var(--again); }
+.st-tile:disabled { opacity: 1; }
+.st-ghost { background: var(--surface-2); box-shadow: none; border-style: dashed; color: transparent; }
+.st-ghost .st-hanzi { visibility: hidden; }
+.st-empty-hint { color: var(--muted); font-size: 0.9rem; align-self: center; }
+.st-check { min-height: 52px; width: 100%; }
+.st-near-miss { color: var(--hard); font-weight: 600; margin: 0; text-align: center; }
+
+/* match pairs */
+.st-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.st-pair-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.st-pair {
+  min-height: 56px; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface);
+  display: flex; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere;
+}
+.st-pair .st-hanzi { font-size: 1.5rem; }
+.st-pair[aria-pressed='true'] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.st-pair.st-right { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--surface)); }
+.st-pair.st-wrong { border-color: var(--again); background: color-mix(in srgb, var(--again) 12%, var(--surface)); }
+.st-pair:disabled { opacity: 1; }
+.st-pair.st-right:disabled { opacity: 0.6; }
+.st-mistakes { color: var(--muted); font-size: 0.85rem; text-align: center; margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-tile, .st-pair, .st-option { transition: border-color 0.12s, background-color 0.12s, transform 0.08s; }
+  .st-tile:active:not(:disabled), .st-pair:active:not(:disabled) { transform: scale(0.97); }
+}

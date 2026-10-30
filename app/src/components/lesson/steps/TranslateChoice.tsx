@@ -1,0 +1,33 @@
+// translate-choice: read a line (hanzi + reading), pick the English. Response: { picked: string }.
+import type { ExerciseStep } from '../../../lib/lesson/steps'
+import { Reading } from '../../Reading'
+import {
+  ChoiceList, findLine, Hanzi, Mixed, PlayButton, Prompt, useClip, useStopwatch, usePromptFocus, type StepProps,
+} from './common'
+
+type Step = Extract<ExerciseStep, { type: 'translate-choice' }>
+
+export function TranslateChoice({ step, lesson, player, onAnswer, feedback }: StepProps<Step>) {
+  const line = findLine(lesson, step.lineId)
+  const elapsed = useStopwatch()
+  const focusRef = usePromptFocus()
+  // Text is on screen, so no auto-play: the student may listen on request.
+  const clip = useClip(player, line?.audio, line?.tts ?? step.hanzi, false)
+  return (
+    <div className="st">
+      <Prompt focusRef={focusRef}>What does this mean?</Prompt>
+      <div className="st-stimulus">
+        <Hanzi text={step.hanzi} />
+        <Reading pinyin={step.pinyin} />
+        <PlayButton busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label="Play audio" />
+      </div>
+      <ChoiceList
+        items={step.options.map((o) => ({ key: o, content: <Mixed text={o} /> }))}
+        label="Answers"
+        graded={feedback !== null}
+        rightIndex={step.options.indexOf(step.answer)}
+        onChoose={(i) => onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: 0 })}
+      />
+    </div>
+  )
+}

@@ -1,0 +1,164 @@
+// Shell chrome for a guided lesson: top bar (exit, progress, hearts), exit confirm,
+// and the feedback sheet that follows each graded answer.
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { playWord } from '../../lib/audio'
+import type { ClipPlayer } from '../../lib/lesson/clips'
+import type { Verdict } from '../../lib/lesson/grade'
+import type { ExerciseStep } from '../../lib/lesson/steps'
+import type { LessonFile } from '../../lib/lesson/types'
+import { WORDS_BY_ID } from '../../lib/vocab'
+import { Reading } from '../Reading'
+import { findLine, Mixed, segsText } from './steps/common'
+
+function Hearts({ hearts, max }: { hearts: number; max: number }) {
+  return (
+    <span className="gl-hearts" role="img" aria-label={`${hearts} of ${max} hearts`}>
+      {Array.from({ length: max }, (_, i) => (
+        <span key={i} className={i < hearts ? 'gl-heart' : 'gl-heart gl-heart-lost'} aria-hidden="true">{i < hearts ? '♥' : '♡'}</span>
+      ))}
+    </span>
+  )
+}
+
+export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, announce, onExit, children, footer }: {
+  progress: number
+  hearts: number
+  maxHearts: number
+  showHearts: boolean
+  /** Whether any answer has been given (changes the exit message). */
+  answered: boolean
+  /** Polite announcement (e.g. heart lost). */
+  announce: string
+  onExit: () => void
+  children: ReactNode
+  footer?: ReactNode
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+  const pct = Math.round(Math.min(1, Math.max(0, progress)) * 100)
+
+  useEffect(() => {
+    const d = dialog.current
+    if (!d) return
+    if (open && !d.open) d.showModal?.()
+    if (!open && d.open) d.close()
+  }, [open])
+
+  // Escape opens the confirm (when it is already open the dialog handles it).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !open && !e.defaultPrevented) setOpen(true)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  return (
+    <div className="guided">
+      <header className="gl-top">
+        <button type="button" className="ghost gl-exit" onClick={() => setOpen(true)} aria-label="Leave lesson">✕</button>
+        <div className="gl-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+          <span style={{ width: `${pct}%` }} />
+        </div>
+        {showHearts && <Hearts hearts={hearts} max={maxHearts} />}
+      </header>
+      <div className="gl-sr" role="status" aria-live="polite">{announce}</div>
+      <div className="gl-body">{children}</div>
+      {footer}
+      <dialog ref={dialog} className="gl-dialog" onClose={() => setOpen(false)} aria-labelledby="gl-leave-title">
+        <h2 id="gl-leave-title">Leave this lesson?</h2>
+        <p>{answered
+          ? "Your answers so far are saved, but this lesson won't be marked complete."
+          : 'You have not answered anything yet.'}</p>
+        <div className="gl-dialog-actions">
+          <button type="button" className="secondary" autoFocus onClick={() => setOpen(false)}>Keep going</button>
+          <button type="button" className="danger" onClick={() => { setOpen(false); onExit() }}>Leave</button>
+        </div>
+      </dialog>
+    </div>
+  )
+}
+
+// ---- feedback ----------------------------------------------------------------
+
+/** What to play again on the feedback sheet, or null when the step has no sound. */
+function replayFor(step: ExerciseStep, lesson: LessonFile, player: ClipPlayer): (() => void) | null {
+  const line = 'lineId' in step ? findLine(lesson, step.lineId) : undefined
+  const say = (ref: Parameters<ClipPlayer['play']>[0], text: string) => () => { player.play(ref, text).catch(() => {}) }
+  switch (step.type) {
+    case 'listen-pick': return say(step.audio ?? line?.audio, step.tts ?? line?.tts ?? step.options[step.answerIndex].hanzi)
+    case 'cloze': return say(step.audio ?? line?.audio, step.tts ?? line?.tts ?? segsText(step.segs))
+    case 'speak-line': return say(step.audio ?? line?.audio, step.tts ?? line?.tts ?? step.hanzi)
+    case 'word-order': return 'audio' in step.prompt ? say(step.prompt.audio, step.prompt.tts ?? segsText(step.answer)) : null
+    case 'vocab-choice': {
+      const w = WORDS_BY_ID.get(step.wordId)
+      return w ? () => { playWord(w) } : null
+    }
+    default: return null
+  }
+}
+
+function Expected({ step, verdict }: { step: ExerciseStep; verdict: Verdict }) {
+  if (step.type === 'vocab-choice' && step.mode.endsWith('pinyin')) return <Reading pinyin={verdict.expected} />
+  return <Mixed text={verdict.expected} />
+}
+
+export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost, onContinue }: {
+  step: ExerciseStep
+  verdict: Verdict
+  lesson: LessonFile
+  player: ClipPlayer
+  /** The step will come back later in this run. */
+  retry: boolean
+  heartLost: boolean
+  onContinue: () => void
+}) {
+  const button = useRef<HTMLButtonElement>(null)
+  const shownAt = useRef(0)
+  const replay = replayFor(step, lesson, player)
+
+  useEffect(() => {
+    shownAt.current = Date.now()
+    button.current?.focus({ preventScroll: true })
+  }, [])
+
+  // Enter/Space continue when focus is not on another control. A short guard stops the key
+  // press that submitted the answer from also dismissing the sheet.
+  const go = () => { if (Date.now() - shownAt.current > 250) onContinue() }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.target instanceof HTMLElement && e.target.closest('button, a, input, dialog')) return
+      e.preventDefault()
+      go()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onContinue])
+
+  const ok = verdict.correct
+  return (
+    <div className={`gl-sheet ${ok ? 'gl-sheet-right' : 'gl-sheet-wrong'}`} role="group" aria-label={ok ? 'Correct' : 'Not quite'}>
+      <p className="gl-sheet-title">
+        <span aria-hidden="true">{ok ? '✓' : '✗'}</span> {ok ? 'Correct!' : 'Not quite'}
+        {replay && <button type="button" className="gl-mini" onClick={replay} aria-label="Play again">🔊</button>}
+      </p>
+      {!ok && (
+        <p className="gl-sheet-answer">
+          {step.type === 'match-pairs' ? 'Pairs: ' : 'Answer: '}
+          <strong><Expected step={step} verdict={verdict} /></strong>
+        </p>
+      )}
+      {verdict.nearMiss && <p className="gl-sheet-note">Right words, wrong order.</p>}
+      {step.type === 'match-pairs' && verdict.mistakes !== undefined && verdict.mistakes > 0 && (
+        <p className="gl-sheet-note">{verdict.mistakes} wrong pairing{verdict.mistakes === 1 ? '' : 's'}.</p>
+      )}
+      {step.explain && <p className="gl-sheet-note"><Mixed text={step.explain} /></p>}
+      {!ok && retry && <p className="gl-sheet-note">This one will come back later.</p>}
+      {heartLost && <p className="gl-sheet-note">You lost a heart.</p>}
+      <button ref={button} type="button" className="primary gl-continue" onClick={go}>Continue</button>
+    </div>
+  )
+}

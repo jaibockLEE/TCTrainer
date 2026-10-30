@@ -1,10 +1,10 @@
 // Backup files: download everything this device knows about the student,
 // and restore it (replacing the device's progress) on this or another device.
-import { db, daysFromReviews, type DayRecord, type ReviewEntry, type StudyCard } from './db'
+import { db, daysFromReviews, type DayRecord, type LessonProgress, type ReviewEntry, type StudyCard } from './db'
 import { getSettings, updateSettings, type Settings } from './settings'
 
 const VOICE_KEY = 'tctrainer.voice'
-export const BACKUP_FORMAT = 2
+export const BACKUP_FORMAT = 3
 
 export interface Backup {
   app: 'tc-trainer'
@@ -13,6 +13,8 @@ export interface Backup {
   cards: StudyCard[]
   reviews: ReviewEntry[]
   days: DayRecord[]
+  /** Guided-lesson records (absent in format 1 and 2 files). */
+  lessons: LessonProgress[]
   settings: Partial<Settings>
   voice?: unknown
 }
@@ -22,6 +24,7 @@ export interface BackupSummary {
   cards: number
   answers: number
   days: number
+  lessons: number
   /** Older backups don't include the streak history; it's rebuilt from the answers. */
   rebuiltDays: boolean
 }
@@ -36,6 +39,7 @@ export async function createBackup(now = new Date()): Promise<Backup> {
     cards: await db.cards.toArray(),
     reviews: await db.reviews.toArray(),
     days: await db.days.toArray(),
+    lessons: await db.lessons.toArray(),
     settings: getSettings(),
     voice,
   }
@@ -55,7 +59,8 @@ export class BackupError extends Error {}
 
 /**
  * Checks a parsed backup file and returns it with dates restored. Accepts the
- * current format and the first version's (cards, reviews and settings only).
+ * current format and older ones (format 1: cards, reviews and settings only;
+ * format 2: no lessons).
  */
 export function parseBackup(raw: unknown): { backup: Backup; summary: BackupSummary } {
   const data = raw as Partial<Backup> | null
@@ -81,12 +86,18 @@ export function parseBackup(raw: unknown): { backup: Backup; summary: BackupSumm
   const rebuiltDays = !Array.isArray(data.days)
   const days = rebuiltDays ? daysFromReviews(reviews) : (data.days as DayRecord[]).filter((d) => d && typeof d.date === 'string')
 
+  const lessons = (Array.isArray(data.lessons) ? data.lessons : []).flatMap((l) => {
+    const completedAt = toDate(l?.completedAt)
+    if (!l || typeof l.lessonId !== 'string' || !completedAt) return []
+    return [{ ...l, completedAt, missed: l.missed ?? {} } as LessonProgress]
+  })
+
   return {
     backup: {
       app: 'tc-trainer', format: data.format ?? 1, exportedAt: data.exportedAt ?? '',
-      cards, reviews, days, settings: data.settings ?? {}, voice: data.voice,
+      cards, reviews, days, lessons, settings: data.settings ?? {}, voice: data.voice,
     },
-    summary: { exportedAt: toDate(data.exportedAt), cards: cards.length, answers: reviews.length, days: days.length, rebuiltDays },
+    summary: { exportedAt: toDate(data.exportedAt), cards: cards.length, answers: reviews.length, days: days.length, lessons: lessons.length, rebuiltDays },
   }
 }
 
@@ -98,11 +109,12 @@ export async function readBackupFile(file: File) {
 
 /** Replaces all progress on this device with the backup's. */
 export async function restoreBackup(backup: Backup) {
-  await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
-    await Promise.all([db.cards.clear(), db.reviews.clear(), db.days.clear()])
+  await db.transaction('rw', db.cards, db.reviews, db.days, db.lessons, async () => {
+    await Promise.all([db.cards.clear(), db.reviews.clear(), db.days.clear(), db.lessons.clear()])
     await db.cards.bulkPut(backup.cards)
     await db.reviews.bulkPut(backup.reviews)
     await db.days.bulkPut(backup.days)
+    await db.lessons.bulkPut(backup.lessons)
   })
   const { activeLessons, ...rest } = backup.settings
   updateSettings({ ...rest, ...(Array.isArray(activeLessons) ? { activeLessons } : {}) })

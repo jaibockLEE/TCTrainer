@@ -1,0 +1,473 @@
+// Builds the step list for one guided-lesson run: pure, seeded, no DOM.
+// Exports: PlanContext, buildPlan(lesson, ctx), reshuffle(step, rng).
+// Same lesson + same rng seed gives the same plan. Steps that cannot be built
+// (no segmentation, too few distractors, ...) are skipped rather than faked, so a
+// lesson file with only metadata still yields a vocab-only plan.
+import { displayPinyin } from '../distractors.ts'
+import type { Word } from '../vocab.ts'
+import {
+  buildBank, clozeOptions, hanziLength, hanziOptions, hanziText, lineDistractors, meaningChoices, pinyinChoices,
+  type DistractCtx,
+} from './distract.ts'
+import { shuffle, type Rng } from './rng.ts'
+import type { ExerciseStep, PlanStep, VocabMode } from './steps.ts'
+import type { Block, ClipRef, Dialogue, DialogueLine, GrammarNote, LessonFile, Seg } from './types.ts'
+
+export interface PlanContext {
+  /** words.json (or a test list). Lesson words are found by book + lesson; other books/lessons supply distractors. */
+  words: readonly Word[]
+  rng: Rng
+  /** The browser can record; false leaves out speak-line steps. */
+  speakAvailable: boolean
+  /** Overrides lesson.generate.maxExercises. */
+  maxExercises?: number
+  /** Word ids already in review: they get quiz steps but no intro card. */
+  knownWordIds?: ReadonlySet<string>
+}
+
+type Ex<T extends ExerciseStep['type']> = Extract<ExerciseStep, { type: T }>
+
+const DEFAULT_FLOW: Block[] = ['vocab', 'dialogue', 'grammar', 'speak']
+const QUIZ_MODES: VocabMode[] = ['hanzi-meaning', 'audio-meaning', 'hanzi-pinyin', 'meaning-hanzi']
+const MAX_TILES = 12
+const MAX_SPEAK_SYLLABLES = 8
+const TEACH = new Set<PlanStep['type']>(['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue'])
+const isTeach = (s: PlanStep) => TEACH.has(s.type)
+const isPunct = (s: Seg) => s.p === ''
+const clip = (l: { audio?: ClipRef; tts?: string }) => ({
+  ...(l.audio ? { audio: { ...l.audio } } : {}),
+  ...(l.tts ? { tts: l.tts } : {}),
+})
+
+/** Spoken, so it breaks up a run of silent questions. */
+function isAudioStep(s: PlanStep): boolean {
+  if (s.type === 'listen-pick' || s.type === 'speak-line') return true
+  if (s.type === 'vocab-choice') return s.mode.startsWith('audio-')
+  if (s.type === 'word-order') return 'audio' in s.prompt
+  return false
+}
+
+export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
+  const cfg = lesson.generate ?? {}
+  const rng = ctx.rng
+  const flow = cfg.flow ?? DEFAULT_FLOW
+  const max = ctx.maxExercises ?? cfg.maxExercises ?? 36
+  const batchSize = Math.max(1, cfg.introBatch ?? 4)
+  const dc: DistractCtx = { rng, pool: ctx.words.filter((w) => !w.repeatOf), never: new Set(cfg.neverDistract ?? []) }
+  const lessonWords = ctx.words.filter((w) => w.book === lesson.book && w.lesson === lesson.lesson).sort((a, b) => a.order - b.order)
+
+  // Authored steps are copied once; the copies are never dropped by trimming.
+  const authored = new Set<PlanStep>()
+  const authoredSteps = (lesson.steps ?? []).map((s) => {
+    const copy = { ...s }
+    authored.add(copy)
+    return copy
+  })
+  const taken = new Set(authoredSteps.map((s) => s.id))
+  const uid = (id: string) => {
+    let x = id
+    for (let n = 2; taken.has(x); n++) x = `${id}~${n}`
+    taken.add(x)
+    return x
+  }
+  const authoredIn = (phase: Block) => authoredSteps.filter((s) => s.phase === phase)
+
+  /** Builds up to n steps from candidates, unused ones first, skipping candidates that cannot make a step. */
+  const usedLines = new Set<string>()
+  function take<T extends { id: string }, S extends PlanStep>(cands: T[], n: number, build: (c: T) => S | null): S[] {
+    const order = [...shuffle(rng, cands.filter((c) => !usedLines.has(c.id))), ...shuffle(rng, cands.filter((c) => usedLines.has(c.id)))]
+    const out: S[] = []
+    for (const c of order) {
+      if (out.length >= n) break
+      const s = build(c)
+      if (s) {
+        out.push(s)
+        usedLines.add(c.id)
+      }
+    }
+    return out
+  }
+
+  // ---------------------------------------------------------------- vocab
+  function vocabChoice(w: Word, mode: VocabMode): Ex<'vocab-choice'> | null {
+    const kind = mode.endsWith('meaning') ? 'meaning' : mode.endsWith('pinyin') ? 'pinyin' : 'hanzi'
+    const answer = kind === 'meaning' ? w.english : kind === 'pinyin' ? displayPinyin(w) : hanziText(w)
+    const options = kind === 'meaning' ? meaningChoices(dc, w) : kind === 'pinyin' ? pinyinChoices(dc, w) : hanziOptions(dc, w)
+    if (!answer || options.length < 2 || options.filter((o) => o === answer).length !== 1) return null
+    return { id: uid(`vocab-choice:${w.id}:${mode}`), type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: w.id, mode, options, answer }
+  }
+
+  function matchPairs(words: Word[], rightKind: 'pinyin' | 'english'): Ex<'match-pairs'> | null {
+    const lefts = new Set<string>(), rights = new Set<string>()
+    const pairs: Ex<'match-pairs'>['pairs'] = []
+    for (const w of shuffle(rng, words)) {
+      const left = hanziText(w), right = rightKind === 'pinyin' ? displayPinyin(w) : w.english
+      if (!left || !right || lefts.has(left) || rights.has(right)) continue
+      lefts.add(left)
+      rights.add(right)
+      pairs.push({ id: w.id, left, right })
+    }
+    const n = Math.min(pairs.length, 4 + (rng() < 0.5 ? 1 : 0))
+    if (n < 3) return null
+    const chosen = pairs.slice(0, n)
+    return { id: uid(`match-pairs:${chosen[0].id}`), type: 'match-pairs', phase: 'vocab', attempt: 0, pairs: chosen, rightKind }
+  }
+
+  function vocabBlock(): PlanStep[] {
+    const out: PlanStep[] = []
+    const quizzed = new Set<string>()
+    const twice = lessonWords.length <= 8
+    let matchCount = 0, sinceMatch: Word[] = [], batchesSinceMatch = 0
+    const flushMatch = () => {
+      const m = matchPairs(sinceMatch, matchCount % 2 === 0 ? 'english' : 'pinyin')
+      if (m) {
+        out.push(m)
+        matchCount++
+      }
+      sinceMatch = []
+      batchesSinceMatch = 0
+    }
+    for (let start = 0, wi = 0; start < lessonWords.length; start += batchSize) {
+      const batch = lessonWords.slice(start, start + batchSize)
+      const fresh = batch.filter((w) => !w.repeatOf && !ctx.knownWordIds?.has(w.id))
+      if (fresh.length) out.push({ id: uid(`intro-vocab:${fresh[0].id}`), type: 'intro-vocab', phase: 'vocab', attempt: 0, wordIds: fresh.map((w) => w.id) })
+      // A word listed twice (same hanzi and meaning) is quizzed once.
+      const quiz = batch.filter((w) => {
+        const key = `${w.hanzi}|${w.english}`
+        if (quizzed.has(key)) return false
+        quizzed.add(key)
+        return true
+      })
+      quiz.forEach((w, k) => {
+        const s = vocabChoice(w, QUIZ_MODES[(wi + k) % QUIZ_MODES.length])
+        if (s) out.push(s)
+      })
+      if (twice) {
+        quiz.forEach((w, k) => {
+          const s = vocabChoice(w, QUIZ_MODES[(wi + k + 2) % QUIZ_MODES.length])
+          if (s) out.push(s)
+        })
+      }
+      wi += quiz.length
+      sinceMatch.push(...quiz)
+      if (++batchesSinceMatch >= 2) flushMatch()
+    }
+    if (batchesSinceMatch > 0) flushMatch()
+    out.push(...authoredIn('vocab'))
+    return out
+  }
+
+  // ------------------------------------------------------------- sentences
+  const tilesOf = (segs: readonly Seg[]) => segs.filter((s) => !isPunct(s))
+  const copySegs = (segs: readonly Seg[]) => segs.map((s) => ({ ...s }))
+
+  function cloze(ref: string, phase: Block, segs: readonly Seg[], blank: number, english: string, media: { audio?: ClipRef; tts?: string }, lineId?: string): Ex<'cloze'> | null {
+    const options = clozeOptions(dc, lesson, lessonWords, segs, blank)
+    if (options.length < 2) return null
+    return {
+      id: uid(`cloze:${ref}`), type: 'cloze', phase, attempt: 0, ...(lineId ? { lineId } : {}),
+      segs: copySegs(segs), blank, options, english, ...clip(media),
+    }
+  }
+
+  function wordOrder(ref: string, phase: Block, segs: readonly Seg[], prompt: Ex<'word-order'>['prompt'], lineId?: string): Ex<'word-order'> | null {
+    const answer = copySegs(tilesOf(segs))
+    if (answer.length < 2 || answer.length > MAX_TILES) return null
+    return { id: uid(`word-order:${ref}`), type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer) }
+  }
+
+  function listenPick(l: DialogueLine, ask: 'line' | 'translation'): Ex<'listen-pick'> | null {
+    const wrong = lineDistractors(dc, lesson, l, 2, ask === 'line' ? 'hanzi' : 'english')
+    if (!wrong.length) return null
+    const options = shuffle(rng, [l, ...wrong]).map((x) => ({ hanzi: x.hanzi, pinyin: x.pinyin, english: x.english }))
+    return {
+      id: uid(`listen-pick:${l.id}:${ask}`), type: 'listen-pick', phase: 'dialogue', attempt: 0, lineId: l.id, ...clip(l), ask,
+      options, answerIndex: options.findIndex((o) => o.hanzi === l.hanzi),
+    }
+  }
+
+  function translateChoice(l: DialogueLine): Ex<'translate-choice'> | null {
+    const wrong = lineDistractors(dc, lesson, l, 2, 'english')
+    if (!wrong.length) return null
+    return {
+      id: uid(`translate-choice:${l.id}`), type: 'translate-choice', phase: 'dialogue', attempt: 0, lineId: l.id, hanzi: l.hanzi, pinyin: l.pinyin,
+      options: shuffle(rng, [l.english, ...wrong.map((x) => x.english)]), answer: l.english,
+    }
+  }
+
+  function whoSaid(d: Dialogue, l: DialogueLine): Ex<'comprehension'> | null {
+    // The Narrator (stage directions, only practice:false lines) is neither an answer nor a question.
+    const narrators = new Set(d.lines.filter((x) => x.practice === false).map((x) => x.speaker))
+    for (const x of d.lines) if (x.practice !== false) narrators.delete(x.speaker)
+    for (const [key, sp] of Object.entries(d.speakers)) if (/^narrator$/i.test(sp.name.en) || sp.name.zh === '旁白') narrators.add(key)
+    if (narrators.has(l.speaker) || l.practice === false) return null
+    const names = Object.entries(d.speakers).filter(([key]) => !narrators.has(key)).map(([key, s]) => ({ key, en: s.name.en }))
+    if (names.length < 2 || new Set(names.map((n) => n.en)).size !== names.length) return null
+    const me = names.find((n) => n.key === l.speaker)
+    // If another speaker says the same words the question has two answers.
+    if (!me || d.lines.some((x) => x.speaker !== l.speaker && x.hanzi === l.hanzi)) return null
+    const options = shuffle(rng, [me, ...shuffle(rng, names.filter((n) => n !== me)).slice(0, 3)])
+    return {
+      id: uid(`comprehension:who-${l.id}`), type: 'comprehension', phase: 'dialogue', attempt: 0, dialogueId: d.id,
+      question: `Who said “${l.hanzi}”?`, options: options.map((n) => n.en), answerIndex: options.indexOf(me), lineRefs: [l.id],
+    }
+  }
+
+  function dialogueBlock(): PlanStep[] {
+    const out: PlanStep[] = []
+    lesson.intro.forEach((c, i) => {
+      if (c.kind === 'text') out.push({ id: uid(`intro-text:${i}`), type: 'intro-text', phase: 'dialogue', attempt: 0, title: c.title, body: [...c.body], ...(c.image ? { image: c.image } : {}) })
+    })
+    for (const d of lesson.dialogues) out.push({ id: uid(`dialogue:${d.id}`), type: 'dialogue', phase: 'dialogue', attempt: 0, dialogueId: d.id })
+
+    const lines = lesson.dialogues.flatMap((d) => d.lines.filter((l) => l.practice !== false).map((l) => ({ id: l.id, d, l })))
+    let nListen = 0
+    const segd = lines.filter((x) => x.l.segs && x.l.segs.length)
+    const queues = {
+      listen: take(lines, 2, (x) => listenPick(x.l, nListen++ % 2 === 0 ? 'line' : 'translation')),
+      cloze: take(
+        segd.filter((x) => x.l.segs!.some((s) => s.wordId && !isPunct(s))),
+        3,
+        (x) => {
+          const blanks = x.l.segs!.flatMap((s, i) => (s.wordId && !isPunct(s) ? [i] : []))
+          return cloze(x.l.id, 'dialogue', x.l.segs!, blanks[Math.floor(rng() * blanks.length)], x.l.english, x.l, x.l.id)
+        },
+      ),
+      order: take(segd, 2, (x) => wordOrder(x.l.id, 'dialogue', x.l.segs!, { english: x.l.english }, x.l.id)),
+      orderAudio: take(segd.filter((x) => x.l.audio), 1, (x) => wordOrder(`${x.l.id}:audio`, 'dialogue', x.l.segs!, { audio: { ...x.l.audio! }, ...(x.l.tts ? { tts: x.l.tts } : {}) }, x.l.id)),
+      translate: take(lines, 2, (x) => translateChoice(x.l)),
+      comp: [] as PlanStep[],
+    }
+    const authoredComp = authoredIn('dialogue').filter((s) => s.type === 'comprehension')
+    const generatedComp = take(lines, Math.max(0, 2 - authoredComp.length), (x) => whoSaid(x.d, x.l))
+    queues.comp = [...authoredComp, ...generatedComp]
+
+    const sequence: (keyof typeof queues)[] = ['listen', 'cloze', 'order', 'comp', 'translate', 'listen', 'cloze', 'orderAudio', 'comp', 'cloze', 'translate', 'order']
+    for (const k of sequence) {
+      const s = (queues[k] as PlanStep[]).shift()
+      if (s) out.push(s)
+    }
+    for (const q of Object.values(queues)) out.push(...(q as PlanStep[]))
+    out.push(...authoredIn('dialogue').filter((s) => s.type !== 'comprehension'))
+    return out
+  }
+
+  // --------------------------------------------------------------- grammar
+  function grammarBlock(): PlanStep[] {
+    const out: PlanStep[] = []
+    const claimed = new Set<PlanStep>()
+    const authoredG = authoredIn('grammar')
+    const byId = new Map(lesson.dialogues.flatMap((d) => d.lines).map((l) => [l.id, l]))
+    for (const note of lesson.grammar) {
+      out.push({ id: uid(`intro-grammar:${note.id}`), type: 'intro-grammar', phase: 'grammar', attempt: 0, grammarId: note.id })
+      for (const s of authoredG) {
+        const ref = s.id.slice(s.id.indexOf(':') + 1)
+        if (!claimed.has(s) && (ref === note.id || ref.startsWith(`${note.id}-`) || ref.startsWith(`${note.id}:`))) {
+          claimed.add(s)
+          out.push(s)
+        }
+      }
+      out.push(...grammarDrills(note, byId))
+    }
+    out.push(...authoredG.filter((s) => !claimed.has(s)))
+    return out
+  }
+
+  function grammarDrills(note: GrammarNote, byId: Map<string, DialogueLine>): PlanStep[] {
+    const out: PlanStep[] = []
+    note.examples.slice(0, 2).forEach((ex, i) => {
+      const line = ex.lineRef ? byId.get(ex.lineRef) : undefined
+      if (line?.practice === false) return
+      const segs = ex.segs ?? line?.segs
+      if (!segs?.length) return
+      const media = { audio: ex.audio ?? line?.audio, tts: line?.tts }
+      const ref = `${note.id}-ex${i}`
+      // The pattern keyword: a chunk of the example that also appears in the pattern formula.
+      const keys = segs.flatMap((s, k) => (!isPunct(s) && note.pattern.includes(s.h) ? [k] : []))
+      if (keys.length) {
+        const c = cloze(ref, 'grammar', segs, keys[Math.floor(rng() * keys.length)], ex.english, media, line?.id)
+        if (c) out.push(c)
+      }
+      if (i === 0) {
+        const w = wordOrder(ref, 'grammar', segs, { english: ex.english }, line?.id)
+        if (w) out.push(w)
+      }
+    })
+    return out
+  }
+
+  // ----------------------------------------------------------------- speak
+  function speakBlock(): PlanStep[] {
+    const out: PlanStep[] = []
+    if (ctx.speakAvailable) {
+      const cands = lesson.dialogues.flatMap((d) => d.lines)
+        .filter((l) => l.practice !== false && hanziLength(l.hanzi) >= 2 && hanziLength(l.hanzi) <= MAX_SPEAK_SYLLABLES)
+        .sort((a, b) => hanziLength(a.hanzi) - hanziLength(b.hanzi))
+      for (const l of cands.slice(0, Math.max(0, cfg.speakLines ?? 3))) {
+        out.push({ id: uid(`speak-line:${l.id}`), type: 'speak-line', phase: 'speak', attempt: 0, lineId: l.id, hanzi: l.hanzi, pinyin: l.pinyin, english: l.english, ...clip(l) })
+      }
+    }
+    out.push(...authoredIn('speak'))
+    return out
+  }
+
+  const builders: Record<Block, () => PlanStep[]> = { vocab: vocabBlock, dialogue: dialogueBlock, grammar: grammarBlock, speak: speakBlock }
+  // Blocks are built in the default order (not flow order) so the rng stream does not depend on flow.
+  const built = {} as Record<Block, PlanStep[]>
+  for (const b of DEFAULT_FLOW) built[b] = flow.includes(b) ? builders[b]() : []
+  let plan = flow.flatMap((b) => built[b])
+  // A repeated block name in flow must not repeat its steps (ids are unique within a plan).
+  plan = plan.filter((s, i) => plan.findIndex((x) => x.id === s.id) === i)
+
+  plan = trim(plan, max, authored)
+  plan = separate(plan)
+  plan = spreadAudio(plan)
+  return plan
+}
+
+// ------------------------------------------------------------ post-processing
+
+/** Trim bucket: audio word-order is counted apart from text word-order so listening survives. */
+function bucket(s: PlanStep): string {
+  return s.type === 'word-order' && 'audio' in s.prompt ? 'word-order-audio' : s.type
+}
+
+/** Fewest steps of a type that a trim leaves (when the plan has that many). Unlisted types: 1. */
+const TRIM_FLOOR: Record<string, number> = {
+  'vocab-choice': 4, 'listen-pick': 2, comprehension: 2, 'word-order-audio': 1, 'word-order': 2, cloze: 2, 'speak-line': 2,
+}
+/** Extra weight so these go first when two types have a similar surplus. */
+const TRIM_BIAS: Record<string, number> = { 'vocab-choice': 4, 'match-pairs': 1 }
+
+/**
+ * Drops generated exercises until at most `max` remain. Each type present keeps a floor
+ * (TRIM_FLOOR); the surplus comes off the most over-represented type (vocab-choice first),
+ * from the middle of that type's steps outward. Only when every type is at its floor does
+ * the floor give way, using the same rule with floor 1 and then plain middle-out.
+ */
+function trim(plan: PlanStep[], max: number, keep: ReadonlySet<PlanStep>): PlanStep[] {
+  let count = plan.filter((s) => !isTeach(s)).length
+  if (count <= max) return plan
+  const drop = new Set<number>()
+  const byType = new Map<string, number[]>()
+  plan.forEach((s, i) => {
+    if (isTeach(s) || keep.has(s)) return
+    const k = bucket(s)
+    byType.set(k, [...(byType.get(k) ?? []), i])
+  })
+  // Authored steps of a type count toward its floor.
+  const total = new Map<string, number>()
+  for (const s of plan) if (!isTeach(s)) total.set(bucket(s), (total.get(bucket(s)) ?? 0) + 1)
+  const left = new Map(total)
+  const dropOne = (floorOf: (k: string) => number): boolean => {
+    let best: string | null = null, bestScore = -Infinity
+    for (const [k, idx] of byType) {
+      const surplus = (left.get(k) ?? 0) - floorOf(k)
+      if (surplus <= 0 || !idx.length) continue
+      const score = surplus + (TRIM_BIAS[k] ?? 0)
+      if (score > bestScore) { best = k; bestScore = score }
+    }
+    if (best === null) return false
+    const idx = byType.get(best)!
+    const mid = (idx.length - 1) / 2
+    let pick = 0
+    idx.forEach((_, j) => { if (Math.abs(j - mid) < Math.abs(pick - mid)) pick = j })
+    drop.add(idx[pick])
+    idx.splice(pick, 1)
+    left.set(best, (left.get(best) ?? 0) - 1)
+    count--
+    return true
+  }
+  while (count > max && dropOne((k) => Math.min(TRIM_FLOOR[k] ?? 1, total.get(k) ?? 0))) { /* keep dropping */ }
+  while (count > max && dropOne(() => 1)) { /* floors give way */ }
+  while (count > max && dropOne(() => 0)) { /* last resort */ }
+  return plan.filter((_, i) => !drop.has(i))
+}
+
+/** Exclusive end of the run of exercises (same phase, no teaching card) that starts at or contains `i`. */
+function segmentEnd(p: PlanStep[], i: number): number {
+  let j = i + 1
+  while (j < p.length && !isTeach(p[j]) && p[j].phase === p[i].phase) j++
+  return j
+}
+
+const clash = (p: PlanStep[], a: number) => (a >= 0 && a + 1 < p.length && !isTeach(p[a]) && p[a].type === p[a + 1].type ? 1 : 0)
+const clashes = (p: PlanStep[], lo: number, hi: number) => {
+  let n = 0
+  for (let a = Math.max(0, lo); a <= hi; a++) n += clash(p, a)
+  return n
+}
+
+/**
+ * Swaps neighbours so no two steps of one type touch, where the lesson has
+ * something else to put between them. Steps never cross a teaching card or a
+ * phase change, so an exercise can never move ahead of its introduction.
+ */
+function separate(plan: PlanStep[]): PlanStep[] {
+  const p = plan.slice()
+  for (let i = 1; i < p.length; i++) {
+    if (!clash(p, i - 1)) continue
+    const end = segmentEnd(p, i)
+    for (let j = i + 1; j < end; j++) {
+      const before = clashes(p, i - 1, j)
+      ;[p[i], p[j]] = [p[j], p[i]]
+      if (clashes(p, i - 1, j) < before) break
+      ;[p[i], p[j]] = [p[j], p[i]]
+    }
+  }
+  return p
+}
+
+/** Pulls a spoken step forward when 6 silent exercises in a row have gone by. */
+function spreadAudio(plan: PlanStep[]): PlanStep[] {
+  const p = plan.slice()
+  let run = 0
+  for (let i = 0; i < p.length; i++) {
+    if (isTeach(p[i]) || isAudioStep(p[i])) {
+      run = 0
+      continue
+    }
+    if (++run <= 6) continue
+    const end = segmentEnd(p, i)
+    const j = p.findIndex((s, k) => k > i && k < end && isAudioStep(s) && s.type !== p[i - 1].type && s.type !== p[i].type)
+    if (j > i) {
+      const [s] = p.splice(j, 1)
+      p.splice(i, 0, s)
+      run = 0
+    }
+  }
+  return p
+}
+
+// -------------------------------------------------------------- reshuffle
+
+/** A copy of an exercise with its choices in a new order (for a requeued retry), same answer. */
+export function reshuffle(step: ExerciseStep, rng: Rng): ExerciseStep {
+  const again = <T>(xs: readonly T[]): T[] => {
+    let out = shuffle(rng, xs)
+    for (let t = 0; t < 4 && xs.length > 1 && out.every((x, i) => x === xs[i]); t++) out = shuffle(rng, xs)
+    return out
+  }
+  switch (step.type) {
+    case 'vocab-choice':
+    case 'translate-choice':
+    case 'cloze':
+      return { ...step, options: again(step.options) }
+    case 'word-order':
+      return { ...step, bank: again(step.bank) }
+    case 'match-pairs':
+      return { ...step, pairs: again(step.pairs) }
+    case 'listen-pick': {
+      const correct = step.options[step.answerIndex]
+      const options = again(step.options)
+      return { ...step, options, answerIndex: options.indexOf(correct) }
+    }
+    case 'comprehension': {
+      const correct = step.options[step.answerIndex]
+      const options = again(step.options)
+      return { ...step, options, answerIndex: options.indexOf(correct) }
+    }
+    case 'speak-line':
+      return { ...step }
+  }
+}

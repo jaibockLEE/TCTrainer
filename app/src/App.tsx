@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
 import { Lesson } from './components/Lesson'
@@ -9,6 +9,8 @@ import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
 import { syncNotifications } from './lib/notifications'
 
+const GuidedLesson = lazy(() => import('./components/lesson/GuidedLesson'))
+
 export interface SessionOptions {
   exercise?: Exercise
   onMore?: () => Promise<StudyCard[]>
@@ -18,6 +20,7 @@ type View =
   | { name: 'home' }
   | { name: 'lesson'; book: number; lesson: number }
   | { name: 'review'; title: string; cards: StudyCard[]; options: SessionOptions; back: View }
+  | { name: 'guided'; book: number; lesson: number; back: View }
   | { name: 'settings' }
 
 export default function App() {
@@ -32,6 +35,17 @@ export default function App() {
 
   const start = (title: string, cards: StudyCard[], options: SessionOptions = {}) =>
     setView((back) => ({ name: 'review', title, cards, options, back }))
+
+  if (view.name === 'guided') {
+    return (
+      <main className="app guided-app">
+        <AppStatus />
+        <Suspense fallback={<p className="note">Loading…</p>}>
+          <GuidedLesson book={view.book} lesson={view.lesson} onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
+        </Suspense>
+      </main>
+    )
+  }
 
   if (view.name === 'review') {
     return (
@@ -54,7 +68,7 @@ export default function App() {
           <Home key={homeKey} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} />
         )}
         {view.name === 'lesson' && (
-          <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onBack={() => setView({ name: 'home' })} />
+          <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onBack={() => setView({ name: 'home' })} />
         )}
         {view.name === 'settings' && <SettingsView />}
       </main>

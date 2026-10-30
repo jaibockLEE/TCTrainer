@@ -86,6 +86,10 @@ export function SettingsView() {
           <input type="checkbox" checked={s.autoplay} onChange={(e) => updateSettings({ autoplay: e.target.checked })} />
           Play audio when the answer is shown
         </label>
+        <label className="radio">
+          <input type="checkbox" checked={s.lessonHearts} onChange={(e) => updateSettings({ lessonHearts: e.target.checked })} />
+          Hearts in guided lessons
+        </label>
         <label className="row">
           Daily goal
           <select value={s.dailyGoal ?? DEFAULT_GOAL} onChange={(e) => updateSettings({ dailyGoal: Number(e.target.value) })}>
@@ -147,7 +151,7 @@ export function SettingsView() {
         <legend>Your data</legend>
         <p className="note">Progress is saved on this device only. Accounts and syncing come in a later version.</p>
         <p className="note small">Version {__BUILD_ID__}</p>
-        <p className="note">A backup file holds your progress, answer history, streak and settings. Restore it on this or another device.</p>
+        <p className="note">A backup file holds your progress, answer history, streak, guided-lesson progress and settings. Restore it on this or another device.</p>
         <div className="buttons">
           <button className="secondary" onClick={exportData}>Download a backup</button>
           <label className="secondary file-button">
@@ -165,10 +169,11 @@ export function SettingsView() {
             <p>
               {restore.summary.exportedAt ? <>Saved {restore.summary.exportedAt.toLocaleString()}. </> : null}
               {restore.summary.cards.toLocaleString()} cards, {restore.summary.answers.toLocaleString()} answers,
-              {' '}{restore.summary.days.toLocaleString()} practice day{restore.summary.days === 1 ? '' : 's'}.
+              {' '}{restore.summary.days.toLocaleString()} practice day{restore.summary.days === 1 ? '' : 's'}
+              {restore.summary.lessons > 0 ? <>, {restore.summary.lessons.toLocaleString()} guided lesson{restore.summary.lessons === 1 ? '' : 's'} completed</> : null}.
             </p>
             {restore.summary.rebuiltDays && <p className="note small">This older backup has no streak history; it will be rebuilt from the answers.</p>}
-            <p className="note"><strong>This replaces all progress on this device.</strong></p>
+            <p className="note"><strong>This replaces all progress on this device, including guided-lesson progress.</strong></p>
             <div className="buttons">
               <button className="danger" onClick={confirmRestore}>Replace my progress</button>
               <button className="secondary" onClick={exportData}>Back up this device first</button>

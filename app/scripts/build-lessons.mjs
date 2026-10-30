@@ -1,0 +1,74 @@
+// Validates every public/lessons/<book>-<lesson>.json and writes public/lessons/index.json.
+// Checks beyond the structural validator: wordIds exist in words.json, audio
+// tracks exist on disk with the declared size, file name matches the lesson id.
+// Zero lessons is fine (writes an empty index). Exits 1 with all errors listed.
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const pub = resolve(root, 'public')
+const dir = resolve(pub, 'lessons')
+const { validateLesson } = await import(pathToFileURL(resolve(root, 'src/lib/lesson/validate.ts')).href)
+const wordIds = new Set(JSON.parse(readFileSync(resolve(root, 'src/data/words.json'), 'utf8')).map((w) => w.id))
+
+const errors = []
+const index = []
+const files = existsSync(dir) ? readdirSync(dir).filter((f) => /\.json$/.test(f) && f !== 'index.json').sort() : []
+
+/** Every wordId / wordIds value anywhere in the lesson. */
+function collectWordIds(x, out = []) {
+  if (Array.isArray(x)) x.forEach((v) => collectWordIds(v, out))
+  else if (x && typeof x === 'object') {
+    for (const [k, v] of Object.entries(x)) {
+      if (k === 'wordId' && typeof v === 'string') out.push(v)
+      else if (k === 'wordIds' && Array.isArray(v)) out.push(...v.filter((s) => typeof s === 'string'))
+      else collectWordIds(v, out)
+    }
+  }
+  return out
+}
+
+for (const file of files) {
+  const fail = (msg) => errors.push(`${file}: ${msg}`)
+  let data
+  try { data = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) } catch (e) { fail(`not valid JSON (${e.message})`); continue }
+  const result = validateLesson(data)
+  if (!result.ok) { result.errors.forEach(fail); continue }
+  const lesson = result.lesson
+  if (file !== `${lesson.id}.json`) fail(`file name must be ${lesson.id}.json`)
+  for (const id of new Set(collectWordIds(lesson))) if (!wordIds.has(id)) fail(`unknown wordId "${id}"`)
+
+  let audioBytes = 0
+  const tracks = Object.entries(lesson.audio?.tracks ?? {})
+  for (const [name, t] of tracks) {
+    const path = resolve(pub, t.src)
+    if (!t.src.startsWith('lessons/audio/') || !t.src.endsWith('.mp3')) fail(`audio.tracks.${name}.src must be lessons/audio/*.mp3`)
+    else if (!existsSync(path)) fail(`audio.tracks.${name}: file ${t.src} not found`)
+    else {
+      const size = statSync(path).size
+      if (size !== t.bytes) fail(`audio.tracks.${name}: declared ${t.bytes} bytes but ${t.src} is ${size}`)
+      audioBytes += size
+    }
+  }
+
+  // Rough exercise count: authored steps plus generated ones, capped like the generator.
+  const lines = (lesson.dialogues ?? []).reduce((n, d) => n + d.lines.length, 0)
+  const vocab = (lesson.intro ?? []).filter((b) => b.kind === 'vocab').reduce((n, b) => n + b.wordIds.length, 0)
+  const cap = lesson.generate?.maxSteps ?? 36
+  const steps = Math.min(cap, (lesson.steps?.length ?? 0) + vocab + Math.min(lines, 12) + 4)
+  index.push({
+    id: lesson.id, book: lesson.book, lesson: lesson.lesson, title: lesson.title,
+    bytes: statSync(resolve(dir, file)).size, audioBytes, hasAudio: tracks.length > 0, steps,
+  })
+}
+
+if (errors.length) {
+  console.error(`Lesson build failed (${errors.length} error${errors.length === 1 ? '' : 's'}):`)
+  for (const e of errors) console.error('  ' + e)
+  process.exit(1)
+}
+index.sort((a, b) => a.book - b.book || a.lesson - b.lesson)
+mkdirSync(dir, { recursive: true })
+writeFileSync(resolve(dir, 'index.json'), JSON.stringify(index) + '\n')
+console.log(`Lessons: ${index.length} valid (${index.filter((l) => l.hasAudio).length} with audio)`)

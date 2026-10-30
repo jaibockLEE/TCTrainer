@@ -20,6 +20,8 @@ export interface Settings {
   reminderTime: string
   /** Whether the installed app has offered notifications yet. */
   notifyAsked: boolean
+  /** Guided lessons: 5 hearts per run (off: no hearts, no bonus XP). */
+  lessonHearts: boolean
 }
 
 const KEY = 'tctrainer.settings'
@@ -35,6 +37,7 @@ const DEFAULTS: Settings = {
   notifications: false,
   reminderTime: '12:00',
   notifyAsked: false,
+  lessonHearts: true,
 }
 
 function load(): Settings {

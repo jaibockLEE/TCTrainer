@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "4-5",
+  "book": 4,
+  "lesson": 5,
+  "title": { "zh": "夜市", "pinyin": "Yèshì", "en": "The Night Market" },
+  "estMinutes": 8,
+  "intro": [],
+  "dialogues": [{
+    "id": "d1",
+    "speakers": {
+      "A": { "name": { "zh": "小美", "pinyin": "Xiǎoměi", "en": "Xiao Mei" }, "side": "left" },
+      "B": { "name": { "zh": "大偉", "pinyin": "Dàwěi", "en": "Dawei" }, "side": "right" }
+    },
+    "lines": [
+      {
+        "id": "d1-1", "speaker": "A",
+        "hanzi": "你喜歡逛夜市嗎？", "pinyin": "Nǐ xǐhuān guàng yèshì ma?", "english": "Do you like going to night markets?",
+        "segs": [
+          { "h": "你", "p": "nǐ" }, { "h": "喜歡", "p": "xǐhuān" }, { "h": "逛", "p": "guàng" },
+          { "h": "夜市", "p": "yèshì", "wordId": "b4-5-1" }, { "h": "嗎", "p": "ma" }, { "h": "？", "p": "" }
+        ]
+      },
+      {
+        "id": "d1-2", "speaker": "B",
+        "hanzi": "喜歡！", "pinyin": "Xǐhuān!", "english": "I do!",
+        "tts": "喜歡"
+      }
+    ]
+  }],
+  "grammar": []
+}

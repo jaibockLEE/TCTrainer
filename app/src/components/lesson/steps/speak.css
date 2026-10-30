@@ -1,0 +1,21 @@
+/* speak-line step (WP-F3) */
+.sl { gap: 14px; }
+.sl .sl-listen .st-play, .sl .sl-listen .st-play-lg {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+}
+.sl .sl-listen .st-play-lg { min-width: 64px; min-height: 64px; font-size: 1.6rem; }
+.sl .sl-listen .st-busy { border-color: var(--muted); box-shadow: 0 0 0 4px color-mix(in srgb, var(--muted) 30%, transparent); }
+.sl-status { min-height: 1.4em; margin: 0; text-align: center; }
+.sl-record { min-height: 56px; width: 100%; }
+.sl-recording { display: flex; flex-direction: column; gap: 10px; }
+.sl-recording .mic-level { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.sl-recording .mic-level span { display: block; height: 100%; background: var(--accent); transition: width 60ms linear; }
+.sl-review, .sl-self, .sl-recognize { display: flex; flex-direction: column; gap: 10px; }
+.sl-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.sl-row .sl-btn { flex: 1 1 120px; }
+.sl-btn, .sl-submit { min-height: 48px; }
+.sl-submit { width: 100%; }
+.sl-skip { align-self: center; min-height: 44px; padding: 0 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .sl-recording .mic-level span { transition: none; }
+}

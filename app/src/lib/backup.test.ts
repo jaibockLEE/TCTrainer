@@ -28,6 +28,29 @@ describe('parseBackup', () => {
     expect(backup.voice).toEqual({ ref: 14, recordings: 6 })
   })
 
+  it('reads format 3 with lesson records, dropping damaged ones', () => {
+    const lessons = [
+      { lessonId: '4-5', completedAt: '2026-10-06T12:00:00.000Z', runs: 2, bestAccuracy: 0.9, lastAccuracy: 0.8, xpTotal: 300, missed: {} },
+      { lessonId: '4-6', completedAt: 'nonsense' },
+      { completedAt: '2026-10-06T12:00:00.000Z' },
+    ]
+    const { backup, summary } = parseBackup(JSON.parse(JSON.stringify({
+      app: 'tc-trainer', format: 3, cards: [], reviews: [], days: [], lessons, settings: { lessonHearts: false },
+    })))
+    expect(summary.lessons).toBe(1)
+    expect(backup.lessons[0].completedAt).toBeInstanceOf(Date)
+    expect(backup.lessons[0]).toMatchObject({ lessonId: '4-5', runs: 2, xpTotal: 300 })
+    expect(backup.settings).toEqual({ lessonHearts: false })
+  })
+
+  it('reads format 1 and 2 files without lessons', () => {
+    const v2 = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 2, cards: [card], reviews: [], days: [], settings: {} })))
+    expect(v2.backup.lessons).toEqual([])
+    expect(v2.summary.lessons).toBe(0)
+    const v1 = parseBackup(JSON.parse(JSON.stringify({ cards: [card], reviews: [review('2026-10-06')], settings: {} })))
+    expect(v1.backup.lessons).toEqual([])
+  })
+
   it('rejects files that are not TC Trainer backups', () => {
     expect(() => parseBackup({ hello: 'world' })).toThrow(BackupError)
     expect(() => parseBackup(null)).toThrow(BackupError)

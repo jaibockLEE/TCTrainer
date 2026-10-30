@@ -1,0 +1,45 @@
+// Minimal SRS bridge for guided lessons: the first attempt of a vocab-choice step rates the
+// matching existing word card (design 3.2). No new card kinds; rate() is used unchanged.
+import { db, type Skill } from '../../lib/db'
+import { gradeChoice } from '../../lib/grading'
+import { newCard, rate } from '../../lib/srs'
+import type { VocabMode } from '../../lib/lesson/steps'
+import { WORDS_BY_ID } from '../../lib/vocab'
+
+const SKILL: Record<VocabMode, Skill> = {
+  'hanzi-pinyin': 'pinyin',
+  'audio-pinyin': 'pinyin',
+  'hanzi-meaning': 'meaning',
+  'audio-meaning': 'meaning',
+  'meaning-hanzi': 'recall',
+  'audio-hanzi': 'listening',
+}
+
+/**
+ * Rates the word's card for a first attempt. A missing card is created and rated; an existing
+ * card is rated when due, or when the answer was wrong (never early credit for a right answer).
+ * Returns true when rate() ran (it counts the answer in today's record itself).
+ */
+export async function rateVocabAttempt(
+  step: { wordId: string; mode: VocabMode; attempt: number },
+  correct: boolean,
+  ms: number,
+  now = new Date(),
+): Promise<boolean> {
+  if (step.attempt > 0) return false
+  const word = WORDS_BY_ID.get(step.wordId)
+  if (!word) return false
+  const wordId = word.repeatOf ?? word.id
+  const skill = SKILL[step.mode]
+  const grade = gradeChoice(correct, ms)
+  const existing = await db.cards.get(`${wordId}:${skill}`)
+  if (!existing) {
+    await rate(newCard(wordId, skill, now), grade, ms, now)
+    return true
+  }
+  if (+existing.due <= +now || !correct) {
+    await rate(existing, grade, ms, now)
+    return true
+  }
+  return false
+}

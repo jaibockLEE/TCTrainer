@@ -40,12 +40,30 @@ export interface DayRecord {
   rule?: number
   /** Whether today's study was completed (rule 2 on). */
   complete?: boolean
+  /** Guided-lesson XP earned this day (absent: 0). Doesn't affect the day-complete rule. */
+  xp?: number
+}
+
+/** What the student has done in a guided lesson. */
+export interface LessonProgress {
+  /** lessonKey(book, lesson), e.g. "4-5". */
+  lessonId: string
+  completedAt: Date
+  /** Finished runs. */
+  runs: number
+  /** First-try accuracy, 0-1: best and latest run. */
+  bestAccuracy: number
+  lastAccuracy: number
+  xpTotal: number
+  /** Word ids missed in the latest run, with how many times. */
+  missed: Record<string, number>
 }
 
 export const db = new Dexie('tctrainer') as Dexie & {
   cards: EntityTable<StudyCard, 'id'>
   reviews: EntityTable<ReviewEntry, 'id'>
   days: EntityTable<DayRecord, 'date'>
+  lessons: EntityTable<LessonProgress, 'lessonId'>
 }
 
 db.version(1).stores({
@@ -74,6 +92,9 @@ export function daysFromReviews(reviews: Pick<ReviewEntry, 'cardId' | 'reviewedA
 db.version(2).stores({ days: 'date' }).upgrade(async (tx) => {
   await tx.table<DayRecord>('days').bulkPut(daysFromReviews(await tx.table<ReviewEntry>('reviews').toArray()))
 })
+
+// Version 3 adds per-lesson completion records for guided lessons (a new, empty table).
+db.version(3).stores({ lessons: 'lessonId, completedAt' })
 
 export function today(d = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0')
