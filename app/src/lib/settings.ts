@@ -26,6 +26,12 @@ export interface Settings {
   soundEffects: boolean
   /** Show XP, levels and the XP bar (on by default; off hides all XP UI). */
   showXp: boolean
+  /** XP the student chose to aim for each week (null until chosen). Never changed by the app. */
+  weeklyXpGoal: number | null
+  /** Show the weekly goal card (on by default). */
+  showWeekly: boolean
+  /** weekStart (local Monday) of the week the student tapped "Not now" on the goal prompt. */
+  weeklyPromptDismissed: string | null
 }
 
 const KEY = 'tctrainer.settings'
@@ -44,6 +50,9 @@ const DEFAULTS: Settings = {
   lessonHearts: true,
   soundEffects: true,
   showXp: true,
+  weeklyXpGoal: null,
+  showWeekly: true,
+  weeklyPromptDismissed: null,
 }
 
 function load(): Settings {
@@ -65,6 +74,12 @@ export function updateSettings(patch: Partial<Settings>) {
   current = { ...current, ...patch }
   try { localStorage.setItem(KEY, JSON.stringify(current)) } catch { /* ignore */ }
   listeners.forEach((l) => l())
+}
+
+/** Sets (or clears, with null) the weekly XP goal. Only the student calls this; the app never changes it. */
+export function setWeeklyGoal(xp: number | null) {
+  const ok = typeof xp === 'number' && Number.isFinite(xp) && xp > 0
+  updateSettings({ weeklyXpGoal: ok ? Math.round(xp) : null })
 }
 
 export function useSettings(): Settings {

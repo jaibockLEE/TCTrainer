@@ -1,4 +1,5 @@
 export * from './levels'
 export * from './award'
 export * from './ledger'
+export * from './weekly'
 export { backfillDays, estimateReviewXp } from './backfill'
