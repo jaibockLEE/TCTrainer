@@ -3,6 +3,7 @@ import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
 import { Lesson } from './components/Lesson'
 import { NotificationPrompt } from './components/NotificationPrompt'
+import { ProgressView } from './components/ProgressView'
 import { Review } from './components/Review'
 import { SettingsView } from './components/SettingsView'
 import type { StudyCard } from './lib/db'
@@ -24,6 +25,7 @@ type View =
   | { name: 'lesson'; book: number; lesson: number }
   | { name: 'review'; title: string; cards: StudyCard[]; options: SessionOptions; back: View }
   | { name: 'guided'; book: number; lesson: number; back: View }
+  | { name: 'progress' }
   | { name: 'settings' }
 
 /**
@@ -82,15 +84,17 @@ export default function App() {
       </header>
       <main>
         {view.name === 'home' && (
-          <Home key={homeKey} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />
+          <Home key={homeKey} onOpenProgress={() => setView({ name: 'progress' })} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />
         )}
         {view.name === 'lesson' && (
           <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onBack={() => setView({ name: 'home' })} />
         )}
-        {view.name === 'settings' && <SettingsView />}
+        {view.name === 'progress' && <ProgressView onOpenSettings={() => setView({ name: 'settings' })} />}
+        {view.name === 'settings' && <SettingsView onOpenProgress={() => setView({ name: 'progress' })} />}
       </main>
       <nav className="tabs">
-        <button className={view.name !== 'settings' ? 'active' : ''} onClick={() => setView({ name: 'home' })}>Study</button>
+        <button className={view.name !== 'settings' && view.name !== 'progress' ? 'active' : ''} onClick={() => setView({ name: 'home' })}>Study</button>
+        <button className={view.name === 'progress' ? 'active' : ''} aria-current={view.name === 'progress' ? 'page' : undefined} onClick={() => setView({ name: 'progress' })}>Progress</button>
         <button className={view.name === 'settings' ? 'active' : ''} onClick={() => setView({ name: 'settings' })}>Settings</button>
       </nav>
     </div>

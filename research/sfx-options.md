@@ -67,3 +67,7 @@ and filenames, so some will be duds. Candidates with a high centroid (Kenney gla
 4. CC0 needs no credit, but add a short "Sound credits" line in Settings (Kenney / Fupi / Robin Lamb / HaelDB) anyway as good practice;
    it would be mandatory only for CC-BY style licences, none of which are used here.
 5. Tests: SOUNDS stays for the fallback; add a test that a failed fetch falls back to the synth and never throws.
+
+## Decision (2026-10-30)
+
+The owner auditioned every option and picked the new soft synth for all five sounds (correct, wrong, heart-lost, complete, level-up). No downloaded clips are bundled. The CC0 candidates above remain available if that changes.

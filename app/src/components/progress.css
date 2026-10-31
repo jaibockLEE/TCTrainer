@@ -1,0 +1,79 @@
+/* Progress screen and the Home weekly card. Colours come from the theme variables; shapes and text carry meaning too. */
+.progress-view h2 { margin-top: 4px; }
+.pv-panel { margin-bottom: 12px; min-width: 0; }
+.pv-h { font-size: 1rem; margin: 0 0 8px; }
+.pv-total { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+.pv-total strong { color: var(--text); font-size: 1.05rem; }
+
+.pv-bests { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px 16px; margin: 0; }
+.pv-bests dt { color: var(--muted); font-size: 0.8rem; }
+.pv-bests dd { margin: 2px 0 0; display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }
+.pv-bests dd span { color: var(--muted); font-size: 0.85rem; }
+
+.pv-goal-line { margin: 0; overflow-wrap: anywhere; }
+.pv-goal-picker { margin-top: 10px; }
+.pv-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pv-preset {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; min-height: 44px; padding: 8px 10px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; min-width: 0;
+}
+.pv-preset-name { font-weight: 600; }
+.pv-preset-xp { color: var(--muted); font-size: 0.85rem; }
+.pv-preset.on { border: 2px solid var(--learned); padding: 7px 9px; }
+.pv-preset.suggested { border-style: dashed; border-color: var(--learned); }
+.pv-tag { font-size: 0.72rem; color: var(--muted); }
+.pv-custom { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 10px; }
+.pv-custom label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); flex: 1; min-width: 150px; }
+.pv-custom input {
+  font: inherit; padding: 10px; min-height: 44px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); width: 100%; box-sizing: border-box;
+}
+.pv-custom button { min-height: 44px; }
+.pv-goal-actions { display: flex; gap: 16px; margin-top: 6px; }
+.pv-goal-actions:empty { display: none; }
+.pv-link { background: none; border: none; padding: 10px 2px; min-height: 44px; color: var(--learned); text-decoration: underline; font-size: 0.9rem; }
+.note .pv-link { min-height: 0; padding: 0 2px; }
+
+.pv-compare-line { margin: 0 0 4px; overflow-wrap: anywhere; }
+.pv-pace { margin: 0 0 6px; }
+.pv-pace-label { display: inline-block; font-size: 0.8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); }
+.pv-pace-label[data-pace='beating']::before { content: '↑ '; }
+.pv-pace-label[data-pace='on-pace']::before { content: '→ '; }
+
+.pv-figure { margin: 0; }
+.pv-svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.pv-grid { stroke: var(--border); stroke-width: 1; }
+.pv-tick { fill: var(--muted); font-size: 10.5px; }
+.pv-tick.now { fill: var(--text); font-weight: 700; }
+.pv-value { fill: var(--text); font-size: 10.5px; font-weight: 700; }
+.pv-bar { fill: var(--learned); }
+.pv-bar.current { fill: color-mix(in srgb, var(--learned) 35%, var(--surface)); stroke: var(--learned); stroke-width: 2; }
+.pv-goal-rule { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.pv-goal-text { fill: var(--text); font-size: 10.5px; }
+.pv-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.pv-line.mine { stroke: var(--learned); }
+.pv-line.usual { stroke: var(--muted); stroke-dasharray: 6 4; }
+.pv-dot { fill: var(--learned); stroke: var(--surface); stroke-width: 2; }
+
+.pv-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
+.pv-key { display: inline-block; width: 16px; height: 0; border-top: 3px solid var(--learned); vertical-align: middle; margin-right: 2px; }
+.pv-key.usual { border-top: 3px dashed var(--muted); }
+.pv-key.goal { border-top: 2px dashed var(--text); }
+.pv-key.bar, .pv-key.bar-now { height: 10px; border: none; background: var(--learned); border-radius: 2px; width: 12px; }
+.pv-key.bar-now { background: color-mix(in srgb, var(--learned) 35%, var(--surface)); border: 2px solid var(--learned); box-sizing: border-box; }
+
+.pv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pv-recap { margin: 0 0 12px; overflow-wrap: anywhere; }
+
+/* Home weekly card */
+.weekly-card { padding: 10px 16px; margin-bottom: 12px; }
+.weekly-card.met { padding: 8px 16px; }
+.weekly-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.weekly-row strong, .weekly-title { overflow-wrap: anywhere; }
+.weekly-detail { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.weekly-actions { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 2px; }
+.weekly-prompt p { margin: 0; overflow-wrap: anywhere; }
+.weekly-prompt .weekly-detail { margin-top: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-presets button, .pv-svg * { transition: none; animation: none; }
+}

@@ -1,0 +1,197 @@
+// Progress screen and weekly goal: 8-week chart + table, level bar, goal presets, Home weekly card,
+// "Turn off", the Show weekly goal setting, 320px/390px layout and light/dark screenshots.
+import { resolve } from 'node:path'
+import { ARTIFACTS, check, env, exists, newPage, text, wait } from './harness.mjs'
+
+const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `progress-${name}.png`), fullPage: true })
+const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+
+/** Writes day records into the app's own database: `rows` is [{ ago: days before today, xp }]. */
+async function seedDays(page, rows) {
+  await page.evaluate((rows) => new Promise((res, rej) => {
+    const r = indexedDB.open('tctrainer')
+    r.onerror = () => rej(r.error)
+    r.onsuccess = () => {
+      const db = r.result
+      const tx = db.transaction('days', 'readwrite')
+      const store = tx.objectStore('days')
+      store.clear()
+      for (const { ago, xp } of rows) {
+        const d = new Date(); d.setDate(d.getDate() - ago)
+        const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+        store.put({ date, answers: {}, finished: [], xp })
+      }
+      tx.oncomplete = () => { db.close(); res() }
+      tx.onerror = () => rej(tx.error)
+    }
+  }), rows)
+}
+
+/** Today plus a day or two in each of the 7 earlier weeks (so every bar differs). */
+const HISTORY = [
+  { ago: 0, xp: 300 },
+  ...[7, 14, 21, 28, 35, 42, 49].flatMap((ago, i) => [{ ago: ago + 1, xp: 150 + i * 60 }, { ago: ago + 3, xp: 200 + i * 40 }]),
+]
+
+const load = async (page) => {
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await wait(500)
+}
+const reloadWith = async (page, rows, settings) => {
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), settings ?? {})
+  await seedDays(page, rows)
+  await load(page)
+}
+/** Taps a bottom tab by its label (a DOM click: the bar is fixed, so scrolling it into view is meaningless). */
+const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
+const openProgress = async (page) => {
+  await tab(page, 'Progress')
+  await page.waitForSelector('.progress-view', { timeout: 5000 })
+  await page.waitForSelector('[data-chart="weeks"]', { timeout: 5000 }).catch(() => {})
+  await wait(1200)
+}
+const goHome = async (page) => {
+  await tab(page, 'Study')
+  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 5000 })
+  await wait(600)
+}
+const clickIn = (page, sel, t) => page.evaluate((sel, t) => {
+  const b = [...document.querySelectorAll(sel)].find((e) => e.textContent.includes(t))
+  b?.scrollIntoView({ block: 'center' }); b?.click(); return !!b
+}, sel, t)
+
+export async function progress() {
+  console.log('\n== Progress: chart, table, goal presets, Home weekly card ==')
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'PR' })
+  await load(page)
+  await reloadWith(page, HISTORY, {})
+
+  // ---- Home: the one-time prompt, then the tab ------------------------------------------
+  const tabs = await page.$$eval('.tabs button', (b) => b.map((x) => x.textContent))
+  check('bottom tabs are Study | Progress | Settings', JSON.stringify(tabs) === JSON.stringify(['Study', 'Progress', 'Settings']), JSON.stringify(tabs))
+  const prompt = await text(page, '.weekly-prompt')
+  check('Home offers a weekly goal with the three presets and Not now', /Set a weekly goal\?/.test(prompt ?? '') && /Gentle 500/.test(prompt ?? '') && /Steady 900/.test(prompt ?? '') && /Keen 1,400/.test(prompt ?? '') && /Not now/.test(prompt ?? ''), prompt ?? '')
+  check('the prompt has no pressure copy', !/lose|lost|miss|streak|expire|hurry|ends in|last chance/i.test(prompt ?? ''))
+  await snap(page, 'home-prompt-light-390')
+
+  await openProgress(page)
+  check('Progress tab is marked active', await page.$eval('.tabs button.active', (b) => b.textContent === 'Progress').catch(() => false))
+  const lvl = await page.$eval('.progress-view [aria-label="Progress to the next level"]', (e) => ({ max: Number(e.getAttribute('aria-valuemax')), now: Number(e.getAttribute('aria-valuenow')), t: e.getAttribute('aria-valuetext') })).catch(() => null)
+  check('level bar is a progressbar with a text label', !!lvl && lvl.max > 0 && lvl.now >= 0 && /Level \d+ · /.test(lvl.t ?? ''), JSON.stringify(lvl))
+  const view = (await text(page, '.progress-view')) ?? ''
+  check('lifetime XP and personal bests are shown', /Lifetime XP/.test(view) && /Best day/.test(view) && /Best week/.test(view), view.slice(0, 300))
+  const rects = await page.$$eval('[data-chart="weeks"] rect.pv-bar', (r) => r.length)
+  check('8-week chart has 8 bars', rects === 8, String(rects))
+  const rows = await page.$$eval('table[data-table="weeks"] tbody tr', (r) => r.length)
+  check('data table fallback has 8 rows', rows === 8, String(rows))
+  check('exactly one bar is the current week, labelled Now', (await page.$$eval('[data-chart="weeks"] rect.pv-bar.current', (r) => r.length)) === 1 && /Now/.test(await page.$eval('[data-chart="weeks"]', (e) => e.textContent)))
+  const ticks = await page.$$eval('[data-chart="weeks"] text.pv-tick', (t) => t.map((x) => x.textContent))
+  check('chart has axis tick labels starting at 0', ticks.includes('0'), ticks.join(','))
+  check('chart has an accessible name and the table is visually hidden', !!(await page.$eval('[data-chart="weeks"]', (e) => e.getAttribute('aria-label'))) && (await page.$eval('table[data-table="weeks"]', (t) => t.parentElement.getBoundingClientRect().width <= 2)))
+  check('no goal line before a goal exists', !(await exists(page, '[data-chart="weeks"] .pv-goal-rule')))
+  check('with no goal, all three presets show and one is suggested', (await page.$$eval('.pv-preset[data-preset]', (b) => b.length)) === 4 && (await exists(page, '.pv-preset.suggested')))
+  check('past-self chart is drawn with a usual-week line', (await exists(page, '[data-chart="compare"] .pv-line.usual')) && /by this day you usually have/.test(view), view.slice(0, 400))
+  check('pace label is one of the neutral labels', /Warming up|On pace|Beating your usual/.test(view))
+  check('recap of last week is shown', /Last week: [\d,]+ XP/.test(view), view.slice(0, 400))
+  check('no red/negative or pressure wording on Progress', !/lose|lost|missed|behind|streak|expire|hurry|ends in|falling/i.test(view), view)
+  await snap(page, 'screen-light-390')
+
+  // ---- choose a preset: Progress and Home show it ----------------------------------------
+  await page.click('.pv-preset[data-preset="gentle"]')
+  await wait(300)
+  const goalLine = await text(page, '[data-testid="pv-goal-line"]')
+  check('Gentle sets a 500 XP goal', /This week 300 \/ 500 XP/.test(goalLine ?? ''), goalLine ?? '')
+  check('chosen preset is pressed', (await page.$eval('.pv-preset[data-preset="gentle"]', (b) => b.getAttribute('aria-pressed'))) === 'true')
+  check('goal line now drawn on the chart', await exists(page, '[data-chart="weeks"] .pv-goal-rule'))
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings')).weeklyXpGoal)
+  check('goal is saved in settings', stored === 500, String(stored))
+  await snap(page, 'screen-goal-light-390')
+  await goHome(page)
+  const card = await text(page, '.weekly-card')
+  check('Home weekly card shows "This week 300 / 500 XP"', /This week 300 \/ 500 XP/.test(card ?? ''), card ?? '')
+  check('the weekly card sits under the XP bar', await page.evaluate(() => document.querySelector('.xp-card')?.nextElementSibling?.classList.contains('weekly-card') ?? false))
+  check('weekly card has a progressbar', await exists(page, '.weekly-card [role="progressbar"]'))
+  await snap(page, 'home-weekly-light-390')
+  await clickIn(page, '.weekly-card button', 'Progress')
+  await page.waitForSelector('.progress-view', { timeout: 3000 }).catch(() => {})
+  check('the card\'s Progress link opens the Progress screen', await exists(page, '.progress-view'))
+
+  // ---- custom goal, then Turn off -----------------------------------------------------------
+  await page.click('.pv-preset[data-preset="custom"]')
+  await page.$eval('.pv-custom input', (i) => { i.focus() })
+  await page.keyboard.down('Control'); await page.keyboard.press('KeyA'); await page.keyboard.up('Control')
+  await page.keyboard.type('730')
+  await clickIn(page, '.pv-custom button', 'Set goal')
+  await wait(300)
+  const custom = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings')).weeklyXpGoal)
+  check('a custom goal of 730 snaps to a step of 50 (750)', custom === 750, String(custom))
+  await clickIn(page, '.pv-goal-actions button', 'Turn off')
+  await wait(300)
+  const off = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings')).weeklyXpGoal)
+  check('"Turn off" clears the goal', off === null || off === undefined, String(off))
+  await goHome(page)
+  check('Home no longer shows a goal bar', !/\/ \d/.test((await text(page, '.weekly-card')) ?? ''))
+
+  // ---- Not now hides the prompt for this week -------------------------------------------
+  if (await exists(page, '.weekly-prompt')) {
+    await clickIn(page, '.weekly-prompt button', 'Not now')
+    await wait(300)
+  }
+  check('"Not now" hides the prompt', !(await exists(page, '.weekly-card')))
+  const dismissed = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings')).weeklyPromptDismissed)
+  check('"Not now" records the week it was dismissed', /^\d{4}-\d{2}-\d{2}$/.test(dismissed ?? ''), String(dismissed))
+
+  // ---- goal met collapses to one calm line ---------------------------------------------------
+  await reloadWith(page, [{ ago: 0, xp: 600 }, ...HISTORY.slice(1)], { weeklyXpGoal: 500 })
+  const met = await text(page, '.weekly-card')
+  check('goal met: Home shows one calm line "Weekly goal met"', /Weekly goal met/.test(met ?? '') && !(await exists(page, '.weekly-card [role="progressbar"]')), met ?? '')
+  await snap(page, 'home-goal-met-light-390')
+  await openProgress(page)
+  check('Progress also says "Weekly goal met"', /Weekly goal met/.test((await text(page, '[data-testid="pv-goal-line"]')) ?? ''))
+
+  // ---- Show weekly goal setting --------------------------------------------------------------
+  await tab(page, 'Settings')
+  await page.waitForFunction(() => [...document.querySelectorAll('label')].some((l) => /Show weekly goal/.test(l.textContent)), { timeout: 5000 })
+  const wk = () => page.evaluateHandle(() => [...document.querySelectorAll('label')].find((l) => /Show weekly goal/.test(l.textContent)).querySelector('input'))
+  check('"Show weekly goal" is on by default', await (await wk()).evaluate((i) => i.checked))
+  await (await wk()).evaluate((i) => i.click())
+  await goHome(page)
+  check('with "Show weekly goal" off, Home has no weekly card', !(await exists(page, '.weekly-card')))
+  await openProgress(page)
+  check('with it off, Progress has no goal section but keeps the level and chart', !(await exists(page, '#pv-goal')) && (await exists(page, '[data-chart="weeks"]')) && !(await exists(page, '.pv-goal-rule')))
+
+  // ---- Show XP off: short note ---------------------------------------------------------------
+  await reloadWith(page, HISTORY, { showXp: false })
+  await tab(page, 'Progress')
+  await page.waitForSelector('.progress-view', { timeout: 3000 })
+  const hidden = await text(page, '.progress-view')
+  check('with XP hidden, Progress shows a short note and no chart', /hidden/.test(hidden ?? '') && !(await exists(page, 'svg')), hidden ?? '')
+  check('with XP hidden, Home has no weekly card or XP card', await (async () => { await goHome(page); return !(await exists(page, '.weekly-card')) && !(await exists(page, '.xp-card')) })())
+
+  // ---- layout, light and dark, 390 and 320 ------------------------------------------------------
+  await ctx.close()
+  for (const [w, h] of [[390, 844], [320, 640]]) {
+    for (const scheme of ['light', 'dark']) {
+      const c = await env.browser.createBrowserContext()
+      const p = await newPage(c, { tag: `PR${w}${scheme}`, width: w, height: h, scheme })
+      await p.goto(env.base + '/', { waitUntil: 'networkidle0' })
+      await reloadWith(p, HISTORY, { weeklyXpGoal: 900 })
+      check(`no horizontal overflow on Home at ${w}px (${scheme}, goal set)`, await noOverflow(p))
+      if (w === 320) await snap(p, `home-weekly-${scheme}-320`)
+      await openProgress(p)
+      check(`no horizontal overflow on Progress at ${w}px (${scheme})`, await noOverflow(p))
+      const clear = await p.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight)
+        const last = document.querySelector('.progress-view').lastElementChild.getBoundingClientRect()
+        return { bottom: Math.round(last.bottom), tabsTop: Math.round(document.querySelector('nav.tabs').getBoundingClientRect().top) }
+      })
+      check(`Progress end clears the tab bar at ${w}px (${scheme})`, clear.bottom <= clear.tabsTop, JSON.stringify(clear))
+      await p.evaluate(() => window.scrollTo(0, 0))
+      await snap(p, `screen-${scheme}-${w}`)
+      await c.close()
+    }
+  }
+}

@@ -5,7 +5,7 @@ import { xpBarModel } from './xpView'
 import './xp.css'
 
 /** Home: one compact card with the level, its title and progress to the next level. Hidden by the "Show XP and levels" setting. */
-export function XpBar() {
+export function XpBar({ onOpenProgress }: { onOpenProgress?: () => void } = {}) {
   const { showXp } = useSettings()
   const xp = useLifetimeXp()
   if (!showXp) return null
@@ -17,6 +17,7 @@ export function XpBar() {
         <strong className="xp-level">{m.heading}</strong>
         <span className="xp-detail">{m.detail}</span>
       </div>
+      {onOpenProgress && <button type="button" className="xp-more" onClick={onOpenProgress}>Progress</button>}
       <div
         className="xp-track"
         role="progressbar"

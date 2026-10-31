@@ -49,7 +49,7 @@ export async function xp() {
   check('XP bar is a progressbar with min/max/now and a text label', !!bar && bar.min === '0' && Number(bar.max) > 0 && bar.now === '0' && /(Level|Getting started) · /.test(bar.label ?? ''), JSON.stringify(bar))
   const filled = await page.$eval('.xp-card .goal-step-bar span', (e) => e.getBoundingClientRect().width).catch(() => 0)
   check('new account: the bar starts visibly filled (but aria-valuenow is 0)', filled > 4, `width=${filled}`)
-  check('the XP card sits directly under the daily goal', await page.evaluate(() => document.querySelector('.daily-goal')?.nextElementSibling?.classList.contains('xp-card') ?? false))
+  check('the XP card sits under the daily goal (after the Guided panel when present)', await page.evaluate(() => { const n = document.querySelector('.daily-goal')?.nextElementSibling; return !!n && (n.classList.contains('xp-card') || (n.classList.contains('guided-panel') && n.nextElementSibling?.classList.contains('xp-card'))) }))
   const pressure = /lose|lost|streak|expire|hurry|ends in|countdown/i.test(fresh ?? '')
   check('XP card has no pressure copy', !pressure, fresh ?? '')
   await snap(page, 'home-fresh-light-390')

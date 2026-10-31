@@ -9,8 +9,9 @@ import { updateSettings, useSettings, type Reading as ReadingMode } from '../lib
 import { NotificationSettings } from './NotificationSettings'
 import { OfflineBooksSettings } from './OfflineBooks'
 import { Reading } from './Reading'
+import './progress.css'
 
-export function SettingsView() {
+export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void } = {}) {
   const s = useSettings()
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(chineseVoices())
   const [calibration, setCalibration] = useState(() => loadVoiceProfile()?.recordings ?? 0)
@@ -98,6 +99,13 @@ export function SettingsView() {
           <input type="checkbox" checked={s.showXp} onChange={(e) => updateSettings({ showXp: e.target.checked })} />
           Show XP and levels
         </label>
+        <label className="radio">
+          <input type="checkbox" checked={s.showWeekly} disabled={!s.showXp} onChange={(e) => updateSettings({ showWeekly: e.target.checked })} />
+          Show weekly goal
+        </label>
+        {onOpenProgress && s.showXp && s.showWeekly && (
+          <p className="note small"><button type="button" className="pv-link" onClick={onOpenProgress}>Change your weekly goal on the Progress screen</button></p>
+        )}
         <label className="row">
           Daily goal
           <select value={s.dailyGoal ?? DEFAULT_GOAL} onChange={(e) => updateSettings({ dailyGoal: Number(e.target.value) })}>

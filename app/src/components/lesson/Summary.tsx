@@ -4,11 +4,13 @@ import { useEffect, useRef } from 'react'
 import { playWord } from '../../lib/audio'
 import { playSfx } from '../../lib/sfx'
 import { useSettings } from '../../lib/settings'
+import { useWeekly } from '../../lib/xp'
 import type { Completion, DailyProgress } from '../../lib/goal'
 import type { RunSummary } from '../../lib/lesson/runner'
 import type { Word } from '../../lib/vocab'
 import { Celebration } from '../Celebration'
 import { GoalRecap } from '../DailyGoal'
+import { goalLine } from '../progressModel'
 import { Reading } from '../Reading'
 import { CountUp, RunXp } from '../RunXp'
 
@@ -31,7 +33,9 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
   onCloseCelebration: () => void
   onDone: () => void
 }) {
-  const { showXp } = useSettings()
+  const { showXp, showWeekly } = useSettings()
+  const weekly = useWeekly()
+  const weekXp = weekly?.totals.find((w) => w.isCurrent)?.xp ?? 0
   const done = useRef<HTMLButtonElement>(null)
   useEffect(() => { if (!completion) done.current?.focus() }, [completion])
   const sounded = useRef(false)
@@ -73,6 +77,9 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
         {known && <RunXp startXp={startXp} endXp={endXp} />}
         {summary.heartsOff && <p className="note">No bonus XP: you continued without hearts.</p>}
       </div>}
+      {showXp && showWeekly && weekly && weekly.goal !== null && !weekly.met && (
+        <p className="note gl-weekly">{goalLine(weekXp, weekly.goal)}</p>
+      )}
       {(summary.heartsEnabled || summary.skipped > 0) && (
         <div className="panel">
           {summary.heartsEnabled && <p className="note">{summary.heartsLeft} heart{summary.heartsLeft === 1 ? '' : 's'} left.</p>}
