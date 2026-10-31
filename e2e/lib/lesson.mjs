@@ -235,7 +235,9 @@ export async function guidedRun() {
   const runsAfter = dump.lessons.find((l) => l.lessonId === T.id)
   check('early exit does NOT mark complete (runs/completedAt unchanged)', runsAfter.runs === runsBefore.runs && +new Date(runsAfter.completedAt) === +new Date(runsBefore.completedAt), `runs ${runsBefore.runs}->${runsAfter.runs}`)
   check('early exit keeps the answers recorded', dump.days.at(-1).answers.lesson > answersBefore, `${answersBefore} -> ${dump.days.at(-1).answers.lesson}`)
-  await leaveSummary(page); await page.waitForSelector('.lesson-head')
+  check('early exit says the progress is saved', /resume any time/.test(partial), partial.slice(0, 220))
+  await leaveSummary(page); await page.waitForSelector('.lesson-head'); await wait(300)
+  check('lesson page now offers Resume with the step, and Start over', /^Resume · step [0-9]+ of [0-9]+$/.test(await text(page, '.guided-card .primary')) && (await text(page, '.guided-card .secondary')) === 'Start over', await text(page, '.guided-card'))
   await page.close()
 
   // ---- R5: "Say the answer" turned off -> silent -----------------------------------------
@@ -245,7 +247,7 @@ export async function guidedRun() {
     try { localStorage.setItem('tctrainer.settings', JSON.stringify({ ...JSON.parse(localStorage.getItem('tctrainer.settings') || '{}'), speakCorrect: false })) } catch { /* ignore */ }
   })
   await openLessonPage(page, T.book, T.lesson)
-  await page.click('.guided-card .primary')
+  await page.click('.guided-card .secondary') // R4 left a run in progress: start over so this one begins at the first card
   await page.waitForSelector('.guided'); await wait(500)
   const logE = await playRun(page, { prefix: 'light-r5', overflow: false, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
   sayChecks(logE.said, false)

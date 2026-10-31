@@ -293,9 +293,14 @@ describe('buildPlan: dialogue and grammar generators', () => {
     const t = new Set<string>(types(plan))
     for (const k of ['listen-pick', 'cloze', 'word-order', 'translate-choice', 'comprehension', 'speak-line', 'dialogue']) expect(t.has(k)).toBe(true)
     expect(plan.filter((s) => s.type === 'word-order' && 'audio' in s.prompt)).toHaveLength(1)
-    expect(plan.filter((s) => s.type === 'cloze')).toHaveLength(3)
-    expect(plan.filter((s) => s.type === 'listen-pick')).toHaveLength(2)
-    expect(plan.filter((s) => s.type === 'translate-choice')).toHaveLength(2)
+    // Counts vary per run (base, or base + 1).
+    const n = (type: string) => plan.filter((s) => s.type === type).length
+    expect(n('cloze')).toBeGreaterThanOrEqual(3)
+    expect(n('cloze')).toBeLessThanOrEqual(4)
+    expect(n('listen-pick')).toBeGreaterThanOrEqual(2)
+    expect(n('listen-pick')).toBeLessThanOrEqual(3)
+    expect(n('translate-choice')).toBeGreaterThanOrEqual(2)
+    expect(n('translate-choice')).toBeLessThanOrEqual(3)
   })
 
   it('cloze blanks a vocabulary chunk, once in the options, never punctuation', () => {

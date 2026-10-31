@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import type { LessonProgress } from '../lib/db'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { nextGuided, sortIndex } from '../lib/lesson/next'
+import { discardRun, resumeLabel, setResumeIntent, useSavedRuns } from '../lib/lesson/resume'
 import { lessonKey } from '../lib/vocab'
 import './home-guided.css'
 
@@ -15,7 +16,8 @@ interface Props {
 
 /** Home: continue the next guided lesson, or pick any in a book-by-book list. Nothing shows without an index. */
 export function GuidedPanel({ index, progress, active, onGuided }: Props) {
-  const next = useMemo(() => nextGuided(index, progress, active), [index, progress, active])
+  const runs = useSavedRuns()
+  const next = useMemo(() => nextGuided(index, progress, active, runs), [index, progress, active, runs])
   const books = useMemo(() => {
     const m = new Map<number, LessonIndexEntry[]>()
     for (const e of sortIndex(index)) m.set(e.book, [...(m.get(e.book) ?? []), e])
@@ -36,10 +38,29 @@ export function GuidedPanel({ index, progress, active, onGuided }: Props) {
           Lesson {next.position} of {next.inBook} in Book {entry.book}, {next.completed} completed overall
         </span>
       </div>
-      <button className="primary guided-continue" onClick={() => onGuided(entry.book, entry.lesson)}>
-        {next.allDone ? 'Practice again' : next.completed > 0 ? 'Continue' : 'Start'}
+      <button
+        className="primary guided-continue"
+        onClick={() => {
+          if (next.resume) setResumeIntent(entry.id, 'resume')
+          onGuided(entry.book, entry.lesson)
+        }}
+      >
+        {next.resume ? resumeLabel(next.resume) : next.allDone ? 'Practice again' : next.completed > 0 ? 'Continue' : 'Start'}
         <span className="guided-sr"> guided lesson: Book {entry.book} lesson {entry.lesson}, {entry.title.en}</span>
       </button>
+      {next.resume && (
+        <button
+          type="button"
+          className="secondary guided-restart"
+          onClick={async () => {
+            await discardRun(entry.id)
+            setResumeIntent(entry.id, 'fresh')
+            onGuided(entry.book, entry.lesson)
+          }}
+        >
+          Start over<span className="guided-sr"> guided lesson: Book {entry.book} lesson {entry.lesson}</span>
+        </button>
+      )}
       {offline && <p className="note">Needs a connection unless the book is saved offline.</p>}
       <details className="guided-picker">
         <summary>Choose a guided lesson</summary>

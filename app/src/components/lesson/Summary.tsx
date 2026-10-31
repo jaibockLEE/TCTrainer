@@ -55,7 +55,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
     <section className="gl-summary" aria-labelledby="gl-sum-title">
       {completion && <Celebration completion={completion} onClose={onCloseCelebration} />}
       <h2 id="gl-sum-title">{partial ? 'Lesson ended early' : 'Lesson complete!'}</h2>
-      <p className="note">{title}{partial ? ' · This lesson was not marked complete, but your answers are saved.' : ''}</p>
+      <p className="note">{title}{partial ? ' · This lesson is not marked complete yet. Your progress is saved — resume any time.' : ''}</p>
 
       <ul className={`gl-stats${showXp ? '' : ' two'}`}>
         <li><strong>{summary.graded ? `${pct}%` : '-'}</strong><span>first try</span></li>

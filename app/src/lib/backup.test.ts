@@ -70,8 +70,7 @@ describe('guided-lesson time in backups', () => {
 
 describe('format 4 (XP)', () => {
   const dueReview = (day: string) => ({ ...review(day), stateBefore: 2, rating: 3 })
-  it('round-trips the optional day and lesson XP fields and exports format 4', () => {
-    expect(BACKUP_FORMAT).toBe(4)
+  it('round-trips the optional day and lesson XP fields', () => {
     const days = [{ date: '2026-10-06', answers: {}, finished: [], xp: 40, xpBy: { lesson: 30, review: 10 }, xpBackfill: true }]
     const lessons = [{ lessonId: '1-1', completedAt: '2026-10-06T10:00:00.000Z', runs: 2, bestAccuracy: 1, lastAccuracy: 1, xpTotal: 30, runsToday: { date: '2026-10-06', n: 2 }, missed: {} }]
     const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 4, cards: [], reviews: [dueReview('2026-10-06')], days, lessons, settings: {} })))
@@ -88,5 +87,29 @@ describe('format 4 (XP)', () => {
   it('estimates for rebuilt days of format 1 files', () => {
     const { backup } = parseBackup(JSON.parse(JSON.stringify({ cards: [], reviews: [dueReview('2026-10-05')], settings: {} })))
     expect(backup.days[0]).toMatchObject({ xp: 3, xpBackfill: true })
+  })
+})
+
+describe('format 5 (mastery)', () => {
+  const recallCard = { ...card, id: 'b1-1-1:recall', skill: 'recall', state: 2 }
+  const row = { key: 'w:b1-1-1', kind: 'word', level: 4, lastGainDay: '2026-10-06', passDays: ['2026-10-05', '2026-10-06'], updatedAt: 1 }
+  it('exports format 5 and round-trips mastery rows unchanged', () => {
+    expect(BACKUP_FORMAT).toBe(5)
+    const char = { key: 'c:x', kind: 'char', level: 2, lastGainDay: '2026-10-06', passDays: ['2026-10-06'], lastWritten: 5, updatedAt: 1 }
+    const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 5, cards: [recallCard], reviews: [], days: [], lessons: [], mastery: [row, char], settings: {} })))
+    expect(backup.mastery).toEqual([row, char])
+  })
+  it('drops damaged mastery rows', () => {
+    const bad = [null, { key: 'x:1', kind: 'word', level: 1, lastGainDay: 'd' }, { ...row, key: 'w:a', level: 9 }, { ...row, key: 'c:y', kind: 'word', level: 1 },
+      { ...row, key: 'w:b', level: 1.5 }, { ...row, key: 'w:c', lastGainDay: 3 }, { ...row, key: 'c:z', kind: 'char', level: 4 }]
+    const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 5, cards: [], reviews: [], mastery: [row, ...bad], settings: {} })))
+    expect(backup.mastery).toEqual([row])
+  })
+  it('rebuilds mastery from the cards when the file has none (older formats)', () => {
+    const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 4, cards: [recallCard], reviews: [], days: [], settings: {} })))
+    expect(backup.mastery).toHaveLength(1)
+    expect(backup.mastery[0]).toMatchObject({ key: 'w:b1-1-1', kind: 'word', level: 3 })
+    const v1 = parseBackup(JSON.parse(JSON.stringify({ cards: [], reviews: [], settings: {} })))
+    expect(v1.backup.mastery).toEqual([])
   })
 })

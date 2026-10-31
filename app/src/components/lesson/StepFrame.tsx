@@ -28,7 +28,7 @@ function Hearts({ hearts, max }: { hearts: number; max: number }) {
   )
 }
 
-export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, announce, onExit, children, footer }: {
+export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, announce, onExit, stepKey, children, footer }: {
   progress: number
   hearts: number
   maxHearts: number
@@ -38,10 +38,13 @@ export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, a
   /** Polite announcement (e.g. heart lost). */
   announce: string
   onExit: () => void
+  /** Changes whenever the screen moves to another step or card: the page scrolls to the top and the heading is focused. */
+  stepKey?: string
   children: ReactNode
   footer?: ReactNode
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const body = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const pct = Math.round(Math.min(1, Math.max(0, progress)) * 100)
 
@@ -51,6 +54,20 @@ export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, a
     if (open && !d.open) d.showModal?.()
     if (!open && d.open) d.close()
   }, [open])
+
+  // A new step or teach card (the next batch of words included) starts at the top: scroll instantly (never animated,
+  // so reduced motion is respected) and move focus to the heading without scrolling, unless the step already focused something.
+  useEffect(() => {
+    if (stepKey === undefined) return
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) } catch { window.scrollTo(0, 0) }
+    const b = body.current
+    const active = document.activeElement
+    if (!b || (active && active !== document.body && b.contains(active))) return
+    const h = b.querySelector<HTMLElement>('h1, h2, h3, [role="heading"]')
+    if (!h) return
+    if (!h.hasAttribute('tabindex')) h.tabIndex = -1
+    h.focus({ preventScroll: true })
+  }, [stepKey])
 
   // Escape opens the confirm (when it is already open the dialog handles it).
   useEffect(() => {
@@ -71,12 +88,12 @@ export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, a
         {showHearts && <Hearts hearts={hearts} max={maxHearts} />}
       </header>
       <div className="gl-sr" role="status" aria-live="polite">{announce}</div>
-      <div className="gl-body">{children}</div>
+      <div className="gl-body" ref={body}>{children}</div>
       {footer}
       <dialog ref={dialog} className="gl-dialog" onClose={() => setOpen(false)} aria-labelledby="gl-leave-title">
         <h2 id="gl-leave-title">Leave this lesson?</h2>
         <p>{answered
-          ? "Your answers so far are saved, but this lesson won't be marked complete."
+          ? "Your progress is saved — resume any time. This lesson won't be marked complete until you finish it."
           : 'You have not answered anything yet.'}</p>
         <div className="gl-dialog-actions">
           <button type="button" className="secondary" autoFocus onClick={() => setOpen(false)}>Keep going</button>

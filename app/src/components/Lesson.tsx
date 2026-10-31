@@ -6,6 +6,7 @@ import type { SessionOptions } from '../App'
 import { EXERCISES, type Exercise } from '../lib/exercises'
 import { useLessonProgress } from '../lib/lesson/complete'
 import type { LessonIndexEntry } from '../lib/lesson/load'
+import { discardRun, resumeLabel, setResumeIntent, usable, useSavedRuns } from '../lib/lesson/resume'
 import { lessonPractice } from '../lib/srs'
 import { findLesson, lessonKey } from '../lib/vocab'
 import { Reading } from './Reading'
@@ -24,6 +25,9 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
   /** This lesson's guided version, when the index lists one. */
   const [guided, setGuided] = useState<LessonIndexEntry | null>(null)
   const progress = useLessonProgress().get(lessonKey(book, lesson))
+  const saved = useSavedRuns().get(lessonKey(book, lesson))
+  /** A run in progress that can still be resumed (recent, and the lesson file has not changed). */
+  const resume = usable(saved, guided?.bytes) ? saved : undefined
 
   useEffect(() => {
     let live = true
@@ -72,7 +76,21 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
             {progress && <span>{progress.runs} run{progress.runs === 1 ? '' : 's'}</span>}
           </div>
           {!navigator.onLine && <p className="note">Needs a connection (save Book {book} offline to use it anywhere).</p>}
-          <button className="primary" onClick={() => onGuided(book, lesson)}>{progress ? 'Practice again' : 'Start guided lesson'}</button>
+          {resume ? (
+            <div className="done-actions">
+              <button className="primary" onClick={() => { setResumeIntent(lessonKey(book, lesson), 'resume'); onGuided(book, lesson) }}>{resumeLabel(resume)}</button>
+              <button
+                className="secondary"
+                onClick={async () => {
+                  await discardRun(lessonKey(book, lesson))
+                  setResumeIntent(lessonKey(book, lesson), 'fresh')
+                  onGuided(book, lesson)
+                }}
+              >Start over</button>
+            </div>
+          ) : (
+            <button className="primary" onClick={() => onGuided(book, lesson)}>{progress ? 'Practice again' : 'Start guided lesson'}</button>
+          )}
         </div>
       )}
       <div className="panel lesson-practice">

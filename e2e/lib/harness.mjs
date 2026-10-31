@@ -241,7 +241,7 @@ export async function playRun(page, opts) {
         log.vocabGate.push({ cards: cards.length, lockedBefore, lockedAfter, hasLead })
         if (opts.netWords) log.vocabAudio = opts.netWords.slice(before).map((r) => r.status)
       }
-      if (kind === 'grammar') { { const b = await page.$('.gl-example .play'); await b?.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b?.click() } await wait(300) }
+      if (kind === 'grammar') { { const b = await page.$('.gl-example .play, .gl-turn .play'); await b?.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b?.click() } await wait(300) }
       if (kind === 'dialogue') {
         if (opts.dialogue && !dialogueDone) { await opts.dialogue(page); dialogueDone = true }
         // Continue unlocks after one full play or 10 s.

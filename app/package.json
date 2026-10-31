@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-lessons.mjs && node scripts/book-packs.mjs && tsc -b && vite build",
+    "build": "node scripts/build-lessons.mjs && node scripts/book-packs.mjs && node scripts/stroke-chars.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "oxlint",
@@ -14,6 +14,7 @@
     "audio:edge": "python scripts/generate_audio_edge.py",
     "lessons": "node scripts/build-lessons.mjs",
     "packs": "node scripts/book-packs.mjs",
+    "strokechars": "node scripts/stroke-chars.mjs",
     "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {

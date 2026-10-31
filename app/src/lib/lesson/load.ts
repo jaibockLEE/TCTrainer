@@ -50,6 +50,12 @@ export function loadLessonIndex(): Promise<LessonIndexEntry[]> {
 }
 
 const loaded = new Map<string, LessonFile>()
+const sizes = new Map<string, number>()
+
+/** Byte length of a lesson file as the index lists it (LF line ends), or undefined before the lesson was loaded. */
+export function lessonBytes(id: string): number | undefined {
+  return sizes.get(id)
+}
 
 /**
  * Loads and validates one lesson. Resolves null when the lesson does not exist.
@@ -68,9 +74,15 @@ export async function loadLesson(id: string): Promise<LessonFile | null> {
   if (response.status === 404 || (response.ok && (response.headers.get('content-type') ?? '').includes('text/html'))) return null
   if (!response.ok) throw new LessonLoadError('offline', `Couldn't load the lesson (${response.status}).`)
   let json: unknown
-  try { json = await response.json() } catch { throw new LessonLoadError('invalid', 'The lesson file is not valid JSON.') }
+  let bytes = 0
+  try {
+    const text = await response.text()
+    bytes = new TextEncoder().encode(text.split(/\r?\n/).join('\n')).length
+    json = JSON.parse(text)
+  } catch { throw new LessonLoadError('invalid', 'The lesson file is not valid JSON.') }
   const result = validateLesson(json)
   if (!result.ok) throw new LessonLoadError('invalid', `The lesson file is invalid: ${result.errors[0]}`, result.errors)
   loaded.set(id, result.lesson)
+  sizes.set(id, bytes)
   return result.lesson
 }

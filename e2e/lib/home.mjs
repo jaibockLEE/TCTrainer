@@ -13,6 +13,8 @@ export async function homeGuided() {
   check('panel names the lesson and has a progress hint', /Book \d+ · Lesson \d+/.test(label ?? '') && /of \d+ in Book \d+, \d+ completed overall/.test(label ?? ''), label ?? '')
   check('panel has a Continue/Start button', await exists(page, '.guided-continue'))
   check('lesson list rows have a Guided button', await exists(page, '.lesson-guided'))
+  const practice = await page.evaluate(() => [...document.querySelectorAll('.today button.secondary')].map((b) => b.textContent ?? ''))
+  check('Study panel offers Review due words with a count (or Nothing due)', practice.some((t) => /^(Review due words \(\d+\)|Nothing due)$/.test(t.trim())), practice.join(' | '))
   check('no horizontal overflow at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
 
   // On a phone the button can sit under the fixed tab bar until scrolled; a student scrolls it clear first.

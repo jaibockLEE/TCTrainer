@@ -7,6 +7,7 @@ import type { VocabMode } from '../../lib/lesson/steps'
 import { XP_NEW_WORD } from '../../lib/xp/award'
 import { recordXp } from '../../lib/xp/ledger'
 import { WORDS_BY_ID } from '../../lib/vocab'
+import { recordEvidence, type EvidenceTier } from '../../lib/mastery'
 
 const SKILL: Record<VocabMode, Skill> = {
   'hanzi-pinyin': 'pinyin',
@@ -15,6 +16,12 @@ const SKILL: Record<VocabMode, Skill> = {
   'audio-meaning': 'meaning',
   'meaning-hanzi': 'recall',
   'audio-hanzi': 'listening',
+}
+
+/** Mastery evidence per mode: recognising from hanzi/audio, recalling the hanzi. */
+const TIER: Record<VocabMode, EvidenceTier> = {
+  'hanzi-pinyin': 'recognition', 'audio-pinyin': 'recognition', 'hanzi-meaning': 'recognition', 'audio-meaning': 'recognition',
+  'meaning-hanzi': 'recall', 'audio-hanzi': 'recall',
 }
 
 /**
@@ -33,6 +40,8 @@ export async function rateVocabAttempt(
   if (!word) return false
   const wordId = word.repeatOf ?? word.id
   const skill = SKILL[step.mode]
+  // Mastery counts every first attempt, due or not (best effort; recordEvidence never throws).
+  await recordEvidence(wordId, TIER[step.mode], correct, now)
   const grade = gradeChoice(correct, ms)
   const existing = await db.cards.get(`${wordId}:${skill}`)
   if (!existing) {

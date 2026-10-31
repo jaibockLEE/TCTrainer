@@ -6,6 +6,7 @@ import { recordAnswer } from './progress'
 import { creditInTransaction, reviewXpFor } from './xp/ledger'
 import { notifyXpChanged } from './xp/events'
 import { STUDY_WORDS, WORDS } from './vocab'
+import { recordEvidence, type EvidenceTier } from './mastery'
 
 /**
  * One short learning step: a new word answered correctly is learned straight
@@ -133,6 +134,24 @@ export async function dueCards(skills: Skill[], now = new Date()): Promise<Study
   return [...reviews, ...fresh]
 }
 
+/** One mixed review session's size. */
+export const DUE_SESSION_SIZE = 30
+
+const EVERY_SKILL: Skill[] = ['recognition', 'recall', 'listening', 'pinyin', 'meaning', 'speaking', 'writing']
+
+/** The cards a mixed review takes: reviews only (never New), most overdue first, at most `limit`. */
+export function pickDueReviews(cards: StudyCard[], limit = DUE_SESSION_SIZE): StudyCard[] {
+  return cards.filter((c) => c.state !== State.New).sort((a, b) => +a.due - +b.due).slice(0, limit)
+}
+
+/**
+ * Every review due now across all skills in the ticked lessons (the same set the exercise rows
+ * and the daily goal count), most overdue first. `limit` caps one session; pass Infinity to count.
+ */
+export async function dueAll(now = new Date(), limit = DUE_SESSION_SIZE): Promise<StudyCard[]> {
+  return pickDueReviews(await dueCards(EVERY_SKILL, now), limit)
+}
+
 /** Words from the active lessons that can start this exercise today. */
 async function newWordsFor(skill: Skill, now: Date): Promise<string[]> {
   const { newPerDay } = getSettings()
@@ -243,6 +262,12 @@ export async function weakCards(limit = 20, now = new Date()): Promise<StudyCard
     .slice(0, limit)
 }
 
+/** Which mastery evidence a correct answer on a card skill is. Writing advances through the write step instead. */
+const SKILL_TIER: Partial<Record<Skill, EvidenceTier>> = {
+  recognition: 'recognition', pinyin: 'recognition', meaning: 'recognition',
+  recall: 'recall', listening: 'recall', speaking: 'recall',
+}
+
 /**
  * Rates a card. Review XP (xp/award.ts) is credited in the same transaction unless `award` is
  * false (guided lessons pay their own XP for the answer). XP problems never fail the answer.
@@ -261,6 +286,10 @@ export async function rate(card: StudyCard, grade: Grade, durationMs: number, no
     if (xp > 0) credited = await creditInTransaction('review', xp, now)
   })
   if (credited !== 0) notifyXpChanged()
+  const tier = SKILL_TIER[card.skill]
+  if (tier && grade !== Rating.Again) {
+    try { await recordEvidence(card.wordId, tier, true, now, { fsrsIntervalDays: updated.scheduled_days }) } catch { /* best effort */ }
+  }
   return updated
 }
 

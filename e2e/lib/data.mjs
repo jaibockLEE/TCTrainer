@@ -40,7 +40,7 @@ export async function dexie() {
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' })
   await wait(800)
   let d = await dbDump(page)
-  check('v2 DB opens in new build: upgraded to the current schema (IDB version 40)', d.version === 40, `version=${d.version}`)
+  check('v2 DB opens in new build: upgraded to the current schema (IDB version 60, Dexie v6)', d.version === 60, `version=${d.version}`)
   check('v2->v3: lessons table exists', d.stores.includes('lessons'), d.stores.join(','))
   check('v2->v3: old data intact (card, 3 reviews, old day)', d.cards.some((c) => c.id === 'b1-1-1:pinyin') && d.reviews.length === 3 && d.days.some((x) => x.date === '2026-10-20' && x.answers.pinyin === 12), `cards=${d.cards.length} reviews=${d.reviews.length} days=${d.days.length}`)
   check('Home renders after upgrade', await exists(page, '.daily-goal'))
@@ -77,7 +77,7 @@ export async function dexie() {
   await clickText(page, 'Download a backup'); await wait(800)
   const exported = await page.evaluate(() => window.__blob?.text())
   const b3 = JSON.parse(exported)
-  check('export is the current backup format (4) with lessons + day xp', b3.format === 4 && b3.lessons?.length === 1 && b3.days.some((x) => x.xp === 123), `format=${b3.format} lessons=${b3.lessons?.length}`)
+  check('export is the current backup format (5) with lessons + day xp', b3.format === 5 && b3.lessons?.length === 1 && b3.days.some((x) => x.xp === 123), `format=${b3.format} lessons=${b3.lessons?.length}`)
   const f3 = join(tmp, 'backup3.json'); writeFileSync(f3, exported)
   const b2 = { ...b3, format: 2 }; delete b2.lessons
   const f2 = join(tmp, 'backup2.json'); writeFileSync(f2, JSON.stringify(b2))

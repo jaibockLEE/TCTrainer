@@ -1,12 +1,14 @@
 // Backup files: download everything this device knows about the student,
 // and restore it (replacing the device's progress) on this or another device.
-import { db, daysFromReviews, type DayRecord, type LessonProgress, type ReviewEntry, type StudyCard } from './db'
+import { db, daysFromReviews, today, type DayRecord, type LessonProgress, type MasteryRecord, type ReviewEntry, type StudyCard } from './db'
+import { backfillMastery } from './masteryBackfill'
+import { notifyMasteryChanged } from './mastery'
 import { backfillDays } from './xp/backfill'
 import { getSettings, updateSettings, type Settings } from './settings'
 
 const VOICE_KEY = 'tctrainer.voice'
-/** 4: days may carry xpBy/xpBackfill and lessons runsToday (all optional). Marker only; 1-3 still load. */
-export const BACKUP_FORMAT = 4
+/** 5 adds `mastery` rows (older files get them rebuilt from the cards). 4: days may carry xpBy/xpBackfill and lessons runsToday. 1-4 still load. */
+export const BACKUP_FORMAT = 5
 
 export interface Backup {
   app: 'tc-trainer'
@@ -17,6 +19,8 @@ export interface Backup {
   days: DayRecord[]
   /** Guided-lesson records (absent in format 1 and 2 files). */
   lessons: LessonProgress[]
+  /** Mastery rows (absent in format 1-4 files; parseBackup rebuilds them from the cards). */
+  mastery: MasteryRecord[]
   settings: Partial<Settings>
   voice?: unknown
 }
@@ -42,6 +46,7 @@ export async function createBackup(now = new Date()): Promise<Backup> {
     reviews: await db.reviews.toArray(),
     days: await db.days.toArray(),
     lessons: await db.lessons.toArray(),
+    mastery: await db.mastery.toArray(),
     settings: getSettings(),
     voice,
   }
@@ -55,6 +60,17 @@ const toDate = (v: unknown): Date | null => {
   if (v === null || v === undefined) return null
   const d = new Date(v as string)
   return Number.isNaN(+d) ? null : d
+}
+
+/** A mastery row from a file, or nothing when it is damaged. */
+function cleanMastery(m: unknown): MasteryRecord[] {
+  const r = m as Partial<MasteryRecord> | null
+  if (!r || typeof r.key !== 'string' || !/^[wc]:./.test(r.key)) return []
+  const kind = r.key[0] === 'w' ? 'word' : 'char'
+  if (r.kind !== kind || typeof r.level !== 'number' || !Number.isInteger(r.level) || r.level < 0 || r.level > (kind === 'word' ? 5 : 3)) return []
+  if (typeof r.lastGainDay !== 'string') return []
+  const passDays = (Array.isArray(r.passDays) ? r.passDays : []).filter((d): d is string => typeof d === 'string').slice(-10)
+  return [{ ...r, key: r.key, kind, level: r.level, lastGainDay: r.lastGainDay, passDays, updatedAt: typeof r.updatedAt === 'number' ? r.updatedAt : 0 }]
 }
 
 export class BackupError extends Error {}
@@ -99,10 +115,12 @@ export function parseBackup(raw: unknown): { backup: Backup; summary: BackupSumm
     return [{ ...l, completedAt, missed: l.missed ?? {} } as LessonProgress]
   })
 
+  const mastery = Array.isArray(data.mastery) ? data.mastery.flatMap(cleanMastery) : backfillMastery(cards, today())
+
   return {
     backup: {
       app: 'tc-trainer', format: data.format ?? 1, exportedAt: data.exportedAt ?? '',
-      cards, reviews, days, lessons, settings: data.settings ?? {}, voice: data.voice,
+      cards, reviews, days, lessons, mastery, settings: data.settings ?? {}, voice: data.voice,
     },
     summary: { exportedAt: toDate(data.exportedAt), cards: cards.length, answers: reviews.length, days: days.length, lessons: lessons.length, rebuiltDays },
   }
@@ -116,13 +134,15 @@ export async function readBackupFile(file: File) {
 
 /** Replaces all progress on this device with the backup's. */
 export async function restoreBackup(backup: Backup) {
-  await db.transaction('rw', db.cards, db.reviews, db.days, db.lessons, async () => {
-    await Promise.all([db.cards.clear(), db.reviews.clear(), db.days.clear(), db.lessons.clear()])
+  await db.transaction('rw', db.cards, db.reviews, db.days, db.lessons, db.mastery, async () => {
+    await Promise.all([db.cards.clear(), db.reviews.clear(), db.days.clear(), db.lessons.clear(), db.mastery.clear()])
     await db.cards.bulkPut(backup.cards)
     await db.reviews.bulkPut(backup.reviews)
     await db.days.bulkPut(backup.days)
     await db.lessons.bulkPut(backup.lessons)
+    await db.mastery.bulkPut(backup.mastery)
   })
+  notifyMasteryChanged()
   const { activeLessons, ...rest } = backup.settings
   updateSettings({ ...rest, ...(Array.isArray(activeLessons) ? { activeLessons } : {}) })
   try {

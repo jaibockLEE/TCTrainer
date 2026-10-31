@@ -2,13 +2,15 @@
 // components. Steps only report what the student did; this file grades, records and paces.
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { State } from 'ts-fsrs'
-import { db, today } from '../../lib/db'
+import { db } from '../../lib/db'
 import { dailyProgress, type Completion, type DailyProgress } from '../../lib/goal'
 import {
-  buildPlan, exitLesson, finishLesson, getClipPlayer, getLessonProgress, gradeStep, hashSeed, initRun, isExerciseStep,
-  isTeachStep, LessonLoadError, applyRepeatDiscount, priorRunsToday, loadLesson, mulberry32, runReducer, summarize, xpFor,
-  type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type StepResponse,
+  buildPlan, discardRun, exitLesson, finishLesson, freshSeed, getClipPlayer, getLessonProgress, gradeStep, hasProgressed, initRun,
+  isExerciseStep, isTeachStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32,
+  priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, snapshotOf, summarize, xpFor,
+  type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type ResumeInfo, type RunState, type StepResponse,
 } from '../../lib/lesson'
+import { clearResumeIntent, getResumeIntent } from '../../lib/lesson/resume'
 import { syncNotifications } from '../../lib/notifications'
 import { recordLessonAnswer } from '../../lib/progress'
 import { getSettings } from '../../lib/settings'
@@ -17,6 +19,7 @@ import { WORDS, WORDS_BY_ID, lessonKey } from '../../lib/vocab'
 import { canRecord } from '../../lib/voice'
 import { OutOfHearts } from './OutOfHearts'
 import { rateVocabAttempt } from './rateWord'
+import { recordSeen } from '../../lib/mastery'
 import { FeedbackSheet, StepFrame } from './StepFrame'
 import type { AnswerMeta, StepProps } from './steps/common'
 import { Cloze } from './steps/Cloze'
@@ -44,34 +47,60 @@ interface Loaded {
   seed: number
   /** Earlier runs of this lesson today (XP taper). */
   repeatToday: number
+  /** The lesson file's size: a saved run is only valid against the same file. */
+  sig: number
+  /** Set when the student resumes: the saved run, carried on as it was. */
+  resume?: { state: RunState; recordedXp: number; startXp: number | null }
 }
 
-type Load = { status: 'loading' } | { status: 'error'; message: string } | ({ status: 'ready' } & Loaded)
+type Load =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'choose'; info: ResumeInfo; title: string }
+  | ({ status: 'ready' } & Loaded)
 
 export default function GuidedLesson({ book, lesson, onDone }: Props) {
   const id = lessonKey(book, lesson)
   const [load, setLoad] = useState<Load>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
+  /** What the student picked before the lesson opened (or on the choice screen); undefined asks when a run is saved. */
+  const [choice, setChoice] = useState<'resume' | 'fresh' | undefined>(() => getResumeIntent(id))
+  useEffect(() => () => clearResumeIntent(id), [id])
 
   useEffect(() => {
     let live = true
-    ;(async () => {
+    ;(async (): Promise<Load> => {
       const [file, progress, review] = await Promise.all([
         loadLesson(id),
         getLessonProgress(id).catch(() => undefined),
         db.cards.where('state').equals(State.Review).toArray().catch(() => []),
       ])
       if (!file) throw new Error('This lesson is not available.')
-      const seed = hashSeed(id, today(), progress?.runs ?? 0)
+      const sig = lessonBytes(id) ?? 0
+      const saved = await loadRun(id, sig).catch(() => null)
+      if (saved && choice === undefined) return { status: 'choose', info: saved.info, title: `${file.title.zh} · ${file.title.en}` }
+      if (saved && choice === 'resume') {
+        const { snapshot, info } = saved
+        const state = restoreState(snapshot, info.savedAt, Date.now())
+        return {
+          status: 'ready', lesson: file, plan: state.plan, seed: state.seed, repeatToday: priorRunsToday(progress), sig,
+          resume: { state, recordedXp: snapshot.recordedXp, startXp: snapshot.startXp },
+        }
+      }
+      // A new run: a fresh random seed (kept in the run, so a resume replays the same plan) and other sentences than last time.
+      const avoidLines = await lastUsedLines(id)
+      if (saved) await discardRun(id)
+      const seed = freshSeed()
       const plan = buildPlan(file, {
         words: WORDS,
         rng: mulberry32(seed),
         speakAvailable: canRecord,
         knownWordIds: new Set(review.map((c) => c.wordId)),
+        avoidLines,
       })
-      return { lesson: file, plan, seed, repeatToday: priorRunsToday(progress) }
+      return { status: 'ready', lesson: file, plan, seed, repeatToday: priorRunsToday(progress), sig }
     })().then(
-      (r) => { if (live) setLoad({ status: 'ready', ...r }) },
+      (r) => { if (live) setLoad(r) },
       (e: unknown) => {
         if (!live) return
         const offline = e instanceof LessonLoadError && e.kind === 'offline'
@@ -82,7 +111,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
       },
     )
     return () => { live = false }
-  }, [id, book, attempt])
+  }, [id, book, attempt, choice])
 
   if (load.status === 'loading') return <p className="note gl-loading" role="status">Loading lesson…</p>
   if (load.status === 'error') {
@@ -93,6 +122,19 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
         <div className="done-actions">
           <button type="button" className="primary" onClick={() => { setLoad({ status: 'loading' }); setAttempt((n) => n + 1) }}>Try again</button>
           <button type="button" className="secondary" onClick={onDone}>Back</button>
+        </div>
+      </section>
+    )
+  }
+  if (load.status === 'choose') {
+    return (
+      <section className="gl-resume" aria-labelledby="gl-resume-title">
+        <h2 id="gl-resume-title">Pick up where you left off?</h2>
+        <p className="note">{load.title}</p>
+        <div className="done-actions">
+          <button type="button" className="primary" autoFocus onClick={() => { setLoad({ status: 'loading' }); setChoice('resume') }}>{resumeLabel(load.info)}</button>
+          <button type="button" className="secondary" onClick={() => { setLoad({ status: 'loading' }); setChoice('fresh') }}>Start over</button>
+          <button type="button" className="ghost" onClick={onDone}>Back</button>
         </div>
       </section>
     )
@@ -113,9 +155,9 @@ function wordIdsOf(step: PlanStep | undefined): string[] {
 }
 
 function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
-  const { lesson, plan, seed, repeatToday } = loaded
+  const { lesson, plan, seed, repeatToday, sig, resume } = loaded
   const [state, dispatch] = useReducer(runReducer, undefined, () =>
-    initRun(plan, { seed, now: Date.now(), hearts: getSettings().lessonHearts, repeatToday }))
+    resume?.state ?? initRun(plan, { seed, now: Date.now(), hearts: getSettings().lessonHearts, repeatToday }))
   const [player, setPlayer] = useState<ClipPlayer | null>(null)
   const [interacted, setInteracted] = useState(false)
   const [announce, setAnnounce] = useState('')
@@ -130,11 +172,21 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const latest = useRef(state)
   useEffect(() => { latest.current = state })
   const pending = useRef<Promise<unknown>>(Promise.resolve())
-  const recordedXp = useRef(0)
+  const recordedXp = useRef(resume?.recordedXp ?? 0)
+  const startXpRef = useRef<number | null>(null)
+  const savedSeq = useRef(0)
+  const writtenSeq = useRef(0)
   const answeredKey = useRef('')
   const finalized = useRef(false)
 
-  useEffect(() => { getLifetimeXp().then(setStartXp).catch(() => {}) }, [])
+  // A resumed run counts the XP it had already earned, whatever else was studied in between.
+  useEffect(() => {
+    getLifetimeXp().then((xp) => {
+      const start = resume ? Math.max(0, xp - resume.recordedXp) : xp
+      startXpRef.current = start
+      setStartXp(start)
+    }).catch(() => {})
+  }, [resume])
 
   // The clip player: created, preloaded and disposed with the run.
   useEffect(() => {
@@ -186,8 +238,43 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const onContinue = useCallback(() => {
     setAnnounce('')
     setCheck({ ready: false, check: () => {} })
+    const cur = latest.current.current
+    if (cur?.type === 'intro-vocab') for (const id of cur.wordIds) void recordSeen(id)
     dispatch({ type: 'CONTINUE', now: Date.now() })
   }, [])
+
+  // ---- saving the run so it can be resumed ----------------------------------------------
+  /** Writes the run as it is now (a finished run is discarded instead). A debounced save waits for the answer's XP write first. */
+  const persist = useCallback((now: boolean): Promise<unknown> => {
+    const s = latest.current
+    if (s.phase === 'done') return discardRun(lesson.id)
+    if (!hasProgressed(s)) return Promise.resolve()
+    const snap = snapshotOf(s, { recordedXp: recordedXp.current, startXp: startXpRef.current ?? resume?.startXp ?? null })
+    const seq = ++savedSeq.current
+    const write = async () => {
+      if (seq < writtenSeq.current) return // a later save already went out
+      writtenSeq.current = seq
+      await saveRun(lesson.id, sig, snap).catch(() => {})
+    }
+    return now ? write() : pending.current.then(write)
+  }, [lesson.id, sig, resume])
+
+  useEffect(() => {
+    const t = setTimeout(() => { void persist(false) }, 250)
+    return () => clearTimeout(t)
+  }, [state, persist])
+
+  useEffect(() => {
+    const flush = () => { void persist(true) }
+    const onHide = () => { if (document.visibilityState === 'hidden') flush() }
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onHide)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onHide)
+      flush()
+    }
+  }, [persist])
 
   // ---- ending the run ------------------------------------------------------------
   const ended = state.phase === 'done' || exited
@@ -231,10 +318,12 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     })()
   }, [ended, lesson.id, missedIds])
 
+  // Leaving keeps the run: it can be resumed any time in the next 14 days.
   const leave = useCallback(() => {
+    void persist(true)
     if (latest.current.results.length === 0) onDone()
     else setExited(Date.now())
-  }, [onDone])
+  }, [onDone, persist])
 
   if (!player) return null
 
@@ -260,6 +349,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const last = state.results[state.results.length - 1]
   const feedback = state.status === 'feedback' && state.verdict ? state.verdict : null
   const frame = {
+    stepKey: `${state.phase}:${state.restarts}:${step ? `${step.id}#${step.attempt}` : ''}`,
     progress: state.progress,
     hearts: state.hearts,
     maxHearts: state.maxHearts,

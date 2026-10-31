@@ -5,7 +5,7 @@ import { updateSettings, useSettings } from '../lib/settings'
 import type { SessionOptions } from '../App'
 import { EXERCISES, type Exercise } from '../lib/exercises'
 import { dailyProgress, type DailyProgress } from '../lib/goal'
-import { exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
+import { dueAll, exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { useLessonProgress } from '../lib/lesson/complete'
@@ -33,6 +33,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
   const settings = useSettings()
   const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
   const [weak, setWeak] = useState<StudyCard[]>([])
+  /** How many reviews are due now (all of them, not one session's worth). */
+  const [dueCount, setDueCount] = useState(0)
   const [cards, setCards] = useState<StudyCard[]>([])
   const [progress, setProgress] = useState<DailyProgress | null>(null)
   /** Lessons with a guided version; empty until loaded, or when offline and not cached. */
@@ -54,8 +56,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
     let canceled = false
     ;(async () => {
       const entries = await Promise.all(EXERCISES.map(async (e) => [e.id, await exerciseSummary(e.id)] as const))
-      const [w, all, p] = await Promise.all([weakCards(), db.cards.toArray(), dailyProgress()])
-      if (!canceled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setCards(all); setProgress(p) }
+      const [w, all, p, due] = await Promise.all([weakCards(), db.cards.toArray(), dailyProgress(), dueAll(new Date(), Infinity)])
+      if (!canceled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setDueCount(due.length); setCards(all); setProgress(p) }
     })()
     return () => { canceled = true }
   }, [settings.newPerDay, settings.activeLessons, settings.dailyGoal])
@@ -74,6 +76,12 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
     const planned = await startExercise(e.id)
     const cards = planned.length ? planned : await practiceMore(e.id)
     onStart(e.name, cards, { exercise: e.id, onMore: () => practiceMore(e.id) })
+  }
+
+  /** A mixed session of what is due now, most overdue first; "more" continues with the next batch. */
+  const startDue = async () => {
+    const batch = await dueAll()
+    if (batch.length) onStart('Due words', batch, { onMore: () => dueAll() })
   }
 
   const setLessons = (keys: string[], on: boolean) => {
@@ -115,9 +123,14 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
             )
           })}
         </ul>
-        <button className="secondary wide" disabled={!weak.length} onClick={() => onStart('Weak words', weak)}>
-          Practice weak words{weak.length ? ` (${weak.length})` : ''}
-        </button>
+        <div className="practice-options">
+          <button className="secondary wide" disabled={!dueCount} onClick={startDue}>
+            {dueCount ? `Review due words (${dueCount})` : 'Nothing due'}
+          </button>
+          <button className="secondary wide" disabled={!weak.length} onClick={() => onStart('Weak words', weak)}>
+            Practice weak words{weak.length ? ` (${weak.length})` : ''}
+          </button>
+        </div>
         {leeches > 0 && <p className="note">{leeches} tricky card{leeches === 1 ? ' is' : 's are'} in your weak words.</p>}
       </div>
 

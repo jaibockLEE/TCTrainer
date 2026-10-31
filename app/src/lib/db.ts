@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { Card, Grade, State } from 'ts-fsrs'
 import { backfillDays } from './xp/backfill'
+import { backfillMastery } from './masteryBackfill'
 
 /** Flashcard skills, then one skill per exercise. */
 export type Skill = 'recognition' | 'recall' | 'listening' | 'pinyin' | 'meaning' | 'speaking' | 'writing'
@@ -73,11 +74,51 @@ export interface LessonProgress {
   missed: Record<string, number>
 }
 
+/** Cross-run mastery of a word ('w:<wordId>') or a character ('c:<char>'); see lib/mastery.ts. */
+export interface MasteryRecord {
+  key: string
+  kind: 'word' | 'char'
+  /** Word 0-5 (New, Seen, Recognised, Recalled, Written, Mastered); character 0-3. Never drops. */
+  level: number
+  /** Local day (YYYY-MM-DD) of the latest level gain. */
+  lastGainDay: string
+  /** Distinct local days of qualifying evidence (word: first-try recalls; char: qualified writes), last 10. */
+  passDays: string[]
+  lastXpDay?: string
+  /** Characters: epoch ms of the latest write. */
+  lastWritten?: number
+  updatedAt: number
+}
+
+/**
+ * A guided run in progress, so a lesson can be resumed (lib/lesson/resume.ts owns the content). Transient:
+ * not part of backups. One row per lesson; `snapshot` is null once the run was finished or discarded, and the
+ * row then only remembers `lastUsed` so the next run picks other sentences.
+ */
+export interface LessonRunRow {
+  lessonId: string
+  /** Epoch ms of the last save; resumes are offered for 14 days. */
+  savedAt: number
+  /** Schema version of `snapshot`. */
+  v: number
+  /** Lesson file signature (its byte length) when the run was saved; a changed lesson file voids the run. */
+  sig: number
+  /** Progress to show on the Resume button: exercises answered so far, and the total. */
+  at: number
+  of: number
+  /** The runner state and its companions (see resume.ts), or null. */
+  snapshot: unknown
+  /** Dialogue line ids the latest run's plan used. */
+  lastUsed: string[]
+}
+
 export const db = new Dexie('tctrainer') as Dexie & {
   cards: EntityTable<StudyCard, 'id'>
   reviews: EntityTable<ReviewEntry, 'id'>
   days: EntityTable<DayRecord, 'date'>
   lessons: EntityTable<LessonProgress, 'lessonId'>
+  lessonRuns: EntityTable<LessonRunRow, 'lessonId'>
+  mastery: EntityTable<MasteryRecord, 'key'>
 }
 
 db.version(1).stores({
@@ -117,6 +158,15 @@ db.version(4).stores({}).upgrade(async (tx) => {
   const days = tx.table<DayRecord>('days')
   const changed = backfillDays(await days.toArray(), reviews)
   if (changed.length) await days.bulkPut(changed)
+})
+
+// Version 5 adds lessonRuns: guided runs in progress (transient, kept out of backups). No upgrade needed.
+db.version(5).stores({ lessonRuns: 'lessonId, savedAt' })
+
+// Version 6 adds mastery (cross-run word/character levels), backfilled from the cards. lastGainDay is the migration day.
+db.version(6).stores({ mastery: 'key, kind, level' }).upgrade(async (tx) => {
+  const rows = backfillMastery(await tx.table<StudyCard>('cards').toArray(), today())
+  if (rows.length) await tx.table<MasteryRecord>('mastery').bulkPut(rows)
 })
 
 export function today(d = new Date()): string {

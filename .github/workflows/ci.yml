@@ -35,7 +35,7 @@ jobs:
       # public/books.json and public/lessons/index.json are generated and committed;
       # fail if the build would change them (someone changed lessons without rebuilding).
       - name: Generated files are up to date
-        run: git diff --exit-code -- app/public/books.json app/public/lessons/index.json
+        run: git diff --exit-code -- app/public/books.json app/public/lessons/index.json app/src/data/strokeChars.json
 
   e2e:
     name: Browser smoke test

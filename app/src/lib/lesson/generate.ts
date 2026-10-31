@@ -23,12 +23,16 @@ export interface PlanContext {
   maxExercises?: number
   /** Word ids already in review: they get quiz steps but no intro card. */
   knownWordIds?: ReadonlySet<string>
+  /** Dialogue line ids used by the previous run of this lesson: sentence steps prefer other lines (repeat runs feel different). */
+  avoidLines?: ReadonlySet<string>
 }
 
 type Ex<T extends ExerciseStep['type']> = Extract<ExerciseStep, { type: T }>
 
 const DEFAULT_FLOW: Block[] = ['vocab', 'dialogue', 'grammar', 'speak']
-const QUIZ_MODES: VocabMode[] = ['hanzi-meaning', 'audio-meaning', 'hanzi-pinyin', 'meaning-hanzi']
+/** Every question mode a word can be quizzed in; each run draws them in a fresh random order. */
+const QUIZ_MODES: VocabMode[] = ['hanzi-meaning', 'audio-meaning', 'hanzi-pinyin', 'meaning-hanzi', 'audio-pinyin', 'audio-hanzi']
+const lc = (x: string) => x.toLowerCase()
 const MAX_TILES = 12
 const MAX_SPEAK_SYLLABLES = 8
 const TEACH = new Set<PlanStep['type']>(['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue'])
@@ -74,8 +78,15 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
 
   /** Builds up to n steps from candidates, unused ones first, skipping candidates that cannot make a step. */
   const usedLines = new Set<string>()
+  const avoid = ctx.avoidLines ?? new Set<string>()
+  /** n, or n + 1 half the time: the exercise count varies a little between runs. */
+  const more = (n: number) => n + (rng() < 0.5 ? 1 : 0)
   function take<T extends { id: string }, S extends PlanStep>(cands: T[], n: number, build: (c: T) => S | null): S[] {
-    const order = [...shuffle(rng, cands.filter((c) => !usedLines.has(c.id))), ...shuffle(rng, cands.filter((c) => usedLines.has(c.id)))]
+    const fresh = cands.filter((c) => !usedLines.has(c.id))
+    const order = [
+      ...shuffle(rng, fresh.filter((c) => !avoid.has(c.id))), ...shuffle(rng, fresh.filter((c) => avoid.has(c.id))),
+      ...shuffle(rng, cands.filter((c) => usedLines.has(c.id))),
+    ]
     const out: S[] = []
     for (const c of order) {
       if (out.length >= n) break
@@ -94,7 +105,33 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     const answer = kind === 'meaning' ? w.english : kind === 'pinyin' ? displayPinyin(w) : hanziText(w)
     const options = kind === 'meaning' ? meaningChoices(dc, w) : kind === 'pinyin' ? pinyinChoices(dc, w) : hanziOptions(dc, w)
     if (!answer || options.length < 2 || options.filter((o) => o === answer).length !== 1) return null
+    // Heard hanzi: another option that sounds the same would make two answers.
+    if (mode === 'audio-hanzi' && dc.pool.some((x) => x.id !== w.id && options.includes(hanziText(x)) && lc(displayPinyin(x)) === lc(displayPinyin(w)))) return null
     return { id: uid(`vocab-choice:${w.id}:${mode}`), type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: w.id, mode, options, answer }
+  }
+
+  /** Draws question modes from a reshuffled deck: spread across modes, avoiding the word's earlier modes and the previous question's mode. */
+  let deck: VocabMode[] = []
+  let lastMode: VocabMode | null = null
+  const modesOf = new Map<string, Set<VocabMode>>()
+  function quizOne(w: Word): Ex<'vocab-choice'> | null {
+    const used = modesOf.get(w.id) ?? new Set<VocabMode>()
+    modesOf.set(w.id, used)
+    for (let round = 0; round < 2; round++) {
+      if (deck.length < 3) deck = [...deck, ...shuffle(rng, QUIZ_MODES)]
+      const rank = (m: VocabMode) => (used.has(m) ? 2 : 0) + (m === lastMode ? 1 : 0)
+      const order = deck.map((m, i) => ({ m, i })).sort((a, b) => rank(a.m) - rank(b.m) || a.i - b.i)
+      for (const { m, i } of order) {
+        if (used.has(m) && round === 0) continue
+        const s = vocabChoice(w, m)
+        if (!s) continue
+        deck.splice(i, 1)
+        used.add(m)
+        lastMode = m
+        return s
+      }
+    }
+    return null
   }
 
   function matchPairs(words: Word[], rightKind: 'pinyin' | 'english'): Ex<'match-pairs'> | null {
@@ -131,7 +168,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     const out: PlanStep[] = []
     const quizzed = new Set<string>()
     const twice = lessonWords.length <= 8
-    let matchCount = 0, sinceMatch: Word[] = [], batchesSinceMatch = 0
+    let matchCount = rng() < 0.5 ? 1 : 0, sinceMatch: Word[] = [], batchesSinceMatch = 0
     const flushMatch = () => {
       const m = matchPairs(sinceMatch, matchCount % 2 === 0 ? 'english' : 'pinyin')
       if (m) {
@@ -141,7 +178,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       sinceMatch = []
       batchesSinceMatch = 0
     }
-    for (let start = 0, wi = 0; start < lessonWords.length; start += batchSize) {
+    for (let start = 0; start < lessonWords.length; start += batchSize) {
       const batch = lessonWords.slice(start, start + batchSize)
       // Every word is introduced before it is quizzed, unless the student already knows it
       // (a repeat of an earlier-book word counts as new until that card exists). A word listed twice is introduced once.
@@ -159,17 +196,16 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
         quizzed.add(key)
         return true
       })
-      quiz.forEach((w, k) => {
-        const s = vocabChoice(w, QUIZ_MODES[(wi + k) % QUIZ_MODES.length])
+      for (const w of shuffle(rng, quiz)) {
+        const s = quizOne(w)
         if (s) out.push(s)
-      })
-      if (twice) {
-        quiz.forEach((w, k) => {
-          const s = vocabChoice(w, QUIZ_MODES[(wi + k + 2) % QUIZ_MODES.length])
-          if (s) out.push(s)
-        })
       }
-      wi += quiz.length
+      if (twice) {
+        for (const w of shuffle(rng, quiz)) {
+          const s = quizOne(w)
+          if (s) out.push(s)
+        }
+      }
       sinceMatch.push(...quiz)
       if (++batchesSinceMatch >= 2) flushMatch()
     }
@@ -247,21 +283,21 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   function dialogueBlock(): PlanStep[] {
     const out: PlanStep[] = []
     const lines = lesson.dialogues.flatMap((d) => d.lines.filter((l) => l.practice !== false).map((l) => ({ id: l.id, d, l })))
-    let nListen = 0
+    let nListen = rng() < 0.5 ? 0 : 1
     const segd = lines.filter((x) => x.l.segs && x.l.segs.length)
     const queues = {
-      listen: take(lines, 2, (x) => listenPick(x.l, nListen++ % 2 === 0 ? 'line' : 'translation')),
+      listen: take(lines, more(2), (x) => listenPick(x.l, nListen++ % 2 === 0 ? 'line' : 'translation')),
       cloze: take(
         segd.filter((x) => x.l.segs!.some((s) => !isPunct(s) && quizzable(s.wordId))),
-        3,
+        more(3),
         (x) => {
           const blanks = x.l.segs!.flatMap((s, i) => (!isPunct(s) && quizzable(s.wordId) ? [i] : []))
           return cloze(x.l.id, 'dialogue', x.l.segs!, blanks[Math.floor(rng() * blanks.length)], x.l.english, x.l, x.l.id)
         },
       ),
-      order: take(segd, 2, (x) => wordOrder(x.l.id, 'dialogue', x.l.segs!, { english: x.l.english }, x.l.id)),
+      order: take(segd, more(2), (x) => wordOrder(x.l.id, 'dialogue', x.l.segs!, { english: x.l.english }, x.l.id)),
       orderAudio: take(segd.filter((x) => x.l.audio), 1, (x) => wordOrder(`${x.l.id}:audio`, 'dialogue', x.l.segs!, { audio: { ...x.l.audio! }, ...(x.l.tts ? { tts: x.l.tts } : {}) }, x.l.id)),
-      translate: take(lines, 2, (x) => translateChoice(x.l)),
+      translate: take(lines, more(2), (x) => translateChoice(x.l)),
       comp: [] as PlanStep[],
     }
     const authoredComp = authoredIn('dialogue').filter((s) => s.type === 'comprehension')
@@ -273,7 +309,9 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       const s = (queues[k] as PlanStep[]).shift()
       if (s) out.push(s)
     }
-    for (const q of Object.values(queues)) out.push(...(q as PlanStep[]))
+    // Leftovers (the counts vary per run) go round-robin so one type does not come in a block.
+    const rest = (['listen', 'cloze', 'order', 'comp', 'translate', 'orderAudio'] as const).map((k) => queues[k] as PlanStep[])
+    while (rest.some((q) => q.length)) for (const q of rest) { const s = q.shift(); if (s) out.push(s) }
     out.push(...authoredIn('dialogue').filter((s) => s.type !== 'comprehension'))
     return out
   }
@@ -328,8 +366,13 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     if (ctx.speakAvailable) {
       const cands = lesson.dialogues.flatMap((d) => d.lines)
         .filter((l) => l.practice !== false && hanziLength(l.hanzi) >= 2 && hanziLength(l.hanzi) <= MAX_SPEAK_SYLLABLES)
-        .sort((a, b) => hanziLength(a.hanzi) - hanziLength(b.hanzi))
-      const picked = cands.slice(0, Math.max(0, cfg.speakLines ?? 3))
+      const want = Math.max(0, cfg.speakLines ?? 3)
+      // Short lines come first, but which of the shorter ones is drawn changes each run (lines the last run used come last).
+      const byLength = [...shuffle(rng, cands.filter((l) => !avoid.has(l.id))), ...shuffle(rng, cands.filter((l) => avoid.has(l.id)))]
+        .map((l) => ({ l, k: hanziLength(l.hanzi) + (rng() - 0.5) * 3 }))
+        .sort((a, b) => a.k - b.k)
+        .map((x) => x.l)
+      const picked = byLength.slice(0, want).sort((a, b) => hanziLength(a.hanzi) - hanziLength(b.hanzi))
       // A second listen-through of the dialogue the lines come from, right before the student has to say them.
       const home = picked.length ? lesson.dialogues.find((d) => d.lines.some((x) => x.id === picked[0].id)) : undefined
       if (home) out.push({ id: uid(`dialogue:${home.id}:again`), type: 'dialogue', phase: 'speak', attempt: 0, dialogueId: home.id, again: true })
@@ -351,7 +394,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   // A repeated block name in flow must not repeat its steps (ids are unique within a plan).
   plan = plan.filter((s, i) => plan.findIndex((x) => x.id === s.id) === i)
 
-  plan = trim(plan, max, authored)
+  plan = trim(plan, max, authored, rng)
   plan = separate(plan)
   plan = spreadAudio(plan)
   return plan
@@ -374,10 +417,10 @@ const TRIM_BIAS: Record<string, number> = { 'vocab-choice': 4, 'match-pairs': 1 
 /**
  * Drops generated exercises until at most `max` remain. Each type present keeps a floor
  * (TRIM_FLOOR); the surplus comes off the most over-represented type (vocab-choice first),
- * from the middle of that type's steps outward. Only when every type is at its floor does
- * the floor give way, using the same rule with floor 1 and then plain middle-out.
+ * at random. Only when every type is at its floor does
+ * the floor give way, using the same rule with floor 1 and then the same rule.
  */
-function trim(plan: PlanStep[], max: number, keep: ReadonlySet<PlanStep>): PlanStep[] {
+function trim(plan: PlanStep[], max: number, keep: ReadonlySet<PlanStep>, rng: Rng): PlanStep[] {
   let count = plan.filter((s) => !isTeach(s)).length
   if (count <= max) return plan
   const drop = new Set<number>()
@@ -401,9 +444,8 @@ function trim(plan: PlanStep[], max: number, keep: ReadonlySet<PlanStep>): PlanS
     }
     if (best === null) return false
     const idx = byType.get(best)!
-    const mid = (idx.length - 1) / 2
-    let pick = 0
-    idx.forEach((_, j) => { if (Math.abs(j - mid) < Math.abs(pick - mid)) pick = j })
+    // Which one goes is random (so each run keeps a different subset), sparing the first and last of a type when it has 3 or more.
+    const pick = idx.length >= 3 ? 1 + Math.floor(rng() * (idx.length - 2)) : Math.floor(rng() * idx.length)
     drop.add(idx[pick])
     idx.splice(pick, 1)
     left.set(best, (left.get(best) ?? 0) - 1)
@@ -444,6 +486,16 @@ function separate(plan: PlanStep[]): PlanStep[] {
       const before = clashes(p, i - 1, j)
       ;[p[i], p[j]] = [p[j], p[i]]
       if (clashes(p, i - 1, j) < before) break
+      ;[p[i], p[j]] = [p[j], p[i]]
+    }
+    // Nothing later helped (the tail of a segment): try swapping with an earlier step of the same segment.
+    if (!clash(p, i - 1)) continue
+    let start = i
+    while (start > 0 && !isTeach(p[start - 1]) && p[start - 1].phase === p[i].phase) start--
+    for (let j = i - 2; j >= start; j--) {
+      const before = clashes(p, j - 1, i)
+      ;[p[i], p[j]] = [p[j], p[i]]
+      if (clashes(p, j - 1, i) < before) break
       ;[p[i], p[j]] = [p[j], p[i]]
     }
   }
