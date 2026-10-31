@@ -185,6 +185,8 @@ export function validateLesson(input: unknown): ValidationResult {
     str(g, 'pattern', gp)
     strList(g.explanation, `${gp}.explanation`, 1)
     optStr(g, 'watchOut', gp)
+    if (g.highlight !== undefined && strList(g.highlight, `${gp}.highlight`) && g.highlight.some((h) => h === '')) err(`${gp}.highlight`, 'fragments must not be empty')
+    const exchanges = new Map<number, number[]>()
     list(g, 'examples', gp).forEach((rawEx, ei) => {
       const ep = `${gp}.examples[${ei}]`
       const e = obj(rawEx, ep)
@@ -196,7 +198,17 @@ export function validateLesson(input: unknown): ValidationResult {
       }
       if (e.audio !== undefined) clip(e.audio, `${ep}.audio`)
       if (e.lineRef !== undefined && (!isStr(e.lineRef) || !lineIds.has(e.lineRef))) err(`${ep}.lineRef`, `unknown line "${String(e.lineRef)}"`)
+      if (e.turn !== undefined && e.turn !== 'A' && e.turn !== 'B') err(`${ep}.turn`, `expected "A" or "B", got ${JSON.stringify(e.turn)}`)
+      if (e.exchange !== undefined) {
+        if (!isInt(e.exchange) || (e.exchange as number) < 1) err(`${ep}.exchange`, 'expected a positive integer')
+        else exchanges.set(e.exchange as number, [...(exchanges.get(e.exchange as number) ?? []), ei])
+      }
+      if ((e.turn === undefined) !== (e.exchange === undefined)) err(ep, '`turn` and `exchange` go together')
     })
+    for (const [x, at] of exchanges) {
+      if (at.length < 2) err(`${gp}.examples[${at[0]}].exchange`, `exchange ${x} has only one example`)
+      else if (at[at.length - 1] - at[0] !== at.length - 1) err(`${gp}.examples[${at[0]}].exchange`, `exchange ${x} must be consecutive examples`)
+    }
   })
 
   // ---- intro ----

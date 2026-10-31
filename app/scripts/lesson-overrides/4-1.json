@@ -23,5 +23,16 @@
   "我請家文幫妳打聽一下，應該可以找到適合妳的學校和華語課。": "I'll ask Jiawen to help you inquire. You should be able to find a school and Chinese classes that suit you.",
   "謝謝你替我安排這些事，你真是我的好朋友。": "Thank you for arranging all this for me. You're really a good friend.",
   "不客氣，朋友應該互相幫忙。我希望妳對臺灣留下美好的印象。": "You're welcome. Friends should help each other. I hope you come away with a good impression of Taiwan."
+ },
+ "grammar": {
+  "highlight": {
+   "3": [
+    "把",
+    "烤一烤",
+    "看看",
+    "說一說",
+    "打掃打掃"
+   ]
+  }
  }
 }

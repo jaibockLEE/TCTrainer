@@ -23,5 +23,15 @@
   "捷運很方便，為什麼還有那麼多人騎摩托車？": "The MRT is so convenient. Why are there still so many people riding scooters?",
   "摩托車更方便啊！想去哪裡就去哪裡，完全不必走路。在臺灣，摩托車是最普遍的交通工具。": "Scooters are even more convenient! You can go wherever you want, with no walking at all. In Taiwan, scooters are the most common means of transportation.",
   "這個情形跟大部分美國人出門常開車一樣，都是為了方便。": "That's just like most Americans usually driving when they go out: it's all for convenience."
+ },
+ "grammar": {
+  "highlight": {
+   "3": [
+    "哪裡",
+    "哪一種",
+    "哪種",
+    "誰"
+   ]
+  }
  }
 }

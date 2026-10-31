@@ -108,6 +108,15 @@
   },
   "watch_out": {
    "2": "了 marks a completed action, not simply the past: it can also be used with future events, as in 家文明天下了課去打網球 (Jiawen will play tennis after class tomorrow)."
+  },
+  "highlight": {
+   "3": [
+    "聽聽",
+    "看看",
+    "玩玩",
+    "散散",
+    "聊聊"
+   ]
   }
  },
  "comprehension": [

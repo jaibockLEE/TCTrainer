@@ -1,0 +1,50 @@
+/* Grammar introduction screen: the marked grammar term and the call/response example dialogues. */
+
+/* The grammar term inside an example (hanzi, pinyin and zhuyin). Weight carries the meaning; the soft marker-pen
+   underlay only reinforces it, so it still reads without colour and keeps the tone colours of the text. */
+.gl-term {
+  font-weight: 800;
+  border-radius: 3px;
+  box-shadow: inset 0 -0.42em 0 color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.gl-term .tone-1, .gl-term .tone-2, .gl-term .tone-3, .gl-term .tone-4, .gl-term .tone-5 { font-weight: inherit; }
+@media (forced-colors: active) {
+  .gl-term { box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* A call/response: the two turns sit apart from the other examples and from each other. */
+.gl-exchange { list-style: none; margin: 0 0 16px; padding: 0; }
+.gl-chat {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px 8px; border-radius: 14px; background: var(--surface-2);
+}
+.gl-turn {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; max-width: 92%;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.gl-turn-a { align-self: flex-start; border-radius: 4px 16px 16px 16px; }
+.gl-turn-b {
+  align-self: flex-end; flex-direction: row-reverse; text-align: right;
+  border-radius: 16px 4px 16px 16px;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.gl-turn .play.small { min-width: 48px; min-height: 48px; flex-shrink: 0; }
+.gl-turn-side { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+.gl-turn-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.gl-turn-b .gl-turn-main { align-items: flex-end; }
+.gl-who {
+  flex-shrink: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; line-height: 1;
+  border: 2px solid var(--muted); color: var(--text); background: var(--surface);
+}
+.gl-turn-b .gl-who { border-color: var(--accent); }
+.gl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.gl-turn .gl-english { overflow-wrap: anywhere; }
+
+@media (max-width: 360px) {
+  .gl-chat { padding: 8px 6px; }
+  .gl-turn { gap: 8px; padding: 8px 10px; max-width: 96%; }
+  .gl-who { width: 1.4rem; height: 1.4rem; font-size: 0.72rem; }
+}

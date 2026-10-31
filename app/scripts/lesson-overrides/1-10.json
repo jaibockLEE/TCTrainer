@@ -105,6 +105,12 @@
    "Lisa只要喝一杯咖啡。": "Lisa only wants one cup of coffee.",
    "你要送你妹妹幾個禮物？": "How many presents do you want to give your younger sister?",
    "我只要送她一個禮物。": "I only want to give her one present."
+  },
+  "highlight": {
+   "2": [
+    "有一點",
+    "有點"
+   ]
   }
  },
  "comprehension": [

@@ -23,5 +23,13 @@
   "是啊！妳也可以跟著學學。": "Yes! You can also learn along with them.",
   "我建議妳去屏東的「臺灣原住民族文化園區」，那裡有原住民族的傳統文化和生活方式的展覽，": "I suggest you go to the \"Taiwan Indigenous Peoples Cultural Park\" in Pingtung. There are exhibitions of the Indigenous Peoples' traditional culture and way of life there,",
   "另外還有手工藝教學活動。": "and also handicraft teaching activities."
+ },
+ "grammar": {
+  "highlight": {
+   "1": [
+    "各",
+    "各的"
+   ]
+  }
  }
 }

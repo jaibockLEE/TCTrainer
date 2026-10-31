@@ -2709,7 +2709,10 @@
      ]
     }
    ],
-   "watchOut": "Put 卻 after the subject: 他卻不來 (not 卻他不來)."
+   "watchOut": "Put 卻 after the subject: 他卻不來 (not 卻他不來).",
+   "highlight": [
+    "卻"
+   ]
   },
   {
    "id": "g2",
@@ -3332,6 +3335,9 @@
       }
      ]
     }
+   ],
+   "highlight": [
+    "其中"
    ]
   }
  ],

@@ -101,6 +101,11 @@
    "因為要請朋友吃飯，他準備了一個多星期。": "He was inviting friends to dinner, so he spent more than a week preparing.",
    "雖然這件外套五百多塊錢，可是樣子真好看。": "Although this coat cost over five hundred dollars, it really looks good.",
    "那個城市每年有一百多天會下雨。": "That city has more than a hundred days of rain every year."
+  },
+  "highlight": {
+   "4": [
+    "多"
+   ]
   }
  },
  "comprehension": [

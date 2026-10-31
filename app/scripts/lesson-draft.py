@@ -31,6 +31,10 @@ Override file scripts/lesson-overrides/<book>-<lesson>.json (all keys optional):
   speakers  {zh name: {pinyin, en}} extra/changed speaker names
   lines     {lineId: {hanzi?, pinyin?, segs?: [[h, p], ...]}}   fix one line after a parse warning
   grammar   {omit: [noteNumber], title: {n: {...}}}              drop or patch notes (1-based pattern number)
+            highlight {n: [hanzi fragments]}                     what to bold in the examples when the pattern's own literal
+                                                                 Chinese is not it (Book 5: "highlight" inside a grammar_notes item);
+                                                                 [] = bold nothing. Call/response grouping (`turn`/`exchange`) is derived
+                                                                 from the printed A： / B： labels (see finish_examples).
   audio     {...}                   consumed by lesson-audio.py (window, min_gap, boundaries, omit)
 """
 import argparse
@@ -481,8 +485,69 @@ def split_title(lines):
     return {'zh': formula if CJK.search(formula) else None, 'en': en or formula, 'pattern': formula or en}
 
 
+_UNIT_HEAD = re.compile(r'^\s*(?:\((\d+)\)\s*)?(?:([A-Za-z一-鿿]{1,8})[：:]\s*)?')
+
+
+def unit_head(s):
+    """'(2) A：你好' -> (2, 'A', '你好'); the number and the speaker label are each None when absent."""
+    m = _UNIT_HEAD.match(s)
+    return (int(m.group(1)) if m.group(1) else None), m.group(2), s[m.end():]
+
+
+def finish_examples(seq):
+    """Group worked examples into exchanges (call / response). `seq` holds the parsed examples in book order, each with
+    `who` (printed speaker label or None) and `grp` (the printed "(n)" number or None), plus {'lost': True, who, grp}
+    placeholders for examples that could not be parsed. A new group starts at every "(n)" number; unnumbered labelled
+    rows (B：...) continue the group. A group is an exchange only when it has >= 2 examples, every one labelled, exactly
+    two speakers who strictly alternate, and nothing in it was lost; otherwise it is left ungrouped (never guessed). Kept examples get `turn`
+    ('A' | 'B': the literal label, else order of first appearance) and `xid` (group number, unique per note);
+    the working keys `who` / `grp` are removed and the lost placeholders dropped."""
+    groups, cur = [], None
+    for e in seq:
+        if cur is None or e.get('grp') is not None:
+            cur = []
+            groups.append(cur)
+        cur.append(e)
+    out = []
+    for gi, g in enumerate(groups, 1):
+        whos = [e.get('who') for e in g]
+        ok = len(g) >= 2 and all(whos) and not any(e.get('lost') for e in g) and len(set(whos)) == 2 and all(x != y for x, y in zip(whos, whos[1:]))
+        if ok:
+            order = []
+            for w in whos:
+                if w not in order:
+                    order.append(w)
+            lit = set(order) == {'A', 'B'}
+            for e, w in zip(g, whos):
+                e['turn'] = w if lit else 'AB'[order.index(w)]
+                e['xid'] = gi
+        for e in g:
+            e.pop('who', None)
+            e.pop('grp', None)
+            if not e.get('lost'):
+                out.append(e)
+    return out
+
+
+def apply_turns(pairs, lost=()):
+    """Copy `turn` / `exchange` onto the published examples. pairs: [(published example, parsed example)];
+    lost: parsed examples of the note that were not published (dropped by override, no English...)."""
+    bad = {e['xid'] for e in lost if e.get('xid')}
+    count = {}
+    for ex, e in pairs:
+        x = e.get('xid') if e else None
+        if x and x not in bad:
+            count[x] = count.get(x, 0) + 1
+    ids = {}
+    for ex, e in pairs:
+        x = e.get('xid') if e else None
+        if x and x not in bad and count[x] >= 2:
+            ex['turn'] = e['turn']
+            ex['exchange'] = ids.setdefault(x, len(ids) + 1)
+
+
 def parse_units(lines):
-    """Triples (hanzi, pinyin, english) from the worked-example blocks."""
+    """Triples (hanzi, pinyin, english) from the worked-example blocks (plus `turn` / `xid` for exchanges)."""
     units, cur = [], None
     for l in lines:
         s = l.strip()
@@ -494,6 +559,7 @@ def parse_units(lines):
             if cur:
                 units.append(cur)
             cur = {'h': (m.group(2) if m else s), 'p': '', 'e': ''}
+            cur['grp'], cur['who'], _ = unit_head(s)
             if m:
                 mm = re.match(r'^(?:[AB]|[一-鿿]{2,4})[：:]\s*(.*)$', cur['h'])
                 if mm:
@@ -517,8 +583,10 @@ def parse_units(lines):
     for u in units:
         h = norm_hanzi(u['h'])
         if h and u['p'] and u['e'] and CJK.search(h):
-            out.append({'hanzi': h, 'pinyin': re.sub(r'\s+', ' ', u['p']), 'english': re.sub(r'\s+', ' ', u['e'])})
-    return out
+            out.append({'hanzi': h, 'pinyin': re.sub(r'\s+', ' ', u['p']), 'english': re.sub(r'\s+', ' ', u['e']), 'who': u['who'], 'grp': u['grp']})
+        else:
+            out.append({'lost': True, 'who': u['who'], 'grp': u['grp']})
+    return finish_examples(out)
 
 
 def parse_grammar(L, vocab, warn):
@@ -652,13 +720,13 @@ def parse_grammar_decoded(rows, warn):
                 mode = 'ex'; continue
             if r['kind'] == 'other' and re.fullmatch(r'\d{2}', s):
                 continue                       # page number
-            m = re.match(r'^(?:\((\d+)\)\s*)?(?:(?:[AB]|[一-鿿]{2,4})[：:]\s*)?(.*)$', s)
+            m = re.match(r'^(?:\((\d+)\)\s*)?(?:([AB]|[一-鿿]{2,4})[：:]\s*)?(.*)$', s)
             is_unit_head = r['kind'] == 'hanzi' and (r['x'] in (71,) or bool(re.match(r'^\(\d+\)', s)) and mode == 'ex')
             if mode == 'ex' or r['x'] in (71, 94, 123):
                 if r['kind'] == 'hanzi' and (r['x'] == 71 or re.match(r'^\(\d+\)', s) or r['x'] == 88 and CJK.search(s)):
                     if cur:
                         units.append(cur)
-                    cur = {'h': m.group(2), 'p': '', 'e': '', 'x': r['x']}
+                    cur = {'h': m.group(3), 'p': '', 'e': '', 'x': r['x'], 'who': m.group(2), 'grp': int(m.group(1)) if m.group(1) else None}
                     continue
                 if cur is not None and r['kind'] == 'pinyin' and not cur['e']:
                     cur['p'] = (cur['p'] + ' ' + clean_pinyin_text(s)).strip(); continue
@@ -680,9 +748,11 @@ def parse_grammar_decoded(rows, warn):
             h = re.sub(r'^(?:\(\d+\))?(?:[AB]|[一-鿿]{2,4})[：:]', '', h)
             h = re.sub(r'[（(]B\d,L\d+[）)]$', '', h)
             if h and u['p'] and u['e'] and CJK.search(h):
-                ex.append({'hanzi': h, 'pinyin': re.sub(r'\s+', ' ', u['p']), 'english': re.sub(r'\s+', ' ', u['e'])})
+                ex.append({'hanzi': h, 'pinyin': re.sub(r'\s+', ' ', u['p']), 'english': re.sub(r'\s+', ' ', u['e']), 'who': u['who'], 'grp': u['grp']})
             else:
                 skipped += 1
+                ex.append({'lost': True, 'who': u['who'], 'grp': u['grp']})
+        ex = finish_examples(ex)
         notes.append({'num': n, 'title_lines': title_lines, 'expl': _clean_expl(' '.join(expl)), 'examples': ex,
                       'skipped': skipped, 'page': t['page']})
     return notes
@@ -763,21 +833,27 @@ def parse_grammar_decoded_b2(rows, warn):
         close()
         ex = []
         for u in units:
-            hs = _split_numbered_b2(u['h']) if re.search(r'\(\d+\).*\(\d+\)', u['h']) else [u['h']]
+            multi = bool(re.search(r'\(\d+\).*\(\d+\)', u['h']))
+            hs = _split_numbered_b2(u['h']) if multi else [u['h']]
             if len(hs) > 1:
                 ps = re.split(r'(?<=[.?!])\s+(?=[A-ZĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙ])', u['p'].strip())
                 es = re.split(r'(?<=[.?!])\s+(?=[A-Z])', u['e'].strip())
                 if not (len(ps) == len(hs) == len(es)):
-                    skipped += len(hs); continue
+                    skipped += len(hs)
+                    ex += [{'lost': True, 'who': None, 'grp': 9000 + k} for k in range(len(hs))]
+                    continue
             else:
                 ps, es = [u['p']], [u['e']]
-            for h0, p0, e0 in zip(hs, ps, es):
+            for k, (h0, p0, e0) in enumerate(zip(hs, ps, es)):
+                grp, who, _ = (9000 + k, None, '') if multi else unit_head(h0)
                 h = norm_hanzi(h0)
                 h = re.sub(r'^(?:\(\d+\))?\s*(?:[AB][：:])?\s*', '', h)
                 if h and p0 and e0 and CJK.search(h) and not u.get('intro'):
-                    ex.append({'hanzi': h, 'pinyin': re.sub(r'\s+', ' ', p0), 'english': re.sub(r'\s+', ' ', e0)})
+                    ex.append({'hanzi': h, 'pinyin': re.sub(r'\s+', ' ', p0), 'english': re.sub(r'\s+', ' ', e0), 'who': who, 'grp': grp})
                 else:
                     skipped += 1
+                    ex.append({'lost': True, 'who': who, 'grp': grp})
+        ex = finish_examples(ex)
         notes.append({'num': n, 'title_lines': title_lines, 'expl': _clean_expl(' '.join(expl)), 'examples': ex,
                       'skipped': skipped, 'page': t['page'], 'formulas': formulas, 'notes': ' '.join(note_txt)})
     return notes
@@ -826,22 +902,26 @@ def parse_grammar_decoded_b1(rows, warn):
             toks = pinyin_tokens(re.sub(r'\bhàn\s*/\s*hé\b', 'hàn', clean_pinyin_text(pend['p']))) if pend['p'] else []
             pos = 0
             for k, h in enumerate(pend['units']):
+                grp, who, h = unit_head(h)
                 hh = re.sub(r'[\s　]+', ' ', h).strip()
                 hh = re.sub(r'(?<![A-Za-z0-9]) | (?![A-Za-z0-9])', '', hh)    # keep a space only between two Latin words
                 hh = re.sub(r'^[A-Za-z一-鿿]{1,8}[：:]\s*', '', hh)
                 hh = re.sub(r'[（(]B\d,L\d+[）)]$', '', hh).strip()
                 if not CJK.search(hh) or not toks:
                     sk[0] += 1
+                    units.append({'lost': True, 'who': who, 'grp': grp})
                     continue
                 groups, nxt = align_line(hanzi_elements(hh), toks, pos)
                 if groups is None:
                     # could not align this unit: drop it (and the rest of the row's pinyin cannot be shared reliably)
                     warn(f'grammar {n}: example "{hh[:16]}" pinyin does not align; dropped')
                     sk[0] += 1
+                    units.append({'lost': True, 'who': who, 'grp': grp})
+                    units.extend({'lost': True, 'who': None, 'grp': None} for _ in pend['units'][k + 1:])
                     break
                 py = ' '.join(toks[pos:nxt])
                 pos = nxt
-                units.append({'hanzi': hh, 'pinyin': re.sub(r'\s+([,.?!;])', r'\1', py), 'english': pend['e'].strip()})
+                units.append({'hanzi': hh, 'pinyin': re.sub(r'\s+([,.?!;])', r'\1', py), 'english': pend['e'].strip(), 'who': who, 'grp': grp})
             pend = None
 
         for j in body_idx:
@@ -860,7 +940,7 @@ def parse_grammar_decoded_b1(rows, warn):
             if starts_unit:
                 flush()
                 in_ex = True
-                parts = [p for p in re.split(r'\s*\(\d+\)\s*|\s+(?=[AB][：:])', s) if p.strip()]
+                parts = [p.strip() for p in re.split(r'(?=\(\d+\))|(?<!\))\s+(?=[AB][：:])', s) if p.strip()]
                 pend = {'units': parts, 'p': '', 'e': ''}
                 continue
             if not in_ex:
@@ -883,6 +963,7 @@ def parse_grammar_decoded_b1(rows, warn):
             elif r['kind'] == 'hanzi' and 93 <= r['x'] <= 200 and CJK.search(s) and not pend['p']:
                 pend['units'][-1] += s
         flush()
+        units = finish_examples(units)
         notes.append({'num': n, 'title_lines': title_lines, 'expl': _clean_expl(' '.join(expl)), 'examples': units,
                       'skipped': sk[0], 'page': t['page']})
     return notes
@@ -948,20 +1029,23 @@ def _decoded_grammar(rich, ov, vocab, propers, warn, omissions):
         if not (t and patt and expl):
             omissions.append(f'grammar {n} ({" / ".join(g["title_lines"][1:3])}): no authored title/pattern/explanation; omitted')
             continue
-        exs = []
+        exs, pairs, lost = [], [], []
         for e in g['examples']:
             if e['hanzi'] in drop:
                 omissions.append(f'grammar {n}: example "{e["hanzi"][:16]}" dropped by override')
+                lost.append(e)
                 continue
             en = en_map.get(e['hanzi'])
             if not en:
                 omissions.append(f'grammar {n}: example "{e["hanzi"][:16]}" has no authored English; omitted')
+                lost.append(e)
                 continue
             py = e['pinyin']
             for a, b in fixp.items():
                 py = py.replace(a, b)
             py = py.replace("'", '’')
             exs.append(_example(e['hanzi'], py, en, vocab, propers, warn, n))
+            pairs.append((exs[-1], e))
         for e in g_ov.get('add_examples', {}).get(n, []):
             if e.get('pinyin'):
                 exs.append(_example(e['hanzi'], e['pinyin'].replace("'", '’'), e['english'], vocab, propers, warn, n))
@@ -969,6 +1053,7 @@ def _decoded_grammar(rich, ov, vocab, propers, warn, omissions):
                 segs, py = auto_segs(e['hanzi'], vocab)
                 exs.append({'hanzi': e['hanzi'], 'pinyin': py, 'english': e['english'], 'segs': segs})
                 warn(f'grammar {n}: example "{e["hanzi"][:16]}" has no printed pinyin; generated by pypinyin (verify)')
+        apply_turns(pairs, lost)          # exchange / turn: call-and-response grouping (only when the book labels A / B)
         if g['skipped']:
             omissions.append(f'grammar {n}: {g["skipped"]} printed example sentence(s) without pinyin (quotes from other lessons / explanation samples) not published')
         if not exs:
@@ -979,6 +1064,8 @@ def _decoded_grammar(rich, ov, vocab, propers, warn, omissions):
         note = {'id': f'g{n}', 'title': title, 'pattern': patt, 'explanation': expl, 'examples': exs}
         if g_ov.get('watch_out', {}).get(n):
             note['watchOut'] = g_ov['watch_out'][n]
+        if n in g_ov.get('highlight', {}):
+            note['highlight'] = g_ov['highlight'][n]
         out.append(note)
     return out
 
@@ -1386,9 +1473,10 @@ def build_lesson(book, lesson, report):
             warn(f'grammar {g["num"]} omitted by override'); continue
         t = dict(g['title'], **g_ov.get('title', {}).get(str(g['num']), {}))
         patt = t.get('pattern') or t['en']
-        exs = []
+        exs, pairs = [], []
         for e in g['examples'][:8]:
             ex = {'hanzi': e['hanzi'], 'pinyin': e['pinyin'], 'english': e['english']}
+            pairs.append((ex, e))
             # segs when the pinyin aligns
             toks = pinyin_tokens(e['pinyin'])
             groups, nxt = align_line(hanzi_elements(e['hanzi']), toks, 0)
@@ -1399,12 +1487,16 @@ def build_lesson(book, lesson, report):
                     if ''.join(s['h'] for s in segs) == e['hanzi']:
                         ex['segs'] = segs
             exs.append(ex)
+        apply_turns(pairs, g['examples'][8:])
         if not exs:
             warn(f'grammar {g["num"]} ("{patt}"): no worked examples with pinyin were found')
         title_obj = {'en': t['en']}
         if t.get('zh'):
             title_obj['zh'] = t['zh']
-        grammar.append({'id': f'g{g["num"]}', 'title': title_obj, 'pattern': patt, 'explanation': [g['expl']], 'examples': exs})
+        note = {'id': f'g{g["num"]}', 'title': title_obj, 'pattern': patt, 'explanation': [g['expl']], 'examples': exs}
+        if str(g['num']) in g_ov.get('highlight', {}):
+            note['highlight'] = g_ov['highlight'][str(g['num'])]
+        grammar.append(note)
 
     if book >= 5:
         grammar = build_grammar5(ov, vocab, warn)
@@ -1466,6 +1558,8 @@ def build_grammar5(ov, vocab, warn):
         note = {'id': f'g{n}', 'title': title, 'pattern': g['pattern'], 'explanation': g['explanation'], 'examples': exs}
         if g.get('watch_out'):
             note['watchOut'] = g['watch_out']
+        if 'highlight' in g:
+            note['highlight'] = g['highlight']
         out.append(note)
         warn(f'grammar {n}: example pinyin generated by pypinyin (verify)')
     if len(out) != 3:

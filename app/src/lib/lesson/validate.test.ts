@@ -17,6 +17,42 @@ function rejects(x: unknown, path: string, text: string) {
   expect(errors.find((e) => e.startsWith(path) && e.includes(text)), errors.join('\n') || 'no errors').toBeDefined()
 }
 
+describe('validateLesson: grammar exchanges and highlight', () => {
+  const withExamples = () => {
+    const l = copy()
+    const ex = l.grammar[0].examples[0]
+    l.grammar[0].examples = [{ ...ex }, { ...ex }, { ...ex }]
+    return l
+  }
+  it('accepts turn/exchange pairs and a highlight list (old files without them stay valid)', () => {
+    const l = withExamples()
+    l.grammar[0].examples[0].turn = 'A'; l.grammar[0].examples[0].exchange = 1
+    l.grammar[0].examples[1].turn = 'B'; l.grammar[0].examples[1].exchange = 1
+    l.grammar[0].highlight = ['不但', '而且']
+    expect(errorsOf(l)).toEqual([])
+    l.grammar[0].highlight = []
+    expect(errorsOf(l)).toEqual([])
+  })
+  it('rejects a bad turn, an unpaired turn/exchange, a lone or split exchange and a bad highlight', () => {
+    const a = withExamples(); a.grammar[0].examples[0].turn = 'C'; a.grammar[0].examples[0].exchange = 1
+    rejects(a, 'grammar[0].examples[0].turn', 'expected "A" or "B"')
+    const b = withExamples(); b.grammar[0].examples[0].turn = 'A'
+    rejects(b, 'grammar[0].examples[0]', 'go together')
+    const c = withExamples(); c.grammar[0].examples[0].turn = 'A'; c.grammar[0].examples[0].exchange = 1
+    rejects(c, 'grammar[0].examples[0].exchange', 'only one example')
+    const d = withExamples()
+    d.grammar[0].examples[0].turn = 'A'; d.grammar[0].examples[0].exchange = 1
+    d.grammar[0].examples[2].turn = 'B'; d.grammar[0].examples[2].exchange = 1
+    rejects(d, 'grammar[0].examples[0].exchange', 'must be consecutive')
+    const e = withExamples(); e.grammar[0].examples[0].turn = 'A'; e.grammar[0].examples[0].exchange = 0
+    rejects(e, 'grammar[0].examples[0].exchange', 'positive integer')
+    const f = withExamples(); f.grammar[0].highlight = ['不但', '']
+    rejects(f, 'grammar[0].highlight', 'must not be empty')
+    const g = withExamples(); g.grammar[0].highlight = 'x'
+    rejects(g, 'grammar[0].highlight', 'list of strings')
+  })
+})
+
 describe('validateLesson: good files', () => {
   it('accepts the mini fixture', () => {
     expect(errorsOf(mini)).toEqual([])

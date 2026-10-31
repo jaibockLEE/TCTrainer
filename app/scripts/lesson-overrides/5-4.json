@@ -66,7 +66,10 @@
      "english": "This house is in a good location and has convenient transportation, yet the rent is not expensive, so someone rented it very quickly."
     }
    ],
-   "watch_out": "Put 卻 after the subject: 他卻不來 (not 卻他不來)."
+   "watch_out": "Put 卻 after the subject: 他卻不來 (not 卻他不來).",
+   "highlight": [
+    "卻"
+   ]
   },
   {
    "zh": "每到…，都…",
@@ -112,6 +115,9 @@
      "hanzi": "他買了很多紀念品帶回國送給朋友，其中最受歡迎的是臺灣茶。",
      "english": "He bought many souvenirs to take home as gifts for friends, and the most popular of them was Taiwanese tea."
     }
+   ],
+   "highlight": [
+    "其中"
    ]
   }
  ],

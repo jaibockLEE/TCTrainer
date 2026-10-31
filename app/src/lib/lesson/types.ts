@@ -65,6 +65,10 @@ export interface GrammarExample {
   audio?: ClipRef
   /** If the example is a dialogue line, its id (audio/segs then come from the line). */
   lineRef?: string
+  /** Which side of a call/response this example is: 'A' calls, 'B' answers. Set together with `exchange`. */
+  turn?: 'A' | 'B'
+  /** Examples of one note that share an exchange number are one call/response (consecutive, shown as a small dialogue). */
+  exchange?: number
 }
 
 export interface GrammarNote {
@@ -77,6 +81,9 @@ export interface GrammarNote {
   examples: GrammarExample[]
   /** Common mistake / contrast, shown in a warning-colored box. */
   watchOut?: string
+  /** Hanzi fragments to bold in the examples (e.g. ['不但', '而且']). Used instead of the literal Chinese of `pattern`;
+   *  needed when the pattern has none, or when its literal text is wider than the grammar point. [] = mark nothing. */
+  highlight?: string[]
 }
 
 /** Cards shown before any question. */
