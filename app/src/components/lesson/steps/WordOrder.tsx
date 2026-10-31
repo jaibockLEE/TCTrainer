@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import type { Seg } from '../../../lib/lesson/types'
+import { showReading } from './reading'
 import {
   ClipControls, Mixed, Prompt, TextHint, TileBank, useCheckable, useClip, useStopwatch, usePromptFocus,
   useTextHint, type StepProps, type Tile,
@@ -45,6 +46,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
 
   const answerTiles: Tile[] = order.map((k) => ({ key: k, seg: bank[Number(k)].seg }))
   const bankTiles: Tile[] = bank.map((t) => ({ ...t, used: order.includes(t.key) }))
+  const reading = showReading(step, graded)
   const state = graded ? (feedback.correct ? 'right' : 'wrong') : undefined
 
   return (
@@ -65,12 +67,13 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
           disabled={graded}
           label={`Your answer: ${answerTiles.map((t) => t.seg.h).join(' ') || 'empty'}`}
           state={state}
+          showReading={reading}
           live
           empty={<span className="st-empty-hint">Tap the words below</span>}
         />
       </div>
       {graded && feedback.nearMiss && <p className="st-near-miss" role="status">Right words, wrong order.</p>}
-      <TileBank tiles={bankTiles} onTap={place} disabled={graded} label="Word bank" />
+      <TileBank tiles={bankTiles} onTap={place} disabled={graded} label="Word bank" showReading={reading} />
       {inline && !graded && (
         <button type="button" className="primary st-check" disabled={order.length === 0} onClick={stableCheck}>Check</button>
       )}

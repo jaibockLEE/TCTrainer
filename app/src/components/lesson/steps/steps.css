@@ -70,11 +70,14 @@
 .st-near-miss { color: var(--hard); font-weight: 600; margin: 0; text-align: center; }
 
 /* match pairs */
-.st-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
-.st-pair-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* Both columns share the same grid rows (subgrid), so row i holds left[i] and right[i] and each
+   row is as tall as its taller button; wrapped text grows both. */
+.st-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--pair-rows, 5), auto); gap: 10px 12px; }
+.st-pair-col { display: grid; grid-row: 1 / span var(--pair-rows, 5); grid-template-rows: subgrid; row-gap: 10px; min-width: 0; }
 .st-pair {
   min-height: 56px; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface);
   display: flex; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere;
+  font-size: clamp(0.875rem, 3.8vw, 1rem); line-height: 1.25; min-width: 0;
 }
 .st-pair .st-hanzi { font-size: 1.5rem; }
 .st-pair[aria-pressed='true'] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
@@ -94,3 +97,8 @@
 .st-remind-btn { min-height: 44px; }
 .st-remind-sub { color: var(--muted); font-size: 0.85em; }
 .st-remind-cards { display: flex; flex-direction: column; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+
+/* word card audio pair: normal + slow, same size */
+.gl-hear-normal, .gl-hear-slow { min-width: 44px; min-height: 44px; display: grid; place-items: center; cursor: pointer; }
+.gl-hear-normal { color: var(--accent); border-color: var(--accent); }
+.gl-hear-normal:focus-visible, .gl-hear-slow:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

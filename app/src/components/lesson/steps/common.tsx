@@ -31,6 +31,14 @@
  *   - Keyboard: choices respond to keys 1..N while unanswered (window listener, ignored when
  *     typing in an input). word-order: Backspace returns the last tile. Enter on the Check
  *     button is the host's/native button behavior.
+ *   - READING RULE (owner feedback): steps where the task is to listen to or read Chinese and
+ *     translate hide pinyin/zhuyin until the answer is graded, so learners use the audio/hanzi
+ *     and not the reading. One source of truth: `showReading(step, graded)` in ./reading.ts;
+ *     steps pass its result to SegLine / TileBank / HanziReading (they render no reading when
+ *     false). Always shown: steps that test the reading (vocab-choice *-pinyin, match-pairs
+ *     with pinyin), speak-line, teach/intro screens, the dialogue player, word cards (incl.
+ *     'Remind me'). After grading the reading is revealed in the step and the feedback sheet.
+ *     Where shown, <Reading> follows the user's pinyin/zhuyin/both setting.
  *   - Focus: on mount the step prompt (`.st-prompt`, tabIndex -1) receives focus (no scroll)
  *     so screen readers announce the question.
  */
@@ -320,8 +328,9 @@ export function ChoiceList({ items, label, graded, rightIndex, onChoose }: {
 export interface Tile { key: string; seg: Seg; used?: boolean }
 
 /** A word tile; a real button, Space/Enter toggles it. */
-export function TileButton({ seg, onClick, disabled, state = 'idle' }: {
+export function TileButton({ seg, onClick, disabled, state = 'idle', showReading = true }: {
   seg: Seg
+  showReading?: boolean
   onClick: () => void
   disabled?: boolean
   state?: OptionState
@@ -329,13 +338,14 @@ export function TileButton({ seg, onClick, disabled, state = 'idle' }: {
   return (
     <button type="button" className={`st-tile st-${state}`} onClick={onClick} disabled={disabled} aria-label={seg.h}>
       <Hanzi text={seg.h} />
-      {seg.p ? <Reading pinyin={seg.p} /> : null}
+      {showReading && seg.p ? <Reading pinyin={seg.p} /> : null}
     </button>
   )
 }
 
 /** A wrapping row of tiles. Used tiles keep their slot as an empty placeholder (bank). */
-export function TileBank({ tiles, onTap, disabled, label, state, live, empty }: {
+export function TileBank({ tiles, onTap, disabled, label, state, live, empty, showReading = true }: {
+  showReading?: boolean
   tiles: Tile[]
   onTap: (key: string) => void
   disabled?: boolean
@@ -351,7 +361,7 @@ export function TileBank({ tiles, onTap, disabled, label, state, live, empty }: 
       {tiles.map((t) =>
         t.used
           ? <span key={t.key} className="st-tile st-ghost" aria-hidden="true"><Hanzi text={t.seg.h} /></span>
-          : <TileButton key={t.key} seg={t.seg} state={state} disabled={disabled} onClick={() => onTap(t.key)} />,
+          : <TileButton key={t.key} seg={t.seg} state={state} showReading={showReading} disabled={disabled} onClick={() => onTap(t.key)} />,
       )}
     </div>
   )

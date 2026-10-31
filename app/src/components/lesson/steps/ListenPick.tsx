@@ -2,6 +2,7 @@
 // Readings of the audio line stay hidden until answered; "Show text" appears after 2 replays
 // and is reported as meta.hintsUsed. Response: { index }.
 import type { ExerciseStep } from '../../../lib/lesson/steps'
+import { showReading } from './reading'
 import {
   ChoiceList, ClipControls, findLine, HanziReading, Mixed, Prompt, TextHint, useClip, useStopwatch,
   usePromptFocus, useTextHint, type StepProps,
@@ -16,10 +17,11 @@ export function ListenPick({ step, lesson, player, onAnswer, feedback, autoPlay 
   const focusRef = usePromptFocus()
   const clip = useClip(player, step.audio, step.tts ?? line?.tts ?? answer.hanzi, autoPlay)
   const hint = useTextHint(clip.replays, feedback !== null)
+  const reading = showReading(step, feedback !== null)
   const items = step.options.map((o, i) => ({
     key: `${i}:${o.hanzi}`,
     content: step.ask === 'line'
-      ? <HanziReading hanzi={o.hanzi} pinyin={o.pinyin} />
+      ? <HanziReading hanzi={o.hanzi} pinyin={reading ? o.pinyin : undefined} />
       : <Mixed text={o.english} />,
   }))
   return (
@@ -27,7 +29,7 @@ export function ListenPick({ step, lesson, player, onAnswer, feedback, autoPlay 
       <Prompt focusRef={focusRef}>{step.ask === 'line' ? 'Listen, then tap the line you heard' : 'Listen, then tap the English meaning of the line'}</Prompt>
       <ClipControls clip={clip} />
       <TextHint hint={hint}>
-        <HanziReading hanzi={answer.hanzi} pinyin={answer.pinyin} />
+        <HanziReading hanzi={answer.hanzi} pinyin={reading ? answer.pinyin : undefined} />
         <span>{answer.english}</span>
       </TextHint>
       <ChoiceList

@@ -43,7 +43,9 @@ export function WordCard({ word, lesson, player, heard, onHear, compact = false 
           <span className="gl-english"><Mixed text={word.english} /></span>
         </button>
         <div className="gl-word-audio">
-          <span className="gl-play-icon" aria-hidden="true">▶</span>
+          <button type="button" className="gl-mini gl-hear-normal" onClick={() => hear(false)} aria-label={`Play ${word.hanzi}`} title="Play">
+            <span aria-hidden="true">▶</span>
+          </button>
           <button type="button" className="gl-mini gl-hear-slow" onClick={() => hear(true)} aria-label={`Hear ${word.hanzi} slowly`}>🐢</button>
           {heard && <span className="gl-heard" role="img" aria-label="heard">✓</span>}
         </div>

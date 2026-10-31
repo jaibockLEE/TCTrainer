@@ -1,6 +1,6 @@
 // match-pairs: tap one item from each column to pair them. Wrong pairings are counted, not blocked.
 // Commits once, when every pair is matched: { mistakes, matched }. Grading (<= 2 mistakes) is the host's.
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, type CSSProperties, useRef, useState } from 'react'
 import { speakMatchedWord } from '../../../lib/lesson/answerAudio'
 import { hashSeed, mulberry32, shuffle } from '../../../lib/lesson/rng'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
@@ -60,7 +60,7 @@ export function MatchPairs({ step, lesson, player, onAnswer, feedback }: StepPro
   return (
     <div className="st">
       <Prompt focusRef={focusRef}>Tap a Chinese word, then tap its {step.rightKind === 'pinyin' ? 'pronunciation' : 'English meaning'}</Prompt>
-      <div className="st-pairs">
+      <div className="st-pairs" style={{ '--pair-rows': step.pairs.length } as CSSProperties}>
         <div className="st-pair-col" role="group" aria-label="Characters">
           {step.pairs.map((p) => (
             <button key={p.id} type="button" className={`st-pair ${cls('left', p.id)}`} lang="zh-TW"

@@ -1,6 +1,7 @@
 // translate-choice: read a line (hanzi + reading), pick the English. Response: { picked: string }.
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { Reading } from '../../Reading'
+import { showReading } from './reading'
 import {
   ChoiceList, findLine, Hanzi, Mixed, PlayButton, Prompt, useClip, useStopwatch, usePromptFocus, type StepProps,
 } from './common'
@@ -18,7 +19,7 @@ export function TranslateChoice({ step, lesson, player, onAnswer, feedback }: St
       <Prompt focusRef={focusRef}>Tap the English meaning of this sentence</Prompt>
       <div className="st-stimulus">
         <Hanzi text={step.hanzi} />
-        <Reading pinyin={step.pinyin} />
+        {showReading(step, feedback !== null) && <Reading pinyin={step.pinyin} />}
         <PlayButton busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label="Play audio" />
       </div>
       <ChoiceList

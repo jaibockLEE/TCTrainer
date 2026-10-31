@@ -1,6 +1,7 @@
 // cloze: a sentence with one word missing; pick the word. Response: { picked: hanzi }.
 import { useState } from 'react'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
+import { showReading } from './reading'
 import { RemindMe, useRemind } from './RemindMe'
 import {
   ChoiceList, Hanzi, Mixed, PlayButton, Prompt, SegLine, segsText, useClip, useStopwatch, usePromptFocus,
@@ -24,6 +25,7 @@ export function Cloze({ step, lesson, player, onAnswer, feedback }: StepProps<St
       <div className="st-stimulus">
         <SegLine
           segs={step.segs}
+          showReading={showReading(step, graded)}
           blank={step.blank}
           fill={picked}
           fillState={graded ? (picked === right ? 'right' : 'wrong') : 'selected'}
