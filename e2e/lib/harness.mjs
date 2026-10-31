@@ -61,7 +61,17 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
     window.addEventListener('unhandledrejection', (e) => console.error('UNHANDLED REJECTION: ' + (e.reason?.stack ?? e.reason)))
     window.__media = new Set()
     const play = HTMLMediaElement.prototype.play
-    HTMLMediaElement.prototype.play = function (...a) { window.__media.add(this); return play.apply(this, a) }
+    // __said counts word playbacks (per-word recordings and computer-voice utterances); lesson-track clips are not counted.
+    window.__said = 0
+    HTMLMediaElement.prototype.play = function (...a) {
+      window.__media.add(this)
+      if (!String(this.src).includes('lessons/audio')) window.__said++
+      return play.apply(this, a)
+    }
+    if (window.speechSynthesis) {
+      const speak = speechSynthesis.speak.bind(speechSynthesis)
+      speechSynthesis.speak = (u) => { window.__said++; return speak(u) }
+    }
   })
   return page
 }
@@ -277,9 +287,13 @@ export async function playRun(page, opts) {
       continue
     }
     const hBefore = await heartsNow(page)
+    const saidBefore = await page.evaluate(() => window.__said)
     try { await act(page, step, how) } catch (e) { await shot(page, `${opts.prefix}-FAIL-${step.type}`); console.log('act failed', step.id, JSON.stringify(step).slice(0, 400), await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 400))); throw e }
     log.answered++
     await page.waitForSelector('.gl-sheet', { timeout: 6000 })
+    await wait(700) // the answer is spoken ~350 ms after the sheet opens
+    log.said ??= []
+    log.said.push({ type: step.type, mode: step.mode, how, pairs: step.pairs?.length, delta: (await page.evaluate(() => window.__said)) - saidBefore })
     if (how === 'wrong') {
       await wait(100)
       log.hearts.push({ step: step.id, before: hBefore, after: await heartsNow(page), attempt: wrap.attempt })

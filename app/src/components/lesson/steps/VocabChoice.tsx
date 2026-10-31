@@ -41,15 +41,12 @@ export function VocabChoice({ step, lesson, player, onAnswer, feedback, autoPlay
     else playWord(word).then(done, done)
   }, [word])
 
-  // Audio prompts play on mount; text prompts play the word once graded (like the Review choice).
+  // Audio prompts play on mount. Text prompts are silent until the answer is right: the
+  // feedback sheet then says the word once (see lib/lesson/answerAudio.ts).
   useEffect(() => {
     if (isAudio && autoPlay && autoplay) play(false)
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useEffect(() => {
-    if (feedback && !isAudio && autoplay) play(false)
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [feedback !== null])
 
   const question = INSTRUCTION[step.mode]
   const rightIndex = step.options.indexOf(step.answer)

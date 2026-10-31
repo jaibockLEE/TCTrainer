@@ -65,6 +65,25 @@ async function dialogueChecks(page, lessonJson, netAudio) {
   check('Stop clears playback', !(await exists(page, '.gl-line.gl-active')) && (await text(page, '.gl-playall'))?.includes('Play all'))
 }
 
+// "Say the answer after a correct answer": word playback counts per answered step (log.said).
+function sayChecks(said, on) {
+  const rows = (said ?? [])
+  const pick = (f) => rows.filter(f)
+  const fmt = (r) => JSON.stringify(r.map((x) => [x.type, x.mode, x.how, x.delta]))
+  const text = pick((s) => s.type === 'vocab-choice' && !String(s.mode).startsWith('audio-'))
+  const pairs = pick((s) => s.type === 'match-pairs')
+  if (on) {
+    const ok = text.filter((s) => s.how === 'correct')
+    const bad = text.filter((s) => s.how === 'wrong')
+    if (ok.length) check('speakCorrect on: correct vocab-choice plays the word exactly once', ok.every((s) => s.delta === 1), fmt(ok))
+    if (bad.length) check('speakCorrect on: wrong vocab-choice plays nothing', bad.every((s) => s.delta === 0), fmt(bad))
+    if (pairs.length) check('speakCorrect on: match-pairs plays one word per correct pair, none for wrong pairings', pairs.every((s) => s.delta === s.pairs), fmt(pairs))
+    check('speakCorrect on: checked at least one vocab-choice or match-pairs step', text.length + pairs.length > 0)
+  } else {
+    check('speakCorrect off: vocab-choice and match-pairs are silent', text.length + pairs.length > 0 && [...text, ...pairs].every((s) => s.delta === 0), fmt([...text, ...pairs]))
+  }
+}
+
 // =====================================================================================
 export async function guidedRun() {
   const T = env.target
@@ -112,6 +131,7 @@ export async function guidedRun() {
   check('vocab word audio (playWord) loaded', (logA.vocabAudio ?? []).length === 0 || logA.vocabAudio.every((s) => s < 400), JSON.stringify(logA.vocabAudio))
   const speakOk = logA.spoke.length >= 1
   check('speak-line: headless fallback to self-report works', speakOk && logA.spoke.filter((s) => s.how !== 'skip').every((s) => s.self), JSON.stringify(logA.spoke))
+  sayChecks(logA.said, true)
   check('R1 reached Summary', await exists(page, '.gl-summary'))
   const sumText = await text(page, '.gl-summary')
   console.log('Summary:', sumText)
@@ -216,6 +236,19 @@ export async function guidedRun() {
   check('early exit does NOT mark complete (runs/completedAt unchanged)', runsAfter.runs === runsBefore.runs && +new Date(runsAfter.completedAt) === +new Date(runsBefore.completedAt), `runs ${runsBefore.runs}->${runsAfter.runs}`)
   check('early exit keeps the answers recorded', dump.days.at(-1).answers.lesson > answersBefore, `${answersBefore} -> ${dump.days.at(-1).answers.lesson}`)
   await leaveSummary(page); await page.waitForSelector('.lesson-head')
+  await page.close()
+
+  // ---- R5: "Say the answer" turned off -> silent -----------------------------------------
+  console.log('\n== R5: speakCorrect off ==')
+  page = await newPage(ctx, { tag: 'R5' }); watch(page)
+  await page.evaluateOnNewDocument(() => {
+    try { localStorage.setItem('tctrainer.settings', JSON.stringify({ ...JSON.parse(localStorage.getItem('tctrainer.settings') || '{}'), speakCorrect: false })) } catch { /* ignore */ }
+  })
+  await openLessonPage(page, T.book, T.lesson)
+  await page.click('.guided-card .primary')
+  await page.waitForSelector('.guided'); await wait(500)
+  const logE = await playRun(page, { prefix: 'light-r5', overflow: false, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
+  sayChecks(logE.said, false)
   await page.close()
   await ctx.close()
 }

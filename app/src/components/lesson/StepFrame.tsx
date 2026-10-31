@@ -1,7 +1,9 @@
 // Shell chrome for a guided lesson: top bar (exit, progress, hearts), exit confirm,
 // and the feedback sheet that follows each graded answer.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { playWord } from '../../lib/audio'
+import { playWord, stopAudio } from '../../lib/audio'
+import { speakCorrectAnswer } from '../../lib/lesson/answerAudio'
+import { getSettings } from '../../lib/settings'
 import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
 import type { Verdict } from '../../lib/lesson/grade'
@@ -10,6 +12,11 @@ import type { LessonFile } from '../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { findLine, Mixed, segsText } from './steps/common'
+
+/** Let the chime finish before the answer is spoken. */
+const CHIME_MS = 350
+/** Match-pairs: the last word was spoken at the tap; delay the verdict sound until it is done. */
+const AFTER_WORD_MS = 700
 
 function Hearts({ hearts, max }: { hearts: number; max: number }) {
   return (
@@ -129,7 +136,18 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
   useEffect(() => {
     if (sounded.current) return
     sounded.current = true
-    playSfx(verdict.correct ? 'correct' : heartLost ? 'heart-lost' : 'wrong')
+    const name = verdict.correct ? 'correct' : heartLost ? 'heart-lost' : 'wrong'
+    // Match-pairs already said the last word at the tap: let it finish before the sound.
+    if (step.type === 'match-pairs' && getSettings().speakCorrect) setTimeout(() => playSfx(name), AFTER_WORD_MS)
+    else playSfx(name)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Correct answer: after the short chime, say the word / sentence. Leaving the sheet
+  // (Continue, Escape, a new step) cancels it and silences anything still playing.
+  useEffect(() => {
+    const t = setTimeout(() => speakCorrectAnswer(step, verdict.correct, lesson, player), CHIME_MS)
+    return () => { clearTimeout(t); player.stop(); stopAudio() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

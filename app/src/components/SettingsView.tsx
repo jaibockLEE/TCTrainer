@@ -96,6 +96,10 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
           Sound effects
         </label>
         <label className="radio">
+          <input type="checkbox" checked={s.speakCorrect} onChange={(e) => updateSettings({ speakCorrect: e.target.checked })} />
+          Say the answer after a correct answer
+        </label>
+        <label className="radio">
           <input type="checkbox" checked={s.showXp} onChange={(e) => updateSettings({ showXp: e.target.checked })} />
           Show XP and levels
         </label>

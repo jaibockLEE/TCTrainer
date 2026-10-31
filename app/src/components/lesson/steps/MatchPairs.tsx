@@ -1,6 +1,7 @@
 // match-pairs: tap one item from each column to pair them. Wrong pairings are counted, not blocked.
 // Commits once, when every pair is matched: { mistakes, matched }. Grading (<= 2 mistakes) is the host's.
 import { useMemo, useRef, useState } from 'react'
+import { speakMatchedWord } from '../../../lib/lesson/answerAudio'
 import { hashSeed, mulberry32, shuffle } from '../../../lib/lesson/rng'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { Reading } from '../../Reading'
@@ -37,6 +38,7 @@ export function MatchPairs({ step, lesson, player, onAnswer, feedback }: StepPro
     if (leftId === rightId) {
       const next = new Set(matched).add(leftId)
       setMatched(next)
+      speakMatchedWord(leftId)
       setStatus(`Matched. ${next.size} of ${step.pairs.length}.`)
       if (next.size === step.pairs.length) {
         done.current = true

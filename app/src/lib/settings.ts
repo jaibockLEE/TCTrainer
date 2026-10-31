@@ -24,6 +24,8 @@ export interface Settings {
   lessonHearts: boolean
   /** Short sounds for right/wrong answers and lesson events. */
   soundEffects: boolean
+  /** Guided lessons: say the word or sentence aloud after a correct answer. */
+  speakCorrect: boolean
   /** Show XP, levels and the XP bar (on by default; off hides all XP UI). */
   showXp: boolean
   /** XP the student chose to aim for each week (null until chosen). Never changed by the app. */
@@ -49,6 +51,7 @@ const DEFAULTS: Settings = {
   notifyAsked: false,
   lessonHearts: true,
   soundEffects: true,
+  speakCorrect: true,
   showXp: true,
   weeklyXpGoal: null,
   showWeekly: true,
