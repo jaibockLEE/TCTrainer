@@ -1,4 +1,4 @@
-import HanziWriter, { type CharacterJson } from 'hanzi-writer'
+import type HanziWriter from 'hanzi-writer'
 import { useEffect, useRef, useState } from 'react'
 import { Rating, type Grade } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
@@ -6,21 +6,8 @@ import { gradeWriting } from '../../lib/grading'
 import { DEMO_MISTAKES, getWritingProfiles, recordWritingAttempt, writingMode, writingStatus, type AttemptOutcome, type WritingProfile } from '../../lib/writing'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
+import { createWriter, loadStrokes, writerSize } from './hanziWriter'
 import { AnswerButtons, NextButton, WordAnswer, type ExerciseProps } from './common'
-
-const strokeCache = new Map<string, Promise<CharacterJson>>()
-
-function loadStrokes(char: string): Promise<CharacterJson> {
-  if (!strokeCache.has(char)) {
-    strokeCache.set(char, fetch(`${import.meta.env.BASE_URL}hanzi/${encodeURIComponent(char)}.json`).then((r) => {
-      if (!r.ok) throw new Error(`No stroke data for ${char}`)
-      return r.json()
-    }))
-  }
-  return strokeCache.get(char)!
-}
-
-const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
 type Info = Record<string, { profile?: WritingProfile; strokes?: number }>
 type Mode = 'guided' | 'blank'
@@ -102,26 +89,15 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
     if (done || !loaded || !box.current) return
     if (skipped.includes(char)) { setIndex((i) => i + 1); return }
     const el = box.current
-    const size = Math.min(el.clientWidth, 300)
+    const size = writerSize(el)
     el.innerHTML = ''
     helpedNow.current = false
-    const w = HanziWriter.create(el, char, {
-      width: size,
-      height: size,
-      padding: 8,
-      showCharacter: false,
-      showOutline: tracing,
-      strokeColor: css('--text'),
-      outlineColor: css('--border'),
-      drawingColor: css('--text'),
-      highlightColor: css('--tone-4'),
-      drawingWidth: 24,
-      charDataLoader: (c, onLoad, onError) => {
-        loadStrokes(c).then(onLoad, (e) => {
-          onError(e)
-          setSkipped((s) => (s.includes(c) ? s : [...s, c]))
-          setTimeout(() => setIndex((i) => i + 1), 0)
-        })
+    const w = createWriter(el, char, {
+      size,
+      outline: tracing,
+      onMissing: (c) => {
+        setSkipped((s) => (s.includes(c) ? s : [...s, c]))
+        setTimeout(() => setIndex((i) => i + 1), 0)
       },
     })
     writer.current = w

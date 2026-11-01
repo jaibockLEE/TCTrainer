@@ -1,6 +1,6 @@
 // Browser smoke tests against the production build in ../app/dist.
 //   node smoke.mjs                  default CI set: guided run + Dexie upgrade/backups + offline
-//   node smoke.mjs --only=lesson    guided run only   (also: home | xp | progress | mastery | dexie | offline | coverage)
+//   node smoke.mjs --only=lesson    guided run only   (also: home | xp | progress | mastery | write | dexie | offline | coverage)
 //   node smoke.mjs --full           default set + play every lesson in lessons/index.json (slow; --book=N limits it)
 // Env: E2E_PORT (default: any free port), E2E_LESSON (e.g. 4-5), E2E_CHROME (path to a Chrome/Chromium binary).
 // Exits non-zero when any check fails.
@@ -33,6 +33,7 @@ try {
     ['xp', async () => (await import('./lib/xp.mjs')).xp()],
     ['progress', async () => (await import('./lib/progress.mjs')).progress()],
     ['mastery', async () => (await import('./lib/mastery.mjs')).mastery()],
+    ['write', async () => (await import('./lib/write.mjs')).write()],
     ['dexie', async () => (await import('./lib/data.mjs')).dexie()],
     ['offline', async () => (await import('./lib/data.mjs')).offline()],
     ['coverage', async () => (await import('./lib/lesson.mjs')).coverage({ book })],

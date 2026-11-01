@@ -1,15 +1,17 @@
 // Guided lesson shell: loads the lesson, builds the plan, drives the runner and hosts the step
 // components. Steps only report what the student did; this file grades, records and paces.
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ComponentProps } from 'react'
 import { State } from 'ts-fsrs'
 import { db } from '../../lib/db'
 import { dailyProgress, type Completion, type DailyProgress } from '../../lib/goal'
 import {
   buildPlan, discardRun, exitLesson, finishLesson, freshSeed, getClipPlayer, getLessonProgress, gradeStep, hasProgressed, initRun,
-  isExerciseStep, isTeachStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32,
+  isExerciseStep, isTeachStep, isWriteStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32,
   priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, settledWithin, snapshotOf, summarize, xpFor,
   type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type ResumeInfo, type RunState, type StepResponse,
+  type WriteStep,
 } from '../../lib/lesson'
+import { finishCharacter, loadWriteCandidates, rateCompletedWords, writeXpPaidChars } from '../../lib/lesson/writeResult'
 import { clearResumeIntent, getResumeIntent } from '../../lib/lesson/resume'
 import { syncNotifications } from '../../lib/notifications'
 import { recordLessonAnswer } from '../../lib/progress'
@@ -19,7 +21,9 @@ import { WORDS, WORDS_BY_ID, lessonKey } from '../../lib/vocab'
 import { canRecord } from '../../lib/voice'
 import { OutOfHearts } from './OutOfHearts'
 import { rateVocabAttempt } from './rateWord'
-import { recordSeen } from '../../lib/mastery'
+import { getMastery, needsRefresh, recordSeen, type MasteryRecord } from '../../lib/mastery'
+import strokeCharList from '../../data/strokeChars.json'
+import { loadStrokes } from '../exercises/hanziWriter'
 import { FeedbackSheet, StepFrame } from './StepFrame'
 import type { AnswerMeta, StepProps } from './steps/common'
 import { Cloze } from './steps/Cloze'
@@ -32,7 +36,10 @@ import { VocabChoice } from './steps/VocabChoice'
 import { WordOrder } from './steps/WordOrder'
 import { Summary } from './Summary'
 import { Teach } from './Teach'
+import { WriteChar, WriteSheet } from './steps/WriteChar'
 import './lesson.css'
+
+const STROKE_CHARS: ReadonlySet<string> = new Set(strokeCharList as string[])
 
 interface Props {
   book: number
@@ -49,6 +56,10 @@ interface Loaded {
   repeatToday: number
   /** The lesson file's size: a saved run is only valid against the same file. */
   sig: number
+  /** Mastery rows when the run began (the Summary lists words that moved up). */
+  masteryBefore: ReadonlyMap<string, MasteryRecord>
+  /** Characters that already earned write XP today. */
+  writeXpPaid: string[]
   /** Set when the student resumes: the saved run, carried on as it was. */
   resume?: { state: RunState; recordedXp: number; startXp: number | null }
 }
@@ -70,10 +81,11 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
   useEffect(() => {
     let live = true
     ;(async (): Promise<Load> => {
-      const [file, progress, review] = await Promise.all([
+      const [file, progress, review, masteryBefore] = await Promise.all([
         loadLesson(id),
         getLessonProgress(id).catch(() => undefined),
         db.cards.where('state').equals(State.Review).toArray().catch(() => []),
+        getMastery(),
       ])
       if (!file) throw new Error('This lesson is not available.')
       const sig = lessonBytes(id) ?? 0
@@ -84,6 +96,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
         const state = restoreState(snapshot, info.savedAt, Date.now())
         return {
           status: 'ready', lesson: file, plan: state.plan, seed: state.seed, repeatToday: priorRunsToday(progress), sig,
+          masteryBefore, writeXpPaid: state.writeXpPaid,
           resume: { state, recordedXp: snapshot.recordedXp, startXp: snapshot.startXp },
         }
       }
@@ -91,14 +104,23 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
       const avoidLines = await lastUsedLines(id)
       if (saved) await discardRun(id)
       const seed = freshSeed()
+      const lessonWords = WORDS.filter((w) => w.book === file.book && w.lesson === file.lesson)
+      const writeCandidates = await loadWriteCandidates(lessonWords, STROKE_CHARS, getSettings().writeInLessons).catch(() => undefined)
+      const reviewIds = new Set(review.map((c) => c.wordId))
       const plan = buildPlan(file, {
         words: WORDS,
         rng: mulberry32(seed),
         speakAvailable: canRecord,
-        knownWordIds: new Set(review.map((c) => c.wordId)),
+        knownWordIds: reviewIds,
         avoidLines,
+        writeCandidates,
+        mastery: masteryBefore,
+        reviewWordIds: reviewIds,
+        refreshWordIds: new Set([...reviewIds].filter((w) => needsRefresh(w, review))),
       })
-      return { status: 'ready', lesson: file, plan, seed, repeatToday: priorRunsToday(progress), sig }
+      const chars = plan.filter(isWriteStep).map((s) => s.char)
+      const writeXpPaid = chars.length ? await writeXpPaidChars(chars) : []
+      return { status: 'ready', lesson: file, plan, seed, repeatToday: priorRunsToday(progress), sig, masteryBefore, writeXpPaid }
     })().then(
       (r) => { if (live) setLoad(r) },
       (e: unknown) => {
@@ -155,9 +177,9 @@ function wordIdsOf(step: PlanStep | undefined): string[] {
 }
 
 function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
-  const { lesson, plan, seed, repeatToday, sig, resume } = loaded
+  const { lesson, plan, seed, repeatToday, sig, resume, masteryBefore, writeXpPaid } = loaded
   const [state, dispatch] = useReducer(runReducer, undefined, () =>
-    resume?.state ?? initRun(plan, { seed, now: Date.now(), hearts: getSettings().lessonHearts, repeatToday }))
+    resume?.state ?? initRun(plan, { seed, now: Date.now(), hearts: getSettings().lessonHearts, repeatToday, writeXpPaid }))
   const [player, setPlayer] = useState<ClipPlayer | null>(null)
   const [interacted, setInteracted] = useState(false)
   const [announce, setAnnounce] = useState('')
@@ -178,6 +200,9 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const writtenSeq = useRef(0)
   const answeredKey = useRef('')
   const finalized = useRef(false)
+  /** Words whose writing card was already rated in this run, and the rep last reported (a double report is ignored). */
+  const rated = useRef(new Set<string>())
+  const repKey = useRef('')
 
   // A resumed run counts the XP it had already earned, whatever else was studied in between.
   useEffect(() => {
@@ -234,6 +259,35 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       setAnnounce(`You lost a heart, ${left} left.`)
     } else setAnnounce('')
   }, [repeatToday])
+
+  // One finished rep of the character being written. The 5th rep resolves the step: its result (XP included)
+  // is read from the reducer here so the profile, mastery and XP writes use exactly what the runner decided.
+  const onWriteRep = useCallback((mistakes: number, assisted: boolean) => {
+    const s = latest.current
+    const cur = s.current
+    if (!cur || !isWriteStep(cur) || s.status !== 'asking' || s.phase !== 'practice') return
+    const rep = (s.partial?.stepId === cur.id ? s.partial.rep : 0) + 1
+    const key = `${s.restarts}:${cur.id}:${rep}`
+    if (repKey.current === key) return
+    repKey.current = key
+    const action = { type: 'WRITE_REP' as const, mistakes, assisted, now: Date.now() }
+    const next = runReducer(s, action)
+    dispatch(action)
+    const result = next.writes.length > s.writes.length ? next.writes[next.writes.length - 1] : null
+    if (!result || result.skipped) return
+    const xp = result.xp > 0 ? applyRepeatDiscount(result.xp, repeatToday) : 0
+    recordedXp.current += xp
+    pending.current = pending.current.then(async () => {
+      const strokes = await loadStrokes(result.char).then((d) => d.strokes.length, () => undefined)
+      await finishCharacter(result.char, result.reps, { strokes, xpAwarded: result.xp > 0 })
+      if (xp !== 0) await recordLessonAnswer('lesson', 0, xp)
+    }).catch(() => {})
+  }, [repeatToday])
+
+  const onWriteSkip = useCallback((rest: boolean) => {
+    setCheck({ ready: false, check: () => {} })
+    dispatch({ type: 'SKIP', rest, now: Date.now() })
+  }, [])
 
   const onContinue = useCallback(() => {
     setAnnounce('')
@@ -298,6 +352,9 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     ;(async () => {
       await settledWithin(pending.current, 5000)
       const s = latest.current
+      try {
+        for (const id of await rateCompletedWords(s.plan, s.writes, rated.current)) rated.current.add(id)
+      } catch { /* the writing cards are rated next time */ }
       const sum = summarize(s)
       let completion: Completion | null = null
       try {
@@ -321,7 +378,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   // Leaving keeps the run: it can be resumed any time in the next 14 days.
   const leave = useCallback(() => {
     void persist(true)
-    if (latest.current.results.length === 0) onDone()
+    if (latest.current.results.length === 0 && latest.current.writes.length === 0) onDone()
     else setExited(Date.now())
   }, [onDone, persist])
 
@@ -337,6 +394,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
         missed={missed}
         completion={celebration}
         recap={recap}
+        masteryBefore={masteryBefore}
         startXp={startXp}
         endXp={endXp}
         onCloseCelebration={() => setCelebration(null)}
@@ -345,7 +403,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     )
   }
 
-  const answered = state.results.length > 0
+  const answered = state.results.length > 0 || state.writes.length > 0 || !!state.partial
   const last = state.results[state.results.length - 1]
   const feedback = state.status === 'feedback' && state.verdict ? state.verdict : null
   const frame = {
@@ -377,6 +435,10 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
         <Teach key={`${step.id}#${step.attempt}`} step={step} lesson={lesson} player={player} onContinue={onContinue} />
       </StepFrame>
     )
+  }
+
+  if (step && isWriteStep(step)) {
+    return <WriteView step={step} state={state} frame={frame} autoPlay={interacted} onRep={onWriteRep} onSkip={onWriteSkip} onContinue={onContinue} />
   }
 
   const footer = exercise && (
@@ -436,4 +498,35 @@ function StepView({ step, onSkip, ...rest }: HostProps) {
     case 'comprehension': return <Comprehension {...rest} step={step} />
     case 'speak-line': return <SpeakLine {...rest} step={step} onSkip={onSkip} />
   }
+}
+
+/** The writing step: the square while reps are written, then the calm "character done" sheet. */
+function WriteView({ step, state, frame, autoPlay, onRep, onSkip, onContinue }: {
+  step: WriteStep
+  state: RunState
+  frame: Omit<ComponentProps<typeof StepFrame>, 'children' | 'footer'>
+  autoPlay: boolean
+  onRep: (mistakes: number, assisted: boolean) => void
+  onSkip: (rest: boolean) => void
+  onContinue: () => void
+}) {
+  const finished = state.status === 'feedback'
+  const rep = state.partial?.stepId === step.id ? state.partial.rep + 1 : 1
+  const result = finished ? state.writes[state.writes.length - 1] : undefined
+  const canSkipRest = state.writes.some((w) => w.skipped) && state.queue.slice(1).some(isWriteStep)
+  return (
+    <StepFrame {...frame} footer={finished && result && !result.skipped ? <WriteSheet key={step.id} result={result} onContinue={onContinue} /> : null}>
+      <div key={`${state.restarts}:${step.id}`} className="gl-step" data-step-id={step.id} data-attempt={step.attempt}>
+        <WriteChar
+          step={step}
+          rep={finished ? step.reps : rep}
+          finished={finished}
+          autoPlay={autoPlay}
+          canSkipRest={canSkipRest}
+          onRep={onRep}
+          onSkip={onSkip}
+        />
+      </div>
+    </StepFrame>
+  )
 }
