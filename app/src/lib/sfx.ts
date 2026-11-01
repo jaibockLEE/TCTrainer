@@ -1,5 +1,6 @@
 // Short synthesized sound effects (Web Audio; no asset files). Independent of the speech and
 // clip players: stopAudio()/stop hooks never touch this context, and nothing here stops speech.
+import { preparePlayback } from './audioSession'
 import { getSettings } from './settings'
 
 export type Sfx = 'correct' | 'wrong' | 'complete' | 'heart-lost' | 'level-up'
@@ -104,6 +105,17 @@ function unlockOnGesture() {
 
 unlockOnGesture()
 
+// Release the context when the page goes away (iOS keeps the audio hardware open until it is closed).
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => {
+    const c = ctx
+    ctx = null
+    master = null
+    waves.clear()
+    try { void c?.close().catch(() => {}) } catch { /* ignore */ }
+  })
+}
+
 interface Master { input: AudioNode }
 let master: Master | null = null
 const waves = new Map<string, PeriodicWave>()
@@ -173,6 +185,7 @@ export function playSfx(name: Sfx): void {
     if (!getSettings().soundEffects) return
     const c = context()
     if (!c) return
+    preparePlayback()
     resume(c)
     schedule(c, SOUNDS[name])
   } catch { /* sound is optional */ }

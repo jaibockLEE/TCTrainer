@@ -1,4 +1,5 @@
 // Ties the tone pipeline together: decode audio → pitch → syllables → tones.
+import { getAnalysisContext } from '../audioContext'
 import { classifyTones, expectedSyllables, shapeOf, syllableContour, type ExpectedSyllable, type Strictness, type ToneResult } from './classify'
 import { cleanPitch, medianSemitones, SAMPLE_RATE, trackPitch } from './pitch'
 import { segmentSyllables } from './segment'
@@ -50,20 +51,17 @@ export function analyzeSamples(samples: Float32Array, pinyin: string, opts: Anal
 /** Decodes any audio the browser can play (MP3, or a MediaRecorder WebM/MP4 clip) to 16 kHz mono. */
 export async function decodeTo16k(source: Blob | string): Promise<Float32Array> {
   const data = typeof source === 'string' ? await (await fetch(source)).arrayBuffer() : await source.arrayBuffer()
-  const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-  const ctx = new Ctx()
-  try {
-    const decoded = await ctx.decodeAudioData(data)
-    const length = Math.ceil(decoded.duration * SAMPLE_RATE)
-    const offline = new OfflineAudioContext(1, length, SAMPLE_RATE)
-    const src = offline.createBufferSource()
-    src.buffer = decoded
-    src.connect(offline.destination)
-    src.start()
-    return (await offline.startRendering()).getChannelData(0)
-  } finally {
-    ctx.close()
-  }
+  // The shared, long-lived context decodes (a new one per clip would pile up on iPhone).
+  const ctx = getAnalysisContext()
+  if (!ctx) throw new Error('Web Audio is not available')
+  const decoded = await ctx.decodeAudioData(data)
+  const length = Math.ceil(decoded.duration * SAMPLE_RATE)
+  const offline = new OfflineAudioContext(1, length, SAMPLE_RATE)
+  const src = offline.createBufferSource()
+  src.buffer = decoded
+  src.connect(offline.destination)
+  src.start()
+  return (await offline.startRendering()).getChannelData(0)
 }
 
 // ---- The learner's voice, remembered on this device ----

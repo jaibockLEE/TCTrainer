@@ -1,7 +1,38 @@
+import { useEffect, useState } from 'react'
+import { onMicNotice, type MicNotice } from '../lib/mic'
 import { applyUpdate, retryDownload, usePwaStatus } from '../lib/pwa'
 
-/** Offline download progress and update prompts, shown at the top of every screen. */
+/** Offline download progress and update prompts, shown at the top of every screen. Also the microphone notes. */
 export function AppStatus() {
+  return (
+    <>
+      <MicNoticeBar />
+      <PwaStatus />
+    </>
+  )
+}
+
+/** One short, dismissible note when the microphone is first needed in a launch (iPhone asks once per launch), or is blocked. */
+function MicNoticeBar() {
+  const [notice, setNotice] = useState<MicNotice | null>(null)
+  useEffect(() => onMicNotice(setNotice), [])
+  useEffect(() => {
+    if (!notice || notice.kind === 'denied') return
+    const t = setTimeout(() => setNotice(null), 9000)
+    return () => clearTimeout(t)
+  }, [notice])
+  if (!notice) return null
+  return (
+    <div className="app-status update mic-notice" role="status" aria-live="polite">
+      <div className="app-status-row">
+        <span>{notice.text}</span>
+        <button className="secondary small-btn" onClick={() => setNotice(null)}>OK</button>
+      </div>
+    </div>
+  )
+}
+
+function PwaStatus() {
   const status = usePwaStatus()
   if (status.kind === 'idle') return null
 

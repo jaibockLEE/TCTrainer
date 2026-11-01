@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const settings = { soundEffects: true }
-vi.mock('./settings', () => ({ getSettings: () => settings }))
+vi.mock('./settings', () => ({ getSettings: () => settings, subscribeSettings: () => () => {} }))
 
 class FakeParam {
   setValueAtTime = vi.fn()

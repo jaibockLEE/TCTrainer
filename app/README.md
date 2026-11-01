@@ -156,6 +156,36 @@ different margins, and each tone's average shape (the numbers to copy into
 recordings in a folder named by word ID (`b1-1-1.mp3`, …) and add it to
 `VOICES` in `tools/tune.ts`.
 
+## iPhone notes
+
+These were written without access to a real iPhone: the code is defensive and unit-tested with fakes
+(and the resource lifecycles are checked in Chrome by `e2e/lib/mic.mjs`), but the iOS behaviour itself
+needs a check on a device.
+
+Fixed (as far as the code can):
+
+- **Bugging out after 2-3 recordings.** Every recording used to open a new microphone request and a new
+  `AudioContext` for the loudness meter, and decoding opened another. Now there is one lazily created
+  analysis `AudioContext` (`lib/audioContext.ts`, closed on `pagehide`) and one microphone stream
+  (`lib/mic.ts`) reused by every attempt. The stream is muted between attempts and released after 45 s idle,
+  when the page is hidden, a few seconds after leaving a speaking screen, or by "Reset microphone" (offered after two failures in a row).
+  `Recorder`/`Capture` ignore late events from a dropped recording and cannot overlap.
+- **Other apps' audio cut off.** With "Let other apps' audio keep playing" (Settings, on by default) the app sets
+  `navigator.audioSession.type = 'ambient'` for word/clip audio, speech and sound effects, and
+  `'play-and-record'` only while the microphone is open (`lib/audioSession.ts`). Ambient audio follows
+  the iPhone silent switch: on silent, the app is silent too. Turn the setting off to play regardless.
+  Needs Safari 16.4 or later; elsewhere it does nothing.
+- **Microphone permission.** The app asks once per launch and reuses that stream. A short note says so the first time.
+  If the microphone is blocked it points to Settings.
+
+Cannot be fixed from a web page:
+
+- iOS asks for the microphone again each time a home-screen app is opened after being closed (a WebKit limitation).
+- **The ping** is most likely the system dictation sound that plays when speech recognition starts. It cannot be
+  suppressed from web code, so "Check words by voice (may play a sound on iPhone)" is off by default in an iPhone
+  home-screen app and the app then checks tones only. Turn it on to try word checking; recognition is unreliable in home-screen apps.
+- Ambient audio and the silent switch, as above.
+
 ## Running it
 
 ```sh

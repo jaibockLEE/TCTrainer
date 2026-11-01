@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { isIosStandalone } from './platform'
 import type { Strictness } from './tones/classify'
 
 export type Reading = 'pinyin' | 'zhuyin' | 'both'
@@ -38,6 +39,10 @@ export interface Settings {
   weeklyPromptDismissed: string | null
   /** Show mastery (learning evidence, not points): lesson percent, word levels, Progress section. Independent of showXp. */
   showMastery: boolean
+  /** Let other apps' audio (music, podcasts) keep playing while this app makes sound. Follows the iPhone silent switch. */
+  mixAudio: boolean
+  /** Check spoken words with the browser's speech recognition. Off by default in an iPhone home-screen app, where it plays a system sound. */
+  voiceWordCheck: boolean
 }
 
 const KEY = 'tctrainer.settings'
@@ -62,6 +67,8 @@ const DEFAULTS: Settings = {
   showWeekly: true,
   weeklyPromptDismissed: null,
   showMastery: true,
+  mixAudio: true,
+  voiceWordCheck: !isIosStandalone(),
 }
 
 function load(): Settings {
@@ -77,6 +84,12 @@ const listeners = new Set<() => void>()
 
 export function getSettings(): Settings {
   return current
+}
+
+/** Calls `fn` after every settings change. Returns an unsubscribe function. */
+export function subscribeSettings(fn: () => void): () => void {
+  listeners.add(fn)
+  return () => { listeners.delete(fn) }
 }
 
 export function updateSettings(patch: Partial<Settings>) {

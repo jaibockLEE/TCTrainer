@@ -96,6 +96,14 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
           Sound effects
         </label>
         <label className="radio">
+          <input type="checkbox" checked={s.mixAudio} onChange={(e) => updateSettings({ mixAudio: e.target.checked })} />
+          Let other apps' audio keep playing
+        </label>
+        <p className="note small">
+          Music or a podcast keeps going while this app makes sound. On an iPhone this audio then follows the
+          silent switch: with the switch on silent, this app is quiet too. Turn this off to play even when the phone is on silent.
+        </p>
+        <label className="radio">
           <input type="checkbox" checked={s.speakCorrect} onChange={(e) => updateSettings({ speakCorrect: e.target.checked })} />
           Say the answer after a correct answer
         </label>
@@ -159,6 +167,15 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
             {label} <small className="muted">{help}</small>
           </label>
         ))}
+        <label className="radio">
+          <input type="checkbox" checked={s.voiceWordCheck} onChange={(e) => updateSettings({ voiceWordCheck: e.target.checked })} />
+          Check words by voice (may play a sound on iPhone)
+        </label>
+        <p className="note small">
+          Your browser's speech recognition checks that you said the right words, on top of the tone check.
+          On an iPhone, starting it can play the system dictation sound, and in a home-screen app it is
+          often unavailable, so it is off there by default. With it off, your tones are still checked from the recording.
+        </p>
         <p className="note">
           {calibration >= CALIBRATION_RECORDINGS
             ? `Tuned to your voice from ${calibration} recordings.`

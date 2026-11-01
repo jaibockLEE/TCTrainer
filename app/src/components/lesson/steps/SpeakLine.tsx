@@ -13,7 +13,9 @@ import { SENTENCE_TONE_PASS, type SpeakResponse } from '../../../lib/lesson/grad
 import { biasPhrases, matchSegments, speechVerdict, summarize, type HeardSegment } from '../../../lib/speechMatch'
 import { analyzeLearner, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../../lib/tones/analyze'
 import { expectedSyllables } from '../../../lib/tones/classify'
-import { Capture, canRecognize, canRecord, listenOnce, probeOnDeviceRecognition, type RecognitionOutcome } from '../../../lib/voice'
+import { preparePlayback } from '../../../lib/audioSession'
+import { micErrorMessage, resetMic } from '../../../lib/mic'
+import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, recognitionSupported, type RecognitionOutcome } from '../../../lib/voice'
 import { SpeechResult } from '../../SpeechResult'
 import { ToneChart } from '../../ToneChart'
 import {
@@ -41,6 +43,8 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   const [phase, setPhase] = useState<Phase>('ready')
   const [level, setLevel] = useState(0)
   const [micError, setMicError] = useState<string | null>(null)
+  /** Microphone failures in a row; at two the learner is offered a full reset. */
+  const [micFails, setMicFails] = useState(0)
   const [noSpeech, setNoSpeech] = useState(false)
   const [attempts, setAttempts] = useState(0)
   const [learner, setLearner] = useState<ToneAnalysis | null>(null)
@@ -64,7 +68,10 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
       alive.current = false
       cap.cancel()
       listener.current?.cancel()
-      playback.current?.pause()
+      const el = playback.current
+      if (el) { el.pause(); el.removeAttribute('src') }
+      playback.current = null
+      leaveSpeaking()
     }
   }, [])
   useEffect(() => () => { if (clipUrl) URL.revokeObjectURL(clipUrl) }, [clipUrl])
@@ -133,10 +140,11 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
           setPhase('ready')
         },
       }, { recognize: canRecognize, phrases })
-      if (alive.current) setPhase('recording')
+      if (alive.current) { setMicFails(0); setPhase('recording') }
       else capture.current.cancel()
-    } catch {
-      setMicError('Could not use the microphone. Check that this site is allowed to use it, or say the line out loud and tell us how it went.')
+    } catch (e) {
+      setMicError(micErrorMessage(e, 'Could not use the microphone. Check that this site is allowed to use it, or say the line out loud and tell us how it went.'))
+      setMicFails((n) => n + 1)
       setPhase('ready')
     }
   }
@@ -144,9 +152,20 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   const playMine = () => {
     if (!clipUrl) return
     player.stop()
-    playback.current?.pause()
-    playback.current = new Audio(clipUrl)
-    void playback.current.play().catch(() => {})
+    preparePlayback()
+    // One element for every replay: a new one each time is never released on iPhone.
+    const el = (playback.current ??= new Audio())
+    el.pause()
+    el.src = clipUrl
+    void el.play().catch(() => {})
+  }
+
+  /** Tears down the microphone stream and analysis context and tries again from scratch. */
+  const resetMicrophone = () => {
+    capture.current.cancel()
+    resetMic()
+    setMicFails(0)
+    void startRecording()
   }
 
   /** The separate listen, for when the words could not be checked during the recording. */
@@ -186,6 +205,9 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
       )}
       {!graded && phase === 'ready' && canRecord && micError && (
         <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>Try the microphone again</button>
+      )}
+      {!graded && phase === 'ready' && canRecord && micError && micFails >= 2 && (
+        <button type="button" className="secondary sl-btn sl-reset-mic" onClick={resetMicrophone}>Reset microphone</button>
       )}
       {phase === 'recording' && (
         <div className="sl-recording">
@@ -237,7 +259,8 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
               <p className="note small">Speech recognition is done by your browser's online service.</p>
             </div>
           )}
-          {!canRecognize && <p className="note small">Words can't be checked in this browser. Your tones are checked from the recording.</p>}
+          {!canRecognize && recognitionSupported() && <p className="note small">Word checking is off (see Settings, Tone checking). Your tones are checked from the recording.</p>}
+          {!canRecognize && !recognitionSupported() && <p className="note small">Words can't be checked in this browser. Your tones are checked from the recording.</p>}
 
           {!graded && measurable && (
             <button type="button" className="primary sl-submit" onClick={() => commit({})}>Done</button>
