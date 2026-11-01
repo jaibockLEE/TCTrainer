@@ -144,7 +144,7 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .word-list li {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-areas: 'play main status' 'play english english';
+  grid-template-areas: 'play main status' 'play english english' 'play level level';
   gap: 2px 12px;
   align-items: center;
   padding: 10px 12px;

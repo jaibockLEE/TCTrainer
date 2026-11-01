@@ -2,9 +2,13 @@ import { useMemo } from 'react'
 import type { LessonProgress } from '../lib/db'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { nextGuided, sortIndex } from '../lib/lesson/next'
+import { useMastery } from '../lib/mastery'
+import { useSettings } from '../lib/settings'
 import { discardRun, resumeLabel, setResumeIntent, useSavedRuns } from '../lib/lesson/resume'
 import { lessonKey } from '../lib/vocab'
+import { chooseSuggestion } from './masteryView'
 import './home-guided.css'
+import './mastery.css'
 
 interface Props {
   index: LessonIndexEntry[]
@@ -18,6 +22,12 @@ interface Props {
 export function GuidedPanel({ index, progress, active, onGuided }: Props) {
   const runs = useSavedRuns()
   const next = useMemo(() => nextGuided(index, progress, active, runs), [index, progress, active, runs])
+  const mastery = useMastery()
+  const { showMastery } = useSettings()
+  const suggestion = useMemo(
+    () => (showMastery && next ? chooseSuggestion(index, mastery, next.entry) : null),
+    [showMastery, index, mastery, next],
+  )
   const books = useMemo(() => {
     const m = new Map<number, LessonIndexEntry[]>()
     for (const e of sortIndex(index)) m.set(e.book, [...(m.get(e.book) ?? []), e])
@@ -60,6 +70,11 @@ export function GuidedPanel({ index, progress, active, onGuided }: Props) {
         >
           Start over<span className="guided-sr"> guided lesson: Book {entry.book} lesson {entry.lesson}</span>
         </button>
+      )}
+      {suggestion && (
+        <p className="guided-suggest" data-testid="mastery-suggestion">
+          <button type="button" onClick={() => onGuided(suggestion.book, suggestion.lesson)}>{suggestion.text}</button>
+        </p>
       )}
       {offline && <p className="note">Needs a connection unless the book is saved offline.</p>}
       <details className="guided-picker">

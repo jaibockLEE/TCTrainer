@@ -6,6 +6,7 @@ import {
   GOAL_MAX, GOAL_MIN, GOAL_STEP, barChartModel, chartSummary, compareLine, dateKey, formatXp, lineChartModel, paceLabel,
   parseCustomGoal, pointsAttr, presetFor, recapText, tableRows, weekLabel, weekName, type WeekLike,
 } from './progressModel'
+import { MasterySection } from './MasterySection'
 import { xpBarModel } from './xpView'
 import './xp.css'
 import './progress.css'
@@ -202,7 +203,7 @@ function History({ weeks, goal }: { weeks: WeekLike[]; goal: number | null }) {
 }
 
 export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void }) {
-  const { showXp, showWeekly } = useSettings()
+  const { showXp, showWeekly, showMastery } = useSettings()
   const lifetime = useLifetimeXp()
   const weekly = useWeekly()
 
@@ -214,6 +215,7 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
           <p className="note">XP and levels are hidden. You can show them again with “Show XP and levels” in Settings.</p>
           <button type="button" className="secondary" onClick={onOpenSettings}>Open Settings</button>
         </div>
+        {showMastery && <MasterySection />}
       </section>
     )
   }
@@ -229,6 +231,7 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
       <h2 id="pv-title">Progress</h2>
       {lifetime === null ? <div className="panel xp-loading" aria-busy="true" /> : <LevelSection xp={lifetime} />}
       {weekly && <Bests bests={weekly.bests} />}
+      {showMastery && <MasterySection />}
       {showGoal && weekly && (
         <GoalSection goal={goal} xp={thisWeek?.xp ?? 0} suggestion={weekly.suggestion} weekKey={weekKey} met={weekly.met} />
       )}

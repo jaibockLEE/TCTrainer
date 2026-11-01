@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { playWord } from '../../lib/audio'
 import { playSfx } from '../../lib/sfx'
+import { useMastery, type MasteryRecord } from '../../lib/mastery'
 import { useSettings } from '../../lib/settings'
 import { useWeekly } from '../../lib/xp'
 import type { Completion, DailyProgress } from '../../lib/goal'
@@ -10,16 +11,18 @@ import type { RunSummary } from '../../lib/lesson/runner'
 import type { Word } from '../../lib/vocab'
 import { Celebration } from '../Celebration'
 import { GoalRecap } from '../DailyGoal'
+import { movedUpView, wordsMovedUp } from '../masteryView'
 import { goalLine } from '../progressModel'
 import { Reading } from '../Reading'
 import { CountUp, RunXp } from '../RunXp'
+import '../mastery.css'
 
 const duration = (ms: number) => {
   const s = Math.round(ms / 1000)
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-export function Summary({ summary, partial, title, missed, completion, recap, startXp, endXp, onCloseCelebration, onDone }: {
+export function Summary({ summary, partial, title, missed, completion, recap, startXp, endXp, onCloseCelebration, onDone, masteryBefore }: {
   summary: RunSummary
   /** Left early: nothing is marked complete. */
   partial: boolean
@@ -32,8 +35,12 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
   endXp: number | null
   onCloseCelebration: () => void
   onDone: () => void
+  /** Mastery rows at the start of the run: when given, words whose level rose since are listed. */
+  masteryBefore?: ReadonlyMap<string, MasteryRecord>
 }) {
-  const { showXp, showWeekly } = useSettings()
+  const { showXp, showWeekly, showMastery } = useSettings()
+  const masteryNow = useMastery()
+  const moved = showMastery && masteryBefore ? movedUpView(wordsMovedUp(masteryBefore, masteryNow)) : null
   const weekly = useWeekly()
   const weekXp = weekly?.totals.find((w) => w.isCurrent)?.xp ?? 0
   const done = useRef<HTMLButtonElement>(null)
@@ -84,6 +91,16 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
         <div className="panel">
           {summary.heartsEnabled && <p className="note">{summary.heartsLeft} heart{summary.heartsLeft === 1 ? '' : 's'} left.</p>}
           {summary.skipped > 0 && <p className="note">{summary.skipped} speaking step{summary.skipped === 1 ? '' : 's'} skipped.</p>}
+        </div>
+      )}
+
+      {moved && (
+        <div className="panel" data-testid="mastery-moved">
+          <h3>{moved.heading}</h3>
+          <ul className="gl-moved">
+            {moved.items.map((it) => <li key={it.wordId}><span lang="zh-TW">{it.hanzi}</span> is now {it.text.split(' is now ')[1]}</li>)}
+          </ul>
+          {moved.total > moved.items.length && <p className="note small">and {moved.total - moved.items.length} more</p>}
         </div>
       )}
 

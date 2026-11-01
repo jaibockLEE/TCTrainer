@@ -1,0 +1,215 @@
+// Mastery display: lesson page (badge, level pips, refresh chip), Home (mini percent, suggestion line, Continue still
+// reachable), Progress (per-book bars, histogram, tables), the "Show mastery" setting, 320/390 layout in light and dark.
+// Seeds the app's own IndexedDB (`mastery` and `cards`), then reloads.
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { APP, ARTIFACTS, check, env, exists, newPage, openLessonPage, text, wait } from './harness.mjs'
+
+const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
+const study = (book, lesson) => WORDS.filter((w) => w.book === book && w.lesson === lesson && !w.repeatOf)
+const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `mastery-${name}.png`), fullPage: true })
+const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+
+/** Lesson 4-3: six words at each of levels 5..1 and the rest New (50%). Lesson 4-4: all Mastered. Lesson 1-1: two words started. */
+function buildRows() {
+  const rows = []
+  const l43 = study(4, 3)
+  l43.forEach((w, i) => { const level = 5 - Math.floor(i / 6); if (level >= 1) rows.push([w.id, level]) })
+  for (const w of study(4, 4)) rows.push([w.id, 5])
+  const l11 = study(1, 1)
+  rows.push([l11[0].id, 1], [l11[1].id, 2])
+  return { rows, l43, l11 }
+}
+const EXPECT = (() => {
+  const { rows } = buildRows()
+  const counts = [0, 0, 0, 0, 0, 0]
+  for (const [, l] of rows) counts[l]++
+  const seeded = new Set(rows.map(([id]) => id))
+  counts[0] = WORDS.filter((w) => !w.repeatOf).length - seeded.size
+  return counts
+})()
+
+async function seed(page, rows, refreshWordId) {
+  await page.evaluate((rows, refreshWordId) => new Promise((res, rej) => {
+    const r = indexedDB.open('tctrainer')
+    r.onerror = () => rej(r.error)
+    r.onsuccess = () => {
+      const db = r.result
+      const tx = db.transaction(['mastery', 'cards'], 'readwrite')
+      const m = tx.objectStore('mastery')
+      m.clear()
+      for (const [id, level] of rows) m.put({ key: `w:${id}`, kind: 'word', level, lastGainDay: '2026-01-01', passDays: [], updatedAt: Date.now() })
+      if (refreshWordId) {
+        // A Review card last seen 90 days ago with a short memory: well under 80% retrievable.
+        const ago = (d) => new Date(Date.now() - d * 86400000)
+        tx.objectStore('cards').put({
+          id: `${refreshWordId}:recognition`, wordId: refreshWordId, skill: 'recognition', introduced: '2026-01-01',
+          due: ago(80), stability: 4, difficulty: 5, elapsed_days: 90, scheduled_days: 10, reps: 3, lapses: 0, learning_steps: 0, state: 2, last_review: ago(90),
+        })
+      }
+      tx.oncomplete = () => { db.close(); res() }
+      tx.onerror = () => rej(tx.error)
+    }
+  }), rows, refreshWordId)
+}
+
+const setSettings = (page, s) => page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), s)
+const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
+
+async function fresh(page, settings) {
+  const { rows, l43 } = buildRows()
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await setSettings(page, settings)
+  await seed(page, rows, l43[12].id)
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await page.waitForSelector('.guided-continue', { timeout: 8000 }).catch(() => {})
+  await wait(600)
+}
+
+const rowFor = (page, book, lesson) => page.evaluate((book, lesson) => {
+  const cb = document.querySelector(`input[aria-label="Study Book ${book} lesson ${lesson}"]`)
+  const li = cb?.closest('li')
+  const mini = li?.querySelector('[data-mastery-mini]')
+  return li ? { mini: mini?.getAttribute('aria-label') ?? null, text: mini?.textContent ?? null, width: Math.round(li.getBoundingClientRect().width) } : null
+}, book, lesson)
+
+async function openProgress(page) {
+  await tab(page, 'Progress')
+  await page.waitForSelector('.progress-view', { timeout: 5000 })
+  await wait(800)
+}
+
+export async function mastery() {
+  console.log('\n== Mastery: lesson page, Home, Progress, setting, layout ==')
+  const { l43 } = buildRows()
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'MA' })
+  await fresh(page, { dailyGoal: 40 })
+
+  // ---- Home ---------------------------------------------------------------------------------
+  const r43 = await rowFor(page, 4, 3)
+  const r44 = await rowFor(page, 4, 4)
+  const r11 = await rowFor(page, 1, 1)
+  check('Home lesson row 4-3 shows a mini mastery percent of 50%', r43?.text === '50%' && r43.mini === 'Mastery 50 percent', JSON.stringify(r43))
+  check('Home lesson row 4-4 shows 100% with the Mastered state', /100%/.test(r44?.text ?? '') && /Mastered/.test(r44?.mini ?? ''), JSON.stringify(r44))
+  check('Home lesson row 1-1 shows a small percent for two started words', /^\d+%$/.test(r11?.text ?? '') && Number.parseInt(r11.text) < 10, JSON.stringify(r11))
+  const where = (await text(page, '.guided-next .where')) ?? ''
+  const suggest = (await text(page, '[data-testid="mastery-suggestion"]')) ?? ''
+  const target = /Book (\d+) · Lesson (\d+)/.exec(where)
+  check('Home shows one calm suggestion line for a started lesson that is not the Continue target',
+    /^Strengthen Lesson \d+ in Book \d+ \(\d+% mastered\)$/.test(suggest.trim()) && !suggest.includes(`Lesson ${target?.[2]} in Book ${target?.[1]} (`), `${where} => ${suggest}`)
+  check('the suggestion names the lowest-mastery candidate (not the Mastered lesson)', /Lesson 3 in Book 4 \(50% mastered\)/.test(suggest) || (target?.[1] === '4' && target?.[2] === '3' && /Lesson 1 in Book 1/.test(suggest)), suggest)
+  check('no pressure or loss wording in the suggestion', !/overdue|lose|lost|behind|streak|hurry|expire|falling/i.test(suggest))
+  const cover = await page.evaluate(() => {
+    const b = document.querySelector('.guided-continue')
+    if (!b) return null
+    window.scrollTo(0, 0)
+    const r = b.getBoundingClientRect()
+    const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+    const tabs = document.querySelector('nav.tabs').getBoundingClientRect()
+    return { bottom: Math.round(r.bottom), tabsTop: Math.round(tabs.top), hit: at === b || b.contains(at) }
+  })
+  check('with the suggestion shown, Continue is above the tab bar and hit-testable at 390x844', !!cover && cover.hit && cover.bottom <= cover.tabsTop, JSON.stringify(cover))
+  check('no horizontal overflow on Home at 390px', await noOverflow(page))
+  await snap(page, 'home-light-390')
+  await page.click('[data-testid="mastery-suggestion"] button')
+  await page.waitForSelector('.guided-app', { timeout: 10000 }).catch(() => {})
+  check('tapping the suggestion opens that lesson\'s guided run', await exists(page, '.guided-app'))
+
+  // ---- Lesson page --------------------------------------------------------------------------
+  await openLessonPage(page, 4, 3)
+  const badge = await page.$eval('[data-mastery-badge]', (e) => ({ label: e.getAttribute('aria-label'), role: e.getAttribute('role'), text: e.textContent })).catch(() => null)
+  check('lesson page shows "Mastery 50%" with an accessible name', badge?.text.includes('Mastery 50%') && badge.role === 'img' && badge.label === 'Mastery 50 percent', JSON.stringify(badge))
+  const pips = await page.$$eval('.word-list li', (lis) => lis.map((li) => li.querySelector('.level-pips')?.getAttribute('aria-label') ?? null))
+  check('every word has a level indicator', pips.length === l43.length && pips.every(Boolean), `${pips.length}/${l43.length}`)
+  check('pips carry the right labels (levels 5, 3 and 0)', pips[0] === 'Level 5 of 5: Mastered' && pips[12] === 'Level 3 of 5: Recalled' && pips[35] === 'Level 0 of 5: New', JSON.stringify([pips[0], pips[12], pips[35]]))
+  check('pips also cover Seen, Recognised and Written', pips[29] === 'Level 1 of 5: Seen' && pips[23] === 'Level 2 of 5: Recognised' && pips[6] === 'Level 4 of 5: Written', JSON.stringify([pips[29], pips[23], pips[6]]))
+  const filled = await page.$$eval('.word-list li:first-child .lp-dot.on', (e) => e.length)
+  const hollow = await page.$$eval('.word-list li:nth-child(36) .lp-dot', (e) => ({ n: e.length, on: e.filter((x) => x.classList.contains('on')).length }))
+  check('level 5 fills five pips, shown as filled vs hollow shapes (not colour alone)', filled === 5 && hollow.n === 5 && hollow.on === 0, JSON.stringify({ filled, hollow }))
+  const chips = await page.$$eval('.word-list li', (lis) => lis.map((li, i) => (li.querySelector('[data-refresh]') ? i : -1)).filter((i) => i >= 0))
+  check('exactly the seeded word with a lapsed memory shows "Ready for a refresh"', chips.length === 1 && chips[0] === 12, JSON.stringify(chips))
+  check('the chip text is neutral', /^Ready for a refresh$/.test((await text(page, '[data-refresh]')) ?? ''))
+  check('no horizontal overflow on the lesson page at 390px', await noOverflow(page))
+  await snap(page, 'lesson-light-390')
+  await openLessonPage(page, 4, 4)
+  const b44 = await page.$eval('[data-mastery-badge]', (e) => ({ label: e.getAttribute('aria-label'), text: e.textContent })).catch(() => null)
+  check('a fully Mastered lesson shows the Mastered badge (text and icon)', /Mastery 100%/.test(b44?.text ?? '') && /Mastered/.test(b44?.text ?? '') && /Mastered/.test(b44?.label ?? '') && (await exists(page, '[data-mastery-badge] svg.mb-icon')), JSON.stringify(b44))
+
+  // ---- Progress -----------------------------------------------------------------------------
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await openProgress(page)
+  check('Progress has a Mastery section with plain copy about the levels', /Mastery/.test((await text(page, '#pv-mastery')) ?? '') && /never go down/.test((await text(page, '[data-section="mastery"]')) ?? ''))
+  const books = await page.$$eval('.mastery-book', (l) => l.map((e) => ({ book: e.dataset.book, text: e.innerText.replace(/\n+/g, ' '), label: e.querySelector('[role="img"]')?.getAttribute('aria-label') })))
+  check('one mastery bar per book (1-5) with a percent', books.length === 5 && books.every((b) => /\d+% · \d+ words/.test(b.text)), JSON.stringify(books))
+  const b4 = books.find((b) => b.book === '4')
+  check('the Book 4 bar has a spoken summary with level counts', /Book 4: mastery \d+ percent of \d+ words\. \d+ New, \d+ Seen, \d+ Recognised, \d+ Recalled, \d+ Written, \d+ Mastered/.test(b4?.label ?? ''), b4?.label ?? '')
+  check('histogram has six bars on a zero-based axis', (await page.$$eval('[data-chart="mastery"] rect.pv-hbar', (r) => r.length)) === 6 && (await page.$$eval('[data-chart="mastery"] text.pv-tick', (t) => t.some((x) => x.textContent === '0'))))
+  const table = await page.$$eval('table[data-table="mastery-levels"] tbody tr', (rows) => rows.map((r) => [...r.children].map((c) => c.textContent)))
+  check('the level data table has six rows matching the seeded counts', table.length === 6 && table.every((r, i) => Number(r[2]) === EXPECT[i]), `${JSON.stringify(table)} vs ${JSON.stringify(EXPECT)}`)
+  check('the per-book table has five rows', (await page.$$eval('table[data-table="mastery-books"] tbody tr', (r) => r.length)) === 5)
+  check('chart and tables have accessible names, tables are visually hidden', !!(await page.$eval('[data-chart="mastery"]', (e) => e.getAttribute('aria-label'))) && (await page.$eval('table[data-table="mastery-levels"]', (t) => t.parentElement.getBoundingClientRect().width <= 2)))
+  const view = (await text(page, '[data-section="mastery"]')) ?? ''
+  check('no shaming, loss or urgency wording on the mastery section', !/overdue|lose|lost|missed|behind|streak|hurry|expire|failing/i.test(view), view)
+  check('no horizontal overflow on Progress at 390px', await noOverflow(page))
+  await page.$eval('[data-section="mastery"]', (e) => e.scrollIntoView({ block: 'start' }))
+  await snap(page, 'progress-light-390')
+
+  // ---- mastery does not depend on "Show XP and levels" -----------------------------------------
+  await setSettings(page, { dailyGoal: 40, showXp: false })
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await wait(500)
+  check('with XP hidden, Home still shows mastery percents', (await rowFor(page, 4, 3))?.text === '50%')
+  await openProgress(page)
+  check('with XP hidden, Progress still shows the Mastery section', await exists(page, '[data-section="mastery"]'))
+
+  // ---- the Show mastery setting --------------------------------------------------------------------
+  await tab(page, 'Settings')
+  await page.waitForFunction(() => [...document.querySelectorAll('label')].some((l) => /Show mastery/.test(l.textContent)), { timeout: 5000 })
+  const box = () => page.evaluateHandle(() => [...document.querySelectorAll('label')].find((l) => /Show mastery/.test(l.textContent)).querySelector('input'))
+  check('"Show mastery" is a checkbox and is on by default', await (await box()).evaluate((i) => i.type === 'checkbox' && i.checked))
+  check('"Show mastery" sits right after "Show weekly goal"', await page.evaluate(() => {
+    const labels = [...document.querySelectorAll('label.radio')].map((l) => l.textContent.trim())
+    return labels.indexOf('Show mastery') === labels.indexOf('Show weekly goal') + 1
+  }))
+  await (await box()).evaluate((i) => i.click())
+  await wait(200)
+  check('turning it off is saved in settings', (await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings')).showMastery)) === false)
+  await tab(page, 'Progress')
+  await page.waitForSelector('.progress-view', { timeout: 5000 })
+  check('off: Progress has no Mastery section', !(await exists(page, '[data-section="mastery"]')) && !(await exists(page, '[data-chart="mastery"]')))
+  await tab(page, 'Study')
+  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 5000 })
+  await wait(500)
+  check('off: Home has no mini percents and no suggestion', !(await exists(page, '[data-mastery-mini]')) && !(await exists(page, '[data-testid="mastery-suggestion"]')))
+  check('off: Home still shows the Continue button', await exists(page, '.guided-continue'))
+  await openLessonPage(page, 4, 3)
+  check('off: the lesson page has no badge, no pips and no refresh chip', !(await exists(page, '[data-mastery-badge]')) && !(await exists(page, '.level-pips')) && !(await exists(page, '[data-refresh]')))
+  await ctx.close()
+
+  // ---- layout: 390 and 320, light and dark -----------------------------------------------------
+  for (const [w, h] of [[390, 844], [320, 640]]) {
+    for (const scheme of ['light', 'dark']) {
+      const c = await env.browser.createBrowserContext()
+      const p = await newPage(c, { tag: `MA${w}${scheme}`, width: w, height: h, scheme })
+      await fresh(p, { dailyGoal: 40 })
+      check(`no horizontal overflow on Home at ${w}px (${scheme})`, await noOverflow(p))
+      const mini = await rowFor(p, 4, 3)
+      check(`the Home row keeps room for its percent at ${w}px (${scheme})`, !!mini && mini.text === '50%')
+      if (w !== 390 || scheme !== 'light') await snap(p, `home-${scheme}-${w}`)
+      await openLessonPage(p, 4, 3)
+      check(`no horizontal overflow on the lesson page at ${w}px (${scheme})`, await noOverflow(p))
+      if (w !== 390 || scheme !== 'light') await snap(p, `lesson-${scheme}-${w}`)
+      await p.goto(env.base + '/', { waitUntil: 'networkidle0' })
+      await p.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+      await openProgress(p)
+      check(`no horizontal overflow on Progress at ${w}px (${scheme})`, await noOverflow(p))
+      await p.$eval('[data-section="mastery"]', (e) => e.scrollIntoView({ block: 'start' }))
+      if (w !== 390 || scheme !== 'light') await snap(p, `progress-${scheme}-${w}`)
+      await c.close()
+    }
+  }
+}

@@ -107,6 +107,10 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
           <input type="checkbox" checked={s.showWeekly} disabled={!s.showXp} onChange={(e) => updateSettings({ showWeekly: e.target.checked })} />
           Show weekly goal
         </label>
+        <label className="radio">
+          <input type="checkbox" checked={s.showMastery} onChange={(e) => updateSettings({ showMastery: e.target.checked })} />
+          Show mastery
+        </label>
         {onOpenProgress && s.showXp && s.showWeekly && (
           <p className="note small"><button type="button" className="pv-link" onClick={onOpenProgress}>Change your weekly goal on the Progress screen</button></p>
         )}

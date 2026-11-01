@@ -36,6 +36,8 @@ export interface Settings {
   showWeekly: boolean
   /** weekStart (local Monday) of the week the student tapped "Not now" on the goal prompt. */
   weeklyPromptDismissed: string | null
+  /** Show mastery (learning evidence, not points): lesson percent, word levels, Progress section. Independent of showXp. */
+  showMastery: boolean
 }
 
 const KEY = 'tctrainer.settings'
@@ -59,6 +61,7 @@ const DEFAULTS: Settings = {
   weeklyXpGoal: null,
   showWeekly: true,
   weeklyPromptDismissed: null,
+  showMastery: true,
 }
 
 function load(): Settings {

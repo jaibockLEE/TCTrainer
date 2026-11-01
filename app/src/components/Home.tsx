@@ -4,6 +4,7 @@ import { db, type StudyCard } from '../lib/db'
 import { updateSettings, useSettings } from '../lib/settings'
 import type { SessionOptions } from '../App'
 import { EXERCISES, type Exercise } from '../lib/exercises'
+import { useMastery } from '../lib/mastery'
 import { dailyProgress, type DailyProgress } from '../lib/goal'
 import { dueAll, exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
@@ -11,6 +12,8 @@ import type { LessonIndexEntry } from '../lib/lesson/load'
 import { useLessonProgress } from '../lib/lesson/complete'
 import { DailyGoal } from './DailyGoal'
 import { GuidedPanel } from './GuidedPanel'
+import { MasteryBadge } from './MasteryBadge'
+import { lessonMasteryView } from './masteryView'
 import { OfflineChip } from './OfflineBooks'
 import { WeeklyCard } from './WeeklyCard'
 import { XpBar } from './XpBar'
@@ -40,6 +43,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
   /** Lessons with a guided version; empty until loaded, or when offline and not cached. */
   const [guidedIndex, setGuidedIndex] = useState<LessonIndexEntry[]>([])
   const lessonProgress = useLessonProgress()
+  const mastery = useMastery()
   const guidedIds = new Set(guidedIndex.map((e) => lessonKey(e.book, e.lesson)))
 
   useEffect(() => {
@@ -164,6 +168,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
                   const ids = [...new Set(l.words.map((w) => w.repeatOf ?? w.id))]
                   const started = ids.filter((id) => stability.has(id)).length
                   const learned = ids.filter((id) => learnedWords.has(id)).length
+                  const mv = settings.showMastery ? lessonMasteryView(l.book, l.lesson, mastery) : null
                   const mastered = ids.filter((id) => (stability.get(id) ?? 0) >= MASTERED_DAYS).length
                   return (
                     <li key={key}>
@@ -188,6 +193,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
                           {learned > mastered && <span className="bar learned" style={{ width: `${((learned - mastered) / ids.length) * 100}%` }} />}
                           {started > learned && <span className="bar started" style={{ width: `${((started - learned) / ids.length) * 100}%` }} />}
                         </span>
+                        {mv && mv.pct > 0 && <MasteryBadge variant="mini" pct={mv.pct} badge={mv.badge} />}
                         <span className="lesson-count">{learned}/{ids.length}</span>
                       </button>
                       {guidedIds.has(key) && (

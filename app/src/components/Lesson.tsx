@@ -7,8 +7,12 @@ import { EXERCISES, type Exercise } from '../lib/exercises'
 import { useLessonProgress } from '../lib/lesson/complete'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { discardRun, resumeLabel, setResumeIntent, usable, useSavedRuns } from '../lib/lesson/resume'
+import { needsRefresh, useMastery } from '../lib/mastery'
+import { useSettings } from '../lib/settings'
 import { lessonPractice } from '../lib/srs'
 import { findLesson, lessonKey } from '../lib/vocab'
+import { LevelPips, MasteryBadge, RefreshChip } from './MasteryBadge'
+import { lessonMasteryView, wordLevel } from './masteryView'
 import { Reading } from './Reading'
 
 interface Props {
@@ -24,6 +28,9 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
   const [cards, setCards] = useState<StudyCard[]>([])
   /** This lesson's guided version, when the index lists one. */
   const [guided, setGuided] = useState<LessonIndexEntry | null>(null)
+  const { showMastery } = useSettings()
+  const mastery = useMastery()
+  const mv = lessonMasteryView(book, lesson, mastery)
   const progress = useLessonProgress().get(lessonKey(book, lesson))
   const saved = useSavedRuns().get(lessonKey(book, lesson))
   /** A run in progress that can still be resumed (recent, and the lesson file has not changed). */
@@ -64,6 +71,11 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
         <button className="ghost" onClick={onBack} aria-label="Back">←</button>
         <h2>Book {l.book} · Lesson {lesson}</h2>
       </header>
+      {showMastery && (
+        <div className="panel lesson-mastery">
+          <MasteryBadge pct={mv.pct} badge={mv.badge} />
+        </div>
+      )}
       {guided && (
         <div className="panel guided-card">
           <h3>Guided lesson</h3>
@@ -107,6 +119,8 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
       <ul className="word-list">
         {l.words.map((w) => {
           const s = status(w.repeatOf ?? w.id)
+          const level = wordLevel(mastery, w.id)
+          const refresh = showMastery && needsRefresh(w.repeatOf ?? w.id, cards)
           return (
             <li key={w.id}>
               <button className="play small" onClick={() => playWord(w)} aria-label={`Play ${w.hanzi}`}>▶</button>
@@ -116,6 +130,12 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
               </div>
               <div className="word-english">{w.english}</div>
               {s && <span className={`status status-${s}`}>{s}</span>}
+              {showMastery && (
+                <div className="word-level">
+                  <LevelPips level={level} showName />
+                  {refresh && <RefreshChip />}
+                </div>
+              )}
             </li>
           )
         })}

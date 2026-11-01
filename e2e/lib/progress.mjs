@@ -168,7 +168,7 @@ export async function progress() {
   await tab(page, 'Progress')
   await page.waitForSelector('.progress-view', { timeout: 3000 })
   const hidden = await text(page, '.progress-view')
-  check('with XP hidden, Progress shows a short note and no chart', /hidden/.test(hidden ?? '') && !(await exists(page, 'svg')), hidden ?? '')
+  check('with XP hidden, Progress shows a short note and no chart', /hidden/.test(hidden ?? '') && !(await exists(page, '[data-chart="weeks"]')), hidden ?? '')
   check('with XP hidden, Home has no weekly card or XP card', await (async () => { await goHome(page); return !(await exists(page, '.weekly-card')) && !(await exists(page, '.xp-card')) })())
 
   // ---- layout, light and dark, 390 and 320 ------------------------------------------------------
