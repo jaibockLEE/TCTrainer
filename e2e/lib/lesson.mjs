@@ -85,6 +85,58 @@ function sayChecks(said, on) {
 }
 
 // =====================================================================================
+// ---- wrong word-order tile colours + cloze reveal ----------------------------------
+/**
+ * Hooks for playRun: the first word-order step that has a distractor and 2+ answer tiles is answered badly
+ * ('scramble'), the first cloze is missed, and the sheets of both are inspected and photographed.
+ */
+function feedbackProbe(prefix) {
+  const seen = { scramble: false, cloze: false }
+  const res = { tiles: null, legend: false, cloze: null }
+  return {
+    res,
+    decideFor: (step) => {
+      if (!seen.scramble && step.type === 'word-order' && step.answer.length >= 2 && step.bank.length > step.answer.length) { seen.scramble = true; return 'scramble' }
+      if (!seen.cloze && step.type === 'cloze') { seen.cloze = true; return 'wrong' }
+      return null
+    },
+    onSheet: async (page, _info, log) => {
+      const step = log.lastStep
+      if (step?.type === 'word-order' && seen.scramble && !res.tiles) {
+        res.tiles = await page.$$eval('[data-tile-status]', (els) => els.map((e) => ({ s: e.dataset.tileStatus, l: e.getAttribute('aria-label') })))
+        res.legend = !!(await page.$('[data-testid=tile-legend]'))
+        await shot(page, `${prefix}-wordorder-colours`)
+      }
+      if (step?.type === 'cloze' && seen.cloze && !res.cloze) {
+        const seg = step.segs[step.blank]
+        res.cloze = await page.evaluate(() => ({
+          reading: document.querySelector('[data-testid=cloze-reading]')?.textContent ?? '',
+          marked: document.querySelector('[data-testid=cloze-reading] .gl-term')?.textContent ?? '',
+          gap: document.querySelector('.st-blank')?.textContent ?? '',
+          picked: document.querySelector('[data-testid=cloze-picked]')?.textContent ?? '',
+          sheet: document.querySelector('.gl-sheet-answer')?.textContent ?? '',
+        }))
+        res.cloze.want = seg
+        await shot(page, `${prefix}-cloze-reveal`)
+      }
+    },
+  }
+}
+
+function feedbackChecks(tag, res) {
+  check(`${tag}: wrong word-order shows a misplaced (yellow) and an absent (red) tile`,
+    !!res.tiles && res.tiles.some((t) => t.s === 'misplaced') && res.tiles.some((t) => t.s === 'absent'), JSON.stringify(res.tiles))
+  check(`${tag}: tiles are labelled and a legend is shown`,
+    !!res.tiles && res.tiles.every((t) => /right word, right place|right word, wrong place|not in this sentence/.test(t.l)) && res.legend, JSON.stringify(res.tiles))
+  const c = res.cloze
+  check(`${tag}: cloze reveal shows the correct word in the gap, its reading, and what was picked`,
+    !!c && c.gap.includes(c.want.h) && c.picked.startsWith('You picked') && c.sheet.includes(c.want.h),
+    JSON.stringify(c))
+  // Default setting shows pinyin; with zhuyin-only the pinyin is absent, so accept the marked run being non-empty.
+  check(`${tag}: cloze reading is complete (gap word pinyin present and marked)`,
+    !!c && (!c.want.p || (c.reading.includes(c.want.p) && c.marked.length > 0)) && !c.reading.includes('___'), JSON.stringify(c))
+}
+
 export async function guidedRun() {
   const T = env.target
   const { browser } = env
@@ -109,14 +161,18 @@ export async function guidedRun() {
   await page.waitForSelector('.guided', { timeout: 10000 })
   await wait(500)
   let logA_speak = 0, logA_wrongDone = false
+  const probeA = feedbackProbe('light')
   const logA = await playRun(page, {
-    prefix: 'light', overflow: false, netWords,
+    prefix: 'light', overflow: false, netWords, onSheet: probeA.onSheet,
     dialogue: (p) => dialogueChecks(p, lessonJson, netAll),
     decide: (step) => {
       if (step.type === 'speak-line') return ['selfreport-yes', 'skip', 'selfreport-no'][logA_speak++ % 3]
+      const probed = probeA.decideFor(step)
+      if (probed) return probed
       return !logA_wrongDone && step.type === 'vocab-choice' && (logA_wrongDone = true) ? 'wrong' : 'correct'
     },
   })
+  feedbackChecks('R1 (light, 390)', probeA.res)
   console.log('R1 types:', logA.types.join(','), '| teach:', logA.teach.join(','))
   check('teach order: goals card, then the dialogue, then new words', logA.teach.indexOf('dialogue') >= 0 && logA.teach.indexOf('dialogue') < logA.teach.indexOf('vocab') && logA.teach.indexOf('text') < logA.teach.indexOf('dialogue'), logA.teach.join(','))
   check('new words: instruction shown, Continue locked until each word is tapped, then unlocked', (logA.vocabGate ?? []).length > 0 && logA.vocabGate.every((g) => g.hasLead && g.cards > 0 && g.lockedBefore && !g.lockedAfter), JSON.stringify(logA.vocabGate))
@@ -196,10 +252,12 @@ export async function guidedRun() {
   check('320px: lesson page has no horizontal overflow', o0.sw <= o0.iw, JSON.stringify(o0))
   await page.click('.guided-card .primary')
   await page.waitForSelector('.guided'); await wait(500)
+  const probeC = feedbackProbe('dark-320')
   const logC = await playRun(page, {
-    prefix: 'dark-320', overflow: true,
-    decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct'),
+    prefix: 'dark-320', overflow: true, onSheet: probeC.onSheet,
+    decide: (step) => (step.type === 'speak-line' ? 'skip' : probeC.decideFor(step) ?? 'correct'),
   })
+  feedbackChecks('R3 (dark, 320)', probeC.res)
   console.log('R3 types:', logC.types.join(','), '| teach:', logC.teach.join(','))
   check('320px: no horizontal overflow on any teach/step/sheet screen', logC.overflow.length === 0, logC.overflow.slice(0, 5).join(' ; '))
   check('R3 reached Summary', await exists(page, '.gl-summary'))

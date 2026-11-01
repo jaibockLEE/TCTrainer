@@ -63,6 +63,26 @@
 .st-tile.st-right { border-color: var(--good); }
 .st-tile.st-wrong { border-color: var(--again); }
 .st-tile:disabled { opacity: 1; }
+/* Wordle-style result tiles (wrong word-order answer). Text stays --text on a tint so contrast holds in light and dark;
+   colour is backed by a mark and an aria-label. Yellow uses the --started pair (edge is the readable border). */
+.st-tile { position: relative; }
+.st-tile-mark { font-size: 0.8rem; font-weight: 700; line-height: 1; margin-top: 2px; }
+.st-tile.st-t-right { border-color: var(--good); background: color-mix(in srgb, var(--good) 22%, var(--surface)); box-shadow: 0 2px 0 var(--good); }
+.st-tile.st-t-misplaced { border-color: var(--started-edge); background: color-mix(in srgb, var(--started) 40%, var(--surface)); box-shadow: 0 2px 0 var(--started-edge); }
+.st-tile.st-t-absent { border-color: var(--again); background: color-mix(in srgb, var(--again) 22%, var(--surface)); box-shadow: 0 2px 0 var(--again); }
+.st-tile.st-t-right .st-tile-mark { color: var(--good); }
+.st-tile.st-t-misplaced .st-tile-mark { color: var(--text); }
+.st-tile.st-t-absent .st-tile-mark { color: var(--again); }
+.st-tile.st-t-right .reading, .st-tile.st-t-misplaced .reading, .st-tile.st-t-absent .reading { color: var(--text); }
+.st-tile.st-t-misplaced .reading span { color: var(--text); } /* tone colours are too faint on the yellow tint */
+.st-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 0.8rem; color: var(--muted); }
+.st-legend b { display: inline-block; min-width: 1.3em; text-align: center; border: 2px solid; border-radius: 6px; margin-right: 4px; font-weight: 700; }
+.st-legend .st-t-right { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 22%, var(--surface)); }
+.st-legend .st-t-misplaced { border-color: var(--started-edge); color: var(--text); background: color-mix(in srgb, var(--started) 40%, var(--surface)); }
+.st-legend .st-t-absent { border-color: var(--again); color: var(--again); background: color-mix(in srgb, var(--again) 22%, var(--surface)); }
+.st-missing { margin: 0; text-align: center; font-weight: 600; color: var(--muted); }
+.st-stimulus .st-picked .st-hanzi { font-size: 1.4rem; }
+.st-picked { margin: 0; color: var(--again); font-weight: 600; }
 .st-ghost { background: var(--surface-2); box-shadow: none; border-style: dashed; color: transparent; }
 .st-ghost .st-hanzi { visibility: hidden; }
 .st-empty-hint { color: var(--muted); font-size: 0.9rem; align-self: center; }

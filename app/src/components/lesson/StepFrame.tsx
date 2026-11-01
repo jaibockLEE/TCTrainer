@@ -125,6 +125,10 @@ function replayFor(step: ExerciseStep, lesson: LessonFile, player: ClipPlayer): 
 
 function Expected({ step, verdict }: { step: ExerciseStep; verdict: Verdict }) {
   if (step.type === 'vocab-choice' && step.mode.endsWith('pinyin')) return <Reading pinyin={verdict.expected} />
+  if (step.type === 'cloze') {
+    const seg = step.segs[step.blank]
+    return <>{seg.h}{seg.p && <> (<Reading pinyin={seg.p} />)</>}</>
+  }
   return <Mixed text={verdict.expected} />
 }
 

@@ -179,7 +179,9 @@ async function act(page, step, how) {
       const i = step.bank.findIndex((b, k) => !used.has(k) && b.h === seg.h)
       used.add(i); order.push(i)
     }
-    const clicks = how === 'wrong' ? [order[0]] : order
+    // 'scramble': a bank distractor first, then the answer tiles reversed (gives misplaced + absent tiles).
+    const stray = step.bank.findIndex((_, k) => !used.has(k))
+    const clicks = how === 'wrong' ? [order[0]] : how === 'scramble' ? [...(stray >= 0 ? [stray] : []), ...[...order].reverse()] : order
     for (const i of clicks) { await kids[i].evaluate((e) => e.scrollIntoView({ block: 'center' })); await kids[i].click(); await wait(40) }
     if (how === 'wrong' && step.answer.length === 1) throw new Error('cannot miss a 1-tile word-order')
     await wait(80)
@@ -295,6 +297,7 @@ export async function playRun(page, opts) {
       await wait(150)
       continue
     }
+    log.lastStep = step
     const how = opts.decide(step, i++, wrap)
     if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), step.type, step.id, how)
     if (step.type === 'speak-line') {
