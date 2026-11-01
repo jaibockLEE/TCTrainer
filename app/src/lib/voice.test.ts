@@ -4,7 +4,7 @@ import { END_SILENCE_MS, MAX_RECORDING_MS, NO_SPEECH_MS, VoiceActivity } from '.
 /** Feeds loudness levels every 30 ms; returns the time and event when it stops. */
 function run(level: (t: number) => number) {
   const vad = new VoiceActivity()
-  for (let t = 0; t <= 10000; t += 30) {
+  for (let t = 0; t <= 20000; t += 30) {
     const e = vad.update(level(t), t)
     if (e === 'done' || e === 'no-speech') return { t, e }
   }

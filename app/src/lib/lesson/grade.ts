@@ -4,6 +4,7 @@
 // normalizeZh, gradeStep, gradeMatchPairs, gradeWordOrder, gradeSpeakLine.
 import { Rating } from 'ts-fsrs'
 import { gradeSpeaking, type SpeakResult } from '../grading.ts'
+import { speechVerdict } from '../speechMatch.ts'
 import type { ExerciseStep } from './steps.ts'
 
 export interface Verdict {
@@ -35,7 +36,7 @@ export type StepResponse =
   | { mistakes: number; matched: number }      // match-pairs
   | SpeakResponse                              // speak-line
 
-/** Same normalization as voice.ts heardMatches (spaces and ，。？！、 removed, 台 = 臺), plus other common punctuation. */
+/** Normalization for word-order answers: spaces and punctuation removed, 台 = 臺. (Speech matching is in lib/speechMatch.ts.) */
 export function normalizeZh(s: string): string {
   return s.replace(/[\s，,。.？?！!、；;：:「」『』“”"‘’'（）()…—～~·]/g, '').replace(/台/g, '臺')
 }
@@ -58,12 +59,18 @@ export function gradeMatchPairs(step: Extract<ExerciseStep, { type: 'match-pairs
 }
 
 /**
- * Speaking a sentence is a coach, not a gate. Fails only when speech recognition
- * heard something else or too few tones were right; with nothing measurable it
+ * Speaking a sentence is a coach, not a gate. With a character check (`chars`) it passes
+ * when the words were recognised and the tones are good enough. Without one it fails only when
+ * speech recognition heard something else or too few tones were right; with nothing measurable it
  * asks for a self-report (and uses it if given).
  */
 export function gradeSpeakLine(step: Extract<ExerciseStep, { type: 'speak-line' }>, r: SpeakResponse): Verdict {
   const expected = step.hanzi
+  // Words and tones together (see speechVerdict): the words must be recognised AND the tones good enough.
+  if (r.chars) {
+    const v = speechVerdict(r.chars.pass, r.tonesChecked > 0 ? r.tonesRight / r.tonesChecked : undefined, SENTENCE_TONE_PASS)
+    return { correct: v.pass === true, expected }
+  }
   const grade = gradeSpeaking(r)
   if (r.recognized === false) return { correct: false, expected }
   if (r.tonesChecked > 0) return { correct: r.tonesRight / r.tonesChecked >= SENTENCE_TONE_PASS, expected }

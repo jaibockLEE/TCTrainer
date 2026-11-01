@@ -5,9 +5,11 @@ import { gradeSpeaking } from '../../lib/grading'
 import { useSettings } from '../../lib/settings'
 import { analyzeLearner, analyzeModel, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../lib/tones/analyze'
 import { expectedSyllables } from '../../lib/tones/classify'
-import { canRecognize, canRecord, heardMatches, recognizeOnce, Recorder } from '../../lib/voice'
+import { Capture, canRecognize, canRecord, listenOnce, probeOnDeviceRecognition, type RecognitionOutcome } from '../../lib/voice'
+import { biasPhrases, matchSegments, summarize, speechVerdict, type HeardSegment } from '../../lib/speechMatch'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
+import { SpeechResult } from '../SpeechResult'
 import { ToneChart } from '../ToneChart'
 import { AnswerButtons, ContinueButton, NextButton, WordAnswer, type ExerciseProps } from './common'
 
@@ -19,8 +21,9 @@ type ToneState =
 /**
  * Characters → say it out loud. The student records themselves, sees their
  * pitch drawn over the model voice's with a tone check for each syllable,
- * listens to both. The app grades it from the tone check; the student can
- * overrule it, since the check isn't always right.
+ * listens to both. Speech recognition listens during the same recording and
+ * marks each character as heard or not. The app grades it from both checks;
+ * the student can overrule it, since the checks aren't always right.
  */
 export function Speak({ card, word, onGrade }: ExerciseProps) {
   const { toneStrictness } = useSettings()
@@ -30,8 +33,10 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const [clip, setClip] = useState<string | null>(null)
   const [micError, setMicError] = useState<string | null>(null)
   const [tones, setTones] = useState<ToneState>({ status: 'idle' })
-  const [heard, setHeard] = useState<{ text: string[]; ok: boolean } | 'listening' | null>(null)
-  const recorder = useRef(new Recorder())
+  const [heard, setHeard] = useState<{ segments: HeardSegment[]; outcome: RecognitionOutcome | 'separate' } | 'listening' | null>(null)
+  const target = writtenForm(word)
+  const phrases = useMemo(() => biasPhrases(target), [target])
+  const capture = useRef(new Capture())
   const listener = useRef<{ cancel: () => void } | null>(null)
   const [calibration, setCalibration] = useState(() => loadVoiceProfile()?.recordings ?? 0)
   const [level, setLevel] = useState(0)
@@ -42,10 +47,14 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const clipAudio = useRef<HTMLAudioElement | null>(null)
   const stopping = useRef(false)
 
-  useEffect(() => () => {
-    recorder.current.cancel()
-    listener.current?.cancel()
-    clipAudio.current?.pause()
+  useEffect(() => {
+    if (canRecognize) void probeOnDeviceRecognition()
+    const cap = capture.current
+    return () => {
+      cap.cancel()
+      listener.current?.cancel()
+      clipAudio.current?.pause()
+    }
   }, [])
   useEffect(() => () => { if (clip) URL.revokeObjectURL(clip) }, [clip])
 
@@ -58,16 +67,16 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
     clipAudio.current?.pause()
     stopping.current = false
     try {
-      await recorder.current.start({
+      await capture.current.start({
         onLevel: setLevel,
         onSpeechEnd: () => { stopRecording() },
         onNoSpeech: () => {
-          recorder.current.cancel()
+          capture.current.noSpeech()
           setLevel(0)
           setNoSpeech(true)
           setPhase('ready')
         },
-      })
+      }, { recognize: canRecognize, phrases })
       setPhase('recording')
     } catch {
       setMicError('Could not use the microphone. Check that this site is allowed to use it, or just say the word out loud and tap "Show answer".')
@@ -75,10 +84,11 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   }
 
   const stopRecording = async () => {
-    if (stopping.current || !recorder.current.recording) return
+    if (stopping.current || !capture.current.recording) return
     stopping.current = true
     setLevel(0)
-    const { blob, url } = await recorder.current.stop()
+    const { blob, url, heard: segments, recognition } = await capture.current.stop()
+    setHeard({ segments, outcome: recognition })
     setAttempts((n) => n + 1)
     setOverride(null)
     setClip(url)
@@ -111,25 +121,28 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
     clipAudio.current.play()
   }
 
+  /** The separate listen, for when the word could not be checked during the recording. */
   const checkWithRecognition = async () => {
     setHeard('listening')
-    const job = recognizeOnce()
+    const job = listenOnce({ phrases })
     listener.current = job
-    try {
-      const text = await job.result
-      setHeard({ text, ok: heardMatches(text, writtenForm(word)) })
-    } catch {
-      setHeard({ text: [], ok: false })
-    }
+    const { segments, error } = await job.result
+    setHeard({ segments, outcome: error && !segments.length ? 'failed' : 'separate' })
   }
 
   const learner = tones.status === 'done' ? tones.learner : null
   const checked = learner?.syllables.filter((s) => s.correct !== null) ?? []
-  const recognized = heard && heard !== 'listening' ? heard.ok : undefined
+  const words = useMemo(() => {
+    if (!heard || heard === 'listening' || !heard.segments.length) return null
+    return matchSegments(target, heard.segments)
+  }, [heard, target])
+  const tonesRight = checked.filter((s) => s.correct).length
+  const verdict = speechVerdict(words ? words.pass : undefined, checked.length ? tonesRight / checked.length : undefined, 1)
   const autoGrade = gradeSpeaking({
-    tonesRight: checked.filter((s) => s.correct).length,
+    tonesRight,
     tonesChecked: checked.length,
-    recognized,
+    recognized: words ? words.pass : undefined,
+    chars: words ? summarize(words) : undefined,
     attempts,
     usedHint: hint,
   })
@@ -197,24 +210,23 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
               <button className="secondary" onClick={tryAgain}>↺ Try again</button>
             </div>
 
+            {words && <SpeechResult words={words} verdict={{ ...verdict, message: words.pass ? 'The word came through.' : 'The word was not recognised. Try again, speaking a bit slower.' }} />}
             {canRecognize && (
               <div className="recognize">
-                {heard === null && (
-                  <button className="link" onClick={checkWithRecognition}>Check the word with speech recognition</button>
+                {heard === 'listening' && <p className="note">Listening... say the word now.</p>}
+                {heard !== 'listening' && !words && (
+                  <>
+                    {heard && <p className="note small">{heard.outcome === 'separate' ? 'No words were recognised that time.' : 'The word was not checked while you were recording.'}</p>}
+                    <button className="link" onClick={checkWithRecognition}>Check the word with speech recognition</button>
+                  </>
                 )}
-                {heard === 'listening' && <p className="note">Listening… say the word now.</p>}
-                {heard && heard !== 'listening' && (
-                  <p className={`verdict ${heard.ok ? 'right' : 'wrong'}`}>
-                    {heard.text.length
-                      ? <>Heard: <span lang="zh-TW">{heard.text[0]}</span> {heard.ok ? '✓' : '✗'}</>
-                      : 'Didn\'t catch that.'}
-                    {' '}
-                    <button className="link" onClick={checkWithRecognition}>Again</button>
-                  </p>
+                {heard !== 'listening' && words && !words.pass && (
+                  <button className="link" onClick={checkWithRecognition}>Check again by saying the word once more</button>
                 )}
                 <p className="note small">Speech recognition is done by your browser's online service.</p>
               </div>
             )}
+            {!canRecognize && <p className="note small">Words can't be checked in this browser. Your tones are checked from the recording.</p>}
             {autoGrade !== undefined && (
               <p className="note">The tone check is a guide. If it got you wrong, correct it below.</p>
             )}

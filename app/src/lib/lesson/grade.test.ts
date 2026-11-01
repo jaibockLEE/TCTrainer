@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { heardMatches } from '../voice'
+import { matchTexts } from '../speechMatch'
 import { gradeStep, MATCH_MAX_MISTAKES, normalizeZh, SENTENCE_TONE_PASS, type SpeakResponse } from './grade'
 import type { ExerciseStep } from './steps'
 
@@ -14,10 +14,10 @@ describe('normalizeZh', () => {
     expect(normalizeZh('「不管」…（都）')).toBe('不管都')
     expect(normalizeZh('')).toBe('')
   })
-  it('agrees with voice.ts normalization on its character set', () => {
+  it('agrees with speechMatch.ts normalization on its character set', () => {
     for (const [a, b] of [['台北', '臺北'], ['你，好。', '你好'], ['好 嗎？', '好嗎'], ['好!', '好']]) {
       expect(normalizeZh(a) === normalizeZh(b)).toBe(true)
-      expect(heardMatches([a], b)).toBe(true)
+      expect(matchTexts(b, [a]).pass).toBe(true)
     }
   })
 })
@@ -116,6 +116,25 @@ describe('speak-line', () => {
   })
   it('recognition alone, with no tones to check, decides', () => {
     expect(gradeStep(sp, r({ recognized: true })).correct).toBe(true)
+  })
+  describe('with a character check', () => {
+    const chars = (pass: boolean) => ({ pass, accuracy: pass ? 1 : 0.3, total: 3, heard: pass ? 3 : 1, soundAlike: 0 })
+    const table: [boolean, number, number, boolean][] = [
+      // words pass, tones right, tones checked, correct
+      [true, 3, 3, true],
+      [true, 2, 3, true],     // 0.67 >= 0.6
+      [true, 1, 3, false],    // right words, poor tones
+      [false, 3, 3, false],   // good tones, words missed
+      [false, 0, 3, false],   // neither
+      [true, 0, 0, true],     // words only (neutral tones)
+      [false, 0, 0, false],
+    ]
+    it.each(table)('words %s, tones %i/%i -> %s', (pass, right, checked, correct) => {
+      expect(gradeStep(sp, r({ chars: chars(pass), recognized: pass, tonesRight: right, tonesChecked: checked })).correct).toBe(correct)
+    })
+    it('the character result decides over the old recognized flag', () => {
+      expect(gradeStep(sp, r({ chars: chars(true), recognized: false, tonesRight: 3, tonesChecked: 3 })).correct).toBe(true)
+    })
   })
   it('a wrong-shaped response asks for a self-report', () => {
     expect(gradeStep(sp, { picked: 'x' }).needsSelfReport).toBe(true)

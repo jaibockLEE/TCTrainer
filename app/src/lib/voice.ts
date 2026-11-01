@@ -1,11 +1,13 @@
 // Microphone recording and (where the browser offers it) speech recognition.
+// One utterance feeds both: Capture records (for the tone analysis) and listens (for the characters) at once.
+import type { HeardSegment } from './speechMatch'
 
-/** How long (ms) of quiet after speaking ends the recording. Long enough for the gap in 什麼 or 謝謝. */
-export const END_SILENCE_MS = 800
+/** How long (ms) of quiet after speaking ends the recording. Long enough for the gap in 什麼 or 謝謝 and for the pause between clauses of a sentence. */
+export const END_SILENCE_MS = 1000
 /** Give up if no voice is heard for this long. */
 export const NO_SPEECH_MS = 5000
 /** Never record longer than this. */
-export const MAX_RECORDING_MS = 8000
+export const MAX_RECORDING_MS = 15000
 
 export type VoiceEvent = 'waiting' | 'speaking' | 'done' | 'no-speech'
 
@@ -137,49 +139,387 @@ export class Recorder {
 
 export const canRecord = typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && 'MediaRecorder' in window
 
-interface RecognitionLike {
+
+// ---------------------------------------------------------------------------------------------
+// Speech recognition (Web Speech API). Online in most browsers; not in Firefox or iPhone home-screen apps.
+
+interface AlternativeLike { transcript: string; confidence?: number }
+interface ResultLike { readonly isFinal: boolean; readonly length: number; readonly [i: number]: AlternativeLike }
+interface RecognitionEventLike { results: ArrayLike<ResultLike> }
+
+export interface RecognitionLike {
   lang: string
+  continuous: boolean
   interimResults: boolean
   maxAlternatives: number
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+  /** Newer Chrome: on-device recognition. Needed for `phrases`. */
+  processLocally?: boolean
+  /** Newer Chrome: contextual biasing. */
+  phrases?: unknown
+  onresult: ((e: RecognitionEventLike) => void) | null
   onerror: ((e: { error: string }) => void) | null
   onend: (() => void) | null
   start(): void
+  stop(): void
   abort(): void
 }
 
-type RecognitionCtor = new () => RecognitionLike
-const Recognition: RecognitionCtor | undefined =
-  typeof window === 'undefined' ? undefined
-    : (window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor }).SpeechRecognition
-      ?? (window as unknown as { webkitSpeechRecognition?: RecognitionCtor }).webkitSpeechRecognition
+export type RecognitionCtor = new () => RecognitionLike
+type PhraseCtor = new (phrase: string, boost?: number) => unknown
+type SpeechWindow = { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor; SpeechRecognitionPhrase?: PhraseCtor }
 
-/** Not available in Firefox, or in iPhone apps added to the home screen. */
-export const canRecognize = !!Recognition
-
-/** Listens once in Taiwan Mandarin and returns what the browser heard (several guesses). */
-export function recognizeOnce(): { result: Promise<string[]>; cancel: () => void } {
-  const rec = new Recognition!()
-  rec.lang = 'zh-TW'
-  rec.interimResults = false
-  rec.maxAlternatives = 5
-  const result = new Promise<string[]>((resolve, reject) => {
-    let heard: string[] = []
-    rec.onresult = (e) => {
-      const first = e.results[0]
-      heard = Array.from({ length: first.length }, (_, i) => first[i].transcript)
-    }
-    rec.onerror = (e) => reject(new Error(e.error))
-    rec.onend = () => resolve(heard)
-  })
-  rec.start()
-  return { result, cancel: () => rec.abort() }
+const speechWindow = (): SpeechWindow | undefined => (typeof window === 'undefined' ? undefined : (window as unknown as SpeechWindow))
+function recognitionCtor(): RecognitionCtor | undefined {
+  const w = speechWindow()
+  return w?.SpeechRecognition ?? w?.webkitSpeechRecognition
 }
 
-const normalize = (s: string) => s.replace(/[\s，,。.？?！!、]/g, '').replace(/台/g, '臺')
+/** Not available in Firefox, or in iPhone apps added to the home screen. */
+export const canRecognize = !!recognitionCtor()
 
-/** Whether any recognized guess contains the target characters. */
-export function heardMatches(heard: string[], target: string): boolean {
-  const t = normalize(target)
-  return heard.some((h) => normalize(h).includes(t))
+/** Errors after which trying again in this session cannot work. */
+const FATAL_ERRORS = new Set(['audio-capture', 'not-allowed', 'service-not-allowed', 'network', 'language-not-supported', 'bad-grammar'])
+/** Errors that mean "the microphone was not available to recognition" (another user of it, or permission). */
+const MIC_ERRORS = new Set(['audio-capture', 'not-allowed', 'service-not-allowed'])
+
+/** Extra time (ms) after the recording stops for the engine to finalise the last words. */
+export const RECOGNITION_GRACE_MS = 1500
+/** Restarts of a recogniser that Chrome ended on its own (quiet spells, network hiccups) while we are still listening. */
+export const MAX_RECOGNITION_RESTARTS = 4
+
+/** Collects results across a recognition session, and across restarts of it. */
+export class TranscriptCollector {
+  private earlier: HeardSegment[] = []
+  private current: HeardSegment[] = []
+
+  /** `results` is the engine's full list so far for this session (it replaces the previous list). */
+  ingest(results: ArrayLike<ResultLike>): void {
+    const next: HeardSegment[] = []
+    for (let i = 0; i < results.length; i++) {
+      const r = results[i]
+      const alternatives: string[] = []
+      for (let k = 0; k < r.length; k++) {
+        const t = r[k]?.transcript?.trim()
+        if (t && !alternatives.includes(t)) alternatives.push(t)
+      }
+      if (alternatives.length) next.push({ alternatives, final: r.isFinal })
+    }
+    this.current = next
+  }
+
+  /** The engine ended and was started again: keep what it had (unfinished text counts as heard). */
+  restart(): void {
+    this.earlier.push(...this.current.map((s) => ({ ...s, final: true })))
+    this.current = []
+  }
+
+  segments(): HeardSegment[] {
+    return [...this.earlier, ...this.current]
+  }
+
+  get hasText(): boolean {
+    return this.earlier.length + this.current.length > 0
+  }
+}
+
+export interface RecognitionOptions {
+  lang?: string
+  /** Words to favour, where the browser supports biasing (a newer Chrome feature). Never required. */
+  phrases?: readonly string[]
+  /** Called with everything heard so far each time the engine reports. */
+  onUpdate?: (segments: HeardSegment[]) => void
+  /** Called once for an error after which recognition cannot continue. */
+  onError?: (code: string) => void
+}
+
+export interface RecognitionSession {
+  segments(): HeardSegment[]
+  /** Set when recognition failed for good ('audio-capture', 'not-allowed', 'network', ...). */
+  readonly error: string | null
+  readonly finished: boolean
+  /** Asks the engine to finish what it has heard, waits up to `graceMs` for the last words, and returns everything. */
+  stop(graceMs?: number): Promise<HeardSegment[]>
+  abort(): void
+}
+
+/** Whether the browser has the zh-TW model on this device (so it can run offline and take phrase hints), once probed. */
+let onDevice: 'unknown' | 'available' | 'no' = 'unknown'
+
+/**
+ * Asks (once) whether on-device recognition is installed. Call it early, e.g. when the
+ * exercise appears; later sessions then bias toward the line using the browser's phrase list.
+ */
+export async function probeOnDeviceRecognition(lang = 'zh-TW'): Promise<boolean> {
+  if (onDevice !== 'unknown') return onDevice === 'available'
+  try {
+    const Ctor = recognitionCtor() as unknown as { available?: (o: { langs: string[]; processLocally: boolean }) => Promise<string> } | undefined
+    const status = await Ctor?.available?.({ langs: [lang], processLocally: true })
+    onDevice = status === 'available' ? 'available' : 'no'
+  } catch {
+    onDevice = 'no'
+  }
+  return onDevice === 'available'
+}
+
+/** Test hook. */
+export function resetOnDeviceProbe(value: 'unknown' | 'available' | 'no' = 'unknown') { onDevice = value }
+
+/** Gives the engine the target words, only where the browser has the (newer, optional) API for it. */
+function applyBias(rec: RecognitionLike, phrases: readonly string[] | undefined, Phrase: PhraseCtor | undefined): boolean {
+  if (!phrases?.length || !Phrase || !('phrases' in rec) || onDevice !== 'available') return false
+  try {
+    rec.processLocally = true
+    rec.phrases = phrases.map((p) => new Phrase(p, 5))
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Starts listening (continuous, interim results, several guesses per stretch of speech). Returns
+ * null where the browser has no recogniser. Never throws: a failure shows up as `error`.
+ * An engine that ends by itself (Chrome does after a quiet spell) is restarted while we are
+ * still listening, and what it had heard before is kept.
+ */
+export function startRecognition(opts: RecognitionOptions = {}, Ctor: RecognitionCtor | undefined = recognitionCtor()): RecognitionSession | null {
+  if (!Ctor) return null
+  const collector = new TranscriptCollector()
+  let error: string | null = null
+  let stopping = false
+  let finished = false
+  let restarts = 0
+  let local = false
+  let waiter: (() => void) | null = null
+  let rec: RecognitionLike | null = null
+
+  const fail = (code: string) => {
+    if (error) return
+    error = code
+    opts.onError?.(code)
+  }
+  const finish = () => {
+    if (finished) return
+    finished = true
+    waiter?.()
+  }
+
+  try {
+    const r = new Ctor()
+    r.lang = opts.lang ?? 'zh-TW'
+    r.continuous = true
+    r.interimResults = true
+    r.maxAlternatives = 5
+    local = applyBias(r, opts.phrases, speechWindow()?.SpeechRecognitionPhrase)
+    r.onresult = (e) => {
+      collector.ingest(e.results)
+      opts.onUpdate?.(collector.segments())
+    }
+    r.onerror = (e) => {
+      if (e.error === 'language-not-supported' && local && !stopping) {
+        // No on-device model after all: carry on online without biasing (onend restarts it).
+        onDevice = 'no'
+        local = false
+        r.processLocally = false
+        return
+      }
+      if (FATAL_ERRORS.has(e.error)) fail(e.error)
+      // 'no-speech' and 'aborted' are normal; onend follows.
+    }
+    r.onend = () => {
+      if (finished) return
+      if (stopping || error || restarts >= MAX_RECOGNITION_RESTARTS) { finish(); return }
+      restarts++
+      collector.restart()
+      try { r.start() } catch { finish() }
+    }
+    rec = r
+    r.start()
+  } catch {
+    fail('start-failed')
+    finished = true
+  }
+
+  return {
+    segments: () => collector.segments(),
+    get error() { return error },
+    get finished() { return finished },
+    stop(graceMs = RECOGNITION_GRACE_MS) {
+      if (finished) return Promise.resolve(collector.segments())
+      stopping = true
+      return new Promise<HeardSegment[]>((resolve) => {
+        const timer = setTimeout(() => { try { rec?.abort() } catch { /* ignore */ } finish() }, graceMs)
+        waiter = () => { clearTimeout(timer); resolve(collector.segments()) }
+        try { rec?.stop() } catch { try { rec?.abort() } catch { /* ignore */ } finish() }
+      })
+    },
+    abort() {
+      stopping = true
+      try { rec?.abort() } catch { /* ignore */ }
+      finish()
+    },
+  }
+}
+
+export interface ListenResult {
+  segments: HeardSegment[]
+  /** Set when recognition could not run at all. */
+  error: string | null
+}
+
+/** Quiet time after the last words, or without any words, that ends a stand-alone listen. */
+export const LISTEN_IDLE_MS = 1800
+export const LISTEN_NO_SPEECH_MS = 6000
+export const LISTEN_MAX_MS = 20000
+
+/**
+ * Stand-alone listening (for when recording and listening at once is not possible): listens
+ * until the speaker pauses for a moment, then returns everything heard.
+ */
+export function listenOnce(opts: RecognitionOptions = {}, Ctor?: RecognitionCtor): { result: Promise<ListenResult>; cancel: () => void; stop: () => void } {
+  let idle: ReturnType<typeof setTimeout> | undefined
+  let cap: ReturnType<typeof setTimeout> | undefined
+  let session: RecognitionSession | null = null
+  let failure: string | null = null
+  let ended = false
+  let end: () => void = () => {}
+  const result = new Promise<ListenResult>((resolve) => {
+    end = () => {
+      if (ended) return
+      ended = true
+      clearTimeout(idle)
+      clearTimeout(cap)
+      const s = session
+      void (s ? s.stop() : Promise.resolve([] as HeardSegment[])).then((segments) => {
+        resolve({ segments, error: s?.error ?? failure ?? (s ? null : 'unsupported') })
+      })
+    }
+    const arm = (ms: number) => { clearTimeout(idle); idle = setTimeout(end, ms) }
+    session = startRecognition({
+      ...opts,
+      onUpdate: (segs) => { opts.onUpdate?.(segs); arm(LISTEN_IDLE_MS) },
+      onError: (code) => { failure = code; opts.onError?.(code); end() },
+    }, Ctor ?? recognitionCtor())
+    cap = setTimeout(end, LISTEN_MAX_MS)
+    if (!session || session.finished) end()
+    else arm(LISTEN_NO_SPEECH_MS)
+  })
+  return { result, cancel: () => { ended = true; clearTimeout(idle); clearTimeout(cap); session?.abort() }, stop: () => end() }
+}
+
+// ---------------------------------------------------------------------------------------------
+// One utterance, two analyses
+
+export interface RecorderLike {
+  start(callbacks?: RecordingCallbacks): Promise<void>
+  stop(): Promise<{ blob: Blob; url: string }>
+  cancel(): void
+  readonly recording: boolean
+}
+
+/**
+ * 'ok': words were heard. 'empty': recognition ran but heard nothing. 'failed': it hit an error
+ * (usually the microphone was not shared with it). 'unsupported': no recogniser in this browser.
+ * 'sequential': recording and listening together did not work earlier on this device, so the
+ * learner is offered the separate check instead.
+ */
+export type RecognitionOutcome = 'ok' | 'empty' | 'failed' | 'unsupported' | 'sequential'
+
+export interface CaptureResult {
+  blob: Blob
+  url: string
+  heard: HeardSegment[]
+  recognition: RecognitionOutcome
+  error: string | null
+}
+
+/**
+ * Some phones (Android Chrome, older iOS Safari) give the microphone to recognition and leave
+ * the recording silent. After seeing that once, later attempts record only.
+ */
+let concurrentUnreliable = false
+export const concurrentCaptureUnreliable = () => concurrentUnreliable
+export function setConcurrentCaptureUnreliable(v: boolean) { concurrentUnreliable = v }
+
+/** Records and recognises the same utterance. A recognition failure never breaks the recording. */
+export class Capture {
+  private session: RecognitionSession | null = null
+  private skipped: RecognitionOutcome = 'unsupported'
+
+  private readonly recorder: RecorderLike
+  private readonly makeSession: (o: RecognitionOptions) => RecognitionSession | null
+
+  constructor(
+    recorder: RecorderLike = new Recorder(),
+    makeSession: (o: RecognitionOptions) => RecognitionSession | null = (o) => startRecognition(o),
+  ) {
+    this.recorder = recorder
+    this.makeSession = makeSession
+  }
+
+  get recording(): boolean {
+    return this.recorder.recording
+  }
+
+  /** Words heard so far. */
+  get live(): HeardSegment[] {
+    return this.session?.segments() ?? []
+  }
+
+  /**
+   * Starts both together. Recognition starts first and synchronously, in the same tap as the
+   * recorder (some browsers only allow microphone use inside the tap). Rejects only when the
+   * recording itself cannot start.
+   */
+  async start(callbacks: RecordingCallbacks, opts: { recognize: boolean; phrases?: readonly string[]; onUpdate?: (s: HeardSegment[]) => void }): Promise<void> {
+    this.session = null
+    this.skipped = 'unsupported'
+    if (opts.recognize && concurrentUnreliable) this.skipped = 'sequential'
+    else if (opts.recognize) {
+      try { this.session = this.makeSession({ phrases: opts.phrases, onUpdate: opts.onUpdate }) } catch { this.session = null }
+    }
+    try {
+      await this.recorder.start(callbacks)
+    } catch (e) {
+      this.session?.abort()
+      this.session = null
+      throw e
+    }
+  }
+
+  /** The recorder heard no speech. If recognition did hear words, the two fought over the microphone. */
+  noSpeech(): void {
+    const s = this.session
+    this.session = null
+    if (s?.segments().length) concurrentUnreliable = true
+    s?.abort()
+    this.recorder.cancel()
+  }
+
+  /** Stops both; waits briefly for the last words to be finalised. */
+  async stop(): Promise<CaptureResult> {
+    const session = this.session
+    this.session = null
+    let rec: { blob: Blob; url: string }
+    let heard: HeardSegment[]
+    try {
+      ;[rec, heard] = await Promise.all([this.recorder.stop(), session ? session.stop() : Promise.resolve([] as HeardSegment[])])
+    } catch (e) {
+      session?.abort()
+      throw e
+    }
+    let recognition: RecognitionOutcome = this.skipped
+    if (session) {
+      if (session.error && MIC_ERRORS.has(session.error)) recognition = 'failed'
+      else if (heard.length) recognition = 'ok'
+      else recognition = session.error ? 'failed' : 'empty'
+    }
+    return { ...rec, heard, recognition, error: session?.error ?? null }
+  }
+
+  cancel(): void {
+    this.session?.abort()
+    this.session = null
+    this.recorder.cancel()
+  }
 }
