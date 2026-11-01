@@ -10,6 +10,13 @@ import { keepAwake } from './lib/keepawake.mjs'
 
 keepAwake() // a sleeping Windows laptop kills the headless Chrome mid-run
 
+// keepAwake() cannot always stop Modern Standby (lid, power button, screen-off), so also notice when it happens: timers
+// stop while the machine sleeps, so a gap of more than 30 s between 5 s ticks means it did.
+let sleepEvents = 0
+const retriedAfterSleep = []
+let lastBeat = Date.now()
+setInterval(() => { const now = Date.now(); if (now - lastBeat > 30_000) sleepEvents++; lastBeat = now }, 5000).unref()
+
 const args = process.argv.slice(2)
 const flag = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3)
 const only = flag('only')
@@ -42,9 +49,31 @@ try {
   ]
   for (const [name, run] of suites) {
     if (!want(name)) continue
-    const t0 = Date.now()
-    try { await run() } catch (e) { check(`suite "${name}" ran to completion`, false, e?.stack?.split('\n').slice(0, 10).join(' | ') ?? String(e)) }
-    console.log(`  (suite ${name}: ${((Date.now() - t0) / 1000).toFixed(0)}s)`)
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const t0 = Date.now()
+      const sleeps0 = sleepEvents
+      const checks0 = results.length
+      const errors0 = errors.length
+      let threw = false
+      try {
+        // Test hook for the recovery path below: E2E_FAKE_SLEEP=<suite> makes that suite's first attempt die as if the machine slept.
+        if (process.env.E2E_FAKE_SLEEP === name && attempt === 0) { sleepEvents++; await env.browser.close(); throw new Error('Connection closed (simulated sleep)') }
+        await run()
+      } catch (e) { threw = true; check(`suite "${name}" ran to completion`, false, e?.stack?.split('\n').slice(0, 10).join(' | ') ?? String(e)) }
+      console.log(`  (suite ${name}: ${((Date.now() - t0) / 1000).toFixed(0)}s)`)
+      const failedNow = threw || results.slice(checks0).some((r) => !r.ok)
+      if (!failedNow || attempt === 1) break
+      // A failure with a clock jump in the middle means the machine slept and took Chrome down with it, not that the app is
+      // broken. Give the heartbeat a moment to notice the jump, then throw away this attempt and run the suite again once.
+      await new Promise((r) => setTimeout(r, 6500))
+      if (sleepEvents === sleeps0) break // a genuine failure: report it as it is
+      console.log(`  !! suite ${name}: the machine slept during the run (clock jumped); relaunching Chrome and running it once more`)
+      retriedAfterSleep.push(name)
+      results.length = checks0
+      errors.length = errors0
+      await env.browser?.close().catch(() => {})
+      await launchBrowser()
+    }
   }
 
   console.log('\n== console / page errors ==')
@@ -57,6 +86,7 @@ try {
   await server?.close().catch(() => {})
 }
 
+if (retriedAfterSleep.length) console.log(`\nNOTE: the machine slept during suite(s) ${retriedAfterSleep.join(', ')}; each was relaunched and run again once (the earlier attempt's results were discarded).`)
 const failed = results.filter((r) => !r.ok)
 console.log(`\n${failed.length ? 'FAIL' : 'PASS'}: ${results.length - failed.length} passed, ${failed.length} failed of ${results.length} checks in ${((Date.now() - started) / 1000).toFixed(0)}s`)
 for (const f of failed) console.log('  FAILED: ' + f.name + (f.detail ? '  -- ' + String(f.detail).slice(0, 1600) : ''))
