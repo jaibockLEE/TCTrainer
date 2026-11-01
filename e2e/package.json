@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Browser smoke tests for the built TC Trainer app (isolated from the app's own dependencies).",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "scripts": {
     "smoke": "node smoke.mjs",
@@ -13,9 +13,9 @@
     "smoke:full": "node smoke.mjs --full"
   },
   "dependencies": {
-    "puppeteer": "^24.0.0"
+    "puppeteer": "^25.16.0"
   },
   "allowScripts": {
-    "puppeteer@24.43.1": true
+    "puppeteer@25.16.0": true
   }
 }
