@@ -493,7 +493,8 @@ describe('buildPlan: shaping', () => {
         if (plan[i].type === plan[i - 1].type && !TEACH.includes(plan[i].type) && plan[i].type !== 'vocab-choice' && plan[i].type !== 'speak-line')
           throw new Error(`seed ${seed}: ${plan[i].type} twice at ${i}: ${types(plan).join(',')}`)
     }
-  })
+    // Builds 20 full plans (about 5-6 s on a busy machine), so the default 5 s limit is too tight.
+  }, 30_000)
 
   it('never puts an exercise before its intro card', () => {
     for (let seed = 1; seed <= 10; seed++) {

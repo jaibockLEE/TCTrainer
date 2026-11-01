@@ -47,5 +47,6 @@ describe('distractors', () => {
       expect(new Set(m).size, w.hanzi).toBe(4)
       expect(m).toContain(w.english)
     }
-  })
+    // Sweeps every study word (about 1,600) and takes ~5 s on a busy machine, so the default limit is too tight.
+  }, 30_000)
 })
