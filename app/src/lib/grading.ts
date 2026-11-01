@@ -20,12 +20,24 @@ export function gradeFlashcard(knew: boolean, thinkMs: number): Grade {
   return thinkMs > SLOW_RECALL_MS ? Rating.Hard : Rating.Good
 }
 
+/** Compact summary of a character check, kept with a speaking result. */
+export interface SpeakChars {
+  pass: boolean
+  /** (heard + half of sound-alike) / characters, 0-1. */
+  accuracy: number
+  total: number
+  heard: number
+  soundAlike: number
+}
+
 export interface SpeakResult {
   /** Tone-checked syllables right / checked (checked = 0 when nothing could be checked). */
   tonesRight: number
   tonesChecked: number
   /** Speech recognition's verdict, if the student used it. */
   recognized?: boolean
+  /** Character-level result from speech recognition (lib/speechMatch.ts); when present its `pass` is the recognition verdict. */
+  chars?: SpeakChars
   /** Recordings made for this card (a right answer after a retry is shakier). */
   attempts: number
   /** The student revealed the pronunciation before speaking. */
@@ -43,8 +55,9 @@ export function gradeSpeaking(r: SpeakResult): Grade | undefined {
   if (r.tonesChecked > 0) {
     grade = r.tonesRight === r.tonesChecked ? Rating.Good : r.tonesRight * 2 >= r.tonesChecked ? Rating.Hard : Rating.Again
   }
-  if (r.recognized === false) grade = Rating.Again
-  else if (grade === undefined && r.recognized) grade = Rating.Good
+  const recognized = r.chars ? r.chars.pass : r.recognized
+  if (recognized === false) grade = Rating.Again
+  else if (grade === undefined && recognized) grade = Rating.Good
   if (grade === Rating.Good && (r.usedHint || r.attempts > 1)) grade = Rating.Hard
   return grade
 }
@@ -55,20 +68,21 @@ export interface WriteResult {
   mistakes: number
   /** The student watched the stroke demo. */
   usedDemo: boolean
-  /** A new word, written over a faint outline. */
+  /** Written over the guide outline. */
   tracing: boolean
 }
 
 /**
- * Writing: tracing is for learning, so it's graded gently; from memory it's
- * stricter. Watching the stroke demo → Again. Undefined when no character
+ * Writing: with the guide outline on (tracing) it's graded gently and is never Easy:
+ * <= 2 mistakes per character Good, 3-5 Hard, more Again. From memory it's stricter.
+ * Watching the stroke demo → Again. Undefined when no character
  * could be checked (no stroke data).
  */
 export function gradeWriting(r: WriteResult): Grade | undefined {
   if (r.checked === 0) return undefined
   if (r.usedDemo) return Rating.Again
   const perChar = r.mistakes / r.checked
-  if (r.tracing) return perChar <= 2 ? Rating.Good : Rating.Hard
+  if (r.tracing) return perChar <= 2 ? Rating.Good : perChar <= 5 ? Rating.Hard : Rating.Again
   return perChar === 0 ? Rating.Good : perChar <= 1 ? Rating.Hard : Rating.Again
 }
 

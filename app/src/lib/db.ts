@@ -87,7 +87,31 @@ export interface MasteryRecord {
   lastXpDay?: string
   /** Characters: epoch ms of the latest write. */
   lastWritten?: number
+  /** Characters: guided-writing profile (lib/writing.ts). Unindexed, optional, so no schema bump. */
+  writing?: WritingProfile
   updatedAt: number
+}
+
+/** One finished write of a character: mistakes, local day, and whether the guide outline was shown. */
+export interface WritingAttempt { m: number; d: string; mode: 'guided' | 'blind' }
+
+/** Per-character writing history behind the adaptive guided/blank-square system; see lib/writing.ts for the rules. */
+export interface WritingProfile {
+  /** Guided attempts completed, and those with <= 2 stroke mistakes and no demo. */
+  guided: number
+  reliable: number
+  /** The latest 8 attempts (guided and blank), oldest first. */
+  attempts: WritingAttempt[]
+  /** Blank-square attempts and the successful ones; the distinct days of the successes since the last failure. */
+  blind: number
+  blindOk: number
+  blindDays: string[]
+  /** Reliable guided attempts needed before a blank square (recomputed after every attempt). */
+  requiredReliable: number
+  /** After a failed blank attempt: reliable guided count + 2, which replaces the stroke-based target. */
+  reqOverride?: number
+  /** Stroke count of the character when last written. */
+  strokes?: number
 }
 
 /**

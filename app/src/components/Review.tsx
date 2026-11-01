@@ -5,7 +5,7 @@ import type { Exercise } from '../lib/exercises'
 import { checkDayComplete, dailyProgress, type Completion, type DailyProgress } from '../lib/goal'
 import { syncNotifications } from '../lib/notifications'
 import { recordFinished } from '../lib/progress'
-import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession, writingStage } from '../lib/srs'
+import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession } from '../lib/srs'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { Celebration } from './Celebration'
 import { GoalRecap } from './DailyGoal'
@@ -102,8 +102,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     correct.current.set(card.id, rightCount)
     // Missed or shaky words come back soon; a word answered correctly
     // MAX_CORRECT_PER_SESSION times doesn't come back this session.
-    // A new word's first tries come back in the same session.
-    const again = (updated.skill === 'writing' && writingStage(updated) === 'try') || (staysInSession(updated) && rightCount < MAX_CORRECT_PER_SESSION)
+    const again = staysInSession(updated) && rightCount < MAX_CORRECT_PER_SESSION
     setQueue((q) => {
       const rest = q.slice(1)
       if (!again) return rest

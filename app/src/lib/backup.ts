@@ -1,6 +1,7 @@
 // Backup files: download everything this device knows about the student,
 // and restore it (replacing the device's progress) on this or another device.
 import { db, daysFromReviews, today, type DayRecord, type LessonProgress, type MasteryRecord, type ReviewEntry, type StudyCard } from './db'
+import { cleanWritingProfile } from './writing'
 import { backfillMastery } from './masteryBackfill'
 import { notifyMasteryChanged } from './mastery'
 import { backfillDays } from './xp/backfill'
@@ -70,7 +71,11 @@ function cleanMastery(m: unknown): MasteryRecord[] {
   if (r.kind !== kind || typeof r.level !== 'number' || !Number.isInteger(r.level) || r.level < 0 || r.level > (kind === 'word' ? 5 : 3)) return []
   if (typeof r.lastGainDay !== 'string') return []
   const passDays = (Array.isArray(r.passDays) ? r.passDays : []).filter((d): d is string => typeof d === 'string').slice(-10)
-  return [{ ...r, key: r.key, kind, level: r.level, lastGainDay: r.lastGainDay, passDays, updatedAt: typeof r.updatedAt === 'number' ? r.updatedAt : 0 }]
+  const writing = kind === 'char' && r.writing !== undefined ? cleanWritingProfile(r.writing) : undefined
+  const base: MasteryRecord = { ...r, key: r.key, kind, level: r.level, lastGainDay: r.lastGainDay, passDays, updatedAt: typeof r.updatedAt === 'number' ? r.updatedAt : 0 }
+  if (writing) base.writing = writing
+  else delete base.writing
+  return [base]
 }
 
 export class BackupError extends Error {}

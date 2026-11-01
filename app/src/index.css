@@ -323,6 +323,8 @@ legend { font-weight: 600; padding: 0 0 8px; }
   touch-action: none;
 }
 .write-box svg { display: block; }
+.write-status { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; font-size: 0.8rem; }
+.write-status [lang] { font-size: 1rem; }
 
 /* Tone chart */
 .tone-chart { margin: 0; align-self: stretch; display: flex; flex-direction: column; gap: 6px; }

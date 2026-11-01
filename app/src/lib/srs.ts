@@ -5,7 +5,8 @@ import { skillsFor, type Exercise } from './exercises'
 import { recordAnswer } from './progress'
 import { creditInTransaction, reviewXpFor } from './xp/ledger'
 import { notifyXpChanged } from './xp/events'
-import { STUDY_WORDS, WORDS } from './vocab'
+import { STUDY_WORDS, WORDS, WORDS_BY_ID, writtenForm } from './vocab'
+import { guidedLeftFor } from './writing'
 import { recordEvidence, type EvidenceTier } from './mastery'
 
 /**
@@ -26,44 +27,22 @@ export const LEECH_LAPSES = 6
 /** Learning steps due within this window stay in the current session. */
 const SESSION_WINDOW_MS = 20 * 60 * 1000
 
-/** A new word is first tried unguided this many times; how those go decides how much guided tracing follows. */
+/**
+ * Legacy marker: a writing card with `tries >= FIRST_TRIES` has been rated under the adaptive system
+ * (lib/writing.ts), which replaced the old fixed 5-tries -> guided -> blind machine. lib/masteryBackfill.ts mirrors it.
+ */
 export const FIRST_TRIES = 5
-/** Guided traces added back when a word that was done with its guide is then written badly from memory. */
-const RELAPSE_TRACES = 2
-
-export type WritingStage = 'try' | 'guided' | 'blind'
 
 /**
- * Where a writing card is: its first unguided tries, guided tracing over an
- * outline, or writing from memory. Cards from before tries were counted
- * are past the first tries unless still new.
+ * The writing fields of a card after it is graded. Every completed write (guided or blank) is one rating;
+ * the blank-square decision comes from the per-character profiles, not from these fields. They are kept
+ * consistent for old data and backups: `tries` is at least FIRST_TRIES, `struggle` accumulates
+ * (0 per Good, 1 per Hard, 2 per Again, capped), `guidedLeft` is the reliable guided reps still needed
+ * across the word's characters (0 = all ready or unguided).
  */
-export function writingStage(card: StudyCard): WritingStage {
-  const tries = card.tries ?? (card.state === State.New ? 0 : FIRST_TRIES)
-  if (tries < FIRST_TRIES) return 'try'
-  return (card.guidedLeft ?? 0) > 0 ? 'guided' : 'blind'
-}
-
-/** Guided traces to schedule after the first tries: none for a word that went well, more the harder it was. */
-export function guidedTracesFor(struggle: number): number {
-  if (struggle <= 2) return 0
-  if (struggle <= 5) return 2
-  if (struggle <= 8) return 4
-  return 6
-}
-
-/** The writing fields of a card after it is graded. */
-function writingProgress(card: StudyCard, grade: Grade): Pick<StudyCard, 'tries' | 'struggle' | 'guidedLeft'> {
-  const stage = writingStage(card)
-  const tries = card.tries ?? (stage === 'try' ? 0 : FIRST_TRIES)
-  const struggle = card.struggle ?? 0
-  const guidedLeft = card.guidedLeft ?? 0
-  if (stage === 'try') {
-    const total = struggle + (grade === Rating.Good ? 0 : grade === Rating.Hard ? 1 : 2)
-    return { tries: tries + 1, struggle: total, guidedLeft: tries + 1 >= FIRST_TRIES ? guidedTracesFor(total) : 0 }
-  }
-  if (stage === 'guided') return { tries, struggle, guidedLeft: guidedLeft - 1 }
-  return { tries, struggle, guidedLeft: grade === Rating.Again ? RELAPSE_TRACES : 0 }
+export function writingProgress(card: StudyCard, grade: Grade, guidedLeft: number): Pick<StudyCard, 'tries' | 'struggle' | 'guidedLeft'> {
+  const struggle = Math.min(99, (card.struggle ?? 0) + (grade === Rating.Good || grade === Rating.Easy ? 0 : grade === Rating.Hard ? 1 : 2))
+  return { tries: Math.max(card.tries ?? 0, FIRST_TRIES), struggle, guidedLeft: Math.max(0, guidedLeft) }
 }
 
 export type { Exercise } from './exercises'
@@ -275,7 +254,14 @@ const SKILL_TIER: Partial<Record<Skill, EvidenceTier>> = {
 export async function rate(card: StudyCard, grade: Grade, durationMs: number, now = new Date(), award = true) {
   const { card: next } = scheduler.next(card, now, grade)
   const updated: StudyCard = { ...card, ...next }
-  if (card.skill === 'writing') Object.assign(updated, writingProgress(card, grade))
+  if (card.skill === 'writing') {
+    let left = 0
+    try {
+      const w = WORDS_BY_ID.get(card.wordId)
+      if (w) left = await guidedLeftFor([...writtenForm(w)].filter((c) => /[㐀-鿿]/.test(c)))
+    } catch { /* best effort */ }
+    Object.assign(updated, writingProgress(card, grade, left))
+  }
   let credited = 0
   await db.transaction('rw', db.cards, db.reviews, db.days, async () => {
     await db.cards.put(updated)

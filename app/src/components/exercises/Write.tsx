@@ -1,9 +1,9 @@
 import HanziWriter, { type CharacterJson } from 'hanzi-writer'
 import { useEffect, useRef, useState } from 'react'
-import { Rating } from 'ts-fsrs'
+import { Rating, type Grade } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
 import { gradeWriting } from '../../lib/grading'
-import { FIRST_TRIES, writingStage } from '../../lib/srs'
+import { DEMO_MISTAKES, getWritingProfiles, recordWritingAttempt, writingMode, writingStatus, type AttemptOutcome, type WritingProfile } from '../../lib/writing'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { AnswerButtons, NextButton, WordAnswer, type ExerciseProps } from './common'
@@ -22,34 +22,90 @@ function loadStrokes(char: string): Promise<CharacterJson> {
 
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
+type Info = Record<string, { profile?: WritingProfile; strokes?: number }>
+type Mode = 'guided' | 'blank'
+interface CharResult { char: string; mistakes: number; helped: boolean; mode: Mode; rep: number }
+
 /**
  * Pinyin + English → write the characters stroke by stroke.
- * A new word is first tried FIRST_TRIES times: the first with the character
- * shown to trace, the rest from a blank box (the app hints after misses). How
- * the tries go decides how many guided traces follow; words written well need
- * no guide.
+ * Each character follows its own profile (lib/writing.ts): the guide outline stays on until the learner
+ * has traced it reliably enough (more for dense characters), then it is written in a blank square.
+ * Guided writing counts for due words too: the card is rated once per visit from the first pass
+ * (lib/grading.ts gradeWriting per character, the worst one decides); extra passes only build the profile.
  */
 export function Write({ card, word, onGrade }: ExerciseProps) {
   const chars = [...writtenForm(word)].filter((c) => /[㐀-鿿]/.test(c))
-  const stage = writingStage(card)
-  // The first try and the guided practice show the character to trace over; the other tries are from memory.
-  const tracing = stage === 'guided' || (stage === 'try' && (card.tries ?? 0) === 0)
+  const [info, setInfo] = useState<Info | null>(null)
+  /** Guide or blank per character for the current pass, fixed when the pass starts (or when the learner chooses). */
+  const [modes, setModes] = useState<Record<string, Mode>>({})
+  const [chosen, setChosen] = useState<Record<string, boolean>>({})
+  const [rep, setRep] = useState(0)
+  const [results, setResults] = useState<CharResult[]>([])
+  const [outcomes, setOutcomes] = useState<Record<string, AttemptOutcome>>({})
   const [index, setIndex] = useState(0)
-  const [mistakes, setMistakes] = useState(0)
-  const [helped, setHelped] = useState(false)
   /** Characters with no stroke data (or not downloaded while offline); shown but not graded. */
   const [skipped, setSkipped] = useState<string[]>([])
   const box = useRef<HTMLDivElement>(null)
   const writer = useRef<HanziWriter | null>(null)
+  const helpedNow = useRef(false)
+  const finishRef = useRef<(total: number) => void>(() => {})
   const done = index >= chars.length
+  const char = chars[index]
+  const mode: Mode = modes[char] ?? 'guided'
+  const tracing = mode === 'guided'
+  const loaded = info !== null
+
+  const modesFor = (inf: Info): Record<string, Mode> =>
+    Object.fromEntries(chars.map((c) => [c, writingMode(inf[c]?.profile, inf[c]?.strokes) === 'guided' ? 'guided' : 'blank']))
+
+  // Load each character's profile and stroke count once per word.
+  useEffect(() => {
+    let live = true
+    ;(async () => {
+      const profiles = await getWritingProfiles(chars)
+      const inf: Info = {}
+      await Promise.all(chars.map(async (c) => {
+        let strokes: number | undefined
+        try { strokes = (await loadStrokes(c)).strokes.length } catch { /* skipped later */ }
+        inf[c] = { profile: profiles.get(c), strokes }
+      }))
+      if (!live) return
+      setInfo(inf)
+      setModes(modesFor(inf))
+    })()
+    return () => { live = false }
+    // chars is derived from word.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [word.id])
+
+  finishRef.current = (total: number) => {
+    const demo = helpedNow.current
+    const mistakes = demo ? Math.max(total, DEMO_MISTAKES) : total
+    const strokes = info?.[char]?.strokes
+    const done = char
+    setResults((r) => [...r, { char: done, mistakes, helped: demo, mode, rep }])
+    const saved = recordWritingAttempt(done, { mode: tracing ? 'guided' : 'blind', mistakes, demo, strokes })
+    helpedNow.current = false
+    // Update the shown profile only as the next character appears, so this character's status doesn't flip mid-write.
+    setTimeout(async () => {
+      const res = await saved
+      if (res) {
+        setInfo((i) => ({ ...i, [done]: { ...i?.[done], profile: res.profile } }))
+        setOutcomes((o) => ({ ...o, [done]: res.outcome }))
+      }
+      setIndex((i) => i + 1)
+    }, 600)
+  }
 
   // One Hanzi Writer per character; each completed quiz moves to the next.
   useEffect(() => {
-    if (done || !box.current) return
+    if (done || !loaded || !box.current) return
+    if (skipped.includes(char)) { setIndex((i) => i + 1); return }
     const el = box.current
     const size = Math.min(el.clientWidth, 300)
     el.innerHTML = ''
-    const w = HanziWriter.create(el, chars[index], {
+    helpedNow.current = false
+    const w = HanziWriter.create(el, char, {
       width: size,
       height: size,
       padding: 8,
@@ -63,82 +119,117 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
       charDataLoader: (c, onLoad, onError) => {
         loadStrokes(c).then(onLoad, (e) => {
           onError(e)
-          setSkipped((s) => [...s, c])
+          setSkipped((s) => (s.includes(c) ? s : [...s, c]))
           setTimeout(() => setIndex((i) => i + 1), 0)
         })
       },
     })
     writer.current = w
-    w.quiz({
-      showHintAfterMisses: 3,
-      onComplete: ({ totalMistakes }) => {
-        setMistakes((m) => m + totalMistakes)
-        setTimeout(() => setIndex((i) => i + 1), 600)
-      },
-    })
+    w.quiz({ showHintAfterMisses: 3, onComplete: ({ totalMistakes }) => finishRef.current(totalMistakes) })
     return () => { w.cancelQuiz(); el.innerHTML = '' }
-    // chars is derived from word; re-run only when the character changes.
+    // Re-run only when the character, its mode or the pass changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, done, tracing, word.id])
+  }, [index, done, tracing, word.id, loaded, rep])
 
   const showMe = () => {
     const w = writer.current
     if (!w) return
-    setHelped(true)
+    helpedNow.current = true
     w.cancelQuiz()
     w.animateCharacter({
       onComplete: () => {
         w.hideCharacter()
-        w.quiz({
-          showHintAfterMisses: 3,
-          onComplete: ({ totalMistakes }) => {
-            setMistakes((m) => m + totalMistakes)
-            setTimeout(() => setIndex((i) => i + 1), 600)
-          },
-        })
+        w.quiz({ showHintAfterMisses: 3, onComplete: ({ totalMistakes }) => finishRef.current(totalMistakes) })
       },
     })
   }
 
-  const graded = chars.length - skipped.length
-  const grade = gradeWriting({ checked: graded, mistakes, usedDemo: helped, tracing })
+  const choose = (m: Mode) => {
+    setModes((x) => ({ ...x, [char]: m }))
+    setChosen((x) => ({ ...x, [char]: true }))
+  }
+
+  const another = () => {
+    if (!info) return
+    setModes(modesFor(info))
+    setChosen({})
+    setOutcomes({})
+    setRep((r) => r + 1)
+    setIndex(0)
+  }
+
+  // The rating comes from the first pass only: one rating per visit, and the worst character decides.
+  const first = results.filter((r) => r.rep === 0)
+  const grades = first
+    .map((r) => gradeWriting({ checked: 1, mistakes: r.mistakes, usedDemo: r.helped, tracing: r.mode === 'guided' }))
+    .filter((g): g is Grade => g !== undefined)
+  const grade: Grade | undefined = grades.length ? (Math.min(...grades) as Grade) : undefined
+  const mistakes = first.reduce((n, r) => n + r.mistakes, 0)
+  const anyHelped = first.some((r) => r.helped)
+
+  const reason = (c: string): string => {
+    if (modes[c] === 'guided') return chosen[c] ? 'You chose the guide. That is always a good way to practise.' : 'The guide is on while this character settles in.'
+    if (chosen[c]) return 'You chose a blank square.'
+    return writingMode(info?.[c]?.profile, info?.[c]?.strokes) === 'unguided'
+      ? 'Blank square: you have written this one from memory before.'
+      : 'Blank square: you have traced this one steadily.'
+  }
+
+  const canGoBlank = loaded && !done && writingMode(info[char]?.profile, info[char]?.strokes) !== 'guided'
 
   return (
     <>
       <div className="card">
-        <p className="prompt">{stage === 'try' ? `New word: ${tracing ? 'trace' : 'try writing'} the characters (try ${(card.tries ?? 0) + 1} of ${FIRST_TRIES})`
-          : tracing ? `Guided practice: trace the characters (${card.guidedLeft} left)`
-            : 'Write the characters'}</p>
+        <p className="prompt">{done || !loaded ? 'Write the characters' : tracing ? 'Trace the characters over the guide' : 'Write the character in the blank square'}</p>
         {!done && <div className="write-prompt">
           <Reading pinyin={word.pinyin} className="big" />
           <div className="english">{word.english}</div>
           <button className="play" onClick={() => playWord(word)} aria-label="Play audio">▶ Listen</button>
         </div>}
 
-        {!done && <div className="write-progress" aria-label={`Character ${Math.min(index + 1, chars.length)} of ${chars.length}`}>
+        {!done && loaded && <div className="write-progress" aria-label={`Character ${Math.min(index + 1, chars.length)} of ${chars.length}`}>
           {chars.map((c, i) => (
-            <span key={i} className={`write-slot${i === index ? ' current' : ''}`} lang="zh-TW">{i < index || tracing ? c : ''}</span>
+            <span key={i} className={`write-slot${i === index ? ' current' : ''}`} lang="zh-TW">{i < index || modes[c] === 'guided' ? c : ''}</span>
           ))}
         </div>}
 
-        {!done && (
+        {loaded && !done && !skipped.includes(char) && <p className="note small" role="status">{reason(char)}</p>}
+
+        {loaded && (
+          <ul className="write-status" aria-label="Writing progress for each character">
+            {[...new Set(chars)].filter((c) => !skipped.includes(c)).map((c) => (
+              <li key={c}><span lang="zh-TW">{c}</span> {writingStatus(info[c]?.profile, info[c]?.strokes).label}</li>
+            ))}
+          </ul>
+        )}
+
+        {!done && loaded && (
           <>
             <div className="write-box" ref={box} />
             <div className="compare">
               <button className="secondary" onClick={showMe}>Show me the strokes</button>
+              {!tracing && <button className="secondary" onClick={() => choose('guided')}>Practise with guides</button>}
+              {tracing && canGoBlank && <button className="secondary" onClick={() => choose('blank')}>Try it blank</button>}
             </div>
           </>
         )}
 
         {done && (
           <>
-            {graded > 0 && (
+            {grade !== undefined && (
               <p className={`verdict ${grade === Rating.Again ? 'wrong' : 'right'}`}>
-                {helped ? 'You used the stroke demo. This word will come back soon.'
+                {anyHelped ? 'You used the stroke demo. This word will come back soon.'
                   : mistakes === 0 ? 'Perfect strokes!'
                     : `${mistakes} stroke mistake${mistakes === 1 ? '' : 's'}.`}
               </p>
             )}
+            {Object.entries(outcomes).map(([c, o]) => (
+              o === 'blind-retry'
+                ? <p key={c} className="note" role="status"><span lang="zh-TW">{c}</span>: {"Let's trace it a few more times."}</p>
+                : o === 'blind-graduated'
+                  ? <p key={c} className="note" role="status"><span lang="zh-TW">{c}</span>: you can write this one from memory now.</p>
+                  : null
+            ))}
             {skipped.length > 0 && (
               <p className="note">
                 {navigator.onLine
@@ -147,6 +238,11 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
               </p>
             )}
             <WordAnswer word={word} />
+            {chars.length > skipped.length && (
+              <div className="compare">
+                <button className="secondary" onClick={another}>Write it again</button>
+              </div>
+            )}
           </>
         )}
       </div>

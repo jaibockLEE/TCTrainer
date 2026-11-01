@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Rating, State } from 'ts-fsrs'
-import { FIRST_TRIES, guidedTracesFor, pickDueReviews, newCard, staysInSession, scheduler, writingStage } from './srs'
+import { FIRST_TRIES, pickDueReviews, newCard, staysInSession, scheduler, writingProgress } from './srs'
 
 const now = new Date('2026-10-07T10:00:00Z')
 const answer = (card: ReturnType<typeof newCard>, grade: Rating.Again | Rating.Hard | Rating.Good | Rating.Easy, at: Date) =>
@@ -31,28 +31,14 @@ describe('scheduling within a session', () => {
   })
 })
 
-describe('writing stages', () => {
+describe('writing card fields', () => {
   const card = newCard('b1-1-1', 'writing', now)
-  const withTries = (tries: number, struggle: number) => ({ ...card, state: State.Review, tries, struggle })
 
-  it('every new word starts with unguided tries', () => {
-    expect(writingStage(card)).toBe('try')
-    expect(writingStage(withTries(FIRST_TRIES - 1, 0))).toBe('try')
-  })
-
-  it('cards from before tries were counted are past them unless new', () => {
-    expect(writingStage({ ...card, state: State.Review })).toBe('blind')
-  })
-
-  it('guided tracing scales with how the first tries went', () => {
-    expect(guidedTracesFor(0)).toBe(0)
-    expect(guidedTracesFor(4)).toBeGreaterThan(guidedTracesFor(2))
-    expect(guidedTracesFor(10)).toBeGreaterThan(guidedTracesFor(4))
-  })
-
-  it('goes from tries to blind writing for a word done well, via guides for a hard one', () => {
-    expect(writingStage({ ...withTries(FIRST_TRIES, 1), guidedLeft: guidedTracesFor(1) })).toBe('blind')
-    expect(writingStage({ ...withTries(FIRST_TRIES, 9), guidedLeft: guidedTracesFor(9) })).toBe('guided')
+  it('a rated card is past the legacy first tries, with struggle accumulating and guidedLeft supplied', () => {
+    const p = writingProgress(card, Rating.Hard, 3)
+    expect(p).toEqual({ tries: FIRST_TRIES, struggle: 1, guidedLeft: 3 })
+    expect(writingProgress({ ...card, ...p }, Rating.Again, 0)).toEqual({ tries: FIRST_TRIES, struggle: 3, guidedLeft: 0 })
+    expect(writingProgress(card, Rating.Good, -2).guidedLeft).toBe(0)
   })
 })
 
