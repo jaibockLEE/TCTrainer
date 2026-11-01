@@ -20,9 +20,9 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "paths": { "@shared": ["../shared/index.ts"] },
+    "paths": { "@shared": ["../shared/index.ts"], "@shared/*": ["../shared/*"] },
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src", "../shared"],
-  "exclude": ["src/sw.ts"]
+  "exclude": ["src/sw.ts", "../shared/**/*.test.ts"]
 }

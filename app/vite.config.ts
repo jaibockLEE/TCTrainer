@@ -6,8 +6,11 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   resolve: {
-    // Contracts shared with the Worker (../shared), imported as '@shared'.
-    alias: { '@shared': fileURLToPath(new URL('../shared/index.ts', import.meta.url)) },
+    // Code shared with the Worker (../shared): '@shared' is its index, '@shared/merge', '@shared/pages', ... its files.
+    alias: [
+      { find: /^@shared$/, replacement: fileURLToPath(new URL('../shared/index.ts', import.meta.url)) },
+      { find: /^@shared\//, replacement: fileURLToPath(new URL('../shared/', import.meta.url)) },
+    ],
   },
   test: {
     // Several suites sweep every study word or build dozens of lesson plans (5-7 s on a busy machine),

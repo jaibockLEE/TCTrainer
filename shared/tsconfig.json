@@ -12,6 +12,6 @@
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["*.ts"],
-  "exclude": ["*.test.ts"]
+  "include": ["*.ts", "merge/*.ts"],
+  "exclude": ["**/*.test.ts"]
 }
