@@ -419,7 +419,8 @@ export async function write() {
   await page.evaluate(() => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === 'Settings')?.click() })
   await page.waitForFunction(() => [...document.querySelectorAll('label.radio')].some((l) => /Writing practice in guided lessons/.test(l.textContent)), { timeout: 5000 })
   const labels = await page.$$eval('label.radio', (ls) => ls.map((l) => l.textContent.trim()))
-  check('F: the toggle sits right after "Say the answer after a correct answer"', labels.indexOf('Writing practice in guided lessons') === labels.indexOf('Say the answer after a correct answer') + 1, JSON.stringify(labels))
+  // Other toggles (e.g. speaking sentences) may sit between them, so only the order matters.
+  check('F: the toggle is listed after "Say the answer after a correct answer"', labels.indexOf('Writing practice in guided lessons') > labels.indexOf('Say the answer after a correct answer') && labels.indexOf('Say the answer after a correct answer') >= 0, JSON.stringify(labels))
   const handle = await page.evaluateHandle(() => [...document.querySelectorAll('label.radio')].find((l) => /Writing practice in guided lessons/.test(l.textContent)).querySelector('input'))
   check('F: it is a checkbox and on by default', await handle.evaluate((i) => i.type === 'checkbox' && i.checked))
   await handle.evaluate((i) => i.click())
