@@ -6,6 +6,9 @@
 // Exits non-zero when any check fails.
 import { DIST, check, env, errors, launchBrowser, loadIndex, pickTarget, results } from './lib/harness.mjs'
 import { startServer } from './lib/server.mjs'
+import { keepAwake } from './lib/keepawake.mjs'
+
+keepAwake() // a sleeping Windows laptop kills the headless Chrome mid-run
 
 const args = process.argv.slice(2)
 const flag = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3)

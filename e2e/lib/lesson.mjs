@@ -252,7 +252,123 @@ export async function guidedRun() {
   const logE = await playRun(page, { prefix: 'light-r5', overflow: false, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
   sayChecks(logE.said, false)
   await page.close()
+
+  // ---- R6/R7: speak-line with a fake microphone and a fake speech recogniser ----------------
+  // Headless Chromium has no microphone or speech service, so both are faked on the page: a tone
+  // that "speaks" for ~1.3 s (the app's own voice-activity detection ends it) and a recogniser
+  // class that replays a script. This checks the wiring (one utterance, both checks, per-character
+  // marks, fallbacks), not the real engines.
+  console.log('\n== R6: speak-line, one utterance (fake microphone + fake recogniser) ==')
+  page = await newPage(ctx, { tag: 'R6' }); watch(page)
+  await installFakeSpeech(page, { recognizer: true })
+  await openLessonPage(page, T.book, T.lesson)
+  await page.click('.guided-card .secondary')
+  await page.waitForSelector('.guided'); await wait(500)
+  const speakLog = { checks: [] }
+  try {
+    await playRun(page, { prefix: 'light-r6', overflow: false, dialogueDone: false, decide: () => 'correct', onSpeak: (p, step) => fakeSpeakChecks(p, step, speakLog) })
+  } catch (e) { if (!/SPEAK_DONE/.test(String(e))) throw e }
+  const [good, partly] = speakLog.checks
+  check('speak-line (fake mic): spoken-correct sentence marks every character heard', good && good.total > 0 && good.heard === good.total, JSON.stringify(good))
+  check('speak-line (fake mic): recognition started once, with the recording (one utterance)', good && good.starts === 1, JSON.stringify(good))
+  check('speak-line (fake mic): result lists each character with a text status (not colour only)', good && good.sr === good.total && good.markers === good.total, JSON.stringify(good))
+  check('speak-line (fake mic): shows "Heard:" text and a combined verdict', good && /Heard:/.test(good.heardText) && good.verdict.length > 0, JSON.stringify(good))
+  check('speak-line (fake mic): partly wrong sentence shows missed characters', partly && partly.missed >= 1 && partly.heard + partly.missed + partly.soundAlike === partly.total, JSON.stringify(partly))
+  check('speak-line (fake mic): missed characters add the honest engine note', partly && /depends on your browser/.test(partly.note), JSON.stringify(partly))
+  await page.close()
+
+  console.log('\n== R7: speak-line, browser without speech recognition ==')
+  page = await newPage(ctx, { tag: 'R7' }); watch(page)
+  await installFakeSpeech(page, { recognizer: false })
+  await openLessonPage(page, T.book, T.lesson)
+  await page.click('.guided-card .secondary')
+  await page.waitForSelector('.guided'); await wait(500)
+  const noRec = { checks: [], mode: 'no-recognizer' }
+  try {
+    await playRun(page, { prefix: 'light-r7', overflow: false, dialogueDone: false, decide: () => 'correct', onSpeak: (p, step) => fakeSpeakChecks(p, step, noRec) })
+  } catch (e) { if (!/SPEAK_DONE/.test(String(e))) throw e }
+  const nr = noRec.checks[0]
+  check('speak-line (no recogniser): graded from tones, calm note, no character marks', nr && nr.total === 0 && /can.t be checked in this browser/.test(nr.noteText), JSON.stringify(nr))
+  await page.close()
   await ctx.close()
+}
+
+/** Fakes the microphone (a tone that stops by itself) and, optionally, webkitSpeechRecognition (replays window.__speechScript). */
+async function installFakeSpeech(page, { recognizer }) {
+  await page.evaluateOnNewDocument((recognizer) => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const ac = new AudioContext()
+      await ac.resume().catch(() => {})
+      const osc = ac.createOscillator(); osc.frequency.value = 180
+      const gain = ac.createGain(); const dest = ac.createMediaStreamDestination()
+      osc.connect(gain); gain.connect(dest); osc.start()
+      const t = ac.currentTime
+      gain.gain.setValueAtTime(0, t); gain.gain.setValueAtTime(0.3, t + 0.3); gain.gain.setValueAtTime(0, t + 1.6)
+      return dest.stream
+    }
+    window.__speechStarts = 0
+    window.__speechScript = []
+    if (!recognizer) { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; return }
+    const result = (final, alts) => Object.assign(alts.map((transcript) => ({ transcript, confidence: 0.9 })), { isFinal: final })
+    class FakeRecognition {
+      constructor() { this.timers = []; this.finals = [] }
+      emit(list) { this.onresult?.({ results: list }) }
+      start() {
+        window.__speechStarts++
+        const script = (window.__speechScript || []).map((s) => (Array.isArray(s) ? s : [s]))
+        script.forEach((alts, i) => {
+          this.timers.push(setTimeout(() => this.emit([...this.finals, result(false, [alts[0].slice(0, 1)])]), 350 + i * 450))
+          this.timers.push(setTimeout(() => { this.finals.push(result(true, alts)); this.emit(this.finals) }, 500 + i * 450))
+        })
+      }
+      stop() { this.timers.forEach(clearTimeout); this.timers = []; setTimeout(() => this.onend?.(), 30) }
+      abort() { this.timers.forEach(clearTimeout); this.timers = []; this.onend?.() }
+    }
+    window.SpeechRecognition = window.webkitSpeechRecognition = FakeRecognition
+  }, recognizer)
+}
+
+/** Drives one speak-line step: speaks a correct sentence, then a partly wrong one, records what the page shows, then ends the run. */
+async function fakeSpeakChecks(page, step, state) {
+  const chars = [...step.hanzi].filter((c) => /[\u3400-\u9fff]/.test(c))
+  const half = Math.ceil(chars.length / 2)
+  const scripts = state.mode === 'no-recognizer'
+    ? [[]]
+    : [[chars.slice(0, half).join(''), chars.slice(half).join('')].filter(Boolean), [chars.slice(0, -1).join('') + '龜']]
+  for (let i = 0; i < scripts.length; i++) {
+    await page.evaluate((s) => { window.__speechScript = s; window.__speechStarts = 0 }, scripts[i])
+    if (i === 0) await (await page.$('.sl-record')).click()
+    else {
+      // Retry: tap "Try again". Mouse input is relative to the VISUAL viewport, which the mobile-emulated page
+      // can leave a few px below the layout viewport after scrolling, so a plain el.click() lands that far off
+      // (here: on a character below the button). Aim by the visual viewport's offset instead.
+      await page.evaluate(() => [...document.querySelectorAll('.sl-review button')].find((x) => x.textContent.includes('Try again')).scrollIntoView({ block: 'center' }))
+      await wait(150)
+      const at = await page.evaluate(() => { const v = window.visualViewport; const b = [...document.querySelectorAll('.sl-review button')].find((x) => x.textContent.includes('Try again')); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2 - v.offsetLeft, y: r.y + r.height / 2 - v.offsetTop } })
+      await page.mouse.click(at.x, at.y)
+      await page.waitForSelector('.sl-recording', { timeout: 5000 })
+    }
+    await page.waitForSelector('.sl-review', { timeout: 25000 })
+    await wait(400)
+    if (state.mode !== 'no-recognizer') await page.waitForSelector('.sp-line', { timeout: 5000 })
+    state.checks.push(await page.evaluate(() => {
+      const status = (el) => ['heard', 'sound-alike', 'missed'].find((s) => el.classList.contains('sp-' + s))
+      const els = [...document.querySelectorAll('.sp-ch')]
+      const n = (s) => els.filter((e) => status(e) === s).length
+      return {
+        total: els.length, heard: n('heard'), soundAlike: n('sound-alike'), missed: n('missed'),
+        sr: els.filter((e) => e.querySelector('.sp-sr')?.textContent.trim()).length,
+        markers: els.filter((e) => e.querySelector('.sp-mark')?.textContent.trim()).length,
+        starts: window.__speechStarts,
+        heardText: document.querySelector('.sp-heard-text')?.textContent ?? '',
+        verdict: document.querySelector('.sp-message')?.textContent ?? '',
+        note: [...document.querySelectorAll('.sl-review .note')].map((e) => e.textContent).join(' | '),
+        noteText: document.querySelector('.sl-review')?.innerText ?? '',
+      }
+    }))
+    await shot(page, `light-r6-speak-${state.mode ?? 'fake'}-${i}`)
+  }
+  throw new Error('SPEAK_DONE')
 }
 
 // =====================================================================================

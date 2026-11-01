@@ -44,6 +44,7 @@ export async function launchBrowser() {
   env.browser = await puppeteer.launch({
     executablePath: process.env.E2E_CHROME || undefined,
     headless: true,
+    dumpio: !!process.env.E2E_DUMPIO,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'],
   })
   return env.browser
@@ -54,6 +55,7 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
   const page = await ctx.newPage()
   await page.setViewport({ width, height, isMobile: true })
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }])
+  if (process.env.E2E_TRACE) { page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0,200))); page.on('error', (e) => console.log('PAGE ERROR(crash)', e.message)); page.on('framenavigated', (f) => { if (f === page.mainFrame()) console.log('NAV', f.url()) }); env.browser.on('disconnected', () => console.log('BROWSER DISCONNECTED')) }
   page.on('pageerror', (e) => errors.push(`${tag} pageerror: ${e.message}`))
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${tag} console: ${m.text()}`) })
   page.on('requestfailed', (r) => { if (!/favicon|aborted/i.test(r.failure()?.errorText ?? '')) errors.push(`${tag} requestfailed: ${r.url()} ${r.failure()?.errorText}`) })
@@ -205,6 +207,7 @@ async function act(page, step, how) {
 /**
  * Plays the lesson until the Summary (or the OutOfHearts handler decides otherwise).
  * opts.decide(step, i) -> 'correct' | 'wrong' | 'skip' | 'selfreport-yes' | 'selfreport-no'
+ * opts.onSpeak(page, step, log) (optional) takes over speak-line steps entirely and must leave the step (or throw to end the run).
  */
 export async function playRun(page, opts) {
   const seenTypes = new Set(); const seenTeach = new Set()
@@ -282,7 +285,9 @@ export async function playRun(page, opts) {
       await shot(page, `${opts.prefix}-step-${step.type}`)
     }
     const how = opts.decide(step, i++, wrap)
+    if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), step.type, step.id, how)
     if (step.type === 'speak-line') {
+      if (opts.onSpeak) { await opts.onSpeak(page, step, log); continue } // custom driver (fake microphone checks)
       await speak(page, how, log, opts)
       continue
     }
