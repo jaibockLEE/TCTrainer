@@ -1,5 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { showReading } from './reading'
+import { clozeView, showReading } from './reading'
+
+describe('clozeView', () => {
+  const segs = [{ h: '我', p: 'wǒ' }, { h: '很', p: 'hěn' }, { h: '學生', p: 'xuésheng' }, { h: '。', p: '' }]
+  it('before grading: picked word in the gap, gap reading left out', () => {
+    expect(clozeView(segs, 2, '老師', false)).toEqual({ fill: '老師', fillState: 'selected', reading: 'wǒ hěn ___', marked: null })
+    expect(clozeView(segs, 2, null, false).fill).toBeNull()
+  })
+  it('after grading: correct word, full reading, gap syllables marked (wrong pick too)', () => {
+    for (const picked of ['學生', '老師']) {
+      expect(clozeView(segs, 2, picked, true)).toEqual({ fill: '學生', fillState: 'right', reading: 'wǒ hěn xuésheng', marked: [2, 3] })
+    }
+    expect(clozeView(segs, 0, null, true).marked).toEqual([0])
+  })
+  it('no reading for the gap word: nothing marked', () => {
+    expect(clozeView([{ h: '嗎', p: '' }], 0, null, true).marked).toBeNull()
+  })
+})
 
 describe('showReading', () => {
   it('hides readings before grading on listen/read -> translate steps and reveals after', () => {

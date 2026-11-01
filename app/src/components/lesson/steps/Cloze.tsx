@@ -1,7 +1,7 @@
 // cloze: a sentence with one word missing; pick the word. Response: { picked: hanzi }.
 import { useState } from 'react'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
-import { showReading } from './reading'
+import { clozeView, showReading } from './reading'
 import { RemindMe, useRemind } from './RemindMe'
 import {
   ChoiceList, Hanzi, Mixed, PlayButton, Prompt, SegLine, segsText, useClip, useStopwatch, usePromptFocus,
@@ -19,6 +19,7 @@ export function Cloze({ step, lesson, player, onAnswer, feedback }: StepProps<St
   const clip = useClip(player, step.audio, step.tts ?? segsText(step.segs), false)
   const right = step.segs[step.blank].h
   const graded = feedback !== null
+  const view = clozeView(step.segs, step.blank, picked, graded)
   return (
     <div className="st">
       <Prompt focusRef={focusRef}>Tap the word that fits the gap in this sentence</Prompt>
@@ -27,9 +28,14 @@ export function Cloze({ step, lesson, player, onAnswer, feedback }: StepProps<St
           segs={step.segs}
           showReading={showReading(step, graded)}
           blank={step.blank}
-          fill={picked}
-          fillState={graded ? (picked === right ? 'right' : 'wrong') : 'selected'}
+          fill={view.fill}
+          fillState={view.fillState}
+          readingText={view.reading}
+          marked={view.marked}
         />
+        {graded && picked !== null && picked !== right && (
+          <p className="st-picked" data-testid="cloze-picked">You picked <Hanzi text={picked} /></p>
+        )}
         <p className="st-english"><Mixed text={step.english} /></p>
         <PlayButton busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label="Play sentence" />
       </div>

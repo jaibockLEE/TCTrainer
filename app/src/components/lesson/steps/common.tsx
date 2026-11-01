@@ -49,6 +49,9 @@ import type { ExerciseStep } from '../../../lib/lesson/steps'
 import type { ClipRef, DialogueLine, LessonFile, Seg } from '../../../lib/lesson/types'
 import { useSettings } from '../../../lib/settings'
 import { Reading } from '../../Reading'
+import { MarkedReading } from '../MarkedReading'
+import type { TileStatus } from '../../../lib/lesson/tiles'
+import { TILE_LABEL } from '../../../lib/lesson/tiles'
 import './steps.css'
 
 export type { StepResponse, Verdict }
@@ -203,14 +206,18 @@ export function HanziReading({ hanzi, pinyin, size = 'md' }: { hanzi: string; pi
 }
 
 /** A line of segs with its reading below. Segment `blank` shows a gap, or `fill` once chosen. */
-export function SegLine({ segs, blank, fill, fillState, showReading = true }: {
+export function SegLine({ segs, blank, fill, fillState, showReading = true, readingText, marked = null }: {
   segs: readonly Seg[]
   blank?: number
   fill?: string | null
   fillState?: OptionState
   showReading?: boolean
+  /** Reading line to show instead of the default (gap as '___'). */
+  readingText?: string
+  /** Syllable ordinals of the reading to mark (the gap word after grading). */
+  marked?: readonly number[] | null
 }) {
-  const reading = segs.map((s, i) => (i === blank ? '___' : s.p)).filter(Boolean).join(' ')
+  const reading = readingText ?? segs.map((s, i) => (i === blank ? '___' : s.p)).filter(Boolean).join(' ')
   return (
     <div className="st-seg-line">
       <p className="st-sentence" lang="zh-TW">
@@ -220,7 +227,7 @@ export function SegLine({ segs, blank, fill, fillState, showReading = true }: {
             : <span key={i}>{s.h}</span>,
         )}
       </p>
-      {showReading && reading && <p className="st-sentence-reading"><Reading pinyin={reading} /></p>}
+      {showReading && reading && <p className="st-sentence-reading" data-testid="cloze-reading"><MarkedReading pinyin={reading} marked={marked} /></p>}
     </div>
   )
 }
@@ -325,20 +332,31 @@ export function ChoiceList({ items, label, graded, rightIndex, onChoose }: {
 
 // ---- tiles --------------------------------------------------------------
 
-export interface Tile { key: string; seg: Seg; used?: boolean }
+export interface Tile { key: string; seg: Seg; used?: boolean; /** Wordle-style result of a wrong answer. */ status?: TileStatus }
 
-/** A word tile; a real button, Space/Enter toggles it. */
-export function TileButton({ seg, onClick, disabled, state = 'idle', showReading = true }: {
+const TILE_MARK: Record<TileStatus, string> = { right: '✓', misplaced: '↔', absent: '✗' }
+
+/** A word tile; a real button, Space/Enter toggles it. With `status` it shows the result (colour + mark + label). */
+export function TileButton({ seg, onClick, disabled, state = 'idle', showReading = true, status }: {
   seg: Seg
   showReading?: boolean
   onClick: () => void
   disabled?: boolean
   state?: OptionState
+  status?: TileStatus
 }) {
   return (
-    <button type="button" className={`st-tile st-${state}`} onClick={onClick} disabled={disabled} aria-label={seg.h}>
+    <button
+      type="button"
+      className={`st-tile st-${state}${status ? ` st-t-${status}` : ''}`}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={status ? `${seg.h}, ${TILE_LABEL[status]}` : seg.h}
+      data-tile-status={status}
+    >
       <Hanzi text={seg.h} />
       {showReading && seg.p ? <Reading pinyin={seg.p} /> : null}
+      {status && <span className="st-tile-mark" aria-hidden="true">{TILE_MARK[status]}</span>}
     </button>
   )
 }
@@ -361,7 +379,7 @@ export function TileBank({ tiles, onTap, disabled, label, state, live, empty, sh
       {tiles.map((t) =>
         t.used
           ? <span key={t.key} className="st-tile st-ghost" aria-hidden="true"><Hanzi text={t.seg.h} /></span>
-          : <TileButton key={t.key} seg={t.seg} state={state} showReading={showReading} disabled={disabled} onClick={() => onTap(t.key)} />,
+          : <TileButton key={t.key} seg={t.seg} state={state} status={t.status} showReading={showReading} disabled={disabled} onClick={() => onTap(t.key)} />,
       )}
     </div>
   )

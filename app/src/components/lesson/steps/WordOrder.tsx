@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import type { Seg } from '../../../lib/lesson/types'
+import { missingTiles, tileFeedback } from '../../../lib/lesson/tiles'
 import { showReading } from './reading'
 import {
   ClipControls, Mixed, Prompt, TextHint, TileBank, useCheckable, useClip, useStopwatch, usePromptFocus,
@@ -44,7 +45,13 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
   }
   const { inline, check: stableCheck } = useCheckable(setCheckable, order.length > 0 && !graded, check)
 
-  const answerTiles: Tile[] = order.map((k) => ({ key: k, seg: bank[Number(k)].seg }))
+  const wrong = graded && !feedback.correct
+  const statuses = useMemo(
+    () => (wrong ? tileFeedback(order.map((k) => bank[Number(k)].seg), step.answer) : null),
+    [wrong, order, bank, step.answer],
+  )
+  const missing = wrong ? missingTiles(order.map((k) => bank[Number(k)].seg), step.answer) : 0
+  const answerTiles: Tile[] = order.map((k, i) => ({ key: k, seg: bank[Number(k)].seg, status: statuses?.[i] }))
   const bankTiles: Tile[] = bank.map((t) => ({ ...t, used: order.includes(t.key) }))
   const reading = showReading(step, graded)
   const state = graded ? (feedback.correct ? 'right' : 'wrong') : undefined
@@ -72,6 +79,14 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
           empty={<span className="st-empty-hint">Tap the words below</span>}
         />
       </div>
+      {statuses && (
+        <div className="st-legend" data-testid="tile-legend">
+          <span><b className="st-t-right" aria-hidden="true">✓</b> right place</span>
+          <span><b className="st-t-misplaced" aria-hidden="true">↔</b> wrong place</span>
+          <span><b className="st-t-absent" aria-hidden="true">✗</b> not in sentence</span>
+        </div>
+      )}
+      {missing > 0 && <p className="st-missing" role="status">{missing} block{missing === 1 ? '' : 's'} missing.</p>}
       {graded && feedback.nearMiss && <p className="st-near-miss" role="status">Right words, wrong order.</p>}
       <TileBank tiles={bankTiles} onTap={place} disabled={graded} label="Word bank" showReading={reading} />
       {inline && !graded && (
