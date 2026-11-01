@@ -1,0 +1,19 @@
+/* Guided-lesson writing step. Uses only index.css variables. */
+.wr { gap: 12px; align-items: center; }
+.wr .st-prompt { align-self: stretch; text-align: center; }
+.wr-char { font-size: 1.6rem; color: var(--text); font-family: 'PingFang TC', 'Noto Serif TC', 'Noto Sans TC', 'Microsoft JhengHei', serif; }
+.wr-dots { display: flex; gap: 8px; }
+.wr-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--border); background: transparent; }
+.wr-dot.done { background: var(--good); border-color: var(--good); }
+.wr-dot.now { border-color: var(--accent); }
+.wr-cue { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.wr-cue-main { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.wr-box { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; flex: none; }
+.wr-status { min-height: 1.2em; text-align: center; }
+.wr-actions button { min-height: 44px; }
+.wr-skips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
+.wr-skips button { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--muted); }
+.wr-continue { align-self: stretch; }
+.gl-sheet-write { border-color: var(--border); background: var(--surface); }
+.gl-sheet-write .gl-sheet-title { color: var(--text); }
+.gl-sheet-write .gl-sheet-answer { margin: 2px 0; }

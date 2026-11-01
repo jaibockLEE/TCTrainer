@@ -284,6 +284,17 @@ export async function playRun(page, opts) {
       seenTypes.add(step.type); log.types.push(step.type)
       await shot(page, `${opts.prefix}-step-${step.type}`)
     }
+    if (step.type === 'write-char') {
+      // Generic runs do not write (that needs stroke data and many pointer events): "I can't write right now" never traps.
+      // opts.onWrite(page, step, log) takes over the step when a suite really writes.
+      log.write ??= { seen: 0, skipped: 0 }
+      log.write.seen++
+      if (opts.onWrite) { await opts.onWrite(page, step, log); continue }
+      await clickText(page, "I can't write right now", 'button')
+      log.write.skipped++
+      await wait(150)
+      continue
+    }
     const how = opts.decide(step, i++, wrap)
     if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), step.type, step.id, how)
     if (step.type === 'speak-line') {

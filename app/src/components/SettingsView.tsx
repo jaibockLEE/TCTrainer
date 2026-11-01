@@ -100,6 +100,10 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
           Say the answer after a correct answer
         </label>
         <label className="radio">
+          <input type="checkbox" checked={s.writeInLessons} onChange={(e) => updateSettings({ writeInLessons: e.target.checked })} />
+          Writing practice in guided lessons
+        </label>
+        <label className="radio">
           <input type="checkbox" checked={s.showXp} onChange={(e) => updateSettings({ showXp: e.target.checked })} />
           Show XP and levels
         </label>

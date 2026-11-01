@@ -74,6 +74,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
         <h3>XP</h3>
         <dl className="gl-xp">
           <div><dt>Answers</dt><dd>{b.answers}</dd></div>
+          {summary.writing.xp > 0 && <div><dt>Writing</dt><dd>+{summary.writing.xp}</dd></div>}
           {b.completion > 0 && <div><dt>Lesson complete</dt><dd>+{b.completion}</dd></div>}
           {b.flawless > 0 && <div><dt>Flawless</dt><dd>+{b.flawless}</dd></div>}
           {b.repeatDiscount !== 0 && <div><dt>Repeat today (half)</dt><dd>{b.repeatDiscount}</dd></div>}
@@ -87,6 +88,13 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
       {showXp && showWeekly && weekly && weekly.goal !== null && !weekly.met && (
         <p className="note gl-weekly">{goalLine(weekXp, weekly.goal)}</p>
       )}
+      {summary.writing.done + summary.writing.skipped > 0 && (
+        <p className="note gl-writing" data-testid="writing-summary">
+          Writing: {summary.writing.done} of {summary.writing.done + summary.writing.skipped} character{summary.writing.done + summary.writing.skipped === 1 ? '' : 's'} practised
+          {summary.writing.qualified > 0 ? ` (${summary.writing.qualified} qualified)` : ''}
+        </p>
+      )}
+
       {(summary.heartsEnabled || summary.skipped > 0) && (
         <div className="panel">
           {summary.heartsEnabled && <p className="note">{summary.heartsLeft} heart{summary.heartsLeft === 1 ? '' : 's'} left.</p>}
