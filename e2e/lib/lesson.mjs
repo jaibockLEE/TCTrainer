@@ -297,7 +297,7 @@ await page.click('.guided-card .primary')
 }
 
 /** Fakes the microphone (a tone that stops by itself) and, optionally, webkitSpeechRecognition (replays window.__speechScript). */
-async function installFakeSpeech(page, { recognizer }) {
+export async function installFakeSpeech(page, { recognizer }) {
   await page.evaluateOnNewDocument((recognizer) => {
     navigator.mediaDevices.getUserMedia = async () => {
       const ac = new AudioContext()

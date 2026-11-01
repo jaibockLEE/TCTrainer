@@ -4,7 +4,10 @@ import type { Skill, StudyCard } from '../lib/db'
 import type { Exercise } from '../lib/exercises'
 import { checkDayComplete, dailyProgress, type Completion, type DailyProgress } from '../lib/goal'
 import { syncNotifications } from '../lib/notifications'
-import { recordFinished } from '../lib/progress'
+import { recordFinished, recordLessonAnswer } from '../lib/progress'
+import { appSentences } from '../lib/sentenceApp'
+import { recordSentence, XP_SENTENCE, type SentenceItem } from '../lib/sentences'
+import { today } from '../lib/db'
 import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession } from '../lib/srs'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { Celebration } from './Celebration'
@@ -13,6 +16,7 @@ import { Choice } from './exercises/Choice'
 import type { ExerciseProps } from './exercises/common'
 import { Flashcard } from './exercises/Flashcard'
 import { Speak } from './exercises/Speak'
+import { SpeakSentence } from './exercises/SpeakSentence'
 import { Write } from './exercises/Write'
 
 const EXERCISE: Record<Skill, (p: ExerciseProps) => ReactNode> = {
@@ -49,6 +53,13 @@ interface Props {
 export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   const [queue, setQueue] = useState(cards)
   const [done, setDone] = useState(0)
+  /** Speaking only: full dialogue lines that follow the word cards, and how many were completed. */
+  const [sentences, setSentences] = useState<SentenceItem[]>([])
+  const [sentencesLoading, setSentencesLoading] = useState(exercise === 'speaking')
+  const [sentencesDone, setSentencesDone] = useState(0)
+  /** Lines already offered in this run, so "Keep practicing" never repeats one. */
+  const offered = useRef(new Set<string>())
+  const loadToken = useRef(0)
   const [loadingMore, setLoadingMore] = useState(false)
   const [noMore, setNoMore] = useState(false)
   /** Correct answers per card in this session. */
@@ -58,9 +69,27 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   /** Today's goal after the set, shown on the "All done" screen. */
   const [recap, setRecap] = useState<DailyProgress | null>(null)
   const card = queue[0]
+  const sentence = !card ? sentences[0] : undefined
   const word = card && WORDS_BY_ID.get(card.wordId)!
 
   useEffect(() => { shownAt.current = Date.now() }, [card])
+
+  /** Picks the sentences that go with a batch of word cards (speaking only; never fails the session). */
+  const loadSentences = useCallback(async (batch: StudyCard[]) => {
+    if (exercise !== 'speaking') return
+    const id = ++loadToken.current
+    setSentencesLoading(true)
+    const picked = await appSentences(batch, offered.current)
+    if (id !== loadToken.current) return // a newer batch was requested meanwhile
+    picked.forEach((p) => offered.current.add(p.key))
+    setSentences(picked)
+    setSentencesLoading(false)
+  }, [exercise])
+  useEffect(() => {
+    // Once per session, from the cards it started with.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadSentences(cards)
+  }, [cards, loadSentences])
 
   /** The answer (or finished session) that completes today's goal gets a celebration. */
   const celebrateIfComplete = useCallback(() => {
@@ -72,7 +101,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   }, [])
 
   // Finishing a session of an exercise counts it as done for today.
-  const finished = !card && done > 0
+  const finished = !card && !sentence && !sentencesLoading && done + sentencesDone > 0
   useEffect(() => {
     if (!finished) return
     let canceled = false
@@ -90,9 +119,18 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     setLoadingMore(true)
     setRecap(null)
     const next = await onMore()
-    setLoadingMore(false)
-    if (next.length) setQueue(next)
+    if (next.length) { setQueue(next); await loadSentences(next) }
     else setNoMore(true)
+    setLoadingMore(false)
+  }
+
+  /** A sentence was finished (passed or not yet): one speaking answer for today, no flashcard involved. */
+  const finishSentence = async (item: SentenceItem, passed: boolean) => {
+    setSentences((q) => q.filter((x) => x.key !== item.key))
+    setSentencesDone((n) => n + 1)
+    const { xp } = recordSentence(item.key, passed, today())
+    try { await recordLessonAnswer('speaking', 1, xp ? XP_SENTENCE : 0) } catch { /* progress is best effort */ }
+    celebrateIfComplete()
   }
 
   const grade = useCallback(async (g: Grade) => {
@@ -114,18 +152,48 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     celebrateIfComplete()
   }, [card, celebrateIfComplete])
 
+  if (!card && sentencesLoading && !sentence) {
+    return <section className="review-done"><p className="note" role="status">Getting your sentences ready…</p></section>
+  }
+
+  if (!card && sentence) {
+    const lessonWord = `Book ${sentence.lesson.book} · Lesson ${sentence.lesson.lesson}`
+    return (
+      <section className="review">
+        {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
+        <header className="review-head">
+          <button className="ghost" onClick={onDone} aria-label="End session">✕</button>
+          <span>{title}</span>
+          <span className="count" aria-label="cards remaining">{sentences.length}</span>
+        </header>
+        <div className="card-tags">
+          <span className="skill skill-speaking">sentence</span>
+          <span>{lessonWord}</span>
+        </div>
+        <SpeakSentence
+          key={sentence.key}
+          item={sentence}
+          onFinish={(r) => { void finishSentence(sentence, r.passed) }}
+          onSkip={() => setSentences((q) => q.filter((x) => x.key !== sentence.key))}
+        />
+      </section>
+    )
+  }
+
   if (!card) {
     return (
       <section className="review-done">
         {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
         <h2>All done</h2>
-        <p>{done ? `You finished ${done} card${done === 1 ? '' : 's'}.` : 'Nothing to practice right now.'}</p>
+        <p>{done + sentencesDone
+          ? `You finished ${done ? `${done} card${done === 1 ? '' : 's'}` : ''}${done && sentencesDone ? ' and ' : ''}${sentencesDone ? `${sentencesDone} sentence${sentencesDone === 1 ? '' : 's'}` : ''}.`
+          : 'Nothing to practice right now.'}</p>
         {recap && !celebration && <GoalRecap progress={recap} />}
-        {(noMore || !done) && (
+        {(noMore || !(done + sentencesDone)) && (
           <p className="note">Tick a lesson on the home screen to choose words to practice.</p>
         )}
         <div className="done-actions">
-          {onMore && !noMore && done > 0 && (
+          {onMore && !noMore && done + sentencesDone > 0 && (
             <button className="primary" onClick={more} disabled={loadingMore}>
               {loadingMore ? 'Loading…' : 'Keep practicing'}
             </button>
@@ -144,7 +212,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
       <header className="review-head">
         <button className="ghost" onClick={onDone} aria-label="End session">✕</button>
         <span>{title}</span>
-        <span className="count" aria-label="cards remaining">{queue.length}</span>
+        <span className="count" aria-label="cards remaining">{queue.length + sentences.length}</span>
       </header>
       <div className="card-tags">
         <span className={`skill skill-${card.skill}`}>{SKILL_LABEL[card.skill]}</span>

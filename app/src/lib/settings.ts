@@ -28,6 +28,8 @@ export interface Settings {
   soundEffects: boolean
   /** Guided lessons: say the word or sentence aloud after a correct answer. */
   speakCorrect: boolean
+  /** Standalone Speaking exercise: add full dialogue lines (from the ticked lessons) after the word cards. */
+  speakSentences: boolean
   /** Show XP, levels and the XP bar (on by default; off hides all XP UI). */
   showXp: boolean
   /** XP the student chose to aim for each week (null until chosen). Never changed by the app. */
@@ -57,6 +59,7 @@ const DEFAULTS: Settings = {
   writeInLessons: true,
   soundEffects: true,
   speakCorrect: true,
+  speakSentences: true,
   showXp: true,
   weeklyXpGoal: null,
   showWeekly: true,
