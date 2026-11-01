@@ -51,6 +51,7 @@ export function linesUsed(plan: readonly PlanStep[]): string[] {
   return [...ids]
 }
 
+// Exercises and write-char steps both count toward "step N of M".
 const isExercise = (s: PlanStep) => s.type !== 'intro-vocab' && s.type !== 'intro-text' && s.type !== 'intro-grammar' && s.type !== 'dialogue'
 
 /** Where the run is, for the "step 12 of 36" label (exercise steps; requeued retries count toward the total). */
@@ -61,7 +62,7 @@ export function progressOf(state: RunState): { at: number; of: number } {
 
 /** True once the run has moved past its first screen (worth saving). */
 export function hasProgressed(state: RunState): boolean {
-  return state.phase !== 'done' && (state.results.length > 0 || state.queue.length < state.plan.length || state.restarts > 0 || state.skipped > 0)
+  return state.phase !== 'done' && (state.results.length > 0 || state.queue.length < state.plan.length || state.restarts > 0 || state.skipped > 0 || !!state.partial)
 }
 
 export function snapshotOf(state: RunState, extras: { recordedXp: number; startXp: number | null }): ResumeSnapshot {
@@ -71,6 +72,22 @@ export function snapshotOf(state: RunState, extras: { recordedXp: number; startX
 const isStep = (x: unknown): x is PlanStep => {
   const s = x as Partial<PlanStep> | null
   return !!s && typeof s === 'object' && typeof s.id === 'string' && typeof s.type === 'string' && typeof s.attempt === 'number'
+}
+
+const isRep = (x: unknown) => !!x && typeof x === 'object' && typeof (x as { mistakes?: unknown }).mistakes === 'number' && typeof (x as { assisted?: unknown }).assisted === 'boolean'
+
+/**
+ * The writing fields a snapshot saved before the write step lacks, filled with defaults (nothing written, nothing skipped).
+ * Damaged writing fields are reset rather than failing the whole run.
+ */
+function withWriteDefaults(s: RunState): RunState {
+  const raw = s as Partial<RunState>
+  const partial = raw.partial && typeof raw.partial === 'object' && typeof raw.partial.stepId === 'string' && Array.isArray(raw.partial.reps) && raw.partial.reps.every(isRep)
+    ? { stepId: raw.partial.stepId, rep: raw.partial.reps.length, reps: raw.partial.reps }
+    : null
+  const writes = Array.isArray(raw.writes) ? raw.writes.filter((w) => !!w && typeof w === 'object' && typeof w.stepId === 'string' && Array.isArray(w.reps)) : []
+  const paid = Array.isArray(raw.writeXpPaid) ? raw.writeXpPaid.filter((c): c is string => typeof c === 'string') : []
+  return { ...s, partial, writes, skipWriting: raw.skipWriting === true, writeXpPaid: paid }
 }
 
 /** A snapshot read back from storage, or null when it is missing, of another version or damaged. */
@@ -86,7 +103,7 @@ export function parseSnapshot(raw: unknown): ResumeSnapshot | null {
     if (s.current !== null && !isStep(s.current)) return null
     if (s.phase !== 'out-of-hearts' && !s.current) return null
     if (typeof r.recordedXp !== 'number' || !(r.startXp === null || typeof r.startXp === 'number')) return null
-    return r as ResumeSnapshot
+    return { ...(r as ResumeSnapshot), state: withWriteDefaults(s as RunState) }
   } catch {
     return null
   }
@@ -97,7 +114,7 @@ export function parseSnapshot(raw: unknown): ResumeSnapshot | null {
  * moved so the time already spent stays the same. `current` is the queue head again, as it was before saving.
  */
 export function restoreState(snap: ResumeSnapshot, savedAt: number, now: number): RunState {
-  const s = snap.state
+  const s = withWriteDefaults(snap.state)
   const head = s.queue[0]
   const current = s.current && head && head.id === s.current.id && head.attempt === s.current.attempt ? head : s.current
   const spent = Math.max(0, savedAt - s.startedAt)

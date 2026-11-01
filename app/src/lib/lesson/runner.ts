@@ -2,13 +2,17 @@
 // Teach cards run ungraded; wrong exercise steps are requeued at the end, reshuffled, up to MAX_RETRIES times.
 // All randomness derives from RunState.seed + RunState.shuffles, so a run replays identically from its actions.
 // Exports: RunPhase, RunVerdict, StepResult, RunState, RunAction, RunSummary, InitOptions,
-// isTeachStep, isExerciseStep, initRun, runReducer, reshuffleForRetry, summarize.
+// WriteProgress, WriteCharResult, isTeachStep, isExerciseStep, isWriteStep, initRun, runReducer, reshuffleForRetry, summarize.
+// Writing (write-char) steps are graded by completed reps, not right/wrong: WRITE_REP stores progress in
+// RunState.partial and resolves the step at step.reps reps; they cost no hearts, are never requeued, can be skipped,
+// and stay out of graded/accuracy/flawless (see RunSummary.writing).
 import { hashSeed, mulberry32, shuffle, type Rng } from './rng.ts'
-import type { ExerciseStep, PlanStep, TeachStep } from './steps.ts'
+import type { ExerciseStep, PlanStep, TeachStep, WriteRep, WriteStep } from './steps.ts'
 import {
-  HEARTS, MAX_RETRIES, applyRepeatDiscount, bonusXp, heartCostFor, xpFor,
+  HEARTS, MAX_RETRIES, applyRepeatDiscount, bonusXp, heartCostFor, writeXpFor, xpFor,
   type Bonus,
 } from './xp.ts'
+import { summarizeReps } from './writeScore.ts'
 
 export type RunPhase = 'teach' | 'practice' | 'out-of-hearts' | 'done'
 
@@ -29,6 +33,25 @@ export interface StepResult {
   xp: number
   /** True when this was wrong and the step will not come back. */
   gaveUp: boolean
+}
+
+/** A character half written: `rep` reps are done (= reps.length), the next one is rep + 1. */
+export interface WriteProgress { stepId: string; rep: number; reps: WriteRep[] }
+
+/** How one write-char step ended: finished (all reps), or skipped. */
+export interface WriteCharResult {
+  stepId: string
+  wordId: string
+  char: string
+  /** The finished reps in order; [] when skipped. */
+  reps: WriteRep[]
+  skipped: boolean
+  /** >= 3 reps unassisted and mean mistakes per rep <= 2 (never true when skipped). */
+  qualified: boolean
+  /** Any rep used the stroke demo. */
+  assisted: boolean
+  /** XP this character earned (XP_WRITE_CHAR, or 0: unqualified, skipped, or already paid today). */
+  xp: number
 }
 
 export interface RunState {
@@ -54,8 +77,16 @@ export interface RunState {
   /** 0-1, never decreases. */
   progress: number
   results: StepResult[]
-  /** Number of speak-line steps skipped (mic unavailable). */
+  /** Number of speak-line steps skipped (mic unavailable). Writing skips are counted in `writes`, not here. */
   skipped: number
+  /** The write-char step in progress, or null. Survives save/resume. */
+  partial: WriteProgress | null
+  /** Finished and skipped write-char steps, in order. */
+  writes: WriteCharResult[]
+  /** "Skip the rest of the writing" was chosen: no further write-char steps are shown. */
+  skipWriting: boolean
+  /** Characters that already earned write XP today (from the mastery rows) or in this run: they earn none. */
+  writeXpPaid: string[]
   /** Number of RESTART_EXERCISES taken. */
   restarts: number
   /** Raw XP: answers plus completion bonuses, before the repeat-day discount (see summarize). */
@@ -75,7 +106,9 @@ export type RunAction =
   | { type: 'ANSWER'; result: { correct: boolean; ms: number; verdict: RunVerdict; heartCost?: 0 | 1; hintsUsed?: boolean }; now?: number }
   | { type: 'RESTART_EXERCISES' }
   | { type: 'CONTINUE_WITHOUT_HEARTS' }
-  | { type: 'SKIP'; now?: number }
+  | { type: 'SKIP'; now?: number; /** write-char only: also drop every later write-char step. */ rest?: boolean }
+  /** One finished rep of the current write-char step. The step resolves (status 'feedback') at its last rep. */
+  | { type: 'WRITE_REP'; mistakes: number; assisted: boolean; now?: number }
 
 export interface InitOptions {
   seed: number
@@ -87,15 +120,25 @@ export interface InitOptions {
   maxHearts?: number
   /** Earlier runs of this lesson today: 50% XP, then 25%, then 0 (applied in summarize). true = one. */
   repeatToday?: boolean | number
+  /** Characters whose write XP was already paid today (mastery row lastXpDay === today). */
+  writeXpPaid?: readonly string[]
 }
 
 export function isTeachStep(s: PlanStep): s is TeachStep {
   return s.type === 'intro-vocab' || s.type === 'intro-text' || s.type === 'intro-grammar' || s.type === 'dialogue'
 }
 
-export function isExerciseStep(s: PlanStep): s is ExerciseStep {
-  return !isTeachStep(s)
+export function isWriteStep(s: PlanStep): s is WriteStep {
+  return s.type === 'write-char'
 }
+
+/** A graded exercise (not a teach card, not a write-char step). */
+export function isExerciseStep(s: PlanStep): s is ExerciseStep {
+  return !isTeachStep(s) && !isWriteStep(s)
+}
+
+/** Anything the student works through: exercises and write steps. These make up total/resolved/progress. */
+const isTask = (s: PlanStep) => !isTeachStep(s)
 
 // ---- reshuffling ---------------------------------------------------------
 
@@ -152,11 +195,15 @@ export function initRun(plan: readonly PlanStep[], opts: InitOptions): RunState 
     maxHearts,
     heartsEnabled: opts.hearts ?? true,
     heartsOff: false,
-    total: steps.filter(isExerciseStep).length,
+    total: steps.filter(isTask).length,
     resolved: 0,
     progress: 0,
     results: [],
     skipped: 0,
+    partial: null,
+    writes: [],
+    skipWriting: false,
+    writeXpPaid: [...(opts.writeXpPaid ?? [])],
     restarts: 0,
     xp: 0,
     bonus: { completion: 0, flawless: 0 },
@@ -205,9 +252,9 @@ function finish(state: RunState, now?: number): RunState {
 function advance(state: RunState, now?: number): RunState {
   const queue = state.queue.slice(1)
   const next = queue[0] ?? null
-  if (!next) return finish({ ...state, queue }, now)
+  if (!next) return finish({ ...state, queue, partial: null }, now)
   const phase: RunPhase = state.phase === 'teach' && isTeachStep(next) ? 'teach' : 'practice'
-  return { ...state, queue, current: next, phase, status: 'asking', verdict: null }
+  return { ...state, queue, current: next, phase, status: 'asking', verdict: null, partial: null }
 }
 
 // ---- reducer -------------------------------------------------------------
@@ -268,8 +315,54 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       }
     }
 
+    case 'WRITE_REP': {
+      const step = state.current
+      if (!step || !isWriteStep(step) || state.status !== 'asking' || state.phase !== 'practice') return state
+      const rep: WriteRep = { mistakes: Math.max(0, Math.round(Number.isFinite(action.mistakes) ? action.mistakes : 0)), assisted: !!action.assisted }
+      const before = state.partial && state.partial.stepId === step.id ? state.partial.reps : []
+      const reps = [...before, rep]
+      if (reps.length < step.reps) {
+        return { ...state, partial: { stepId: step.id, rep: reps.length, reps } }
+      }
+      const done = summarizeReps(reps)
+      const xp = writeXpFor(done.qualified, state.writeXpPaid.includes(step.char))
+      const result: WriteCharResult = {
+        stepId: step.id, wordId: step.wordId, char: step.char, reps, skipped: false,
+        qualified: done.qualified, assisted: done.assisted, xp,
+      }
+      const resolved = state.resolved + 1
+      return {
+        ...state,
+        partial: null,
+        writes: [...state.writes, result],
+        writeXpPaid: xp > 0 ? [...state.writeXpPaid, step.char] : state.writeXpPaid,
+        resolved,
+        progress: Math.max(state.progress, ratio(resolved, state.total)),
+        xp: state.xp + xp,
+        status: 'feedback',
+        verdict: null,
+      }
+    }
+
     case 'SKIP': {
       const step = state.current
+      if (step && isWriteStep(step) && state.status === 'asking' && state.phase === 'practice') {
+        const skip = (st: WriteStep): WriteCharResult => ({
+          stepId: st.id, wordId: st.wordId, char: st.char, reps: [], skipped: true, qualified: false, assisted: false, xp: 0,
+        })
+        const rest = action.rest ? state.queue.slice(1).filter(isWriteStep) : []
+        const dropped = new Set<PlanStep>(rest)
+        const resolved = state.resolved + 1 + rest.length
+        const next: RunState = {
+          ...state,
+          queue: state.queue.filter((q) => !dropped.has(q)),
+          writes: [...state.writes, skip(step), ...rest.map(skip)],
+          skipWriting: state.skipWriting || !!action.rest,
+          resolved,
+          progress: Math.max(state.progress, ratio(resolved, state.total)),
+        }
+        return advance(next, action.now)
+      }
       if (!step || step.type !== 'speak-line' || state.status !== 'asking' || state.phase !== 'practice') return state
       const resolved = state.resolved + 1
       const skipped: RunState = {
@@ -283,7 +376,12 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       if (state.phase !== 'out-of-hearts') return state
       const [rng, drawn] = draw(state)
       const fresh = shuffle(rng, state.plan.filter(isExerciseStep).map(s => ({ ...s, attempt: 0 })))
-      const queue = fresh.map(s => reshuffleForRetry(s, rng))
+      // Write steps not yet finished or skipped come after the exercises (their order is the plan's).
+      const writeDone = new Set(state.writes.map(w => w.stepId))
+      const queue: PlanStep[] = [
+        ...fresh.map(s => reshuffleForRetry(s, rng)),
+        ...state.plan.filter(isWriteStep).filter(w => !writeDone.has(w.id) && !state.skipWriting).map(w => ({ ...w, attempt: 0 })),
+      ]
       const first = queue[0] ?? null
       return {
         ...drawn,
@@ -297,8 +395,9 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         resolved: 0,
         results: [],
         skipped: 0,
+        partial: null,
         restarts: state.restarts + 1,
-        xp: 0,
+        xp: state.writes.reduce((n, w) => n + w.xp, 0),
         // progress is deliberately kept: it never goes backwards.
       }
     }
@@ -330,6 +429,8 @@ export interface RunSummary {
   /** Step ids that had at least one wrong answer, including ones later fixed. */
   missed: string[]
   skipped: number
+  /** Handwriting: kept out of graded, accuracy, flawless and wrongAnswers. */
+  writing: { done: number; qualified: number; skipped: number; /** Raw XP earned by qualified characters (before the repeat discount; included in xp). */ xp: number; characters: WriteCharResult[] }
   restarts: number
   heartsLeft: number
   heartsLost: number
@@ -360,6 +461,13 @@ export function summarize(state: RunState): RunSummary {
     gaveUp: uniq(state.results.filter(r => r.gaveUp).map(r => r.stepId)),
     missed: uniq(state.results.filter(r => !r.correct).map(r => r.stepId)),
     skipped: state.skipped,
+    writing: {
+      done: state.writes.filter(w => !w.skipped).length,
+      qualified: state.writes.filter(w => w.qualified).length,
+      skipped: state.writes.filter(w => w.skipped).length,
+      xp: state.writes.reduce((n, w) => n + w.xp, 0),
+      characters: state.writes,
+    },
     restarts: state.restarts,
     heartsLeft: state.hearts,
     heartsLost: state.results.filter(r => r.heartLost).length,

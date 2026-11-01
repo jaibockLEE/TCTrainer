@@ -75,7 +75,7 @@ describe('buildPlan: fixture lesson', () => {
     expect(lead[lead.length - 1].type).toBe('dialogue')
     expect(lead.some((s) => s.type === 'dialogue' && s.again)).toBe(false)
     // After the lead the blocks keep their order.
-    const rank = { vocab: 0, dialogue: 1, grammar: 2, speak: 3 }
+    const rank = { vocab: 0, write: 1, dialogue: 2, grammar: 3, speak: 4 }
     const order = plan.slice(firstIntro).filter((s) => !(s.type === 'dialogue' && s.again)).map((s) => rank[s.phase])
     expect(order).toEqual([...order].sort((a, b) => a - b))
     expect(new Set(plan.map((s) => s.phase)).size).toBe(4)

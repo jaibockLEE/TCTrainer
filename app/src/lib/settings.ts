@@ -22,6 +22,8 @@ export interface Settings {
   notifyAsked: boolean
   /** Guided lessons: 5 hearts per run (off: no hearts, no bonus XP). */
   lessonHearts: boolean
+  /** Guided lessons: include handwriting practice (guided outline, about 4 characters per run). Off: no write steps. */
+  writeInLessons: boolean
   /** Short sounds for right/wrong answers and lesson events. */
   soundEffects: boolean
   /** Guided lessons: say the word or sentence aloud after a correct answer. */
@@ -50,6 +52,7 @@ const DEFAULTS: Settings = {
   reminderTime: '12:00',
   notifyAsked: false,
   lessonHearts: true,
+  writeInLessons: true,
   soundEffects: true,
   speakCorrect: true,
   showXp: true,

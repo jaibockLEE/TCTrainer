@@ -93,10 +93,10 @@ export type IntroCard =
   | { kind: 'grammar'; grammarId: string }
   | { kind: 'dialogue'; dialogueId: string }
 
-export type Block = 'vocab' | 'dialogue' | 'grammar' | 'speak'
+export type Block = 'vocab' | 'write' | 'dialogue' | 'grammar' | 'speak'
 
 export interface GenerateConfig {
-  /** Order of practice blocks. Default ['vocab','dialogue','grammar','speak']. */
+  /** Order of practice blocks. Default ['vocab','write','dialogue','grammar','speak']; a flow without 'write' has no handwriting. */
   flow?: Block[]
   /** Hard cap on graded steps in one run. Default 36. */
   maxExercises?: number

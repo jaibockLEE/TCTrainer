@@ -38,6 +38,13 @@ export type ExerciseStep =
   | (StepBase & { type: 'comprehension'; dialogueId: string; question: string; options: string[]; answerIndex: number; lineRefs?: string[] })
   | (StepBase & { type: 'speak-line'; lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string })
 
-export type PlanStep = TeachStep | ExerciseStep
+// ---- Writing practice: graded by completed reps, never right/wrong ---------
+/** One finished trace of a character: stroke mistakes made, and whether the stroke demo / "show me" was used. */
+export interface WriteRep { mistakes: number; assisted: boolean }
+
+/** Write one character `reps` times with the guide outline always shown. No hearts, never requeued, may be skipped. */
+export type WriteStep = StepBase & { type: 'write-char'; wordId: string; char: string; reps: number }
+
+export type PlanStep = TeachStep | ExerciseStep | WriteStep
 /** What may appear in LessonFile.steps: authored exercises whose options are written out. */
 export type AuthoredStep = Extract<ExerciseStep, { type: 'cloze' | 'word-order' | 'comprehension' | 'translate-choice' | 'vocab-choice' }>

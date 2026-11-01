@@ -3,7 +3,9 @@
 // Same lesson + same rng seed gives the same plan. Steps that cannot be built
 // (no segmentation, too few distractors, ...) are skipped rather than faked, so a
 // lesson file with only metadata still yields a vocab-only plan.
+import type { MasteryRecord } from '../db.ts'
 import { displayPinyin } from '../distractors.ts'
+import { wordWeight } from '../mastery.ts'
 import type { Word } from '../vocab.ts'
 import {
   buildBank, clozeOptions, hanziLength, hanziOptions, hanziText, lineDistractors, meaningChoices, pinyinChoices,
@@ -11,6 +13,8 @@ import {
 } from './distract.ts'
 import { shuffle, type Rng } from './rng.ts'
 import type { ExerciseStep, PlanStep, VocabMode } from './steps.ts'
+import { WRITE_REPS } from './writeScore.ts'
+import { selectWriteChars, type WriteCandidates } from './writeSelect.ts'
 import type { Block, ClipRef, Dialogue, DialogueLine, GrammarNote, LessonFile, Seg } from './types.ts'
 
 export interface PlanContext {
@@ -25,11 +29,24 @@ export interface PlanContext {
   knownWordIds?: ReadonlySet<string>
   /** Dialogue line ids used by the previous run of this lesson: sentence steps prefer other lines (repeat runs feel different). */
   avoidLines?: ReadonlySet<string>
+  /** Inputs for the handwriting block: profiles, characters with stroke data, the setting. Absent = no write steps. */
+  writeCandidates?: WriteCandidates
+  /** Cross-run mastery rows by key ('w:<wordId>', as useMastery returns). Biases which words get an extra quiz and the order. */
+  mastery?: ReadonlyMap<string, MasteryRecord>
+  /** Word ids whose card is in State.Review: with mastery level >= 3 the intro card is skipped (as for knownWordIds). */
+  reviewWordIds?: ReadonlySet<string>
+  /** Word ids with a card below 80% retrievability / missed in a recent run: heavier in wordWeight. */
+  refreshWordIds?: ReadonlySet<string>
+  missedWordIds?: ReadonlySet<string>
 }
 
 type Ex<T extends ExerciseStep['type']> = Extract<ExerciseStep, { type: T }>
 
-const DEFAULT_FLOW: Block[] = ['vocab', 'dialogue', 'grammar', 'speak']
+const DEFAULT_FLOW: Block[] = ['vocab', 'write', 'dialogue', 'grammar', 'speak']
+/** Mastered-enough words skip the intro card when they are also in Review. */
+const INTRO_SKIP_LEVEL = 3
+/** wordWeight at or above which a word earns an extra quiz step. */
+const EXTRA_QUIZ_WEIGHT = 2.2
 /** Every question mode a word can be quizzed in; each run draws them in a fresh random order. */
 const QUIZ_MODES: VocabMode[] = ['hanzi-meaning', 'audio-meaning', 'hanzi-pinyin', 'meaning-hanzi', 'audio-pinyin', 'audio-hanzi']
 const lc = (x: string) => x.toLowerCase()
@@ -37,6 +54,7 @@ const MAX_TILES = 12
 const MAX_SPEAK_SYLLABLES = 8
 const TEACH = new Set<PlanStep['type']>(['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue'])
 const isTeach = (s: PlanStep) => TEACH.has(s.type)
+const isWrite = (s: PlanStep) => s.type === 'write-char'
 const isPunct = (s: Seg) => s.p === ''
 const clip = (l: { audio?: ClipRef; tts?: string }) => ({
   ...(l.audio ? { audio: { ...l.audio } } : {}),
@@ -151,7 +169,14 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   }
 
   /** Words the student already has cards for (a repeat counts through its original). */
-  const isKnown = (w: Word) => !!ctx.knownWordIds && (ctx.knownWordIds.has(w.id) || (!!w.repeatOf && ctx.knownWordIds.has(w.repeatOf)))
+  const baseId = (w: Word) => w.repeatOf ?? w.id
+  const levelOf = (w: Word) => ctx.mastery?.get(`w:${baseId(w)}`)?.level ?? 0
+  const weightOf = (w: Word) => wordWeight(levelOf(w), { needsRefresh: ctx.refreshWordIds?.has(baseId(w)), missed: ctx.missedWordIds?.has(baseId(w)) })
+  const isKnown = (w: Word) =>
+    (!!ctx.knownWordIds && (ctx.knownWordIds.has(w.id) || (!!w.repeatOf && ctx.knownWordIds.has(w.repeatOf))))
+    || (levelOf(w) >= INTRO_SKIP_LEVEL && !!ctx.reviewWordIds?.has(baseId(w)))
+  /** Heaviest first; equal weights keep their (already shuffled) order. Without mastery data nothing changes. */
+  const byWeight = (ws: Word[]) => (ctx.mastery ? ws.map((w, i) => ({ w, i })).sort((a, b) => weightOf(b.w) - weightOf(a.w) || a.i - b.i).map((x) => x.w) : ws)
   const wordKey = (w: Word) => `${w.hanzi}|${w.english}`
   const wordById = new Map(ctx.words.map((w) => [w.id, w]))
   /** Keys of words introduced (by an intro card) earlier in this plan. */
@@ -196,15 +221,21 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
         quizzed.add(key)
         return true
       })
-      for (const w of shuffle(rng, quiz)) {
+      for (const w of byWeight(shuffle(rng, quiz))) {
         const s = quizOne(w)
         if (s) out.push(s)
       }
       if (twice) {
-        for (const w of shuffle(rng, quiz)) {
+        for (const w of byWeight(shuffle(rng, quiz))) {
           const s = quizOne(w)
           if (s) out.push(s)
         }
+      } else if (ctx.mastery) {
+        // Long lessons: one extra pass for the batch's heaviest word (low level, due for a refresh or missed), if it earns one.
+        const seen = (w: Word) => ctx.mastery!.has(`w:${baseId(w)}`) || !!ctx.refreshWordIds?.has(baseId(w)) || !!ctx.missedWordIds?.has(baseId(w))
+        const heavy = byWeight(quiz.filter((w) => seen(w) && weightOf(w) >= EXTRA_QUIZ_WEIGHT))[0]
+        const s = heavy ? quizOne(heavy) : null
+        if (s) out.push(s)
       }
       sinceMatch.push(...quiz)
       if (++batchesSinceMatch >= 2) flushMatch()
@@ -360,6 +391,22 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     return out
   }
 
+  // ----------------------------------------------------------------- write
+  /** One write-char step per selected character (none without writeCandidates or when the setting is off). Uses no rng. */
+  function writeBlock(): PlanStep[] {
+    if (!ctx.writeCandidates) return []
+    const seenKeys = new Set<string>()
+    const items = lessonWords.filter((w) => {
+      if (seenKeys.has(wordKey(w))) return false
+      seenKeys.add(wordKey(w))
+      return true
+    }).map((word) => ({ word, isNew: !isKnown(word) }))
+    return selectWriteChars(items, ctx.writeCandidates).map((c) => ({
+      id: uid(`write-char:${c.wordId}:${c.char}`), type: 'write-char' as const, phase: 'write' as const, attempt: 0,
+      wordId: c.wordId, char: c.char, reps: WRITE_REPS,
+    }))
+  }
+
   // ----------------------------------------------------------------- speak
   function speakBlock(): PlanStep[] {
     const out: PlanStep[] = []
@@ -384,7 +431,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     return out
   }
 
-  const builders: Record<Block, () => PlanStep[]> = { vocab: vocabBlock, dialogue: dialogueBlock, grammar: grammarBlock, speak: speakBlock }
+  const builders: Record<Block, () => PlanStep[]> = { vocab: vocabBlock, write: writeBlock, dialogue: dialogueBlock, grammar: grammarBlock, speak: speakBlock }
   // Blocks are built in the default order (not flow order) so the rng stream does not depend on flow.
   const built = {} as Record<Block, PlanStep[]>
   // The dialogue is always heard first (goals card, then the whole conversation), whatever the flow.
@@ -421,18 +468,18 @@ const TRIM_BIAS: Record<string, number> = { 'vocab-choice': 4, 'match-pairs': 1 
  * the floor give way, using the same rule with floor 1 and then the same rule.
  */
 function trim(plan: PlanStep[], max: number, keep: ReadonlySet<PlanStep>, rng: Rng): PlanStep[] {
-  let count = plan.filter((s) => !isTeach(s)).length
+  let count = plan.filter((s) => !isTeach(s) && !isWrite(s)).length
   if (count <= max) return plan
   const drop = new Set<number>()
   const byType = new Map<string, number[]>()
   plan.forEach((s, i) => {
-    if (isTeach(s) || keep.has(s)) return
+    if (isTeach(s) || isWrite(s) || keep.has(s)) return
     const k = bucket(s)
     byType.set(k, [...(byType.get(k) ?? []), i])
   })
   // Authored steps of a type count toward its floor.
   const total = new Map<string, number>()
-  for (const s of plan) if (!isTeach(s)) total.set(bucket(s), (total.get(bucket(s)) ?? 0) + 1)
+  for (const s of plan) if (!isTeach(s) && !isWrite(s)) total.set(bucket(s), (total.get(bucket(s)) ?? 0) + 1)
   const left = new Map(total)
   const dropOne = (floorOf: (k: string) => number): boolean => {
     let best: string | null = null, bestScore = -Infinity
@@ -465,7 +512,7 @@ function segmentEnd(p: PlanStep[], i: number): number {
   return j
 }
 
-const clash = (p: PlanStep[], a: number) => (a >= 0 && a + 1 < p.length && !isTeach(p[a]) && p[a].type === p[a + 1].type ? 1 : 0)
+const clash = (p: PlanStep[], a: number) => (a >= 0 && a + 1 < p.length && !isTeach(p[a]) && !isWrite(p[a]) && p[a].type === p[a + 1].type ? 1 : 0)
 const clashes = (p: PlanStep[], lo: number, hi: number) => {
   let n = 0
   for (let a = Math.max(0, lo); a <= hi; a++) n += clash(p, a)
@@ -507,7 +554,7 @@ function spreadAudio(plan: PlanStep[]): PlanStep[] {
   const p = plan.slice()
   let run = 0
   for (let i = 0; i < p.length; i++) {
-    if (isTeach(p[i]) || isAudioStep(p[i])) {
+    if (isTeach(p[i]) || isWrite(p[i]) || isAudioStep(p[i])) {
       run = 0
       continue
     }

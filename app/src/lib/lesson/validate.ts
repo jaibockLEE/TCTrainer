@@ -9,7 +9,9 @@ import { LESSON_SCHEMA } from './types.ts'
 export type ValidationResult = { ok: true; lesson: LessonFile } | { ok: false; errors: string[] }
 
 type Obj = Record<string, unknown>
-const BLOCKS = ['vocab', 'dialogue', 'grammar', 'speak']
+const BLOCKS = ['vocab', 'write', 'dialogue', 'grammar', 'speak']
+/** Authored steps are exercises; the write block is generated only. */
+const AUTHORED_PHASES = BLOCKS.filter((b) => b !== 'write')
 const VOCAB_MODES = ['hanzi-meaning', 'hanzi-pinyin', 'meaning-hanzi', 'audio-meaning', 'audio-pinyin', 'audio-hanzi']
 const AUTHORED_TYPES = ['cloze', 'word-order', 'comprehension', 'translate-choice', 'vocab-choice']
 const MAX_CLIP_SECONDS = 20
@@ -244,7 +246,7 @@ export function validateLesson(input: unknown): ValidationResult {
       if (!s) return
       const sid = str(s, 'id', p)
       if (sid) { if (stepIds.has(sid)) err(`${p}.id`, `duplicate step id "${sid}"`); stepIds.add(sid) }
-      if (!isStr(s.phase) || !BLOCKS.includes(s.phase)) err(`${p}.phase`, `expected one of ${BLOCKS.join(', ')}`)
+      if (!isStr(s.phase) || !AUTHORED_PHASES.includes(s.phase)) err(`${p}.phase`, `expected one of ${AUTHORED_PHASES.join(', ')}`)
       if (!isInt(s.attempt) || (s.attempt as number) < 0) err(`${p}.attempt`, 'expected an integer >= 0')
       optStr(s, 'explain', p)
       if (!isStr(s.type) || !AUTHORED_TYPES.includes(s.type)) {
