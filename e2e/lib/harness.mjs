@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const APP = resolve(ROOT, '../app')
-export const DIST = resolve(APP, 'dist')
+export const DIST = process.env.E2E_DIST ? resolve(process.env.E2E_DIST) : resolve(APP, 'dist')
 export const PUBLIC = resolve(APP, 'public')
 export const ARTIFACTS = resolve(ROOT, 'artifacts')
 mkdirSync(ARTIFACTS, { recursive: true })

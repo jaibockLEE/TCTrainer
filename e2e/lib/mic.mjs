@@ -1,0 +1,163 @@
+// Microphone / audio resource lifecycles. Ten consecutive record attempts in (1) the guided speak-line
+// step and (2) the Speaking exercise, on a Chrome with fake audio capture devices
+// (--use-fake-device-for-media-stream --use-fake-ui-for-media-stream), with AudioContext, MediaStream
+// tracks, MediaRecorder, getUserMedia and a stub navigator.audioSession instrumented from the first line of the page.
+// Asserts: live AudioContexts <= 2, live audio tracks <= 1 after every attempt (0 after the idle release / leaving
+// the screen / pagehide), getUserMedia <= 2 calls over the ten attempts, the audio session goes
+// play-and-record only while recording and back to ambient, and no console errors.
+//
+// This proves the resource handling in Chrome. It cannot prove anything about iOS Safari itself.
+import puppeteer from 'puppeteer'
+import { check, clickText, env, errors, exists, newPage, openLessonPage, playRun, wait } from './harness.mjs'
+
+const ATTEMPTS = 10
+
+/** Runs before the page's own scripts. */
+function instrument() {
+  const m = (window.__mic = { contexts: [], gum: 0, streams: [], recorders: [], session: [], sessionType: 'auto' })
+  const NativeCtx = window.AudioContext
+  window.AudioContext = class extends NativeCtx {
+    constructor(...a) { super(...a); m.contexts.push(this) }
+  }
+  const gum = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
+  navigator.mediaDevices.getUserMedia = async (c) => { m.gum++; const s = await gum(c); m.streams.push(s); return s }
+  const NativeRec = window.MediaRecorder
+  window.MediaRecorder = class extends NativeRec {
+    constructor(...a) { super(...a); m.recorders.push(this) }
+  }
+  // Safari 16.4+ has navigator.audioSession; Chrome does not, so stub it and log every assignment.
+  Object.defineProperty(navigator, 'audioSession', {
+    configurable: true,
+    value: { get type() { return m.sessionType }, set type(v) { m.sessionType = v; m.session.push(v) } },
+  })
+  // Voice word-check off: tones only, so the headless run needs no speech service.
+  try { localStorage.setItem('tctrainer.settings', JSON.stringify({ voiceWordCheck: false })) } catch { /* ignore */ }
+}
+
+const snapshot = (page) => page.evaluate(() => {
+  const m = window.__mic
+  const tracks = m.streams.flatMap((s) => s.getAudioTracks())
+  const live = tracks.filter((t) => t.readyState === 'live')
+  return {
+    liveContexts: m.contexts.filter((c) => c.state !== 'closed').length,
+    createdContexts: m.contexts.length,
+    liveTracks: live.length,
+    enabledTracks: live.filter((t) => t.enabled).length,
+    gum: m.gum,
+    recorders: m.recorders.length,
+    recording: m.recorders.filter((r) => r.state !== 'inactive').length,
+    session: [...m.session],
+  }
+})
+
+/** One play-and-record per attempt, each immediately followed by ambient (the type is restored), ending on ambient. Earlier playback may add leading ambient entries. */
+const sessionRestored = (seq, n) => {
+  const rec = seq.map((v, i) => (v === 'play-and-record' ? i : -1)).filter((i) => i >= 0)
+  return rec.length === n && rec.every((i) => seq[i + 1] === 'ambient') && seq.at(-1) === 'ambient' && seq.every((v) => v === 'ambient' || v === 'play-and-record')
+}
+
+async function runAttempts(page, { record, stop, review, again, tag }) {
+  const history = []
+  for (let i = 0; i < ATTEMPTS; i++) {
+    if (i === 0) await page.$eval(record, (b) => b.click())
+    else await again()
+    await page.waitForSelector(stop, { timeout: 8000 })
+    await wait(900)
+    await page.$eval(stop, (b) => b.click())
+    await page.waitForSelector(review, { timeout: 15000 })
+    await wait(500)
+    history.push(await snapshot(page))
+  }
+  const last = history.at(-1)
+  check(`${tag}: ${ATTEMPTS} attempts completed`, history.length === ATTEMPTS, `recorders=${last.recorders}`)
+  check(`${tag}: live AudioContexts <= 2 after every attempt`, history.every((h) => h.liveContexts <= 2), JSON.stringify(history.map((h) => h.liveContexts)))
+  check(`${tag}: AudioContexts created <= 3 over ${ATTEMPTS} attempts (none per recording)`, last.createdContexts <= 3, `created=${last.createdContexts}`)
+  check(`${tag}: live audio tracks <= 1 after every attempt`, history.every((h) => h.liveTracks <= 1), JSON.stringify(history.map((h) => h.liveTracks)))
+  check(`${tag}: the idle microphone is muted between attempts`, history.every((h) => h.enabledTracks === 0), JSON.stringify(history.map((h) => h.enabledTracks)))
+  check(`${tag}: getUserMedia called <= 2 times over ${ATTEMPTS} attempts`, last.gum <= 2, `gum=${last.gum}`)
+  check(`${tag}: a MediaRecorder per attempt, none left recording`, last.recorders === ATTEMPTS && last.recording === 0, `recorders=${last.recorders} recording=${last.recording}`)
+  check(`${tag}: audio session is play-and-record only while recording, then back to ambient`, sessionRestored(last.session, ATTEMPTS), last.session.join(','))
+  return history
+}
+
+export async function mic() {
+  console.log('\n== mic: ten consecutive recordings, fake capture device ==')
+  const errorsBefore = errors.length
+  const browser = await puppeteer.launch({
+    executablePath: process.env.E2E_CHROME || undefined,
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required',
+      '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+  })
+  try {
+    // ---- 1. guided speak-line step -------------------------------------------------------------
+    const ctx1 = await browser.createBrowserContext()
+    let page = await newPage(ctx1, { tag: 'MIC1' })
+    await page.evaluateOnNewDocument(instrument)
+    await openLessonPage(page, env.target.book, env.target.lesson)
+    await page.click('.guided-card .primary')
+    await page.waitForSelector('.guided'); await wait(500)
+    let result = null
+    try {
+      await playRun(page, {
+        prefix: 'mic1', overflow: false, dialogueDone: false, decide: () => 'correct',
+        onSpeak: async (p) => {
+          await p.waitForSelector('.sl-record', { timeout: 10000 })
+          const history = await runAttempts(p, {
+            tag: 'guided speak-line',
+            record: '.sl-record',
+            stop: '.sl-recording .record',
+            review: '.sl-review',
+            again: () => p.evaluate(() => [...document.querySelectorAll('.sl-review button')].find((x) => x.textContent.includes('Try again')).click()),
+          })
+          // Leave the screen: the stream is released shortly after (a following speaking step would reuse it).
+          await p.$eval('.sl-skip', (b) => b.click())
+          await wait(7500)
+          const afterLeave = await snapshot(p)
+          result = { history, afterLeave }
+          throw new Error('SPEAK_DONE')
+        },
+      })
+    } catch (e) { if (!/SPEAK_DONE/.test(String(e))) throw e }
+    check('guided speak-line: leaving the screen releases the microphone (0 live tracks)', result?.afterLeave.liveTracks === 0, JSON.stringify(result?.afterLeave))
+    check('guided speak-line: audio session stays ambient after leaving', result?.afterLeave.session.at(-1) === 'ambient')
+
+    // The page going away closes the contexts and releases the microphone.
+    await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
+    await wait(300)
+    const afterHide = await snapshot(page)
+    check('pagehide closes every AudioContext and leaves no live track', afterHide.liveContexts === 0 && afterHide.liveTracks === 0, JSON.stringify(afterHide))
+    await page.close()
+
+    // ---- 2. Speaking exercise ---------------------------------------------------------------------
+    const ctx2 = await browser.createBrowserContext()
+    page = await newPage(ctx2, { tag: 'MIC2' })
+    await page.evaluateOnNewDocument(instrument)
+    await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await page.waitForSelector('.exercise-list')
+    await wait(800)
+    await page.evaluate(() => [...document.querySelectorAll('button.exercise')].find((b) => b.textContent.includes('Speaking')).click())
+    await page.waitForSelector('button.record[aria-label="Start recording"]', { timeout: 15000 })
+    await runAttempts(page, {
+      tag: 'Speaking exercise',
+      record: 'button.record[aria-label="Start recording"]',
+      stop: 'button.record.recording',
+      review: '.compare',
+      again: () => page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('Try again')).click()),
+    })
+    // Hidden page: the microphone is released at once.
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' })
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    await wait(300)
+    const hidden = await snapshot(page)
+    check('Speaking exercise: a hidden page releases the microphone', hidden.liveTracks === 0, JSON.stringify(hidden))
+    check('Speaking exercise: the setting-off word check shows no recogniser errors', !(await exists(page, '.sp-line')))
+    await page.close()
+  } finally {
+    await browser.close().catch(() => {})
+  }
+  const mine = errors.slice(errorsBefore)
+  check('mic: no console errors or page errors', mine.length === 0, mine.slice(0, 3).join(' | '))
+}

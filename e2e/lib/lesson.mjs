@@ -306,7 +306,9 @@ export async function installFakeSpeech(page, { recognizer }) {
       const gain = ac.createGain(); const dest = ac.createMediaStreamDestination()
       osc.connect(gain); gain.connect(dest); osc.start()
       const t = ac.currentTime
-      gain.gain.setValueAtTime(0, t); gain.gain.setValueAtTime(0.3, t + 0.3); gain.gain.setValueAtTime(0, t + 1.6)
+      // The app now reuses one microphone stream for every attempt, like a real microphone: speak (~1.3 s) every 4 s, for 5 min.
+      gain.gain.setValueAtTime(0, t)
+      for (let k = 0; k < 75; k++) { gain.gain.setValueAtTime(0.3, t + 0.3 + k * 4); gain.gain.setValueAtTime(0, t + 1.6 + k * 4) }
       return dest.stream
     }
     window.__speechStarts = 0

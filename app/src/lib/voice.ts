@@ -1,5 +1,9 @@
 // Microphone recording and (where the browser offers it) speech recognition.
 // One utterance feeds both: Capture records (for the tone analysis) and listens (for the characters) at once.
+import { resumeAnalysisContext, suspendAnalysisContext } from './audioContext'
+import { beginRecordingSession } from './audioSession'
+import { acquireMic, idleMic, MIC_LEAVE_MS, micFailures, MicAborted, resetMic } from './mic'
+import { getSettings, subscribeSettings } from './settings'
 import type { HeardSegment } from './speechMatch'
 
 /** How long (ms) of quiet after speaking ends the recording. Long enough for the gap in 什麼 or 謝謝 and for the pause between clauses of a sentence. */
@@ -58,37 +62,95 @@ export interface RecordingCallbacks {
   onSpeechEnd?: () => void
   /** Nothing was heard. */
   onNoSpeech?: () => void
+  /** The recorder failed after it started (the microphone was taken away, the encoder died). Falls back to onNoSpeech. */
+  onError?: () => void
 }
 
+/** How long stop() waits for MediaRecorder's final 'stop' event before using what it has. */
+export const RECORDER_STOP_TIMEOUT_MS = 3000
+
+/**
+ * Records one clip at a time from the shared microphone stream (lib/mic.ts) and watches its loudness
+ * on the shared analysis AudioContext (lib/audioContext.ts). Safe to start twice (the second call
+ * joins the first), to start while recording (the old recording is dropped first), and to cancel at
+ * any moment: every callback is tied to a token, so late events from a dropped recording are ignored.
+ */
 export class Recorder {
   private recorder: MediaRecorder | null = null
   private chunks: Blob[] = []
-  private context: AudioContext | null = null
   private timer: ReturnType<typeof setInterval> | undefined
+  private nodes: AudioNode[] = []
+  private token = 0
+  private starting: Promise<void> | null = null
+  private endSession: (() => void) | null = null
+  private lastUrl: string | null = null
 
-  async start(callbacks: RecordingCallbacks = {}): Promise<void> {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    })
-    this.chunks = []
-    this.recorder = new MediaRecorder(stream)
-    this.recorder.ondataavailable = (e) => { if (e.data.size) this.chunks.push(e.data) }
-    this.recorder.start()
-    this.listen(stream, callbacks)
+  start(callbacks: RecordingCallbacks = {}): Promise<void> {
+    if (this.starting) return this.starting
+    const p = this.doStart(callbacks).finally(() => { if (this.starting === p) this.starting = null })
+    this.starting = p
+    return p
+  }
+
+  private async doStart(callbacks: RecordingCallbacks): Promise<void> {
+    this.drop()
+    if (this.lastUrl) { URL.revokeObjectURL(this.lastUrl); this.lastUrl = null }
+    const my = ++this.token
+    const endSession = beginRecordingSession()
+    this.endSession = endSession
+    const giveUp = () => {
+      if (this.endSession === endSession) this.endSession = null
+      endSession()
+      idleMic()
+    }
+    let stream: MediaStream
+    try {
+      stream = await acquireMic()
+    } catch (e) {
+      giveUp()
+      if (e instanceof MicAborted || my !== this.token) return
+      // Twice in a row: rebuild everything on the next try.
+      if (micFailures() >= 2) resetMic()
+      throw e
+    }
+    if (my !== this.token) { giveUp(); return }
+    let rec: MediaRecorder
+    try {
+      this.chunks = []
+      rec = new MediaRecorder(stream)
+      rec.ondataavailable = (e) => { if (my === this.token && e.data.size) this.chunks.push(e.data) }
+      rec.onerror = () => { if (my === this.token) this.failed(callbacks) }
+      rec.start()
+    } catch (e) {
+      giveUp()
+      throw e
+    }
+    this.recorder = rec
+    void this.listen(stream, my, callbacks)
+  }
+
+  /** The recorder broke mid-recording: free everything and let the screen recover. */
+  private failed({ onError, onNoSpeech }: RecordingCallbacks) {
+    this.drop()
+    idleMic()
+    if (onError) onError(); else onNoSpeech?.()
   }
 
   /** Watches the microphone level to stop automatically when the speaker finishes. */
-  private listen(stream: MediaStream, { onLevel, onSpeechEnd, onNoSpeech }: RecordingCallbacks) {
+  private async listen(stream: MediaStream, my: number, { onLevel, onSpeechEnd, onNoSpeech }: RecordingCallbacks) {
     try {
-      const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-      this.context = new Ctx()
-      const analyser = this.context.createAnalyser()
+      const ctx = await resumeAnalysisContext()
+      if (!ctx || my !== this.token) return
+      const analyser = ctx.createAnalyser()
       analyser.fftSize = 1024
-      this.context.createMediaStreamSource(stream).connect(analyser)
+      const source = ctx.createMediaStreamSource(stream)
+      source.connect(analyser)
+      this.nodes = [source, analyser]
       const samples = new Float32Array(analyser.fftSize)
       const vad = new VoiceActivity()
       const started = performance.now()
       this.timer = setInterval(() => {
+        if (my !== this.token) return
         analyser.getFloatTimeDomainData(samples)
         let sum = 0
         for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i]
@@ -106,35 +168,78 @@ export class Recorder {
   private stopListening() {
     clearInterval(this.timer)
     this.timer = undefined
-    this.context?.close().catch(() => {})
-    this.context = null
+    for (const n of this.nodes) { try { n.disconnect() } catch { /* ignore */ } }
+    this.nodes = []
+    suspendAnalysisContext()
+  }
+
+  /** Detaches and stops the current recording without keeping anything. Keeps the microphone stream. */
+  private drop() {
+    this.token++
+    this.stopListening()
+    const rec = this.recorder
+    this.recorder = null
+    if (rec) {
+      rec.ondataavailable = null
+      rec.onerror = null
+      rec.onstop = null
+      try { if (rec.state !== 'inactive') rec.stop() } catch { /* ignore */ }
+    }
+    this.chunks = []
+    const end = this.endSession
+    this.endSession = null
+    end?.()
   }
 
   get recording(): boolean {
     return this.recorder !== null
   }
 
-  /** Stops recording and returns the clip and a playable URL for it. */
+  /** Stops recording and returns the clip and a playable URL for it (the Recorder revokes it when the next recording starts). */
   stop(): Promise<{ blob: Blob; url: string }> {
-    this.stopListening()
     const rec = this.recorder
     if (!rec) return Promise.reject(new Error('Not recording'))
+    const my = this.token
+    this.stopListening()
+    this.recorder = null
     return new Promise((resolve) => {
-      rec.onstop = () => {
-        rec.stream.getTracks().forEach((t) => t.stop())
+      let done = false
+      const finish = () => {
+        if (done) return
+        done = true
+        clearTimeout(timeout)
+        rec.ondataavailable = null
+        rec.onstop = null
+        rec.onerror = null
         const blob = new Blob(this.chunks, { type: rec.mimeType })
-        resolve({ blob, url: URL.createObjectURL(blob) })
+        this.chunks = []
+        const url = URL.createObjectURL(blob)
+        if (my === this.token) {
+          this.lastUrl = url
+          const end = this.endSession
+          this.endSession = null
+          end?.()
+          idleMic()
+        }
+        resolve({ blob, url })
       }
-      rec.stop()
-      this.recorder = null
+      const timeout = setTimeout(finish, RECORDER_STOP_TIMEOUT_MS)
+      rec.onstop = finish
+      try {
+        if (rec.state === 'inactive') finish(); else rec.stop()
+      } catch { finish() }
     })
   }
 
   cancel() {
-    this.stopListening()
-    this.recorder?.stream.getTracks().forEach((t) => t.stop())
-    this.recorder = null
+    this.drop()
+    idleMic()
   }
+}
+
+/** Leaving a speaking screen: shorten the microphone's lifetime (a following speaking step still reuses it). */
+export function leaveSpeaking() {
+  idleMic(MIC_LEAVE_MS)
 }
 
 export const canRecord = typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && 'MediaRecorder' in window
@@ -174,8 +279,24 @@ function recognitionCtor(): RecognitionCtor | undefined {
   return w?.SpeechRecognition ?? w?.webkitSpeechRecognition
 }
 
-/** Not available in Firefox, or in iPhone apps added to the home screen. */
-export const canRecognize = !!recognitionCtor()
+/** Whether the browser has a speech recogniser at all (not Firefox; often not an iPhone home-screen app). */
+export const recognitionSupported = (): boolean => !!recognitionCtor()
+
+/**
+ * Whether spoken words should be checked: the browser can AND the learner allows it. Off means
+ * "tones only" (the recording is still analysed). iPhone plays a system dictation sound whenever
+ * recognition starts, so the setting defaults to off in a home-screen app (see lib/platform.ts).
+ */
+export function recognitionEnabled(supported: boolean = recognitionSupported(), setting: boolean = getSettings().voiceWordCheck): boolean {
+  return supported && setting
+}
+
+/**
+ * `recognitionEnabled()` as a constant-looking export for existing consumers (SpeakLine, Speak). It is
+ * an ES live binding kept current when the setting changes, so every render reads the latest value.
+ */
+export let canRecognize = recognitionEnabled()
+subscribeSettings(() => { canRecognize = recognitionEnabled() })
 
 /** Errors after which trying again in this session cannot work. */
 const FATAL_ERRORS = new Set(['audio-capture', 'not-allowed', 'service-not-allowed', 'network', 'language-not-supported', 'bad-grammar'])
@@ -312,10 +433,12 @@ export function startRecognition(opts: RecognitionOptions = {}, Ctor: Recognitio
     r.maxAlternatives = 5
     local = applyBias(r, opts.phrases, speechWindow()?.SpeechRecognitionPhrase)
     r.onresult = (e) => {
+      if (finished) return // a late result from a session that was already stopped or aborted
       collector.ingest(e.results)
       opts.onUpdate?.(collector.segments())
     }
     r.onerror = (e) => {
+      if (finished) return
       if (e.error === 'language-not-supported' && local && !stopping) {
         // No on-device model after all: carry on online without biasing (onend restarts it).
         onDevice = 'no'
@@ -383,6 +506,7 @@ export function listenOnce(opts: RecognitionOptions = {}, Ctor?: RecognitionCtor
   let failure: string | null = null
   let ended = false
   let end: () => void = () => {}
+  const endSession = beginRecordingSession()
   const result = new Promise<ListenResult>((resolve) => {
     end = () => {
       if (ended) return
@@ -391,6 +515,7 @@ export function listenOnce(opts: RecognitionOptions = {}, Ctor?: RecognitionCtor
       clearTimeout(cap)
       const s = session
       void (s ? s.stop() : Promise.resolve([] as HeardSegment[])).then((segments) => {
+        endSession()
         resolve({ segments, error: s?.error ?? failure ?? (s ? null : 'unsupported') })
       })
     }
@@ -404,7 +529,7 @@ export function listenOnce(opts: RecognitionOptions = {}, Ctor?: RecognitionCtor
     if (!session || session.finished) end()
     else arm(LISTEN_NO_SPEECH_MS)
   })
-  return { result, cancel: () => { ended = true; clearTimeout(idle); clearTimeout(cap); session?.abort() }, stop: () => end() }
+  return { result, cancel: () => { ended = true; clearTimeout(idle); clearTimeout(cap); session?.abort(); endSession() }, stop: () => end() }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -472,17 +597,20 @@ export class Capture {
    * recording itself cannot start.
    */
   async start(callbacks: RecordingCallbacks, opts: { recognize: boolean; phrases?: readonly string[]; onUpdate?: (s: HeardSegment[]) => void }): Promise<void> {
+    // Never leave an earlier recognizer running (a double tap, or a start while still recording).
+    this.session?.abort()
     this.session = null
     this.skipped = 'unsupported'
     if (opts.recognize && concurrentUnreliable) this.skipped = 'sequential'
     else if (opts.recognize) {
       try { this.session = this.makeSession({ phrases: opts.phrases, onUpdate: opts.onUpdate }) } catch { this.session = null }
     }
+    const mine = this.session
     try {
       await this.recorder.start(callbacks)
     } catch (e) {
-      this.session?.abort()
-      this.session = null
+      mine?.abort()
+      if (this.session === mine) this.session = null
       throw e
     }
   }

@@ -2,6 +2,7 @@
 // Falls back to the computer voice (speakTextAsync) when a clip is missing or fails.
 // Exports: ClipResult, ClipPlayer, getClipPlayer, preloadTracks, clearClipCache.
 import { registerStopHook, speakTextAsync } from '../audio'
+import { preparePlayback } from '../audioSession'
 import type { AudioTrack, ClipRef, LessonFile } from './types'
 
 export type ClipResult = 'clip' | 'tts' | 'stopped'
@@ -102,6 +103,7 @@ export function getClipPlayer(lesson: LessonFile): ClipPlayer {
   async function play(ref: ClipRef | undefined, fallbackText: string, opts?: { rate?: number }): Promise<ClipResult> {
     stopActive()
     if (disposed) return 'stopped'
+    preparePlayback()
     const rate = opts?.rate
     const track = ref ? lesson.audio?.tracks[ref.track] : undefined
     if (!ref || !track || !validRef(ref, track)) return speak(fallbackText, rate)

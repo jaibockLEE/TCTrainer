@@ -1,6 +1,7 @@
 // Plays a word's audio: a pre-generated recording when one exists
 // (public/audio/<wordId>.mp3, listed in public/audio/manifest.json),
 // otherwise the device's built-in Chinese voice.
+import { preparePlayback } from './audioSession'
 import { getSettings } from './settings'
 import { speakableText, WORDS_BY_ID, type Word } from './vocab'
 
@@ -64,6 +65,7 @@ export async function recordingUrl(word: Word): Promise<string | null> {
 
 export function speakText(text: string) {
   if (!('speechSynthesis' in window)) return
+  preparePlayback()
   speechSynthesis.cancel()
   const u = new SpeechSynthesisUtterance(text)
   const voice = pickVoice()
@@ -80,6 +82,7 @@ export function speakText(text: string) {
 export function speakTextAsync(text: string, rate = 0.85): Promise<void> {
   if (!('speechSynthesis' in window) || !text) return Promise.resolve()
   return new Promise<void>((resolve) => {
+    preparePlayback()
     speechSynthesis.cancel()
     const u = new SpeechSynthesisUtterance(text)
     const voice = pickVoice()
@@ -95,6 +98,7 @@ export function speakTextAsync(text: string, rate = 0.85): Promise<void> {
 export async function playWord(word: Word | string) {
   const w = typeof word === 'string' ? WORDS_BY_ID.get(word)! : word
   const id = w.repeatOf ?? w.id
+  preparePlayback()
   await manifestReady
   runStopHooks()
   current?.pause()
