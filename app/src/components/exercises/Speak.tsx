@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Rating } from 'ts-fsrs'
 import { playWord, recordingUrl, stopAudio } from '../../lib/audio'
+import { preparePlayback } from '../../lib/audioSession'
+import { micErrorMessage, resetMic } from '../../lib/mic'
 import { gradeSpeaking } from '../../lib/grading'
 import { useSettings } from '../../lib/settings'
 import { analyzeLearner, analyzeModel, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../lib/tones/analyze'
 import { expectedSyllables } from '../../lib/tones/classify'
-import { Capture, canRecognize, canRecord, listenOnce, probeOnDeviceRecognition, type RecognitionOutcome } from '../../lib/voice'
+import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, recognitionSupported, type RecognitionOutcome } from '../../lib/voice'
 import { biasPhrases, matchSegments, summarize, speechVerdict, type HeardSegment } from '../../lib/speechMatch'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
@@ -32,6 +34,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const [hint, setHint] = useState(false)
   const [clip, setClip] = useState<string | null>(null)
   const [micError, setMicError] = useState<string | null>(null)
+  /** Microphone failures in a row; at two the learner is offered a full reset. */
+  const [micFails, setMicFails] = useState(0)
   const [tones, setTones] = useState<ToneState>({ status: 'idle' })
   const [heard, setHeard] = useState<{ segments: HeardSegment[]; outcome: RecognitionOutcome | 'separate' } | 'listening' | null>(null)
   const target = writtenForm(word)
@@ -46,14 +50,20 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const [override, setOverride] = useState<boolean | null>(null)
   const clipAudio = useRef<HTMLAudioElement | null>(null)
   const stopping = useRef(false)
+  const alive = useRef(true)
 
   useEffect(() => {
+    alive.current = true
     if (canRecognize) void probeOnDeviceRecognition()
     const cap = capture.current
     return () => {
+      alive.current = false
       cap.cancel()
       listener.current?.cancel()
-      clipAudio.current?.pause()
+      const el = clipAudio.current
+      if (el) { el.pause(); el.removeAttribute('src') }
+      clipAudio.current = null
+      leaveSpeaking()
     }
   }, [])
   useEffect(() => () => { if (clip) URL.revokeObjectURL(clip) }, [clip])
@@ -77,9 +87,14 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
           setPhase('ready')
         },
       }, { recognize: canRecognize, phrases })
-      setPhase('recording')
-    } catch {
-      setMicError('Could not use the microphone. Check that this site is allowed to use it, or just say the word out loud and tap "Show answer".')
+      if (alive.current) { setMicFails(0); setPhase('recording') }
+      else capture.current.cancel()
+    } catch (e) {
+      if (!alive.current) return
+      setMicError(micErrorMessage(e, 'Could not use the microphone. Check that this site is allowed to use it, or just say the word out loud and tap "Show answer".'))
+      setMicFails((n) => n + 1)
+      // Never stay on a stale review or recording screen after a failed attempt.
+      setPhase('ready')
     }
   }
 
@@ -87,21 +102,28 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
     if (stopping.current || !capture.current.recording) return
     stopping.current = true
     setLevel(0)
-    const { blob, url, heard: segments, recognition } = await capture.current.stop()
-    setHeard({ segments, outcome: recognition })
-    setAttempts((n) => n + 1)
-    setOverride(null)
-    setClip(url)
-    setPhase('review')
-    setTones({ status: 'analyzing' })
-    playWord(word)
-    const modelUrl = await recordingUrl(word)
-    const [learner, model] = await Promise.all([
-      analyzeLearner(blob, word.pinyin, toneStrictness).catch(() => null),
-      modelUrl ? analyzeModel(modelUrl, word.pinyin) : Promise.resolve(null),
-    ])
-    setTones({ status: 'done', learner, model })
-    setCalibration(loadVoiceProfile()?.recordings ?? 0)
+    try {
+      const { blob, url, heard: segments, recognition } = await capture.current.stop()
+      if (!alive.current) { URL.revokeObjectURL(url); return }
+      setHeard({ segments, outcome: recognition })
+      setAttempts((n) => n + 1)
+      setOverride(null)
+      setClip(url)
+      setPhase('review')
+      setTones({ status: 'analyzing' })
+      playWord(word)
+      const modelUrl = await recordingUrl(word).catch(() => null)
+      const [learner, model] = await Promise.all([
+        analyzeLearner(blob, word.pinyin, toneStrictness).catch(() => null),
+        modelUrl ? analyzeModel(modelUrl, word.pinyin).catch(() => null) : Promise.resolve(null),
+      ])
+      if (!alive.current) return
+      setTones({ status: 'done', learner, model })
+      setCalibration(loadVoiceProfile()?.recordings ?? 0)
+    } catch {
+      // The recording could not be finished: back to a usable screen, never stuck on "Stop".
+      if (alive.current) { setTones({ status: 'idle' }); setPhase('ready') }
+    }
   }
 
   /** Straight back to recording. */
@@ -116,9 +138,20 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const playClip = () => {
     if (!clip) return
     stopAudio()
-    clipAudio.current?.pause()
-    clipAudio.current = new Audio(clip)
-    clipAudio.current.play()
+    preparePlayback()
+    // One element for every replay: a new one each time is never released on iPhone.
+    const el = (clipAudio.current ??= new Audio())
+    el.pause()
+    el.src = clip
+    void el.play().catch(() => {})
+  }
+
+  /** Tears down the microphone stream and analysis context and tries again from scratch. */
+  const resetMicrophone = () => {
+    capture.current.cancel()
+    resetMic()
+    setMicFails(0)
+    void startRecording()
   }
 
   /** The separate listen, for when the word could not be checked during the recording. */
@@ -127,6 +160,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
     const job = listenOnce({ phrases })
     listener.current = job
     const { segments, error } = await job.result
+    if (!alive.current) return
     setHeard({ segments, outcome: error && !segments.length ? 'failed' : 'separate' })
   }
 
@@ -167,6 +201,9 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
           <button className="record" onClick={startRecording} aria-label="Start recording">
             <span className="record-dot" /> Record
           </button>
+        )}
+        {phase === 'ready' && canRecord && micError && micFails >= 2 && (
+          <button className="secondary reset-mic" onClick={resetMicrophone}>Reset microphone</button>
         )}
         {noSpeech && phase === 'ready' && (
           <p className="note">Didn't hear anything. Tap Record and say the word, a little closer to the microphone.</p>
@@ -226,7 +263,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
                 <p className="note small">Speech recognition is done by your browser's online service.</p>
               </div>
             )}
-            {!canRecognize && <p className="note small">Words can't be checked in this browser. Your tones are checked from the recording.</p>}
+            {!canRecognize && recognitionSupported() && <p className="note small">Word checking is off (see Settings, Tone checking). Your tones are checked from the recording.</p>}
+            {!canRecognize && !recognitionSupported() && <p className="note small">Words can't be checked in this browser. Your tones are checked from the recording.</p>}
             {autoGrade !== undefined && (
               <p className="note">The tone check is a guide. If it got you wrong, correct it below.</p>
             )}

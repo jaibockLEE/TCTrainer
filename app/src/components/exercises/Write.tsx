@@ -5,6 +5,7 @@ import { playWord } from '../../lib/audio'
 import { gradeWriting } from '../../lib/grading'
 import { DEMO_MISTAKES, getWritingProfiles, recordWritingAttempt, writingMode, writingStatus, type AttemptOutcome, type WritingProfile } from '../../lib/writing'
 import { writtenForm } from '../../lib/vocab'
+import { recordStandaloneCharEvidence } from '../../lib/writeEvidence'
 import { Reading } from '../Reading'
 import { createWriter, loadStrokes, writerSize } from './hanziWriter'
 import { AnswerButtons, NextButton, WordAnswer, type ExerciseProps } from './common'
@@ -72,6 +73,8 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
     const done = char
     setResults((r) => [...r, { char: done, mistakes, helped: demo, mode, rep }])
     const saved = recordWritingAttempt(done, { mode: tracing ? 'guided' : 'blind', mistakes, demo, strokes })
+    // Character mastery from the first pass only (like the rating); best effort, never throws.
+    if (rep === 0) void recordStandaloneCharEvidence(done, { mistakes, demo })
     helpedNow.current = false
     // Update the shown profile only as the next character appears, so this character's status doesn't flip mid-write.
     setTimeout(async () => {

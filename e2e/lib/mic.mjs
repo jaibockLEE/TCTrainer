@@ -14,13 +14,21 @@ const ATTEMPTS = 10
 
 /** Runs before the page's own scripts. */
 function instrument() {
-  const m = (window.__mic = { contexts: [], gum: 0, streams: [], recorders: [], session: [], sessionType: 'auto' })
+  const m = (window.__mic = { contexts: [], gum: 0, streams: [], recorders: [], session: [], sessionType: 'auto', audioNew: 0, trackAudio: false, failWith: null })
   const NativeCtx = window.AudioContext
   window.AudioContext = class extends NativeCtx {
     constructor(...a) { super(...a); m.contexts.push(this) }
   }
   const gum = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
-  navigator.mediaDevices.getUserMedia = async (c) => { m.gum++; const s = await gum(c); m.streams.push(s); return s }
+  navigator.mediaDevices.getUserMedia = async (c) => {
+    if (m.failWith) { throw Object.assign(new Error('forced'), { name: m.failWith }) }
+    m.gum++; const s = await gum(c); m.streams.push(s); return s
+  }
+  // Count Audio elements constructed while the 'You' playback is being exercised.
+  const NativeAudio = window.Audio
+  window.Audio = class extends NativeAudio {
+    constructor(...a) { super(...a); if (m.trackAudio) m.audioNew++ }
+  }
   const NativeRec = window.MediaRecorder
   window.MediaRecorder = class extends NativeRec {
     constructor(...a) { super(...a); m.recorders.push(this) }
@@ -145,6 +153,43 @@ export async function mic() {
       review: '.compare',
       again: () => page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('Try again')).click()),
     })
+    // 'You' playback: ten presses create at most one Audio element.
+    await page.evaluate(() => { window.__mic.trackAudio = true })
+    for (let i = 0; i < ATTEMPTS; i++) {
+      await page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('You')).click())
+      await wait(120)
+    }
+    const audioNew = await page.evaluate(() => { window.__mic.trackAudio = false; return window.__mic.audioNew })
+    check(`Speaking exercise: ${ATTEMPTS} 'You' playbacks create at most one Audio element`, audioNew <= 1, `created=${audioNew}`)
+
+    // Word check is off in this run: say so, unless the browser has no recogniser at all.
+    const hasRecogniser = await page.evaluate(() => 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
+    const body = await page.evaluate(() => document.body.innerText)
+    check('Speaking exercise: off-state text matches the browser',
+      hasRecogniser ? body.includes('Word checking is off') && !body.includes("Words can't be checked in this browser") : body.includes("Words can't be checked in this browser"),
+      `recogniser=${hasRecogniser}`)
+
+    // Two forced failures (permission denied) in a row: the denied message, then the Reset button; Reset recovers.
+    await page.evaluate(() => { window.dispatchEvent(new Event('pagehide')); window.__mic.failWith = 'NotAllowedError' })
+    await wait(200)
+    const clickText2 = (t) => page.evaluate((t) => [...document.querySelectorAll('button')].find((x) => x.textContent.includes(t)).click(), t)
+    await clickText2('Try again')
+    await page.waitForSelector('button.record[aria-label="Start recording"]', { timeout: 8000 })
+    check('Speaking exercise: a failed attempt returns to Record (not stuck)', true)
+    const denied = await page.evaluate(() => document.body.innerText)
+    check('Speaking exercise: the denied-microphone message points to Settings', denied.includes('Settings'), denied.slice(0, 120))
+    check('Speaking exercise: no Reset button after one failure', !(await exists(page, 'button.reset-mic')))
+    await page.$eval('button.record[aria-label="Start recording"]', (b) => b.click())
+    await page.waitForSelector('button.reset-mic', { timeout: 8000 })
+    check('Speaking exercise: the Reset microphone button appears after two failures', true)
+    await page.evaluate(() => { window.__mic.failWith = null })
+    await page.$eval('button.reset-mic', (b) => b.click())
+    await page.waitForSelector('button.record.recording', { timeout: 8000 })
+    await wait(900)
+    await page.$eval('button.record.recording', (b) => b.click())
+    await page.waitForSelector('.compare', { timeout: 15000 })
+    check('Speaking exercise: Reset microphone recovers and a recording completes', !(await exists(page, 'button.reset-mic')))
+
     // Hidden page: the microphone is released at once.
     await page.evaluate(() => {
       Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' })
