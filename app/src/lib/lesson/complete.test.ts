@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { goalStatus } from '../goal'
 import { emptyDay, exerciseProgress } from '../progress'
-import { mergeLessonProgress, priorRunsToday } from './complete'
+import { mergeLessonProgress, priorRunsToday, settledWithin } from './complete'
 
 const now = new Date('2026-10-06T12:00:00Z')
 
@@ -44,5 +44,25 @@ describe('priorRunsToday', () => {
   })
   it('falls back to completedAt for records from before runsToday', () => {
     expect(priorRunsToday({ lessonId: 'x', completedAt: now, runs: 3, bestAccuracy: 1, lastAccuracy: 1, xpTotal: 0, missed: {} }, now)).toBe(1)
+  })
+})
+
+describe('settledWithin (summary waits for the answer writes)', () => {
+  it('waits for a slow write chain, so the count is there when the summary reads it', async () => {
+    let written = 0
+    const chain = new Promise<void>((r) => setTimeout(() => { written++; r() }, 30))
+    expect(await settledWithin(chain, 1000)).toBe(true)
+    expect(written).toBe(1)
+  })
+  it('counts a failed write as settled', async () => {
+    expect(await settledWithin(Promise.reject(new Error('quota')), 1000)).toBe(true)
+  })
+  it('gives up after the timeout so a stuck write cannot hang the summary', async () => {
+    vi.useFakeTimers()
+    try {
+      const p = settledWithin(new Promise(() => {}), 5000)
+      await vi.advanceTimersByTimeAsync(5000)
+      expect(await p).toBe(false)
+    } finally { vi.useRealTimers() }
   })
 })

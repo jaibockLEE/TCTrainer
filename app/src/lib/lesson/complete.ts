@@ -53,6 +53,21 @@ export async function finishLesson(result: LessonResult, now = new Date()): Prom
   return checkDayComplete(now)
 }
 
+/**
+ * Waits for the chained answer writes (GuidedLesson's `pending`) before the end-of-run summary reads the day,
+ * but never longer than `ms`, so a stuck write cannot hold the summary. Resolves true when the writes settled
+ * (failed or not), false on timeout; a write still in flight carries on and lands anyway.
+ */
+export async function settledWithin(writes: Promise<unknown>, ms: number): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<false>((resolve) => { timer = setTimeout(() => resolve(false), ms) })
+  try {
+    return await Promise.race([writes.then(() => true, () => true), timeout])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 /** Leaving a lesson early: nothing is marked complete, but the answers given may have completed the day. */
 export function exitLesson(now = new Date()): Promise<Completion | null> {
   return checkDayComplete(now)

@@ -209,15 +209,18 @@ export async function guidedRun() {
   await leaveSummary(page); await page.waitForSelector('.lesson-head')
   dump = await dbDump(page)
   const runsBefore = dump.lessons.find((l) => l.lessonId === T.id)
-  const answersBefore = dump.days.at(-1).answers.lesson
+  // Every counted answer, whichever exercise it is filed under: a vocab-choice answer that rates its SRS card is
+  // counted by rate() under pinyin/meaning/..., not under `lesson` (see GuidedLesson.onAnswer), so `lesson` alone can stay put.
+  const answersTotal = (d) => Object.values(d.days.at(-1).answers).reduce((a, n) => a + n, 0)
+  const answersBefore = answersTotal(dump)
 
   // ---- R4: early exit -----------------------------------------------------------------
   console.log('\n== R4: early exit ==')
   await page.setViewport({ width: 390, height: 844, isMobile: true })
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }])
-  await page.click('.guided-card .primary')
+await page.click('.guided-card .primary')
   await page.waitForSelector('.guided'); await wait(500)
-  await playRun(page, { prefix: 'dark', overflow: false, stopAfter: 3, dialogueDone: false, decide: () => 'correct' })
+  const logExit = await playRun(page, { prefix: 'dark', overflow: false, stopAfter: 3, dialogueDone: false, decide: () => 'correct' })
   await page.click('.gl-exit'); await wait(400)
   check('exit dialog opens (native dialog, modal)', await page.$eval('dialog.gl-dialog', (d) => d.open))
   check('exit dialog: Keep going has focus', await page.evaluate(() => document.activeElement?.textContent === 'Keep going'))
@@ -230,11 +233,11 @@ export async function guidedRun() {
   const partial = await text(page, '.gl-summary')
   check('early exit shows partial summary', /ended early/.test(partial) && /not marked complete/.test(partial), partial.slice(0, 160))
   await shot(page, 'dark-summary-partial')
-  await wait(500)
-  dump = await dbDump(page)
+  // The answers' writes are chained behind each other; poll (bounded) rather than read once.
+  for (let i = 0; i < 25; i++) { dump = await dbDump(page); if (answersTotal(dump) - answersBefore >= logExit.answered) break; await wait(200) }
   const runsAfter = dump.lessons.find((l) => l.lessonId === T.id)
   check('early exit does NOT mark complete (runs/completedAt unchanged)', runsAfter.runs === runsBefore.runs && +new Date(runsAfter.completedAt) === +new Date(runsBefore.completedAt), `runs ${runsBefore.runs}->${runsAfter.runs}`)
-  check('early exit keeps the answers recorded', dump.days.at(-1).answers.lesson > answersBefore, `${answersBefore} -> ${dump.days.at(-1).answers.lesson}`)
+  check('early exit keeps the answers recorded (all answered steps counted)', logExit.answered > 0 && answersTotal(dump) - answersBefore >= logExit.answered, `${answersBefore} -> ${answersTotal(dump)} for ${logExit.answered} answered; ${JSON.stringify(dump.days.at(-1).answers)}`)
   check('early exit says the progress is saved', /resume any time/.test(partial), partial.slice(0, 220))
   await leaveSummary(page); await page.waitForSelector('.lesson-head'); await wait(300)
   check('lesson page now offers Resume with the step, and Start over', /^Resume · step [0-9]+ of [0-9]+$/.test(await text(page, '.guided-card .primary')) && (await text(page, '.guided-card .secondary')) === 'Start over', await text(page, '.guided-card'))

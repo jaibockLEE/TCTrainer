@@ -18,3 +18,6 @@ sources/books/
 
 # Per-machine Claude Code overrides
 .claude/settings.local.json
+
+# Agent worktrees
+.claude/worktrees/

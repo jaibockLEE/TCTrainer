@@ -7,7 +7,7 @@ import { dailyProgress, type Completion, type DailyProgress } from '../../lib/go
 import {
   buildPlan, discardRun, exitLesson, finishLesson, freshSeed, getClipPlayer, getLessonProgress, gradeStep, hasProgressed, initRun,
   isExerciseStep, isTeachStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32,
-  priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, snapshotOf, summarize, xpFor,
+  priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, settledWithin, snapshotOf, summarize, xpFor,
   type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type ResumeInfo, type RunState, type StepResponse,
 } from '../../lib/lesson'
 import { clearResumeIntent, getResumeIntent } from '../../lib/lesson/resume'
@@ -296,7 +296,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     if (!ended || finalized.current) return
     finalized.current = true
     ;(async () => {
-      await pending.current
+      await settledWithin(pending.current, 5000)
       const s = latest.current
       const sum = summarize(s)
       let completion: Completion | null = null
