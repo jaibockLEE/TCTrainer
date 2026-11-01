@@ -68,7 +68,7 @@ describe('router', () => {
     expect(accountsEnabled(makeEnv({ FEATURE_ACCOUNTS: 'true', TEST_DB: db }))).toBe(false)
     const env = makeEnv({ FEATURE_ACCOUNTS: '1', TEST_DB: db })
     expect(await (await call(get('/api/config'), env)).json()).toEqual({ accounts: true, leaderboard: false })
-    const res = await call(post('/api/auth/start'), env)
+    const res = await call(post('/api/sync/push'), env)
     expect(res.status).toBe(501)
     expect(await res.json()).toEqual({ error: 'not_implemented', message: 'not implemented' })
     expect((await call(get('/api/board'), env)).status).toBe(404)
@@ -124,7 +124,7 @@ describe('migrations', () => {
 
   it('can be run twice safely', () => {
     const sqlite = new DatabaseSync(':memory:')
-    expect(applyMigrations(sqlite)).toEqual(['0001_accounts.sql'])
+    expect(applyMigrations(sqlite)).toEqual(['0001_accounts.sql', '0002_auth.sql'])
     expect(applyMigrations(sqlite)).toEqual([])
     expect(tables(sqlite)).toHaveLength(9)
   })

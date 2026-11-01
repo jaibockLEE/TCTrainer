@@ -50,9 +50,9 @@ export interface PullResponse {
   epoch: number
 }
 
-export interface AuthStartRequest { email: string }
+export interface AuthStartRequest { email: string; confirm13?: boolean }
 export interface AuthStartResponse { ok: true }
-export interface AuthVerifyRequest { email: string; code: string }
+export interface AuthVerifyRequest { email: string; code: string; deviceId: string; label?: string }
 export interface AuthVerifyResponse { ok: true; user: { id: string; email: string } }
 
 export interface ConfigResponse {
@@ -78,3 +78,4 @@ export type ErrorCode =
   | 'conflict'
   | 'upgrade_required'
   | 'unavailable'
+  | 'age_required'

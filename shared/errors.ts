@@ -14,4 +14,5 @@ export const ERROR_STATUS: Record<ErrorCode, number> = {
   conflict: 409,
   upgrade_required: 426,
   unavailable: 503,
+  age_required: 400,
 }

@@ -29,6 +29,10 @@ export interface Env {
   ALLOWLIST_EMAILS?: string
   /** Secret: bearer token for owner/admin routes. */
   ADMIN_TOKEN?: string
+  /** Global ceiling on sign-in emails per UTC day (default 80): a circuit breaker against abuse and quota burn. */
+  DAILY_SEND_LIMIT?: string
+  /** Tests only: a controllable clock (ms). */
+  TEST_NOW?: () => number
   /** Tests only: an injected database used in place of DB. */
   TEST_DB?: Db
 }

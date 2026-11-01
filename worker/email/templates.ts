@@ -20,3 +20,13 @@ export function loginCodeEmail(to: string, code: string): EmailMessage {
     `The code expires in ${CODE_TTL_MIN} minutes. If it wasn't you, you can ignore this email.</p>`
   return { to, subject: `Your ${EMAIL_FROM_NAME} code: ${code}`, text, html }
 }
+
+/** The account-deletion confirmation code email. */
+export function deleteCodeEmail(to: string, code: string): EmailMessage {
+  const text =
+    `Your ${EMAIL_FROM_NAME} account deletion code is ${code}\n\n` +
+    `Someone signed in to ${EMAIL_FROM_NAME} with this email address asked to delete the account and all its synced data. ` +
+    `The code expires in ${CODE_TTL_MIN} minutes. If it wasn't you, ignore this email and your account stays as it is.\n\n` +
+    `${EMAIL_FROM_NAME}\n`
+  return { to, subject: `Your ${EMAIL_FROM_NAME} deletion code: ${code}`, text }
+}
