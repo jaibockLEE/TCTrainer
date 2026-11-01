@@ -24,7 +24,7 @@
     "hanzi-writer-data": "^2.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "ts-fsrs": "^5.4.2"
+    "ts-fsrs": "^6.0.0"
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
