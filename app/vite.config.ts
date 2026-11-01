@@ -1,9 +1,14 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  resolve: {
+    // Contracts shared with the Worker (../shared), imported as '@shared'.
+    alias: { '@shared': fileURLToPath(new URL('../shared/index.ts', import.meta.url)) },
+  },
   test: {
     // Several suites sweep every study word or build dozens of lesson plans (5-7 s on a busy machine),
     // which tripped the 5 s default whenever agents or builds ran alongside.

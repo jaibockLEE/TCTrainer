@@ -20,5 +20,14 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PushStore"] }],
   // Every 5 minutes: send reminders whose time has come.
   "triggers": { "crons": ["*/5 * * * *"] },
-  "vars": { "SITE_URL": "https://tctrainer.jaibock.workers.dev" }
+  // Accounts and the leaderboard are off until go-live: see "Accounts go-live checklist" in
+  // app/README.md and wrangler.accounts.example.jsonc (the D1 binding is added only after the
+  // database exists, so it is deliberately not here).
+  "vars": {
+    "SITE_URL": "https://tctrainer.jaibock.workers.dev",
+    "FEATURE_ACCOUNTS": "0",
+    "FEATURE_LEADERBOARD": "0",
+    "EMAIL_PROVIDER": "dev",
+    "ENVIRONMENT": "production"
+  }
 }

@@ -1,0 +1,22 @@
+import { CODE_TTL_MIN } from '../../shared'
+import type { EmailMessage } from './types'
+
+/** The name shown as the sender and in the email text. Change it here. */
+export const EMAIL_FROM_NAME = 'TC Trainer'
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/** The sign-in code email: plain text first, no links, images or tracking. */
+export function loginCodeEmail(to: string, code: string): EmailMessage {
+  const text =
+    `Your ${EMAIL_FROM_NAME} sign-in code is ${code}\n\n` +
+    `You are getting this because someone asked to sign in to ${EMAIL_FROM_NAME} with this email address. ` +
+    `The code expires in ${CODE_TTL_MIN} minutes. If it wasn't you, you can ignore this email.\n\n` +
+    `${EMAIL_FROM_NAME}\n`
+  const html =
+    `<p>Your ${esc(EMAIL_FROM_NAME)} sign-in code is</p>` +
+    `<p style="font-size:24px;letter-spacing:4px"><strong>${esc(code)}</strong></p>` +
+    `<p>You are getting this because someone asked to sign in to ${esc(EMAIL_FROM_NAME)} with this email address. ` +
+    `The code expires in ${CODE_TTL_MIN} minutes. If it wasn't you, you can ignore this email.</p>`
+  return { to, subject: `Your ${EMAIL_FROM_NAME} code: ${code}`, text, html }
+}

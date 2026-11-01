@@ -11,6 +11,6 @@
     "noUnusedLocals": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["*.ts"],
-  "exclude": ["*.test.ts"]
+  "include": ["*.ts", "routes/*.ts", "email/*.ts", "../shared/*.ts"],
+  "exclude": ["*.test.ts", "test/**"]
 }

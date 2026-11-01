@@ -6,7 +6,7 @@
     "build": "npm ci --prefix app && npm run build --prefix app",
     "deploy": "wrangler deploy",
     "test": "vitest run --dir worker",
-    "typecheck": "tsc -p worker",
+    "typecheck": "tsc -p shared && tsc -p worker",
     "check": "npm run typecheck && npm test && npm run check --prefix app",
     "prepare": "node scripts/setup-hooks.mjs"
   },

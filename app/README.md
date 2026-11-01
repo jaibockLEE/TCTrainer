@@ -388,3 +388,25 @@ scripts/lesson-overrides/   hand-written English and fixes per lesson
 public/lessons/             lesson JSON and one audio track per lesson (Book 4 so far)
 public/hanzi/               stroke data (Make Me a Hanzi, Arphic Public License)
 ```
+
+## Accounts go-live checklist
+
+Optional accounts, sync and the leaderboard are built but dark: both flags are `"0"` in
+`wrangler.jsonc` and there is no D1 binding, so nothing is visible and every account route answers 404.
+The owner does these steps (none can be done by the code alone):
+
+1. **Create the database**: `npx wrangler d1 create tctrainer`. It prints a `database_id`.
+2. **Paste the id**: copy the `d1_databases` block from `wrangler.accounts.example.jsonc` into
+   `wrangler.jsonc` with that id. Add the binding only after the database exists, otherwise the deploy can fail.
+3. **Apply the migrations**: `npx wrangler d1 migrations apply tctrainer --remote`
+   (the files are in `worker/migrations/`).
+4. **Set the secrets**: `npx wrangler secret put AUTH_SECRET` (a long random string),
+   `npx wrangler secret put EMAIL_API_KEY` (the email provider's key), and optionally `ADMIN_TOKEN`.
+5. **Sending domain**: pick the provider (Resend free plan is the default) and verify a sending domain, ideally a
+   `mail.` subdomain you control. Add the SPF, DKIM and DMARC (`p=none` first) DNS records exactly as the provider
+   shows. Set the vars `EMAIL_PROVIDER` (`resend`) and `EMAIL_FROM` (`TC Trainer <login@mail.example.org>`).
+   The `dev` provider refuses to run while `ENVIRONMENT` is `production`.
+6. **Test with an allow-list**: set `ALLOWLIST_EMAILS` to your own address, then flip `FEATURE_ACCOUNTS` to `"1"`
+   and check that a real code email arrives. `GET /api/config` shows what is on.
+7. **Flip the flags**: remove the allow-list for everyone; set `FEATURE_LEADERBOARD` to `"1"` for the pilot class.
+   A flag only takes effect when the `DB` binding exists.

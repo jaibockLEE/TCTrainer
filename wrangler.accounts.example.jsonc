@@ -1,0 +1,20 @@
+// Not read by wrangler: a snippet to copy into wrangler.jsonc at go-live (see "Accounts go-live
+// checklist" in app/README.md). Do NOT add the binding before the database exists: a binding without
+// a database can fail the Cloudflare deploy and block every release.
+{
+  // 1. `npx wrangler d1 create tctrainer`, then paste the printed id below.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tctrainer",
+      "database_id": "PASTE-THE-ID-HERE",
+      // 2. `npx wrangler d1 migrations apply tctrainer --remote` applies the files in this folder.
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  // 3. Vars to set (the first two are already in wrangler.jsonc as "0"):
+  //    "FEATURE_ACCOUNTS": "1", "FEATURE_LEADERBOARD": "1",
+  //    "EMAIL_PROVIDER": "resend", "EMAIL_FROM": "TC Trainer <login@mail.example.org>",
+  //    "ENVIRONMENT": "production", "ALLOWLIST_EMAILS": "you@example.org"   (owner-only trial)
+  // 4. Secrets (never in this file): `wrangler secret put AUTH_SECRET`, `EMAIL_API_KEY`, `ADMIN_TOKEN`.
+}
