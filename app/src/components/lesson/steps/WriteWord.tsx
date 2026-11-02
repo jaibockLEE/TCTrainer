@@ -1,7 +1,9 @@
-// write-char: write one character five times over its guide outline (the outline is never hidden).
-// Rep 1 opens with the stroke-order demo; reps 2-3 give a hint after 2 misses; reps 4-5 give less help.
-// A rep is finished when Hanzi Writer's quiz completes; it reports { mistakes, assisted } upward (the runner counts reps).
-// "Show me" and "Show next stroke" are free but mark the rep assisted. No hearts, never right/wrong; may be skipped.
+// write-word: write a whole word five times over guide outlines (the outline is never hidden). Each rep writes the
+// word's characters in order, one square each; then the next rep starts with the first character again.
+// Rep 1 opens each character with the stroke-order demo; reps 2-3 give a hint after 2 misses; reps 4-5 give less help.
+// A character write is finished when Hanzi Writer's quiz completes; it reports { mistakes, assisted } upward (the runner
+// counts reps and decides what comes next). "Show me" and "Show next stroke" are free but mark the rep assisted ONLY
+// when the learner asked for them: the automatic opening demo is not help. No hearts, never right/wrong; may be skipped.
 import type HanziWriter from 'hanzi-writer'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { playWord, stopAudio } from '../../../lib/audio'
@@ -14,20 +16,22 @@ import { createWriter, css, loadStrokes, mixHex, writerSize } from '../../exerci
 import { PlayButton, Prompt, usePromptFocus } from './common'
 import './write.css'
 
-/** Pause after a finished rep so the learner sees the whole character before the next one starts. */
+/** Pause after a finished character so the learner sees it whole before the next square starts. */
 const REP_PAUSE_MS = 650
 /** Boxes this small (or touch screens) are graded a little more leniently. */
 const SMALL_BOX = 320
 
-export interface WriteCharProps {
+export interface WriteWordProps {
   step: WriteStep
   /** The rep being written, 1-based (the saved rep after a resume). */
   rep: number
+  /** The character of the word being written in this rep, 0-based (the saved one after a resume). */
+  ci: number
   /** All reps are done: the square stays as written and the controls are off. */
   finished: boolean
   /** Host permission to auto-play audio on mount (default true). */
   autoPlay?: boolean
-  /** Offer "Skip the rest of the writing" (a character was skipped and more follow). */
+  /** Offer "Skip the rest of the writing" (a word was skipped and more follow). */
   canSkipRest: boolean
   onRep: (mistakes: number, assisted: boolean) => void
   onSkip: (rest: boolean) => void
@@ -37,13 +41,17 @@ const hintAfter = (rep: number) => (rep <= 3 ? 2 : 3)
 
 interface Controls { showMe: () => void; nextStroke: () => void }
 
-export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, onRep, onSkip }: WriteCharProps) {
+export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRest, onRep, onSkip }: WriteWordProps) {
   const { autoplay } = useSettings()
   const word = WORDS_BY_ID.get(step.wordId)
   const focusRef = usePromptFocus()
   const box = useRef<HTMLDivElement>(null)
   const ctl = useRef<Controls | null>(null)
-  const [strokes, setStrokes] = useState<number | null | 'missing'>(null)
+  const n = step.chars.length
+  const at = Math.min(Math.max(0, ci), Math.max(0, n - 1))
+  const cur = step.chars[at] ?? ''
+  const [loaded, setLoaded] = useState<{ char: string; strokes: number | 'missing' } | null>(null)
+  const strokes = loaded && loaded.char === cur ? loaded.strokes : null
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [assisted, setAssisted] = useState(false)
@@ -52,9 +60,9 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
 
   useEffect(() => {
     let live = true
-    loadStrokes(step.char).then((d) => { if (live) setStrokes(d.strokes.length) }, () => { if (live) setStrokes('missing') })
+    loadStrokes(cur).then((d) => { if (live) setLoaded({ char: cur, strokes: d.strokes.length }) }, () => { if (live) setLoaded({ char: cur, strokes: 'missing' }) })
     return () => { live = false }
-  }, [step.char])
+  }, [cur])
 
   // Audio prompt for the word on mount (the same rule as the other steps), stopped when the step goes.
   useEffect(() => {
@@ -63,11 +71,11 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // One Hanzi Writer per rep. Cleanup cancels the quiz and animation and empties the square: nothing leaks.
+  // One Hanzi Writer per character write. Cleanup cancels the quiz and animation and empties the square: nothing leaks.
   useEffect(() => {
     const el = box.current
     if (!el || typeof strokes !== 'number') return
-    const n = strokes
+    const count = strokes
     const r = latest.current.rep
     let live = true
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -79,19 +87,19 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
     const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
     const leniency = coarse || size <= SMALL_BOX ? 1.2 : 1
     el.replaceChildren()
-    const w: HanziWriter = createWriter(el, step.char, { size, outline: true, outlineColor: mixHex(css('--border'), css('--muted'), 0.5) })
+    const w: HanziWriter = createWriter(el, cur, { size, outline: true, outlineColor: mixHex(css('--border'), css('--muted'), 0.5) })
 
     const complete = (mistakes: number) => {
       if (!live || p.closed) return
       p.closed = true
       setBusy(true)
-      setStatus(`All ${n} strokes done.`)
+      setStatus(`All ${count} strokes done.`)
       timer = setTimeout(() => { if (live) latest.current.onRep(mistakes, p.assisted) }, REP_PAUSE_MS)
     }
     const startQuiz = (from: number) => {
       p.done = from
       p.seg = 0
-      if (from >= n) { complete(p.base); return }
+      if (from >= count) { complete(p.base); return }
       w.quiz({
         leniency,
         showHintAfterMisses: hintAfter(r),
@@ -100,8 +108,8 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
         onMistake: (d) => { p.seg = d.totalMistakes },
         onCorrectStroke: (d) => {
           p.seg = d.totalMistakes
-          p.done = n - d.strokesRemaining
-          if (live) setStatus(`Stroke ${p.done} of ${n} correct`)
+          p.done = count - d.strokesRemaining
+          if (live) setStatus(`Stroke ${p.done} of ${count} correct`)
         },
         onComplete: ({ totalMistakes }) => complete(p.base + totalMistakes),
       })
@@ -131,7 +139,7 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
           onComplete: () => {
             if (!live) return
             setBusy(false)
-            setStatus(`Stroke ${k + 1} of ${n} shown`)
+            setStatus(`Stroke ${k + 1} of ${count} shown`)
             startQuiz(k + 1)
           },
         })
@@ -139,9 +147,9 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
     }
 
     if (r === 1) {
-      // The stroke-order demo opens the first rep; the learner then traces. It counts as assisted.
-      p.assisted = true
-      setAssisted(true); setBusy(true); setStatus('Watch the stroke order first.')
+      // The stroke-order demo opens the first rep of each character; the learner then traces. It plays on its own,
+      // so it is NOT help the learner asked for: the rep stays unassisted (p.assisted is only set by showMe/nextStroke).
+      setBusy(true); setStatus('Watch the stroke order first.')
       w.animateCharacter({ onComplete: afterDemo })
     } else startQuiz(0)
 
@@ -158,23 +166,25 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
     }
     // A new rep, character or stroke data rebuilds the writer; callbacks are read through refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step.char, step.id, strokes, rep])
+  }, [cur, step.id, strokes, rep])
 
   const showMe = useCallback(() => ctl.current?.showMe(), [])
   const nextStroke = useCallback(() => ctl.current?.nextStroke(), [])
 
   const total = step.reps
   const shown = finished ? total : rep
-  const label = typeof strokes === 'number' ? `Writing area for ${step.char}, ${strokes} strokes` : `Writing area for ${step.char}`
+  const whole = step.chars.join('')
+  const where = n > 1 ? `, character ${at + 1} of ${n}` : ''
+  const label = typeof strokes === 'number' ? `Writing area for ${cur}${where}, ${strokes} strokes` : `Writing area for ${cur}`
 
   if (strokes === 'missing') {
     return (
       <div className="st wr">
-        <Prompt focusRef={focusRef}>Write <span lang="zh-TW" className="wr-char">{step.char}</span></Prompt>
+        <Prompt focusRef={focusRef}>Write <span lang="zh-TW" className="wr-char">{whole}</span></Prompt>
         <p className="note" role="status">
           {navigator.onLine
-            ? <>No stroke-order data for <span lang="zh-TW">{step.char}</span>, so it can't be practised here.</>
-            : <>Stroke data for <span lang="zh-TW">{step.char}</span> isn't saved on this device. Save this book for offline use in Settings.</>}
+            ? <>No stroke-order data for <span lang="zh-TW">{cur}</span>, so it can't be practised here.</>
+            : <>Stroke data for <span lang="zh-TW">{cur}</span> isn't saved on this device. Save this book for offline use in Settings.</>}
         </p>
         <button type="button" className="primary gl-continue wr-continue" onClick={() => onSkip(false)}>Continue</button>
       </div>
@@ -185,7 +195,7 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
   return (
     <div className="st wr">
       <Prompt focusRef={focusRef}>
-        Write <span lang="zh-TW" className="wr-char">{step.char}</span>
+        Write <span lang="zh-TW" className="wr-char">{whole}</span>
         {' · '}{finished ? 'done' : `rep ${shown} of ${total}`}
       </Prompt>
       <div className="wr-dots" aria-hidden="true">
@@ -193,6 +203,15 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
           <span key={i} className={`wr-dot${i < (finished ? total : shown - 1) ? ' done' : ''}${!finished && i === shown - 1 ? ' now' : ''}`} />
         ))}
       </div>
+
+      {n > 1 && (
+        <div className="wr-word" role="img" aria-label={finished ? `Written: ${whole}` : `Character ${at + 1} of ${n}`} data-ci={finished ? n : at}>
+          {step.chars.map((c, i) => {
+            const state = finished || i < at ? 'done' : i === at ? 'now' : 'todo'
+            return <span key={i} lang="zh-TW" className={`wr-slot ${state}`} data-state={state}>{c}</span>
+          })}
+        </div>
+      )}
 
       {word && (
         <div className="wr-cue">
@@ -210,6 +229,8 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
         role="img"
         aria-label={label}
         data-rep={shown}
+        data-ci={at}
+        data-char={cur}
         data-assisted={assisted ? 'true' : 'false'}
       />
       <p className="note small wr-status" role="status" aria-live="polite">{status}</p>
@@ -228,16 +249,29 @@ export function WriteChar({ step, rep, finished, autoPlay = true, canSkipRest, o
   )
 }
 
-/** Shown after the fifth rep: calm, no right/wrong. */
-export function WriteSheet({ result, onContinue }: { result: WriteCharResult; onContinue: () => void }) {
+const unassistedOf = (r: WriteCharResult) => r.reps.filter((x) => !x.assisted).length
+
+/** Shown after the last rep: calm, no right/wrong. `results` are the word's characters, in order. */
+export function WriteSheet({ results, onContinue }: { results: WriteCharResult[]; onContinue: () => void }) {
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => { button.current?.focus({ preventScroll: true }) }, [])
-  const unassisted = result.reps.filter((r) => !r.assisted).length
+  const all = results.every((r) => r.qualified)
+  const one = results.length === 1 ? results[0] : null
   return (
-    <div className="gl-sheet gl-sheet-write" role="group" aria-label="Character done" data-qualified={result.qualified ? 'true' : 'false'}>
-      <p className="gl-sheet-title"><span lang="zh-TW">{result.char}</span> done</p>
-      <p className="gl-sheet-note">Character done: {unassisted} of {result.reps.length} reps unassisted</p>
-      <p className="gl-sheet-answer"><strong>{result.qualified ? 'Qualified' : 'Keep practising'}</strong></p>
+    <div className="gl-sheet gl-sheet-write" role="group" aria-label={one ? 'Character done' : 'Word done'} data-qualified={all ? 'true' : 'false'}>
+      <p className="gl-sheet-title"><span lang="zh-TW">{results.map((r) => r.char).join('')}</span> done</p>
+      {one
+        ? <p className="gl-sheet-note">Character done: {unassistedOf(one)} of {one.reps.length} reps unassisted</p>
+        : (
+          <ul className="gl-sheet-note wr-results">
+            {results.map((r) => (
+              <li key={r.char} data-qualified={r.qualified ? 'true' : 'false'}>
+                <span lang="zh-TW">{r.char}</span>: {unassistedOf(r)} of {r.reps.length} reps unassisted · {r.qualified ? 'Qualified' : 'Keep practising'}
+              </li>
+            ))}
+          </ul>
+        )}
+      {one && <p className="gl-sheet-answer"><strong>{one.qualified ? 'Qualified' : 'Keep practising'}</strong></p>}
       <button ref={button} type="button" className="primary gl-continue" onClick={onContinue}>Continue</button>
     </div>
   )

@@ -284,7 +284,7 @@ export async function playRun(page, opts) {
       seenTypes.add(step.type); log.types.push(step.type)
       await shot(page, `${opts.prefix}-step-${step.type}`)
     }
-    if (step.type === 'write-char') {
+    if (step.type === 'write-word') {
       // Generic runs do not write (that needs stroke data and many pointer events): "I can't write right now" never traps.
       // opts.onWrite(page, step, log) takes over the step when a suite really writes.
       log.write ??= { seen: 0, skipped: 0 }

@@ -2,10 +2,12 @@
 // Teach cards run ungraded; wrong exercise steps are requeued at the end, reshuffled, up to MAX_RETRIES times.
 // All randomness derives from RunState.seed + RunState.shuffles, so a run replays identically from its actions.
 // Exports: RunPhase, RunVerdict, StepResult, RunState, RunAction, RunSummary, InitOptions,
-// WriteProgress, WriteCharResult, isTeachStep, isExerciseStep, isWriteStep, initRun, runReducer, reshuffleForRetry, summarize.
-// Writing (write-char) steps are graded by completed reps, not right/wrong: WRITE_REP stores progress in
-// RunState.partial and resolves the step at step.reps reps; they cost no hearts, are never requeued, can be skipped,
-// and stay out of graded/accuracy/flawless (see RunSummary.writing).
+// WriteProgress, WriteCharResult, writePosition, isTeachStep, isExerciseStep, isWriteStep, initRun, runReducer, reshuffleForRetry, summarize.
+// Writing (write-word) steps are graded by completed reps, not right/wrong. A word is written step.reps times, each
+// rep being its characters in order; WRITE_REP is ONE finished character write (the next one in that order), stored in
+// RunState.partial, and the step resolves when every character has its step.reps reps (one WriteCharResult per
+// character). They cost no hearts, are never requeued, can be skipped, and stay out of graded/accuracy/flawless
+// (see RunSummary.writing).
 import { hashSeed, mulberry32, shuffle, type Rng } from './rng.ts'
 import type { ExerciseStep, PlanStep, TeachStep, WriteRep, WriteStep } from './steps.ts'
 import {
@@ -13,6 +15,9 @@ import {
   type Bonus,
 } from './xp.ts'
 import { summarizeReps } from './writeScore.ts'
+import { writePosition } from './writePos.ts'
+
+export { writePosition }
 
 export type RunPhase = 'teach' | 'practice' | 'out-of-hearts' | 'done'
 
@@ -35,10 +40,15 @@ export interface StepResult {
   gaveUp: boolean
 }
 
-/** A character half written: `rep` reps are done (= reps.length), the next one is rep + 1. */
-export interface WriteProgress { stepId: string; rep: number; reps: WriteRep[] }
+/**
+ * A word half written. `reps[i]` are the finished reps of the step's character i. Characters are written in order
+ * within a rep, so the position follows from the counts: `rep` full passes are done and `ci` characters of the
+ * current pass (the next write is character `ci` of rep `rep` + 1). `rep`/`ci` are stored for readability;
+ * `reps` is the source of truth (resume.ts recomputes them).
+ */
+export interface WriteProgress { stepId: string; rep: number; ci: number; reps: WriteRep[][] }
 
-/** How one write-char step ended: finished (all reps), or skipped. */
+/** How one character of a write-word step ended: finished (all reps), or skipped. */
 export interface WriteCharResult {
   stepId: string
   wordId: string
@@ -79,11 +89,11 @@ export interface RunState {
   results: StepResult[]
   /** Number of speak-line steps skipped (mic unavailable). Writing skips are counted in `writes`, not here. */
   skipped: number
-  /** The write-char step in progress, or null. Survives save/resume. */
+  /** The write-word step in progress, or null. Survives save/resume. */
   partial: WriteProgress | null
-  /** Finished and skipped write-char steps, in order. */
+  /** Finished and skipped characters of write-word steps, in order (a word step adds one entry per character). */
   writes: WriteCharResult[]
-  /** "Skip the rest of the writing" was chosen: no further write-char steps are shown. */
+  /** "Skip the rest of the writing" was chosen: no further write-word steps are shown. */
   skipWriting: boolean
   /** Characters that already earned write XP today (from the mastery rows) or in this run: they earn none. */
   writeXpPaid: string[]
@@ -106,8 +116,8 @@ export type RunAction =
   | { type: 'ANSWER'; result: { correct: boolean; ms: number; verdict: RunVerdict; heartCost?: 0 | 1; hintsUsed?: boolean }; now?: number }
   | { type: 'RESTART_EXERCISES' }
   | { type: 'CONTINUE_WITHOUT_HEARTS' }
-  | { type: 'SKIP'; now?: number; /** write-char only: also drop every later write-char step. */ rest?: boolean }
-  /** One finished rep of the current write-char step. The step resolves (status 'feedback') at its last rep. */
+  | { type: 'SKIP'; now?: number; /** write-word only: also drop every later write-word step. */ rest?: boolean }
+  /** One finished character write of the current write-word step (characters go in word order, rep by rep). The step resolves (status 'feedback') with its last one. */
   | { type: 'WRITE_REP'; mistakes: number; assisted: boolean; now?: number }
 
 export interface InitOptions {
@@ -129,10 +139,10 @@ export function isTeachStep(s: PlanStep): s is TeachStep {
 }
 
 export function isWriteStep(s: PlanStep): s is WriteStep {
-  return s.type === 'write-char'
+  return s.type === 'write-word'
 }
 
-/** A graded exercise (not a teach card, not a write-char step). */
+/** A graded exercise (not a teach card, not a write-word step). */
 export function isExerciseStep(s: PlanStep): s is ExerciseStep {
   return !isTeachStep(s) && !isWriteStep(s)
 }
@@ -317,25 +327,30 @@ export function runReducer(state: RunState, action: RunAction): RunState {
 
     case 'WRITE_REP': {
       const step = state.current
-      if (!step || !isWriteStep(step) || state.status !== 'asking' || state.phase !== 'practice') return state
+      if (!step || !isWriteStep(step) || state.status !== 'asking' || state.phase !== 'practice' || !step.chars.length) return state
       const rep: WriteRep = { mistakes: Math.max(0, Math.round(Number.isFinite(action.mistakes) ? action.mistakes : 0)), assisted: !!action.assisted }
-      const before = state.partial && state.partial.stepId === step.id ? state.partial.reps : []
-      const reps = [...before, rep]
-      if (reps.length < step.reps) {
-        return { ...state, partial: { stepId: step.id, rep: reps.length, reps } }
+      const n = step.chars.length
+      const before = state.partial && state.partial.stepId === step.id && state.partial.reps.length === n ? state.partial.reps : step.chars.map((): WriteRep[] => [])
+      const { rep: passes, ci } = writePosition(before)
+      const reps = before.map((r, i) => (i === ci ? [...r, rep] : r))
+      if (passes * n + ci + 1 < step.reps * n) {
+        const at = writePosition(reps)
+        return { ...state, partial: { stepId: step.id, rep: at.rep, ci: at.ci, reps } }
       }
-      const done = summarizeReps(reps)
-      const xp = writeXpFor(done.qualified, state.writeXpPaid.includes(step.char))
-      const result: WriteCharResult = {
-        stepId: step.id, wordId: step.wordId, char: step.char, reps, skipped: false,
-        qualified: done.qualified, assisted: done.assisted, xp,
-      }
+      const paid = [...state.writeXpPaid]
+      const results: WriteCharResult[] = step.chars.map((char, i) => {
+        const done = summarizeReps(reps[i])
+        const xp = writeXpFor(done.qualified, paid.includes(char))
+        if (xp > 0) paid.push(char)
+        return { stepId: step.id, wordId: step.wordId, char, reps: reps[i], skipped: false, qualified: done.qualified, assisted: done.assisted, xp }
+      })
       const resolved = state.resolved + 1
+      const xp = results.reduce((t, r) => t + r.xp, 0)
       return {
         ...state,
         partial: null,
-        writes: [...state.writes, result],
-        writeXpPaid: xp > 0 ? [...state.writeXpPaid, step.char] : state.writeXpPaid,
+        writes: [...state.writes, ...results],
+        writeXpPaid: paid,
         resolved,
         progress: Math.max(state.progress, ratio(resolved, state.total)),
         xp: state.xp + xp,
@@ -347,16 +362,16 @@ export function runReducer(state: RunState, action: RunAction): RunState {
     case 'SKIP': {
       const step = state.current
       if (step && isWriteStep(step) && state.status === 'asking' && state.phase === 'practice') {
-        const skip = (st: WriteStep): WriteCharResult => ({
-          stepId: st.id, wordId: st.wordId, char: st.char, reps: [], skipped: true, qualified: false, assisted: false, xp: 0,
-        })
+        const skip = (st: WriteStep): WriteCharResult[] => st.chars.map((char) => ({
+          stepId: st.id, wordId: st.wordId, char, reps: [], skipped: true, qualified: false, assisted: false, xp: 0,
+        }))
         const rest = action.rest ? state.queue.slice(1).filter(isWriteStep) : []
         const dropped = new Set<PlanStep>(rest)
         const resolved = state.resolved + 1 + rest.length
         const next: RunState = {
           ...state,
           queue: state.queue.filter((q) => !dropped.has(q)),
-          writes: [...state.writes, skip(step), ...rest.map(skip)],
+          writes: [...state.writes, ...skip(step), ...rest.flatMap(skip)],
           skipWriting: state.skipWriting || !!action.rest,
           resolved,
           progress: Math.max(state.progress, ratio(resolved, state.total)),
@@ -429,7 +444,7 @@ export interface RunSummary {
   /** Step ids that had at least one wrong answer, including ones later fixed. */
   missed: string[]
   skipped: number
-  /** Handwriting: kept out of graded, accuracy, flawless and wrongAnswers. */
+  /** Handwriting, counted per character: kept out of graded, accuracy, flawless and wrongAnswers. */
   writing: { done: number; qualified: number; skipped: number; /** Raw XP earned by qualified characters (before the repeat discount; included in xp). */ xp: number; characters: WriteCharResult[] }
   restarts: number
   heartsLeft: number

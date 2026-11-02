@@ -10,7 +10,7 @@ export const WRITE_REPS = 5
 export const QUALIFY_UNASSISTED = 3
 /** ...and at most this many mistakes per rep on average. */
 export const QUALIFY_MEAN_MISTAKES = 2
-/** An assisted rep (stroke demo / "show me") counts as at least this many mistakes when rating the card. */
+/** An assisted rep (the learner pressed "Show me" / "Show next stroke"; the automatic opening demo does not count) counts as at least this many mistakes when rating the card. */
 export const DEMO_REP_MISTAKES = 6
 
 /** Mistakes of a rep, cleaned (integer >= 0). */
@@ -19,7 +19,7 @@ export const repMistakes = (r: WriteRep): number => Math.max(0, Math.round(Numbe
 export interface RepsSummary {
   count: number
   unassisted: number
-  /** Any rep used the demo. */
+  /** Any rep had help the learner asked for. */
   assisted: boolean
   /** Mean mistakes per rep as recorded (0 when no reps). */
   meanMistakes: number

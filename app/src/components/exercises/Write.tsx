@@ -20,6 +20,8 @@ interface CharResult { char: string; mistakes: number; helped: boolean; mode: Mo
  * has traced it reliably enough (more for dense characters), then it is written in a blank square.
  * Guided writing counts for due words too: the card is rated once per visit from the first pass
  * (lib/grading.ts gradeWriting per character, the worst one decides); extra passes only build the profile.
+ * A pass is the WHOLE word in order (character 1, character 2, ...); "Write it again" starts another whole-word pass.
+ * Only "Show me the strokes", pressed by the learner, counts as help (`helpedNow`); nothing plays automatically.
  */
 export function Write({ card, word, onGrade }: ExerciseProps) {
   const chars = [...writtenForm(word)].filter((c) => /[㐀-鿿]/.test(c))

@@ -7,6 +7,7 @@ import { getWritingProfiles } from '../writing'
 import type { PlanStep, WriteRep } from './steps'
 import { finishCharacter, loadWriteCandidates, rateCompletedWords, rateWritingForRun, writeXpPaidChars } from './writeResult'
 import { writeChars } from './writeSelect'
+import { gradeCharacter, summarizeReps } from './writeScore'
 import { WORDS } from '../vocab'
 
 Object.assign(globalThis, { window: new EventTarget() })
@@ -50,6 +51,41 @@ describe('finishCharacter', () => {
   })
 })
 
+describe('help the learner asked for (assisted) vs the automatic opening demo', () => {
+  const id = word.id
+  const clean = (m = 0): WriteRep[] => Array.from({ length: 5 }, () => ({ mistakes: m, assisted: false }))
+
+  it('a run with no requested help is 5 of 5 unassisted, and an unassisted run with <= 2 mistakes per rep rates Good', async () => {
+    for (const m of [0, 1, 2]) {
+      await Promise.all([db.mastery.clear(), db.cards.clear(), db.reviews.clear()])
+      const reps5 = clean(m)
+      expect(summarizeReps(reps5)).toMatchObject({ unassisted: 5, count: 5, assisted: false, qualified: true })
+      expect(gradeCharacter(reps5)).toBe(Rating.Good)
+      const r = await rateWritingForRun(id, [char], [{ char, reps: reps5 }], { now: NOW })
+      expect(r).toMatchObject({ rated: true, grade: Rating.Good, evidence: true })
+      const p = await finishCharacter(char, reps5, { now: NOW })
+      expect(p).toMatchObject({ qualified: true, assisted: false })
+      expect((await getWritingProfiles([char])).get(char)).toMatchObject({ guided: 5, reliable: m <= 2 ? 5 : 0 })
+    }
+  })
+
+  it('pressing Show me on one rep makes that rep (only) assisted; the character still qualifies and rates Good', async () => {
+    const reps5: WriteRep[] = clean(0).map((r, i) => (i === 2 ? { mistakes: 0, assisted: true } : r))
+    const sum = summarizeReps(reps5)
+    expect(sum).toMatchObject({ unassisted: 4, count: 5, assisted: true, qualified: true })
+    expect(gradeCharacter(reps5)).toBe(Rating.Good)   // mean (6 + 0 * 4) / 5 rounds to 1
+    await finishCharacter(char, reps5, { now: NOW })
+    const p = (await getWritingProfiles([char])).get(char)!
+    expect(p).toMatchObject({ guided: 5, reliable: 4 })   // only the assisted rep is not reliable
+  })
+
+  it('help on most reps is Keep practising and rates Hard', () => {
+    const reps5: WriteRep[] = clean(0).map((r, i) => (i < 3 ? { mistakes: 0, assisted: true } : r))
+    expect(summarizeReps(reps5).qualified).toBe(false)
+    expect(gradeCharacter(reps5)).toBe(Rating.Hard)   // (6 * 3) / 5 = 3.6 -> 4
+  })
+})
+
 describe('rateWritingForRun', () => {
   const id = word.id
   it('creates and rates a missing card once, Good for a clean write, and records word evidence', async () => {
@@ -82,7 +118,18 @@ describe('rateWritingForRun', () => {
 })
 
 describe('rateCompletedWords', () => {
-  const step = (c: string): PlanStep => ({ id: `write-char:${word.id}:${c}`, type: 'write-char', phase: 'write', attempt: 0, wordId: word.id, char: c, reps: 5 })
+  const step = (c: string): PlanStep => ({ id: `write-word:${word.id}`, type: 'write-word', phase: 'write', attempt: 0, wordId: word.id, chars: [c], reps: 5 })
+  it('rates a two-character word once, when both characters are finished, by its worst character', async () => {
+    const two = WORDS.find((w) => !w.repeatOf && writeChars(w).length === 2)!
+    const [a, b] = writeChars(two)
+    const plan: PlanStep[] = [{ id: `write-word:${two.id}`, type: 'write-word', phase: 'write', attempt: 0, wordId: two.id, chars: [a, b], reps: 5 }]
+    const clean = [{ wordId: two.id, char: a, reps: reps(0) }, { wordId: two.id, char: b, reps: reps(0) }]
+    expect(await rateCompletedWords(plan, [clean[0]], new Set(), { now: NOW })).toEqual([])   // only one character finished
+    expect(await rateCompletedWords(plan, clean, new Set(), { now: NOW })).toEqual([two.id])
+    const reviews = await db.reviews.where('cardId').equals(`${two.id}:writing`).toArray()
+    expect(reviews.map((r) => r.rating)).toEqual([Rating.Good])
+  })
+
   it('rates each finished word once and honours `already`', async () => {
     const plan = [step(char)]
     const writes = [{ wordId: word.id, char, reps: reps(0) }]
