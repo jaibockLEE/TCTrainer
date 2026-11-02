@@ -71,6 +71,8 @@ export function SignIn({ onDone }: { onDone: () => void }) {
   const [emailError, setEmailError] = useState(false)
   const [code, setCode] = useState('')
   const [agreed, setAgreed] = useState(false)
+  const [ageError, setAgeError] = useState(false)
+  const [done, setDone] = useState(false)
   const [pending, setPending] = useState(false)
   const [now, setNow] = useState(() => Date.now())
   const [info, setInfo] = useState('')
@@ -84,13 +86,15 @@ export function SignIn({ onDone }: { onDone: () => void }) {
     return () => clearInterval(t)
   }, [flow.step])
 
-  const send = async (confirm13: boolean) => {
+  // The 13+ tick is asked on the email form, so every code request carries it (it reveals nothing about the address).
+  const send = async () => {
     setPending(true)
-    const res = await requestCode(email.trim(), confirm13)
+    const res = await requestCode(email.trim(), true)
     setPending(false)
     if (!res.ok) { dispatch({ type: 'sendFailed', kind: res.kind }); return false }
     setNow(Date.now())
-    dispatch({ type: 'codeSent', email: email.trim(), at: Date.now(), confirm13 })
+    // flow.confirm13 stays false here: it means "verify must carry the tick", which only the fallback sets.
+    dispatch({ type: 'codeSent', email: email.trim(), at: Date.now() })
     setCode('')
     lastTried.current = ''
     return true
@@ -99,21 +103,29 @@ export function SignIn({ onDone }: { onDone: () => void }) {
   const submitEmail = async (e: React.FormEvent) => {
     e.preventDefault()
     if (pending) return
-    if (!isEmail(email)) { setEmailError(true); return }
-    setEmailError(false)
+    const badEmail = !isEmail(email)
+    setEmailError(badEmail)
+    setAgeError(!agreed)
+    if (badEmail || !agreed) return
     setInfo('')
-    await send(false)
+    await send()
   }
 
-  const verify = async (value: string) => {
+  const verify = async (value: string, confirm13 = flow.confirm13) => {
     setPending(true)
-    const res = await verifyCode(flow.email, value)
+    const res = await verifyCode(flow.email, value, confirm13)
     setPending(false)
-    if (res.ok) { onDone(); return }
-    dispatch({ type: 'verifyFailed', kind: res.kind })
-    setCode('')
-    lastTried.current = ''
-    codeRef.current?.focus()
+    if (res.ok) { setDone(true); onDone(); return }
+    dispatch({ type: 'verifyFailed', kind: res.kind, at: Date.now() })
+    // Only a wrong code is cleared. After age_required or a network/server problem the digits stay, so retrying is one tap.
+    if (res.kind === 'bad_code') { setCode(''); lastTried.current = ''; codeRef.current?.focus() }
+  }
+
+  // Fallback: the server wants the tick for a new account. Verify the SAME code again with it; never email another one.
+  const tickAge = (checked: boolean) => {
+    if (!checked || pending) return
+    dispatch({ type: 'ageTicked' })
+    if (codeComplete(code)) void verify(code, true)
   }
 
   // Auto-submit the moment six digits are in (typed, pasted or filled from the email by the keyboard).
@@ -128,27 +140,11 @@ export function SignIn({ onDone }: { onDone: () => void }) {
   const wait = secondsLeft(flow.resendAt, now)
   const resend = async () => {
     setInfo('')
-    if (await send(flow.confirm13)) setInfo('A new code is on its way.')
+    if (await send()) setInfo('A new code is on its way.')
   }
-  const different = () => { dispatch({ type: 'changeEmail' }); setCode(''); setAgreed(false); setInfo(''); setEmailError(false) }
+  const different = () => { dispatch({ type: 'changeEmail' }); setCode(''); setAgreed(false); setAgeError(false); setInfo(''); setEmailError(false) }
 
-  if (flow.step === 'age') {
-    return (
-      <form className="acct-form" onSubmit={async (e) => { e.preventDefault(); if (agreed && !pending) await send(true) }}>
-        <p>One more thing before we make your account.</p>
-        <label className="acct-check">
-          <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
-          <span>I confirm I am 13 or older</span>
-        </label>
-        <p className="note small">We don't ask for your birth date. We will email you a new code to finish.</p>
-        <Problem>{errorCopy(flow.error)}</Problem>
-        <div className="buttons">
-          <button type="submit" className="primary" disabled={!agreed || pending}>{pending ? 'Sending...' : 'Continue'}</button>
-          <button type="button" className="secondary" onClick={different}>Use a different email</button>
-        </div>
-      </form>
-    )
-  }
+  if (done) return <p className="note" role="status">Signed in.</p>
 
   if (flow.step === 'code') {
     return (
@@ -163,10 +159,19 @@ export function SignIn({ onDone }: { onDone: () => void }) {
           />
         </label>
         <p id="acct-code-help" className="note small">{COPY.noEmail} We sign you in as soon as all {CODE_LENGTH} digits are in.</p>
-        <Problem>{errorCopy(flow.error)}</Problem>
+        {flow.needAge && (
+          <>
+            <p className="note" role="status">{COPY.ageNeeded}</p>
+            <label className="acct-check">
+              <input type="checkbox" checked={flow.confirm13} disabled={pending} onChange={(e) => tickAge(e.target.checked)} />
+              <span>I am 13 or older</span>
+            </label>
+          </>
+        )}
+        <Problem>{errorCopy(flow.error, flow.issue)}</Problem>
         {info && <p className="note" role="status">{info}</p>}
         <div className="buttons">
-          <button type="submit" className="primary" disabled={!codeComplete(code) || pending}>{pending ? 'Checking...' : 'Sign in'}</button>
+          <button type="submit" className="primary" disabled={!codeComplete(code) || pending || flow.needAge}>{pending ? 'Checking...' : 'Sign in'}</button>
           <button type="button" className="secondary" disabled={wait > 0 || pending} onClick={resend}>
             {wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'}
           </button>
@@ -188,6 +193,14 @@ export function SignIn({ onDone }: { onDone: () => void }) {
         />
       </label>
       {emailError && <p id="acct-email-err" className="acct-error" role="alert"><span aria-hidden="true">! </span>{COPY.email}</p>}
+      <label className="acct-check">
+        <input
+          type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); if (e.target.checked) setAgeError(false) }}
+          aria-invalid={ageError} aria-describedby={ageError ? 'acct-age-err' : undefined}
+        />
+        <span>I am 13 or older</span>
+      </label>
+      {ageError && <p id="acct-age-err" className="acct-error" role="alert"><span aria-hidden="true">! </span>{COPY.age}</p>}
       <Problem>{errorCopy(flow.error)}</Problem>
       <div className="buttons">
         <button type="submit" className="primary" disabled={pending}>{pending ? 'Sending...' : 'Send code'}</button>

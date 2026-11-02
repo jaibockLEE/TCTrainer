@@ -11,7 +11,7 @@ const KNOWN = 'known@example.com' // already has an account; every other address
 /** One fake backend per page. `s` is its mutable state (read it in checks). */
 export function installFake(page, { accounts = true } = {}) {
   const s = {
-    accounts, signedIn: false, meStatus: 200, ageOk: new Set(), calls: [], email: '', deleted: false,
+    accounts, signedIn: false, meStatus: 200, ageOk: new Set(), verifyFail: null, ageStrict: false, calls: [], email: '', deleted: false,
     userId: 'u1', syncStatus: 200, pushes: [],
     devices: [
       { id: 'thisdevice1', label: 'Windows, Chrome', lastUsed: Date.now(), current: true },
@@ -35,8 +35,10 @@ export function installFake(page, { accounts = true } = {}) {
       return reply(req, 200, { ok: true })
     }
     if (p === '/api/auth/verify') {
+      if (s.verifyFail === 'network') return req.abort('failed')
+      if (s.verifyFail === 503) return reply(req, 503, { error: 'unavailable' })
       if (body.code !== GOOD) return reply(req, 400, { error: 'bad_code', message: "That code didn't work or has expired." })
-      if (body.email !== KNOWN && !s.ageOk.has(body.email)) return reply(req, 400, { error: 'age_required' })
+      if (body.email !== KNOWN && body.confirm13 !== true && (s.ageStrict || !s.ageOk.has(body.email))) return reply(req, 400, { error: 'age_required' })
       s.signedIn = true; s.email = body.email; s.meStatus = 200
       return reply(req, 200, { ok: true, user: { id: s.userId, email: body.email }, isNew: body.email !== KNOWN })
     }
@@ -96,6 +98,7 @@ async function open(page, fake) {
 
 async function signInAs(page, email) {
   await typeInto(page, '.account input[type=email]', email)
+  await page.click('.account .acct-check input')
   await click(page, 'Send code')
   await page.waitForSelector('.account input.acct-code', { timeout: 5000 })
   await page.type('.account input.acct-code', GOOD)
@@ -145,14 +148,20 @@ export async function account() {
   await click(page, 'Send code')
   check('an invalid address is rejected locally, no request sent', /valid email/.test((await accountText(page)) ?? '') && !fake.calls.some((c) => c.path === '/api/auth/start'))
 
+  // the 13+ confirmation is part of the email form: not ticked => a calm inline error and no request at all
   const NEW = 'newbie@example.com'
   await typeInto(page, '.account input[type=email]', NEW)
+  check('email form has a labelled "I am 13 or older" checkbox, unticked', await page.$eval('.account .acct-check input', (i) => i.type === 'checkbox' && !i.checked && i.labels?.length === 1 && /I am 13 or older/.test(i.labels[0].textContent)))
+  await click(page, 'Send code')
+  await wait(300)
+  check('not ticked: inline error, no request sent', /tick the box to confirm you are 13 or older/.test((await accountText(page)) ?? '') && !fake.calls.some((c) => c.path === '/api/auth/start'))
+  await page.click('.account .acct-check input')
   await click(page, 'Send code')
   await page.waitForSelector('.account input.acct-code', { timeout: 5000 }).catch(async (e) => { console.log('DEBUG', await accountText(page), JSON.stringify(fake.calls.slice(-3))); throw e })
   const attrs = await page.$eval('.acct-code', (i) => ({ ac: i.autocomplete, im: i.inputMode, pat: i.pattern, ml: i.maxLength, focused: document.activeElement === i, labelled: i.labels?.length === 1 }))
   check('code field: one-time-code, numeric, pattern, maxlength 6, labelled and focused after sending', attrs.ac === 'one-time-code' && attrs.im === 'numeric' && attrs.pat === '[0-9]*' && attrs.ml === 6 && attrs.focused && attrs.labelled, JSON.stringify(attrs))
   const start = fake.calls.find((c) => c.path === '/api/auth/start')
-  check('start sent {email} with the X-TCT header and no confirm13 yet', start?.body.email === NEW && start.body.confirm13 === undefined && start.tct === '1', JSON.stringify(start))
+  check('the FIRST start sent {email, confirm13:true} with the X-TCT header', start?.body.email === NEW && start.body.confirm13 === true && start.tct === '1', JSON.stringify(start))
   await snapEl(page, 'code-light-390')
 
   // resend countdown
@@ -173,29 +182,21 @@ export async function account() {
 
   // wrong code (auto-submits on the 6th digit)
   await page.type('.account input.acct-code', '000000')
-  await waitFor(page, () => /didn't work or has expired/.test(document.querySelector('section.account').innerText))
+  await waitFor(page, () => /isn't right/.test(document.querySelector('section.account').innerText))
   t = await accountText(page)
-  check('wrong code: calm constant message, auto-submitted without pressing a button', /That code didn't work or has expired\./.test(t ?? '') && fake.calls.some((c) => c.path === '/api/auth/verify' && c.body.code === '000000'))
+  check('wrong code: calm message, auto-submitted without pressing a button', /That code isn't right\./.test(t ?? '') && fake.calls.some((c) => c.path === '/api/auth/verify' && c.body.code === '000000'))
   check('wrong code: field cleared and refocused for the next try', await page.$eval('.acct-code', (i) => i.value === '' && document.activeElement === i))
   check('the message does not say whether an account exists', !/exist|no account|not registered|already/i.test(t ?? ''))
   const verify0 = fake.calls.find((c) => c.path === '/api/auth/verify')
   check('verify sends email, code, a valid deviceId and a label', verify0.body.email === NEW && /^[A-Za-z0-9_-]{8,64}$/.test(verify0.body.deviceId) && typeof verify0.body.label === 'string', JSON.stringify(verify0.body))
 
-  // correct code for a NEW account => age_required => age step
-  await page.type('.account input.acct-code', GOOD)
-  await waitFor(page, () => /I confirm I am 13 or older/.test(document.querySelector('section.account').innerText))
-  check('new account: the age step appears (checkbox "I confirm I am 13 or older")', true)
-  check('age step: Continue is disabled until ticked', await page.evaluate(() => [...document.querySelectorAll('.account button')].find((b) => b.textContent.trim() === 'Continue').disabled))
-  await snapEl(page, 'age-light-390')
-  await page.click('.account .acct-check input')
-  const startsBefore = fake.calls.filter((c) => c.path === '/api/auth/start').length
-  await click(page, 'Continue')
-  await page.waitForSelector('.account input.acct-code', { timeout: 5000 })
-  const again = fake.calls.filter((c) => c.path === '/api/auth/start').slice(startsBefore)
-  check('ticking and continuing starts again WITH confirm13:true', again.length === 1 && again[0].body.confirm13 === true && again[0].body.email === NEW, JSON.stringify(again))
-  check('then asks for the new code (empty, focused field)', await page.$eval('.acct-code', (i) => i.value === '' && document.activeElement === i))
+  // correct code for a NEW account: signed in with no age interstitial and no second email
   await page.type('.account input.acct-code', GOOD)
   await waitFor(page, () => /Signed in as/.test(document.querySelector('section.account').innerText))
+  check('new account: no age step, signed in straight after the code', !(await page.$('.account .acct-check')))
+  const starts = fake.calls.filter((c) => c.path === '/api/auth/start')
+  check('new address -> tick -> code -> signed in: the only extra POST /api/auth/start is the explicit resend (2 total), none after the code', starts.length === 2 && starts.every((c) => c.body.confirm13 === true), JSON.stringify(starts))
+  check('verify for a new account did not need confirm13 (the first start carried it)', fake.calls.filter((c) => c.path === '/api/auth/verify').every((c) => c.body.confirm13 === undefined))
 
   // ---- signed in view ------------------------------------------------------------------------------------
   t = await accountText(page)
@@ -258,7 +259,7 @@ export async function account() {
   check('the delete button stays disabled until 6 digits', await page.evaluate(() => [...document.querySelectorAll('.account button')].find((b) => /Delete my account for good/.test(b.textContent)).disabled))
   await page.type('.acct-delete input.acct-code', '999999')
   await click(page, 'Delete my account for good')
-  await waitFor(page, () => /didn't work or has expired/.test(document.querySelector('section.account').innerText))
+  await waitFor(page, () => /isn't right/.test(document.querySelector('section.account').innerText))
   check('a wrong delete code shows the constant message and keeps the account', fake.deleted === false)
   await page.type('.acct-delete input.acct-code', GOOD)
   await click(page, 'Delete my account for good')
@@ -270,6 +271,52 @@ export async function account() {
   check('aria-live status region exists in the panel', !!(await page.$('section.account [role=status][aria-live=polite]')))
   await page.close()
 
+  // ---- fallback + visible verify failures (never a second email) ---------------------------------------------------
+  {
+    const fctx = await env.browser.createBrowserContext()
+    const p = await newPage(fctx, { tag: TAG })
+    const f = await open(p)
+    f.ageStrict = true // the server answers age_required for any new address unless verify carries confirm13
+    await p.waitForSelector('section.account')
+    await typeInto(p, '.account input[type=email]', 'fallback@example.com')
+    await p.click('.account .acct-check input')
+    await click(p, 'Send code')
+    await p.waitForSelector('.account input.acct-code')
+    f.verifyFail = 503
+    await p.type('.account input.acct-code', GOOD)
+    await waitFor(p, () => /isn't available right now/.test(document.querySelector('section.account').innerText))
+    check('verify 503: calm "not available" message, still on the code screen with the digits kept', await p.$eval('.acct-code', (i, g) => i.value === g, GOOD) && !!(await p.$('.account input.acct-code')))
+    f.verifyFail = 'network'
+    await click(p, 'Sign in')
+    await waitFor(p, () => /Couldn't reach the server/.test(document.querySelector('section.account').innerText))
+    check('verify network error: calm connection message, code screen kept', !!(await p.$('.account input.acct-code')))
+    f.verifyFail = null
+    await click(p, 'Sign in')
+    await waitFor(p, () => /confirm you are 13 or older/.test(document.querySelector('section.account').innerText))
+    check('age_required fallback: tick shown on the CODE screen, code field still there', !!(await p.$('.account .acct-check input')) && !!(await p.$('.account input.acct-code')))
+    await p.click('.account .acct-check input')
+    await waitFor(p, () => /Signed in as/.test(document.querySelector('section.account').innerText))
+    const fv = f.calls.filter((c) => c.path === '/api/auth/verify')
+    check('fallback: the SAME code is verified again with confirm13:true', fv.at(-1).body.confirm13 === true && fv.at(-1).body.code === GOOD, JSON.stringify(fv.at(-1)?.body))
+    check('fallback: exactly one /api/auth/start in the whole flow (no second email)', f.calls.filter((c) => c.path === '/api/auth/start').length === 1)
+    await fctx.close()
+
+    const wctx = await env.browser.createBrowserContext()
+    const q = await newPage(wctx, { tag: TAG })
+    await open(q)
+    await q.waitForSelector('section.account')
+    await typeInto(q, '.account input[type=email]', KNOWN)
+    await q.click('.account .acct-check input')
+    await click(q, 'Send code')
+    await q.waitForSelector('.account input.acct-code')
+    for (let i = 0; i < 5; i++) {
+      await q.type('.account input.acct-code', i % 2 ? '111111' : '000000')
+      await wait(600)
+    }
+    check('five wrong codes: calm "too many wrong codes, send a new code" message', /Too many wrong codes\. Send a new code/.test((await accountText(q)) ?? ''), (await accountText(q)) ?? '')
+    await wctx.close()
+  }
+
   // ---- layout and screenshots: 320 and 390, light and dark ---------------------------------------------------
   for (const w of [390, 320]) {
     for (const scheme of ['light', 'dark']) {
@@ -280,16 +327,12 @@ export async function account() {
       check(`no horizontal overflow, signed out (${w}px, ${scheme})`, await noOverflow(p))
       if (!(w === 390 && scheme === 'light')) await snapEl(p, `signedout-${scheme}-${w}`)
       await typeInto(p, '.account input[type=email]', 'new2@example.com')
+      check(`email form shows the 13+ checkbox (${w}px, ${scheme})`, !!(await p.$('.account .acct-check input')))
+      await p.click('.account .acct-check input')
       await click(p, 'Send code')
       await p.waitForSelector('.account input.acct-code')
       check(`no horizontal overflow, code step (${w}px, ${scheme})`, await noOverflow(p))
       await snapEl(p, `code-${scheme}-${w}`)
-      await p.type('.acct-code', GOOD)
-      await waitFor(p, () => /13 or older/.test(document.querySelector('section.account').innerText))
-      check(`no horizontal overflow, age step (${w}px, ${scheme})`, await noOverflow(p))
-      await p.click('.account .acct-check input')
-      await click(p, 'Continue')
-      await p.waitForSelector('.account input.acct-code')
       await p.type('.acct-code', GOOD)
       await waitFor(p, () => /Signed in as/.test(document.querySelector('section.account').innerText))
       check(`no horizontal overflow, signed in (${w}px, ${scheme})`, await noOverflow(p))
@@ -304,7 +347,7 @@ export async function account() {
 
   // Chrome logs every 4xx response as a console error; the expected 400/401 answers of the fake server are not app errors.
   for (let i = errors.length - 1; i >= errors0; i--) {
-    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 40[014]/.test(errors[i])) errors.splice(i, 1)
+    if (errors[i].startsWith(TAG) && /Failed to load resource: (the server responded with a status of (40[014]|503)|net::ERR_FAILED)|requestfailed: \S+\/api\/auth\/verify net::ERR_FAILED/.test(errors[i])) errors.splice(i, 1)
   }
   await ctx.close()
   await accountSync()
@@ -349,6 +392,7 @@ const localCounts = (page) => page.evaluate(() => new Promise((res) => {
 
 const signInRaw = async (page, email) => {
   await typeInto(page, '.account input[type=email]', email)
+  await page.click('.account .acct-check input')
   await click(page, 'Send code')
   await page.waitForSelector('.account input.acct-code', { timeout: 5000 })
   await page.type('.account input.acct-code', GOOD)
@@ -486,7 +530,7 @@ async function accountSync() {
   }
 
   for (let i = errors.length - 1; i >= errors0; i--) {
-    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 40[014]/.test(errors[i])) errors.splice(i, 1)
+    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of (40[014]|503)/.test(errors[i])) errors.splice(i, 1)
   }
   await ctx.close()
 }

@@ -48,7 +48,8 @@ function harness(extra: Partial<Env> = {}) {
     return res
   }
   const start = (email: string, o: Opts & { confirm13?: boolean } = {}) => api('POST', '/api/auth/start', { email, confirm13: o.confirm13 }, o)
-  const verify = (email: string, code: string, deviceId = 'device-aaaa1111', o: Opts = {}) => api('POST', '/api/auth/verify', { email, code, deviceId, label: 'Test phone' }, o)
+  const verify = (email: string, code: string, deviceId = 'device-aaaa1111', o: Opts & { confirm13?: boolean } = {}) =>
+    api('POST', '/api/auth/verify', { email, code, deviceId, label: 'Test phone', confirm13: o.confirm13 }, o)
   /** Full sign-in; returns the cookie pair "tcs=...". */
   async function signIn(email: string, deviceId = 'device-aaaa1111', o: Opts = {}) {
     const s = await start(email, { confirm13: true, ...o })
@@ -241,6 +242,45 @@ describe('sign-in flow', () => {
     }
     expect((await h.api('POST', '/api/auth/verify', { email: 'a@x.test', code: '123456', deviceId: 'x' })).status).toBe(400)
     expect((await h.api('POST', '/api/auth/verify', 'not json' as never)).status).toBe(400)
+  })
+
+  it('accepts confirm13 on verify for a live code of a new account, without a second code', async () => {
+    const h = harness()
+    const s = await h.start('fresh@x.test')
+    const code = s.headers.get('X-Dev-Code')!
+    // First verify: age_required, code stays live (one attempt used).
+    expect(((await (await h.verify('fresh@x.test', code)).json()) as { error: string }).error).toBe('age_required')
+    expect(await h.count('otp')).toBe(1)
+    // Same code again with the tick: signs in and records the age confirmation.
+    const r = await h.verify('fresh@x.test', code, 'device-aaaa1111', { confirm13: true })
+    expect(r.status).toBe(200)
+    expect(setCookie(r)).not.toBeNull()
+    expect(((await r.json()) as { isNew: boolean }).isNew).toBe(true)
+    expect(await h.count('users')).toBe(1)
+    expect(await h.count('otp')).toBe(0)
+  })
+
+  it('confirm13 on verify never helps a wrong code (attempts are counted, nothing is created)', async () => {
+    const h = harness()
+    const s = await h.start('fresh@x.test')
+    const code = s.headers.get('X-Dev-Code')!
+    const wrong = code === '000000' ? '111111' : '000000'
+    for (let i = 0; i < 5; i++) {
+      const r = await h.verify('fresh@x.test', wrong, 'device-aaaa1111', { confirm13: true })
+      expect(((await r.json()) as { error: string }).error).toBe('bad_code')
+    }
+    // The code is burned after the allowed attempts, even the right one with the tick fails now.
+    const late = await h.verify('fresh@x.test', code, 'device-aaaa1111', { confirm13: true })
+    expect(((await late.json()) as { error: string }).error).toBe('bad_code')
+    expect(await h.count('users')).toBe(0)
+  })
+
+  it('confirm13 on verify with no code at all gives the same bad_code answer (no enumeration)', async () => {
+    const h = harness()
+    const r = await h.verify('nobody@x.test', '123456', 'device-aaaa1111', { confirm13: true })
+    expect(r.status).toBe(400)
+    expect(((await r.json()) as { error: string }).error).toBe('bad_code')
+    expect(await h.count('users')).toBe(0)
   })
 
   it('enforces confirm13 for new accounts only, keeping the code alive', async () => {
