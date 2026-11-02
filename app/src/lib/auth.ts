@@ -211,9 +211,10 @@ export const requestCode = (email: string, confirm13 = false) =>
 
 export interface VerifyData { ok: true; user: { id: string; email: string }; isNew: boolean }
 /** Checks the code. On success the cookie is set by the server and the store becomes signed-in. */
-export async function verifyCode(email: string, code: string): Promise<ApiResult<VerifyData>> {
+export async function verifyCode(email: string, code: string, confirm13 = false): Promise<ApiResult<VerifyData>> {
   const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent
-  const res = await api<VerifyData>('POST', '/api/auth/verify', { email, code, deviceId: getDeviceId(), label: deviceLabel(ua) })
+  const body = { email, code, deviceId: getDeviceId(), label: deviceLabel(ua), ...(confirm13 ? { confirm13: true } : {}) }
+  const res = await api<VerifyData>('POST', '/api/auth/verify', body)
   if (res.ok) {
     const masked = maskEmail(res.data.user.email)
     writeMarker(masked)

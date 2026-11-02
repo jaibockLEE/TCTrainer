@@ -155,6 +155,13 @@ describe('API client', () => {
     expect(init.headers['X-TCT']).toBeUndefined()
     expect(init.body).toBeUndefined()
   })
+  it('verifyCode sends confirm13 only for the fallback re-submit', async () => {
+    fetchMock.mockResolvedValue(reply(400, { error: 'age_required' }))
+    await verifyCode('a@b.co', '123456')
+    expect(JSON.parse(fetchMock.mock.calls[0]![1].body).confirm13).toBeUndefined()
+    await verifyCode('a@b.co', '123456', true)
+    expect(JSON.parse(fetchMock.mock.calls[1]![1].body)).toMatchObject({ email: 'a@b.co', code: '123456', confirm13: true })
+  })
   it('getMe parses the account', async () => {
     fetchMock.mockResolvedValue(reply(200, me))
     expect(await getMe()).toEqual({ ok: true, data: me })

@@ -22,7 +22,7 @@ const landingShown = (page) => page.$('main.landing').then((e) => !!e)
 const choice = (page) => page.evaluate((k) => localStorage.getItem(k), KEY)
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
 const tapTargets = (page) => page.evaluate(() => [...document.querySelectorAll('main.landing button, main.landing input')].map((e) => {
-  const r = e.getBoundingClientRect(); return { t: (e.textContent || e.type).trim().slice(0, 30), h: Math.round(r.height), w: Math.round(r.width) }
+  const r = (e.type === 'checkbox' ? e.closest('label') : e).getBoundingClientRect(); return { t: (e.textContent || e.type).trim().slice(0, 30), h: Math.round(r.height), w: Math.round(r.width) }
 }))
 
 export async function landing() {
@@ -42,13 +42,13 @@ export async function landing() {
     const buttons = await page.$$eval('main.landing button', (bs) => bs.map((b) => b.textContent.trim()))
     check('landing: "Send code" sign-in and "Continue without an account" both present', buttons.includes('Send code') && buttons.includes('Continue without an account'), buttons.join('|'))
 
-    // Keyboard order: heading (programmatic) -> email field -> Send code -> Continue without an account.
+    // Keyboard order: heading (programmatic) -> email field -> 13+ checkbox -> Send code -> Continue without an account.
     const order = []
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       await page.keyboard.press('Tab')
       order.push(await page.evaluate(() => { const a = document.activeElement; return a.tagName === 'INPUT' ? 'input:' + a.type : (a.textContent || '').trim() }))
     }
-    check('keyboard focus order: email, Send code, Continue without an account', order.join(' > ') === 'input:email > Send code > Continue without an account', order.join(' > '))
+    check('keyboard focus order: email, 13+ checkbox, Send code, Continue without an account', order.join(' > ') === 'input:email > input:checkbox > Send code > Continue without an account', order.join(' > '))
 
     const sizes = await tapTargets(page)
     check('buttons and email field are at least 44px tall', sizes.length >= 3 && sizes.every((s) => s.h >= 44), JSON.stringify(sizes))
@@ -75,6 +75,7 @@ export async function landing() {
     const { page, fake } = await launch(ctx)
     await page.waitForSelector('main.landing input[type=email]', { timeout: 8000 })
     await page.type('main.landing input[type=email]', 'known@example.com')
+    await page.click('main.landing .acct-check input')
     await page.click('main.landing button[type=submit]')
     await page.waitForSelector('main.landing input.acct-code', { timeout: 5000 })
     await page.type('main.landing input.acct-code', GOOD)
@@ -87,18 +88,24 @@ export async function landing() {
     await ctx.close()
   }
 
-  // ---- new account: the 13+ confirmation is the existing step in the same flow ------------------------
+  // ---- new address: the 13+ tick is on the email form, ONE start request, no age interstitial ----------
   {
     const ctx = await env.browser.createBrowserContext()
-    const { page } = await launch(ctx)
+    const { page, fake } = await launch(ctx)
     await page.waitForSelector('main.landing input[type=email]', { timeout: 8000 })
     await page.type('main.landing input[type=email]', 'new@example.com')
+    check('new address: the 13+ checkbox is on the landing email form', await page.$eval('main.landing .acct-check', (e) => /13 or older/.test(e.textContent)))
+    await page.click('main.landing button[type=submit]')
+    await wait(300)
+    check('not ticked: no request, inline error', !fake.calls.some((c) => c.path === '/api/auth/start') && /13 or older/.test(await page.$eval('main.landing .acct-error', (e) => e.textContent).catch(() => '')))
+    await page.click('main.landing .acct-check input')
     await page.click('main.landing button[type=submit]')
     await page.waitForSelector('main.landing input.acct-code', { timeout: 5000 })
     await page.type('main.landing input.acct-code', GOOD)
-    await page.waitForSelector('main.landing .acct-check', { timeout: 5000 })
-    check('new address: the existing "I confirm I am 13 or older" step appears inside the landing', await page.$eval('main.landing .acct-check', (e) => /13 or older/.test(e.textContent)))
-    check('new address: still on the landing (nothing remembered yet)', (await choice(page)) === null)
+    await page.waitForSelector('nav.tabs', { timeout: 8000 })
+    const starts = fake.calls.filter((c) => c.path === '/api/auth/start')
+    check('new address: exactly ONE start with confirm13:true, then signed in', starts.length === 1 && starts[0].body.confirm13 === true && fake.signedIn, JSON.stringify(starts))
+    check('new address: remembered as "signed-in"', (await choice(page)) === 'signed-in')
     await ctx.close()
   }
 

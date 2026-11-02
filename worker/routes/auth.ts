@@ -69,8 +69,9 @@ async function verify({ request, env, ctx, db }: RouteContext): Promise<Response
     const check = await checkCode(db, env, email, code, now)
     if (!check.ok) return badCode()
     const existing = await db.prepare('SELECT id FROM users WHERE email = ?').bind(email).first<{ id: string }>()
-    if (!existing && !check.confirm13) {
-      // Valid code for a new account without the age tick: the code stays live; the app asks, then starts again.
+    // The tick travels with /start, or (fallback) with this verify; it only counts together with a live, correct code.
+    if (!existing && !check.confirm13 && body.confirm13 !== true) {
+      // Valid code for a new account without the age tick: the code stays live; the app asks, then verifies the same code again.
       return errorResponse('age_required', 'Please confirm you are 13 or older to create an account')
     }
     if (!(await spendCode(db, email, check.codeHash))) return badCode()

@@ -3,29 +3,55 @@ import {
   COPY, RESEND_SECONDS, cleanCode, codeComplete, deleteReducer, errorCopy, flowReducer, initialDelete, initialFlow, isEmail,
   lastUsedText, secondsLeft, type Flow,
 } from './accountModel'
+import { CODE_MAX_ATTEMPTS, CODE_TTL_MS } from '@shared'
 
 afterEach(() => vi.useRealTimers())
 
 describe('sign-in flow state machine', () => {
   const sent = flowReducer(initialFlow, { type: 'codeSent', email: 'a@b.co', at: 1000 })
   it('email -> code, with the resend time 30 s out', () => {
-    expect(sent).toEqual({ step: 'code', email: 'a@b.co', confirm13: false, resendAt: 1000 + RESEND_SECONDS * 1000, error: null })
+    expect(sent).toEqual({ ...initialFlow, step: 'code', email: 'a@b.co', resendAt: 1000 + RESEND_SECONDS * 1000, sentAt: 1000 })
   })
-  it('a bad code stays on the code step with the constant message', () => {
-    const f = flowReducer(sent, { type: 'verifyFailed', kind: 'bad_code' })
+  it('there is no separate age step any more: Step is email | code', () => {
+    const f = flowReducer(sent, { type: 'verifyFailed', kind: 'age_required' })
     expect(f.step).toBe('code')
-    expect(errorCopy(f.error)).toBe("That code didn't work or has expired.")
   })
-  it('age_required -> age step -> start again with confirm13 -> code step for the NEW code', () => {
-    const age = flowReducer(sent, { type: 'verifyFailed', kind: 'age_required' })
-    expect(age).toMatchObject({ step: 'age', email: 'a@b.co', confirm13: false, error: null })
-    const again = flowReducer(age, { type: 'codeSent', email: 'a@b.co', at: 50_000, confirm13: true })
-    expect(again).toMatchObject({ step: 'code', confirm13: true, resendAt: 80_000 })
+  it('a wrong code stays on the code step with a calm specific message', () => {
+    const f = flowReducer(sent, { type: 'verifyFailed', kind: 'bad_code', at: 5000 })
+    expect(f.step).toBe('code')
+    expect(errorCopy(f.error, f.issue)).toBe(COPY.wrongCode)
   })
-  it('age_required after confirm13 was sent is a bad code, not a loop', () => {
+  it('a failure after the 10 minute lifetime is worded as expired', () => {
+    const f = flowReducer(sent, { type: 'verifyFailed', kind: 'bad_code', at: 1000 + CODE_TTL_MS })
+    expect(f).toMatchObject({ error: 'bad_code', issue: 'expired' })
+    expect(errorCopy(f.error, f.issue)).toBe(COPY.expired)
+  })
+  it('the 5th wrong code is worded as too many attempts; a new code resets the count', () => {
+    let f = sent
+    for (let i = 0; i < CODE_MAX_ATTEMPTS - 1; i++) f = flowReducer(f, { type: 'verifyFailed', kind: 'bad_code', at: 2000 })
+    expect(f.issue).toBeNull()
+    f = flowReducer(f, { type: 'verifyFailed', kind: 'bad_code', at: 2000 })
+    expect(errorCopy(f.error, f.issue)).toBe(COPY.attempts)
+    expect(flowReducer(f, { type: 'codeSent', email: 'a@b.co', at: 9000 })).toMatchObject({ failures: 0, issue: null, error: null })
+  })
+  it('network, 503 and rate failures keep the step and have their own copy', () => {
+    for (const [kind, copy] of [['network', COPY.network], ['unavailable', COPY.unavailable], ['rate', COPY.rate]] as const) {
+      const f = flowReducer(sent, { type: 'verifyFailed', kind })
+      expect(f.step).toBe('code')
+      expect(errorCopy(f.error, f.issue)).toBe(copy)
+    }
+  })
+  it('age_required (fallback) asks for the tick on the code screen: no new code, no error, same step', () => {
+    const f = flowReducer(sent, { type: 'verifyFailed', kind: 'age_required' })
+    expect(f).toMatchObject({ step: 'code', needAge: true, error: null, resendAt: sent.resendAt, sentAt: sent.sentAt })
+    const ticked = flowReducer(f, { type: 'ageTicked' })
+    expect(ticked).toMatchObject({ step: 'code', needAge: false, confirm13: true, resendAt: sent.resendAt })
+  })
+  it('age_required after the tick was already sent is a bad code, not a loop', () => {
     const f = flowReducer({ ...sent, confirm13: true }, { type: 'verifyFailed', kind: 'age_required' })
     expect(f.step).toBe('code')
     expect(f.error).toBe('bad_code')
+    expect(f.needAge).toBe(false)
   })
   it('a resend keeps the confirm13 tick', () => {
     const f: Flow = { ...sent, confirm13: true }

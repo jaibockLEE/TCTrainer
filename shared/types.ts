@@ -65,7 +65,7 @@ export interface PullResponse {
 
 export interface AuthStartRequest { email: string; confirm13?: boolean }
 export interface AuthStartResponse { ok: true }
-export interface AuthVerifyRequest { email: string; code: string; deviceId: string; label?: string }
+export interface AuthVerifyRequest { email: string; code: string; deviceId: string; label?: string; confirm13?: boolean }
 export interface AuthVerifyResponse { ok: true; user: { id: string; email: string } }
 
 export interface ConfigResponse {
