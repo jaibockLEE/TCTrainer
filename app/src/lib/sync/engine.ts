@@ -107,6 +107,7 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
   let halted = false
   let running: Promise<void> | null = null
   let rerun = false
+  let rerunForce = false
   let failures = 0
   let nextAllowedAt = 0
   let lastPushAt: number | undefined
@@ -412,11 +413,18 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
   // ---------------------------------------------------------------- public
 
   function syncNow(o: { force?: boolean } = {}): Promise<void> {
-    if (running) { rerun = true; return running }
+    // A call that arrives mid-pass may have been made after data changed on the server, so the pass in flight can't be assumed to cover it:
+    // run once more afterwards. A forced call ("Sync now") reruns forced, not after the 30 s push limit.
+    if (running) { rerun = true; if (o.force) rerunForce = true; return running }
     const myGen = gen
     running = pass(!!o.force, myGen).catch(() => undefined).finally(() => {
       running = null
-      if (rerun) { rerun = false; kick(0) }
+      if (rerun) {
+        const force = rerunForce
+        rerun = false; rerunForce = false
+        if (force && active && !halted) void syncNow({ force: true })
+        else kick(0)
+      }
     })
     return running
   }

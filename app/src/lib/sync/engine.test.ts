@@ -308,6 +308,19 @@ describe('triggers, throttle and errors', () => {
     a.engine.stop()
   })
 
+  it('a forced syncNow that arrives mid-pass reruns right after it, not after the push limit', async () => {
+    const { server, devices: [a] } = await setup()
+    await seedA(a); await signIn(a)
+    await a.engine.start()
+    const before = server.pullCount
+    const first = a.engine.syncNow({ force: true })
+    const second = a.engine.syncNow({ force: true }) // joins the running pass
+    await Promise.all([first, second])
+    // the rerun starts without the clock advancing (a plain rerun would wait out the 30 s push limit)
+    await vi.waitFor(() => expect(server.pullCount).toBe(before + 2))
+    a.engine.stop()
+  })
+
   it('426 means update needed', async () => {
     const { server, devices: [a] } = await setup()
     await signIn(a)
