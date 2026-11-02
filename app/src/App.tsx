@@ -106,7 +106,7 @@ function AppMain() {
           <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onBack={() => setView({ name: 'home' })} />
         )}
         {view.name === 'progress' && <ProgressView onOpenSettings={() => setView({ name: 'settings' })} />}
-        {view.name === 'friends' && friends && <Leaderboard />}
+        {view.name === 'friends' && friends && <Leaderboard onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />}
         {view.name === 'settings' && <SettingsView onOpenProgress={() => setView({ name: 'progress' })} />}
       </main>
       <nav className="tabs">

@@ -14,7 +14,9 @@ export type BoardFailure =
   | 'network' | 'rate' | 'unavailable' | 'unauthorised' | 'bad_code' | 'full' | 'limit' | 'off' | 'forbidden' | 'bad_request' | 'other'
 export type BoardResult<T> = { ok: true; data: T } | { ok: false; kind: BoardFailure }
 
-export type BoardView = 'xp' | 'steady'
+export type BoardView = 'xp' | 'steady' | 'focus'
+/** A group's weekly focus as members see it: the chapters (lesson ids like "2-3") only while it is switched on. */
+export interface GroupFocus { enabled: boolean; lessons: string[] }
 export interface BoardProfile {
   visible: boolean
   showRank: boolean
@@ -25,7 +27,7 @@ export interface BoardProfile {
   customNamesAllowed: boolean
 }
 /** canManage: the server says the CURRENT role may use the Admin tools here (admin or super; never a demoted owner). */
-export interface BoardGroup { id: string; name: string; role: 'owner' | 'member'; memberCount: number; canManage: boolean }
+export interface BoardGroup { id: string; name: string; role: 'owner' | 'member'; memberCount: number; canManage: boolean; focus: GroupFocus }
 export interface BoardMe {
   /** The caller's role from the server; only admins and the owner can create groups. */
   role: 'user' | 'admin' | 'super'
@@ -42,10 +44,20 @@ export interface BoardData {
   week: string
   view: BoardView
   generatedAt: number
+  /** Focus view only: the chapters in force for that week. */
+  focus?: GroupFocus
   rows: BoardRow[]
   me: { key: string; nickname: string; avatar: string; xp: number; activeDays: number; visible: boolean; showRank: boolean; rank?: number }
 }
 export interface Member { key: string; nickname: string; avatar: string; role: 'owner' | 'member'; reported: boolean; isMe: boolean }
+/** What an admin sees and edits (GET/PUT /api/board/groups/:id/focus). `from` is the Monday the setting started to apply. */
+export interface FocusSettings {
+  week: string
+  canManage: boolean
+  focus: GroupFocus & { from?: string | null }
+  upcoming?: { enabled: boolean; lessons: string[]; from: string }
+}
+export interface FocusPatch { enabled: boolean; lessons: string[]; from: 'now' | 'next' }
 export interface ProfilePatch { visible?: boolean; showRank?: boolean; avatar?: string; nickname?: string | null }
 
 export const MIN_REFRESH_MS = 60_000
@@ -110,9 +122,29 @@ async function api<T>(method: string, path: string, body?: unknown): Promise<Boa
 const enc = encodeURIComponent
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object'
 
+const asLessons = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && /^[1-9]\d?-[1-9]\d?$/.test(x)) : [])
+export function asFocus(f: unknown): GroupFocus {
+  if (!isObj(f)) return { enabled: false, lessons: [] }
+  const lessons = asLessons(f.lessons)
+  return { enabled: f.enabled === true && lessons.length > 0, lessons }
+}
+
 function asGroup(g: unknown): BoardGroup | null {
   if (!isObj(g) || typeof g.id !== 'string' || typeof g.name !== 'string') return null
-  return { id: g.id, name: g.name, role: g.role === 'owner' ? 'owner' : 'member', memberCount: Number(g.memberCount) || 0, canManage: g.canManage === true }
+  return { id: g.id, name: g.name, role: g.role === 'owner' ? 'owner' : 'member', memberCount: Number(g.memberCount) || 0, canManage: g.canManage === true, focus: asFocus(g.focus) }
+}
+
+export function asFocusSettings(d: unknown): FocusSettings | null {
+  if (!isObj(d) || !isObj(d.focus) || typeof d.week !== 'string') return null
+  const f = d.focus
+  const up = isObj(d.upcoming) && typeof d.upcoming.from === 'string' ? { ...asFocus(d.upcoming), from: d.upcoming.from } : undefined
+  // The saved list is kept even while switched off (an admin can switch it back on), so read it without the enabled check.
+  return {
+    week: d.week,
+    canManage: d.canManage === true,
+    focus: { enabled: f.enabled === true, lessons: asLessons(f.lessons), from: typeof f.from === 'string' ? f.from : null },
+    ...(up ? { upcoming: up } : {}),
+  }
 }
 
 function asMe(d: unknown): BoardMe | null {
@@ -149,7 +181,8 @@ function asBoard(d: unknown): BoardData | null {
   const m = d.me
   return {
     group: { id: String(d.group.id), name: String(d.group.name ?? ''), memberCount: Number(d.group.memberCount) || 0 },
-    week: d.week, view: d.view === 'steady' ? 'steady' : 'xp', generatedAt: Number(d.generatedAt) || 0,
+    week: d.week, view: d.view === 'steady' ? 'steady' : d.view === 'focus' ? 'focus' : 'xp', generatedAt: Number(d.generatedAt) || 0,
+    ...(isObj(d.focus) ? { focus: asFocus(d.focus) } : {}),
     rows: d.rows.map(row).filter((r): r is BoardRow => r !== null),
     me: {
       key: String(m.key ?? ''), nickname: String(m.nickname ?? ''), avatar: String(m.avatar ?? ''),
@@ -196,6 +229,8 @@ export function asManagedGroups(d: unknown): ManagedGroup[] | null {
 }
 /** Every group the caller may manage (the owner: all of them), whether or not they are a member. */
 export const listManagedGroups = () => parsed(api('GET', '/api/admin/groups'), asManagedGroups)
+export const getFocusSettings = (id: string) => parsed(api('GET', `/api/board/groups/${enc(id)}/focus`), asFocusSettings)
+export const putFocusSettings = (id: string, patch: FocusPatch) => parsed(api('PUT', `/api/board/groups/${enc(id)}/focus`, patch), asFocusSettings)
 export const removeMember = (id: string, key: string) => api<{ ok: true }>('DELETE', `/api/board/groups/${enc(id)}/members/${enc(key)}`)
 export const clearReport = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/members/${enc(key)}/clear-report`)
 export const reportMember = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/report`, { key })
@@ -392,6 +427,8 @@ export const createNewGroup = (name: string) =>
 export const joinWithCode = (code: string) =>
   mutate(() => joinGroup(code), (g) => setState({ sel: { ...state.sel, group: g.id } }))
 export const leaveGroup = (id: string) => mutate(() => leaveGroupApi(id), () => { if (state.sel.group === id) setState({ sel: { ...state.sel, group: null }, board: null }) })
+/** Saves a group's focus (admins only), then refreshes /me so members' cards follow. */
+export const saveGroupFocus = (id: string, patch: FocusPatch) => mutate(() => putFocusSettings(id, patch))
 export const rotateGroupCode = (id: string) => mutate(() => rotateCode(id))
 export const reportNickname = (id: string, key: string) => mutate(() => reportMember(id, key))
 export const removeGroupMember = (id: string, key: string) => mutate(() => removeMember(id, key))

@@ -8,6 +8,8 @@ import {
   CODE_LENGTH, asOfText, canAddGroup, cleanName, codeComplete, daysText, failureCopy, nameProblem, normaliseCode, positionLine, rankText,
   screenFor, segmentRows, showCode, supportLine, weekChoices, weekHeadline,
 } from './leaderboardModel'
+import { FocusAdmin, FocusCard } from './Focus'
+import { FOCUS_EXPLAINER, focusOn, focusSupportLine } from './focusModel'
 import './leaderboard.css'
 
 function Problem({ children }: { children: string }) {
@@ -222,14 +224,15 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
   const [reporting, setReporting] = useState<string | null>(null)
   const anyRank = board.rows.some((r) => r.rank !== undefined)
   const steady = board.view === 'steady'
-  const cols = (anyRank ? 4 : 3) + 1
+  const focus = board.view === 'focus'
+  const cols = (anyRank ? 4 : 3) + (focus ? 0 : 1)
   const doReport = async (r: BoardRow) => {
     const res = await reportNickname(group.id, r.key)
     setReporting(null)
     say(res.ok ? 'Thanks. The group owner can take a look at that nickname.' : failureCopy(res.kind))
   }
   const segs = segmentRows(board.rows)
-  const caption = `${steady ? 'Days practised' : 'Weekly XP'} in ${group.name}, ${weekHeadline(board.week, now).toLowerCase()}`
+  const caption = `${steady ? 'Days practised' : focus ? 'Focus XP' : 'Weekly XP'} in ${group.name}, ${weekHeadline(board.week, now).toLowerCase()}`
   return (
     <div className="lb-table-wrap">
       <table className="lb-table">
@@ -239,7 +242,7 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
             {anyRank && <th scope="col" className="lb-rank">Rank</th>}
             <th scope="col">Learner</th>
             <th scope="col" className={`lb-num${steady ? '' : ' lb-main'}`}>XP</th>
-            <th scope="col" className={`lb-num${steady ? ' lb-main' : ''}`}>Days</th>
+            {!focus && <th scope="col" className={`lb-num${steady ? ' lb-main' : ''}`}>Days</th>}
             <th scope="col" className="lb-act"><span className="visually-hidden">Actions</span></th>
           </tr>
         </thead>
@@ -259,7 +262,7 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
                     {r.isMe && <span className="lb-you"> (You)</span>}
                   </th>
                   <td className={`lb-num${steady ? '' : ' lb-main'}`}>{r.xp.toLocaleString('en-US')}</td>
-                  <td className={`lb-num${steady ? ' lb-main' : ''}`}>{daysText(r.activeDays)}</td>
+                  {!focus && <td className={`lb-num${steady ? ' lb-main' : ''}`}>{daysText(r.activeDays)}</td>}
                   <td className="lb-act">
                     {!r.isMe && (
                       <button type="button" className="lb-report" aria-label={`Report the nickname ${r.nickname}`} aria-expanded={reporting === r.key} onClick={() => setReporting(reporting === r.key ? null : r.key)}>
@@ -290,7 +293,7 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
 /** tbody children must be rows; a keyed wrapper for two sibling rows. */
 function FragmentRow({ children }: { children: ReactNode }) { return <>{children}</> }
 
-function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: BoardMe; now: number; say: (m: string) => void; openSettings: () => void }) {
+function BoardScreen({ s, me, now, say, openSettings, onGuided }: { s: BoardState; me: BoardMe; now: number; say: (m: string) => void; openSettings: () => void; onGuided: (book: number, lesson: number) => void }) {
   const choices = weekChoices(now)
   const group = me.groups.find((g) => g.id === s.sel.group) ?? me.groups[0]!
   const board = s.board
@@ -302,6 +305,10 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
     say(did ? 'Updated.' : 'Already up to date.')
   }
   const setView = (view: BoardView) => select({ view })
+  const hasFocus = focusOn(group)
+  // A group whose focus was switched off (or a group without one) never leaves the learner on the Focus view.
+  const wantsFocus = s.sel.view === 'focus'
+  useEffect(() => { if (wantsFocus && !hasFocus && s.ready) select({ view: 'xp' }) }, [wantsFocus, hasFocus, s.ready, group.id])
 
   return (
     <>
@@ -326,6 +333,8 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
         </div>
       )}
 
+      {hasFocus && <FocusCard group={group} onGuided={onGuided} />}
+
       <div className="lb-controls">
         <label className="lb-field lb-select">
           <span>Week</span>
@@ -336,17 +345,18 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
         <div className="lb-seg" role="group" aria-label="What to rank by">
           <button type="button" aria-pressed={s.sel.view === 'xp'} onClick={() => setView('xp')}>Weekly XP</button>
           <button type="button" aria-pressed={s.sel.view === 'steady'} onClick={() => setView('steady')}>Steady learners</button>
+          {hasFocus && <button type="button" aria-pressed={s.sel.view === 'focus'} onClick={() => setView('focus')}>Focus</button>}
         </div>
       </div>
-      <p className="note small">{s.sel.view === 'steady' ? 'Steady learners ranks the days you practised, out of 7. Small, regular practice counts most.' : 'Weekly XP is what you earned in the week. Each week starts again at zero for everyone.'}</p>
+      <p className="note small">{s.sel.view === 'steady' ? 'Steady learners ranks the days you practised, out of 7. Small, regular practice counts most.' : s.sel.view === 'focus' && hasFocus ? FOCUS_EXPLAINER : 'Weekly XP is what you earned in the week. Each week starts again at zero for everyone.'}</p>
 
       {board ? (
         <>
-          <p className="lb-support">{supportLine(board, now)}</p>
+          <p className="lb-support">{board.view === 'focus' ? focusSupportLine(board, now) : supportLine(board, now)}</p>
           {positionLine(board) && <p className="lb-position">{positionLine(board)}</p>}
           {board.rows.length > 0
             ? <BoardTable s={s} group={group} now={now} say={say} />
-            : <p className="lb-empty">Nobody is on this board for this week yet. A short practice puts you here.</p>}
+            : <p className="lb-empty">{board.view === 'focus' ? 'Nobody is on the focus board for this week yet. A short practice of a focus chapter puts you here.' : 'Nobody is on this board for this week yet. A short practice puts you here.'}</p>}
           {!board.me.showRank && board.rows.length === 0 && board.me.visible && <p className="lb-empty">Your rank is hidden.</p>}
         </>
       ) : s.loading ? (
@@ -402,6 +412,7 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
         <button type="button" className="secondary" onClick={load}>{members ? 'Reload members' : 'Show members'}</button>
         <button type="button" className="secondary" onClick={() => setRotate(true)}>Rotate code</button>
       </div>
+      <FocusAdmin s={s} group={group} say={say} />
       {rotate && <Confirm text="Make a new join code? The old code stops working. People already in the group stay in." yes="Make a new code" busy={s.busy} onYes={doRotate} onNo={() => setRotate(false)} />}
       {members && (
         <ul className="lb-members-list">
@@ -461,7 +472,7 @@ function ManageGroups({ s, me, say, onCreated, onCode, showCreate }: {
       {groups !== null && groups.length > 0 && (
         <ul className="lb-managed">
           {groups.map((g) => {
-            const asGroup: BoardGroup = { id: g.id, name: g.name, role: g.mine ? 'owner' : 'member', memberCount: g.memberCount, canManage: true }
+            const asGroup: BoardGroup = { id: g.id, name: g.name, role: g.mine ? 'owner' : 'member', memberCount: g.memberCount, canManage: true, focus: { enabled: false, lessons: [] } }
             return (
               <li key={g.id}>
                 <div className="lb-top">
@@ -577,7 +588,7 @@ function useNow(version: unknown): number {
 
 type Mode = 'main' | 'settings' | 'add'
 
-export function Leaderboard() {
+export function Leaderboard({ onGuided }: { onGuided: (book: number, lesson: number) => void }) {
   const s = useLeaderboard()
   const [mode, setMode] = useState<Mode>('main')
   const [notice, setNotice] = useState('')
@@ -630,7 +641,7 @@ export function Leaderboard() {
   } else if (screen === 'groups') {
     body = <GroupsEntry s={s} me={me} say={say} onCreated={onCreated} />
   } else {
-    body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={() => { setNotice(''); setMode('settings') }} />
+    body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={() => { setNotice(''); setMode('settings') }} onGuided={onGuided} />
   }
   // Admins and the owner always get the group tools, even before they have opted in or joined anything.
   const manage = me && mode === 'main' && !shown && (me.role === 'admin' || me.role === 'super')

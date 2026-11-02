@@ -2,13 +2,18 @@
 // lib/lesson/xp.ts (re-exported here); everything about reviews, new words, the goal, the
 // repeat taper and the daily quiet cap is below.
 import { Rating, State } from 'ts-fsrs'
-import { isLessonId } from '@shared/focus'
 import type { DayRecord, XpSource } from '../db'
 
 export {
   XP_CORRECT, XP_SPEAK, XP_RETRY, XP_COMPLETION, XP_FLAWLESS,
   xpFor, bonusXp, applyRepeatDiscount, repeatFactor, REPEAT_FACTORS,
 } from '../lesson/xp'
+
+/**
+ * A lesson id like "2-3" (Book 2 Lesson 3). A copy of isLessonId in shared/focus.ts: this file is also compiled by the
+ * service-worker project, which has no @shared alias (a test in syncShared.test.ts keeps the two in step).
+ */
+export const isLessonKey = (s: unknown): s is string => typeof s === 'string' && /^[1-9]\d?-[1-9]\d?$/.test(s)
 
 /** XP for each word first introduced in a guided run. */
 export const XP_NEW_WORD = 5
@@ -63,7 +68,7 @@ export function creditXp(day: DayRecord, source: XpSource, amount: number, lesso
   if (credited === 0) return 0
   day.xp = (day.xp ?? 0) + credited
   day.xpBy = { ...day.xpBy, [source]: Math.max(0, (day.xpBy?.[source] ?? 0) + credited) }
-  if (source !== 'goal' && isLessonId(lessonId)) {
+  if (source !== 'goal' && isLessonKey(lessonId)) {
     const next = Math.max(0, (day.xpByLesson?.[lessonId] ?? 0) + credited)
     day.xpByLesson = { ...day.xpByLesson, [lessonId]: next }
     if (next === 0) delete day.xpByLesson[lessonId]

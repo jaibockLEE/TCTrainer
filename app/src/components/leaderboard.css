@@ -102,3 +102,35 @@
 .lb-managed li { padding: 8px 0; border-top: 1px solid var(--border); }
 .lb-managed li:first-child { border-top: none; }
 .lb-manage { margin-top: 16px; }
+
+/* Weekly focus: the learner's card, the Focus segment, and the admin tool. Tokens only (light and dark); 44px targets. */
+.lb-seg button { white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
+@media (max-width: 380px) { .lb-seg button { font-size: 0.85rem; padding: 6px 4px; } }
+.lb-focus { border-left: 4px solid var(--learned); }
+.lb-focus-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.lb-focus-list li { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px solid var(--border); min-width: 0; }
+.lb-focus-list li:first-child { border-top: none; padding-top: 0; }
+.lb-focus-name { overflow-wrap: anywhere; }
+.lb-practise { width: 100%; }
+@media (min-width: 520px) {
+  .lb-focus-list li { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .lb-practise { width: auto; flex: none; }
+}
+
+.lb-focus-admin { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--border); min-width: 0; }
+.lb-focus-set { border: none; padding: 0; margin: 8px 0; min-width: 0; }
+.lb-focus-set legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.lb-chips { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lb-chips li { display: inline-flex; align-items: center; min-width: 0; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); padding-left: 12px; }
+.lb-chips li > span { overflow-wrap: anywhere; font-weight: 600; font-size: 0.9rem; }
+.lb-chip-x { min-width: 44px; min-height: 44px; background: none; border: none; color: var(--muted); font-size: 1.2rem; padding: 0; border-radius: 999px; }
+.lb-pick { list-style: none; margin: 0; padding: 0; }
+.lb-pick li { border-top: 1px solid var(--border); }
+.lb-pick li:first-child { border-top: none; }
+.lb-pick .lb-check span { overflow-wrap: anywhere; min-width: 0; }
+
+.lb-seg-opt { position: relative; flex: 1; min-width: 0; display: grid; place-items: center; min-height: 44px; color: var(--muted); font-weight: 600; cursor: pointer; }
+.lb-seg-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.lb-seg-opt span { padding: 8px 6px; text-align: center; width: 100%; box-sizing: border-box; }
+.lb-seg-opt[data-on] { background: var(--surface); color: var(--text); box-shadow: inset 0 -3px 0 var(--learned); }
+.lb-seg-opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: -3px; }

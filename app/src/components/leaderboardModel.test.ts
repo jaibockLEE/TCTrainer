@@ -123,7 +123,7 @@ describe('screens', () => {
   const me = (over: Partial<BoardMe['profile']> = {}, groups = 0): BoardMe => ({
     role: 'user', canCreateGroups: false,
     profile: { visible: false, showRank: true, nickname: 'A', defaultNickname: 'A', customNickname: false, avatar: '🦦', customNamesAllowed: false, ...over },
-    avatars: [], groups: Array.from({ length: groups }, (_, i) => ({ id: `g${i}`, name: 'G', role: 'member' as const, memberCount: 1, canManage: false })),
+    avatars: [], groups: Array.from({ length: groups }, (_, i) => ({ id: `g${i}`, name: 'G', role: 'member' as const, memberCount: 1, canManage: false, focus: { enabled: false, lessons: [] } })),
     week: { start: '', xp: 0, activeDays: 0 }, limits: { maxGroups: 5, memberCap: 60 },
   })
   it('picks the screen from /me', () => {

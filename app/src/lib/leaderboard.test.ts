@@ -20,7 +20,7 @@ const ME: BoardMe = {
   role: 'admin', canCreateGroups: true,
   profile: { visible: true, showRank: true, nickname: 'Brave Otter', defaultNickname: 'Brave Otter', customNickname: false, avatar: '🦦', customNamesAllowed: false },
   avatars: ['🦦', '🐼'],
-  groups: [{ id: 'g1abcdefgh', name: 'Class 3B', role: 'owner', memberCount: 3, canManage: true }],
+  groups: [{ id: 'g1abcdefgh', name: 'Class 3B', role: 'owner', memberCount: 3, canManage: true, focus: { enabled: false, lessons: [] } }],
   week: { start: '2026-10-26', xp: 40, activeDays: 2 },
   limits: { maxGroups: 5, memberCap: 60 },
 }
@@ -253,7 +253,7 @@ describe('refresh throttle', () => {
 })
 
 describe('pickGroup', () => {
-  const gs = [{ id: 'a', name: 'A', role: 'member' as const, memberCount: 1, canManage: false }, { id: 'b', name: 'B', role: 'member' as const, memberCount: 1, canManage: false }]
+  const gs = [{ id: 'a', name: 'A', role: 'member' as const, memberCount: 1, canManage: false, focus: { enabled: false, lessons: [] } }, { id: 'b', name: 'B', role: 'member' as const, memberCount: 1, canManage: false, focus: { enabled: false, lessons: [] } }]
   it('keeps a still-valid selection, else the first, else null', () => {
     expect(pickGroup(gs, 'b')).toBe('b')
     expect(pickGroup(gs, 'gone')).toBe('a')

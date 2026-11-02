@@ -1,0 +1,160 @@
+// The weekly focus: a card for learners (this week's chapters + "Practise this chapter") and the admin tool that sets them.
+import { useEffect, useMemo, useState } from 'react'
+import { getFocusSettings, saveGroupFocus, type BoardGroup, type BoardState, type FocusSettings } from '../lib/leaderboard'
+import { loadLessonIndex, type LessonIndexEntry } from '../lib/lesson/load'
+import {
+  FOCUS_EXPLAINER, MAX_FOCUS_LESSONS, booksOf, canSaveFocus, draftFromSettings, entryFor, lessonLabel, lessonLabelPlain, savedMessage, toggleChapter,
+  upcomingNote, type FocusDraft,
+} from './focusModel'
+import { failureCopy } from './leaderboardModel'
+
+/** The guided-lesson index, loaded once (an empty list until then or when it cannot be fetched). */
+function useLessonIndex(): LessonIndexEntry[] {
+  const [index, setIndex] = useState<LessonIndexEntry[]>([])
+  useEffect(() => {
+    let live = true
+    void loadLessonIndex().then((rows) => { if (live) setIndex(rows) })
+    return () => { live = false }
+  }, [])
+  return index
+}
+
+/** "This week's focus": the chapters the group is working on, each with a way straight into its guided lesson. */
+export function FocusCard({ group, onGuided }: { group: BoardGroup; onGuided: (book: number, lesson: number) => void }) {
+  const index = useLessonIndex()
+  const lessons = group.focus.lessons
+  return (
+    <section className="lb-card lb-focus" aria-labelledby="lb-focus-h">
+      <h4 id="lb-focus-h">This week's focus</h4>
+      <p className="note small">{lessons.length === 1 ? 'Your group is working on this chapter.' : 'Your group is working on these chapters.'} {FOCUS_EXPLAINER}</p>
+      <ul className="lb-focus-list">
+        {lessons.map((id) => {
+          const entry = entryFor(index, id)
+          return (
+            <li key={id}>
+              <div className="lb-focus-name">
+                <strong>{lessonLabel(id)}</strong>
+                {entry && <span className="note small"> {entry.title.en}</span>}
+              </div>
+              {entry && (
+                <button
+                  type="button" className="primary lb-practise" onClick={() => onGuided(entry.book, entry.lesson)}
+                  aria-label={`Practise this chapter: ${lessonLabelPlain(id)}`}
+                >Practise this chapter</button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+/** The admin's "Weekly focus" tool for one group: switch it on, pick up to five chapters, choose when it starts. */
+export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup; say: (m: string) => void }) {
+  const index = useLessonIndex()
+  const books = useMemo(() => booksOf(index), [index])
+  const [saved, setSaved] = useState<FocusSettings | null>(null)
+  const [draft, setDraft] = useState<FocusDraft>({ enabled: false, lessons: [], from: 'now' })
+  const [book, setBook] = useState<number | null>(null)
+  const [err, setErr] = useState('')
+  const [limit, setLimit] = useState(false)
+
+  useEffect(() => {
+    let live = true
+    void getFocusSettings(group.id).then((res) => {
+      if (!live) return
+      if (res.ok) { setSaved(res.data); setDraft(draftFromSettings(res.data)); setErr('') } else setErr(failureCopy(res.kind))
+    })
+    return () => { live = false }
+  }, [group.id])
+
+  const shownBook = book ?? books[0]?.book ?? null
+  const lessons = books.find((b) => b.book === shownBook)?.lessons ?? []
+  const pick = (id: string) => {
+    const r = toggleChapter(draft.lessons, id)
+    setLimit(r.refused)
+    if (!r.refused) setDraft({ ...draft, lessons: r.lessons })
+  }
+  const save = async () => {
+    const res = await saveGroupFocus(group.id, draft)
+    if (res.ok) {
+      setSaved(res.data); setDraft(draftFromSettings(res.data)); setErr(''); setLimit(false)
+      say(savedMessage(group.name, draft, Date.now()))
+    } else setErr(res.kind === 'forbidden' ? "You can't change the focus of this group." : res.kind === 'bad_request' ? `Pick between 1 and ${MAX_FOCUS_LESSONS} chapters.` : failureCopy(res.kind))
+  }
+  const idp = `focus-${group.id.slice(0, 8)}`
+
+  return (
+    <div className="lb-focus-admin">
+      <h5>Weekly focus</h5>
+      <p className="note small">Choose the chapters your group should practise. They appear on the Friends tab with a Focus ranking of XP earned in those chapters. Only XP earned after learners update the app counts.</p>
+      {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
+      {!saved && !err && <p className="note">Loading...</p>}
+      {saved && (
+        <>
+          <label className="lb-check">
+            <input type="checkbox" checked={draft.enabled} disabled={s.busy} onChange={(e) => { setDraft({ ...draft, enabled: e.target.checked }); setLimit(false) }} />
+            <span>Show a weekly focus to this group</span>
+          </label>
+          {draft.enabled && (
+            <>
+              <fieldset className="lb-focus-set">
+                <legend>Chapters ({draft.lessons.length} of {MAX_FOCUS_LESSONS})</legend>
+                {draft.lessons.length === 0
+                  ? <p className="note small">Pick at least one chapter.</p>
+                  : (
+                    <ul className="lb-chips" aria-label="Chosen chapters">
+                      {draft.lessons.map((id) => (
+                        <li key={id}>
+                          <span>{lessonLabel(id)}</span>
+                          <button type="button" className="lb-chip-x" aria-label={`Remove ${lessonLabelPlain(id)}`} onClick={() => pick(id)}><span aria-hidden="true">×</span></button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                {limit && <p className="note small" role="status">That is the most you can pick ({MAX_FOCUS_LESSONS}). Remove one to choose another.</p>}
+                {books.length > 0 && (
+                  <>
+                    <label className="lb-field lb-select">
+                      <span>Book</span>
+                      <select value={shownBook ?? ''} onChange={(e) => setBook(Number(e.target.value))}>
+                        {books.map((b) => <option key={b.book} value={b.book}>Book {b.book}</option>)}
+                      </select>
+                    </label>
+                    <ul className="lb-pick">
+                      {lessons.map((l) => (
+                        <li key={l.id}>
+                          <label className="lb-check">
+                            <input type="checkbox" checked={draft.lessons.includes(l.id)} onChange={() => pick(l.id)} />
+                            <span>Lesson {l.lesson} <span className="note small">{l.title.en}</span></span>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </fieldset>
+            </>
+          )}
+          <fieldset className="lb-focus-set">
+            <legend>Starts</legend>
+            <div className="lb-seg" role="radiogroup" aria-label="When the change starts">
+              {([['now', 'This week'], ['next', 'Next week']] as const).map(([v, label]) => (
+                <label key={v} className="lb-seg-opt" data-on={draft.from === v || undefined}>
+                  <input type="radio" name={`${idp}-from`} value={v} checked={draft.from === v} onChange={() => setDraft({ ...draft, from: v })} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+            <p className="note small">The focus stays until you change it. Past weeks keep the chapters they had.</p>
+          </fieldset>
+          {upcomingNote(saved) && <p className="note small">{upcomingNote(saved)}</p>}
+          <div className="buttons">
+            <button type="button" className="primary" disabled={s.busy || !canSaveFocus(draft, saved)} onClick={save}>{s.busy ? 'Saving...' : 'Save focus'}</button>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
