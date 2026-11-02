@@ -31,6 +31,7 @@
     "SUPER_ADMIN_EMAIL": "jaibock@hotmail.com",
     "FEATURE_ACCOUNTS": "1",
     "FEATURE_LEADERBOARD": "1",
+    "ALLOW_CUSTOM_NAMES": "1",
     "EMAIL_PROVIDER": "resend",
     "EMAIL_FROM": "TC Trainer <login@mail.tctrainer.app>",
     "ENVIRONMENT": "production"
