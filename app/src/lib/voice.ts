@@ -5,6 +5,7 @@ import { beginRecordingSession } from './audioSession'
 import { acquireMic, idleMic, MIC_LEAVE_MS, micFailures, MicAborted, resetMic } from './mic'
 import { getSettings, subscribeSettings } from './settings'
 import type { HeardSegment } from './speechMatch'
+import { noteSpeechError, shouldRecognize, speechDenied } from './wordCheck'
 
 /** How long (ms) of quiet after speaking ends the recording. Long enough for the gap in 什麼 or 謝謝 and for the pause between clauses of a sentence. */
 export const END_SILENCE_MS = 1000
@@ -516,6 +517,7 @@ export function listenOnce(opts: RecognitionOptions = {}, Ctor?: RecognitionCtor
       const s = session
       void (s ? s.stop() : Promise.resolve([] as HeardSegment[])).then((segments) => {
         endSession()
+        noteSpeechError(s?.error ?? failure)
         resolve({ segments, error: s?.error ?? failure ?? (s ? null : 'unsupported') })
       })
     }
@@ -601,7 +603,8 @@ export class Capture {
     this.session?.abort()
     this.session = null
     this.skipped = 'unsupported'
-    if (opts.recognize && concurrentUnreliable) this.skipped = 'sequential'
+    if (opts.recognize && !shouldRecognize(true, true, speechDenied())) this.skipped = 'unsupported' // refused earlier: tones only
+    else if (opts.recognize && concurrentUnreliable) this.skipped = 'sequential'
     else if (opts.recognize) {
       try { this.session = this.makeSession({ phrases: opts.phrases, onUpdate: opts.onUpdate }) } catch { this.session = null }
     }
@@ -642,6 +645,7 @@ export class Capture {
       else if (heard.length) recognition = 'ok'
       else recognition = session.error ? 'failed' : 'empty'
     }
+    noteSpeechError(session?.error ?? null)
     return { ...rec, heard, recognition, error: session?.error ?? null }
   }
 

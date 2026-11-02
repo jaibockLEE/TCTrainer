@@ -147,3 +147,20 @@ export function medianSemitones(frames: Frame[]): number | null {
   const v = frames.filter((f) => f.hz !== null).map((f) => toSemitones(f.hz!))
   return v.length ? median(v) : null
 }
+
+/**
+ * Brings a quiet recording (a phone microphone far from the mouth) up to a normal level so the
+ * fixed thresholds in the pitch tracker apply. Louder clips are left alone; the gain is capped so
+ * pure background noise is not blown up into "speech".
+ */
+export function normalizeGain(samples: Float32Array): Float32Array {
+  if (!samples.length) return samples
+  const step = Math.max(1, Math.floor(samples.length / 20000))
+  const mags: number[] = []
+  for (let i = 0; i < samples.length; i += step) mags.push(Math.abs(samples[i]))
+  mags.sort((a, b) => a - b)
+  const peak = mags[Math.floor(0.995 * (mags.length - 1))]
+  if (peak <= 1e-4 || peak >= 0.25) return samples
+  const gain = Math.min(40, 0.5 / peak)
+  return samples.map((v) => v * gain)
+}

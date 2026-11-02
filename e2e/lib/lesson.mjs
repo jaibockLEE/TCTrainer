@@ -338,6 +338,69 @@ await page.click('.guided-card .primary')
   check('speak-line (fake mic): missed characters add the honest engine note', partly && /depends on your browser/.test(partly.note), JSON.stringify(partly))
   await page.close()
 
+  // R8: word checking switched off (the iPhone home-screen default) while the browser has a recogniser.
+  console.log('\n== R8: speak-line, word checking off -> one-tap turn on -> permission refused ==')
+  page = await newPage(ctx, { tag: 'R8' }); watch(page)
+  await installFakeSpeech(page, { recognizer: true })
+  await page.evaluateOnNewDocument(() => {
+    // An iPhone home-screen app, as far as the page can tell.
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148' })
+    Object.defineProperty(navigator, 'standalone', { configurable: true, get: () => true })
+    try { localStorage.setItem('tctrainer.settings', JSON.stringify({ ...JSON.parse(localStorage.getItem('tctrainer.settings') || '{}'), voiceWordCheck: false })) } catch { /* ignore */ }
+  })
+  await openLessonPage(page, T.book, T.lesson)
+  // A home-screen app is offered study reminders on the first visit: dismiss it.
+  await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Not now')?.click())
+  await wait(300)
+  await page.click('.guided-card .secondary')
+  await page.waitForSelector('.guided', { timeout: 8000 }).catch(async (e) => { await shot(page, 'r8-no-guided'); console.log(await page.evaluate(() => document.body.innerText.slice(0, 400))); throw e })
+  await wait(500)
+  const wc = {}
+  const clickIn = (p, sel, label) => p.evaluate((sel, label) => [...document.querySelectorAll(sel)].find((b) => !label || b.textContent.includes(label)).click(), sel, label)
+  try {
+    await playRun(page, {
+      prefix: 'light-r8', overflow: false, dialogueDone: false, decide: () => 'correct',
+      onSpeak: async (p) => {
+        await p.waitForSelector('.sl-record', { timeout: 10000 })
+        wc.offOffered = await exists(p, '.wc-enable')
+        wc.offText = await p.evaluate(() => document.querySelector('.wc-text')?.textContent ?? '')
+        await clickIn(p, '.wc-enable')
+        await wait(300)
+        wc.setting = await p.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings') || '{}').voiceWordCheck)
+        wc.note = await p.evaluate(() => document.querySelector('.wc-text')?.textContent ?? '')
+        wc.buttonGone = !(await exists(p, '.wc-enable'))
+        wc.startsBefore = await p.evaluate(() => window.__speechStarts)
+        await p.evaluate(() => { window.__speechError = 'not-allowed' })
+        await clickIn(p, '.sl-record')
+        await p.waitForSelector('.sl-review', { timeout: 25000 })
+        await wait(500)
+        wc.startsAfter = await p.evaluate(() => window.__speechStarts)
+        wc.hint = await p.evaluate(() => document.querySelector('.sl-review .wc-text')?.textContent ?? '')
+        wc.chart = await exists(p, '.sl-review .tone-chart')
+        wc.retry = await exists(p, '.sl-review .wc-retry')
+        // The next attempt is tones-only (the refused recogniser is not started again), and recording still works.
+        await clickIn(p, '.sl-review button', 'Try again')
+        await p.waitForSelector('.sl-review', { timeout: 25000 })
+        await wait(500)
+        wc.startsSkipped = await p.evaluate(() => window.__speechStarts)
+        // "Try word checking again" lets the recogniser start on the following attempt.
+        await clickIn(p, '.sl-review .wc-retry')
+        await clickIn(p, '.sl-review button', 'Try again')
+        await p.waitForSelector('.sl-review', { timeout: 25000 })
+        await wait(500)
+        wc.startsRetry = await p.evaluate(() => window.__speechStarts)
+        throw new Error('SPEAK_DONE')
+      },
+    })
+  } catch (e) { if (!/SPEAK_DONE/.test(String(e))) throw e }
+  check('word check off: the speak screen offers "Turn on word checking" next to the off message', wc.offOffered && /Word checking is off/.test(wc.offText), JSON.stringify(wc))
+  check('word check off: tapping it turns the setting on', wc.setting === true && wc.buttonGone, JSON.stringify(wc))
+  check('word check off: shows the one honest note', /speech-recognition permission once/.test(wc.note) && /short sound/.test(wc.note) && /Settings/.test(wc.note), wc.note)
+  check('word check off: no recognition before the next attempt, recognition starts with it', wc.startsBefore === 0 && wc.startsAfter === 1, JSON.stringify(wc))
+  check('word check off: a not-allowed error shows the hint and falls back to tones only (chart still shown)', /Word checking was not allowed/.test(wc.hint) && /only your tones/.test(wc.hint) && wc.chart && wc.retry, JSON.stringify(wc))
+  check('word check off: after a refusal the next attempt skips the recogniser, then "Try word checking again" restores it', wc.startsSkipped === 1 && wc.startsRetry === 2, JSON.stringify(wc))
+  await page.close()
+
   console.log('\n== R7: speak-line, browser without speech recognition ==')
   page = await newPage(ctx, { tag: 'R7' }); watch(page)
   await installFakeSpeech(page, { recognizer: false })
@@ -378,6 +441,12 @@ export async function installFakeSpeech(page, { recognizer }) {
       emit(list) { this.onresult?.({ results: list }) }
       start() {
         window.__speechStarts++
+        // Optional: refuse like iOS does without permission (window.__speechError = 'not-allowed').
+        if (window.__speechError) {
+          const error = window.__speechError
+          this.timers.push(setTimeout(() => { this.onerror?.({ error }); this.onend?.() }, 150))
+          return
+        }
         const script = (window.__speechScript || []).map((s) => (Array.isArray(s) ? s : [s]))
         script.forEach((alts, i) => {
           this.timers.push(setTimeout(() => this.emit([...this.finals, result(false, [alts[0].slice(0, 1)])]), 350 + i * 450))

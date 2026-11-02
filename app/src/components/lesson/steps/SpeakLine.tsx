@@ -15,8 +15,10 @@ import { analyzeLearner, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnal
 import { expectedSyllables } from '../../../lib/tones/classify'
 import { preparePlayback } from '../../../lib/audioSession'
 import { micErrorMessage, resetMic } from '../../../lib/mic'
-import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, recognitionSupported, type RecognitionOutcome } from '../../../lib/voice'
+import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, type RecognitionOutcome } from '../../../lib/voice'
 import { SpeechResult } from '../../SpeechResult'
+import { WordCheckNotice } from '../../WordCheckNotice'
+import { useSpeechDenied } from '../../../lib/wordCheck'
 import { ToneChart } from '../../ToneChart'
 import {
   findLine, HanziReading, Mixed, PlayButton, Prompt, useClip, useStopwatch, usePromptFocus, type StepProps,
@@ -34,6 +36,7 @@ type Phase = 'ready' | 'recording' | 'analyzing' | 'review'
 
 export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay = true, onSkip }: SpeakLineProps) {
   const { toneStrictness } = useSettings()
+  const denied = useSpeechDenied()
   const line = findLine(lesson, step.lineId)
   const elapsed = useStopwatch()
   const focusRef = usePromptFocus()
@@ -209,6 +212,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
       {!graded && phase === 'ready' && canRecord && micError && micFails >= 2 && (
         <button type="button" className="secondary sl-btn sl-reset-mic" onClick={resetMicrophone}>Reset microphone</button>
       )}
+      {!graded && phase === 'ready' && <WordCheckNotice quietIfUnsupported />}
       {phase === 'recording' && (
         <div className="sl-recording">
           <div className="mic-level" aria-hidden="true"><span style={{ width: `${Math.round(level * 100)}%` }} /></div>
@@ -239,7 +243,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
 
           <SpeechResult words={words} verdict={verdict} />
 
-          {canRecognize && !graded && (
+          {canRecognize && !denied && !graded && (
             <div className="sl-recognize">
               {heard === 'listening' && <p className="note">Listening for the words. Say the whole line now.</p>}
               {heard !== 'listening' && !words && (
@@ -259,8 +263,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
               <p className="note small">Speech recognition is done by your browser's online service.</p>
             </div>
           )}
-          {!canRecognize && recognitionSupported() && <p className="note small">Word checking is off (see Settings, Tone checking). Your tones are checked from the recording.</p>}
-          {!canRecognize && !recognitionSupported() && <p className="note small">Words can't be checked in this browser. Your tones are checked from the recording.</p>}
+          <WordCheckNotice />
 
           {!graded && measurable && (
             <button type="button" className="primary sl-submit" onClick={() => commit({})}>Done</button>
