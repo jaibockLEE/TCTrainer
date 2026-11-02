@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto'
 import Dexie from 'dexie'
 import { describe, expect, it } from 'vitest'
 
-describe('db v6 upgrade', () => {
+describe('db v6/v7 upgrade', () => {
   it('backfills mastery from cards, stamping the migration day, and leaves it alone on reopen', async () => {
     const old = new Dexie('tctrainer')
     old.version(1).stores({ cards: 'id, wordId, skill, due, state, introduced', reviews: '++id, cardId, reviewedAt' })
@@ -22,7 +22,7 @@ describe('db v6 upgrade', () => {
 
     const { db, today } = await import('./db')
     await db.open()
-    expect(db.verno).toBe(6)
+    expect(db.verno).toBe(7)
     const rows = Object.fromEntries((await db.mastery.toArray()).map((r) => [r.key, r]))
     expect(Object.keys(rows).sort()).toEqual(['w:b1-1-1', 'w:b1-1-2', 'w:b1-1-4', 'w:b1-1-5'])
     expect(rows['w:b1-1-1'].level).toBe(3)

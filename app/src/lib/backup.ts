@@ -5,6 +5,7 @@ import { cleanWritingProfile } from './writing'
 import { backfillMastery } from './masteryBackfill'
 import { notifyMasteryChanged } from './mastery'
 import { backfillDays } from './xp/backfill'
+import { markAllDirty, withTrackingSuspended } from './sync/dirty'
 import { getSettings, updateSettings, type Settings } from './settings'
 
 const VOICE_KEY = 'tctrainer.voice'
@@ -44,7 +45,8 @@ export async function createBackup(now = new Date()): Promise<Backup> {
     format: BACKUP_FORMAT,
     exportedAt: now.toISOString(),
     cards: await db.cards.toArray(),
-    reviews: await db.reviews.toArray(),
+    // `fromSync` is sync bookkeeping, not part of a review.
+    reviews: (await db.reviews.toArray()).map(({ fromSync: _f, ...r }) => r),
     days: await db.days.toArray(),
     lessons: await db.lessons.toArray(),
     mastery: await db.mastery.toArray(),
@@ -139,14 +141,16 @@ export async function readBackupFile(file: File) {
 
 /** Replaces all progress on this device with the backup's. */
 export async function restoreBackup(backup: Backup) {
-  await db.transaction('rw', db.cards, db.reviews, db.days, db.lessons, db.mastery, async () => {
+  // The sync hooks stay quiet during the bulk write; afterwards every page counts as changed so the next sync uploads it.
+  await withTrackingSuspended(db, () => db.transaction('rw', db.cards, db.reviews, db.days, db.lessons, db.mastery, async () => {
     await Promise.all([db.cards.clear(), db.reviews.clear(), db.days.clear(), db.lessons.clear(), db.mastery.clear()])
     await db.cards.bulkPut(backup.cards)
     await db.reviews.bulkPut(backup.reviews)
     await db.days.bulkPut(backup.days)
     await db.lessons.bulkPut(backup.lessons)
     await db.mastery.bulkPut(backup.mastery)
-  })
+  }))
+  try { await markAllDirty(db) } catch { /* sync bookkeeping must never fail a restore */ }
   notifyMasteryChanged()
   const { activeLessons, ...rest } = backup.settings
   updateSettings({ ...rest, ...(Array.isArray(activeLessons) ? { activeLessons } : {}) })

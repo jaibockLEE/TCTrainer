@@ -29,7 +29,7 @@ describe('db v4 upgrade', () => {
 
     const { db } = await import('../db')
     await db.open()
-    expect(db.verno).toBe(6)
+    expect(db.verno).toBe(7)
     const days = Object.fromEntries((await db.days.toArray()).map((d) => [d.date, d]))
     expect(days['2026-10-01']).toMatchObject({ xp: 54, xpBy: { review: 4 }, xpBackfill: true })
     expect(days['2026-10-02']).toMatchObject({ xpBackfill: true })
