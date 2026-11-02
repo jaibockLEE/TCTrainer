@@ -8,6 +8,7 @@
 //    only when the card is due or the grade is Again. It never touches stage state: rate() has none for writing now.
 // All best effort: nothing here throws into the lesson.
 import { Rating } from 'ts-fsrs'
+import { lessonOfWordId } from '@shared/focus'
 import { db, today as localDay } from '../db.ts'
 import { recordCharEvidence, recordEvidence } from '../mastery.ts'
 import { isDue, newCard, rate } from '../srs.ts'
@@ -72,7 +73,7 @@ export async function rateWritingForRun(
     if (!existing) {
       const isNewWord = (await db.cards.where('wordId').equals(id).count().catch(() => 1)) === 0
       await rate(newCard(id, 'writing', now), grade, ms, now, false)
-      if (isNewWord) await recordXp('learn', XP_NEW_WORD, now)
+      if (isNewWord) await recordXp('learn', XP_NEW_WORD, now, lessonOfWordId(id))
       return { rated: true, grade, evidence }
     }
     if (isDue(existing, now) || grade === Rating.Again) {

@@ -77,6 +77,30 @@ describe('creditXp', () => {
     creditXp(fresh, 'goal', XP_GOAL)
     expect(creditXp(fresh, 'lesson', 400)).toBe(400)
   })
+  it('attributes credited XP (after the quiet cap) to a lesson, never the goal cheer', () => {
+    const d = emptyDay('2026-10-06')
+    expect(creditXp(d, 'lesson', 10, '2-3')).toBe(10)
+    expect(creditXp(d, 'review', 3, '2-3')).toBe(3)
+    expect(creditXp(d, 'learn', 5, '1-1')).toBe(5)
+    expect(creditXp(d, 'goal', XP_GOAL, '2-3')).toBe(10)
+    expect(creditXp(d, 'review', 3)).toBe(3) // no lesson: counts for the day only
+    expect(creditXp(d, 'review', 3, 'bogus')).toBe(3)
+    expect(d.xpByLesson).toEqual({ '2-3': 13, '1-1': 5 })
+    expect(Object.values(d.xpByLesson!).reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(d.xp!)
+  })
+  it('attributes the capped amount, not the raw one', () => {
+    const d = { ...emptyDay('2026-10-06'), xp: 400, xpBy: { lesson: 400 } }
+    expect(creditXp(d, 'review', 4, '2-3')).toBe(1)
+    expect(d.xpByLesson).toEqual({ '2-3': 1 })
+  })
+  it('a correction lowers the lesson entry, never below 0, and removes an empty entry', () => {
+    const d = emptyDay('2026-10-06')
+    creditXp(d, 'lesson', 6, '2-3')
+    expect(creditXp(d, 'lesson', -4, '2-3')).toBe(-4)
+    expect(d.xpByLesson).toEqual({ '2-3': 2 })
+    creditXp(d, 'lesson', -50, '2-3')
+    expect(d.xpByLesson).toEqual({})
+  })
   it('treats negative amounts as corrections that never go below 0', () => {
     const d = { ...emptyDay('2026-10-06'), xp: 5, xpBy: { lesson: 5 } }
     expect(creditXp(d, 'lesson', -8)).toBe(-5)

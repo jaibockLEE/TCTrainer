@@ -78,6 +78,16 @@ describe('format 4 (XP)', () => {
     expect(backup.days).toEqual(days) // flagged day: not estimated again
     expect(backup.lessons[0].runsToday).toEqual({ date: '2026-10-06', n: 2 })
   })
+  it('keeps the per-lesson XP of the Focus version in format 5 files (no format bump) and loads files without it', () => {
+    const days = [
+      { date: '2026-10-06', answers: {}, finished: [], xp: 40, xpBy: { lesson: 30, review: 10 }, xpByLesson: { '2-3': 25, '1-1': 15 }, xpBackfill: true },
+      { date: '2026-10-05', answers: {}, finished: [], xp: 12, xpBy: { lesson: 12 }, xpBackfill: true },
+    ]
+    const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 5, cards: [], reviews: [], days, lessons: [], mastery: [], settings: {} })))
+    expect(BACKUP_FORMAT).toBe(5)
+    expect(backup.days).toEqual(days)
+    expect(backup.days[1].xpByLesson).toBeUndefined()
+  })
   it('estimates review XP for days of older backups, keeping existing XP', () => {
     const days = [{ date: '2026-10-06', answers: { pinyin: 1 }, finished: [], xp: 25 }]
     const { backup } = parseBackup(JSON.parse(JSON.stringify({ app: 'tc-trainer', format: 3, cards: [], reviews: [dueReview('2026-10-06')], days, lessons: [], settings: {} })))

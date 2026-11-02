@@ -1,3 +1,4 @@
+import { lessonOfWordId } from '@shared/focus'
 import { createEmptyCard, fsrs, Rating, State, type Grade } from 'ts-fsrs'
 import { db, today, type Skill, type StudyCard } from './db'
 import { getSettings } from './settings'
@@ -290,7 +291,7 @@ export async function rate(card: StudyCard, grade: Grade, durationMs: number, no
     if (award) { try { xp = await reviewXpFor(card, grade, now) } catch { /* best effort */ } }
     await db.reviews.add({ cardId: card.id, rating: grade, stateBefore: card.state, reviewedAt: now, durationMs })
     await recordAnswer(card.skill, now)
-    if (xp > 0) credited = await creditInTransaction('review', xp, now)
+    if (xp > 0) credited = await creditInTransaction('review', xp, now, lessonOfWordId(card.wordId))
   })
   if (credited !== 0) notifyXpChanged()
   const tier = SKILL_TIER[card.skill]

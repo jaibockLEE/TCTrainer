@@ -252,13 +252,13 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     pending.current = pending.current.then(async () => {
       // rate() counts a rated answer itself; everything else is counted here.
       const rated = cur.type === 'vocab-choice' ? await rateVocabAttempt(cur, verdict.correct, meta.ms).catch(() => false) : false
-      await recordLessonAnswer(kind, rated ? 0 : 1, xp)
+      await recordLessonAnswer(kind, rated ? 0 : 1, xp, new Date(), id)
     }).catch(() => {})
     if (!verdict.correct && s.heartsEnabled && s.hearts > 0) {
       const left = s.hearts - 1
       setAnnounce(`You lost a heart, ${left} left.`)
     } else setAnnounce('')
-  }, [repeatToday])
+  }, [repeatToday, id])
 
   // One finished character write of the word being written. The last one resolves the step: the results of its
   // characters (XP included) are read from the reducer here so the profile, mastery and XP writes use exactly what
@@ -281,10 +281,10 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       pending.current = pending.current.then(async () => {
         const strokes = await loadStrokes(result.char).then((d) => d.strokes.length, () => undefined)
         await finishCharacter(result.char, result.reps, { strokes, xpAwarded: result.xp > 0 })
-        if (xp !== 0) await recordLessonAnswer('lesson', 0, xp)
+        if (xp !== 0) await recordLessonAnswer('lesson', 0, xp, new Date(), id)
       }).catch(() => {})
     }
-  }, [repeatToday])
+  }, [repeatToday, id])
 
   const onWriteSkip = useCallback((rest: boolean) => {
     setCheck({ ready: false, check: () => {} })

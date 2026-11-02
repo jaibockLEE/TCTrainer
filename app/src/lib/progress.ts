@@ -23,15 +23,15 @@ export async function recordAnswer(skill: Skill, now = new Date()) {
 
 /**
  * Guided-lesson answers (`lesson`, or `speaking` for speak-line steps) and XP
- * for the day (the quiet cap applies; a negative xp is a correction). Answers rated through rate() are counted there already.
+ * for the day (the quiet cap applies; a negative xp is a correction). `lessonId` attributes the XP to a chapter for the Focus leaderboard. Answers rated through rate() are counted there already.
  */
-export async function recordLessonAnswer(kind: 'lesson' | 'speaking', n: number, xp: number, now = new Date()) {
+export async function recordLessonAnswer(kind: 'lesson' | 'speaking', n: number, xp: number, now = new Date(), lessonId?: string) {
   const date = today(now)
   let credited = 0
   await db.transaction('rw', db.days, async () => {
     const day = (await db.days.get(date)) ?? emptyDay(date)
     day.answers[kind] = (day.answers[kind] ?? 0) + n
-    try { credited = creditXp(day, 'lesson', xp) } catch { /* XP is best effort */ }
+    try { credited = creditXp(day, 'lesson', xp, lessonId) } catch { /* XP is best effort */ }
     await db.days.put(day)
   })
   if (credited !== 0) notifyXpChanged()

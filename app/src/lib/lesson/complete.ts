@@ -50,7 +50,7 @@ export async function finishLesson(result: LessonResult, now = new Date()): Prom
     await db.lessons.put(mergeLessonProgress(await db.lessons.get(result.lessonId), result, now))
   })
   await recordLessonRun(now)
-  if (result.bonusXp) await recordLessonAnswer('lesson', 0, result.bonusXp, now)
+  if (result.bonusXp) await recordLessonAnswer('lesson', 0, result.bonusXp, now, result.lessonId)
   notifyActivity() // a finished run: sync soon
   return checkDayComplete(now)
 }

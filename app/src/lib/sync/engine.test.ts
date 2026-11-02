@@ -136,6 +136,21 @@ describe('convergence', () => {
     })
   }
 
+  it('per-lesson day XP (Focus leaderboard) converges by max and never double counts when a device syncs again', async () => {
+    const { clock, server, devices: [a, b] } = await setup(2)
+    await a.db.days.put({ ...day('2026-10-05'), xp: 50, xpBy: { lesson: 50 }, xpByLesson: { '2-3': 30, '1-1': 20 } } as never)
+    await b.db.days.put({ ...day('2026-10-05'), xp: 45, xpBy: { lesson: 45 }, xpByLesson: { '2-3': 25, '4-5': 20 } } as never)
+    await signIn(a); await signIn(b)
+    for (const d of [a, b, a, b, a, b]) { await d.engine.syncNow({ force: true }); clock.advance(31_000) }
+    const want = { '1-1': 20, '2-3': 30, '4-5': 20 }
+    expect(JSON.parse((await snapshot(a)).days['2026-10-05']!).xpByLesson).toEqual(want)
+    expect(JSON.parse((await snapshot(b)).days['2026-10-05']!).xpByLesson).toEqual(want)
+    const seq = server.seq
+    await a.engine.syncNow({ force: true }); await b.engine.syncNow({ force: true })
+    expect(server.seq).toBe(seq)
+    expect(JSON.parse((await snapshot(a)).days['2026-10-05']!).xpByLesson).toEqual(want)
+  })
+
   it('first login merges local progress into an account that already has data, with a summary', async () => {
     const { clock, devices: [a, b] } = await setup(2)
     await seedA(a); await signIn(a)

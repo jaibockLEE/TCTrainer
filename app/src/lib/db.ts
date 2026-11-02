@@ -51,6 +51,8 @@ export interface DayRecord {
   xp?: number
   /** Where this day's XP came from (absent: not tracked; xp is the total). */
   xpBy?: XpBy
+  /** XP credited this day per lesson id ("2-3"), goal cheer excluded; the sum never exceeds `xp`. Absent before the Focus leaderboard version. */
+  xpByLesson?: Record<string, number>
   /** Set once review XP was estimated from this day's stored reviews (Dexie v4 upgrade or restore of an older backup). */
   xpBackfill?: boolean
   /** Active time in guided lessons this day, ms (absent: 0). Counts toward the recall part of the goal. */

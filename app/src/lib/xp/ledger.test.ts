@@ -64,6 +64,25 @@ describe('ledger', () => {
     expect((await db.days.get(today(now)))?.answers.pinyin).toBe(5)
   })
 
+  it('records per-lesson XP going forward: guided answers, reviews of a word of that lesson, new words', async () => {
+    await recordLessonAnswer('lesson', 1, 10, now, '2-3')
+    await recordLessonAnswer('lesson', 0, 20, now, '2-3') // completion bonus
+    await recordLessonAnswer('lesson', 0, -5, now, '2-3') // repeat-taper correction
+    await rate(dueCard('b1-3-23'), Rating.Good, 500, now) // review XP -> the word's lesson
+    await recordXp('learn', 5, now, '4-2')
+    await recordXp('goal', 10, now, '2-3')
+    const day = (await db.days.get(today(now)))!
+    expect(day.xpByLesson).toEqual({ '2-3': 25, '1-3': 3, '4-2': 5 })
+    expect(day.xp).toBe(25 + 3 + 5 + 10)
+  })
+
+  it('XP without a lesson (sentence speaking) only counts for the day', async () => {
+    await recordLessonAnswer('speaking', 1, 15, now)
+    const day = (await db.days.get(today(now)))!
+    expect(day.xp).toBe(15)
+    expect(day.xpByLesson).toBeUndefined()
+  })
+
   it('rate() pays nothing for not-due cards, New cards, or when award is false', async () => {
     await rate(dueCard('e', { due: new Date(2026, 9, 9) }), Rating.Good, 500, now)
     await rate(newCard('f', 'pinyin', now), Rating.Good, 500, now)

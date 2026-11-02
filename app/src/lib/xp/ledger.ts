@@ -39,13 +39,13 @@ export function useLifetimeXp(): number | null {
  * Adds XP to the day of `now` (the quiet cap applies) in its own transaction, then notifies.
  * Returns the XP actually credited; 0 on any failure.
  */
-export async function recordXp(source: XpSource, amount: number, now = new Date()): Promise<number> {
+export async function recordXp(source: XpSource, amount: number, now = new Date(), lessonId?: string | null): Promise<number> {
   let credited = 0
   try {
     const date = today(now)
     await db.transaction('rw', db.days, async () => {
       const day = (await db.days.get(date)) ?? emptyDay(date)
-      credited = creditXp(day, source, amount)
+      credited = creditXp(day, source, amount, lessonId)
       if (credited !== 0) await db.days.put(day)
     })
   } catch { return 0 }
@@ -67,12 +67,12 @@ export async function reviewXpFor(card: StudyCard, grade: Grade, now: Date): Pro
 }
 
 /** Credits already-computed XP to a day inside an open transaction on db.days. Swallows errors. Returns credited XP. */
-export async function creditInTransaction(source: XpSource, amount: number, now: Date): Promise<number> {
+export async function creditInTransaction(source: XpSource, amount: number, now: Date, lessonId?: string | null): Promise<number> {
   try {
     if (!(amount > 0)) return 0
     const date = today(now)
     const day = (await db.days.get(date)) ?? emptyDay(date)
-    const credited = creditXp(day, source, amount)
+    const credited = creditXp(day, source, amount, lessonId)
     if (credited !== 0) await db.days.put(day)
     return credited
   } catch { return 0 }

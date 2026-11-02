@@ -1,5 +1,6 @@
 // Minimal SRS bridge for guided lessons: the first attempt of a vocab-choice step rates the
 // matching existing word card (design 3.2). No new card kinds; rate() is used unchanged.
+import { lessonOfWordId } from '@shared/focus'
 import { db, type Skill } from '../../lib/db'
 import { gradeChoice } from '../../lib/grading'
 import { isDue, newCard, rate } from '../../lib/srs'
@@ -48,7 +49,7 @@ export async function rateVocabAttempt(
     // A word with no card of any skill is first introduced here: +XP_NEW_WORD, once per word ever.
     const isNewWord = (await db.cards.where('wordId').equals(wordId).count().catch(() => 1)) === 0
     await rate(newCard(wordId, skill, now), grade, ms, now, false)
-    if (isNewWord) await recordXp('learn', XP_NEW_WORD, now)
+    if (isNewWord) await recordXp('learn', XP_NEW_WORD, now, lessonOfWordId(wordId))
     return true
   }
   if (isDue(existing, now) || !correct) {

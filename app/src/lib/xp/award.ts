@@ -2,6 +2,7 @@
 // lib/lesson/xp.ts (re-exported here); everything about reviews, new words, the goal, the
 // repeat taper and the daily quiet cap is below.
 import { Rating, State } from 'ts-fsrs'
+import { isLessonId } from '@shared/focus'
 import type { DayRecord, XpSource } from '../db'
 
 export {
@@ -50,9 +51,10 @@ export function cappedBase(day: Pick<DayRecord, 'xp' | 'xpBy'>): number {
 /**
  * Adds XP to a day record (mutates it) and returns the amount actually credited.
  * Positive amounts pass the quiet cap (the goal cheer does not); negative amounts are
- * corrections and never take the day below 0.
+ * corrections and never take the day below 0. With a valid `lessonId` (and not the goal cheer) the credited amount
+ * is also recorded in `day.xpByLesson` for the per-chapter leaderboard, so that map's sum can never exceed `xp`.
  */
-export function creditXp(day: DayRecord, source: XpSource, amount: number): number {
+export function creditXp(day: DayRecord, source: XpSource, amount: number, lessonId?: string | null): number {
   const raw = Math.round(amount)
   if (!Number.isFinite(raw) || raw === 0) return 0
   let credited = raw
@@ -61,5 +63,10 @@ export function creditXp(day: DayRecord, source: XpSource, amount: number): numb
   if (credited === 0) return 0
   day.xp = (day.xp ?? 0) + credited
   day.xpBy = { ...day.xpBy, [source]: Math.max(0, (day.xpBy?.[source] ?? 0) + credited) }
+  if (source !== 'goal' && isLessonId(lessonId)) {
+    const next = Math.max(0, (day.xpByLesson?.[lessonId] ?? 0) + credited)
+    day.xpByLesson = { ...day.xpByLesson, [lessonId]: next }
+    if (next === 0) delete day.xpByLesson[lessonId]
+  }
   return credited
 }
