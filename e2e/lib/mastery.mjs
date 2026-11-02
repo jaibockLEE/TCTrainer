@@ -113,6 +113,8 @@ export async function mastery() {
   check('with the suggestion shown, Continue is above the tab bar and hit-testable at 390x844', !!cover && cover.hit && cover.bottom <= cover.tabsTop, JSON.stringify(cover))
   check('no horizontal overflow on Home at 390px', await noOverflow(page))
   await snap(page, 'home-light-390')
+  // On a phone the suggestion can sit under the fixed tab bar until scrolled; a student scrolls it clear first.
+  await page.$eval('[data-testid="mastery-suggestion"] button', (b) => b.scrollIntoView({ block: 'center' }))
   await page.click('[data-testid="mastery-suggestion"] button')
   await page.waitForSelector('.guided-app', { timeout: 10000 }).catch(() => {})
   check('tapping the suggestion opens that lesson\'s guided run', await exists(page, '.guided-app'))
