@@ -794,3 +794,75 @@ describe('GET /api/admin/groups: the groups a caller may manage', () => {
     expect(r.json).toEqual({ role: 'super', groups: [] })
   })
 })
+
+describe('invite links: the code encrypted at rest, re-revealed to admins only', () => {
+  const invite = (h: ReturnType<typeof harness>, u: Parameters<ReturnType<typeof harness>['call']>[0], id: string) => h.call(u, 'GET', `/api/board/groups/${id}/invite`)
+
+  it('encrypts the code (not plaintext), keeps the hash for joining, and round-trips it', async () => {
+    const h = harness()
+    const o = await h.user('owner')
+    const { id, code } = await groupOf(h, o)
+    const row = await h.db.prepare('SELECT code_hash, code_enc FROM groups WHERE id = ?').bind(id).first<{ code_hash: string; code_enc: string }>()
+    expect(row!.code_enc).toMatch(/^v1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/)
+    expect(row!.code_enc).not.toContain(code)
+    expect(row!.code_hash).not.toContain(code)
+    const r = await invite(h, o, id)
+    expect(r.status).toBe(200)
+    expect(r.json).toEqual({ available: true, code })
+    expect(r.headers.get('Cache-Control')).toBe('no-store')
+    // a fresh random IV every time
+    const { encryptCode } = await import('../board/vault')
+    expect(await encryptCode(h.env, id, code)).not.toBe(await encryptCode(h.env, id, code))
+  })
+
+  it('is bound to the group and the secret: tampering, another group or another secret reveal nothing', async () => {
+    const h = harness()
+    const { encryptCode, decryptCode } = await import('../board/vault')
+    const enc = await encryptCode(h.env, 'group-one-id', 'ABCD2345')
+    expect(await decryptCode(h.env, 'group-one-id', enc)).toBe('ABCD2345')
+    expect(await decryptCode(h.env, 'group-two-id', enc)).toBeNull()
+    expect(await decryptCode({ AUTH_SECRET: 'another-secret-another-secret-another-1' }, 'group-one-id', enc)).toBeNull()
+    expect(await decryptCode(h.env, 'group-one-id', enc.slice(0, -2) + 'AA')).toBeNull()
+    expect(await decryptCode(h.env, 'group-one-id', 'v2' + enc.slice(2))).toBeNull()
+    expect(await decryptCode(h.env, 'group-one-id', null)).toBeNull()
+    expect(await decryptCode(h.env, 'group-one-id', 'garbage')).toBeNull()
+    await expect(encryptCode({}, 'g', 'ABCD2345')).rejects.toThrow() // no usable secret: callers store no encrypted copy
+  })
+
+  it('only someone who may manage the group can reveal it (members, strangers, signed-out, demoted owners cannot)', async () => {
+    const h = harness()
+    const [o, m, x] = [await h.user('owner'), await h.user('mem'), await h.user('stranger')]
+    const { id, code } = await groupOf(h, o)
+    await h.call(m, 'POST', '/api/board/join', { code })
+    expect((await invite(h, m, id)).status).toBe(403)
+    expect((await invite(h, x, id)).status).toBe(403)
+    expect(JSON.stringify((await invite(h, m, id)).json)).not.toContain(code)
+    expect((await h.raw('GET', `/api/board/groups/${id}/invite`)).status).toBe(401)
+    expect((await invite(h, o, 'nonexistent1')).status).toBe(404)
+    await h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind(o.email).run()
+    expect((await invite(h, o, id)).status).toBe(403)
+  })
+
+  it('rotating replaces the revealed code and kills the old one', async () => {
+    const h = harness()
+    const [o, x] = [await h.user('owner'), await h.user('late')]
+    const { id, code } = await groupOf(h, o)
+    const rot = await h.call(o, 'POST', `/api/board/groups/${id}/rotate-code`)
+    expect(rot.headers.get('Cache-Control')).toBe('no-store')
+    const r = await invite(h, o, id)
+    expect(r.json).toEqual({ available: true, code: rot.json.code })
+    expect(r.json.code).not.toBe(code)
+    expect((await h.call(x, 'POST', '/api/board/join', { code })).status).toBe(400)
+    expect((await h.call(x, 'POST', '/api/board/join', { code: r.json.code })).status).toBe(200)
+  })
+
+  it('backfill: a group without an encrypted copy says so, and one rotation fixes it', async () => {
+    const h = harness()
+    const o = await h.user('owner')
+    const { id } = await groupOf(h, o)
+    await h.db.prepare('UPDATE groups SET code_enc = NULL WHERE id = ?').bind(id).run() // as groups made before migration 0007
+    expect((await invite(h, o, id)).json).toEqual({ available: false })
+    const rot = await h.call(o, 'POST', `/api/board/groups/${id}/rotate-code`)
+    expect((await invite(h, o, id)).json).toEqual({ available: true, code: rot.json.code })
+  })
+})
