@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
+import { Leaderboard } from './components/Leaderboard'
+import { showFriendsTab } from './components/leaderboardModel'
 import { Lesson } from './components/Lesson'
 import { NotificationPrompt } from './components/NotificationPrompt'
 import { ProgressView } from './components/ProgressView'
@@ -9,6 +11,7 @@ import { SettingsView } from './components/SettingsView'
 import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
 import { useActiveTimer } from './lib/activeTime'
+import { useAuth } from './lib/auth'
 import { checkDayComplete } from './lib/goal'
 import { syncNotifications } from './lib/notifications'
 import { recordLessonTime } from './lib/progress'
@@ -27,6 +30,7 @@ type View =
   | { name: 'guided'; book: number; lesson: number; back: View }
   | { name: 'progress' }
   | { name: 'settings' }
+  | { name: 'friends' }
 
 /**
  * Counts active time in the guided-lesson view toward today's goal: saves it
@@ -45,6 +49,9 @@ export default function App() {
   const [view, setView] = useState<View>({ name: 'home' })
   // Remounting Home after a session refreshes its counts.
   const [homeKey, setHomeKey] = useState(0)
+  // The Friends tab exists only when the server has the leaderboard on and the learner is signed in.
+  const auth = useAuth()
+  const friends = showFriendsTab(auth.config.leaderboard, auth.status)
 
   // Each screen opens at the top rather than where the last one was scrolled to.
   useEffect(() => { window.scrollTo(0, 0) }, [view])
@@ -83,18 +90,20 @@ export default function App() {
         <h1><span className="brand-mark">TC</span> Trainer</h1>
       </header>
       <main>
-        {view.name === 'home' && (
+        {(view.name === 'home' || (view.name === 'friends' && !friends)) && (
           <Home key={homeKey} onOpenProgress={() => setView({ name: 'progress' })} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />
         )}
         {view.name === 'lesson' && (
           <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onBack={() => setView({ name: 'home' })} />
         )}
         {view.name === 'progress' && <ProgressView onOpenSettings={() => setView({ name: 'settings' })} />}
+        {view.name === 'friends' && friends && <Leaderboard />}
         {view.name === 'settings' && <SettingsView onOpenProgress={() => setView({ name: 'progress' })} />}
       </main>
       <nav className="tabs">
-        <button className={view.name !== 'settings' && view.name !== 'progress' ? 'active' : ''} onClick={() => setView({ name: 'home' })}>Study</button>
+        <button className={view.name !== 'settings' && view.name !== 'progress' && !(view.name === 'friends' && friends) ? 'active' : ''} onClick={() => setView({ name: 'home' })}>Study</button>
         <button className={view.name === 'progress' ? 'active' : ''} aria-current={view.name === 'progress' ? 'page' : undefined} onClick={() => setView({ name: 'progress' })}>Progress</button>
+        {friends && <button className={view.name === 'friends' ? 'active' : ''} aria-current={view.name === 'friends' ? 'page' : undefined} onClick={() => setView({ name: 'friends' })}>Friends</button>}
         <button className={view.name === 'settings' ? 'active' : ''} onClick={() => setView({ name: 'settings' })}>Settings</button>
       </nav>
     </div>

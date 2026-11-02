@@ -1,0 +1,586 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, listMembers, refreshBoard, removeGroupMember, reportNickname,
+  rotateGroupCode, saveProfile, select, useLeaderboard, refreshDue,
+  type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type Member,
+} from '../lib/leaderboard'
+import {
+  CODE_LENGTH, asOfText, canAddGroup, cleanName, codeComplete, daysText, failureCopy, nameProblem, normaliseCode, positionLine, rankText,
+  screenFor, segmentRows, showCode, supportLine, weekChoices, weekHeadline,
+} from './leaderboardModel'
+import './leaderboard.css'
+
+function Problem({ children }: { children: string }) {
+  if (!children) return null
+  return <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{children}</p>
+}
+
+/** Moves focus to an element on the next frame (after React has drawn the new screen). */
+const focusSoon = (el: HTMLElement | null) => { setTimeout(() => el?.focus(), 0) }
+
+// ---- shared pieces ------------------------------------------------------------------------------
+
+/** A one-time code (new group, rotated code): shown once with a copy button. */
+function CodePanel({ title, code, onDone }: { title: string; code: string; onDone: () => void }) {
+  const headRef = useRef<HTMLHeadingElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [msg, setMsg] = useState('')
+  useEffect(() => { headRef.current?.focus() }, [])
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setMsg('Copied. Paste it into a message to your group.')
+      return
+    } catch { /* fall through to the manual way */ }
+    const el = inputRef.current
+    if (el) {
+      el.focus(); el.select()
+      try { if (document.execCommand('copy')) { setMsg('Copied.'); return } } catch { /* ignore */ }
+    }
+    setMsg('Select the code and copy it.')
+  }
+  return (
+    <div className="lb-code-panel" role="group" aria-labelledby="lb-code-h">
+      <h3 id="lb-code-h" tabIndex={-1} ref={headRef}>{title}</h3>
+      <p>This is the only time we show the code. Send it to the people you want in your group.</p>
+      <label className="lb-field">
+        <span>Join code</span>
+        <input ref={inputRef} className="lb-code lb-code-shown" readOnly value={showCode(code)} onFocus={(e) => e.currentTarget.select()} />
+      </label>
+      <p className="visually-hidden" role="status" aria-live="polite">{msg}</p>
+      {msg && <p className="note" aria-hidden="true">{msg}</p>}
+      <div className="buttons">
+        <button type="button" className="secondary" onClick={copy}>Copy code</button>
+        <button type="button" className="primary" onClick={onDone}>I've saved it</button>
+      </div>
+    </div>
+  )
+}
+
+/** An inline "are you sure": the safe button is focused first. */
+function Confirm({ text, yes, onYes, onNo, danger = false, busy = false }: { text: ReactNode; yes: string; onYes: () => void; onNo: () => void; danger?: boolean; busy?: boolean }) {
+  const no = useRef<HTMLButtonElement>(null)
+  useEffect(() => { no.current?.focus() }, [])
+  return (
+    <div className="lb-confirm" role="group" aria-label="Please confirm">
+      <p>{text}</p>
+      <div className="buttons">
+        <button ref={no} type="button" className="secondary" onClick={onNo}>Cancel</button>
+        <button type="button" className={danger ? 'danger' : 'primary'} disabled={busy} onClick={onYes}>{yes}</button>
+      </div>
+    </div>
+  )
+}
+
+interface ProfileDraft { avatar: string; nickname: string }
+
+function ProfileFields({ me, draft, onChange, idPrefix }: { me: BoardMe; draft: ProfileDraft; onChange: (d: ProfileDraft) => void; idPrefix: string }) {
+  const p = me.profile
+  const problem = p.customNamesAllowed && draft.nickname.trim() ? nameProblem(draft.nickname, 20) : ''
+  return (
+    <div className="lb-profile">
+      <p>
+        Your nickname: <strong>{cleanName(draft.nickname) && p.customNamesAllowed ? cleanName(draft.nickname) : p.defaultNickname}</strong>
+        <span className="note small"> {p.customNamesAllowed ? '' : '(made up for you)'}</span>
+      </p>
+      {p.customNamesAllowed && (
+        <label className="lb-field">
+          <span>Your own nickname (optional)</span>
+          <input
+            value={draft.nickname} onChange={(e) => onChange({ ...draft, nickname: e.target.value })} maxLength={40} autoComplete="off"
+            spellCheck={false} aria-invalid={!!problem} aria-describedby={`${idPrefix}-nick-help`}
+          />
+          <span id={`${idPrefix}-nick-help`} className="note small">{problem || 'Never use your real name. 2 to 20 letters or numbers. Leave it empty to keep the made-up one.'}</span>
+        </label>
+      )}
+      <fieldset className="lb-emoji-set">
+        <legend>Your emoji</legend>
+        <div className="lb-emoji-grid" role="radiogroup" aria-label="Your emoji">
+          {me.avatars.map((a) => (
+            <label key={a} className="lb-emoji">
+              <input type="radio" name={`${idPrefix}-avatar`} value={a} checked={draft.avatar === a} onChange={() => onChange({ ...draft, avatar: a })} />
+              <span aria-hidden="true">{a}</span>
+              <span className="visually-hidden">{a}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  )
+}
+
+const patchFrom = (me: BoardMe, d: ProfileDraft) => ({
+  avatar: d.avatar,
+  ...(me.profile.customNamesAllowed ? { nickname: cleanName(d.nickname) || null } : {}),
+})
+const draftOf = (me: BoardMe): ProfileDraft => ({ avatar: me.profile.avatar, nickname: me.profile.customNickname ? me.profile.nickname : '' })
+const draftInvalid = (me: BoardMe, d: ProfileDraft) => me.profile.customNamesAllowed && !!d.nickname.trim() && !!nameProblem(d.nickname, 20)
+
+// ---- first visit --------------------------------------------------------------------------------
+
+function Intro({ s, me }: { s: BoardState; me: BoardMe }) {
+  const [draft, setDraft] = useState(() => draftOf(me))
+  const turnOn = async () => {
+    if (draftInvalid(me, draft)) return
+    await saveProfile({ ...patchFrom(me, draft), visible: true })
+  }
+  return (
+    <div className="lb-card">
+      <h3 id="lb-step-h" tabIndex={-1}>Practise together</h3>
+      <p>Compare your weekly practice with a small group. Only your nickname, emoji, weekly XP and active days are shown to group members. Never your email or real name. Off until you turn it on.</p>
+      <ProfileFields me={me} draft={draft} onChange={setDraft} idPrefix="intro" />
+      <Problem>{failureCopy(s.error)}</Problem>
+      <div className="buttons">
+        <button type="button" className="primary" disabled={s.busy || draftInvalid(me, draft)} onClick={turnOn}>{s.busy ? 'Turning on...' : 'Turn on and join a group'}</button>
+      </div>
+      <p className="note small">You choose a group on the next step. You can turn this off or delete it all at any time.</p>
+    </div>
+  )
+}
+
+// ---- join or create -----------------------------------------------------------------------------
+
+function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
+  const [code, setCode] = useState('')
+  const [err, setErr] = useState<string>('')
+  const btn = useRef<HTMLButtonElement>(null)
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!codeComplete(code) || s.busy) return
+    setErr('')
+    const res = await joinWithCode(code)
+    if (res.ok) { say(`You joined ${res.data.name}.`); setCode('') } else setErr(failureCopy(res.kind))
+  }
+  return (
+    <form className="lb-card lb-form" onSubmit={submit}>
+      <h3>Join with a code</h3>
+      <label className="lb-field">
+        <span>Group code ({CODE_LENGTH} characters)</span>
+        <input
+          className="lb-code" value={showCode(code)} autoComplete="off" autoCapitalize="characters" spellCheck={false}
+          aria-describedby="lb-join-help"
+          onChange={(e) => {
+            const v = normaliseCode(e.target.value)
+            setCode(v)
+            setErr('')
+            if (v.length === CODE_LENGTH) focusSoon(btn.current)
+          }}
+        />
+      </label>
+      <p id="lb-join-help" className="note small">Ask the group's owner for the code. Capitals and spaces do not matter.</p>
+      <Problem>{err}</Problem>
+      <div className="buttons">
+        <button ref={btn} type="submit" className="primary" disabled={!codeComplete(code) || s.busy}>{s.busy ? 'Joining...' : 'Join group'}</button>
+      </div>
+    </form>
+  )
+}
+
+function CreateForm({ s, onCreated }: { s: BoardState; onCreated: (code: string, name: string) => void }) {
+  const [name, setName] = useState('')
+  const [err, setErr] = useState('')
+  const problem = name.trim() ? nameProblem(name, 30) : ''
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (s.busy || !name.trim() || problem) return
+    setErr('')
+    const res = await createNewGroup(cleanName(name))
+    if (res.ok) { onCreated(res.data.code, res.data.group.name); setName('') } else setErr(failureCopy(res.kind))
+  }
+  return (
+    <form className="lb-card lb-form" onSubmit={submit}>
+      <h3>Create a group</h3>
+      <label className="lb-field">
+        <span>Group name</span>
+        <input value={name} onChange={(e) => { setName(e.target.value); setErr('') }} maxLength={60} autoComplete="off" aria-invalid={!!problem} aria-describedby="lb-create-help" />
+      </label>
+      <p id="lb-create-help" className="note small">{problem || "For example “Class 3B”. Up to 30 letters, numbers or spaces. Members see this name."}</p>
+      <Problem>{err}</Problem>
+      <div className="buttons">
+        <button type="submit" className="primary" disabled={s.busy || !name.trim() || !!problem}>{s.busy ? 'Creating...' : 'Create group'}</button>
+      </div>
+    </form>
+  )
+}
+
+function GroupsEntry({ s, say, onCreated, onBack }: { s: BoardState; say: (m: string) => void; onCreated: (code: string, name: string) => void; onBack?: () => void }) {
+  return (
+    <>
+      <h3 id="lb-step-h" tabIndex={-1}>{onBack ? 'Add another group' : 'Find your group'}</h3>
+      {!onBack && <p>You are in. Join a group with a code, or start one and share its code.</p>}
+      <JoinForm s={s} say={say} />
+      <CreateForm s={s} onCreated={onCreated} />
+      {onBack && <div className="buttons"><button type="button" className="secondary" onClick={onBack}>Back</button></div>}
+    </>
+  )
+}
+
+// ---- the board ----------------------------------------------------------------------------------
+
+function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; now: number; say: (m: string) => void }) {
+  const board = s.board!
+  const [reporting, setReporting] = useState<string | null>(null)
+  const anyRank = board.rows.some((r) => r.rank !== undefined)
+  const steady = board.view === 'steady'
+  const cols = (anyRank ? 4 : 3) + 1
+  const doReport = async (r: BoardRow) => {
+    const res = await reportNickname(group.id, r.key)
+    setReporting(null)
+    say(res.ok ? 'Thanks. The group owner can take a look at that nickname.' : failureCopy(res.kind))
+  }
+  const segs = segmentRows(board.rows)
+  const caption = `${steady ? 'Days practised' : 'Weekly XP'} in ${group.name}, ${weekHeadline(board.week, now).toLowerCase()}`
+  return (
+    <div className="lb-table-wrap">
+      <table className="lb-table">
+        <caption className="visually-hidden">{caption}</caption>
+        <thead>
+          <tr>
+            {anyRank && <th scope="col" className="lb-rank">Rank</th>}
+            <th scope="col">Learner</th>
+            <th scope="col" className={`lb-num${steady ? '' : ' lb-main'}`}>XP</th>
+            <th scope="col" className={`lb-num${steady ? ' lb-main' : ''}`}>Days</th>
+            <th scope="col" className="lb-act"><span className="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {segs.map((seg, i) => {
+            if (seg.type === 'gap') {
+              return <tr key={`gap${i}`} className="lb-gap"><td colSpan={cols}>and the learners next to you</td></tr>
+            }
+            const r = seg.row
+            return (
+              <FragmentRow key={r.key}>
+                <tr className={r.isMe ? 'lb-me' : undefined} aria-current={r.isMe ? 'true' : undefined}>
+                  {anyRank && <td className="lb-rank">{rankText(r)}</td>}
+                  <th scope="row">
+                    <span className="lb-avatar" aria-hidden="true">{r.avatar}</span>
+                    <span className="lb-name">{r.nickname}</span>
+                    {r.isMe && <span className="lb-you"> (You)</span>}
+                  </th>
+                  <td className={`lb-num${steady ? '' : ' lb-main'}`}>{r.xp.toLocaleString('en-US')}</td>
+                  <td className={`lb-num${steady ? ' lb-main' : ''}`}>{daysText(r.activeDays)}</td>
+                  <td className="lb-act">
+                    {!r.isMe && (
+                      <button type="button" className="lb-report" aria-label={`Report the nickname ${r.nickname}`} aria-expanded={reporting === r.key} onClick={() => setReporting(reporting === r.key ? null : r.key)}>
+                        <span aria-hidden="true">⚑</span>
+                      </button>
+                    )}
+                  </td>
+                </tr>
+                {reporting === r.key && (
+                  <tr className="lb-confirm-row">
+                    <td colSpan={cols}>
+                      <Confirm
+                        text={`Report the nickname “${r.nickname}” to the group owner? They will see it was reported and can take a look.`}
+                        yes="Report nickname" busy={s.busy} onYes={() => doReport(r)} onNo={() => setReporting(null)}
+                      />
+                    </td>
+                  </tr>
+                )}
+              </FragmentRow>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** tbody children must be rows; a keyed wrapper for two sibling rows. */
+function FragmentRow({ children }: { children: ReactNode }) { return <>{children}</> }
+
+function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: BoardMe; now: number; say: (m: string) => void; openSettings: () => void }) {
+  const choices = weekChoices(now)
+  const group = me.groups.find((g) => g.id === s.sel.group) ?? me.groups[0]!
+  const board = s.board
+  const offline = s.stale || (s.error === 'network' && !!board)
+  const weekValue = s.sel.week ?? ''
+  const refresh = async () => {
+    if (!refreshDue(s.boardAt, Date.now())) { say(`Already up to date. You can refresh again in about a minute.`); return }
+    const did = await refreshBoard({ force: true })
+    say(did ? 'Updated.' : 'Already up to date.')
+  }
+  const setView = (view: BoardView) => select({ view })
+
+  return (
+    <>
+      <div className="lb-top">
+        <h3 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h3>
+        <button type="button" className="secondary lb-gear" onClick={openSettings}>Settings</button>
+      </div>
+      {me.groups.length > 1 && (
+        <label className="lb-field lb-select">
+          <span>Group</span>
+          <select value={group.id} onChange={(e) => select({ group: e.target.value })}>
+            {me.groups.map((g) => <option key={g.id} value={g.id}>{g.name} ({g.memberCount})</option>)}
+          </select>
+        </label>
+      )}
+      <p className="note lb-members">{group.memberCount} {group.memberCount === 1 ? 'member' : 'members'}</p>
+
+      {!me.profile.visible && (
+        <div className="lb-banner" role="status">
+          <p><strong>You are hidden from your group.</strong> Nobody sees your nickname or score.</p>
+          <div className="buttons"><button type="button" className="primary" disabled={s.busy} onClick={() => saveProfile({ visible: true })}>Show me to my group</button></div>
+        </div>
+      )}
+
+      <div className="lb-controls">
+        <label className="lb-field lb-select">
+          <span>Week</span>
+          <select value={weekValue} onChange={(e) => select({ week: e.target.value || null })}>
+            {choices.map((c) => <option key={c.start ?? 'now'} value={c.start ?? ''}>{c.label}</option>)}
+          </select>
+        </label>
+        <div className="lb-seg" role="group" aria-label="What to rank by">
+          <button type="button" aria-pressed={s.sel.view === 'xp'} onClick={() => setView('xp')}>Weekly XP</button>
+          <button type="button" aria-pressed={s.sel.view === 'steady'} onClick={() => setView('steady')}>Steady learners</button>
+        </div>
+      </div>
+      <p className="note small">{s.sel.view === 'steady' ? 'Steady learners ranks the days you practised, out of 7. Small, regular practice counts most.' : 'Weekly XP is what you earned in the week. Each week starts again at zero for everyone.'}</p>
+
+      {board ? (
+        <>
+          <p className="lb-support">{supportLine(board, now)}</p>
+          {positionLine(board) && <p className="lb-position">{positionLine(board)}</p>}
+          {board.rows.length > 0
+            ? <BoardTable s={s} group={group} now={now} say={say} />
+            : <p className="lb-empty">Nobody is on this board for this week yet. A short practice puts you here.</p>}
+          {!board.me.showRank && board.rows.length === 0 && board.me.visible && <p className="lb-empty">Your rank is hidden.</p>}
+        </>
+      ) : s.loading ? (
+        <p className="note">Loading the board...</p>
+      ) : (
+        <p className="lb-empty">{s.error ? failureCopy(s.error) : 'No board to show yet.'}</p>
+      )}
+
+      <div className="lb-foot">
+        <p className="note lb-asof" data-offline={offline || undefined}>
+          {offline && 'Offline. Showing the last board saved on this device. '}
+          {board ? asOfText(board.generatedAt, now, offline) : ''}
+        </p>
+        <button type="button" className="secondary" disabled={s.loading} onClick={refresh}>{s.loading ? 'Refreshing...' : 'Refresh'}</button>
+      </div>
+      {s.error && board && s.error !== 'network' && <Problem>{failureCopy(s.error)}</Problem>}
+      <p className="note small lb-honest">Scores come from each learner's own practice record. This is for friendly company, not a contest.</p>
+    </>
+  )
+}
+
+// ---- settings -----------------------------------------------------------------------------------
+
+function OwnerTools({ s, group, memberCap, onCode, say }: { s: BoardState; group: BoardGroup; memberCap: number; onCode: (code: string, name: string) => void; say: (m: string) => void }) {
+  const [members, setMembers] = useState<Member[] | null>(null)
+  const [err, setErr] = useState('')
+  const [rotate, setRotate] = useState(false)
+  const [removing, setRemoving] = useState<string | null>(null)
+  const load = async () => {
+    const res = await listMembers(group.id)
+    if (res.ok) { setMembers(res.data); setErr('') } else setErr(failureCopy(res.kind))
+  }
+  const remove = async (m: Member) => {
+    const res = await removeGroupMember(group.id, m.key)
+    setRemoving(null)
+    if (res.ok) { say(`${m.nickname} was removed from the group.`); await load() } else setErr(failureCopy(res.kind))
+  }
+  const clear = async (m: Member) => {
+    const res = await clearMemberReport(group.id, m.key)
+    if (res.ok) { say(`Report cleared for ${m.nickname}.`); await load() } else setErr(failureCopy(res.kind))
+  }
+  const doRotate = async () => {
+    const res = await rotateGroupCode(group.id)
+    setRotate(false)
+    if (res.ok) onCode(res.data, group.name); else setErr(failureCopy(res.kind))
+  }
+  return (
+    <div className="lb-owner">
+      <h5>Owner tools</h5>
+      <p className="note">{group.memberCount} of {memberCap} places used.</p>
+      <Problem>{err}</Problem>
+      <div className="buttons">
+        <button type="button" className="secondary" onClick={load}>{members ? 'Reload members' : 'Show members'}</button>
+        <button type="button" className="secondary" onClick={() => setRotate(true)}>Rotate code</button>
+      </div>
+      {rotate && <Confirm text="Make a new join code? The old code stops working. People already in the group stay in." yes="Make a new code" busy={s.busy} onYes={doRotate} onNo={() => setRotate(false)} />}
+      {members && (
+        <ul className="lb-members-list">
+          {members.map((m) => (
+            <li key={m.key}>
+              <div className="lb-m-name">
+                <span aria-hidden="true">{m.avatar}</span> <strong>{m.nickname}</strong>
+                {m.isMe && <span className="lb-you"> (You)</span>}
+                {m.role === 'owner' && <span className="lb-tag">Owner</span>}
+                {m.reported && <span className="lb-tag">Reported</span>}
+              </div>
+              {!m.isMe && (
+                <div className="buttons">
+                  {m.reported && <button type="button" className="secondary" disabled={s.busy} onClick={() => clear(m)} aria-label={`Report cleared for ${m.nickname}`}>Report cleared</button>}
+                  <button type="button" className="secondary" disabled={s.busy} onClick={() => setRemoving(m.key)} aria-label={`Remove ${m.nickname}`}>Remove</button>
+                </div>
+              )}
+              {removing === m.key && <Confirm text={`Remove ${m.nickname} from ${group.name}?`} yes="Remove" danger busy={s.busy} onYes={() => remove(m)} onNo={() => setRemoving(null)} />}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+function Settings({ s, me, say, onBack, onAdd, onCode }: {
+  s: BoardState; me: BoardMe; say: (m: string) => void; onBack: () => void; onAdd: () => void; onCode: (code: string, name: string) => void
+}) {
+  const [draft, setDraft] = useState(() => draftOf(me))
+  const [leaving, setLeaving] = useState<string | null>(null)
+  const [deleting, setDeleting] = useState(false)
+  const [err, setErr] = useState('')
+  const p = me.profile
+  const save = async () => {
+    const res = await saveProfile(patchFrom(me, draft))
+    if (res.ok) { say('Saved.'); setErr('') } else setErr(failureCopy(res.kind))
+  }
+  const toggle = async (patch: { visible?: boolean; showRank?: boolean }, msg: string) => {
+    const res = await saveProfile(patch)
+    if (res.ok) { say(msg); setErr('') } else setErr(failureCopy(res.kind))
+  }
+  const leave = async (g: BoardGroup) => {
+    const res = await leaveGroup(g.id)
+    setLeaving(null)
+    if (res.ok) { say(`You left ${g.name}.`); onBack() } else setErr(failureCopy(res.kind))
+  }
+  const wipe = async () => {
+    const res = await deleteMyData()
+    setDeleting(false)
+    if (res.ok) { say('Your leaderboard data was deleted. Your progress and sync are unchanged.'); onBack() } else setErr(failureCopy(res.kind))
+  }
+  const unchanged = draft.avatar === p.avatar && cleanName(draft.nickname) === (p.customNickname ? p.nickname : '')
+  return (
+    <div className="lb-settings">
+      <div className="lb-top">
+        <h3 id="lb-step-h" tabIndex={-1}>Friends settings</h3>
+        <button type="button" className="secondary lb-gear" onClick={onBack}>Back to board</button>
+      </div>
+      <Problem>{err}</Problem>
+
+      <div className="lb-card">
+        <h4>Privacy</h4>
+        <label className="lb-check">
+          <input type="checkbox" checked={p.visible} disabled={s.busy} onChange={(e) => toggle({ visible: e.target.checked }, e.target.checked ? 'You are shown to your group.' : 'You are hidden from your group.')} />
+          <span>Show me to my group</span>
+        </label>
+        <label className="lb-check">
+          <input type="checkbox" checked={!p.showRank} disabled={s.busy} onChange={(e) => toggle({ showRank: !e.target.checked }, e.target.checked ? 'Your rank is hidden.' : 'Your rank is shown.')} />
+          <span>Hide my rank (I see only my own score)</span>
+        </label>
+      </div>
+
+      <div className="lb-card">
+        <h4>Nickname and emoji</h4>
+        <ProfileFields me={me} draft={draft} onChange={setDraft} idPrefix="set" />
+        <div className="buttons"><button type="button" className="primary" disabled={s.busy || unchanged || draftInvalid(me, draft)} onClick={save}>Save</button></div>
+      </div>
+
+      <div className="lb-card">
+        <h4>Your groups</h4>
+        {me.groups.map((g) => (
+          <div key={g.id} className="lb-group">
+            <p><strong>{g.name}</strong> <span className="lb-tag">{g.role === 'owner' ? 'Owner' : 'Member'}</span></p>
+            <div className="buttons">
+              <button type="button" className="secondary" onClick={() => setLeaving(g.id)} aria-label={`Leave ${g.name}`}>Leave group</button>
+            </div>
+            {leaving === g.id && <Confirm text={`Leave ${g.name}? You can join again with a code. Your progress is not affected.`} yes="Leave group" danger busy={s.busy} onYes={() => leave(g)} onNo={() => setLeaving(null)} />}
+            {g.role === 'owner' && <OwnerTools s={s} group={g} memberCap={me.limits.memberCap} onCode={onCode} say={say} />}
+          </div>
+        ))}
+        {canAddGroup(me) && <div className="buttons"><button type="button" className="secondary" onClick={onAdd}>Join or create another group</button></div>}
+      </div>
+
+      <div className="lb-card">
+        <h4>Delete my leaderboard data</h4>
+        <p>This removes your nickname, emoji and weekly scores and takes you out of every group. Your progress and sync are not affected.</p>
+        {deleting
+          ? <Confirm text="Delete my leaderboard data for good? You can turn Friends on again later." yes="Delete my leaderboard data" danger busy={s.busy} onYes={wipe} onNo={() => setDeleting(false)} />
+          : <div className="buttons"><button type="button" className="danger" onClick={() => setDeleting(true)}>Delete my leaderboard data</button></div>}
+      </div>
+    </div>
+  )
+}
+
+// ---- screen -------------------------------------------------------------------------------------
+
+/** The clock for "x minutes ago" labels: ticks locally every 30 s, never touches the network. */
+function useNow(version: unknown): number {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 30_000)
+    return () => clearInterval(t)
+  }, [])
+  // Also re-read the clock whenever the board changes (a refresh, going offline).
+  useEffect(() => {
+    const t = setTimeout(() => setNow(Date.now()), 0)
+    return () => clearTimeout(t)
+  }, [version])
+  return now
+}
+
+type Mode = 'main' | 'settings' | 'add'
+
+export function Leaderboard() {
+  const s = useLeaderboard()
+  const [mode, setMode] = useState<Mode>('main')
+  const [notice, setNotice] = useState('')
+  const [shown, setShown] = useState<{ code: string; title: string } | null>(null)
+  const headRef = useRef<HTMLHeadingElement>(null)
+
+  // Fetch when the tab opens and when the app comes back to the foreground. The store throttles to once a minute.
+  useEffect(() => {
+    void refreshBoard()
+    const onVisible = () => { if (document.visibilityState === 'visible') void refreshBoard() }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('focus', onVisible)
+    return () => { document.removeEventListener('visibilitychange', onVisible); window.removeEventListener('focus', onVisible) }
+  }, [])
+
+  const me = s.me
+  const screen = screenFor(me, s.ready)
+  const effective = shown ? 'code' : mode === 'main' ? screen : mode
+  // After a step change (turned on, joined, created, opened settings) move focus to that step's heading.
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) { first.current = false; return }
+    if (effective !== 'code') focusSoon(document.getElementById('lb-step-h'))
+  }, [effective])
+
+  const say = (m: string) => setNotice(m)
+  const now = useNow(`${s.boardAt}|${s.error}|${s.loading}`)
+  const onCreated = (code: string, name: string) => { setShown({ code, title: `${name} is ready` }); setMode('main') }
+  const onCode = (code: string, name: string) => setShown({ code, title: `New code for ${name}` })
+
+  let body: ReactNode
+  if (shown) {
+    body = <CodePanel title={shown.title} code={shown.code} onDone={() => { setShown(null); setNotice('Code saved. It will not be shown again.'); setMode('main') }} />
+  } else if (!me) {
+    body = screen === 'loading'
+      ? <p className="note">Loading Friends...</p>
+      : <div className="lb-card"><Problem>{failureCopy(s.error ?? 'other')}</Problem><div className="buttons"><button type="button" className="secondary" onClick={() => void refreshBoard({ force: true })}>Try again</button></div></div>
+  } else if (mode === 'settings') {
+    body = <Settings s={s} me={me} say={say} onBack={() => setMode('main')} onAdd={() => { setNotice(''); setMode('add') }} onCode={onCode} />
+  } else if (mode === 'add') {
+    body = <GroupsEntry s={s} say={(m) => { say(m); setMode('main') }} onCreated={onCreated} onBack={() => setMode('settings')} />
+  } else if (screen === 'intro') {
+    body = <Intro s={s} me={me} />
+  } else if (screen === 'groups') {
+    body = <GroupsEntry s={s} say={say} onCreated={onCreated} />
+  } else {
+    body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={() => { setNotice(''); setMode('settings') }} />
+  }
+
+  return (
+    <section className="lb" aria-labelledby="lb-h" data-screen={effective}>
+      <h2 id="lb-h" tabIndex={-1} ref={headRef}>Friends</h2>
+      <p className="note lb-notice" role="status" aria-live="polite">{notice}</p>
+      {body}
+    </section>
+  )
+}

@@ -1,0 +1,489 @@
+// Friends (leaderboard) screen against a FAKE server: puppeteer request interception answers /api/*, so no Worker is needed.
+// The fake keeps an in-memory model (profile, groups, members, reports, scores) that follows the real routes' contract:
+// opt-in, create group (code shown once), join with wrong/right code, board with ties and hidden rank, steady view, last week,
+// report, owner remove/rotate/clear, leave, delete my data, offline cached board, flag off / signed out hide the tab, layout, screenshots.
+import { createHash } from 'node:crypto'
+import { resolve } from 'node:path'
+import { ARTIFACTS, check, env, errors, newPage, wait } from './harness.mjs'
+
+const TAG = 'LB'
+const AVATARS = ['🦦', '🐼', '🦊', '🐯', '🦉', '🐙', '🦄', '🐢', '🦋', '🐬', '🦁', '🐸', '🐧', '🦒', '🐨', '🦔', '🐝', '🦜', '🐳', '🦀', '🐞', '🦥', '🐘', '🦩']
+const CLASS_CODE = 'ABCD2345'
+const NEW_CODE = 'KMNPQRST'
+const ROTATED = 'WXYZ6789'
+const key = (g, n) => createHash('sha256').update(`${g}:${n}`).digest('hex').slice(0, 16)
+
+const mondayOf = (ms) => {
+  const d = new Date(ms)
+  const dow = (d.getUTCDay() + 6) % 7
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow)).toISOString().slice(0, 10)
+}
+const addDays = (s, n) => new Date(Date.parse(s + 'T00:00:00Z') + n * 86_400_000).toISOString().slice(0, 10)
+
+// name, avatar, xp, days, last-week xp, last-week days
+const OTHERS = [
+  ['Calm Panda', '🐼', 320, 6, 200, 5], ['Quick Fox', '🦊', 310, 5, 220, 4], ['Gentle Owl', '🦉', 310, 5, 100, 3], ['Bright Tiger', '🐯', 280, 5, 90, 3],
+  ['Happy Frog', '🐸', 260, 4, 80, 3], ['Kind Whale', '🐳', 240, 4, 70, 2], ['Brave Crab', '🦀', 200, 4, 60, 2], ['Merry Duck', '🐧', 180, 3, 50, 2],
+  ['Soft Koala', '🐨', 150, 3, 40, 2], ['Wise Turtle', '🐢', 120, 2, 30, 1], ['Sunny Bee', '🐝', 90, 2, 20, 1], ['Lucky Ladybug', '🐞', 80, 2, 10, 1],
+  ['Tiny Hedgehog', '🦔', 60, 1, 5, 1], ['Slow Sloth', '🦥', 30, 1, 0, 0],
+]
+
+/** One fake backend per page. `s` is its mutable state (read it in checks). */
+function installFake(page, { leaderboard = true, signedIn = true, customNames = false } = {}) {
+  const s = {
+    leaderboard, signedIn, customNames, offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
+    profile: { visible: false, showRank: true, custom: null, avatar: '🦦', nick: 'Brave Otter' },
+    me: { xp: 70, days: 2, lastXp: 55, lastDays: 4 },
+    groups: [], // {id, name, code, members:[{key,nick,avatar,role,reported,xp,days,lastXp,lastDays,me}]}
+  }
+  const reply = (req, status, body) => req.respond({ status, contentType: 'application/json', headers: { 'Cache-Control': 'no-store' }, body: JSON.stringify(body) })
+  const joinClass = () => {
+    const id = 'grp-class3b-001'
+    const g = {
+      id, name: 'Class 3B', code: CLASS_CODE,
+      members: [
+        ...OTHERS.map(([n, a, xp, days, lx, ld]) => ({ key: key(id, n), nick: n, avatar: a, role: 'member', reported: false, xp, days, lastXp: lx, lastDays: ld })),
+      ],
+    }
+    return g
+  }
+  const classGroup = joinClass()
+  const meKey = (g) => key(g.id, 'me')
+  const nickOf = () => s.profile.custom ?? s.profile.nick
+  const groupJson = (g) => ({ id: g.id, name: g.name, role: g.ownerMe ? 'owner' : 'member', memberCount: g.members.length + 1 })
+  const profileJson = () => ({ visible: s.profile.visible, showRank: s.profile.showRank, nickname: nickOf(), defaultNickname: s.profile.nick, customNickname: s.profile.custom !== null, avatar: s.profile.avatar, customNamesAllowed: s.customNames })
+  const board = (g, week, view) => {
+    const cur = mondayOf(Date.now())
+    const last = week !== cur
+    const val = (m) => ({ xp: last ? m.lastXp : m.xp, days: last ? m.lastDays : m.days })
+    const entries = g.members.filter((m) => !m.hidden).map((m) => ({ key: m.key, nickname: m.nick, avatar: m.avatar, ...val(m), isMe: false }))
+    const mine = { key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, xp: last ? s.me.lastXp : s.me.xp, days: last ? s.me.lastDays : s.me.days, isMe: true }
+    if (s.profile.visible) entries.push(mine)
+    const cmp = (a, b) => (view === 'steady' ? b.days - a.days || b.xp - a.xp : b.xp - a.xp || b.days - a.days)
+    entries.sort((a, b) => cmp(a, b) || (a.key < b.key ? -1 : 1))
+    entries.forEach((e, i) => { e.rank = i > 0 && cmp(entries[i - 1], e) === 0 ? entries[i - 1].rank : i + 1 })
+    const out = (e, withRank) => ({ ...(withRank ? { rank: e.rank } : {}), key: e.key, nickname: e.nickname, avatar: e.avatar, xp: e.xp, activeDays: e.days, isMe: e.isMe })
+    let rows
+    if (!s.profile.showRank) rows = s.profile.visible ? [out(mine, false)] : []
+    else {
+      const idx = entries.findIndex((e) => e.isMe)
+      const pick = new Set()
+      for (let i = 0; i < Math.min(10, entries.length); i++) pick.add(i)
+      if (idx >= 10) { pick.add(idx - 1); pick.add(idx); if (idx + 1 < entries.length) pick.add(idx + 1) }
+      rows = [...pick].sort((a, b) => a - b).map((i) => out(entries[i], true))
+    }
+    const meE = entries.find((e) => e.isMe)
+    return {
+      group: { id: g.id, name: g.name, memberCount: g.members.length + 1 }, week, view, generatedAt: Date.now(), rows,
+      me: { key: mine.key, nickname: mine.nickname, avatar: mine.avatar, xp: mine.xp, activeDays: mine.days, visible: s.profile.visible, showRank: s.profile.showRank, ...(s.profile.showRank && s.profile.visible ? { rank: meE.rank } : {}) },
+    }
+  }
+
+  page.on('request', (req) => {
+    const url = new URL(req.url())
+    if (!url.pathname.startsWith('/api/')) return req.continue()
+    if (s.offline) return req.abort('internetdisconnected')
+    const m = req.method()
+    const h = req.headers()
+    let body = {}
+    try { body = req.postData() ? JSON.parse(req.postData()) : {} } catch { /* not JSON */ }
+    const p = url.pathname
+    s.calls.push({ m, path: p, query: Object.fromEntries(url.searchParams), body, tct: h['x-tct'] })
+    if (p === '/api/config') return reply(req, 200, { accounts: true, leaderboard: s.leaderboard })
+    if (p === '/api/account/me') {
+      return s.signedIn ? reply(req, 200, { email: 'a***@example.com', createdAt: Date.now(), devices: [] }) : reply(req, 401, { error: 'unauthorized' })
+    }
+    if (!p.startsWith('/api/board')) return reply(req, 404, { error: 'not_found' })
+    if (!s.leaderboard) return reply(req, 404, { error: 'not_found' })
+    if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
+    if (m !== 'GET' && h['x-tct'] !== '1') return reply(req, 403, { error: 'forbidden' })
+    if (p === '/api/board/me' && m === 'GET') {
+      return reply(req, 200, { profile: profileJson(), avatars: AVATARS, groups: s.groups.map(groupJson), week: { start: mondayOf(Date.now()), xp: s.me.xp, activeDays: s.me.days }, limits: { maxGroups: 5, memberCap: 60 } })
+    }
+    if (p === '/api/board/me' && m === 'DELETE') {
+      s.groups = []; s.profile = { visible: false, showRank: true, custom: null, avatar: '🦦', nick: 'Brave Otter' }
+      return reply(req, 200, { ok: true })
+    }
+    if (p === '/api/board/profile' && m === 'PUT') {
+      if ('visible' in body) s.profile.visible = body.visible
+      if ('showRank' in body) s.profile.showRank = body.showRank
+      if (body.avatar) s.profile.avatar = body.avatar
+      if ('nickname' in body) s.profile.custom = body.nickname || null
+      return reply(req, 200, { profile: profileJson() })
+    }
+    if (p === '/api/board/groups' && m === 'POST') {
+      const id = 'grp-club-' + (s.groups.length + 1) + '-xyz'
+      const g = { id, name: body.name, code: NEW_CODE, ownerMe: true, members: [
+        { key: key(id, 'Calm'), nick: 'Calm Panda', avatar: '🐼', role: 'member', reported: false, xp: 10, days: 1, lastXp: 0, lastDays: 0 },
+        { key: key(id, 'Odd'), nick: 'Odd Fox', avatar: '🦊', role: 'member', reported: true, xp: 20, days: 1, lastXp: 0, lastDays: 0 },
+      ] }
+      s.groups.push(g)
+      return reply(req, 201, { group: groupJson(g), code: NEW_CODE })
+    }
+    if (p === '/api/board/join' && m === 'POST') {
+      if (s.rateLimited) return reply(req, 429, { error: 'rate_limited', message: 'Too many tries.' })
+      const code = String(body.code ?? '')
+      const g = [classGroup, ...s.groups].find((x) => x.code === code)
+      if (!g) return reply(req, 400, { error: 'bad_code', message: 'That code did not work' })
+      if (!s.groups.includes(g)) s.groups.push(g)
+      return reply(req, 200, { group: groupJson(g) })
+    }
+    const act = /^\/api\/board\/groups\/([^/]+)\/(leave|rotate-code|report|members)$/.exec(p)
+    if (act) {
+      const g = s.groups.find((x) => x.id === act[1])
+      if (!g) return reply(req, 404, { error: 'not_found' })
+      if (act[2] === 'leave') { s.groups = s.groups.filter((x) => x !== g); return reply(req, 200, { ok: true }) }
+      if (act[2] === 'report') {
+        const t = g.members.find((x) => x.key === body.key)
+        if (!t) return reply(req, 404, { error: 'not_found' })
+        t.reported = true
+        return reply(req, 200, { ok: true })
+      }
+      if (!g.ownerMe) return reply(req, 403, { error: 'forbidden' })
+      if (act[2] === 'rotate-code') { g.code = ROTATED; return reply(req, 200, { code: ROTATED }) }
+      return reply(req, 200, { members: [{ key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, role: 'owner', reported: false, isMe: true }, ...g.members.map((x) => ({ key: x.key, nickname: x.nick, avatar: x.avatar, role: x.role, reported: x.reported, isMe: false }))] })
+    }
+    const mem = /^\/api\/board\/groups\/([^/]+)\/members\/([^/]+)(\/clear-report)?$/.exec(p)
+    if (mem) {
+      const g = s.groups.find((x) => x.id === mem[1])
+      const t = g?.members.find((x) => x.key === mem[2])
+      if (!g || !t) return reply(req, 404, { error: 'not_found' })
+      if (mem[3]) t.reported = false
+      else g.members = g.members.filter((x) => x !== t)
+      return reply(req, 200, { ok: true })
+    }
+    if (p === '/api/board' && m === 'GET') {
+      const g = s.groups.find((x) => x.id === url.searchParams.get('group'))
+      if (!g) return reply(req, 404, { error: 'not_found' })
+      const week = url.searchParams.get('week') ?? mondayOf(Date.now())
+      return reply(req, 200, board(g, week, url.searchParams.get('view') === 'steady' ? 'steady' : 'xp'))
+    }
+    return reply(req, 404, { error: 'not_found' })
+  })
+  return s
+}
+
+const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
+const click = async (page, label, sel = '.lb button') => {
+  const ok = await page.evaluate((label, sel) => {
+    const b = [...document.querySelectorAll(sel)].find((e) => e.textContent.trim() === label || e.getAttribute('aria-label') === label)
+    if (!b || b.disabled) return false
+    b.scrollIntoView({ block: 'center' }); b.click(); return true
+  }, label, sel)
+  if (!ok) throw new Error(`no enabled "${label}" button`)
+}
+const lbText = (page) => page.$eval('section.lb', (e) => e.innerText.replace(/\s+/g, ' ')).catch(() => null)
+const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+const waitFor = (page, fn, arg, t = 6000) => page.waitForFunction(fn, { timeout: t }, arg)
+const waitText = (page, re) => waitFor(page, (src) => new RegExp(src).test(document.querySelector('section.lb')?.innerText ?? ''), re.source)
+const tabLabels = (page) => page.$$eval('nav.tabs button', (bs) => bs.map((b) => b.textContent))
+const focusedId = async (page) => { await wait(120); return page.evaluate(() => document.activeElement?.id ?? '') }
+const snap = async (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `board-${name}.png`), fullPage: true })
+
+async function open(page, opts) {
+  await page.setBypassServiceWorker(true)
+  await page.setRequestInterception(true)
+  const s = installFake(page, opts)
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  return s
+}
+
+export async function board() {
+  console.log('\n== Friends: opt-in, groups, board, settings, offline, flags, layout ==')
+  const ctx = await env.browser.createBrowserContext()
+  const errors0 = errors.length
+
+  // ---- tab visibility: flag off, signed out -------------------------------------------------------------
+  {
+    const page = await newPage(ctx, { tag: TAG })
+    await open(page, { leaderboard: false })
+    await wait(300)
+    check('flag off: tab bar stays at 3 tabs, no Friends', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Settings"]', JSON.stringify(await tabLabels(page)))
+    await page.close()
+  }
+  {
+    const page = await newPage(ctx, { tag: TAG })
+    await open(page, { signedIn: false })
+    await wait(300)
+    check('signed out (leaderboard flag on): no Friends tab', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Settings"]', JSON.stringify(await tabLabels(page)))
+    await page.close()
+  }
+
+  // ---- first visit ----------------------------------------------------------------------------------------
+  const page = await newPage(ctx, { tag: TAG })
+  const fake = await open(page)
+  await waitFor(page, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+  check('signed in + flag on: the tab bar has 4 tabs including Friends', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Friends","Settings"]', JSON.stringify(await tabLabels(page)))
+  const tabBox = await page.$$eval('nav.tabs button', (bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, h: r.height, sw: b.scrollWidth, cw: b.clientWidth } }))
+  check('tab bar at 390: targets at least 44px, no overlap, no clipped labels', tabBox.every((b, i) => b.h >= 43.5 && b.sw <= b.cw + 1 && (i === 0 || b.l >= tabBox[i - 1].r - 0.5)), JSON.stringify(tabBox))
+  await tab(page, 'Friends')
+  await page.waitForSelector('section.lb #lb-step-h', { timeout: 6000 })
+  let t = await lbText(page)
+  check('intro: the plain-language explanation, off until turned on', /Compare your weekly practice with a small group\. Only your nickname, emoji, weekly XP and active days are shown to group members\. Never your email or real name\. Off until you turn it on\./.test(t ?? ''), t ?? '')
+  check('intro: generated default nickname shown, no custom-name field (not allowed)', /Brave Otter/.test(t ?? '') && !(await page.$('.lb-profile input:not([type=radio])')))
+  check('intro: 24 emoji in a radio group, the current one selected', (await page.$$eval('.lb-emoji input', (is) => is.length)) === 24 && (await page.$eval('.lb-emoji input:checked', (i) => i.value)) === '🦦')
+  check('intro: nothing is fetched about other people and nothing opted in yet', fake.profile.visible === false && !fake.calls.some((c) => c.path === '/api/board' && c.m === 'GET'))
+  check('intro: explicit "Turn on and join a group" button, 44px', await page.evaluate(() => { const b = [...document.querySelectorAll('.lb button')].find((x) => x.textContent === 'Turn on and join a group'); return !!b && b.getBoundingClientRect().height >= 43.5 }))
+  await snap(page, 'intro-light-390')
+  await page.click('.lb-emoji:nth-child(2) input').catch(() => page.evaluate(() => document.querySelectorAll('.lb-emoji input')[1].click()))
+  await click(page, 'Turn on and join a group')
+  await waitText(page, /Find your group/)
+  const put = fake.calls.find((c) => c.path === '/api/board/profile')
+  check('turning on sends PUT {visible:true, avatar} with X-TCT', put?.m === 'PUT' && put.body.visible === true && put.body.avatar === '🐼' && put.tct === '1', JSON.stringify(put))
+  check('focus moves to the new step heading after turning on', (await focusedId(page)) === 'lb-step-h')
+  check('after turning on: both "Join with a code" and "Create a group" are offered', /Join with a code/.test((await lbText(page)) ?? '') && /Create a group/.test((await lbText(page)) ?? ''))
+  await snap(page, 'groups-light-390')
+
+  // ---- join with a wrong then the right code ---------------------------------------------------------------
+  await page.type('.lb-code', 'wxyz 2345')
+  const typed = await page.$eval('.lb-code', (i) => i.value)
+  check('code input is forgiving: lowercase and a space become "WXYZ 2345"', typed === 'WXYZ 2345', typed)
+  check('auto-advance: after the 8th character focus moves to the Join button', await waitFor(page, () => document.activeElement?.textContent === 'Join group').then(() => true, () => false))
+  await click(page, 'Join group')
+  await waitText(page, /That code did not work/)
+  check('wrong code: one constant calm message, nothing joined', fake.groups.length === 0 && (await page.$('.lb [role=alert]')) !== null)
+  fake.rateLimited = true
+  await click(page, 'Join group')
+  await waitText(page, /Too many tries, wait a little/)
+  check('429: "Too many tries, wait a little and try again"', true)
+  fake.rateLimited = false
+  await page.$eval('.lb-code', (i) => i.select()); await page.keyboard.press('Backspace')
+  await page.type('.lb-code', 'abcd-2345')
+  await click(page, 'Join group')
+  await page.waitForSelector('table.lb-table', { timeout: 6000 })
+  const join = fake.calls.filter((c) => c.path === '/api/board/join').pop()
+  check('right code sent normalised as ABCD2345 with X-TCT', join.body.code === 'ABCD2345' && join.tct === '1', JSON.stringify(join.body))
+  check('joined: focus moves to the board heading and the live region announces it', (await focusedId(page)) === 'lb-step-h' && /You joined Class 3B/.test(await page.$eval('.lb-notice[role=status][aria-live=polite]', (e) => e.textContent)))
+
+  // ---- the board ---------------------------------------------------------------------------------------------
+  t = await lbText(page)
+  check('board: group name, member count, week and view controls', /Class 3B/.test(t ?? '') && /15 members/.test(t ?? '') && /Weekly XP/.test(t ?? '') && /Steady learners/.test(t ?? ''))
+  check('board: supportive copy and no loss / pressure words', /This week you have earned 70 XP and practised on 2 of 7 days/.test(t ?? '') && !/overtaken|demot|relegat|lost|losing|hurry|ends in|countdown|left to/i.test(t ?? ''), t ?? '')
+  const tbl = await page.evaluate(() => {
+    const tb = document.querySelector('table.lb-table')
+    const rows = [...tb.tBodies[0].rows].map((r) => ({
+      cls: r.className, rank: r.querySelector('td.lb-rank')?.textContent ?? null, name: r.querySelector('th[scope=row]')?.textContent ?? null, tds: [...r.cells].map((c) => c.textContent),
+    }))
+    return {
+      caption: tb.caption?.textContent, ths: [...tb.tHead.rows[0].cells].map((c) => c.scope + ':' + c.textContent), rows,
+      rowHeaders: tb.querySelectorAll('tbody th[scope=row]').length,
+    }
+  })
+  const data = tbl.rows.filter((r) => r.name)
+  check('table: a real <table> with a caption, column headers and a row header per row', !!tbl.caption && tbl.ths.some((h) => h === 'col:Learner') && tbl.rowHeaders === data.length, JSON.stringify(tbl.ths))
+  check('table: ranks are plain text, ties share a rank (2, 2 then 4)', data[1].rank === '2' && data[2].rank === '2' && data[3].rank === '4', JSON.stringify(data.slice(0, 4).map((r) => r.rank)))
+  check('table: top 10, a "learners next to you" separator, then the neighbours around You', data.length === 13 && tbl.rows.some((r) => /next to you/.test(r.tds[0] ?? '')) && data[11].name.includes('(You)'), JSON.stringify(tbl.rows.map((r) => r.name ?? r.tds[0])))
+  const youRow = data.find((r) => r.name.includes('(You)'))
+  check('your row is marked by text "(You)" and rank 13, not by colour alone', !!youRow && youRow.rank === '13' && youRow.cls === 'lb-me', JSON.stringify(youRow))
+  check('your row has aria-current', await page.$eval('tr.lb-me', (r) => r.getAttribute('aria-current') === 'true'))
+  check('days shown as "N of 7"', data[0].tds.some((c) => c === '6 of 7'))
+  check('"as of" time and a Refresh button', /As of (just now|\d+ minutes? ago)/.test(t ?? '') && /Refresh/.test(t ?? ''), t ?? '')
+  check('the position line is plain and neutral', /You are number 13 of 15 in the group\./.test(t ?? ''), t ?? '')
+  const boardCall = fake.calls.find((c) => c.path === '/api/board' && c.m === 'GET')
+  check('GET /api/board sent group and view, no week for "this week"', boardCall.query.group === 'grp-class3b-001' && boardCall.query.view === 'xp' && boardCall.query.week === undefined, JSON.stringify(boardCall.query))
+  check('every row has a Report button for others, none for You', (await page.$$eval('tbody tr', (rs) => rs.filter((r) => r.querySelector('th[scope=row]')).every((r) => !!r.querySelector('.lb-report') === !r.classList.contains('lb-me')))))
+  check('report buttons are 44px wide and tall', await page.$$eval('.lb-report', (bs) => bs.every((b) => { const r = b.getBoundingClientRect(); return r.width >= 43.5 && r.height >= 43.5 })))
+  await snap(page, 'board-light-390')
+
+  // steady view
+  await click(page, 'Steady learners')
+  await waitFor(page, () => document.querySelector('.lb-seg button[aria-pressed=true]')?.textContent === 'Steady learners')
+  await waitFor(page, () => document.querySelector('.lb-table caption')?.textContent.startsWith('Days practised'))
+  const steady = fake.calls.filter((c) => c.path === '/api/board' && c.query.view === 'steady')
+  check('steady view requests view=steady and the caption says "Days practised"', steady.length >= 1)
+  const firstRow = await page.$eval('tbody tr', (r) => r.cells[1].textContent + '|' + r.cells[3].textContent)
+  check('steady view puts the most active days first', /Calm Panda/.test(firstRow) && /6 of 7/.test(firstRow), firstRow)
+  await click(page, 'Weekly XP')
+
+  // last week
+  await page.select('.lb-controls select', await page.$eval('.lb-controls select option:nth-child(2)', (o) => o.value))
+  await waitText(page, /Last week you earned 55 XP/)
+  const lw = fake.calls.filter((c) => c.path === '/api/board' && c.query.week).pop()
+  check('last week: sends the previous Monday and says "Last week you earned 55 XP"', /^\d{4}-\d\d-\d\d$/.test(lw.query.week), JSON.stringify(lw.query))
+  check('week selector offers this week, last week and 7 more (8 back)', (await page.$$eval('.lb-controls select option', (o) => o.map((x) => x.textContent))).length === 9)
+  await page.select('.lb-controls select', '')
+  await waitText(page, /This week you have earned 70 XP/)
+
+  // report a nickname
+  await click(page, 'Report the nickname Calm Panda')
+  t = await lbText(page)
+  check('report: asks to confirm in neutral words, safe button focused first', /Report the nickname .Calm Panda. to the group owner\? They will see it was reported and can take a look\./.test(t ?? '') && (await page.evaluate(() => document.activeElement?.textContent === 'Cancel')), t ?? '')
+  await click(page, 'Cancel')
+  check('cancel sends nothing', !fake.calls.some((c) => c.path.endsWith('/report')))
+  await click(page, 'Report the nickname Calm Panda')
+  await click(page, 'Report nickname')
+  await waitText(page, /Thanks\. The group owner can take a look/)
+  const rep = fake.calls.find((c) => c.path === '/api/board/groups/grp-class3b-001/report')
+  check('report sends POST {key} with X-TCT and thanks the reporter calmly', rep?.body.key === key('grp-class3b-001', 'Calm Panda') && rep.tct === '1', JSON.stringify(rep))
+
+  // refresh button respects the one-minute throttle
+  const before = fake.calls.filter((c) => c.path === '/api/board' && c.m === 'GET').length
+  await click(page, 'Refresh')
+  await waitText(page, /Already up to date/)
+  check('Refresh within a minute does not hit the server', fake.calls.filter((c) => c.path === '/api/board' && c.m === 'GET').length === before)
+  await page.evaluate(() => { const o = Date.now; Date.now = () => o() + 61_000 })
+  await click(page, 'Refresh')
+  await waitText(page, /Updated\./)
+  check('after a minute Refresh fetches again', fake.calls.filter((c) => c.path === '/api/board' && c.m === 'GET').length > before)
+
+  // ---- hide my rank ---------------------------------------------------------------------------------------------
+  await click(page, 'Settings')
+  await waitText(page, /Friends settings/)
+  check('settings: focus moves to the settings heading', (await focusedId(page)) === 'lb-step-h')
+  t = await lbText(page)
+  check('settings: show me / hide my rank / nickname and emoji / leave / delete are all there', /Show me to my group/.test(t ?? '') && /Hide my rank/.test(t ?? '') && /Nickname and emoji/.test(t ?? '') && /Leave group/.test(t ?? '') && /Delete my leaderboard data/.test(t ?? ''), t ?? '')
+  await snap(page, 'settings-light-390')
+  await page.evaluate(() => [...document.querySelectorAll('.lb-check')].find((l) => /Hide my rank/.test(l.textContent)).querySelector('input').click())
+  await waitText(page, /Your rank is hidden/)
+  check('hide my rank sends showRank:false', fake.calls.some((c) => c.path === '/api/board/profile' && c.body.showRank === false))
+  await click(page, 'Back to board')
+  await waitFor(page, () => document.querySelectorAll('table.lb-table tbody tr th[scope=row]').length === 1)
+  t = await lbText(page)
+  check('rank hidden: only my own row, no rank column, "Your rank is hidden"', /Your rank is hidden/.test(t ?? '') && !(await page.$('td.lb-rank')) && !/next to you/.test(t ?? ''), t ?? '')
+  await snap(page, 'board-hidden-rank-light-390')
+  await click(page, 'Settings')
+  await waitText(page, /Friends settings/)
+  await page.evaluate(() => [...document.querySelectorAll('.lb-check')].find((l) => /Hide my rank/.test(l.textContent)).querySelector('input').click())
+  await waitText(page, /Your rank is shown/)
+  // visibility off then on
+  await page.evaluate(() => [...document.querySelectorAll('.lb-check')].find((l) => /Show me to my group/.test(l.textContent)).querySelector('input').click())
+  await waitText(page, /You are hidden from your group/)
+  await click(page, 'Back to board')
+  await waitText(page, /hidden from your group/)
+  check('hidden from group: the board says so and offers "Show me to my group"', /Show me to my group/.test((await lbText(page)) ?? ''))
+  await click(page, 'Show me to my group')
+  await waitFor(page, () => document.querySelector('table.lb-table td.lb-rank'))
+  check('showing me again puts the ranked board back', fake.profile.visible === true)
+
+  // ---- create a group: the code is shown once -------------------------------------------------------------------
+  await click(page, 'Settings')
+  await waitText(page, /Friends settings/)
+  await click(page, 'Join or create another group')
+  await waitText(page, /Add another group/)
+  await page.type('.lb-form:nth-of-type(2) input', 'Study Club')
+  await click(page, 'Create group')
+  await page.waitForSelector('.lb-code-panel', { timeout: 6000 })
+  t = await lbText(page)
+  check('new group: one-time panel shows the join code, copy button and "I\'ve saved it"', (await page.$eval('.lb-code-shown', (i) => i.value)) === 'KMNP QRST' && /Copy code/.test(t ?? '') && /I've saved it/.test(t ?? '') && /only time we show the code/.test(t ?? ''), t ?? '')
+  check('focus moves to the code panel heading', (await focusedId(page)) === 'lb-code-h')
+  const create = fake.calls.find((c) => c.path === '/api/board/groups' && c.m === 'POST')
+  check('create sends {name} with X-TCT', create?.body.name === 'Study Club' && create.tct === '1')
+  await click(page, 'Copy code')
+  await waitFor(page, () => document.querySelector('.lb-code-panel [role=status]')?.textContent.length > 0)
+  check('copy gives feedback (copied, or "select the code and copy it" when the clipboard is blocked)', /Copied|Select the code/.test(await page.$eval('.lb-code-panel [role=status]', (e) => e.textContent)))
+  await snap(page, 'code-light-390')
+  await click(page, "I've saved it")
+  await waitText(page, /Study Club/)
+  check('"I\'ve saved it" closes the panel; the code is gone from the page', !/KMNP QRST|KMNPQRST/.test((await lbText(page)) ?? '') && !(await page.$('.lb-code-panel')))
+  await page.reload({ waitUntil: 'networkidle0' })
+  await waitFor(page, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+  await tab(page, 'Friends')
+  await page.waitForSelector('section.lb table.lb-table, section.lb .lb-empty', { timeout: 6000 })
+  check('after a reload the code is not shown anywhere', !(await page.evaluate(() => /KMNP|QRST/.test(document.body.innerText + JSON.stringify(Object.entries(localStorage))))))
+  check('two groups: a group switcher appears', (await page.$$eval('.lb-select select option', (o) => o.map((x) => x.textContent))).some((x) => /Study Club/.test(x)))
+
+  // owner tools in Study Club
+  const clubId = fake.groups.find((g) => g.name === 'Study Club').id
+  await page.select('.lb > .lb-select select', clubId)
+  await waitText(page, /Study Club/)
+  await click(page, 'Settings')
+  await waitText(page, /Owner tools/)
+  t = await lbText(page)
+  check('owner tools: group size shown', /3 of 60 places used/.test(t ?? ''), t ?? '')
+  await click(page, 'Show members')
+  await waitText(page, /Odd Fox/)
+  t = await lbText(page)
+  check('members list: roles and a "Reported" tag, no emails', /Reported/.test(t ?? '') && /Owner/.test(t ?? '') && !/@/.test(t ?? ''))
+  await click(page, 'Report cleared for Odd Fox')
+  await waitFor(page, () => !/Reported/.test(document.querySelector('.lb-owner').innerText))
+  check('"Report cleared" calls clear-report and the tag goes', fake.calls.some((c) => c.path.endsWith('/clear-report') && c.m === 'POST'))
+  await click(page, 'Remove Odd Fox')
+  await click(page, 'Remove', '.lb-confirm button')
+  await waitFor(page, () => !/Odd Fox/.test(document.querySelector('.lb-owner').innerText))
+  check('Remove asks first, then DELETEs the member', fake.calls.some((c) => c.m === 'DELETE' && c.path === `/api/board/groups/${clubId}/members/${key(clubId, 'Odd')}`))
+  await click(page, 'Rotate code')
+  await click(page, 'Make a new code')
+  await page.waitForSelector('.lb-code-panel', { timeout: 6000 })
+  check('rotate code: the new code is shown once', (await page.$eval('.lb-code-shown', (i) => i.value)) === 'WXYZ 6789' && /New code for Study Club/.test((await lbText(page)) ?? ''))
+  await click(page, "I've saved it")
+  await waitText(page, /Study Club/)
+  check('after rotating, the new code is not left on the screen', !/WXYZ/.test((await lbText(page)) ?? ''))
+
+  // leave
+  await click(page, 'Settings')
+  await waitText(page, /Friends settings/)
+  await click(page, 'Leave Study Club')
+  check('leave asks first and says progress is not affected', /Leave Study Club\? You can join again with a code\. Your progress is not affected\./.test((await lbText(page)) ?? ''))
+  await click(page, 'Leave group', '.lb-confirm button')
+  await waitText(page, /You left Study Club/)
+  check('leave POSTs /leave and the group is gone', !fake.groups.some((g) => g.name === 'Study Club') && fake.calls.some((c) => c.path === `/api/board/groups/${clubId}/leave`))
+
+  // ---- offline: the cached board with "Last updated" ------------------------------------------------------------
+  await click(page, 'Back to board').catch(() => {})
+  await page.waitForSelector('table.lb-table', { timeout: 6000 })
+  fake.offline = true
+  await page.evaluate(() => { const o = Date.now; Date.now = () => o() + 3 * 3600_000 + 5000 })
+  await click(page, 'Refresh')
+  await waitText(page, /Offline/)
+  t = await lbText(page)
+  check('offline: the cached board stays and says "Last updated 3 hours ago"', /Offline\. Showing the last board saved on this device\./.test(t ?? '') && /Last updated 3 hours ago/.test(t ?? '') && !!(await page.$('table.lb-table')), t ?? '')
+  check('offline: no demotion or error wall, just a calm note', !/error|failed|overtaken/i.test(t ?? ''))
+  await snap(page, 'offline-light-390')
+  fake.offline = false
+
+  // ---- delete my leaderboard data -------------------------------------------------------------------------------
+  await click(page, 'Settings')
+  await waitText(page, /Friends settings/)
+  await click(page, 'Delete my leaderboard data')
+  t = await lbText(page)
+  check('delete: explains scope and that progress and sync are unaffected, safe button focused', /Your progress and sync are not affected\./.test(t ?? '') && (await page.evaluate(() => document.activeElement?.textContent === 'Cancel')), t ?? '')
+  await click(page, 'Cancel')
+  check('cancel deletes nothing', !fake.calls.some((c) => c.m === 'DELETE' && c.path === '/api/board/me'))
+  await snap(page, 'delete-light-390')
+  await click(page, 'Delete my leaderboard data')
+  await click(page, 'Delete my leaderboard data', '.lb-confirm button')
+  await waitText(page, /Compare your weekly practice with a small group/)
+  check('delete: DELETE /api/board/me with X-TCT, back to the first-visit screen, cache emptied', fake.calls.some((c) => c.m === 'DELETE' && c.path === '/api/board/me' && c.tct === '1') && fake.groups.length === 0 && (await page.evaluate(() => !(localStorage.getItem('tctrainer.board') ?? '').includes('Class 3B'))))
+  check('aria-live status region exists on the screen', !!(await page.$('section.lb [role=status][aria-live=polite]')))
+  await page.close()
+
+  // ---- layout and screenshots: 390 and 320, light and dark -------------------------------------------------------
+  for (const w of [390, 320]) {
+    for (const scheme of ['light', 'dark']) {
+      const lctx = await env.browser.createBrowserContext()
+      const p = await newPage(lctx, { tag: TAG, width: w, scheme })
+      await open(p, { customNames: true })
+      await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+      const boxes = await p.$$eval('nav.tabs button', (bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, h: r.height, sw: b.scrollWidth, cw: b.clientWidth } }))
+      check(`tab bar: 4 tabs, 44px, no overlap or clipping (${w}px, ${scheme})`, boxes.length === 4 && boxes.every((b, i) => b.h >= 43.5 && b.sw <= b.cw + 1 && (i === 0 || b.l >= boxes[i - 1].r - 0.5)) && boxes[3].r <= w, JSON.stringify(boxes))
+      await tab(p, 'Friends')
+      await p.waitForSelector('section.lb #lb-step-h')
+      check(`no horizontal overflow, intro (${w}px, ${scheme})`, await noOverflow(p))
+      check(`intro with custom names allowed shows the nickname field (${w}px, ${scheme})`, !!(await p.$('.lb-profile input:not([type=radio])')))
+      if (!(w === 390 && scheme === 'light')) await snap(p, `intro-${scheme}-${w}`)
+      await click(p, 'Turn on and join a group')
+      await waitText(p, /Find your group/)
+      check(`no horizontal overflow, join or create (${w}px, ${scheme})`, await noOverflow(p))
+      await p.type('.lb-code', 'abcd2345')
+      await click(p, 'Join group')
+      await p.waitForSelector('table.lb-table')
+      check(`no horizontal overflow, board (${w}px, ${scheme})`, await noOverflow(p))
+      check(`board table fits its box without clipping (${w}px, ${scheme})`, await p.evaluate(() => { const w = document.querySelector('.lb-table-wrap'); return w.scrollWidth <= w.clientWidth + 1 }))
+      check(`every control on the board is at least 44px (${w}px, ${scheme})`, await p.$$eval('.lb button, .lb select, .lb input:not([type=radio]):not([type=checkbox])', (els) => els.filter((e) => e.offsetParent).every((e) => e.getBoundingClientRect().height >= 43.5)))
+      await snap(p, `board-${scheme}-${w}`)
+      await click(p, 'Settings')
+      await waitText(p, /Friends settings/)
+      check(`no horizontal overflow, settings (${w}px, ${scheme})`, await noOverflow(p))
+      await snap(p, `settings-${scheme}-${w}`)
+      await p.close()
+      await lctx.close()
+    }
+  }
+
+  // Chrome logs every 4xx response as a console error; the expected 400/401/404/429 answers of the fake are not app errors.
+  for (let i = errors.length - 1; i >= errors0; i--) {
+    if (errors[i].startsWith(TAG) && /Failed to load resource: (the server responded with a status of 4(00|01|04|29)|net::ERR_INTERNET_DISCONNECTED)/.test(errors[i])) errors.splice(i, 1)
+    else if (errors[i].startsWith(TAG) && /requestfailed: .*\/api\/.*(INTERNET_DISCONNECTED|internetdisconnected)/i.test(errors[i])) errors.splice(i, 1)
+  }
+  await ctx.close()
+}
