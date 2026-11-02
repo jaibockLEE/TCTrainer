@@ -27,6 +27,8 @@ export interface Env {
   ENVIRONMENT?: string
   /** Comma-separated emails allowed to sign in during the owner-only rollout (empty = everyone). */
   ALLOWLIST_EMAILS?: string
+  /** The owner's email: never warned or auto-deleted by the retention job. May be unset. */
+  SUPER_ADMIN_EMAIL?: string
   /** Secret: bearer token for owner/admin routes. */
   ADMIN_TOKEN?: string
   /** Global ceiling on sign-in emails per UTC day (default 80): a circuit breaker against abuse and quota burn. */
