@@ -21,15 +21,18 @@
   // Every 5 minutes: send reminders whose time has come. Daily 03:17 UTC: account retention job
   // (worker/retentionJob.ts; does nothing unless accounts are on). Keep in sync with RETENTION_CRON.
   "triggers": { "crons": ["*/5 * * * *", "17 3 * * *"] },
-  // Accounts and the leaderboard are off until go-live: see "Accounts go-live checklist" in
-  // app/README.md and wrangler.accounts.example.jsonc (the D1 binding is added only after the
-  // database exists, so it is deliberately not here).
+  // Optional email sign-in, sync and the leaderboard. Tables come from worker/migrations (apply with
+  // "wrangler d1 migrations apply tctrainer --remote"). Secrets AUTH_SECRET and EMAIL_API_KEY live in Cloudflare, not here.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tctrainer", "database_id": "df981a1e-62e6-4a8f-8a2b-1fad9e41db8b", "migrations_dir": "worker/migrations" }
+  ],
   "vars": {
     "SITE_URL": "https://tctrainer.jaibock.workers.dev",
     "SUPER_ADMIN_EMAIL": "jaibock@hotmail.com",
-    "FEATURE_ACCOUNTS": "0",
-    "FEATURE_LEADERBOARD": "0",
-    "EMAIL_PROVIDER": "dev",
+    "FEATURE_ACCOUNTS": "1",
+    "FEATURE_LEADERBOARD": "1",
+    "EMAIL_PROVIDER": "resend",
+    "EMAIL_FROM": "TC Trainer <login@tctrainer.app>",
     "ENVIRONMENT": "production"
   }
 }
