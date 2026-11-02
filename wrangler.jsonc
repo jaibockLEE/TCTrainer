@@ -32,7 +32,7 @@
     "FEATURE_ACCOUNTS": "1",
     "FEATURE_LEADERBOARD": "1",
     "EMAIL_PROVIDER": "resend",
-    "EMAIL_FROM": "TC Trainer <login@tctrainer.app>",
+    "EMAIL_FROM": "TC Trainer <login@mail.tctrainer.app>",
     "ENVIRONMENT": "production"
   }
 }
