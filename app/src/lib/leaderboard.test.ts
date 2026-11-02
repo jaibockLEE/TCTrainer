@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetAuthForTests } from './auth'
 import {
   boardKey, cacheBoard, cachedBoard, cachedMe, clearBoardCache, createNewGroup, deleteMyData, getBoardState, joinWithCode, leaveGroup,
-  mapBoardFailure, pickGroup, refreshBoard, refreshDue, removeGroupMember, reportNickname, resetBoardForTests, rotateGroupCode, saveProfile,
+  mapBoardFailure, pickGroup, refreshBoard, refreshDue, removeGroupMember, reportNickname, resetBoardForTests, revealInviteCode, rotateGroupCode, saveProfile,
   select, clearMemberReport, listMembers, listManagedGroups, asManagedGroups, MIN_REFRESH_MS, type BoardData, type BoardMe,
 } from './leaderboard'
 
@@ -108,9 +108,11 @@ describe('API calls', () => {
     const k = 'c'.repeat(16)
     route({
       'POST /api/board/groups/g1abcdefgh/rotate-code': () => reply(200, { code: 'NEWCODE2' }),
+      'GET /api/board/groups/g1abcdefgh/invite': () => reply(200, { available: true, code: 'NEWCODE2' }),
       'GET /api/board/groups/g1abcdefgh/members': () => reply(200, { members: [{ key: k, nickname: 'X', avatar: '🐼', role: 'member', reported: true, isMe: false }] }),
     })
     expect(await rotateGroupCode('g1abcdefgh')).toEqual({ ok: true, data: 'NEWCODE2' })
+    expect(await revealInviteCode('g1abcdefgh')).toEqual({ ok: true, data: { code: 'NEWCODE2' } })
     const mem = await listMembers('g1abcdefgh')
     expect(mem.ok && mem.data[0]!.reported).toBe(true)
     await removeGroupMember('g1abcdefgh', k)

@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, listManagedGroups, listMembers, refreshBoard, removeGroupMember, reportNickname,
-  rotateGroupCode, saveProfile, select, useLeaderboard, refreshDue,
+  revealInviteCode, rotateGroupCode, saveProfile, select, useLeaderboard, refreshDue,
   type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type ManagedGroup, type Member,
 } from '../lib/leaderboard'
 import {
   CODE_LENGTH, asOfText, canAddGroup, cleanName, codeComplete, daysText, failureCopy, nameProblem, normaliseCode, positionLine, rankText,
   screenFor, segmentRows, showCode, supportLine, weekChoices, weekHeadline,
 } from './leaderboardModel'
+import { inviteLink } from '../lib/invite'
+import { InviteCard } from './InviteCard'
 import './leaderboard.css'
 
 function Problem({ children }: { children: string }) {
@@ -20,39 +22,62 @@ const focusSoon = (el: HTMLElement | null) => { setTimeout(() => el?.focus(), 0)
 
 // ---- shared pieces ------------------------------------------------------------------------------
 
-/** A one-time code (new group, rotated code): shown once with a copy button. */
+/**
+ * A group's join code (new group, rotated code, or revealed again) as an invite link to share, plus the plain code.
+ * The link is built from where the app is served, so it follows the site to a new address.
+ */
 function CodePanel({ title, code, onDone }: { title: string; code: string; onDone: () => void }) {
   const headRef = useRef<HTMLHeadingElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const codeRef = useRef<HTMLInputElement>(null)
+  const linkRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
+  const link = inviteLink(window.location.origin, code)
+  const canShare = typeof navigator.share === 'function'
   useEffect(() => { headRef.current?.focus() }, [])
-  const copy = async () => {
+
+  /** Clipboard first; else select the text and try the old way; else ask the person to copy the selected text. */
+  const copyText = async (text: string, el: HTMLInputElement | null, done: string) => {
     try {
-      await navigator.clipboard.writeText(code)
-      setMsg('Copied. Paste it into a message to your group.')
+      await navigator.clipboard.writeText(text)
+      setMsg(done)
       return
     } catch { /* fall through to the manual way */ }
-    const el = inputRef.current
     if (el) {
       el.focus(); el.select()
-      try { if (document.execCommand('copy')) { setMsg('Copied.'); return } } catch { /* ignore */ }
+      try { if (document.execCommand('copy')) { setMsg(done); return } } catch { /* ignore */ }
     }
-    setMsg('Select the code and copy it.')
+    setMsg('Select the text above and copy it.')
+  }
+  const share = async () => {
+    try {
+      await navigator.share({ title: 'Join my TC Trainer group', text: 'Join my group on TC Trainer:', url: link })
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return // the person closed the share sheet
+      await copyText(link, linkRef.current, 'Copied the invite link.')
+    }
   }
   return (
     <div className="lb-code-panel" role="group" aria-labelledby="lb-code-h">
       <h3 id="lb-code-h" tabIndex={-1} ref={headRef}>{title}</h3>
-      <p>This is the only time we show the code. Send it to the people you want in your group.</p>
+      <p>Send this invite link to the people you want in your group. They tap it, sign in, and join with one tap.</p>
+      <label className="lb-field">
+        <span>Invite link</span>
+        <input ref={linkRef} className="lb-code lb-link" readOnly value={link} onFocus={(e) => e.currentTarget.select()} />
+      </label>
+      <p className="note"><strong>Anyone with this link can join. Rotate the code to turn it off.</strong></p>
       <label className="lb-field">
         <span>Join code</span>
-        <input ref={inputRef} className="lb-code lb-code-shown" readOnly value={showCode(code)} onFocus={(e) => e.currentTarget.select()} />
+        <input ref={codeRef} className="lb-code lb-code-shown" readOnly value={showCode(code)} onFocus={(e) => e.currentTarget.select()} />
       </label>
       <p className="visually-hidden" role="status" aria-live="polite">{msg}</p>
-      {msg && <p className="note" aria-hidden="true">{msg}</p>}
+      {msg && <p className="note lb-copied" aria-hidden="true">{msg}</p>}
       <div className="buttons">
-        <button type="button" className="secondary" onClick={copy}>Copy code</button>
-        <button type="button" className="primary" onClick={onDone}>I've saved it</button>
+        {canShare && <button type="button" className="primary" onClick={share}>Share invite link</button>}
+        <button type="button" className={canShare ? 'secondary' : 'primary'} onClick={() => copyText(link, linkRef.current, 'Copied the invite link.')}>Copy invite link</button>
+        <button type="button" className="secondary" onClick={() => copyText(code, codeRef.current, 'Copied the code.')}>Copy code</button>
+        <button type="button" className="secondary" onClick={onDone}>Done</button>
       </div>
+      <p className="note small">You can show this again later from the group's Admin tools.</p>
     </div>
   )
 }
@@ -370,10 +395,11 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
 
 // ---- settings -----------------------------------------------------------------------------------
 
-function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardState; group: BoardGroup; memberCap: number; onCode: (code: string, name: string) => void; say: (m: string) => void; onChanged?: () => void }) {
+function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardState; group: BoardGroup; memberCap: number; onCode: (code: string, name: string, title?: string) => void; say: (m: string) => void; onChanged?: () => void }) {
   const [members, setMembers] = useState<Member[] | null>(null)
   const [err, setErr] = useState('')
   const [rotate, setRotate] = useState(false)
+  const [noLink, setNoLink] = useState(false)
   const [removing, setRemoving] = useState<string | null>(null)
   const load = async () => {
     const res = await listMembers(group.id)
@@ -393,12 +419,19 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
     setRotate(false)
     if (res.ok) onCode(res.data, group.name); else setErr(failureCopy(res.kind))
   }
+  const showInvite = async () => {
+    const res = await revealInviteCode(group.id)
+    if (!res.ok) { setErr(failureCopy(res.kind)); return }
+    if (res.data.code) { setErr(''); setNoLink(false); onCode(res.data.code, group.name, `Invite link for ${group.name}`) } else setNoLink(true)
+  }
   return (
     <div className="lb-owner">
       <h5>Admin tools</h5>
       <p className="note">{group.memberCount} of {memberCap} places used.</p>
       <Problem>{err}</Problem>
+      {noLink && <p className="note" role="status">This group was made before invite links existed. Rotate the code once to get a link you can share.</p>}
       <div className="buttons">
+        <button type="button" className="secondary" onClick={showInvite}>Share invite link</button>
         <button type="button" className="secondary" onClick={load}>{members ? 'Reload members' : 'Show members'}</button>
         <button type="button" className="secondary" onClick={() => setRotate(true)}>Rotate code</button>
       </div>
@@ -433,7 +466,7 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
  * them, member or not) with its size, member list, remove and rotate code.
  */
 function ManageGroups({ s, me, say, onCreated, onCode, showCreate }: {
-  s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string) => void; onCode: (code: string, name: string) => void; showCreate: boolean
+  s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string) => void; onCode: (code: string, name: string, title?: string) => void; showCreate: boolean
 }) {
   const [groups, setGroups] = useState<ManagedGroup[] | null>(null)
   const [err, setErr] = useState('')
@@ -480,7 +513,7 @@ function ManageGroups({ s, me, say, onCreated, onCode, showCreate }: {
 }
 
 function Settings({ s, me, say, onBack, onAdd, onCode }: {
-  s: BoardState; me: BoardMe; say: (m: string) => void; onBack: () => void; onAdd: () => void; onCode: (code: string, name: string) => void
+  s: BoardState; me: BoardMe; say: (m: string) => void; onBack: () => void; onAdd: () => void; onCode: (code: string, name: string, title?: string) => void
 }) {
   const [draft, setDraft] = useState(() => draftOf(me))
   const [leaving, setLeaving] = useState<string | null>(null)
@@ -606,11 +639,11 @@ export function Leaderboard() {
   const say = (m: string) => setNotice(m)
   const now = useNow(`${s.boardAt}|${s.error}|${s.loading}`)
   const onCreated = (code: string, name: string) => { setShown({ code, title: `${name} is ready` }); setMode('main') }
-  const onCode = (code: string, name: string) => setShown({ code, title: `New code for ${name}` })
+  const onCode = (code: string, name: string, title?: string) => setShown({ code, title: title ?? `New code for ${name}` })
 
   let body: ReactNode
   if (shown) {
-    body = <CodePanel title={shown.title} code={shown.code} onDone={() => { setShown(null); setNotice('Code saved. It will not be shown again.'); setMode('main') }} />
+    body = <CodePanel title={shown.title} code={shown.code} onDone={() => { setShown(null); setNotice('Done. You can show the invite link again from Admin tools.'); setMode('main') }} />
   } else if (!me) {
     body = screen === 'loading'
       ? <p className="note">Loading Friends...</p>
@@ -641,6 +674,7 @@ export function Leaderboard() {
     <section className="lb" aria-labelledby="lb-h" data-screen={effective}>
       <h2 id="lb-h" tabIndex={-1} ref={headRef}>Friends</h2>
       <p className="note lb-notice" role="status" aria-live="polite">{notice}</p>
+      {!shown && <InviteCard s={s} say={say} />}
       {body}
       {manage}
     </section>

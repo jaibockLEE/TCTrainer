@@ -4,17 +4,25 @@ import { listRuns } from '../lib/lesson/resume'
 import {
   markLandingShown, readLandingChoice, readShownThisSession, shouldShowLanding, writeLandingChoice, type LandingChoice,
 } from '../lib/landing'
+import { clearPendingInvite, usePendingInvite } from '../lib/invite'
 import { SignIn } from './AccountPanel'
 import './account.css'
 import './landing.css'
 
 /** The welcome screen. Sign-in is the Settings > Account form itself (SignIn), not a copy of it. */
-function Landing({ onChoose }: { onChoose: (c: LandingChoice) => void }) {
+function Landing({ onChoose, invited }: { onChoose: (c: LandingChoice) => void; invited: boolean }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { headingRef.current?.focus() }, [])
   return (
     <main className="landing" aria-labelledby="landing-h">
       <h1 id="landing-h" tabIndex={-1} ref={headingRef}><span className="brand-mark">TC</span> Welcome to TC Trainer</h1>
+      {/* Deliberately generic: the group's name is not revealed before the learner has signed in. */}
+      {invited && (
+        <div className="landing-invite" role="status">
+          <p><strong>You've been invited to join a group.</strong></p>
+          <p>Sign in or make a free account below, then you can join with one tap.</p>
+        </div>
+      )}
       <p>Learn Traditional Chinese at your own pace. The app works fully without an account.</p>
       <p>If you make a free account you get:</p>
       <ul>
@@ -40,6 +48,7 @@ export function LandingGate({ children }: { children: ReactNode }) {
   // undefined = still checking for a saved run; only looked up while the screen could still show.
   const [savedRun, setSavedRun] = useState<boolean | undefined>(choice === null ? undefined : false)
   const dismissed = useRef(false)
+  const invite = usePendingInvite() !== null
 
   useEffect(() => {
     if (choice !== null) return
@@ -50,8 +59,8 @@ export function LandingGate({ children }: { children: ReactNode }) {
 
   const signedIn = auth.status === 'signed-in' || auth.status === 'expired'
   const resolved = auth.status !== 'loading' && savedRun !== undefined
-  const show = choice === null && !dismissed.current && shouldShowLanding({
-    accountsEnabled: auth.config.accounts, authResolved: resolved, signedIn, choice,
+  const show = (choice === null || invite) && !dismissed.current && shouldShowLanding({
+    accountsEnabled: auth.config.accounts, authResolved: resolved, signedIn, choice, invite,
     online: typeof navigator === 'undefined' || navigator.onLine !== false, hasSavedRun: savedRun === true,
     shownThisSession: readShownThisSession(),
   })
@@ -62,7 +71,8 @@ export function LandingGate({ children }: { children: ReactNode }) {
   }, [auth.status, choice])
   useEffect(() => { if (show) markLandingShown() }, [show])
 
-  const choose = (c: LandingChoice) => { dismissed.current = true; writeLandingChoice(c); setChoice(c) }
+  // Skipping sign-in also drops the invite (the link in the message still works later); signing in keeps it for the join card.
+  const choose = (c: LandingChoice) => { dismissed.current = true; if (c === 'skipped') clearPendingInvite(); writeLandingChoice(c); setChoice(c) }
 
   // Hand focus to the app's main region when the screen goes away.
   const wasShown = useRef(false)
@@ -75,7 +85,7 @@ export function LandingGate({ children }: { children: ReactNode }) {
     }
   }, [show])
 
-  if (show) return <Landing onChoose={choose} />
+  if (show) return <Landing onChoose={choose} invited={invite} />
   // A new learner waits for the config answer (a few seconds at most) rather than seeing the app flash and be replaced.
   if (choice === null && !resolved) return <p className="note landing-wait" role="status">Loading…</p>
   return <>{children}</>

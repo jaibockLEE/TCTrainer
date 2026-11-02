@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
+import { InviteNotice } from './components/InviteCard'
 import { LandingGate } from './components/Landing'
 import { Leaderboard } from './components/Leaderboard'
 import { showFriendsTab } from './components/leaderboardModel'
@@ -14,6 +15,7 @@ import type { Exercise } from './lib/exercises'
 import { useActiveTimer } from './lib/activeTime'
 import { useAuth } from './lib/auth'
 import { checkDayComplete } from './lib/goal'
+import { usePendingInvite } from './lib/invite'
 import { syncNotifications } from './lib/notifications'
 import { recordLessonTime } from './lib/progress'
 import { useSyncBoot } from './lib/syncBoot'
@@ -60,6 +62,10 @@ function AppMain() {
   const auth = useAuth()
   const friends = showFriendsTab(auth.config.leaderboard, auth.status)
 
+  // A pending group invite opens the Friends tab, where the "Join this group" card is.
+  const invite = usePendingInvite()
+  useEffect(() => { if (invite && friends) setView({ name: 'friends' }) }, [invite, friends])
+
   // Each screen opens at the top rather than where the last one was scrolled to.
   useEffect(() => { window.scrollTo(0, 0) }, [view])
   // Tell the reminder server this device is still in use (and today's progress).
@@ -94,6 +100,7 @@ function AppMain() {
   return (
     <div className="app">
       <AppStatus />
+      <InviteNotice />
       <NotificationPrompt />
       <header className="top">
         <h1><span className="brand-mark">TC</span> Trainer</h1>
