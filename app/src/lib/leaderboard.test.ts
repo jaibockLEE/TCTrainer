@@ -17,6 +17,7 @@ const reply = (status: number, body?: unknown) =>
   new Response(body === undefined ? '' : JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
 const ME: BoardMe = {
+  role: 'admin', canCreateGroups: true,
   profile: { visible: true, showRank: true, nickname: 'Brave Otter', defaultNickname: 'Brave Otter', customNickname: false, avatar: '🦦', customNamesAllowed: false },
   avatars: ['🦦', '🐼'],
   groups: [{ id: 'g1abcdefgh', name: 'Class 3B', role: 'owner', memberCount: 3 }],

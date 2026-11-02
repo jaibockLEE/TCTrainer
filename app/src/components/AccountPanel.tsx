@@ -10,6 +10,7 @@ import {
   CODE_LENGTH, COPY, cleanCode, codeComplete, deleteReducer, errorCopy, flowReducer, initialDelete, initialFlow,
   isEmail, lastUsedText, secondsLeft,
 } from './accountModel'
+import { AdminsSection } from './AdminsSection'
 import './account.css'
 
 function Problem({ children }: { children: string }) {
@@ -313,6 +314,8 @@ function SignedIn({ auth, say }: { auth: AuthState; say: (s: string) => void }) 
         <a className="secondary acct-export" href="/api/account/export" download aria-describedby="acct-export-note">Export my data</a>
       </div>
       <p id="acct-export-note" className="note small">Export my data saves a backup file of what your account holds. Restoring a file later adds it to your account; nothing is deleted.</p>
+
+      {auth.role === 'super' && <AdminsSection say={say} />}
 
       <DeleteAccount say={say} />
     </div>
