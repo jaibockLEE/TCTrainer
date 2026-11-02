@@ -40,7 +40,7 @@ export async function dexie() {
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' })
   await wait(800)
   let d = await dbDump(page)
-  check('v2 DB opens in new build: upgraded to the current schema (IDB version 60, Dexie v6)', d.version === 60, `version=${d.version}`)
+  check('v2 DB opens in new build: upgraded to the current schema (IDB version 70, Dexie v7)', d.version === 70, `version=${d.version}`)
   check('v2->v3: lessons table exists', d.stores.includes('lessons'), d.stores.join(','))
   check('v2->v3: old data intact (card, 3 reviews, old day)', d.cards.some((c) => c.id === 'b1-1-1:pinyin') && d.reviews.length === 3 && d.days.some((x) => x.date === '2026-10-20' && x.answers.pinyin === 12), `cards=${d.cards.length} reviews=${d.reviews.length} days=${d.days.length}`)
   check('Home renders after upgrade', await exists(page, '.daily-goal'))
