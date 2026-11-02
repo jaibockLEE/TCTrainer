@@ -742,3 +742,55 @@ describe('owner tools follow the CURRENT role, not the recorded owner', () => {
     expect((await h.call(root, 'POST', '/api/board/groups/nonexistent1/rotate-code')).status).toBe(404)
   })
 })
+
+describe('GET /api/admin/groups: the groups a caller may manage', () => {
+  const names = (r: { json: { groups: { name: string }[] } }) => r.json.groups.map((g) => g.name).sort()
+
+  it('is refused for plain users (403) and signed-out callers (401)', async () => {
+    const h = harness()
+    const mem = await h.user('mem')
+    const r = await h.call(mem, 'GET', '/api/admin/groups')
+    expect(r.status).toBe(403)
+    expect((await h.raw('GET', '/api/admin/groups')).status).toBe(401)
+  })
+
+  it('lists every group for the super admin, with member counts, and never leaks emails or codes', async () => {
+    const h = harness()
+    const [root, ann, bob, mem] = [await h.user('root'), await h.user('ann'), await h.user('bob'), await h.user('mem')]
+    const a = await groupOf(h, ann, 'Class A')
+    await groupOf(h, bob, 'Class B')
+    await h.call(mem, 'POST', '/api/board/join', { code: a.code })
+    const r = await h.call(root, 'GET', '/api/admin/groups')
+    expect(r.status).toBe(200)
+    expect(r.json.role).toBe('super')
+    expect(names(r)).toEqual(['Class A', 'Class B'])
+    expect(r.json.groups.find((g: { name: string }) => g.name === 'Class A')).toMatchObject({ memberCount: 2, mine: false })
+    const text = JSON.stringify(r.json)
+    expect(text).not.toContain('example.test')
+    expect(text).not.toContain(a.code)
+  })
+
+  it("shows an admin their own groups plus orphaned ones, not another current admin's", async () => {
+    const h = harness()
+    const [ann, bob, carl] = [await h.user('ann'), await h.user('bob'), await h.user('carl')]
+    await groupOf(h, ann, 'Ann group')
+    await groupOf(h, bob, 'Bob group')
+    await h.grantAdmin(carl)
+    const own = await groupOf(h, carl, 'Carl group')
+    expect(names(await h.call(carl, 'GET', '/api/admin/groups'))).toEqual(['Carl group'])
+    expect((await h.call(carl, 'GET', '/api/admin/groups')).json.groups[0]).toMatchObject({ id: own.id, mine: true })
+    // Bob is demoted: his group is orphaned and any admin may tidy it
+    await h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind('bob@example.test').run()
+    expect(names(await h.call(carl, 'GET', '/api/admin/groups'))).toEqual(['Bob group', 'Carl group'])
+    // the demoted owner is a plain user now
+    expect((await h.call(bob, 'GET', '/api/admin/groups')).status).toBe(403)
+  })
+
+  it('works for the super admin who has no group and has not opted in to the board', async () => {
+    const h = harness()
+    const root = await h.user('root')
+    const r = await h.call(root, 'GET', '/api/admin/groups')
+    expect(r.status).toBe(200)
+    expect(r.json).toEqual({ role: 'super', groups: [] })
+  })
+})

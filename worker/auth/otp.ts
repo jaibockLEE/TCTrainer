@@ -6,7 +6,7 @@ import type { Env } from '../env'
 import { hmacHex, randomCode, timingSafeEqual, AuthConfigError } from './crypto'
 import { logEvent } from './clock'
 
-export const EMAIL_PER_HOUR = 3
+export const EMAIL_PER_HOUR = 5
 export const IP_PER_HOUR = 20
 export const DEFAULT_DAILY_SEND_LIMIT = 80
 const HOUR_MS = 3_600_000
@@ -39,6 +39,11 @@ export async function hit(db: Db, key: string, windowStart: number): Promise<num
     .bind(key, windowStart)
     .first<{ count: number }>()
   return row?.count ?? 1
+}
+
+/** Gives one use back to a counter (a send that failed must not eat the learner's allowance). Never goes below 0. */
+export async function refund(db: Db, key: string): Promise<void> {
+  await db.prepare('UPDATE rate SET count = MAX(count - 1, 0) WHERE key = ?').bind(key).run()
 }
 
 /** Removes rate counters and expired codes/sessions that are long past. Cheap; run in ctx.waitUntil. */
@@ -78,7 +83,8 @@ export async function issueAndSend(o: IssueOptions): Promise<string | null> {
   const ipKey = 'otp:ip:' + (await hmacHex(env, o.ip, 'ip')).slice(0, 24) + ':' + hour
   const ipCount = await hit(db, ipKey, hour * HOUR_MS)
   const emailId = (await hmacHex(env, o.email ?? '-invalid-', 'email')).slice(0, 24)
-  const emailCount = await hit(db, 'otp:email:' + emailId + ':' + hour, hour * HOUR_MS)
+  const emailKey = 'otp:email:' + emailId + ':' + hour
+  const emailCount = await hit(db, emailKey, hour * HOUR_MS)
   if (o.email === null) return null
   if (ipCount > IP_PER_HOUR || emailCount > EMAIL_PER_HOUR) return null
   if (!allowlistAllows(env, o.email)) return null
@@ -86,7 +92,8 @@ export async function issueAndSend(o: IssueOptions): Promise<string | null> {
   const day = Math.floor(now / DAY_MS)
   const limit = Number.parseInt(env.DAILY_SEND_LIMIT ?? '', 10)
   const ceiling = Number.isFinite(limit) && limit >= 0 ? limit : DEFAULT_DAILY_SEND_LIMIT
-  if ((await hit(db, 'otp:day:' + day, day * DAY_MS)) > ceiling) {
+  const dayKey = 'otp:day:' + day
+  if ((await hit(db, dayKey, day * DAY_MS)) > ceiling) {
     ctx.waitUntil(logEvent('send-ceiling', 'reached'))
     return null
   }
@@ -102,13 +109,18 @@ export async function issueAndSend(o: IssueOptions): Promise<string | null> {
     .run()
 
   const to = o.email
+  // The email never left: hand back this request's share of every counter so a provider problem on our side
+  // does not use up the learner's allowance for the hour.
+  const refundAll = () => Promise.all([ipKey, emailKey, dayKey].map((k) => refund(db, k))).then(() => undefined, () => undefined)
   ctx.waitUntil(
     (async () => {
       try {
         const res = await makeSender(env).send(o.message(to, code))
         await logEvent('send', res.ok ? 'ok' : res.retryable ? 'failed-retryable' : 'failed')
+        if (!res.ok) await refundAll()
       } catch (e) {
         await logEvent('send', e instanceof EmailConfigError ? 'email-config-error' : 'error')
+        await refundAll()
       }
     })(),
   )

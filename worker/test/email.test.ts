@@ -59,6 +59,18 @@ describe('resend provider', () => {
     expect(text).not.toContain('key_secret_123')
   })
 
+  it("logs Resend's error name and message so deployment problems can be diagnosed, without addresses or keys", async () => {
+    const logs = spyLogs()
+    const body = { statusCode: 403, name: 'validation_error', message: 'The mail.example.org domain is not verified. Sent to learner@example.org with key_secret_123' }
+    await makeResendSender(env, (async () => new Response(JSON.stringify(body), { status: 403 })) as unknown as typeof fetch).send(msg)
+    await makeResendSender(env, (async () => new Response('<html>bad gateway</html>', { status: 502 })) as unknown as typeof fetch).send(msg)
+    const text = logs()
+    expect(text).toContain('resend answered 403 name=validation_error message=The mail.example.org domain is not verified.')
+    expect(text).toContain('resend answered 502')
+    expect(text).not.toContain('learner@example.org')
+    expect(text).not.toContain('key_secret_123')
+  })
+
   it('needs its key and from address', () => {
     expect(() => makeResendSender({ EMAIL_FROM: 'a@b.c' })).toThrow(EmailConfigError)
     expect(() => makeResendSender({ EMAIL_API_KEY: 'k' })).toThrow(EmailConfigError)

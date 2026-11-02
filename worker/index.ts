@@ -31,6 +31,13 @@ const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes, a
 const isAccountPath = (p: string) => /^\/api\/(auth|sync|account|admin)(\/|$)/.test(p)
 const isBoardPath = (p: string) => p === '/api/board' || p.startsWith('/api/board/')
 
+/** "Error: D1_ERROR: no such column: last_active" style text for the log: a name and a short message, never an address. */
+export function describeFailure(e: unknown): string {
+  const name = e instanceof Error ? e.name : typeof e
+  const message = e instanceof Error ? e.message : ''
+  return `${name}: ${message.replace(/[^\s@<>]*@[^\s@<>]*/g, '[address]').replace(/\s+/g, ' ').slice(0, 200)}`
+}
+
 export async function handleRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const path = new URL(request.url).pathname
   if (path.startsWith('/api/push/')) return handlePush(request, env, path)
@@ -49,9 +56,16 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
     const blocked = csrfCheck(request)
     if (blocked) return blocked
     const handlers = board ? [boardRoutes] : ACCOUNT_ROUTES
-    for (const h of handlers) {
-      const res = await h({ request, env, ctx, db, path })
-      if (res) return withPendingCookie(request, res)
+    try {
+      for (const h of handlers) {
+        const res = await h({ request, env, ctx, db, path })
+        if (res) return withPendingCookie(request, res)
+      }
+    } catch (e) {
+      // An unexpected failure (typically the database: a missing table or column, D1 being unavailable) becomes a
+      // clean 503 the app understands, and a PII-free log line that names the cause for `wrangler tail`.
+      console.error(`api: ${request.method} ${path} failed: ${describeFailure(e)}`)
+      return errorResponse('unavailable')
     }
     return errorResponse('not_found')
   }

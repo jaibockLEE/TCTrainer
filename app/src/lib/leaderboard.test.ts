@@ -3,7 +3,7 @@ import { resetAuthForTests } from './auth'
 import {
   boardKey, cacheBoard, cachedBoard, cachedMe, clearBoardCache, createNewGroup, deleteMyData, getBoardState, joinWithCode, leaveGroup,
   mapBoardFailure, pickGroup, refreshBoard, refreshDue, removeGroupMember, reportNickname, resetBoardForTests, rotateGroupCode, saveProfile,
-  select, clearMemberReport, listMembers, MIN_REFRESH_MS, type BoardData, type BoardMe,
+  select, clearMemberReport, listMembers, listManagedGroups, asManagedGroups, MIN_REFRESH_MS, type BoardData, type BoardMe,
 } from './leaderboard'
 
 class FakeStorage {
@@ -258,5 +258,28 @@ describe('pickGroup', () => {
     expect(pickGroup(gs, 'b')).toBe('b')
     expect(pickGroup(gs, 'gone')).toBe('a')
     expect(pickGroup([], 'a')).toBeNull()
+  })
+})
+
+describe('the groups an admin or the owner may manage', () => {
+  it('reads GET /api/admin/groups, keeping only well-formed rows', async () => {
+    route({
+      'GET /api/admin/groups': () => reply(200, { role: 'super', groups: [
+        { id: 'g1abcdefgh', name: 'Class A', memberCount: 3, mine: true }, { id: 'g2abcdefgh', name: 'Class B', memberCount: '7' }, { name: 'no id' }, null,
+      ] }),
+    })
+    const res = await listManagedGroups()
+    expect(res.ok && res.data).toEqual([
+      { id: 'g1abcdefgh', name: 'Class A', memberCount: 3, mine: true }, { id: 'g2abcdefgh', name: 'Class B', memberCount: 7, mine: false },
+    ])
+    const [, init] = callsTo('GET /api/admin/groups')[0]! as [string, RequestInit]
+    expect((init.headers as Record<string, string>)['X-TCT']).toBeUndefined()
+    expect(init.credentials).toBe('same-origin')
+  })
+  it('maps a refusal to forbidden and an unreadable body to other', async () => {
+    route({ 'GET /api/admin/groups': () => reply(403, { error: 'forbidden' }) })
+    expect(await listManagedGroups()).toEqual({ ok: false, kind: 'forbidden' })
+    expect(asManagedGroups({ groups: 'nope' })).toBeNull()
+    expect(asManagedGroups(null)).toBeNull()
   })
 })

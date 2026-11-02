@@ -162,13 +162,13 @@ function SignIn({ onDone }: { onDone: () => void }) {
             aria-describedby="acct-code-help" readOnly={pending}
           />
         </label>
-        <p id="acct-code-help" className="note small">Check your spam folder if it doesn't arrive. We sign you in as soon as all {CODE_LENGTH} digits are in.</p>
+        <p id="acct-code-help" className="note small">{COPY.noEmail} We sign you in as soon as all {CODE_LENGTH} digits are in.</p>
         <Problem>{errorCopy(flow.error)}</Problem>
         {info && <p className="note" role="status">{info}</p>}
         <div className="buttons">
           <button type="submit" className="primary" disabled={!codeComplete(code) || pending}>{pending ? 'Checking...' : 'Sign in'}</button>
           <button type="button" className="secondary" disabled={wait > 0 || pending} onClick={resend}>
-            {wait > 0 ? `Resend code in ${wait}s` : 'Resend code'}
+            {wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'}
           </button>
           <button type="button" className="secondary" onClick={different}>Use a different email</button>
         </div>

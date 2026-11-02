@@ -301,7 +301,9 @@ describe('pure helpers', () => {
     expect(statusFromMe(null, { ok: false, kind: 'unauthorised' }).status).toBe('signed-out')
     expect(statusFromMe(marker, { ok: false, kind: 'unauthorised' }).status).toBe('expired')
     expect(statusFromMe(marker, { ok: false, kind: 'network' }).status).toBe('signed-in')
-    expect(statusFromMe(marker, { ok: false, kind: 'other' }).status).toBe('signed-out')
+    // A server hiccup (500 etc.) right after sign-in must not bounce the learner back to the email form.
+    expect(statusFromMe(marker, { ok: false, kind: 'other' }).status).toBe('signed-in')
+    expect(statusFromMe(null, { ok: false, kind: 'other' }).status).toBe('signed-out')
   })
   it('readMarker ignores junk; maskEmail hides all but the first letter', () => {
     localStorage.setItem('tctrainer.auth', '{"signedIn":false}')

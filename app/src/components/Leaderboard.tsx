@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, listMembers, refreshBoard, removeGroupMember, reportNickname,
+  clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, listManagedGroups, listMembers, refreshBoard, removeGroupMember, reportNickname,
   rotateGroupCode, saveProfile, select, useLeaderboard, refreshDue,
-  type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type Member,
+  type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type ManagedGroup, type Member,
 } from '../lib/leaderboard'
 import {
   CODE_LENGTH, asOfText, canAddGroup, cleanName, codeComplete, daysText, failureCopy, nameProblem, normaliseCode, positionLine, rankText,
@@ -370,7 +370,7 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
 
 // ---- settings -----------------------------------------------------------------------------------
 
-function OwnerTools({ s, group, memberCap, onCode, say }: { s: BoardState; group: BoardGroup; memberCap: number; onCode: (code: string, name: string) => void; say: (m: string) => void }) {
+function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardState; group: BoardGroup; memberCap: number; onCode: (code: string, name: string) => void; say: (m: string) => void; onChanged?: () => void }) {
   const [members, setMembers] = useState<Member[] | null>(null)
   const [err, setErr] = useState('')
   const [rotate, setRotate] = useState(false)
@@ -382,7 +382,7 @@ function OwnerTools({ s, group, memberCap, onCode, say }: { s: BoardState; group
   const remove = async (m: Member) => {
     const res = await removeGroupMember(group.id, m.key)
     setRemoving(null)
-    if (res.ok) { say(`${m.nickname} was removed from the group.`); await load() } else setErr(failureCopy(res.kind))
+    if (res.ok) { say(`${m.nickname} was removed from the group.`); await load(); onChanged?.() } else setErr(failureCopy(res.kind))
   }
   const clear = async (m: Member) => {
     const res = await clearMemberReport(group.id, m.key)
@@ -425,6 +425,57 @@ function OwnerTools({ s, group, memberCap, onCode, say }: { s: BoardState; group
         </ul>
       )}
     </div>
+  )
+}
+
+/**
+ * Admin and owner tools on the Friends tab: create a group, and every group this person may manage (the owner: all of
+ * them, member or not) with its size, member list, remove and rotate code.
+ */
+function ManageGroups({ s, me, say, onCreated, onCode, showCreate }: {
+  s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string) => void; onCode: (code: string, name: string) => void; showCreate: boolean
+}) {
+  const [groups, setGroups] = useState<ManagedGroup[] | null>(null)
+  const [err, setErr] = useState('')
+  const [open, setOpen] = useState<string | null>(null)
+  const load = async () => {
+    const res = await listManagedGroups()
+    if (res.ok) { setGroups(res.data); setErr('') } else setErr(failureCopy(res.kind))
+  }
+  const joined = s.me?.groups.length ?? 0
+  useEffect(() => {
+    let live = true
+    void listManagedGroups().then((res) => {
+      if (!live) return
+      if (res.ok) setGroups(res.data); else setErr(failureCopy(res.kind))
+    })
+    return () => { live = false }
+  }, [joined])
+  return (
+    <section className="lb-card lb-manage" aria-labelledby="lb-manage-h">
+      <h3 id="lb-manage-h">{me.role === 'super' ? 'All groups (owner)' : 'Groups you manage'}</h3>
+      <p className="note">{me.role === 'super' ? 'You can see and manage every group, including ones you are not in.' : 'You can create groups and look after the ones you made.'}</p>
+      <Problem>{err}</Problem>
+      {groups === null && !err && <p className="note">Loading groups...</p>}
+      {groups !== null && groups.length === 0 && <p className="note">No groups yet.{showCreate ? ' Create the first one below.' : ''}</p>}
+      {groups !== null && groups.length > 0 && (
+        <ul className="lb-managed">
+          {groups.map((g) => {
+            const asGroup: BoardGroup = { id: g.id, name: g.name, role: g.mine ? 'owner' : 'member', memberCount: g.memberCount, canManage: true }
+            return (
+              <li key={g.id}>
+                <div className="lb-top">
+                  <p><strong>{g.name}</strong> <span className="note small">{g.memberCount} {g.memberCount === 1 ? 'member' : 'members'}</span>{g.mine && <span className="lb-tag">Yours</span>}</p>
+                  <button type="button" className="secondary" aria-expanded={open === g.id} onClick={() => setOpen(open === g.id ? null : g.id)}>{open === g.id ? 'Hide tools' : 'Manage'}</button>
+                </div>
+                {open === g.id && <OwnerTools s={s} group={asGroup} memberCap={me.limits.memberCap} onCode={onCode} say={say} onChanged={load} />}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      {showCreate && <CreateForm s={s} onCreated={onCreated} />}
+    </section>
   )
 }
 
@@ -569,18 +620,29 @@ export function Leaderboard() {
   } else if (mode === 'add') {
     body = <GroupsEntry s={s} me={me} say={(m) => { say(m); setMode('main') }} onCreated={onCreated} onBack={() => setMode('settings')} />
   } else if (screen === 'intro') {
-    body = <Intro s={s} me={me} />
+    body = (
+      <>
+        <Intro s={s} me={me} />
+        <JoinForm s={s} say={say} />
+        <p className="note small">Joining with a code keeps you hidden from the group until you choose to show yourself.</p>
+      </>
+    )
   } else if (screen === 'groups') {
     body = <GroupsEntry s={s} me={me} say={say} onCreated={onCreated} />
   } else {
     body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={() => { setNotice(''); setMode('settings') }} />
   }
+  // Admins and the owner always get the group tools, even before they have opted in or joined anything.
+  const manage = me && mode === 'main' && !shown && (me.role === 'admin' || me.role === 'super')
+    ? <ManageGroups s={s} me={me} say={say} onCreated={onCreated} onCode={onCode} showCreate={screen !== 'groups'} />
+    : null
 
   return (
     <section className="lb" aria-labelledby="lb-h" data-screen={effective}>
       <h2 id="lb-h" tabIndex={-1} ref={headRef}>Friends</h2>
       <p className="note lb-notice" role="status" aria-live="polite">{notice}</p>
       {body}
+      {manage}
     </section>
   )
 }

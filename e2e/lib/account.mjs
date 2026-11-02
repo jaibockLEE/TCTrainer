@@ -155,18 +155,18 @@ export async function account() {
 
   // resend countdown
   t = await accountText(page)
-  const m = /Resend code in (\d+)s/.exec(t ?? '')
-  check('resend button shows a visible countdown from 30 and is disabled', !!m && Number(m[1]) <= 30 && Number(m[1]) >= 27 && await page.evaluate(() => [...document.querySelectorAll('.account button')].find((b) => /Resend code/.test(b.textContent))?.disabled === true), t ?? '')
+  const m = /Send a new code in (\d+)s/.exec(t ?? '')
+  check('resend button shows a visible countdown from 30 and is disabled', !!m && Number(m[1]) <= 30 && Number(m[1]) >= 27 && await page.evaluate(() => [...document.querySelectorAll('.account button')].find((b) => /Send a new code/.test(b.textContent))?.disabled === true), t ?? '')
   await wait(2200)
-  const m2 = /Resend code in (\d+)s/.exec((await accountText(page)) ?? '')
+  const m2 = /Send a new code in (\d+)s/.exec((await accountText(page)) ?? '')
   check('the countdown ticks down', !!m2 && Number(m2[1]) < Number(m[1]), `${m?.[1]} -> ${m2?.[1]}`)
   await page.evaluate(() => { const o = Date.now; Date.now = () => o() + 31_000 }) // jump the clock instead of waiting 30 s
-  await waitFor(page, () => { const b = [...document.querySelectorAll('.account button')].find((x) => x.textContent.trim() === 'Resend code'); return !!b && !b.disabled })
-  check('after 30 s "Resend code" is enabled', true)
-  await click(page, 'Resend code')
+  await waitFor(page, () => { const b = [...document.querySelectorAll('.account button')].find((x) => x.textContent.trim() === 'Send a new code'); return !!b && !b.disabled })
+  check('after 30 s "Send a new code" is enabled', true)
+  await click(page, 'Send a new code')
   await waitFor(page, () => /A new code is on its way/.test(document.querySelector('section.account').innerText))
   check('resend asks the server again and says so', fake.calls.filter((c) => c.path === '/api/auth/start').length === 2)
-  await waitFor(page, () => /Resend code in \d+s/.test(document.querySelector('section.account').innerText))
+  await waitFor(page, () => /Send a new code in \d+s/.test(document.querySelector('section.account').innerText))
   check('the countdown restarts after a resend', true)
 
   // wrong code (auto-submits on the 6th digit)

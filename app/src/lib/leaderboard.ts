@@ -187,6 +187,15 @@ export const listMembers = (id: string) =>
       role: m.role === 'owner' ? 'owner' : 'member', reported: m.reported === true, isMe: m.isMe === true,
     }))
   })
+/** A group an admin (or the owner) may manage, from GET /api/admin/groups. `mine`: they created it. */
+export interface ManagedGroup { id: string; name: string; memberCount: number; mine: boolean }
+export function asManagedGroups(d: unknown): ManagedGroup[] | null {
+  if (!isObj(d) || !Array.isArray(d.groups)) return null
+  return d.groups.filter(isObj).filter((g) => typeof g.id === 'string' && typeof g.name === 'string')
+    .map((g) => ({ id: String(g.id), name: String(g.name), memberCount: Number(g.memberCount) || 0, mine: g.mine === true }))
+}
+/** Every group the caller may manage (the owner: all of them), whether or not they are a member. */
+export const listManagedGroups = () => parsed(api('GET', '/api/admin/groups'), asManagedGroups)
 export const removeMember = (id: string, key: string) => api<{ ok: true }>('DELETE', `/api/board/groups/${enc(id)}/members/${enc(key)}`)
 export const clearReport = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/members/${enc(key)}/clear-report`)
 export const reportMember = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/report`, { key })

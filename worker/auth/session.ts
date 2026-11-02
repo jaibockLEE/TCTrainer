@@ -1,6 +1,6 @@
 // Sessions: a random 32-byte token in an HttpOnly cookie; only its SHA-256 is stored.
 import { SESSION_TTL_MS } from '../../shared'
-import type { Db } from '../db'
+import type { Db, Stmt } from '../db'
 import type { Env } from '../env'
 import { errorResponse } from '../http'
 import { randomToken, sha256Hex } from './crypto'
@@ -61,6 +61,20 @@ function markActive(db: Db, userId: string, now: number) {
   return db.prepare('UPDATE users SET last_active = ?, warned_at = NULL WHERE id = ?').bind(now, userId)
 }
 
+/**
+ * Runs the statements in one transaction together with the retention clock. If that fails (typically because the
+ * database has not had the retention migration applied yet), the statements run without it: being active is
+ * bookkeeping, and a learner must never be locked out of signing in or syncing because of it.
+ */
+async function batchWithActive(db: Db, stmts: Stmt[], userId: string, now: number) {
+  try {
+    await db.batch([...stmts, markActive(db, userId, now)])
+  } catch (e) {
+    console.error(`auth: retention clock not recorded: ${e instanceof Error ? e.message.slice(0, 120) : 'error'}`)
+    await db.batch(stmts)
+  }
+}
+
 /** Creates a session for the device (replacing that device's old one) and returns its token and Set-Cookie value. */
 export async function createSession(
   db: Db,
@@ -72,13 +86,12 @@ export async function createSession(
 ): Promise<{ token: string; cookie: string }> {
   const token = randomToken()
   const hash = await sha256Hex(token)
-  await db.batch([
+  await batchWithActive(db, [
     db.prepare('DELETE FROM sessions WHERE user_id = ? AND device = ?').bind(userId, deviceId),
     db
       .prepare('INSERT INTO sessions (token_hash, user_id, device, label, created, last_used, expires) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .bind(hash, userId, deviceId, label, now, now, now + SESSION_TTL_MS),
-    markActive(db, userId, now),
-  ])
+  ], userId, now)
   return { token, cookie: sessionCookie(env, token) }
 }
 
@@ -104,13 +117,10 @@ export async function requireSession(request: Request, env: Env, db: Db, now: nu
   }
   const lastRenewed = row.expires - SESSION_TTL_MS
   if (now - lastRenewed >= REFRESH_AFTER_MS) {
-    await db.batch([
-      db.prepare('UPDATE sessions SET expires = ?, last_used = ? WHERE token_hash = ?').bind(now + SESSION_TTL_MS, now, hash),
-      markActive(db, row.user_id, now),
-    ])
+    await batchWithActive(db, [db.prepare('UPDATE sessions SET expires = ?, last_used = ? WHERE token_hash = ?').bind(now + SESSION_TTL_MS, now, hash)], row.user_id, now)
     pendingCookies.set(request, sessionCookie(env, token))
   } else if (now - row.last_used >= TOUCH_AFTER_MS) {
-    await db.batch([db.prepare('UPDATE sessions SET last_used = ? WHERE token_hash = ?').bind(now, hash), markActive(db, row.user_id, now)])
+    await batchWithActive(db, [db.prepare('UPDATE sessions SET last_used = ? WHERE token_hash = ?').bind(now, hash)], row.user_id, now)
   }
   return { userId: row.user_id, sessionId: hash, deviceId: row.device }
 }

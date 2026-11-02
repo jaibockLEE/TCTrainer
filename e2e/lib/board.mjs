@@ -94,6 +94,14 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
     if (p === '/api/account/me') {
       return s.signedIn ? reply(req, 200, { email: 'a***@example.com', createdAt: Date.now(), devices: [], role: s.role }) : reply(req, 401, { error: 'unauthorized' })
     }
+    if (p === '/api/admin/groups') {
+      if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
+      if (s.role === 'user') return reply(req, 403, { error: 'forbidden', message: 'Only group admins can manage groups' })
+      const mine = s.groups.filter((g) => canManage(g)).map((g) => ({ id: g.id, name: g.name, memberCount: g.members.length + 1, created: 1, mine: !!g.ownerMe }))
+      // The owner also sees a group somebody else made and that they are not in.
+      const others = s.role === 'super' ? [{ id: 'g-someone-else', name: 'Class 9Z', memberCount: 7, created: 0, mine: false }] : []
+      return reply(req, 200, { role: s.role, groups: [...mine, ...others] })
+    }
     if (p === '/api/admin/admins') {
       if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
       if (s.role !== 'super') return reply(req, 403, { error: 'forbidden', message: 'Only the owner can change who is an admin' })
@@ -563,6 +571,29 @@ export async function board() {
       await click(p, 'Remove', '.acct-admins .danger')
       await waitText(p, /new\.person@example\.com is no longer an admin/, '.account')
       check(`owner (${w}px): remove sends DELETE and the row disappears`, f.calls.some((c) => c.path === '/api/admin/admins' && c.m === 'DELETE' && c.tct === '1') && !/new\.person/.test(await p.$eval('.acct-admins', (e) => e.innerText)))
+      // the owner finds every group on the Friends tab, even before opting in and without being a member
+      await tab(p, 'Friends')
+      await p.waitForSelector('section.lb .lb-manage')
+      await waitText(p, /Class 9Z/, '.lb-manage')
+      t = await lbText(p)
+      check(`owner (${w}px): Friends offers joining with a code and lists all groups with member counts`, /Join with a code/.test(t ?? '') && /All groups \(owner\)/.test(t ?? '') && /Class 9Z\s*7 members/.test(t ?? ''), t ?? '')
+      check(`owner (${w}px): the Create a group form is on the Friends tab`, /Create a group/.test(t ?? ''))
+      await click(p, 'Manage', '.lb-manage button')
+      await p.waitForSelector('.lb-manage .lb-owner')
+      check(`owner (${w}px): Manage opens Show members and Rotate code for a group they are not in`, /Show members/.test(await p.$eval('.lb-manage .lb-owner', (e) => e.innerText)) && /Rotate code/.test(await p.$eval('.lb-manage .lb-owner', (e) => e.innerText)))
+      check(`owner (${w}px): Friends admin tools fit`, await noOverflow(p))
+      await p.close(); await rctx.close()
+    }
+    // plain user never asks for the admin list
+    {
+      const rctx = await env.browser.createBrowserContext()
+      const p = await newPage(rctx, { tag: TAG, width: w })
+      const f = await open(p, { role: 'user' })
+      await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+      await tab(p, 'Friends')
+      await p.waitForSelector('section.lb #lb-step-h')
+      t = await lbText(p)
+      check(`plain user (${w}px): Friends offers "Join with a code" straight away and no admin tools`, /Join with a code/.test(t ?? '') && !(await p.$('.lb-manage')) && !f.calls.some((c) => c.path === '/api/admin/groups'), t ?? '')
       await p.close(); await rctx.close()
     }
   }

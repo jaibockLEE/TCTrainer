@@ -12,6 +12,7 @@ export const COPY = {
   unavailable: "Sign-in isn't available right now. Please try again later.",
   other: 'Something went wrong. Please try again.',
   email: 'Please enter a valid email address.',
+  noEmail: 'No email yet? Check your spam folder. Codes can only be requested a few times an hour, so if you have asked several times, please wait up to an hour and try again.',
 } as const
 
 export function errorCopy(kind: ApiFailure | null): string {

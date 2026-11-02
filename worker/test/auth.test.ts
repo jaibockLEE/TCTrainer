@@ -8,7 +8,7 @@ const { devOutbox } = await import('../email')
 const { sqliteDb } = await import('./sqliteDb')
 const crypto_ = await import('../auth/crypto')
 const { requireSession, SESSION_COOKIE } = await import('../auth/session')
-const { normaliseEmail } = await import('../auth/otp')
+const { normaliseEmail, EMAIL_PER_HOUR } = await import('../auth/otp')
 const { maskEmail } = await import('../routes/account')
 
 import type { Env } from '../env'
@@ -262,6 +262,45 @@ describe('sign-in flow', () => {
   })
 })
 
+describe('sign-in survives an incompletely migrated database', () => {
+  it('signs in and serves /me when the retention migration (users.last_active) is missing', async () => {
+    const h = harness()
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    h.db.sqlite.exec('DROP INDEX users_last_active; ALTER TABLE users DROP COLUMN last_active; ALTER TABLE users DROP COLUMN warned_at')
+    const { cookie } = await h.signIn('a@x.test')
+    const me = await h.api('GET', '/api/account/me', undefined, { cookie })
+    spy.mockRestore()
+    expect(me.status).toBe(200)
+    expect(await h.count('sessions')).toBe(1)
+  })
+
+  it('serves /me for a plain user when the roles migration (admin_grants) is missing', async () => {
+    const h = harness()
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    h.db.sqlite.exec('DROP TABLE admin_grants')
+    const { cookie } = await h.signIn('a@x.test')
+    const me = await h.api('GET', '/api/account/me', undefined, { cookie })
+    spy.mockRestore()
+    expect(me.status).toBe(200)
+    expect(((await me.json()) as { role: string }).role).toBe('user')
+  })
+
+  it('turns an unexpected database failure into a clean 503 and logs its cause without the address', async () => {
+    const h = harness()
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    h.db.sqlite.exec('DROP TABLE sessions')
+    const s = await h.start('a@x.test', { confirm13: true })
+    const v = await h.verify('a@x.test', s.headers.get('X-Dev-Code')!)
+    const logged = spy.mock.calls.map((c) => c.join(' ')).join('\n')
+    spy.mockRestore()
+    expect(v.status).toBe(503)
+    expect(await v.json()).toEqual({ error: 'unavailable' })
+    expect(logged).toContain('api: POST /api/auth/verify failed')
+    expect(logged).toContain('no such table')
+    expect(logged).not.toContain('a@x.test')
+  })
+})
+
 describe('start: no enumeration', () => {
   it('answers identically for known, unknown, invalid, allowlist-blocked and rate-limited addresses', async () => {
     const h = harness({ ENVIRONMENT: undefined, ALLOWLIST_EMAILS: 'known@x.test, unknown@x.test, limited@x.test' })
@@ -276,8 +315,8 @@ describe('start: no enumeration', () => {
     await record(await h.start('unknown@x.test', { confirm13: true }))
     await record(await h.start('Not An Email'))
     await record(await h.start('blocked@x.test'))
-    for (let i = 0; i < 4; i++) await h.start('limited@x.test')
-    await record(await h.start('limited@x.test')) // well past 3 per hour
+    for (let i = 0; i < 6; i++) await h.start('limited@x.test')
+    await record(await h.start('limited@x.test')) // well past 5 per hour
     for (const r of results) expect(r).toEqual(results[0])
     expect(results[0]).toMatchObject({ status: 200, body: '{"ok":true}' })
   })
@@ -323,15 +362,33 @@ describe('start: no enumeration', () => {
 })
 
 describe('start: rate limits', () => {
-  it('allows 3 codes per email per hour, then silently stops, and resets next hour', async () => {
+  it('allows 5 codes per email per hour, then silently stops, and resets next hour', async () => {
+    expect(EMAIL_PER_HOUR).toBe(5)
     const h = harness()
-    for (let i = 0; i < 3; i++) expect((await h.start('a@x.test', { confirm13: true })).headers.get('X-Dev-Code')).not.toBeNull()
-    const fourth = await h.start('a@x.test', { confirm13: true })
-    expect(fourth.status).toBe(200)
-    expect(fourth.headers.get('X-Dev-Code')).toBeNull()
-    expect(devOutbox).toHaveLength(3)
+    for (let i = 0; i < 5; i++) expect((await h.start('a@x.test', { confirm13: true })).headers.get('X-Dev-Code')).not.toBeNull()
+    const sixth = await h.start('a@x.test', { confirm13: true })
+    expect(sixth.status).toBe(200)
+    expect(sixth.headers.get('X-Dev-Code')).toBeNull()
+    expect(devOutbox).toHaveLength(5)
     h.clock.t += HOUR
     expect((await h.start('a@x.test', { confirm13: true })).headers.get('X-Dev-Code')).not.toBeNull()
+  })
+
+  it('gives the allowance back when the email could not be sent (provider misconfigured or refusing)', async () => {
+    const h = harness({ EMAIL_PROVIDER: 'resend' }) // no EMAIL_API_KEY: every send fails
+    const spy = vi.spyOn(console, 'log').mockImplementation(() => {})
+    for (let i = 0; i < EMAIL_PER_HOUR + 3; i++) expect((await h.start('a@x.test', { confirm13: true })).status).toBe(200)
+    spy.mockRestore()
+    const rows = await h.db.prepare('SELECT key, count FROM rate').all<{ key: string; count: number }>()
+    expect(rows.results.length).toBeGreaterThan(0)
+    for (const r of rows.results) expect(r.count).toBe(0)
+  })
+
+  it('does not refund a send that went out', async () => {
+    const h = harness()
+    for (let i = 0; i < 2; i++) await h.start('a@x.test', { confirm13: true })
+    const rows = await h.db.prepare("SELECT count FROM rate WHERE key LIKE 'otp:email:%'").all<{ count: number }>()
+    expect(rows.results.map((r) => r.count)).toEqual([2])
   })
 
   it('limits each IP to 20 starts per hour (CF-Connecting-IP) and counts other IPs separately', async () => {

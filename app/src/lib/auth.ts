@@ -166,7 +166,7 @@ export function maskEmail(email: string): string {
 export function statusFromMe(marker: AuthMarker | null, res: ApiResult<Me>): { status: AuthStatus; email?: string; userId?: string; devices?: Device[]; role?: Role } {
   if (res.ok) return { status: 'signed-in', email: res.data.email, userId: res.data.id, devices: res.data.devices, role: res.data.role }
   if (res.kind === 'unauthorised') return marker ? { status: 'expired', email: marker.emailMasked } : { status: 'signed-out' }
-  if (marker && (res.kind === 'network' || res.kind === 'rate' || res.kind === 'unavailable')) return { status: 'signed-in', email: marker.emailMasked }
+  if (marker && (res.kind === 'network' || res.kind === 'rate' || res.kind === 'unavailable' || res.kind === 'other')) return { status: 'signed-in', email: marker.emailMasked }
   return { status: 'signed-out' }
 }
 

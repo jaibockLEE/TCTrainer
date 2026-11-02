@@ -14,8 +14,14 @@ export function superAdminEmail(env: Pick<Env, 'SUPER_ADMIN_EMAIL'>): string | n
 export async function roleOfEmail(env: Pick<Env, 'SUPER_ADMIN_EMAIL'>, db: Db, email: string): Promise<Role> {
   const e = email.trim().toLowerCase()
   if (e === superAdminEmail(env)) return 'super'
-  const row = await db.prepare('SELECT 1 AS x FROM admin_grants WHERE email = ?').bind(e).first<{ x: number }>()
-  return row ? 'admin' : 'user'
+  try {
+    const row = await db.prepare('SELECT 1 AS x FROM admin_grants WHERE email = ?').bind(e).first<{ x: number }>()
+    return row ? 'admin' : 'user'
+  } catch {
+    // The roles migration is missing: everyone but the super admin is a plain user, and /me keeps working.
+    console.error('auth: admin_grants unreadable (is migration 0004 applied?)')
+    return 'user'
+  }
 }
 
 export async function roleOfUser(env: Pick<Env, 'SUPER_ADMIN_EMAIL'>, db: Db, userId: string): Promise<Role> {
