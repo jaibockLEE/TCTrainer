@@ -1,0 +1,160 @@
+// Group invite links (#join=CODE) against the FAKE board server from board.mjs (puppeteer request interception).
+// Covers: link opened signed out -> landing banner (no group name) -> sign in -> Friends "Join this group" card -> joined (still hidden
+// until the learner opts in); already signed in -> card straight away; "Not now"; garbage fragment ignored and the URL cleaned;
+// a wrong/rotated code -> friendly message and the invite is forgotten; Friends off -> calm notice; layout at 320/390 light/dark.
+import { resolve } from 'node:path'
+import { ARTIFACTS, check, env, errors, newPage, wait } from './harness.mjs'
+import { installFake } from './board.mjs'
+
+const TAG = 'IV'
+const KEY = 'tctrainer.invite'
+const CODE = 'ABCD2345' // the fake's "Class 3B"
+
+async function open(_unused, hash, fakeOpts = {}, pageOpts = {}, { landing = 'skipped' } = {}) {
+  const ctx = await env.browser.createBrowserContext() // a fresh browser profile each time: no leftover sign-in marker
+  const page = await newPage(ctx, { tag: TAG, ...pageOpts })
+  await page.setBypassServiceWorker(true)
+  await page.setRequestInterception(true)
+  if (landing) await page.evaluateOnNewDocument((v) => { try { if (!sessionStorage.getItem('__seeded')) { localStorage.setItem('tctrainer.landing', v); sessionStorage.setItem('__seeded', '1') } } catch { /* ignore */ } }, landing)
+  const fake = installFake(page, fakeOpts)
+  await page.goto(env.base + '/' + hash, { waitUntil: 'networkidle0' })
+  return { page, fake }
+}
+const stored = (page) => page.evaluate((k) => localStorage.getItem(k), KEY)
+const urlHash = (page) => page.evaluate(() => location.hash + '|' + location.href.includes('join'))
+const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+const text = (sel) => (page) => page.$eval(sel, (e) => e.innerText.replace(/\s+/g, ' ')).catch(() => '')
+const lbText = text('section.lb')
+const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
+const press = async (page, label, sel) => {
+  const ok = await page.evaluate((label, sel) => {
+    const b = [...document.querySelectorAll(sel)].find((e) => e.textContent.trim() === label)
+    if (!b || b.disabled) return false
+    b.scrollIntoView({ block: 'center' }); b.click(); return true
+  }, label, sel)
+  if (!ok) throw new Error(`no enabled "${label}" button in ${sel}`)
+}
+const sizesOk = (page, sel) => page.$$eval(sel, (els) => els.filter((e) => e.offsetParent).every((e) => (e.type === 'checkbox' ? e.closest('label') : e).getBoundingClientRect().height >= 43.5))
+
+export async function invite() {
+  console.log('\n== Invite links: #join=CODE -> landing banner -> sign in -> join card ==')
+  const ctx = await env.browser.createBrowserContext()
+  const errors0 = errors.length
+
+  // ---- signed out: banner on the sign-in screen, then the join card after signing in ------------------------------
+  {
+    const { page, fake } = await open(ctx, `#join=${CODE.toLowerCase()}`, { signedIn: false })
+    await page.waitForSelector('main.landing', { timeout: 8000 })
+    check('link opened: the code is removed from the address bar at once', (await urlHash(page)) === '|false', await urlHash(page))
+    check('link opened: the pending invite is kept (normalised)', JSON.parse((await stored(page)) ?? '{}').code === CODE)
+    const t = await text('main.landing')(page)
+    check('signed out: landing (even after skipping before) shows the friendly invited banner', /You've been invited to join a group/.test(t), t)
+    check('signed out: the banner does not reveal the group name or code', !/Class 3B|ABCD/.test(t) && !fake.calls.some((c) => c.path === '/api/board/join'), t)
+    check('signed out: no group data was requested before sign-in', !fake.calls.some((c) => c.path.startsWith('/api/board') && c.path !== '/api/board/me'))
+    await page.screenshot({ path: resolve(ARTIFACTS, 'invite-landing-390.png'), fullPage: true }).catch(() => {})
+
+    // the pending invite survives a reload on the sign-in screen (and the email-code step)
+    await page.type('main.landing input[type=email]', 'known@example.com')
+    await page.click('main.landing .acct-check input')
+    await page.click('main.landing button[type=submit]')
+    await page.waitForSelector('main.landing input.acct-code', { timeout: 5000 })
+    await page.reload({ waitUntil: 'networkidle0' })
+    await page.waitForSelector('main.landing', { timeout: 8000 })
+    check('reload mid sign-in: the invite banner is still there', /You've been invited/.test(await text('main.landing')(page)))
+    await page.type('main.landing input[type=email]', 'known@example.com')
+    await page.click('main.landing .acct-check input')
+    await page.click('main.landing button[type=submit]')
+    await page.waitForSelector('main.landing input.acct-code', { timeout: 5000 })
+    await page.type('main.landing input.acct-code', '123456')
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    check('after sign-in: lands on the Friends tab with the "Join this group" card', await page.evaluate(() => /invited to join a group/.test(document.querySelector('.lb-invite')?.innerText ?? '') && document.querySelector('nav.tabs button.active')?.textContent === 'Friends'))
+    const c = await text('.lb-invite')(page)
+    check('card: code prefilled, "Join this group", "Not now", opt-in reassurance, installed-app hint', /ABCD 2345/.test(c) && /Join this group/.test(c) && /Not now/.test(c) && /hidden from the group until you choose/.test(c) && /Signed in on the app already\? Open Settings → Account to sign in there too/.test(c), c)
+    check('card: shows the learner\'s nickname before they appear anywhere', /Your nickname: Brave Otter/.test(c), c)
+    check('card: buttons are at least 44px tall', await sizesOk(page, '.lb-invite button'))
+    await page.screenshot({ path: resolve(ARTIFACTS, 'invite-card-390.png'), fullPage: true }).catch(() => {})
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
+    const join = fake.calls.find((x) => x.path === '/api/board/join')
+    check('join: one POST /api/board/join with just the code and X-TCT', fake.calls.filter((x) => x.path === '/api/board/join').length === 1 && join.body.code === CODE && Object.keys(join.body).length === 1 && join.tct === '1', JSON.stringify(join))
+    check('joined: the card and the stored invite are gone', !(await page.$('.lb-invite')) && (await stored(page)) === null)
+    check('joined: still hidden until the learner opts in (privacy step honoured)', fake.profile.visible === false && /You are hidden from your group/.test(await lbText(page)))
+    await page.browserContext().close()
+  }
+
+  // ---- already signed in: straight to the card; "Not now" forgets it -----------------------------------------------
+  {
+    const { page, fake } = await open(ctx, `#join=${CODE}`, {})
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    check('signed in: opening the link goes straight to the card on Friends', await page.evaluate(() => document.querySelector('nav.tabs button.active')?.textContent === 'Friends') && (await urlHash(page)) === '|false')
+    check('signed in: nothing is joined until the learner taps', !fake.calls.some((c) => c.path === '/api/board/join'))
+    await press(page, 'Not now', '.lb-invite button')
+    await wait(200)
+    check('Not now: card gone, invite forgotten, nothing joined', !(await page.$('.lb-invite')) && (await stored(page)) === null && !fake.calls.some((c) => c.path === '/api/board/join'))
+    await page.reload({ waitUntil: 'networkidle0' })
+    await wait(300)
+    check('Not now: the card does not come back after a reload', !(await page.$('.lb-invite')))
+    await page.browserContext().close()
+  }
+
+  // ---- garbage fragment: ignored, address bar cleaned, nothing stored ---------------------------------------------
+  for (const bad of ['#join=%3Cscript%3Ealert(1)%3C%2Fscript%3E', '#join=nope', '#join=', '#join=ABCD234O']) {
+    const { page, fake } = await open(ctx, bad, {})
+    await page.waitForSelector('nav.tabs', { timeout: 8000 })
+    check(`garbage fragment ${bad}: ignored, URL cleaned, nothing stored, no card, no request`, (await urlHash(page)) === '|false' && (await stored(page)) === null && !(await page.$('.lb-invite')) && !fake.calls.some((c) => c.path === '/api/board/join'))
+    await page.browserContext().close()
+  }
+  {
+    const { page } = await open(ctx, '#section-2', {})
+    await page.waitForSelector('nav.tabs', { timeout: 8000 })
+    check('an unrelated fragment is left alone', (await urlHash(page)).startsWith('#section-2'))
+    await page.browserContext().close()
+  }
+
+  // ---- wrong / rotated code: friendly message, invite forgotten ----------------------------------------------------
+  {
+    const { page, fake } = await open(ctx, '#join=ZZZZ2222', {})
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /no longer valid/.test(document.querySelector('.lb-invite')?.innerText ?? ''), { timeout: 8000 })
+    check('wrong code: friendly message, nothing joined, invite forgotten', (await stored(page)) === null && fake.groups.length === 0 && /Ask for a new link/.test(await text('.lb-invite')(page)))
+    await press(page, 'OK', '.lb-invite button')
+    check('wrong code: OK dismisses the message', !(await page.$('.lb-invite')))
+    await page.browserContext().close()
+  }
+
+  // ---- Friends switched off / signed out and offline: calm notice ----------------------------------------------------
+  {
+    const { page } = await open(ctx, `#join=${CODE}`, { leaderboard: false })
+    await page.waitForSelector('.lb-invite-note', { timeout: 8000 })
+    const t = await text('.lb-invite-note')(page)
+    check('Friends off: calm notice, no card, no Friends tab', /Friends isn't switched on right now/.test(t) && !(await page.$('.lb-invite:not(.lb-invite-note)')) && !(await page.evaluate(() => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))), t)
+    check('Friends off: notice buttons are 44px', await sizesOk(page, '.lb-invite-note button'))
+    await press(page, 'Dismiss', '.lb-invite-note button')
+    check('Friends off: Dismiss clears the invite', !(await page.$('.lb-invite-note')) && (await stored(page)) === null)
+    await page.browserContext().close()
+  }
+
+  // ---- layout: 320 / 390, light / dark --------------------------------------------------------------------------------
+  for (const [width, scheme] of [[320, 'light'], [390, 'light'], [320, 'dark'], [390, 'dark']]) {
+    const a = await open(ctx, `#join=${CODE}`, { signedIn: false }, { width, height: 700, scheme })
+    await a.page.waitForSelector('main.landing', { timeout: 8000 })
+    await wait(250)
+    check(`${width}px ${scheme}: sign-in screen with the invite banner fits`, await fits(a.page) && /You've been invited/.test(await text('main.landing')(a.page)))
+    await a.page.screenshot({ path: resolve(ARTIFACTS, `invite-landing-${scheme}-${width}.png`), fullPage: true }).catch(() => {})
+    await a.page.browserContext().close()
+    const b = await open(ctx, `#join=${CODE}`, {}, { width, height: 700, scheme })
+    await b.page.waitForSelector('.lb-invite', { timeout: 10000 })
+    await wait(250)
+    check(`${width}px ${scheme}: join card fits, buttons 44px, inside the viewport`, await fits(b.page) && await sizesOk(b.page, '.lb-invite button') && await b.page.$$eval('.lb-invite button', (bs) => bs.every((x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth })))
+    await b.page.screenshot({ path: resolve(ARTIFACTS, `invite-card-${scheme}-${width}.png`), fullPage: true }).catch(() => {})
+    await b.page.browserContext().close()
+  }
+
+  // Chrome logs every 4xx response as a console error; the fake's expected 400/401/404 answers are not app errors.
+  for (let i = errors.length - 1; i >= errors0; i--) {
+    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 40[014]/.test(errors[i])) errors.splice(i, 1)
+  }
+  check('invite suite: no page errors', errors.length === errors0, errors.slice(errors0).join(' | '))
+  await ctx.close()
+}

@@ -29,7 +29,7 @@ const OTHERS = [
 ]
 
 /** One fake backend per page. `s` is its mutable state (read it in checks). */
-function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin' } = {}) {
+export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin' } = {}) {
   const s = {
     leaderboard, signedIn, customNames, role, admins: [{ email: 'teacher@example.com', signedUp: true, since: 1 }], offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
     profile: { visible: false, showRank: true, custom: null, avatar: '🦦', nick: 'Brave Otter' },
@@ -91,6 +91,15 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
     const p = url.pathname
     s.calls.push({ m, path: p, query: Object.fromEntries(url.searchParams), body, tct: h['x-tct'] })
     if (p === '/api/config') return reply(req, 200, { accounts: true, leaderboard: s.leaderboard })
+    // Sign-in for the invite suite (invite.mjs): code 123456 signs in; sync is an empty account that accepts every push.
+    if (p === '/api/auth/start') return reply(req, 200, { ok: true })
+    if (p === '/api/auth/verify') {
+      if (body.code !== '123456') return reply(req, 400, { error: 'bad_code', message: "That code didn't work or has expired." })
+      s.signedIn = true
+      return reply(req, 200, { ok: true, user: { id: 'u1', email: body.email }, isNew: false })
+    }
+    if (p === '/api/sync/pull') return s.signedIn ? reply(req, 200, { pages: [], seq: 0, more: false, epoch: 1 }) : reply(req, 401, { error: 'unauthorized' })
+    if (p === '/api/sync/push') return s.signedIn ? reply(req, 200, { pages: (body.pages ?? []).map((x) => ({ kind: x.kind, page: x.page, status: 'ok', rev: 1 })), seq: 1, epoch: 1 }) : reply(req, 401, { error: 'unauthorized' })
     if (p === '/api/account/me') {
       return s.signedIn ? reply(req, 200, { email: 'a***@example.com', createdAt: Date.now(), devices: [], role: s.role }) : reply(req, 401, { error: 'unauthorized' })
     }
@@ -151,7 +160,7 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
       if (!s.groups.includes(g)) s.groups.push(g)
       return reply(req, 200, { group: groupJson(g) })
     }
-    const act = /^\/api\/board\/groups\/([^/]+)\/(leave|rotate-code|report|members)$/.exec(p)
+    const act = /^\/api\/board\/groups\/([^/]+)\/(leave|rotate-code|invite|report|members)$/.exec(p)
     if (act) {
       const g = s.groups.find((x) => x.id === act[1])
       if (!g) return reply(req, 404, { error: 'not_found' })
@@ -163,7 +172,8 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
         return reply(req, 200, { ok: true })
       }
       if (!canManage(g)) return reply(req, 403, { error: 'forbidden', message: 'Only group admins can manage this group' })
-      if (act[2] === 'rotate-code') { g.code = ROTATED; return reply(req, 200, { code: ROTATED }) }
+      if (act[2] === 'rotate-code') { g.code = ROTATED; g.noEnc = false; return reply(req, 200, { code: ROTATED }) }
+      if (act[2] === 'invite') return reply(req, 200, g.noEnc ? { available: false } : { available: true, code: g.code })
       return reply(req, 200, { members: [{ key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, role: 'owner', reported: false, isMe: true }, ...g.members.map((x) => ({ key: x.key, nickname: x.nick, avatar: x.avatar, role: x.role, reported: x.reported, isMe: false }))] })
     }
     const mem = /^\/api\/board\/groups\/([^/]+)\/members\/([^/]+)(\/clear-report)?$/.exec(p)
@@ -389,17 +399,26 @@ export async function board() {
   await click(page, 'Create group')
   await page.waitForSelector('.lb-code-panel', { timeout: 6000 })
   t = await lbText(page)
-  check('new group: one-time panel shows the join code, copy button and "I\'ve saved it"', (await page.$eval('.lb-code-shown', (i) => i.value)) === 'KMNP QRST' && /Copy code/.test(t ?? '') && /I've saved it/.test(t ?? '') && /only time we show the code/.test(t ?? ''), t ?? '')
+  const link = (code) => `${env.base}/#join=${code}`
+  check('new group: panel shows the invite link (built from this origin), the join code, copy buttons and Done', (await page.$eval('.lb-code-shown', (i) => i.value)) === 'KMNP QRST' && (await page.$eval('.lb-link', (i) => i.value)) === link('KMNPQRST') && /Copy code/.test(t ?? '') && /Copy invite link/.test(t ?? '') && /Done/.test(t ?? ''), t ?? '')
+  check('new group: "Anyone with this link can join. Rotate the code to turn it off."', /Anyone with this link can join\. Rotate the code to turn it off\./.test(t ?? ''), t ?? '')
+  check('new group: Share invite link when the browser can share, else Copy invite link', await page.evaluate(() => { const b = [...document.querySelectorAll('.lb-code-panel button')].map((x) => x.textContent); return typeof navigator.share === 'function' ? b.includes('Share invite link') : b.includes('Copy invite link') }))
   check('focus moves to the code panel heading', (await focusedId(page)) === 'lb-code-h')
   const create = fake.calls.find((c) => c.path === '/api/board/groups' && c.m === 'POST')
   check('create sends {name} with X-TCT', create?.body.name === 'Study Club' && create.tct === '1')
   await click(page, 'Copy code')
   await waitFor(page, () => document.querySelector('.lb-code-panel [role=status]')?.textContent.length > 0)
-  check('copy gives feedback (copied, or "select the code and copy it" when the clipboard is blocked)', /Copied|Select the code/.test(await page.$eval('.lb-code-panel [role=status]', (e) => e.textContent)))
+  check('copy gives feedback (copied, or "select the text above and copy it" when the clipboard is blocked)', /Copied|Select the text/.test(await page.$eval('.lb-code-panel [role=status]', (e) => e.textContent)))
+  // With a working clipboard: the link is what lands on it, and "Copied" is visible (not only announced).
+  await page.evaluate(() => { window.__copied = null; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__copied = t } }, configurable: true }) })
+  await click(page, 'Copy invite link')
+  await waitFor(page, () => !!window.__copied)
+  check('Copy invite link puts the link on the clipboard and shows a visible "Copied"', (await page.evaluate(() => window.__copied)) === link('KMNPQRST') && /Copied the invite link/.test(await page.$eval('.lb-copied', (e) => e.textContent).catch(() => '')))
+  check('the link and code fields are selectable text (readonly inputs, not hidden)', await page.$$eval('.lb-code-panel input[readonly]', (is) => is.length === 2 && is.every((i) => i.getBoundingClientRect().height >= 43.5)))
   await snap(page, 'code-light-390')
-  await click(page, "I've saved it")
+  await click(page, 'Done')
   await waitText(page, /Study Club/)
-  check('"I\'ve saved it" closes the panel; the code is gone from the page', !/KMNP QRST|KMNPQRST/.test((await lbText(page)) ?? '') && !(await page.$('.lb-code-panel')))
+  check('Done closes the panel; the code and link are gone from the page', !/KMNP QRST|KMNPQRST/.test((await lbText(page)) ?? '') && !(await page.$('.lb-code-panel')))
   await page.reload({ waitUntil: 'networkidle0' })
   await waitFor(page, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
   await tab(page, 'Friends')
@@ -426,13 +445,34 @@ export async function board() {
   await click(page, 'Remove', '.lb-confirm button')
   await waitFor(page, () => !/Odd Fox/.test(document.querySelector('.lb-owner').innerText))
   check('Remove asks first, then DELETEs the member', fake.calls.some((c) => c.m === 'DELETE' && c.path === `/api/board/groups/${clubId}/members/${key(clubId, 'Odd')}`))
+  await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d } }) // a browser that can share
   await click(page, 'Rotate code')
   await click(page, 'Make a new code')
   await page.waitForSelector('.lb-code-panel', { timeout: 6000 })
-  check('rotate code: the new code is shown once', (await page.$eval('.lb-code-shown', (i) => i.value)) === 'WXYZ 6789' && /New code for Study Club/.test((await lbText(page)) ?? ''))
-  await click(page, "I've saved it")
+  check('rotate code: the new code and link are shown', (await page.$eval('.lb-code-shown', (i) => i.value)) === 'WXYZ 6789' && (await page.$eval('.lb-link', (i) => i.value)) === link('WXYZ6789') && /New code for Study Club/.test((await lbText(page)) ?? ''))
+  await click(page, 'Share invite link')
+  await waitFor(page, () => !!window.__shared)
+  const shared = await page.evaluate(() => window.__shared)
+  check('Share invite link calls navigator.share with a short message and the link', shared.url === link('WXYZ6789') && /Join my group on TC Trainer/.test(shared.text) && !shared.text.includes('WXYZ'), JSON.stringify(shared))
+  await click(page, 'Done')
   await waitText(page, /Study Club/)
   check('after rotating, the new code is not left on the screen', !/WXYZ/.test((await lbText(page)) ?? ''))
+
+  // the admin can get the link again later (the server keeps the code encrypted); old groups need one rotation
+  await click(page, 'Settings')
+  await waitText(page, /Admin tools/)
+  await click(page, 'Share invite link', '.lb-owner button')
+  await page.waitForSelector('.lb-code-panel', { timeout: 6000 })
+  check('Admin tools: "Share invite link" shows the current link again, from the admin-only endpoint', (await page.$eval('.lb-link', (i) => i.value)) === link('WXYZ6789') && /Invite link for Study Club/.test((await lbText(page)) ?? '') && fake.calls.some((c) => c.m === 'GET' && c.path === `/api/board/groups/${clubId}/invite`))
+  await click(page, 'Done')
+  await click(page, 'Settings')
+  await waitText(page, /Admin tools/)
+  fake.groups.find((g) => g.id === clubId).noEnc = true // as a group made before invite links existed
+  await click(page, 'Share invite link', '.lb-owner button')
+  await waitText(page, /Rotate the code once to get a link you can share/)
+  check('group without a stored copy: calm "rotate once" message, no panel', !(await page.$('.lb-code-panel')))
+  await click(page, 'Back to board')
+  await page.waitForSelector('table.lb-table, .lb-empty', { timeout: 6000 })
 
   // leave
   await click(page, 'Settings')
