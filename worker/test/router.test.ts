@@ -127,12 +127,8 @@ describe('migrations', () => {
 
   it('can be run twice safely', () => {
     const sqlite = new DatabaseSync(':memory:')
-<<<<<<< HEAD
     const files = readdirSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations')).filter((f) => f.endsWith('.sql')).sort()
     expect(applyMigrations(sqlite)).toEqual(files)
-=======
-    expect(applyMigrations(sqlite)).toEqual(['0001_accounts.sql', '0002_auth.sql', '0003_board.sql', '0004_roles.sql'])
->>>>>>> worktree-agent-ab8140f95cb45c74d
     expect(applyMigrations(sqlite)).toEqual([])
     expect(tables(sqlite)).toHaveLength(11)
   })
