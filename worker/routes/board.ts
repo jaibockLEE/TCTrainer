@@ -3,7 +3,7 @@
 import { logEvent, nowMs } from '../auth/clock'
 import { hmacHex, randomToken, sha256Hex } from '../auth/crypto'
 import { hit } from '../auth/otp'
-import { canCreateGroups, roleOfUser } from '../auth/roles'
+import { canCreateGroups, roleOfUser, type Role } from '../auth/roles'
 import { isResponse, requireSession } from '../auth/session'
 import { AVATARS, customNamesAllowed, generateAvatar, generateNickname, isAvatar, validateGroupName, validateName } from '../board/names'
 import { addDaysStr, currentWeek, isMonday, recomputeWeeklyScores } from '../board/scores'
@@ -111,6 +111,33 @@ async function accessGroup(db: Db, groupId: string, userId: string): Promise<Gro
 
 const groupJson = (g: GroupAccess, memberCount: number) => ({ id: g.id, name: g.name, role: g.role, memberCount })
 
+const MANAGE_DENIED = 'Only group admins can manage this group'
+
+/**
+ * Who may use the owner-only tools (rotate code, member list, remove member, clear report). The CURRENT role is
+ * derived at request time; being recorded as the group owner (groups.owner_id / memberships.role) is never enough.
+ *  - super: any group.
+ *  - admin: a group they own, or any group whose owner is no longer an admin or super (a demoted owner leaves the
+ *    group orphaned; any current admin may take care of it, so it is never stranded).
+ *  - user: never, even if they created the group while they were an admin.
+ * Membership is not required (an admin can tidy an orphaned group without joining it).
+ */
+export function mayManage(role: Role, ownerRole: Role, ownerId: string, userId: string): boolean {
+  if (role === 'super') return true
+  if (role !== 'admin') return false
+  return ownerId === userId || ownerRole === 'user'
+}
+
+async function manageGroup(env: RouteContext['env'], db: Db, groupId: string, userId: string): Promise<{ id: string; name: string } | Response> {
+  if (!ID.test(groupId)) return errorResponse('not_found')
+  const g = await db.prepare('SELECT id, name, owner_id FROM groups WHERE id = ?').bind(groupId).first<{ id: string; name: string; owner_id: string }>()
+  if (!g) return errorResponse('not_found')
+  const role = await roleOfUser(env, db, userId)
+  if (role === 'user') return errorResponse('forbidden', MANAGE_DENIED)
+  const ownerRole = role === 'super' || g.owner_id === userId ? role : await roleOfUser(env, db, g.owner_id)
+  return mayManage(role, ownerRole, g.owner_id, userId) ? { id: g.id, name: g.name } : errorResponse('forbidden', MANAGE_DENIED)
+}
+
 interface MemberRow {
   user_id: string
   role: string
@@ -182,11 +209,11 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
   const role = await roleOfUser(env, db, s.userId)
   const groups = await db
     .prepare(
-      `SELECT g.id, g.name, m.role, (SELECT COUNT(*) FROM memberships x WHERE x.group_id = g.id) AS n
+      `SELECT g.id, g.name, g.owner_id, m.role, (SELECT COUNT(*) FROM memberships x WHERE x.group_id = g.id) AS n
        FROM memberships m JOIN groups g ON g.id = m.group_id WHERE m.user_id = ? ORDER BY m.joined`,
     )
     .bind(s.userId)
-    .all<{ id: string; name: string; role: string; n: number }>()
+    .all<{ id: string; name: string; owner_id: string; role: string; n: number }>()
   const week = currentWeek(now)
   const score = await db
     .prepare('SELECT xp, active_days FROM weekly_scores WHERE user_id = ? AND week = ?')
@@ -197,7 +224,16 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
     canCreateGroups: canCreateGroups(role),
     profile: profileJson(profile, env),
     avatars: AVATARS,
-    groups: groups.results.map((g) => ({ id: g.id, name: g.name, role: g.role === 'owner' ? 'owner' : 'member', memberCount: g.n })),
+    groups: await Promise.all(
+      groups.results.map(async (g) => ({
+        id: g.id,
+        name: g.name,
+        role: g.role === 'owner' ? 'owner' : 'member',
+        memberCount: g.n,
+        // the owner tools are offered by CURRENT role, not by the recorded owner (see mayManage)
+        canManage: mayManage(role, g.owner_id === s.userId ? role : await roleOfUser(env, db, g.owner_id), g.owner_id, s.userId),
+      })),
+    ),
     week: { start: week, xp: score?.xp ?? 0, activeDays: score?.active_days ?? 0 },
     limits: { maxGroups: MAX_GROUPS, memberCap: MEMBER_CAP },
   })
@@ -317,9 +353,8 @@ async function leave({ request, env, db }: RouteContext, groupId: string): Promi
 async function rotateCode({ request, env, db }: RouteContext, groupId: string): Promise<Response> {
   const s = await requireSession(request, env, db, nowMs(env))
   if (isResponse(s)) return s
-  const a = await accessGroup(db, groupId, s.userId)
+  const a = await manageGroup(env, db, groupId, s.userId)
   if (a instanceof Response) return a
-  if (a.role !== 'owner') return errorResponse('forbidden')
   for (let attempt = 0; attempt < 3; attempt++) {
     const code = newCode()
     try {
@@ -337,9 +372,8 @@ async function listMembers({ request, env, db }: RouteContext, groupId: string):
   const now = nowMs(env)
   const s = await requireSession(request, env, db, now)
   if (isResponse(s)) return s
-  const a = await accessGroup(db, groupId, s.userId)
+  const a = await manageGroup(env, db, groupId, s.userId)
   if (a instanceof Response) return a
-  if (a.role !== 'owner') return errorResponse('forbidden')
   const [members, reported] = await Promise.all([loadMembers(db, a.id, currentWeek(now)), reportedIn(db, a.id)])
   const out = []
   for (const m of members) {
@@ -366,9 +400,8 @@ async function memberByKey(db: Db, groupId: string, key: string): Promise<string
 async function removeMember({ request, env, db }: RouteContext, groupId: string, key: string): Promise<Response> {
   const s = await requireSession(request, env, db, nowMs(env))
   if (isResponse(s)) return s
-  const a = await accessGroup(db, groupId, s.userId)
+  const a = await manageGroup(env, db, groupId, s.userId)
   if (a instanceof Response) return a
-  if (a.role !== 'owner') return errorResponse('forbidden')
   const target = await memberByKey(db, a.id, key)
   if (!target) return errorResponse('not_found')
   if (target === s.userId) return errorResponse('bad_request', 'Use leave to leave your own group')
@@ -382,9 +415,8 @@ async function removeMember({ request, env, db }: RouteContext, groupId: string,
 async function clearReport({ request, env, db }: RouteContext, groupId: string, key: string): Promise<Response> {
   const s = await requireSession(request, env, db, nowMs(env))
   if (isResponse(s)) return s
-  const a = await accessGroup(db, groupId, s.userId)
+  const a = await manageGroup(env, db, groupId, s.userId)
   if (a instanceof Response) return a
-  if (a.role !== 'owner') return errorResponse('forbidden')
   const target = await memberByKey(db, a.id, key)
   if (!target) return errorResponse('not_found')
   await db.prepare('DELETE FROM reports WHERE group_id = ? AND target_id = ?').bind(a.id, target).run()

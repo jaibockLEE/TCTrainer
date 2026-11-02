@@ -490,7 +490,7 @@ function Settings({ s, me, say, onBack, onAdd, onCode }: {
               <button type="button" className="secondary" onClick={() => setLeaving(g.id)} aria-label={`Leave ${g.name}`}>Leave group</button>
             </div>
             {leaving === g.id && <Confirm text={`Leave ${g.name}? You can join again with a code. Your progress is not affected.`} yes="Leave group" danger busy={s.busy} onYes={() => leave(g)} onNo={() => setLeaving(null)} />}
-            {g.role === 'owner' && <OwnerTools s={s} group={g} memberCap={me.limits.memberCap} onCode={onCode} say={say} />}
+            {g.canManage && <OwnerTools s={s} group={g} memberCap={me.limits.memberCap} onCode={onCode} say={say} />}
           </div>
         ))}
         {canAddGroup(me) && <div className="buttons"><button type="button" className="secondary" onClick={onAdd}>{me.canCreateGroups ? 'Join or create another group' : 'Join another group'}</button></div>}

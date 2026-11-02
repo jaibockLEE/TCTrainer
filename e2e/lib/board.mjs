@@ -50,7 +50,8 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
   const classGroup = joinClass()
   const meKey = (g) => key(g.id, 'me')
   const nickOf = () => s.profile.custom ?? s.profile.nick
-  const groupJson = (g) => ({ id: g.id, name: g.name, role: g.ownerMe ? 'owner' : 'member', memberCount: g.members.length + 1 })
+  const canManage = (g) => s.role === 'super' || (s.role === 'admin' && !!g.ownerMe)
+  const groupJson = (g) => ({ id: g.id, name: g.name, role: g.ownerMe ? 'owner' : 'member', memberCount: g.members.length + 1, canManage: canManage(g) })
   const profileJson = () => ({ visible: s.profile.visible, showRank: s.profile.showRank, nickname: nickOf(), defaultNickname: s.profile.nick, customNickname: s.profile.custom !== null, avatar: s.profile.avatar, customNamesAllowed: s.customNames })
   const board = (g, week, view) => {
     const cur = mondayOf(Date.now())
@@ -153,7 +154,7 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
         t.reported = true
         return reply(req, 200, { ok: true })
       }
-      if (!g.ownerMe) return reply(req, 403, { error: 'forbidden' })
+      if (!canManage(g)) return reply(req, 403, { error: 'forbidden', message: 'Only group admins can manage this group' })
       if (act[2] === 'rotate-code') { g.code = ROTATED; return reply(req, 200, { code: ROTATED }) }
       return reply(req, 200, { members: [{ key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, role: 'owner', reported: false, isMe: true }, ...g.members.map((x) => ({ key: x.key, nickname: x.nick, avatar: x.avatar, role: x.role, reported: x.reported, isMe: false }))] })
     }
@@ -517,6 +518,7 @@ export async function board() {
       await waitText(p, /Friends settings/)
       t = await lbText(p)
       check(`plain user (${w}px): settings offer "Join another group", never "create"`, /Join another group/.test(t ?? '') && !/create/i.test(t ?? ''))
+      check(`plain user (${w}px): no Admin tools in settings`, !/Admin tools/.test(t ?? ''))
       check(`plain user: nothing was sent to create a group`, !f.calls.some((c) => c.path === '/api/board/groups' && c.m === 'POST'))
       await tab(p, 'Settings')
       await p.waitForSelector('section.account')

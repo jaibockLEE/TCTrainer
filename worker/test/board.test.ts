@@ -147,7 +147,7 @@ describe('group lifecycle', () => {
     const row = await h.db.prepare('SELECT code_hash FROM groups WHERE id = ?').bind(id).first<{ code_hash: string }>()
     expect(row!.code_hash).not.toContain(code)
     const me = await h.call(u, 'GET', '/api/board/me')
-    expect(me.json.groups).toEqual([{ id, name: 'Class 1A', role: 'owner', memberCount: 1 }])
+    expect(me.json.groups).toEqual([{ id, name: 'Class 1A', role: 'owner', memberCount: 1, canManage: true }])
     expect(JSON.stringify(me.json)).not.toContain(code)
   })
 
@@ -678,5 +678,67 @@ describe('roles: super admin, admins and plain users', () => {
     const other = members.find((m) => !m.isMe)!
     expect((await h.call(adm, 'DELETE', `/api/board/groups/${g.id}/members/${other.key}`)).status).toBe(200)
     expect(await h.count('SELECT COUNT(*) AS n FROM memberships WHERE group_id = ?', g.id)).toBe(1)
+  })
+})
+
+describe('owner tools follow the CURRENT role, not the recorded owner', () => {
+  const revoke = (h: ReturnType<typeof harness>, u: { email: string }) => h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind(u.email).run()
+  const tools = async (h: ReturnType<typeof harness>, u: Parameters<ReturnType<typeof harness>['call']>[0], id: string, key = 'abcdef0123456789') => ({
+    rotate: (await h.call(u, 'POST', `/api/board/groups/${id}/rotate-code`)).status,
+    list: (await h.call(u, 'GET', `/api/board/groups/${id}/members`)).status,
+    remove: (await h.call(u, 'DELETE', `/api/board/groups/${id}/members/${key}`)).status,
+    clear: (await h.call(u, 'POST', `/api/board/groups/${id}/members/${key}/clear-report`)).status,
+  })
+
+  it('revoke -> rotate/list/remove/clear are 403 with a calm message; member actions still work; re-grant restores them', async () => {
+    const h = harness()
+    const [ann, mem] = [await h.user('ann'), await h.user('mem')]
+    const g = await groupOf(h, ann)
+    await h.call(mem, 'POST', '/api/board/join', { code: g.code })
+    expect(await tools(h, ann, g.id)).toMatchObject({ rotate: 200, list: 200, remove: 404, clear: 404 })
+    await revoke(h, ann)
+    const denied = await h.call(ann, 'POST', `/api/board/groups/${g.id}/rotate-code`)
+    expect(denied.status).toBe(403)
+    expect(denied.json).toEqual({ error: 'forbidden', message: 'Only group admins can manage this group' })
+    expect(await tools(h, ann, g.id)).toEqual({ rotate: 403, list: 403, remove: 403, clear: 403 })
+    // still the recorded owner, still a member: sees the board, reports, leaves; /me hides the tools
+    const me = (await h.call(ann, 'GET', '/api/board/me')).json
+    expect(me.groups[0]).toMatchObject({ id: g.id, role: 'owner', canManage: false })
+    expect((await h.call(ann, 'GET', `/api/board?group=${g.id}`)).status).toBe(200)
+    await h.grantAdmin(ann)
+    expect((await h.call(ann, 'GET', '/api/board/me')).json.groups[0].canManage).toBe(true)
+    expect((await h.call(ann, 'POST', `/api/board/groups/${g.id}/rotate-code`)).status).toBe(200)
+  })
+
+  it('a plain member can still report and leave after the owner is demoted; the group is not orphaned', async () => {
+    const h = harness()
+    const [ann, mem, adm] = [await h.user('ann'), await h.user('mem'), await h.user('adm')]
+    const g = await groupOf(h, ann)
+    await h.call(mem, 'POST', '/api/board/join', { code: g.code })
+    await revoke(h, ann)
+    expect((await h.call(mem, 'POST', `/api/board/groups/${g.id}/leave`)).status).toBe(200)
+    expect(await h.count('SELECT COUNT(*) AS n FROM groups WHERE id = ?', g.id)).toBe(1)
+    // another admin (not a member) can manage the orphaned group; the demoted owner still cannot
+    await h.grantAdmin(adm)
+    expect(await tools(h, adm, g.id)).toMatchObject({ rotate: 200, list: 200 })
+    expect((await h.call(ann, 'POST', `/api/board/groups/${g.id}/rotate-code`)).status).toBe(403)
+  })
+
+  it('an admin cannot manage a group whose owner is still an admin; the super admin manages anything', async () => {
+    const h = harness()
+    const [root, ann, adm, mem] = [await h.user('root'), await h.user('ann'), await h.user('adm'), await h.user('mem')]
+    const g = await groupOf(h, ann)
+    await h.call(mem, 'POST', '/api/board/join', { code: g.code })
+    await h.grantAdmin(adm)
+    expect(await tools(h, adm, g.id)).toEqual({ rotate: 403, list: 403, remove: 403, clear: 403 })
+    expect(await tools(h, root, g.id)).toMatchObject({ rotate: 200, list: 200 })
+    // super can remove a member of a group they are not in
+    const members = (await h.call(root, 'GET', `/api/board/groups/${g.id}/members`)).json.members as { key: string; isMe: boolean }[]
+    const other = members.find((m) => m.key && !m.isMe && m.key !== members[0].key) ?? members[1]
+    expect((await h.call(root, 'DELETE', `/api/board/groups/${g.id}/members/${other.key}`)).status).toBe(200)
+    // and after the owner is demoted the other admin takes over
+    await revoke(h, ann)
+    expect((await h.call(adm, 'POST', `/api/board/groups/${g.id}/rotate-code`)).status).toBe(200)
+    expect((await h.call(root, 'POST', '/api/board/groups/nonexistent1/rotate-code')).status).toBe(404)
   })
 })

@@ -24,7 +24,8 @@ export interface BoardProfile {
   avatar: string
   customNamesAllowed: boolean
 }
-export interface BoardGroup { id: string; name: string; role: 'owner' | 'member'; memberCount: number }
+/** canManage: the server says the CURRENT role may use the Admin tools here (admin or super; never a demoted owner). */
+export interface BoardGroup { id: string; name: string; role: 'owner' | 'member'; memberCount: number; canManage: boolean }
 export interface BoardMe {
   /** The caller's role from the server; only admins and the owner can create groups. */
   role: 'user' | 'admin' | 'super'
@@ -111,7 +112,7 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 
 function asGroup(g: unknown): BoardGroup | null {
   if (!isObj(g) || typeof g.id !== 'string' || typeof g.name !== 'string') return null
-  return { id: g.id, name: g.name, role: g.role === 'owner' ? 'owner' : 'member', memberCount: Number(g.memberCount) || 0 }
+  return { id: g.id, name: g.name, role: g.role === 'owner' ? 'owner' : 'member', memberCount: Number(g.memberCount) || 0, canManage: g.canManage === true }
 }
 
 function asMe(d: unknown): BoardMe | null {
