@@ -29,9 +29,9 @@ const OTHERS = [
 ]
 
 /** One fake backend per page. `s` is its mutable state (read it in checks). */
-function installFake(page, { leaderboard = true, signedIn = true, customNames = false } = {}) {
+function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin' } = {}) {
   const s = {
-    leaderboard, signedIn, customNames, offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
+    leaderboard, signedIn, customNames, role, admins: [{ email: 'teacher@example.com', signedUp: true, since: 1 }], offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
     profile: { visible: false, showRank: true, custom: null, avatar: '🦦', nick: 'Brave Otter' },
     me: { xp: 70, days: 2, lastXp: 55, lastDays: 4 },
     groups: [], // {id, name, code, members:[{key,nick,avatar,role,reported,xp,days,lastXp,lastDays,me}]}
@@ -91,14 +91,27 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
     s.calls.push({ m, path: p, query: Object.fromEntries(url.searchParams), body, tct: h['x-tct'] })
     if (p === '/api/config') return reply(req, 200, { accounts: true, leaderboard: s.leaderboard })
     if (p === '/api/account/me') {
-      return s.signedIn ? reply(req, 200, { email: 'a***@example.com', createdAt: Date.now(), devices: [] }) : reply(req, 401, { error: 'unauthorized' })
+      return s.signedIn ? reply(req, 200, { email: 'a***@example.com', createdAt: Date.now(), devices: [], role: s.role }) : reply(req, 401, { error: 'unauthorized' })
+    }
+    if (p === '/api/admin/admins') {
+      if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
+      if (s.role !== 'super') return reply(req, 403, { error: 'forbidden', message: 'Only the owner can change who is an admin' })
+      if (m === 'GET') return reply(req, 200, { superAdmin: 'owner@example.com', admins: s.admins, limit: 100 })
+      if (m !== 'GET' && h['x-tct'] !== '1') return reply(req, 403, { error: 'forbidden' })
+      const email = String(body.email ?? '').trim().toLowerCase()
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(req, 400, { error: 'bad_request' })
+      if (m === 'POST') {
+        if (!s.admins.some((a) => a.email === email)) s.admins.push({ email, signedUp: false, since: Date.now() })
+        return reply(req, 200, { ok: true, email, role: 'admin', signedUp: false })
+      }
+      if (m === 'DELETE') { s.admins = s.admins.filter((a) => a.email !== email); return reply(req, 200, { ok: true }) }
     }
     if (!p.startsWith('/api/board')) return reply(req, 404, { error: 'not_found' })
     if (!s.leaderboard) return reply(req, 404, { error: 'not_found' })
     if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
     if (m !== 'GET' && h['x-tct'] !== '1') return reply(req, 403, { error: 'forbidden' })
     if (p === '/api/board/me' && m === 'GET') {
-      return reply(req, 200, { profile: profileJson(), avatars: AVATARS, groups: s.groups.map(groupJson), week: { start: mondayOf(Date.now()), xp: s.me.xp, activeDays: s.me.days }, limits: { maxGroups: 5, memberCap: 60 } })
+      return reply(req, 200, { role: s.role, canCreateGroups: s.role !== 'user', profile: profileJson(), avatars: AVATARS, groups: s.groups.map(groupJson), week: { start: mondayOf(Date.now()), xp: s.me.xp, activeDays: s.me.days }, limits: { maxGroups: 5, memberCap: 60 } })
     }
     if (p === '/api/board/me' && m === 'DELETE') {
       s.groups = []; s.profile = { visible: false, showRank: true, custom: null, avatar: '🦦', nick: 'Brave Otter' }
@@ -112,6 +125,7 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
       return reply(req, 200, { profile: profileJson() })
     }
     if (p === '/api/board/groups' && m === 'POST') {
+      if (s.role === 'user') return reply(req, 403, { error: 'forbidden', message: 'Only group admins can create groups. Ask your teacher for a code and use Join with a code' })
       const id = 'grp-club-' + (s.groups.length + 1) + '-xyz'
       const g = { id, name: body.name, code: NEW_CODE, ownerMe: true, members: [
         { key: key(id, 'Calm'), nick: 'Calm Panda', avatar: '🐼', role: 'member', reported: false, xp: 10, days: 1, lastXp: 0, lastDays: 0 },
@@ -175,7 +189,7 @@ const click = async (page, label, sel = '.lb button') => {
 const lbText = (page) => page.$eval('section.lb', (e) => e.innerText.replace(/\s+/g, ' ')).catch(() => null)
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
 const waitFor = (page, fn, arg, t = 6000) => page.waitForFunction(fn, { timeout: t }, arg)
-const waitText = (page, re) => waitFor(page, (src) => new RegExp(src).test(document.querySelector('section.lb')?.innerText ?? ''), re.source)
+const waitText = (page, re, sel = 'section.lb') => waitFor(page, (a) => new RegExp(a.src).test(document.querySelector(a.sel)?.innerText ?? ''), { src: re.source, sel })
 const tabLabels = (page) => page.$$eval('nav.tabs button', (bs) => bs.map((b) => b.textContent))
 const focusedId = async (page) => { await wait(120); return page.evaluate(() => document.activeElement?.id ?? '') }
 const snap = async (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `board-${name}.png`), fullPage: true })
@@ -387,9 +401,9 @@ export async function board() {
   await page.select('.lb > .lb-select select', clubId)
   await waitText(page, /Study Club/)
   await click(page, 'Settings')
-  await waitText(page, /Owner tools/)
+  await waitText(page, /Admin tools/)
   t = await lbText(page)
-  check('owner tools: group size shown', /3 of 60 places used/.test(t ?? ''), t ?? '')
+  check('admin tools: group size shown', /3 of 60 places used/.test(t ?? ''), t ?? '')
   await click(page, 'Show members')
   await waitText(page, /Odd Fox/)
   t = await lbText(page)
@@ -480,9 +494,97 @@ export async function board() {
     }
   }
 
+  // ---- roles: plain user, admin, owner ----------------------------------------------------------------------------
+  for (const w of [390, 320]) {
+    // plain user: can join by code, cannot create
+    {
+      const rctx = await env.browser.createBrowserContext()
+      const p = await newPage(rctx, { tag: TAG, width: w })
+      const f = await open(p, { role: 'user' })
+      await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+      await tab(p, 'Friends')
+      await p.waitForSelector('section.lb #lb-step-h')
+      await click(p, 'Turn on and join a group')
+      await waitText(p, /Find your group/)
+      t = await lbText(p)
+      check(`plain user (${w}px): "Join with a code" is offered, "Create a group" is not`, /Join with a code/.test(t ?? '') && !/Create a group/.test(t ?? '') && !(await p.$('#lb-create-help')), t ?? '')
+      check(`plain user (${w}px): calm copy tells them to ask for a code`, /Ask your teacher or group admin for a code/.test(t ?? ''))
+      check(`plain user (${w}px): no horizontal overflow`, await noOverflow(p))
+      await p.type('.lb-code', 'abcd2345')
+      await click(p, 'Join group')
+      await p.waitForSelector('table.lb-table')
+      await click(p, 'Settings')
+      await waitText(p, /Friends settings/)
+      t = await lbText(p)
+      check(`plain user (${w}px): settings offer "Join another group", never "create"`, /Join another group/.test(t ?? '') && !/create/i.test(t ?? ''))
+      check(`plain user: nothing was sent to create a group`, !f.calls.some((c) => c.path === '/api/board/groups' && c.m === 'POST'))
+      await tab(p, 'Settings')
+      await p.waitForSelector('section.account')
+      check(`plain user (${w}px): no Admins section in Account`, !(await p.$('.acct-admins')))
+      await p.close(); await rctx.close()
+    }
+    // admin: create offered; still no Admins section
+    {
+      const rctx = await env.browser.createBrowserContext()
+      const p = await newPage(rctx, { tag: TAG, width: w })
+      const f = await open(p, { role: 'admin' })
+      await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+      await tab(p, 'Friends')
+      await p.waitForSelector('section.lb #lb-step-h')
+      await click(p, 'Turn on and join a group')
+      await waitText(p, /Find your group/)
+      t = await lbText(p)
+      check(`admin (${w}px): both Join with a code and Create a group are offered`, /Join with a code/.test(t ?? '') && /Create a group/.test(t ?? ''))
+      await tab(p, 'Settings')
+      await p.waitForSelector('section.account')
+      check(`admin (${w}px): no Admins section (owner only)`, !(await p.$('.acct-admins')) && !f.calls.some((c) => c.path === '/api/admin/admins'))
+      await p.close(); await rctx.close()
+    }
+    // owner: Admins section to invite and remove
+    {
+      const rctx = await env.browser.createBrowserContext()
+      const p = await newPage(rctx, { tag: TAG, width: w })
+      const f = await open(p, { role: 'super' })
+      await tab(p, 'Settings')
+      await p.waitForSelector('.acct-admins')
+      await waitText(p, /teacher@example\.com/, '.acct-admins')
+      check(`owner (${w}px): Admins section lists the current admins`, /teacher@example\.com/.test(await p.$eval('.acct-admins', (e) => e.innerText)))
+      check(`owner (${w}px): Make admin is disabled until a valid email is typed`, await p.$eval('.acct-admins button[type=submit]', (b) => b.disabled))
+      await p.type('.acct-admins input[type=email]', 'New.Person@Example.com')
+      await click(p, 'Make admin', '.acct-admins button')
+      await waitText(p, /new\.person@example\.com is invited/, '.account')
+      const post = f.calls.find((c) => c.path === '/api/admin/admins' && c.m === 'POST')
+      check(`owner (${w}px): POST sends the email with X-TCT and the list shows "Invited, not signed in yet"`, post?.tct === '1' && post.body.email === 'New.Person@Example.com' && /Invited, not signed in yet/.test(await p.$eval('.acct-admins', (e) => e.innerText)))
+      check(`owner (${w}px): Admins section fits (no overflow, 44px controls)`, (await noOverflow(p)) && (await p.$$eval('.acct-admins button, .acct-admins input', (els) => els.filter((e) => e.offsetParent).every((e) => e.getBoundingClientRect().height >= 43.5))))
+      await snap(p, `admins-light-${w}`)
+      await click(p, 'Remove admin new.person@example.com', '.acct-admins button')
+      await click(p, 'Remove', '.acct-admins .danger')
+      await waitText(p, /new\.person@example\.com is no longer an admin/, '.account')
+      check(`owner (${w}px): remove sends DELETE and the row disappears`, f.calls.some((c) => c.path === '/api/admin/admins' && c.m === 'DELETE' && c.tct === '1') && !/new\.person/.test(await p.$eval('.acct-admins', (e) => e.innerText)))
+      await p.close(); await rctx.close()
+    }
+  }
+  // admin gets a calm 403 message if the server refuses a create
+  {
+    const rctx = await env.browser.createBrowserContext()
+    const p = await newPage(rctx, { tag: TAG })
+    const f = await open(p, { role: 'admin' })
+    await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+    await tab(p, 'Friends')
+    await p.waitForSelector('section.lb #lb-step-h')
+    await click(p, 'Turn on and join a group')
+    await waitText(p, /Find your group/)
+    f.role = 'user' // demoted behind the client's back
+    await p.type('.lb-form input:not(.lb-code)', 'Club Z')
+    await click(p, 'Create group')
+    await waitText(p, /Only group admins can create groups/)
+    check('create refused with 403: plain, calm explanation shown', (await p.$('.lb [role=alert]')) !== null)
+    await p.close(); await rctx.close()
+  }
+
   // Chrome logs every 4xx response as a console error; the expected 400/401/404/429 answers of the fake are not app errors.
   for (let i = errors.length - 1; i >= errors0; i--) {
-    if (errors[i].startsWith(TAG) && /Failed to load resource: (the server responded with a status of 4(00|01|04|29)|net::ERR_INTERNET_DISCONNECTED)/.test(errors[i])) errors.splice(i, 1)
+    if (errors[i].startsWith(TAG) && /Failed to load resource: (the server responded with a status of 4(00|01|03|04|29)|net::ERR_INTERNET_DISCONNECTED)/.test(errors[i])) errors.splice(i, 1)
     else if (errors[i].startsWith(TAG) && /requestfailed: .*\/api\/.*(INTERNET_DISCONNECTED|internetdisconnected)/i.test(errors[i])) errors.splice(i, 1)
   }
   await ctx.close()
