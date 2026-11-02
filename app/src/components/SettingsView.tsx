@@ -6,6 +6,7 @@ import { DAILY_GOALS, DEFAULT_GOAL, REVIEW_CAP } from '../lib/goal'
 import { CALIBRATION_RECORDINGS, loadVoiceProfile, resetVoiceProfile } from '../lib/tones/analyze'
 import type { Strictness } from '../lib/tones/classify'
 import { updateSettings, useSettings, type Reading as ReadingMode } from '../lib/settings'
+import { AccountPanel } from './AccountPanel'
 import { NotificationSettings } from './NotificationSettings'
 import { OfflineBooksSettings } from './OfflineBooks'
 import { Reading } from './Reading'
@@ -195,6 +196,8 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
         <legend>Offline books</legend>
         <OfflineBooksSettings />
       </fieldset>
+
+      <AccountPanel />
 
       <fieldset>
         <legend>Your data</legend>

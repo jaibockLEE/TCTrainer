@@ -1,0 +1,104 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  COPY, RESEND_SECONDS, cleanCode, codeComplete, deleteReducer, errorCopy, flowReducer, initialDelete, initialFlow, isEmail,
+  lastUsedText, secondsLeft, type Flow,
+} from './accountModel'
+
+afterEach(() => vi.useRealTimers())
+
+describe('sign-in flow state machine', () => {
+  const sent = flowReducer(initialFlow, { type: 'codeSent', email: 'a@b.co', at: 1000 })
+  it('email -> code, with the resend time 30 s out', () => {
+    expect(sent).toEqual({ step: 'code', email: 'a@b.co', confirm13: false, resendAt: 1000 + RESEND_SECONDS * 1000, error: null })
+  })
+  it('a bad code stays on the code step with the constant message', () => {
+    const f = flowReducer(sent, { type: 'verifyFailed', kind: 'bad_code' })
+    expect(f.step).toBe('code')
+    expect(errorCopy(f.error)).toBe("That code didn't work or has expired.")
+  })
+  it('age_required -> age step -> start again with confirm13 -> code step for the NEW code', () => {
+    const age = flowReducer(sent, { type: 'verifyFailed', kind: 'age_required' })
+    expect(age).toMatchObject({ step: 'age', email: 'a@b.co', confirm13: false, error: null })
+    const again = flowReducer(age, { type: 'codeSent', email: 'a@b.co', at: 50_000, confirm13: true })
+    expect(again).toMatchObject({ step: 'code', confirm13: true, resendAt: 80_000 })
+  })
+  it('age_required after confirm13 was sent is a bad code, not a loop', () => {
+    const f = flowReducer({ ...sent, confirm13: true }, { type: 'verifyFailed', kind: 'age_required' })
+    expect(f.step).toBe('code')
+    expect(f.error).toBe('bad_code')
+  })
+  it('a resend keeps the confirm13 tick', () => {
+    const f: Flow = { ...sent, confirm13: true }
+    expect(flowReducer(f, { type: 'codeSent', email: 'a@b.co', at: 9 }).confirm13).toBe(true)
+  })
+  it('network and rate errors keep the step; "different email" starts over', () => {
+    expect(flowReducer(initialFlow, { type: 'sendFailed', kind: 'network' })).toMatchObject({ step: 'email', error: 'network' })
+    expect(flowReducer(sent, { type: 'verifyFailed', kind: 'rate' }).step).toBe('code')
+    expect(flowReducer(sent, { type: 'changeEmail' })).toEqual(initialFlow)
+  })
+})
+
+describe('resend countdown', () => {
+  it('counts down in whole seconds and reaches 0', () => {
+    const at = 10_000 + RESEND_SECONDS * 1000
+    expect(secondsLeft(at, 10_000)).toBe(30)
+    expect(secondsLeft(at, 10_001)).toBe(30)
+    expect(secondsLeft(at, 25_000)).toBe(15)
+    expect(secondsLeft(at, at - 1)).toBe(1)
+    expect(secondsLeft(at, at)).toBe(0)
+    expect(secondsLeft(at, at + 5000)).toBe(0)
+    expect(secondsLeft(null, 5)).toBe(0)
+  })
+  it('works with fake timers driving a clock', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(0)
+    const at = RESEND_SECONDS * 1000
+    const seen: number[] = []
+    const t = setInterval(() => seen.push(secondsLeft(at, Date.now())), 1000)
+    vi.advanceTimersByTime(31_000)
+    clearInterval(t)
+    expect(seen[0]).toBe(29)
+    expect(seen[28]).toBe(1)
+    expect(seen[29]).toBe(0)
+    expect(seen.at(-1)).toBe(0)
+  })
+})
+
+describe('inputs and copy', () => {
+  it('cleanCode keeps only the first 6 digits (paste with spaces or dashes)', () => {
+    expect(cleanCode('12 34-56')).toBe('123456')
+    expect(cleanCode('1234567')).toBe('123456')
+    expect(cleanCode('ab')).toBe('')
+    expect(codeComplete('123 456')).toBe(true)
+    expect(codeComplete('12345')).toBe(false)
+  })
+  it('isEmail', () => {
+    expect(isEmail(' a@b.co ')).toBe(true)
+    expect(isEmail('a@b')).toBe(false)
+    expect(isEmail('a b@c.de')).toBe(false)
+  })
+  it('error copy is the agreed constants', () => {
+    expect(errorCopy('network')).toBe("Couldn't reach the server. Check your connection and try again.")
+    expect(errorCopy('rate')).toBe('Too many tries. Please wait a little and try again.')
+    expect(errorCopy(null)).toBe('')
+    expect(COPY.badCode).not.toMatch(/account|exist|regist/i)
+  })
+  it('lastUsedText', () => {
+    const now = Date.UTC(2026, 10, 10, 12)
+    expect(lastUsedText(now - 3600_000, now)).toBe('today')
+    expect(lastUsedText(now - 86_400_000, now)).toBe('yesterday')
+    expect(lastUsedText(now - 3 * 86_400_000, now)).toBe('3 days ago')
+  })
+})
+
+describe('delete flow', () => {
+  it('idle -> explain -> code, cancel returns to idle', () => {
+    let d = deleteReducer(initialDelete, { type: 'open' })
+    expect(d.step).toBe('explain')
+    d = deleteReducer(d, { type: 'codeSent' })
+    expect(d.step).toBe('code')
+    d = deleteReducer(d, { type: 'failed', kind: 'bad_code' })
+    expect(d).toEqual({ step: 'code', error: 'bad_code' })
+    expect(deleteReducer(d, { type: 'cancel' })).toEqual(initialDelete)
+  })
+})
