@@ -28,6 +28,8 @@ export interface ReviewEntry {
   stateBefore: State
   reviewedAt: Date
   durationMs: number
+  /** Set on rows that arrived from the account (lib/sync): they are not uploaded again. Never set by study code. */
+  fromSync?: boolean
 }
 
 export type XpSource = 'lesson' | 'review' | 'learn' | 'goal'
@@ -136,6 +138,15 @@ export interface LessonRunRow {
   lastUsed: string[]
 }
 
+/**
+ * Sync bookkeeping for optional accounts (lib/sync/state.ts owns the shape). One record, key 'main'.
+ * Local to this device: never part of a backup.
+ */
+export interface SyncStateRow {
+  key: string
+  [field: string]: unknown
+}
+
 export const db = new Dexie('tctrainer') as Dexie & {
   cards: EntityTable<StudyCard, 'id'>
   reviews: EntityTable<ReviewEntry, 'id'>
@@ -143,6 +154,7 @@ export const db = new Dexie('tctrainer') as Dexie & {
   lessons: EntityTable<LessonProgress, 'lessonId'>
   lessonRuns: EntityTable<LessonRunRow, 'lessonId'>
   mastery: EntityTable<MasteryRecord, 'key'>
+  syncState: EntityTable<SyncStateRow, 'key'>
 }
 
 db.version(1).stores({
@@ -192,6 +204,9 @@ db.version(6).stores({ mastery: 'key, kind, level' }).upgrade(async (tx) => {
   const rows = backfillMastery(await tx.table<StudyCard>('cards').toArray(), today())
   if (rows.length) await tx.table<MasteryRecord>('mastery').bulkPut(rows)
 })
+
+// Version 7 adds syncState: account sync bookkeeping (cursor, revisions, dirty pages). A new, empty table; not backed up.
+db.version(7).stores({ syncState: 'key' })
 
 export function today(d = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0')
