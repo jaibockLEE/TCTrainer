@@ -69,8 +69,8 @@ describe('router', () => {
     const env = makeEnv({ FEATURE_ACCOUNTS: '1', TEST_DB: db })
     expect(await (await call(get('/api/config'), env)).json()).toEqual({ accounts: true, leaderboard: false })
     const res = await call(post('/api/sync/push'), env)
-    expect(res.status).toBe(501)
-    expect(await res.json()).toEqual({ error: 'not_implemented', message: 'not implemented' })
+    expect(res.status).toBe(401) // sync is implemented: it needs a session
+    expect(await res.json()).toEqual({ error: 'unauthorized' })
     expect((await call(get('/api/board'), env)).status).toBe(404)
   })
 
@@ -80,7 +80,7 @@ describe('router', () => {
     const env = makeEnv({ FEATURE_ACCOUNTS: '1', FEATURE_LEADERBOARD: '1', TEST_DB: db })
     expect(await (await call(get('/api/config'), env)).json()).toEqual({ accounts: true, leaderboard: true })
     expect((await call(get('/api/board'), env)).status).toBe(501)
-    expect((await call(get('/api/sync/pull'), env)).status).toBe(501)
+    expect((await call(get('/api/sync/pull'), env)).status).toBe(401)
     expect((await call(get('/api/account/nope-route-ok'), env)).status).toBe(501)
   })
 

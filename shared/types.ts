@@ -9,6 +9,8 @@ export interface SyncPage {
   page: number
   /** Revision the server holds (0 = none yet). */
   rev: number
+  /** Pull only: the user's sync sequence at the write that produced this revision. */
+  seq?: number
   data: unknown
 }
 
@@ -28,9 +30,20 @@ export interface PushRequest {
   pages: PushPage[]
 }
 
+/** The outcome for one pushed page. `data` is the merged page, present only when it differs from what was pushed. */
+export interface PushResult {
+  kind: PageKind
+  page: number
+  status: 'ok' | 'rejected'
+  /** Revision the server holds now (rejected: the revision it held, or the pushed baseRev). */
+  rev: number
+  data?: unknown
+  errors?: string[]
+}
+
 export interface PushResponse {
-  /** The merged pages, so the client converges. */
-  pages: SyncPage[]
+  /** One result per pushed page, in order, so one bad page does not fail the batch. */
+  pages: PushResult[]
   seq: number
   epoch: number
 }
