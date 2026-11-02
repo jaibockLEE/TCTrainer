@@ -79,7 +79,7 @@ describe('router', () => {
     expect(leaderboardEnabled(makeEnv({ FEATURE_LEADERBOARD: '1', TEST_DB: db }))).toBe(false)
     const env = makeEnv({ FEATURE_ACCOUNTS: '1', FEATURE_LEADERBOARD: '1', TEST_DB: db })
     expect(await (await call(get('/api/config'), env)).json()).toEqual({ accounts: true, leaderboard: true })
-    expect((await call(get('/api/board'), env)).status).toBe(501)
+    expect((await call(get('/api/board'), env)).status).toBe(401) // implemented: needs a session
     expect((await call(get('/api/sync/pull'), env)).status).toBe(501)
     expect((await call(get('/api/account/nope-route-ok'), env)).status).toBe(501)
   })
@@ -119,14 +119,14 @@ describe('migrations', () => {
     db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_%' ESCAPE '\\' ORDER BY name").all().map((r) => String(r.name))
 
   it('create every table', () => {
-    expect(tables(sqliteDb().sqlite)).toEqual(['groups', 'memberships', 'otp', 'pages', 'profiles', 'rate', 'sessions', 'users', 'weekly_scores'])
+    expect(tables(sqliteDb().sqlite)).toEqual(['groups', 'memberships', 'otp', 'pages', 'profiles', 'rate', 'reports', 'sessions', 'users', 'weekly_scores'])
   })
 
   it('can be run twice safely', () => {
     const sqlite = new DatabaseSync(':memory:')
-    expect(applyMigrations(sqlite)).toEqual(['0001_accounts.sql', '0002_auth.sql'])
+    expect(applyMigrations(sqlite)).toEqual(['0001_accounts.sql', '0002_auth.sql', '0003_board.sql'])
     expect(applyMigrations(sqlite)).toEqual([])
-    expect(tables(sqlite)).toHaveLength(9)
+    expect(tables(sqlite)).toHaveLength(10)
   })
 
   it('support the Db interface (insert, first, all, batch, cascade)', async () => {

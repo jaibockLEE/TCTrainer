@@ -31,6 +31,8 @@ export interface Env {
   ADMIN_TOKEN?: string
   /** Global ceiling on sign-in emails per UTC day (default 80): a circuit breaker against abuse and quota burn. */
   DAILY_SEND_LIMIT?: string
+  /** '1' lets learners choose a custom leaderboard nickname (validated, blocklisted); otherwise nicknames are generated. */
+  ALLOW_CUSTOM_NAMES?: string
   /** Tests only: a controllable clock (ms). */
   TEST_NOW?: () => number
   /** Tests only: an injected database used in place of DB. */
