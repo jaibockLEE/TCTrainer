@@ -327,15 +327,15 @@ legend { font-weight: 600; padding: 0 0 8px; }
 .write-status [lang] { font-size: 1rem; }
 
 /* Tone chart */
-.tone-chart { margin: 0; align-self: stretch; display: flex; flex-direction: column; gap: 6px; }
-.tone-chart svg { width: 100%; height: 130px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.tone-chart { margin: 0; align-self: stretch; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.tone-chart svg { display: block; box-sizing: border-box; width: 100%; max-width: 100%; height: 130px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .tone-chart .band-high, .tone-chart .band-low { fill: var(--chart-band); }
 .tone-chart .divider { stroke: var(--border); stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
 .tone-chart .contour { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .tone-chart .contour.model { stroke: var(--chart-model); stroke-width: 2.5; stroke-dasharray: 5 4; }
 .tone-chart .contour.learner { stroke: var(--chart-learner); stroke-width: 3.5; }
-.tone-verdicts { display: grid; gap: 4px; }
-.tone-verdict { display: flex; flex-direction: column; align-items: center; font-size: 0.85rem; gap: 1px; }
+.tone-verdicts { display: grid; gap: 4px; min-width: 0; }
+.tone-verdict { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 0.85rem; gap: 1px; }
 .tone-verdict .syl { font-size: 1.05rem; font-weight: 600; }
 .tone-verdict .ok { color: var(--good); }
 .tone-verdict .bad { color: var(--again); font-weight: 600; }

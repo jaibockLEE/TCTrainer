@@ -1,5 +1,7 @@
 /* speak-line step (WP-F3) */
-.sl { gap: 14px; }
+.sl { gap: 14px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.sl-review > *, .sl-recognize > *, .sl-self > * { min-width: 0; max-width: 100%; }
+.sl-review .wc-notice, .sl-review .sp-result { align-self: stretch; }
 .sl .sl-listen .st-play, .sl .sl-listen .st-play-lg {
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
 }

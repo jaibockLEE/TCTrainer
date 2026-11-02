@@ -6,6 +6,7 @@
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, clickText, dbDump, env, exists, newPage, text, wait } from './harness.mjs'
 import { installFakeSpeech } from './lesson.mjs'
+import { checkFits } from './overflow.mjs'
 
 const HISTORY_KEY = 'tctrainer.sentences'
 const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `sentences-${name}.png`) })
@@ -20,7 +21,6 @@ async function tap(page, sel) {
   const at = await page.$eval(sel, (e) => { const v = window.visualViewport; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2 - v.offsetLeft, y: r.y + r.height / 2 - v.offsetTop } })
   await page.mouse.click(at.x, at.y)
 }
-const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
 
 async function open(ctx, { width = 390, scheme = 'light', settings = {}, tag }) {
   const page = await newPage(ctx, { width, scheme, tag })
@@ -80,7 +80,7 @@ export async function sentences() {
     play: document.querySelectorAll('.sl-listen button').length, skip: !!document.querySelector('.sl-skip'), record: !!document.querySelector('.sl-record'),
   }))
   check('sentence shows hanzi, English, normal + slow audio, Record and Skip', shown.hanzi.length >= 4 && shown.english.length > 0 && shown.play === 2 && shown.skip && shown.record, JSON.stringify(shown))
-  check('sentence screen fits at 390', await fits(page))
+  await checkFits(check, 'sentence screen fits at 390', page)
   await snap(page, 'light-390-ready')
 
   const before = await speakingAnswers(page)
@@ -92,7 +92,7 @@ export async function sentences() {
   }))
   check('per-character marks render for every character', marks.ch === total && marks.markers === total && marks.heard === total, JSON.stringify(marks))
   check('combined verdict text renders', marks.verdict.length > 0, JSON.stringify(marks))
-  check('review fits at 390', await fits(page))
+  await checkFits(check, 'review fits at 390', page)
   await snap(page, 'light-390-review')
 
   await tap(page, '.sl-submit')
@@ -132,10 +132,10 @@ export async function sentences() {
     const ok = await exists(page, '.sentence-card .sl')
     check(`sentence screen appears (${scheme} ${width})`, ok)
     if (!ok) { await page.close(); await vctx.close(); continue }
-    check(`sentence screen fits at ${width} ${scheme}`, await fits(page))
+    await checkFits(check, `sentence screen fits at ${width} ${scheme}`, page)
     await snap(page, `${scheme}-${width}-ready`)
     await speak(page)
-    check(`review fits at ${width} ${scheme}`, await fits(page))
+    await checkFits(check, `review fits at ${width} ${scheme}`, page)
     await page.evaluate(() => window.scrollTo(0, 0))
     await snap(page, `${scheme}-${width}-review`)
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
