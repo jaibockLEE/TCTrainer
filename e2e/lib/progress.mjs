@@ -95,7 +95,10 @@ export async function progress() {
   check('with no goal, all three presets show and one is suggested', (await page.$$eval('.pv-preset[data-preset]', (b) => b.length)) === 4 && (await exists(page, '.pv-preset.suggested')))
   check('past-self chart is drawn with a usual-week line', (await exists(page, '[data-chart="compare"] .pv-line.usual')) && /by this day you usually have/.test(view), view.slice(0, 400))
   check('pace label is one of the neutral labels', /Warming up|On pace|Beating your usual/.test(view))
-  check('recap of last week is shown', /Last week: [\d,]+ XP/.test(view), view.slice(0, 400))
+  // The seeded days sit 8+ days back, so on a Monday (browser-local, weeks start Monday) last week has no XP and no recap is right.
+  const sinceMonday = (new Date().getDay() + 6) % 7
+  const lastWeekHasXp = HISTORY.some((h) => h.ago >= sinceMonday + 1 && h.ago <= sinceMonday + 7)
+  check(lastWeekHasXp ? 'recap of last week is shown' : 'no recap when last week had no XP (Monday)', /Last week: [\d,]+ XP/.test(view) === lastWeekHasXp, view.slice(0, 400))
   check('no red/negative or pressure wording on Progress', !/lose|lost|missed|behind|streak|expire|hurry|ends in|falling/i.test(view), view)
   await snap(page, 'screen-light-390')
 
