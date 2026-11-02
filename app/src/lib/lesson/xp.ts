@@ -21,9 +21,9 @@ export const XP_FLAWLESS = 10
 /** XP for a qualified character in the writing step (once per character per local day). */
 export const XP_WRITE_CHAR = 6
 
-/** Hearts a wrong answer costs: speak-line and write-char never cost one, everything else (match-pairs included) at most one. */
+/** Hearts a wrong answer costs: speak-line and write-word never cost one, everything else (match-pairs included) at most one. */
 export function heartCostFor(step: { type: ExerciseStep['type'] | PlanStep['type'] }): 0 | 1 {
-  return step.type === 'speak-line' || step.type === 'write-char' ? 0 : 1
+  return step.type === 'speak-line' || step.type === 'write-word' ? 0 : 1
 }
 
 /** XP for finishing a character: XP_WRITE_CHAR when it qualified and has not paid today, else 0. */

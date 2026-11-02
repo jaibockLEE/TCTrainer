@@ -94,7 +94,7 @@ export async function rateCompletedWords(
   opts: { now?: Date } = {},
 ): Promise<string[]> {
   const selected = new Map<string, string[]>()
-  for (const s of plan) if (s.type === 'write-char') selected.set(s.wordId, [...(selected.get(s.wordId) ?? []), s.char])
+  for (const s of plan) if (s.type === 'write-word') selected.set(s.wordId, [...(selected.get(s.wordId) ?? []), ...s.chars])
   const done: string[] = []
   for (const [wordId, chars] of selected) {
     if (already.has(wordId)) continue

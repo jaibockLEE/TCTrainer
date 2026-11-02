@@ -7,7 +7,7 @@ import { dailyProgress, type Completion, type DailyProgress } from '../../lib/go
 import {
   buildPlan, discardRun, exitLesson, finishLesson, freshSeed, getClipPlayer, getLessonProgress, gradeStep, hasProgressed, initRun,
   isExerciseStep, isTeachStep, isWriteStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32,
-  priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, settledWithin, snapshotOf, summarize, xpFor,
+  priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, settledWithin, snapshotOf, summarize, writePosition, xpFor,
   type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type ResumeInfo, type RunState, type StepResponse,
   type WriteStep,
 } from '../../lib/lesson'
@@ -36,7 +36,7 @@ import { VocabChoice } from './steps/VocabChoice'
 import { WordOrder } from './steps/WordOrder'
 import { Summary } from './Summary'
 import { Teach } from './Teach'
-import { WriteChar, WriteSheet } from './steps/WriteChar'
+import { WriteSheet, WriteWord } from './steps/WriteWord'
 import './lesson.css'
 
 const STROKE_CHARS: ReadonlySet<string> = new Set(strokeCharList as string[])
@@ -118,7 +118,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
         reviewWordIds: reviewIds,
         refreshWordIds: new Set([...reviewIds].filter((w) => needsRefresh(w, review))),
       })
-      const chars = plan.filter(isWriteStep).map((s) => s.char)
+      const chars = plan.filter(isWriteStep).flatMap((s) => s.chars)
       const writeXpPaid = chars.length ? await writeXpPaidChars(chars) : []
       return { status: 'ready', lesson: file, plan, seed, repeatToday: priorRunsToday(progress), sig, masteryBefore, writeXpPaid }
     })().then(
@@ -260,28 +260,30 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     } else setAnnounce('')
   }, [repeatToday])
 
-  // One finished rep of the character being written. The 5th rep resolves the step: its result (XP included)
-  // is read from the reducer here so the profile, mastery and XP writes use exactly what the runner decided.
+  // One finished character write of the word being written. The last one resolves the step: the results of its
+  // characters (XP included) are read from the reducer here so the profile, mastery and XP writes use exactly what
+  // the runner decided.
   const onWriteRep = useCallback((mistakes: number, assisted: boolean) => {
     const s = latest.current
     const cur = s.current
     if (!cur || !isWriteStep(cur) || s.status !== 'asking' || s.phase !== 'practice') return
-    const rep = (s.partial?.stepId === cur.id ? s.partial.rep : 0) + 1
-    const key = `${s.restarts}:${cur.id}:${rep}`
+    const at = writePosition(s.partial?.stepId === cur.id ? s.partial.reps : cur.chars.map(() => []))
+    const key = `${s.restarts}:${cur.id}:${at.rep + 1}:${at.ci}`
     if (repKey.current === key) return
     repKey.current = key
     const action = { type: 'WRITE_REP' as const, mistakes, assisted, now: Date.now() }
     const next = runReducer(s, action)
     dispatch(action)
-    const result = next.writes.length > s.writes.length ? next.writes[next.writes.length - 1] : null
-    if (!result || result.skipped) return
-    const xp = result.xp > 0 ? applyRepeatDiscount(result.xp, repeatToday) : 0
-    recordedXp.current += xp
-    pending.current = pending.current.then(async () => {
-      const strokes = await loadStrokes(result.char).then((d) => d.strokes.length, () => undefined)
-      await finishCharacter(result.char, result.reps, { strokes, xpAwarded: result.xp > 0 })
-      if (xp !== 0) await recordLessonAnswer('lesson', 0, xp)
-    }).catch(() => {})
+    for (const result of next.writes.slice(s.writes.length)) {
+      if (result.skipped) continue
+      const xp = result.xp > 0 ? applyRepeatDiscount(result.xp, repeatToday) : 0
+      recordedXp.current += xp
+      pending.current = pending.current.then(async () => {
+        const strokes = await loadStrokes(result.char).then((d) => d.strokes.length, () => undefined)
+        await finishCharacter(result.char, result.reps, { strokes, xpAwarded: result.xp > 0 })
+        if (xp !== 0) await recordLessonAnswer('lesson', 0, xp)
+      }).catch(() => {})
+    }
   }, [repeatToday])
 
   const onWriteSkip = useCallback((rest: boolean) => {
@@ -511,15 +513,18 @@ function WriteView({ step, state, frame, autoPlay, onRep, onSkip, onContinue }: 
   onContinue: () => void
 }) {
   const finished = state.status === 'feedback'
-  const rep = state.partial?.stepId === step.id ? state.partial.rep + 1 : 1
-  const result = finished ? state.writes[state.writes.length - 1] : undefined
+  const at = state.partial?.stepId === step.id ? state.partial : null
+  const rep = at ? at.rep + 1 : 1
+  const ci = at ? at.ci : 0
+  const results = finished ? state.writes.slice(-step.chars.length) : []
   const canSkipRest = state.writes.some((w) => w.skipped) && state.queue.slice(1).some(isWriteStep)
   return (
-    <StepFrame {...frame} footer={finished && result && !result.skipped ? <WriteSheet key={step.id} result={result} onContinue={onContinue} /> : null}>
+    <StepFrame {...frame} footer={finished && results.length > 0 && !results[0].skipped ? <WriteSheet key={step.id} results={results} onContinue={onContinue} /> : null}>
       <div key={`${state.restarts}:${step.id}`} className="gl-step" data-step-id={step.id} data-attempt={step.attempt}>
-        <WriteChar
+        <WriteWord
           step={step}
           rep={finished ? step.reps : rep}
+          ci={finished ? step.chars.length - 1 : ci}
           finished={finished}
           autoPlay={autoPlay}
           canSkipRest={canSkipRest}

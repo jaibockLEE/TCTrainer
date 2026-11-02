@@ -16,20 +16,20 @@ const base = (seed: number, over: Partial<PlanContext> = {}): PlanContext => ({
   words: WORDS, rng: mulberry32(seed), speakAvailable: true,
   writeCandidates: { profiles: new Map(), strokeChars: STROKES }, ...over,
 })
-const writes = (p: PlanStep[]) => p.filter((s): s is WriteStep => s.type === 'write-char')
+const writes = (p: PlanStep[]) => p.filter((s): s is WriteStep => s.type === 'write-word')
 const TEACH = ['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue']
 const lessonWords = WORDS.filter((w) => w.book === lesson.book && w.lesson === lesson.lesson)
 const rec = (level: number): MasteryRecord => ({ key: '', kind: 'word', level, lastGainDay: '', passDays: [], updatedAt: 0 })
 
 describe('buildPlan: write block', () => {
-  it('plans up to 4 write-char steps with 5 reps, after the vocab block and before the dialogue exercises', () => {
+  it('plans write-word steps (5 whole-word reps, at most 6 characters in all), after the vocab block and before the dialogue exercises', () => {
     const plan = buildPlan(lesson, base(3))
     const w = writes(plan)
     expect(w.length).toBeGreaterThan(0)
-    expect(w.length).toBeLessThanOrEqual(4)
+    expect(w.flatMap((s) => s.chars).length).toBeLessThanOrEqual(6)
     for (const s of w) {
-      expect(s).toMatchObject({ type: 'write-char', phase: 'write', attempt: 0, reps: 5, id: `write-char:${s.wordId}:${s.char}` })
-      expect([...s.char]).toHaveLength(1)
+      expect(s).toMatchObject({ type: 'write-word', phase: 'write', attempt: 0, reps: 5, id: `write-word:${s.wordId}` })
+      expect(s.chars.length).toBeGreaterThan(0)
     }
     const at = (pred: (s: PlanStep) => boolean) => plan.map(pred)
     const lastVocab = at((s) => s.phase === 'vocab').lastIndexOf(true)
@@ -63,20 +63,22 @@ describe('buildPlan: write block', () => {
   })
 
   it('perRun overrides the character budget; no stroke data means no steps', () => {
-    expect(writes(buildPlan(lesson, base(3, { writeCandidates: { profiles: new Map(), strokeChars: STROKES, perRun: 2 } })))).toHaveLength(2)
+    const few = writes(buildPlan(lesson, base(3, { writeCandidates: { profiles: new Map(), strokeChars: STROKES, perRun: 2 } })))
+    expect(few.length).toBeGreaterThan(0)
+    expect(few.flatMap((s) => s.chars).length).toBeLessThanOrEqual(4)
     expect(writes(buildPlan(lesson, base(3, { writeCandidates: { profiles: new Map(), strokeChars: new Set() } })))).toEqual([])
   })
 
   it('never trims write steps and does not count them toward maxExercises', () => {
     const plan = buildPlan(lesson, base(5, { maxExercises: 10 }))
     expect(writes(plan)).toHaveLength(writes(buildPlan(lesson, base(5, { maxExercises: 200 }))).length)
-    const graded = plan.filter((s) => !TEACH.includes(s.type) && s.type !== 'write-char')
+    const graded = plan.filter((s) => !TEACH.includes(s.type) && s.type !== 'write-word')
     expect(graded.length).toBeLessThanOrEqual(10)
   })
 
   it('leaves the non-write steps as they were before the write block existed (same seed)', () => {
     const without = buildPlan(lesson, base(12, { writeCandidates: undefined }))
-    const withW = buildPlan(lesson, base(12)).filter((s) => s.type !== 'write-char')
+    const withW = buildPlan(lesson, base(12)).filter((s) => s.type !== 'write-word')
     expect(withW).toEqual(without)
   })
 })

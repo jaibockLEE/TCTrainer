@@ -1,4 +1,4 @@
-// Guided-lesson WRITING step: really writes characters with the mouse (medians from public/hanzi/<char>.json, mapped
+// Guided-lesson WRITING step (write-word: a whole word is written in order, 5 times): really writes characters with the mouse (medians from public/hanzi/<char>.json, mapped
 // through Hanzi Writer's own transform), 5 reps with the outline always on, "Show me", the keyboard path, skip and
 // skip-the-rest, resume at the saved rep, the Dexie results (writing profile, mastery, the word's writing card), the
 // Settings toggle, layout at 320/390 in light and dark, and no console errors.
@@ -12,7 +12,11 @@ const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8
 const CJK = /[㐀-鿿]/
 const LESSON = [1, 2]
 const TARGETS = ['一', '也']
-const lessonChars = () => [...new Set(WORDS.filter((w) => w.book === LESSON[0] && w.lesson === LESSON[1]).flatMap((w) => [...w.hanzi].filter((c) => CJK.test(c))))]
+// Whole-word case: Book 1 lesson 10 has 一下 (one + three strokes). Everything else in the lesson is "graduated", so the plan
+// is exactly one write-word step with chars [一, 下].
+const WORD_LESSON = [1, 10]
+const WORD_TARGETS = ['一', '下']
+const lessonChars = (lesson = LESSON) => [...new Set(WORDS.filter((w) => w.book === lesson[0] && w.lesson === lesson[1]).flatMap((w) => [...w.hanzi].filter((c) => CJK.test(c))))]
 const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `write-${name}.png`) })
 const medians = (c) => JSON.parse(readFileSync(resolve(PUBLIC, `hanzi/${c}.json`), 'utf8')).medians
 const PAD = 8
@@ -54,15 +58,15 @@ async function waitFor(fn, ms = 6000, step = 150) {
   return null
 }
 
-async function fresh(page, { seed = true, settings } = {}) {
+async function fresh(page, { seed = true, settings, lesson = LESSON, targets = TARGETS } = {}) {
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   if (settings) await page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), settings)
-  if (seed) await seedGraduated(page, lessonChars().filter((c) => !TARGETS.includes(c)))
+  if (seed) await seedGraduated(page, lessonChars(lesson).filter((c) => !targets.includes(c)))
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   await wait(400)
 }
-const startLesson = async (page) => {
-  await openLessonPage(page, ...LESSON)
+const startLesson = async (page, lesson = LESSON) => {
+  await openLessonPage(page, ...lesson)
   await page.click('.guided-card .primary')
   await page.waitForSelector('.guided', { timeout: 10000 })
   await wait(400)
@@ -127,29 +131,45 @@ const outlineShown = (page) => page.evaluate(() => {
 })
 const sheet = (page) => page.waitForSelector('.gl-sheet-write', { timeout: 15000 })
 
-/** Writes the current step's character `reps` times (assisted reps listed in opts.helpOn). Resolves with what was observed. */
+/**
+ * Writes the current write-word step: every character of the word in order, `reps` times. Help the learner asks for:
+ * opts.helpOn (rep number or list: "Show me" at the first character of that rep), opts.helpWrite (write numbers, 0-based,
+ * counted across the whole step), opts.nextStrokeOn (rep, first character, by keyboard). opts.from = { rep, ci } resumes
+ * mid-word. opts.shots = { <write number>: name } screenshots before that write. Resolves with what was observed.
+ */
 async function writeReps(page, step, opts = {}) {
-  const char = step.char
-  const seen = { reps: [], outlineEveryRep: true, headers: [], boxes: 0, assistedFlags: [], label: null }
-  const from = opts.from ?? 1
-  for (let rep = from; rep <= step.reps; rep++) {
+  const chars = step.chars
+  const n = chars.length
+  const seen = { reps: [], writes: [], outlineEveryRep: true, headers: [], boxes: 0, assistedFlags: [], label: null, slots: [], helped: [] }
+  const helpReps = [].concat(opts.helpOn ?? [])
+  const helpWrites = [].concat(opts.helpWrite ?? [])
+  let rep = opts.from?.rep ?? 1
+  let ci = opts.from?.ci ?? 0
+  while (rep <= step.reps) {
     await interactive(page)
+    const k = (rep - 1) * n + ci
+    const char = chars[ci]
     const head = await text(page, '.wr .st-prompt')
     seen.headers.push(head)
+    const box = await page.$eval('.write-box', (e) => ({ char: e.dataset.char, rep: Number(e.dataset.rep), ci: Number(e.dataset.ci), label: e.getAttribute('aria-label'), assisted: e.dataset.assisted }))
+    seen.writes.push({ rep: box.rep, ci: box.ci, char: box.char })
     seen.boxes = Math.max(seen.boxes, await page.$$eval('.write-box svg', (e) => e.length))
-    seen.label ??= await page.$eval('.write-box', (e) => e.getAttribute('aria-label'))
+    seen.label ??= box.label
+    seen.slots.push(await page.$$eval('.wr-slot', (els) => els.map((e) => e.dataset.state).join(',')))
     if (!(await outlineShown(page))) seen.outlineEveryRep = false
-    if (rep === from && opts.shot) await snap(page, opts.shot)
-    seen.assistedFlags.push(await page.$eval('.write-box', (e) => e.dataset.assisted))
+    if (opts.shots?.[k]) await snap(page, opts.shots[k])
+    else if (k === 0 && opts.shot) await snap(page, opts.shot)
+    seen.assistedFlags.push(box.assisted)
     let startStroke = 0
-    if (opts.helpOn === rep) {
+    if ((helpReps.includes(rep) && ci === 0) || helpWrites.includes(k)) {
       await clickText(page, 'Show me', '.wr-actions button')
       await wait(300)
       seen.helpBusy = await page.$$eval('.wr-actions button', (b) => b.every((x) => x.disabled))
       await interactive(page)
       seen.assistedAfterHelp = await page.$eval('.write-box', (e) => e.dataset.assisted)
+      seen.helped.push(k)
     }
-    if (opts.nextStrokeOn === rep) {
+    if (opts.nextStrokeOn === rep && ci === 0) {
       await page.focus('.wr-actions button:nth-of-type(2)')
       await page.keyboard.press('Enter')
       await wait(200)
@@ -157,17 +177,20 @@ async function writeReps(page, step, opts = {}) {
       await interactive(page)
       startStroke = 1
     }
-    if (opts.stopAfterStrokes !== undefined && rep === opts.stopRep) {
-      await trace(page, char, 0).catch(() => {})
-    } else if (!(opts.nextStrokeOn === rep && medians(char).length === 1)) {
-      await trace(page, char, startStroke)
+    if (!(opts.nextStrokeOn === rep && ci === 0 && medians(char).length === 1)) await trace(page, char, startStroke)
+    if (ci === n - 1) seen.reps.push(rep)
+    const last = rep === step.reps && ci === n - 1
+    const nextRep = ci === n - 1 ? rep + 1 : rep
+    const nextCi = ci === n - 1 ? 0 : ci + 1
+    if (!last) {
+      const ok = await page.waitForFunction((r, c) => {
+        const e = document.querySelector('.write-box')
+        return !!e && e.dataset.rep === String(r) && e.dataset.ci === String(c) && /rep (\d) of/.exec(document.querySelector('.wr .st-prompt')?.textContent ?? '')?.[1] === String(r)
+      }, { timeout: 15000 }, nextRep, nextCi).then(() => true, () => false)
+      if (!ok) { seen.stuckAt = k; return seen }
     }
-    seen.reps.push(rep)
-    if (opts.stopRep === rep) return seen
-    if (rep < step.reps) {
-      const ok = await page.waitForFunction((r) => /rep (\d) of/.exec(document.querySelector('.wr .st-prompt')?.textContent ?? '')?.[1] === String(r + 1), { timeout: 15000 }, rep).then(() => true, () => false)
-      if (!ok) { seen.stuckAt = rep; return seen }
-    }
+    rep = nextRep
+    ci = nextCi
   }
   await sheet(page)
   await wait(450) // the sheet slides in
@@ -198,7 +221,7 @@ export async function write() {
         const seen = await writeReps(p, step, first ? { shot: 'a-rep1-390-light' } : { helpOn: 3 })
         const info = await p.evaluate(() => { const s = document.querySelector('.gl-sheet-write'); return { text: s?.innerText.replace(/\n+/g, ' | '), q: s?.dataset.qualified, focus: document.activeElement?.textContent } })
         if (first) await snap(p, 'a-sheet-390-light')
-        doneA.push({ char: step.char, wordId: step.wordId, seen, info })
+        doneA.push({ char: step.chars[0], wordId: step.wordId, seen, info })
         await clickText(p, 'Continue', '.gl-continue')
         await wait(200)
         if (doneA.length === 2) {
@@ -219,11 +242,11 @@ export async function write() {
       check(`A: ${d.char} the outline is drawn on every rep`, d.seen.outlineEveryRep)
       check(`A: ${d.char} exactly one writing canvas is mounted per rep (no leaked svgs)`, d.seen.boxes === 1, String(d.seen.boxes))
       check(`A: ${d.char} writing area has an accessible name with the stroke count`, d.seen.label === `Writing area for ${d.char}, ${n} strokes`, d.seen.label)
-      check(`A: ${d.char} rep 1 starts assisted (stroke demo), rep 2 is not`, d.seen.assistedFlags[0] === 'true' && d.seen.assistedFlags[1] === 'false', JSON.stringify(d.seen.assistedFlags))
+      check(`A: ${d.char} rep 1 (automatic stroke demo, no help asked) is NOT assisted, nor is rep 2`, d.seen.assistedFlags[0] === 'false' && d.seen.assistedFlags[1] === 'false', JSON.stringify(d.seen.assistedFlags))
     }
     const one = doneA.find((d) => d.char === '一'); const two = doneA.find((d) => d.char === '也')
-    check('A: 一 sheet says 4 of 5 reps unassisted and Qualified (calm wording)', /Character done: 4 of 5 reps unassisted/.test(one?.info.text ?? '') && /Qualified/.test(one.info.text) && one.info.q === 'true', one?.info.text)
-    check('A: 也 used "Show me" on rep 3: the rep is marked assisted, the sheet says 3 of 5', two?.seen.assistedAfterHelp === 'true' && two.seen.helpBusy === true && /Character done: 3 of 5 reps unassisted/.test(two.info.text), JSON.stringify([two?.seen.assistedAfterHelp, two?.seen.helpBusy, two?.info.text]))
+    check('A: 一 sheet says 5 of 5 reps unassisted and Qualified (calm wording)', /Character done: 5 of 5 reps unassisted/.test(one?.info.text ?? '') && /Qualified/.test(one.info.text) && one.info.q === 'true', one?.info.text)
+    check('A: 也 used "Show me" on rep 3: only that rep is marked assisted, the sheet says 4 of 5', two?.seen.assistedAfterHelp === 'true' && two.seen.helpBusy === true && /Character done: 4 of 5 reps unassisted/.test(two.info.text), JSON.stringify([two?.seen.assistedAfterHelp, two?.seen.helpBusy, two?.info.text]))
     check('A: the character still finishes and qualifies after Show me', two?.info.q === 'true', two?.info.text)
     check('A: the finished sheet has no shaming words', !/fail|wrong|bad|lost|incorrect/i.test(doneA.map((d) => d.info.text).join(' ')))
     check('A: no horizontal overflow on the write screens', logA.overflow.length === 0, logA.overflow.join(' ; '))
@@ -240,12 +263,12 @@ export async function write() {
   for (const d of doneA) {
     const row = await readStore(page, 'mastery', `c:${d.char}`)
     check(`A: Dexie has the c:${d.char} mastery row with the writing profile (guided +5, qualified level)`, row?.writing?.guided === 5 && row.level >= 1 && row.writing.attempts.length === 5, JSON.stringify(row)?.slice(0, 300))
-    check(`A: ${d.char} shows the demo rep as unreliable (reliable count is guided minus assisted/mistaken)`, d.char === '一' ? row?.writing?.reliable === 4 : row?.writing?.reliable === 3, `reliable=${row?.writing?.reliable}`)
+    check(`A: ${d.char} reliable count is guided minus the reps where help was asked (一: 5, 也: 4)`, d.char === '一' ? row?.writing?.reliable === 5 : row?.writing?.reliable === 4, `reliable=${row?.writing?.reliable}`)
     const card = await readStore(page, 'cards', `${d.wordId}:writing`)
     check(`A: the word's writing card (${d.wordId}) exists`, !!card, JSON.stringify(card)?.slice(0, 200))
     const reviews = (await readStore(page, 'reviews')) ?? []
     const mine = reviews.filter((r) => r.cardId === `${d.wordId}:writing`)
-    check(`A: ${d.char}: the card was rated once, at most Good (never Easy)`, mine.length === 1 && mine[0].rating <= 3, JSON.stringify(mine.map((r) => r.rating)))
+    check(`A: ${d.char}: the card was rated once, Good (an unassisted run, or one Show me rep, is not Again/Hard)`, mine.length === 1 && mine[0].rating === 3, JSON.stringify(mine.map((r) => r.rating)))
   }
   await page.close()
   await ctx.close()
@@ -290,9 +313,9 @@ export async function write() {
   check('B: skip the rest dropped every later write step (none after it, none shown)', obsB.after === 0 && obsB.steps === 2, JSON.stringify(obsB))
   const runB = await readStore(page, 'lessonRuns', `${LESSON[0]}-${LESSON[1]}`)
   const stB = runB?.snapshot?.state
-  check('B: the saved run records skipWriting and no pending write step', stB?.skipWriting === true && !stB.queue.some((q) => q.type === 'write-char'), JSON.stringify({ sw: stB?.skipWriting, queue: stB?.queue?.map((q) => q.type) }))
+  check('B: the saved run records skipWriting and no pending write step', stB?.skipWriting === true && !stB.queue.some((q) => q.type === 'write-word'), JSON.stringify({ sw: stB?.skipWriting, queue: stB?.queue?.map((q) => q.type) }))
   const sumB = (await text(page, '.gl-summary')) ?? ''
-  const plannedB = stB?.plan?.filter((q) => q.type === 'write-char').length ?? -1
+  const plannedB = stB?.plan?.filter((q) => q.type === 'write-word').reduce((t, q) => t + q.chars.length, 0) ?? -1
   check('B: the Summary shows "Writing: 0 of N characters practised" (all skipped)', new RegExp(`Writing: 0 of ${plannedB} characters? practised`).test(sumB) && plannedB >= 2, `${plannedB}: ${sumB.slice(0, 300)}`)
   check('B: skipping gave no mastery rows and no writing cards', ((await readStore(page, 'mastery')) ?? []).filter((m) => m.key.startsWith('c:')).length === 0 && ((await readStore(page, 'cards')) ?? []).filter((c) => c.skill === 'writing').length === 0)
   check('B: no horizontal overflow at 320 (write screen and summary)', overB.sw <= overB.iw && (logB?.overflow?.length ?? 0) === 0, JSON.stringify(overB))
@@ -312,13 +335,13 @@ export async function write() {
     decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct'),
     onWrite: async (p, step, log) => {
       if (stage === 'first') {
-        obsC.char = step.char
+        obsC.char = step.chars[0]
         // two reps, then wait for the debounced save, then reload the page
         await interactive(p)
-        await trace(p, step.char)
+        await trace(p, step.chars[0])
         await waitFor(async () => (await repOf(p)) === 2)
         await interactive(p)
-        await trace(p, step.char)
+        await trace(p, step.chars[0])
         await waitFor(async () => (await repOf(p)) === 3)
         await snap(p, 'c-rep3-320-dark')
         const saved = await waitFor(async () => (await savedRun(p, `${LESSON[0]}-${LESSON[1]}`))?.snapshot?.state?.partial?.rep === 2)
@@ -327,12 +350,12 @@ export async function write() {
         throw new Error('RELOAD-C')
       }
       if (obsC.resumed === null) {
-        obsC.resumed = { rep: await repOf(p), char: step.char, header: await text(p, '.wr .st-prompt') }
+        obsC.resumed = { rep: await repOf(p), char: step.chars[0], header: await text(p, '.wr .st-prompt') }
         await snap(p, 'c-resumed-320-dark')
       }
-      if (step.char === obsC.char) {
+      if (step.chars[0] === obsC.char) {
         // finish reps 3-5
-        await writeReps(p, step, { from: await repOf(p) })
+        await writeReps(p, step, { from: { rep: await repOf(p), ci: 0 } })
         await clickText(p, 'Continue', '.gl-continue')
         await wait(200)
       } else {
@@ -378,10 +401,10 @@ export async function write() {
       onWrite: async (p, step) => {
         if (obsD.chars.length === 0) {
           obsD.role = await p.$eval('.write-box', (e) => e.getAttribute('role'))
-          const seen = await writeReps(p, step, { nextStrokeOn: 2, helpOn: 3, shot: 'd-rep1-390-dark' })
+          const seen = await writeReps(p, step, { nextStrokeOn: 2, helpOn: [3, 4], shot: 'd-rep1-390-dark' })
           const info = await p.evaluate(() => { const s = document.querySelector('.gl-sheet-write'); return { text: s?.innerText.replace(/\n+/g, ' | '), q: s?.dataset.qualified, focus: document.activeElement?.textContent } })
           await snap(p, 'd-sheet-390-dark')
-          obsD.chars.push({ char: step.char, seen, info })
+          obsD.chars.push({ char: step.chars[0], seen, info })
           obsD.focusContinue = info.focus === 'Continue'
           await clickText(p, 'Continue', '.gl-continue')
           await wait(300)
@@ -404,12 +427,168 @@ export async function write() {
   const dd = obsD.chars[0]
   check('D: the writing area is role="img" with an aria-label', obsD.role === 'img' && /^Writing area for .+, \d+ strokes$/.test(dd?.seen.label ?? ''), `${obsD.role} ${dd?.seen.label}`)
   check('D: "Show next stroke" by keyboard (Enter) marks the rep assisted and the rep still finishes', dd?.seen.assistedAfterNext === 'true' && !dd.seen.stuckAt && dd.seen.reps.length === 5, JSON.stringify(dd?.seen))
-  check('D: with 3 assisted reps (demo, next stroke, show me) the sheet is calm: "Keep practising", not qualified', /Character done: 2 of 5 reps unassisted/.test(dd?.info.text ?? '') && /Keep practising/.test(dd.info.text) && dd.info.q === 'false', dd?.info.text)
+  check('D: with 3 assisted reps (next stroke, show me on reps 3 and 4) the sheet is calm: "Keep practising", not qualified', /Character done: 2 of 5 reps unassisted/.test(dd?.info.text ?? '') && /Keep practising/.test(dd.info.text) && dd.info.q === 'false', dd?.info.text)
   check('D: focus lands on Continue in the sheet', obsD.focusContinue === true)
   check('D: a live status line is present for screen readers', typeof obsD.status === 'string')
   check('D: the leave dialog opens over a live writer; leaving removes the writing canvas', obsD.dialog === true && obsD.live === 1 && obsD.after === 0, JSON.stringify({ d: obsD.dialog, l: obsD.live, a: obsD.after }))
   await page.close()
   await ctx.close()
+
+  // ---- G: a two-character word is written as a whole word, five times (一下: 一 1 stroke, 下 3 strokes), 390 light. --------------------
+  console.log('-- G: whole-word reps for a two-character word, 390px light')
+  const decide = (step) => (step.type === 'speak-line' ? 'skip' : 'correct')
+  const leaveNow = async (p) => {
+    await p.click('.gl-exit')
+    await wait(300)
+    await clickText(p, 'Leave', '.gl-dialog-actions button')
+  }
+  const sheetInfo = (p) => p.evaluate(() => { const s = document.querySelector('.gl-sheet-write'); return { text: s?.innerText.replace(/\n+/g, ' | '), q: s?.dataset.qualified, focus: document.activeElement?.textContent } })
+  ctx = await env.browser.createBrowserContext()
+  page = await newPage(ctx, { tag: 'WG', width: 390, height: 844, scheme: 'light' })
+  await fresh(page, { lesson: WORD_LESSON, targets: WORD_TARGETS })
+  await startLesson(page, WORD_LESSON)
+  const obsG = { steps: 0 }
+  let logG = null
+  try {
+    await playRun(page, {
+      prefix: 'write-g', overflow: true, dialogueDone: false, decide,
+      onWrite: async (p, step, log) => {
+        logG = log
+        obsG.steps++
+        obsG.step = step
+        obsG.seen = await writeReps(p, step, { shots: { 0: 'g-c1-390-light', 1: 'g-c2-390-light' } })
+        obsG.info = await sheetInfo(p)
+        await snap(p, 'g-sheet-390-light')
+        await clickText(p, 'Continue', '.gl-continue')
+        await wait(200)
+        await leaveNow(p) // the early-exit path rates the finished word
+        throw new Error('STOP-G')
+      },
+    })
+  } catch (e) { if (!String(e.message).includes('STOP-G')) check('suite G ran to completion', false, e?.stack?.split('\n').slice(0, 6).join(' | ')) }
+  const sg = obsG.seen
+  const expectedOrder = Array.from({ length: 10 }, (_, k) => ({ rep: Math.floor(k / 2) + 1, ci: k % 2, char: WORD_TARGETS[k % 2] }))
+  check('G: the plan has exactly one write-word step with chars [一, 下] (one id per word)', obsG.steps === 1 && JSON.stringify(obsG.step?.chars) === JSON.stringify(WORD_TARGETS) && obsG.step?.id === 'write-word:b1-10-5' && obsG.step?.reps === 5, JSON.stringify(obsG.step))
+  check('G: the writes go 一, 下, 一, 下 ... across 5 reps (10 character writes), rep by rep', JSON.stringify(sg?.writes) === JSON.stringify(expectedOrder), JSON.stringify(sg?.writes))
+  check('G: the header reads "Write 一下 · rep r of 5" with r = 1,1,2,2,...,5,5', sg?.headers.length === 10 && sg.headers.every((h, i) => new RegExp(`Write 一下 · rep ${Math.floor(i / 2) + 1} of 5`).test(h)), JSON.stringify(sg?.headers))
+  check('G: the guide outline is drawn on every one of the 10 writes', sg?.outlineEveryRep === true)
+  check('G: exactly one writing canvas is mounted at a time', sg?.boxes === 1, String(sg?.boxes))
+  check('G: the accessible name says which character of the word this is', /^Writing area for 一, character 1 of 2, 1 strokes$/.test(sg?.label ?? ''), sg?.label)
+  check('G: the word row shows the current character and the ones already written in this rep (reset each rep)', sg?.slots.every((s, i) => s === (i % 2 === 0 ? 'now,todo' : 'done,now')), JSON.stringify(sg?.slots))
+  check('G: no write is marked assisted: the automatic opening demo is not help', sg?.assistedFlags.every((f) => f === 'false'), JSON.stringify(sg?.assistedFlags))
+  check('G: the sheet says 5 of 5 reps unassisted for BOTH characters and Qualified', /一: 5 of 5 reps unassisted/.test(obsG.info?.text ?? '') && /下: 5 of 5 reps unassisted/.test(obsG.info.text) && !/4 of 5/.test(obsG.info.text) && obsG.info.q === 'true', obsG.info?.text)
+  check('G: focus lands on Continue in the sheet', obsG.info?.focus === 'Continue')
+  check('G: no horizontal overflow on the write screens at 390', (logG?.overflow?.length ?? 0) === 0, logG?.overflow?.join(' ; '))
+  await page.waitForSelector('.gl-summary', { timeout: 8000 }).catch(() => {})
+  await wait(1200)
+  const sumG = (await text(page, '.gl-summary')) ?? ''
+  check('G: the Summary counts characters: "Writing: 2 of 2 characters practised (2 qualified)"', /Writing: 2 of 2 characters practised \(2 qualified\)/.test(sumG), sumG.slice(0, 400))
+  check('G: write XP is 6 per qualified character (12)', Number(/Writing \| \+(\d+)/.exec(sumG)?.[1] ?? 0) === 12, sumG.slice(0, 500))
+  for (const c of WORD_TARGETS) {
+    const row = await readStore(page, 'mastery', `c:${c}`)
+    check(`G: Dexie profile for ${c}: guided = 5, reliable = 5, 5 attempts, level >= 1`, row?.writing?.guided === 5 && row.writing.reliable === 5 && row.writing.attempts.length === 5 && row.level >= 1, JSON.stringify(row)?.slice(0, 300))
+  }
+  const cardG = await readStore(page, 'cards', 'b1-10-5:writing')
+  const revG = ((await readStore(page, 'reviews')) ?? []).filter((r) => r.cardId === 'b1-10-5:writing')
+  check('G: the word\'s writing card exists and was rated once, Good (3)', !!cardG && revG.length === 1 && revG[0].rating === 3, JSON.stringify(revG.map((r) => r.rating)))
+  await page.close()
+  await ctx.close()
+
+  // ---- H: 320 dark. Resume mid-word (rep 2, second character) after a reload; Show me on ONE character only. --------------------
+  console.log('-- H: mid-word resume and a single Show me, 320px dark')
+  ctx = await env.browser.createBrowserContext()
+  page = await newPage(ctx, { tag: 'WH', width: 320, height: 640, scheme: 'dark' })
+  await fresh(page, { lesson: WORD_LESSON, targets: WORD_TARGETS })
+  await startLesson(page, WORD_LESSON)
+  const obsH = { stage: 'first', resumed: null }
+  const at = (p, rep, ci) => p.waitForFunction((r, c) => { const e = document.querySelector('.write-box'); return !!e && e.dataset.rep === String(r) && e.dataset.ci === String(c) }, { timeout: 15000 }, rep, ci)
+  const playH = (prefix) => playRun(page, {
+    prefix, overflow: true, dialogueDone: false, decide,
+    onWrite: async (p, step, log) => {
+      obsH.log = log
+      if (obsH.stage === 'first') {
+        await interactive(p)
+        await trace(p, step.chars[0])      // rep 1, 一
+        await at(p, 1, 1)
+        await interactive(p)
+        await snap(p, 'g-c2-320-dark')
+        await trace(p, step.chars[1])      // rep 1, 下
+        await at(p, 2, 0)
+        await interactive(p)
+        await trace(p, step.chars[0])      // rep 2, 一
+        await at(p, 2, 1)
+        obsH.savedPartial = !!(await waitFor(async () => { const pt = (await savedRun(p, `${WORD_LESSON[0]}-${WORD_LESSON[1]}`))?.snapshot?.state?.partial; return pt && pt.rep === 1 && pt.ci === 1 && pt.reps?.[0]?.length === 2 && pt.reps?.[1]?.length === 1 }))
+        obsH.stage = 'reloaded'
+        throw new Error('RELOAD-H')
+      }
+      obsH.resumed = { header: await text(p, '.wr .st-prompt'), char: await p.$eval('.write-box', (e) => e.dataset.char), ci: await p.$eval('.write-box', (e) => e.dataset.ci), slots: await p.$$eval('.wr-slot', (els) => els.map((e) => e.dataset.state).join(',')) }
+      await interactive(p)
+      await snap(p, 'g-resumed-320-dark')
+      // rep 2 / 下 is next; Show me is pressed on write 5 (rep 3, 下) only
+      obsH.seen = await writeReps(p, step, { from: { rep: 2, ci: 1 }, helpWrite: [5] })
+      obsH.info = await sheetInfo(p)
+      await snap(p, 'g-sheet-320-dark')
+      await clickText(p, 'Continue', '.gl-continue')
+      await wait(200)
+      await leaveNow(p)
+      throw new Error('STOP-H')
+    },
+  })
+  await playH('write-h1').catch((e) => { if (!String(e.message).includes('RELOAD-H')) check('suite H (first half) ran', false, e?.stack?.split('\n').slice(0, 6).join(' | ')) })
+  check('H: after 3 writes the resume snapshot holds the position (rep 1 done, character 2 next) and per-character reps', obsH.savedPartial === true)
+  await page.reload({ waitUntil: 'networkidle0' })
+  await openLessonPage(page, ...WORD_LESSON)
+  check('H: the lesson page offers Resume', /^Resume · step \d+ of \d+$/.test((await text(page, '.guided-card .primary')) ?? ''))
+  await page.click('.guided-card .primary')
+  await page.waitForSelector('.guided', { timeout: 10000 })
+  await wait(500)
+  await playH('write-h2').catch((e) => { if (!String(e.message).includes('STOP-H')) check('suite H (second half) ran', false, e?.stack?.split('\n').slice(0, 6).join(' | ')) })
+  check('H: the word resumes at "rep 2 of 5" on its second character 下 (the first is shown as written)', /Write 一下 · rep 2 of 5/.test(obsH.resumed?.header ?? '') && obsH.resumed.char === '下' && obsH.resumed.ci === '1' && obsH.resumed.slots === 'done,now', JSON.stringify(obsH.resumed))
+  check('H: the resumed writes continue in order 下, 一, 下, ... to the end (7 more writes)', JSON.stringify(obsH.seen?.writes) === JSON.stringify(Array.from({ length: 7 }, (_, j) => { const k = j + 3; return { rep: Math.floor(k / 2) + 1, ci: k % 2, char: WORD_TARGETS[k % 2] } })), JSON.stringify(obsH.seen?.writes))
+  check('H: Show me on 下 in rep 3 marked only that write assisted: sheet 一 5 of 5, 下 4 of 5, both Qualified', /一: 5 of 5 reps unassisted · Qualified/.test(obsH.info?.text ?? '') && /下: 4 of 5 reps unassisted · Qualified/.test(obsH.info.text) && obsH.seen.helped.join() === '5', obsH.info?.text)
+  await page.waitForSelector('.gl-summary', { timeout: 8000 }).catch(() => {})
+  await wait(1200)
+  const rowH1 = await readStore(page, 'mastery', 'c:一')
+  const rowH2 = await readStore(page, 'mastery', 'c:下')
+  check('H: both characters count all 5 reps (3 writes before the reload, 7 after): guided = 5 each', rowH1?.writing?.guided === 5 && rowH2?.writing?.guided === 5, JSON.stringify([rowH1?.writing?.guided, rowH2?.writing?.guided]))
+  check('H: reliable 一 = 5, 下 = 4 (only the requested-help write is not reliable)', rowH1?.writing?.reliable === 5 && rowH2?.writing?.reliable === 4, JSON.stringify([rowH1?.writing?.reliable, rowH2?.writing?.reliable]))
+  const revH = ((await readStore(page, 'reviews')) ?? []).filter((r) => r.cardId === 'b1-10-5:writing')
+  check('H: the word was rated once, Good', revH.length === 1 && revH[0].rating === 3, JSON.stringify(revH.map((r) => r.rating)))
+  check('H: no horizontal overflow at 320 dark', (obsH.log?.overflow?.length ?? 0) === 0, obsH.log?.overflow?.join(' ; '))
+  await page.close()
+  await ctx.close()
+
+  // ---- I: screenshots of the two-character screen at 320 light and 390 dark (first and second character). -------------------------
+  console.log('-- I: layout of the two-character screen, 320 light and 390 dark')
+  for (const v of [{ w: 320, h: 640, scheme: 'light' }, { w: 390, h: 844, scheme: 'dark' }]) {
+    const name = `${v.w}-${v.scheme}`
+    ctx = await env.browser.createBrowserContext()
+    page = await newPage(ctx, { tag: 'WI', width: v.w, height: v.h, scheme: v.scheme })
+    await fresh(page, { lesson: WORD_LESSON, targets: WORD_TARGETS })
+    await startLesson(page, WORD_LESSON)
+    const o = {}
+    try {
+      await playRun(page, {
+        prefix: `write-i-${name}`, overflow: true, dialogueDone: false, decide,
+        onWrite: async (p, step, log) => {
+          o.log = log
+          await interactive(p)
+          await snap(p, `g-c1-${name}`)
+          o.ov1 = await overflow(p)
+          await trace(p, step.chars[0])
+          await at(p, 1, 1)
+          await interactive(p)
+          await snap(p, `g-c2-${name}`)
+          o.ov2 = await overflow(p)
+          await leaveNow(p)
+          throw new Error('STOP-I')
+        },
+      })
+    } catch (e) { if (!String(e.message).includes('STOP-I')) check(`suite I ${name} ran`, false, e?.stack?.split('\n').slice(0, 6).join(' | ')) }
+    check(`I: no horizontal overflow on either character's screen at ${name}`, !!o.ov1 && o.ov1.sw <= o.ov1.iw && o.ov2.sw <= o.ov2.iw && (o.log?.overflow?.length ?? 0) === 0, JSON.stringify([o.ov1, o.ov2]))
+    await page.close()
+    await ctx.close()
+  }
 
   // ---- F: the Settings toggle off removes write steps from the next plan ---------------------------------------------------
   console.log('-- F: Settings toggle')
@@ -430,7 +609,7 @@ export async function write() {
   await playRun(page, { prefix: 'write-f', overflow: false, dialogueDone: false, stopAfter: 2, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct'), onWrite: async () => { throw new Error('write step planned while off') } })
     .catch((e) => check('F: playing with writing off', false, e?.message))
   const planF = await waitFor(async () => (await savedRun(page, `${LESSON[0]}-${LESSON[1]}`))?.snapshot?.state?.plan)
-  check('F: with the toggle off the plan has no write steps', Array.isArray(planF) && planF.length > 5 && !planF.some((s) => s.type === 'write-char'), JSON.stringify(planF?.map((s) => s.type)))
+  check('F: with the toggle off the plan has no write steps', Array.isArray(planF) && planF.length > 5 && !planF.some((s) => s.type === 'write-word'), JSON.stringify(planF?.map((s) => s.type)))
   await page.close()
   await ctx.close()
 

@@ -1,4 +1,4 @@
-// The write-char step in the runner: reps not right/wrong, skip, no hearts, no requeue, XP once per day, resume.
+// The write-word step in the runner: reps not right/wrong, skip, no hearts, no requeue, XP once per day, resume.
 import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
 import { db } from '../db'
@@ -9,7 +9,8 @@ import { XP_WRITE_CHAR, heartCostFor } from './xp'
 import { gradeCharacter, gradeWordWriting, qualifiedWrite } from './writeScore'
 import { Rating } from 'ts-fsrs'
 
-const wr = (char: string, wordId = 'w1'): WriteStep => ({ id: `write-char:${wordId}:${char}`, type: 'write-char', phase: 'write', attempt: 0, wordId, char, reps: 5 })
+/** A write-word step for the characters of `chars` (the test ids carry them so two steps of one word stay distinct). */
+const wr = (chars: string, wordId = 'w1'): WriteStep => ({ id: `write-word:${wordId}:${chars}`, type: 'write-word', phase: 'write', attempt: 0, wordId, chars: [...chars], reps: 5 })
 const choice = (n: number): ExerciseStep => ({
   id: `vocab-choice:w${n}`, type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: `w${n}`, mode: 'hanzi-meaning', options: ['a', 'b'], answer: 'a',
 })
@@ -54,7 +55,7 @@ describe('WRITE_REP', () => {
     let s = init([wr('一'), choice(1)])
     expect(s.total).toBe(2)
     s = run(s, rep(1), rep(0, true))
-    expect(s.partial).toEqual({ stepId: 'write-char:w1:一', rep: 2, reps: [{ mistakes: 1, assisted: false }, { mistakes: 0, assisted: true }] })
+    expect(s.partial).toEqual({ stepId: 'write-word:w1:一', rep: 2, ci: 0, reps: [[{ mistakes: 1, assisted: false }, { mistakes: 0, assisted: true }]] })
     expect(s.status).toBe('asking')
     expect(s.resolved).toBe(0)
     s = run(s, rep(), rep(), rep())
@@ -62,7 +63,7 @@ describe('WRITE_REP', () => {
     expect(s.status).toBe('feedback')
     expect(s.resolved).toBe(1)
     expect(s.writes).toHaveLength(1)
-    expect(s.writes[0]).toMatchObject({ stepId: 'write-char:w1:一', char: '一', skipped: false, qualified: true, assisted: true, xp: XP_WRITE_CHAR })
+    expect(s.writes[0]).toMatchObject({ stepId: 'write-word:w1:一', char: '一', skipped: false, qualified: true, assisted: true, xp: XP_WRITE_CHAR })
     expect(s.writes[0].reps).toHaveLength(5)
     expect(s.hearts).toBe(5)
     s = run(s, next)
@@ -79,7 +80,7 @@ describe('WRITE_REP', () => {
 
   it('clamps bad mistake counts', () => {
     const s = run(init([wr('一')]), { type: 'WRITE_REP', mistakes: -3, assisted: false }, { type: 'WRITE_REP', mistakes: NaN, assisted: false }, { type: 'WRITE_REP', mistakes: 2.6, assisted: false })
-    expect(s.partial?.reps.map((r) => r.mistakes)).toEqual([0, 0, 3])
+    expect(s.partial?.reps[0].map((r) => r.mistakes)).toEqual([0, 0, 3])
   })
 
   it('does not requeue, cost hearts, or touch graded/accuracy/flawless', () => {
@@ -135,8 +136,8 @@ describe('SKIP', () => {
     expect(s.partial).toBeNull()
     expect(s.skipped).toBe(0)
     expect(s.skipWriting).toBe(false)
-    expect(s.writes).toEqual([{ stepId: 'write-char:w1:一', wordId: 'w1', char: '一', reps: [], skipped: true, qualified: false, assisted: false, xp: 0 }])
-    expect(s.current?.id).toBe('write-char:w1:二')
+    expect(s.writes).toEqual([{ stepId: 'write-word:w1:一', wordId: 'w1', char: '一', reps: [], skipped: true, qualified: false, assisted: false, xp: 0 }])
+    expect(s.current?.id).toBe('write-word:w1:二')
     expect(s.resolved).toBe(1)
     expect(s.xp).toBe(0)
   })
@@ -163,8 +164,8 @@ describe('SKIP', () => {
     s = run(s, wrong, next)
     expect(s.phase).toBe('out-of-hearts')
     s = run(s, { type: 'RESTART_EXERCISES' })
-    expect(s.queue.filter((q) => q.type === 'write-char').map((q) => q.id)).toEqual(['write-char:w1:一', 'write-char:w1:二'])
-    expect(s.queue.at(-1)?.type).toBe('write-char')
+    expect(s.queue.filter((q) => q.type === 'write-word').map((q) => q.id)).toEqual(['write-word:w1:一', 'write-word:w1:二'])
+    expect(s.queue.at(-1)?.type).toBe('write-word')
   })
 })
 
@@ -173,14 +174,14 @@ describe('resume mid-write', () => {
 
   it('a half-written character resumes at its saved rep and finishes', () => {
     const s = run(init([choice(1), wr('一'), choice(2)]), right, next, rep(1), rep(0), rep(2))
-    expect(s.partial?.rep).toBe(3)
+    expect(s.partial).toMatchObject({ rep: 3, ci: 0 })
     expect(hasProgressed(init([wr('一')]))).toBe(false)
     expect(hasProgressed(run(init([wr('一')]), rep()))).toBe(true)
     const snap = parseSnapshot(roundTrip(snapshotOf(s, { recordedXp: 10, startXp: 0 })))!
     expect(snap).not.toBeNull()
     const back = restoreState(snap, 5000, 9000)
     expect(back.partial).toEqual(s.partial)
-    expect(back.current?.id).toBe('write-char:w1:一')
+    expect(back.current?.id).toBe('write-word:w1:一')
     const done = run(back, rep(), rep(), next)
     expect(done.writes[0].reps.map((r) => r.mistakes)).toEqual([1, 0, 2, 0, 0])
     expect(done.current?.id).toBe('vocab-choice:w2')
@@ -211,7 +212,7 @@ describe('resume mid-write', () => {
     const s = run(init([wr('一')]), rep(1), rep(2))
     await saveRun('9-9', 123, snapshotOf(s, { recordedXp: 0, startXp: null }))
     const loaded = await loadRun('9-9', 123)
-    expect(loaded?.snapshot.state.partial?.rep).toBe(2)
+    expect(loaded?.snapshot.state.partial).toMatchObject({ rep: 2, ci: 0 })
     expect(loaded?.info.of).toBe(1)
     await db.lessonRuns.clear()
   })

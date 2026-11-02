@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Word } from '../vocab'
 import { applyAttempt, emptyProfile, type WritingProfile } from '../writing'
-import { selectWriteChars, WRITE_CHARS_PER_RUN, type WriteCandidates } from './writeSelect'
+import { selectWriteChars, WRITE_CHARS_MAX_PER_RUN, WRITE_CHARS_PER_RUN, type WriteCandidates } from './writeSelect'
 
 const word = (id: string, hanzi: string): Word => ({ id, book: 1, lesson: 1, order: 0, hanzi, pinyin: '', english: id })
 const items = (specs: [string, string, boolean?][]) => specs.map(([id, hanzi, isNew]) => ({ word: word(id, hanzi), isNew: !!isNew }))
@@ -16,7 +16,7 @@ const prof = (n: number, day = '2026-10-01', bad = 0): WritingProfile => {
   for (let i = 0; i < bad; i++) p = applyAttempt(p, { mode: 'guided', mistakes: 5, day, strokes: 2 }).profile
   return p ?? emptyProfile(2)
 }
-const chars = (xs: { char: string }[]) => xs.map((x) => x.char).join('')
+const chars = (xs: { chars: string[] }[]) => xs.flatMap((x) => x.chars).join('')
 
 describe('selectWriteChars', () => {
   it('takes at most WRITE_CHARS_PER_RUN characters, in lesson order, and the budget can be overridden', () => {
@@ -52,15 +52,40 @@ describe('selectWriteChars', () => {
     expect(chars(selectWriteChars(list, cands('一二三')))).toBe('一二三')
   })
 
-  it('a word contributes at most its 2 weakest characters, kept together in word order', () => {
+  it('writes a word of up to 4 characters whole, in word order, even its strongest characters', () => {
     const list = items([['w', '一二三', true]])
     const c = cands('一二三', { 一: prof(3), 二: prof(0), 三: prof(1) })
-    const out = selectWriteChars(list, c)
-    expect(chars(out)).toBe('二三')   // 一 is the strongest and drops out
-    expect(out.every((x) => x.wordId === 'w')).toBe(true)
-    // Interleaved ranking across words still yields a word's characters side by side.
+    expect(selectWriteChars(list, c)).toEqual([{ wordId: 'w', chars: ['一', '二', '三'] }])
+    // Interleaved ranking across words still yields a word's characters side by side, one selection per word.
     const two = items([['p', '一二', true], ['q', '三四']])
-    expect(selectWriteChars(two, cands('一二三四'), 4).map((x) => `${x.wordId}${x.char}`)).toEqual(['p一', 'p二', 'q三', 'q四'])
+    expect(selectWriteChars(two, cands('一二三四'), 4)).toEqual([{ wordId: 'p', chars: ['一', '二'] }, { wordId: 'q', chars: ['三', '四'] }])
+  })
+
+  it('a word longer than 4 characters contributes its 2 weakest characters, in word order', () => {
+    const list = items([['w', '一二三四五', true]])
+    const c = cands('一二三四五', { 一: prof(3), 二: prof(0), 三: prof(1), 四: prof(3), 五: prof(0, '2026-10-01', 1) })
+    expect(selectWriteChars(list, c)).toEqual([{ wordId: 'w', chars: ['二', '五'] }])
+  })
+
+  it('counts every character against the budget, may overshoot 4 with the last word, and never exceeds 6', () => {
+    expect(WRITE_CHARS_MAX_PER_RUN).toBe(6)
+    // 3 + 3: the second word starts under the budget (3 < 4) and lands on 6.
+    const list = items([['a', '一二三', true], ['b', '四五六', true], ['c', '七', true]])
+    const c = cands('一二三四五六七')
+    expect(selectWriteChars(list, c).map((x) => x.wordId)).toEqual(['a', 'b'])
+    // 3 + 4 would be 7: the 4-character word is skipped for the next one that fits.
+    const big = items([['a', '一二三', true], ['b', '四五六七', true], ['c', '八', true]])
+    const out = selectWriteChars(big, cands('一二三四五六七八'))
+    expect(out.map((x) => x.wordId)).toEqual(['a', 'c'])
+    expect(out.flatMap((x) => x.chars).length).toBeLessThanOrEqual(WRITE_CHARS_MAX_PER_RUN)
+    // 2 + 2 stops at the budget of 4 (no third word).
+    const pairs = items([['a', '一二'], ['b', '三四'], ['c', '五六']])
+    expect(selectWriteChars(pairs, cands('一二三四五六')).map((x) => x.wordId)).toEqual(['a', 'b'])
+  })
+
+  it('a character already taken by an earlier word is not written again; the later word keeps the rest', () => {
+    const list = items([['a', '一二', true], ['b', '二三', true]])
+    expect(selectWriteChars(list, cands('一二三'))).toEqual([{ wordId: 'a', chars: ['一', '二'] }, { wordId: 'b', chars: ['三'] }])
   })
 
   it('skips characters without stroke data', () => {

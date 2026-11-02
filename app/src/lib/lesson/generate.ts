@@ -54,7 +54,7 @@ const MAX_TILES = 12
 const MAX_SPEAK_SYLLABLES = 8
 const TEACH = new Set<PlanStep['type']>(['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue'])
 const isTeach = (s: PlanStep) => TEACH.has(s.type)
-const isWrite = (s: PlanStep) => s.type === 'write-char'
+const isWrite = (s: PlanStep) => s.type === 'write-word'
 const isPunct = (s: Seg) => s.p === ''
 const clip = (l: { audio?: ClipRef; tts?: string }) => ({
   ...(l.audio ? { audio: { ...l.audio } } : {}),
@@ -392,7 +392,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   }
 
   // ----------------------------------------------------------------- write
-  /** One write-char step per selected character (none without writeCandidates or when the setting is off). Uses no rng. */
+  /** One write-word step per selected word (its characters written together, whole-word reps) (none without writeCandidates or when the setting is off). Uses no rng. */
   function writeBlock(): PlanStep[] {
     if (!ctx.writeCandidates) return []
     const seenKeys = new Set<string>()
@@ -402,8 +402,8 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       return true
     }).map((word) => ({ word, isNew: !isKnown(word) }))
     return selectWriteChars(items, ctx.writeCandidates).map((c) => ({
-      id: uid(`write-char:${c.wordId}:${c.char}`), type: 'write-char' as const, phase: 'write' as const, attempt: 0,
-      wordId: c.wordId, char: c.char, reps: WRITE_REPS,
+      id: uid(`write-word:${c.wordId}`), type: 'write-word' as const, phase: 'write' as const, attempt: 0,
+      wordId: c.wordId, chars: c.chars, reps: WRITE_REPS,
     }))
   }
 

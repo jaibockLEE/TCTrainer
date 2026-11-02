@@ -8,7 +8,8 @@
 import { useEffect, useState } from 'react'
 import { db, type LessonRunRow } from '../db'
 import type { RunState } from './runner'
-import type { PlanStep } from './steps'
+import type { PlanStep, WriteRep } from './steps'
+import { writePosition } from './writePos'
 
 /** Schema version of ResumeSnapshot. A saved run of another version is discarded, never half-read. */
 export const RESUME_VERSION = 1
@@ -82,12 +83,31 @@ const isRep = (x: unknown) => !!x && typeof x === 'object' && typeof (x as { mis
  */
 function withWriteDefaults(s: RunState): RunState {
   const raw = s as Partial<RunState>
-  const partial = raw.partial && typeof raw.partial === 'object' && typeof raw.partial.stepId === 'string' && Array.isArray(raw.partial.reps) && raw.partial.reps.every(isRep)
-    ? { stepId: raw.partial.stepId, rep: raw.partial.reps.length, reps: raw.partial.reps }
-    : null
+  // Runs saved before whole-word reps hold one `write-char` step per character: each becomes a one-character
+  // `write-word` step (same id, so the saved writes and queue still match).
+  const upgrade = <T extends PlanStep | null>(x: T): T => {
+    const o = x as unknown as { type?: string; char?: unknown } | null
+    if (!o || o.type !== 'write-char' || typeof o.char !== 'string') return x
+    const { char, ...rest } = o as { char: string } & Record<string, unknown>
+    return { ...rest, type: 'write-word', chars: [char] } as unknown as T
+  }
+  const plan = Array.isArray(raw.plan) ? raw.plan.map(upgrade) : s.plan
+  const queue = Array.isArray(raw.queue) ? raw.queue.map(upgrade) : s.queue
+  const current = upgrade(s.current ?? null)
+  // partial: new = reps per character (WriteRep[][]); old = one character's reps (WriteRep[]).
+  const step = (raw.partial && typeof raw.partial === 'object' ? plan.find((p) => p.id === raw.partial?.stepId) : undefined)
+  let partial: RunState['partial'] = null
+  const pr = raw.partial?.reps as unknown
+  if (step && step.type === 'write-word' && Array.isArray(pr)) {
+    const reps = pr.every(isRep) ? [pr as WriteRep[]] : pr.every((r) => Array.isArray(r) && r.every(isRep)) ? (pr as WriteRep[][]) : null
+    if (reps && reps.length === step.chars.length) {
+      const at = writePosition(reps)
+      partial = { stepId: step.id, rep: at.rep, ci: at.ci, reps }
+    }
+  }
   const writes = Array.isArray(raw.writes) ? raw.writes.filter((w) => !!w && typeof w === 'object' && typeof w.stepId === 'string' && Array.isArray(w.reps)) : []
   const paid = Array.isArray(raw.writeXpPaid) ? raw.writeXpPaid.filter((c): c is string => typeof c === 'string') : []
-  return { ...s, partial, writes, skipWriting: raw.skipWriting === true, writeXpPaid: paid }
+  return { ...s, plan, queue, current, partial, writes, skipWriting: raw.skipWriting === true, writeXpPaid: paid }
 }
 
 /** A snapshot read back from storage, or null when it is missing, of another version or damaged. */

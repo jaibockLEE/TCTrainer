@@ -39,11 +39,15 @@ export type ExerciseStep =
   | (StepBase & { type: 'speak-line'; lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string })
 
 // ---- Writing practice: graded by completed reps, never right/wrong ---------
-/** One finished trace of a character: stroke mistakes made, and whether the stroke demo / "show me" was used. */
+/** One finished trace of a character: stroke mistakes made, and whether the learner ASKED for help ("Show me" / "Show next stroke"). The automatic opening demo is not help. */
 export interface WriteRep { mistakes: number; assisted: boolean }
 
-/** Write one character `reps` times with the guide outline always shown. No hearts, never requeued, may be skipped. */
-export type WriteStep = StepBase & { type: 'write-char'; wordId: string; char: string; reps: number }
+/**
+ * Write a whole word `reps` times: each rep writes `chars` in order (a guide outline for each), then the next rep
+ * starts. A one-character word has one char. The guide outline is always shown. No hearts, never requeued, may be
+ * skipped. Id: `write-word:${wordId}`. (Runs saved before whole-word reps hold `write-char` steps; resume.ts converts them.)
+ */
+export type WriteStep = StepBase & { type: 'write-word'; wordId: string; chars: string[]; reps: number }
 
 export type PlanStep = TeachStep | ExerciseStep | WriteStep
 /** What may appear in LessonFile.steps: authored exercises whose options are written out. */
