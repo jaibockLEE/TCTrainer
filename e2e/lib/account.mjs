@@ -352,6 +352,17 @@ const signInRaw = async (page, email) => {
   await page.type('.account input.acct-code', GOOD)
   await waitFor(page, () => /Signed in as|already has progress/.test(document.querySelector('section.account')?.innerText ?? ''))
 }
+// Sign-in shows "Signed in as" first; the sync engine reports the other-account conflict a moment later and only then does the
+// conflict screen replace it. So after signing in on a device that holds another account's progress, wait for the conflict
+// screen itself (and its Combine button to be enabled), not for the sign-in text.
+const signInToConflict = async (page, email) => {
+  await signInRaw(page, email)
+  try {
+    await waitFor(page, () => [...document.querySelectorAll('.acct-conflict button')].some((b) => !b.disabled && b.textContent.trim() === "Combine this device's progress into this account"), undefined, 8000)
+  } catch {
+    throw new Error(`sync conflict screen never appeared (enabled Combine button). Account text: ${await accountText(page)}`)
+  }
+}
 const chipSynced = (page) => waitFor(page, () => /Synced/.test(document.querySelector('.acct-chip')?.innerText ?? ''), undefined, 8000)
 
 async function accountSync() {
@@ -415,7 +426,7 @@ async function accountSync() {
     const page = await newPage(await env.browser.createBrowserContext(), { tag: TAG }) // own storage: no marker left by the block before
     const fake = await open(page)
     await seedDevice(page, { otherUser: 'someone-else' })
-    await signInRaw(page, KNOWN)
+    await signInToConflict(page, KNOWN)
     const t = await accountText(page)
     check('other-account conflict: clear explanation and three choices', /This device already has progress from a different account\./.test(t ?? '') && /Combine this device's progress into this account/.test(t ?? '') && /Start fresh on this device/.test(t ?? '') && /Cancel/.test(t ?? ''), t ?? '')
     check('nothing syncs while the question is open', syncCalls(fake).length === 0)
@@ -428,7 +439,7 @@ async function accountSync() {
     await click(page, 'Cancel')
     await waitFor(page, () => /Send code/.test(document.querySelector('section.account').innerText))
     check('Cancel signs out, keeps local progress and syncs nothing', syncCalls(fake).length === 0 && (await localCounts(page)).cards > 0 && fake.signedIn === false)
-    await signInRaw(page, KNOWN)
+    await signInToConflict(page, KNOWN)
     await click(page, 'Start fresh on this device')
     await click(page, 'Erase progress on this device')
     await chipSynced(page)
@@ -440,7 +451,7 @@ async function accountSync() {
     const page = await newPage(await env.browser.createBrowserContext(), { tag: TAG }) // own storage: no marker left by the block before
     const fake = await open(page)
     await seedDevice(page, { otherUser: 'someone-else' })
-    await signInRaw(page, KNOWN)
+    await signInToConflict(page, KNOWN)
     await click(page, "Combine this device's progress into this account")
     await chipSynced(page)
     const c = await localCounts(page)
@@ -455,7 +466,7 @@ async function accountSync() {
       const p = await newPage(lctx, { tag: TAG, width: w, scheme })
       await open(p)
       await seedDevice(p, { otherUser: 'someone-else' })
-      await signInRaw(p, KNOWN)
+      await signInToConflict(p, KNOWN)
       check(`no horizontal overflow, conflict screen (${w}px, ${scheme})`, await noOverflow(p))
       check(`conflict buttons are at least 44px tall (${w}px, ${scheme})`, await p.$$eval('.acct-conflict button', (bs) => bs.every((b) => b.getBoundingClientRect().height >= 43.5)))
       await snapEl(p, `conflict-${scheme}-${w}`)
