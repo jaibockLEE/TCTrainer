@@ -220,7 +220,6 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
 
       <fieldset>
         <legend>Your data</legend>
-        <p className="note">Progress is saved on this device only. Accounts and syncing come in a later version.</p>
         <p className="note small">Version {__BUILD_ID__}</p>
         <p className="note">A backup file holds your progress, answer history, streak, guided-lesson progress and settings. Restore it on this or another device.</p>
         <div className="buttons">
