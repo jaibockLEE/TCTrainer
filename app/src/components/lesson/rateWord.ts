@@ -2,7 +2,7 @@
 // matching existing word card (design 3.2). No new card kinds; rate() is used unchanged.
 import { db, type Skill } from '../../lib/db'
 import { gradeChoice } from '../../lib/grading'
-import { newCard, rate } from '../../lib/srs'
+import { isDue, newCard, rate } from '../../lib/srs'
 import type { VocabMode } from '../../lib/lesson/steps'
 import { XP_NEW_WORD } from '../../lib/xp/award'
 import { recordXp } from '../../lib/xp/ledger'
@@ -51,7 +51,7 @@ export async function rateVocabAttempt(
     if (isNewWord) await recordXp('learn', XP_NEW_WORD, now)
     return true
   }
-  if (+existing.due <= +now || !correct) {
+  if (isDue(existing, now) || !correct) {
     await rate(existing, grade, ms, now, false)
     return true
   }

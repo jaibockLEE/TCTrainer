@@ -102,10 +102,31 @@ export async function introduceFlashcards(now = new Date()): Promise<void> {
   if (additions.length) await db.cards.bulkPut(additions)
 }
 
-/** Cards due now in the ticked lessons: reviews first (most overdue first), then new cards in lesson order. */
+/**
+ * The end of the current local calendar day (next local midnight; DST-safe because it is built from
+ * calendar fields). Review-state cards due before this count as due today, so the day's review pile is
+ * fixed when the day starts and only shrinks as it is worked through, instead of growing as the clock
+ * passes each card's time of day.
+ */
+export function dueCutoff(now: Date = new Date()): Date {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+}
+
+/**
+ * Whether a card is due today. New cards and learning/relearning steps are due once their time arrives
+ * (they are minutes away and stay session-based); long-term Review cards are due if due before tonight's midnight.
+ * Every due count and selection goes through this so the UI never disagrees with what a session serves.
+ */
+export function isDue(card: Pick<StudyCard, 'state' | 'due'>, now: Date = new Date()): boolean {
+  const due = +new Date(card.due)
+  if (card.state === State.Review) return due < +dueCutoff(now)
+  return due <= +now
+}
+
+/** Cards due today in the ticked lessons: reviews first (most overdue first), then new cards in lesson order. */
 export async function dueCards(skills: Skill[], now = new Date()): Promise<StudyCard[]> {
   const active = activeWordIds()
-  const due = (await db.cards.where('due').belowOrEqual(now).toArray()).filter((c) => skills.includes(c.skill) && active.has(c.wordId))
+  const due = (await db.cards.where('due').below(dueCutoff(now)).toArray()).filter((c) => isDue(c, now) && skills.includes(c.skill) && active.has(c.wordId))
   const reviews = due.filter((c) => c.state !== State.New).sort((a, b) => +a.due - +b.due)
   const fresh = due.filter((c) => c.state === State.New)
   const order = new Map(STUDY_WORDS.map((w, i) => [w.id, i]))

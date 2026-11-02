@@ -77,7 +77,10 @@ async function todayStatus(now: Date): Promise<{ day: DayRecord; status: GoalSta
   const answered = await db.reviews.where('reviewedAt').between(startOfDay(now), now, true, true).toArray()
   const reviewsDone = answered.filter((r) => r.stateBefore !== State.New).length
   const goal = getSettings().dailyGoal ?? DEFAULT_GOAL
-  return { day, status: goalStatus(day, due, reviewsDone, goal) }
+  const status = goalStatus(day, due, reviewsDone, goal)
+  // A day already marked complete stays complete: later due cards (a failed word coming back) never undo it.
+  if (day.rule === DAY_RULE && day.complete) status.complete = true
+  return { day, status }
 }
 
 export interface DayStats {

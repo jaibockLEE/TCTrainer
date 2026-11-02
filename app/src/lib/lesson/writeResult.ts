@@ -10,7 +10,7 @@
 import { Rating } from 'ts-fsrs'
 import { db, today as localDay } from '../db.ts'
 import { recordCharEvidence, recordEvidence } from '../mastery.ts'
-import { newCard, rate } from '../srs.ts'
+import { isDue, newCard, rate } from '../srs.ts'
 import { getSettings } from '../settings.ts'
 import { WORDS_BY_ID, type Word } from '../vocab.ts'
 import { XP_NEW_WORD } from '../xp/award.ts'
@@ -75,7 +75,7 @@ export async function rateWritingForRun(
       if (isNewWord) await recordXp('learn', XP_NEW_WORD, now)
       return { rated: true, grade, evidence }
     }
-    if (+existing.due <= +now || grade === Rating.Again) {
+    if (isDue(existing, now) || grade === Rating.Again) {
       await rate(existing, grade, ms, now, false)
       return { rated: true, grade, evidence }
     }
