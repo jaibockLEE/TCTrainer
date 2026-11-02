@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
+import { LandingGate } from './components/Landing'
 import { Leaderboard } from './components/Leaderboard'
 import { showFriendsTab } from './components/leaderboardModel'
 import { Lesson } from './components/Lesson'
@@ -46,7 +47,12 @@ function LessonTimer() {
   return null
 }
 
+/** First launch shows the welcome screen (components/Landing.tsx); otherwise this is just the app. */
 export default function App() {
+  return <LandingGate><AppMain /></LandingGate>
+}
+
+function AppMain() {
   const [view, setView] = useState<View>({ name: 'home' })
   // Remounting Home after a session refreshes its counts.
   const [homeKey, setHomeKey] = useState(0)

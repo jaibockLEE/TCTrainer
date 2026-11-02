@@ -9,7 +9,7 @@ const GOOD = '123456'
 const KNOWN = 'known@example.com' // already has an account; every other address is new and needs the age tick
 
 /** One fake backend per page. `s` is its mutable state (read it in checks). */
-function installFake(page, { accounts = true } = {}) {
+export function installFake(page, { accounts = true } = {}) {
   const s = {
     accounts, signedIn: false, meStatus: 200, ageOk: new Set(), calls: [], email: '', deleted: false,
     userId: 'u1', syncStatus: 200, pushes: [],
@@ -85,6 +85,8 @@ const typeInto = async (page, sel, v) => { await page.focus(sel); await page.$ev
 async function open(page, fake) {
   await page.setBypassServiceWorker(true)
   await page.setRequestInterception(true)
+  // These tests are about Settings, not the first-launch screen (see landing.mjs).
+  await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped') } catch { /* ignore */ } })
   const s = installFake(page, fake)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   await tab(page, 'Settings')

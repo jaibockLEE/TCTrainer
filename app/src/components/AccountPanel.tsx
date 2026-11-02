@@ -65,7 +65,7 @@ export function AccountPanel() {
   )
 }
 
-function SignIn({ onDone }: { onDone: () => void }) {
+export function SignIn({ onDone }: { onDone: () => void }) {
   const [flow, dispatch] = useReducer(flowReducer, initialFlow)
   const [email, setEmail] = useState('')
   const [emailError, setEmailError] = useState(false)
