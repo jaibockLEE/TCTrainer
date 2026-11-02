@@ -25,6 +25,7 @@
   // database exists, so it is deliberately not here).
   "vars": {
     "SITE_URL": "https://tctrainer.jaibock.workers.dev",
+    "SUPER_ADMIN_EMAIL": "jaibock@hotmail.com",
     "FEATURE_ACCOUNTS": "0",
     "FEATURE_LEADERBOARD": "0",
     "EMAIL_PROVIDER": "dev",

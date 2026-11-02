@@ -149,6 +149,7 @@ describe('sign-in flow', () => {
       id: expect.any(String),
       email: 'n***@example.test',
       createdAt: T0,
+      role: 'user',
       devices: [{ id: 'device-aaaa1111', label: 'Test phone', lastUsed: T0, current: true }],
     })
   })

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import * as names from '../board/names'
 import { AVATARS, generateAvatar, generateNickname, isBlocked, isImpersonation, validateGroupName, validateName } from '../board/names'
+import { findProfanity } from '../../shared/profanity'
+import { LATIN_SUB, LATIN_TOKEN } from '../../shared/profanity-terms'
 
 describe('generated nicknames', () => {
   it('are deterministic, two capitalised words, and mostly distinct', () => {
@@ -85,5 +88,49 @@ describe('matchers', () => {
     expect(isBlocked('Pandas')).toBe(false)
     expect(isImpersonation('Mod')).toBe(true)
     expect(isImpersonation('Moderate')).toBe(false)
+  })
+})
+
+describe('the nickname word lists against the profanity checker', () => {
+  const { ADJECTIVES, ANIMALS } = names
+  const strictTerms = [...LATIN_SUB, ...LATIN_TOKEN.filter((t) => t.length >= 4)]
+  const stretch = (w: string) => Array.from(w, (c) => c + '+').join('')
+  const strict = new RegExp(`(?:${strictTerms.map(stretch).join('|')})`)
+
+  it('every adjective, every animal and every adjective + animal pair passes (all 1024 combinations)', () => {
+    expect(ADJECTIVES.length * ANIMALS.length).toBeGreaterThan(900)
+    for (const w of [...ADJECTIVES, ...ANIMALS]) expect(isBlocked(w), w).toBe(false)
+    for (const a of ADJECTIVES) {
+      for (const n of ANIMALS) {
+        expect(findProfanity(`${a} ${n}`), `${a} ${n}`).toBeNull()
+        expect(validateName(`${a} ${n}`), `${a} ${n}`).toMatchObject({ ok: true })
+      }
+    }
+  })
+
+  it('also pass the duplicate-name suffix and a stricter test with no word boundary at all', () => {
+    for (const a of ADJECTIVES) {
+      for (const n of ANIMALS) {
+        for (const suffix of ['', ' 2', ' 9', ' 12']) expect(isBlocked(`${a} ${n}${suffix}`), `${a} ${n}${suffix}`).toBe(false)
+        // Stricter than the checker: the two words run together ("quickpanda") must not contain any blocked string
+        // (3-letter terms excluded, they would hit anywhere). Catches accidental cross-word readings.
+        const run = `${a}${n}`.toLowerCase()
+        expect(strict.test(run), run).toBe(false)
+      }
+    }
+  })
+
+  it('has no repeated words and no blocked avatar', () => {
+    expect(new Set(ADJECTIVES).size).toBe(ADJECTIVES.length)
+    expect(new Set(ANIMALS).size).toBe(ANIMALS.length)
+    for (const e of AVATARS) expect(isBlocked(e)).toBe(false)
+  })
+
+  it('still blocks Chinese-character, pinyin and homophone names through validateName and validateGroupName', () => {
+    for (const bad of ['caonima', 'Cao Ni Ma', 'tamade', '他妈的', '傻逼', 'sha bi', 'cow knee ma']) {
+      expect(validateName(bad), bad).toMatchObject({ ok: false, reason: 'blocked' })
+      expect(validateGroupName(bad), bad).toMatchObject({ ok: false, reason: 'blocked' })
+    }
+    for (const ok of ['Ma Ba', 'Tama', 'Shi Li', '中文班', 'Class 5 B']) expect(validateGroupName(ok), ok).toMatchObject({ ok: true })
   })
 })

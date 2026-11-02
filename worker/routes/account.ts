@@ -1,6 +1,7 @@
 import { pagesToBackup, type PageKind } from '../../shared'
 import { logEvent, nowMs } from '../auth/clock'
 import { BAD_CODE_MESSAGE, checkCode, issueAndSend, spendCode } from '../auth/otp'
+import { roleOfEmail } from '../auth/roles'
 import { clearCookie, isResponse, requireSession } from '../auth/session'
 import { deleteCodeEmail } from '../email/templates'
 import { errorResponse, json } from '../http'
@@ -28,6 +29,7 @@ async function me({ request, env, db }: RouteContext): Promise<Response> {
     id: s.userId,
     email: maskEmail(user.email),
     createdAt: user.created,
+    role: await roleOfEmail(env, db, user.email),
     devices: rows.results.map((r) => ({ id: r.device, label: r.label ?? '', lastUsed: r.last_used, current: r.device === s.deviceId })),
   })
 }

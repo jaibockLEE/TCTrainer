@@ -29,6 +29,7 @@ function harness(extra: Partial<Env> = {}) {
     FEATURE_ACCOUNTS: '1',
     FEATURE_LEADERBOARD: '1',
     ENVIRONMENT: 'dev',
+    SUPER_ADMIN_EMAIL: 'Root@Example.test',
     AUTH_SECRET: 'test-secret-test-secret-test-secret-123456',
     TEST_DB: db,
     TEST_NOW: () => clock.t,
@@ -63,12 +64,15 @@ function harness(extra: Partial<Env> = {}) {
   /** Makes the user visible. */
   const optIn = (u: U, extra: object = {}) => call(u, 'PUT', '/api/board/profile', { visible: true, ...extra })
   const count = async (sql: string, ...v: (string | number)[]) => (await db.prepare(sql).bind(...v).first<{ n: number }>())!.n
-  return { clock, db, env, raw, user, call, setScore, optIn, count }
+  /** Gives the user the admin role (what the super admin's grant endpoint does). */
+  const grantAdmin = (u: U) => db.prepare('INSERT OR IGNORE INTO admin_grants (email, granted_by, created) VALUES (?, ?, ?)').bind(u.email, 'root@example.test', T0).run()
+  return { clock, db, env, raw, user, call, setScore, optIn, count, grantAdmin }
 }
 
 beforeEach(() => { devOutbox.length = 0 })
 
 async function groupOf(h: ReturnType<typeof harness>, owner: Awaited<ReturnType<ReturnType<typeof harness>['user']>>, name = 'Class 1A') {
+  await h.grantAdmin(owner)
   const r = await h.call(owner, 'POST', '/api/board/groups', { name })
   expect(r.status).toBe(201)
   return { id: r.json.group.id as string, code: r.json.code as string }
@@ -150,6 +154,7 @@ describe('group lifecycle', () => {
   it('validates group names and caps groups per user', async () => {
     const h = harness()
     const u = await h.user('ann')
+    await h.grantAdmin(u)
     expect((await h.call(u, 'POST', '/api/board/groups', { name: 'x' })).status).toBe(400)
     expect((await h.call(u, 'POST', '/api/board/groups', { name: 'shit club' })).status).toBe(400)
     expect((await h.call(u, 'POST', '/api/board/groups', {})).status).toBe(400)
@@ -543,5 +548,135 @@ describe('delete my leaderboard data', () => {
     // the board no longer lists me, and nothing about me survives in a later view
     const view = await h.call(m, 'GET', `/api/board?group=${g1.id}`)
     expect(view.json.group.memberCount).toBe(1)
+  })
+})
+
+describe('roles: super admin, admins and plain users', () => {
+  it('a plain user cannot create a group (403, plain message) but can join by code; /me shows the role', async () => {
+    const h = harness()
+    const [ann, bob] = [await h.user('ann'), await h.user('bob')]
+    const me = await h.call(ann, 'GET', '/api/board/me')
+    expect(me.json).toMatchObject({ role: 'user', canCreateGroups: false })
+    expect((await h.call(ann, 'GET', '/api/account/me')).json.role).toBe('user')
+    const denied = await h.call(ann, 'POST', '/api/board/groups', { name: 'My club' })
+    expect(denied.status).toBe(403)
+    expect(denied.json).toMatchObject({ error: 'forbidden' })
+    expect(denied.json.message).toMatch(/Only group admins can create groups/)
+    expect(await h.count('SELECT COUNT(*) AS n FROM groups')).toBe(0)
+    // joining still works, and a joined member is still just a member
+    const g = await groupOf(h, bob)
+    const joined = await h.call(ann, 'POST', '/api/board/join', { code: g.code })
+    expect(joined.status).toBe(200)
+    expect((await h.call(ann, 'POST', `/api/board/groups/${g.id}/rotate-code`)).status).toBe(403)
+    expect((await h.call(ann, 'GET', `/api/board/groups/${g.id}/members`)).status).toBe(403)
+  })
+
+  it('the super admin comes from SUPER_ADMIN_EMAIL, compared case-insensitively, and can create groups', async () => {
+    const h = harness()
+    const root = await h.user('root')
+    expect((await h.call(root, 'GET', '/api/board/me')).json).toMatchObject({ role: 'super', canCreateGroups: true })
+    expect((await h.call(root, 'GET', '/api/account/me')).json.role).toBe('super')
+    expect((await h.call(root, 'POST', '/api/board/groups', { name: 'Staff room' })).status).toBe(201)
+    // nothing is stored for the super admin: it is derived from the environment
+    expect(await h.count('SELECT COUNT(*) AS n FROM admin_grants')).toBe(0)
+    // with the variable unset nobody is super
+    const h2 = harness({ SUPER_ADMIN_EMAIL: undefined })
+    const r2 = await h2.user('root')
+    expect((await h2.call(r2, 'GET', '/api/board/me')).json.role).toBe('user')
+    expect((await h2.call(r2, 'GET', '/api/admin/admins')).status).toBe(403)
+  })
+
+  it('only the super admin can list, grant and revoke admins; admins and users get 403, signed-out 401', async () => {
+    const h = harness()
+    const [root, ann, adm] = [await h.user('root'), await h.user('ann'), await h.user('adm')]
+    await h.grantAdmin(adm)
+    for (const who of [ann, adm]) {
+      expect((await h.call(who, 'GET', '/api/admin/admins')).status).toBe(403)
+      expect((await h.call(who, 'POST', '/api/admin/admins', { email: 'x@example.test' })).status).toBe(403)
+      expect((await h.call(who, 'DELETE', '/api/admin/admins', { email: adm.email })).status).toBe(403)
+    }
+    expect((await h.raw('GET', '/api/admin/admins')).status).toBe(401)
+    expect((await h.raw('POST', '/api/admin/admins', { email: 'x@example.test' }, root.cookie, true)).status).toBe(403) // CSRF header
+    expect((await h.call(root, 'GET', '/api/admin/admins')).status).toBe(200)
+    expect(await h.count('SELECT COUNT(*) AS n FROM admin_grants')).toBe(1)
+  })
+
+  it('grant makes a signed-up user an admin at once; revoke takes it away; creation follows the role', async () => {
+    const h = harness()
+    const [root, ann] = [await h.user('root'), await h.user('ann')]
+    const g = await h.call(root, 'POST', '/api/admin/admins', { email: '  ANN@Example.TEST ' })
+    expect(g.json).toEqual({ ok: true, email: 'ann@example.test', role: 'admin', signedUp: true })
+    expect((await h.call(root, 'POST', '/api/admin/admins', { email: 'ann@example.test' })).status).toBe(200) // idempotent
+    expect(await h.count('SELECT COUNT(*) AS n FROM admin_grants')).toBe(1)
+    expect((await h.call(ann, 'GET', '/api/board/me')).json).toMatchObject({ role: 'admin', canCreateGroups: true })
+    expect((await h.call(ann, 'GET', '/api/account/me')).json.role).toBe('admin')
+    const list = await h.call(root, 'GET', '/api/admin/admins')
+    expect(list.json).toMatchObject({ superAdmin: 'root@example.test', admins: [{ email: 'ann@example.test', signedUp: true }] })
+    expect((await h.call(ann, 'POST', '/api/board/groups', { name: 'Ann class' })).status).toBe(201)
+    // revoke: back to a plain user, cannot create another group; the group she made stays
+    expect((await h.call(root, 'DELETE', '/api/admin/admins', { email: 'Ann@example.test' })).status).toBe(200)
+    expect((await h.call(ann, 'GET', '/api/board/me')).json).toMatchObject({ role: 'user', canCreateGroups: false })
+    expect((await h.call(ann, 'POST', '/api/board/groups', { name: 'Another' })).status).toBe(403)
+    expect((await h.call(ann, 'GET', '/api/board/me')).json.groups).toHaveLength(1)
+    expect((await h.call(root, 'DELETE', '/api/admin/admins', { email: 'ann@example.test' })).status).toBe(200) // revoke twice is fine
+  })
+
+  it("an invite to an address that has not signed up yet takes effect at that address's first sign-in", async () => {
+    const h = harness()
+    const root = await h.user('root')
+    const inv = await h.call(root, 'POST', '/api/admin/admins', { email: 'Newbie@example.test' })
+    expect(inv.json).toMatchObject({ role: 'admin', signedUp: false })
+    expect((await h.call(root, 'GET', '/api/admin/admins')).json.admins).toEqual([expect.objectContaining({ email: 'newbie@example.test', signedUp: false })])
+    expect(await h.count('SELECT COUNT(*) AS n FROM users WHERE email = ?', 'newbie@example.test')).toBe(0)
+    const newbie = await h.user('newbie')
+    expect((await h.call(newbie, 'GET', '/api/board/me')).json).toMatchObject({ role: 'admin', canCreateGroups: true })
+    expect((await h.call(newbie, 'POST', '/api/board/groups', { name: 'First class' })).status).toBe(201)
+    expect((await h.call(root, 'GET', '/api/admin/admins')).json.admins[0]).toMatchObject({ signedUp: true })
+  })
+
+  it('the super admin cannot be demoted or removed, and bad input is rejected', async () => {
+    const h = harness()
+    const root = await h.user('root')
+    const del = await h.call(root, 'DELETE', '/api/admin/admins', { email: 'ROOT@example.test' })
+    expect(del.status).toBe(400)
+    expect(del.json.message).toMatch(/owner cannot be removed/)
+    expect((await h.call(root, 'GET', '/api/board/me')).json.role).toBe('super')
+    // granting the super admin's own address stores nothing
+    expect((await h.call(root, 'POST', '/api/admin/admins', { email: 'root@example.test' })).json).toMatchObject({ role: 'super' })
+    expect(await h.count('SELECT COUNT(*) AS n FROM admin_grants')).toBe(0)
+    for (const email of ['', 'nope', 42, null, 'a b@c.de']) {
+      expect((await h.call(root, 'POST', '/api/admin/admins', { email })).status, String(email)).toBe(400)
+    }
+    expect((await h.call(root, 'PUT', '/api/admin/admins', {})).status).toBe(404)
+  })
+
+  it('caps the number of admins', async () => {
+    const h = harness()
+    const root = await h.user('root')
+    const { MAX_ADMINS } = await import('../routes/admin')
+    for (let i = 0; i < MAX_ADMINS; i++) {
+      await h.db.prepare('INSERT INTO admin_grants (email, granted_by, created) VALUES (?, ?, ?)').bind(`a${i}@example.test`, 'root@example.test', T0).run()
+    }
+    expect((await h.call(root, 'POST', '/api/admin/admins', { email: 'one-more@example.test' })).status).toBe(409)
+    expect((await h.call(root, 'POST', '/api/admin/admins', { email: 'a1@example.test' })).status).toBe(200) // an existing one is not "more"
+  })
+
+  it('the admin routes are dark when accounts are off', async () => {
+    const h = harness({ FEATURE_ACCOUNTS: '0' })
+    expect((await h.raw('GET', '/api/admin/admins')).status).toBe(404)
+  })
+
+  it('admins can rotate codes and remove members of their own groups', async () => {
+    const h = harness()
+    const [adm, mem] = [await h.user('adm'), await h.user('mem')]
+    const g = await groupOf(h, adm)
+    await h.call(mem, 'POST', '/api/board/join', { code: g.code })
+    const rot = await h.call(adm, 'POST', `/api/board/groups/${g.id}/rotate-code`)
+    expect(rot.status).toBe(200)
+    expect(rot.json.code).not.toBe(g.code)
+    const members = (await h.call(adm, 'GET', `/api/board/groups/${g.id}/members`)).json.members as { key: string; isMe: boolean }[]
+    const other = members.find((m) => !m.isMe)!
+    expect((await h.call(adm, 'DELETE', `/api/board/groups/${g.id}/members/${other.key}`)).status).toBe(200)
+    expect(await h.count('SELECT COUNT(*) AS n FROM memberships WHERE group_id = ?', g.id)).toBe(1)
   })
 })
