@@ -28,12 +28,19 @@ const OTHERS = [
   ['Tiny Hedgehog', '🦔', 60, 1, 5, 1], ['Slow Sloth', '🦥', 30, 1, 0, 0],
 ]
 
-/** One fake backend per page. `s` is its mutable state (read it in checks). */
-function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin' } = {}) {
+// Focus XP this week / last week, in the same order as OTHERS (two ties at the top, a tie lower down, zeros at the bottom).
+const FX = [90, 90, 60, 0, 40, 40, 30, 20, 10, 10, 5, 0, 0, 0]
+const LAST_FX = [10, 20, 0, 30, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0]
+const MAX_FOCUS = 5
+const LESSON_ID = /^[1-9]\d?-[1-9]\d?$/
+
+/** One fake backend per page. `s` is its mutable state (read it in checks).
+ *  focus: lesson ids the class group (already joined by code ABCD2345) has as its weekly focus; ownClass: the signed-in admin owns that group. */
+function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false } = {}) {
   const s = {
     leaderboard, signedIn, customNames, role, admins: [{ email: 'teacher@example.com', signedUp: true, since: 1 }], offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
     profile: { visible: false, showRank: true, custom: null, avatar: '🦦', nick: 'Brave Otter' },
-    me: { xp: 70, days: 2, lastXp: 55, lastDays: 4 },
+    me: { xp: 70, days: 2, lastXp: 55, lastDays: 4, fx: 25, lastFx: 10 },
     groups: [], // {id, name, code, members:[{key,nick,avatar,role,reported,xp,days,lastXp,lastDays,me}]}
   }
   const reply = (req, status, body) => req.respond({ status, contentType: 'application/json', headers: { 'Cache-Control': 'no-store' }, body: JSON.stringify(body) })
@@ -42,8 +49,10 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
     const g = {
       id, name: 'Class 3B', code: CLASS_CODE,
       members: [
-        ...OTHERS.map(([n, a, xp, days, lx, ld]) => ({ key: key(id, n), nick: n, avatar: a, role: 'member', reported: false, xp, days, lastXp: lx, lastDays: ld })),
+        ...OTHERS.map(([n, a, xp, days, lx, ld], i) => ({ key: key(id, n), nick: n, avatar: a, role: 'member', reported: false, xp, days, lastXp: lx, lastDays: ld, fx: FX[i], lastFx: LAST_FX[i] })),
       ],
+      focus: focus ? { enabled: true, lessons: focus } : { enabled: false, lessons: [] },
+      ownerMe: ownClass || undefined,
     }
     return g
   }
@@ -51,19 +60,29 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
   const meKey = (g) => key(g.id, 'me')
   const nickOf = () => s.profile.custom ?? s.profile.nick
   const canManage = (g) => s.role === 'super' || (s.role === 'admin' && !!g.ownerMe)
-  const groupJson = (g) => ({ id: g.id, name: g.name, role: g.ownerMe ? 'owner' : 'member', memberCount: g.members.length + 1, canManage: canManage(g) })
+  const memberFocus = (g) => (g.focus?.enabled ? { enabled: true, lessons: g.focus.lessons } : { enabled: false, lessons: [] })
+  const groupJson = (g) => ({ id: g.id, name: g.name, role: g.ownerMe ? 'owner' : 'member', memberCount: g.members.length + 1, canManage: canManage(g), focus: memberFocus(g) })
+  // What GET/PUT /focus answer: admins see the saved list even while it is off, and a change saved for next week.
+  const focusBody = (g) => ({
+    week: mondayOf(Date.now()), canManage: canManage(g),
+    focus: canManage(g) ? { ...(g.focus ?? { enabled: false, lessons: [] }), from: mondayOf(Date.now()) } : memberFocus(g),
+    ...(canManage(g) && g.upcoming ? { upcoming: g.upcoming } : {}),
+  })
   const profileJson = () => ({ visible: s.profile.visible, showRank: s.profile.showRank, nickname: nickOf(), defaultNickname: s.profile.nick, customNickname: s.profile.custom !== null, avatar: s.profile.avatar, customNamesAllowed: s.customNames })
   const board = (g, week, view) => {
     const cur = mondayOf(Date.now())
     const last = week !== cur
-    const val = (m) => ({ xp: last ? m.lastXp : m.xp, days: last ? m.lastDays : m.days })
+    if (view === 'focus' && !g.focus?.enabled) {
+      return { group: { id: g.id, name: g.name, memberCount: 0 }, week, view, generatedAt: Date.now(), focus: { enabled: false, lessons: [] }, rows: [], me: { key: '', nickname: '', avatar: '', xp: 0, visible: false, showRank: true } }
+    }
+    const val = (m) => (view === 'focus' ? { xp: (last ? m.lastFx : m.fx) ?? 0, days: 0 } : { xp: last ? m.lastXp : m.xp, days: last ? m.lastDays : m.days })
     const entries = g.members.filter((m) => !m.hidden).map((m) => ({ key: m.key, nickname: m.nick, avatar: m.avatar, ...val(m), isMe: false }))
-    const mine = { key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, xp: last ? s.me.lastXp : s.me.xp, days: last ? s.me.lastDays : s.me.days, isMe: true }
+    const mine = { key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, ...(view === 'focus' ? { xp: last ? s.me.lastFx : s.me.fx, days: 0 } : { xp: last ? s.me.lastXp : s.me.xp, days: last ? s.me.lastDays : s.me.days }), isMe: true }
     if (s.profile.visible) entries.push(mine)
-    const cmp = (a, b) => (view === 'steady' ? b.days - a.days || b.xp - a.xp : b.xp - a.xp || b.days - a.days)
+    const cmp = (a, b) => (view === 'steady' ? b.days - a.days || b.xp - a.xp : view === 'focus' ? b.xp - a.xp : b.xp - a.xp || b.days - a.days)
     entries.sort((a, b) => cmp(a, b) || (a.key < b.key ? -1 : 1))
     entries.forEach((e, i) => { e.rank = i > 0 && cmp(entries[i - 1], e) === 0 ? entries[i - 1].rank : i + 1 })
-    const out = (e, withRank) => ({ ...(withRank ? { rank: e.rank } : {}), key: e.key, nickname: e.nickname, avatar: e.avatar, xp: e.xp, activeDays: e.days, isMe: e.isMe })
+    const out = (e, withRank) => ({ ...(withRank ? { rank: e.rank } : {}), key: e.key, nickname: e.nickname, avatar: e.avatar, xp: e.xp, ...(view === 'focus' ? {} : { activeDays: e.days }), isMe: e.isMe })
     let rows
     if (!s.profile.showRank) rows = s.profile.visible ? [out(mine, false)] : []
     else {
@@ -75,8 +94,8 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
     }
     const meE = entries.find((e) => e.isMe)
     return {
-      group: { id: g.id, name: g.name, memberCount: g.members.length + 1 }, week, view, generatedAt: Date.now(), rows,
-      me: { key: mine.key, nickname: mine.nickname, avatar: mine.avatar, xp: mine.xp, activeDays: mine.days, visible: s.profile.visible, showRank: s.profile.showRank, ...(s.profile.showRank && s.profile.visible ? { rank: meE.rank } : {}) },
+      group: { id: g.id, name: g.name, memberCount: g.members.length + 1 }, week, view, generatedAt: Date.now(), ...(view === 'focus' ? { focus: memberFocus(g) } : {}), rows,
+      me: { key: mine.key, nickname: mine.nickname, avatar: mine.avatar, xp: mine.xp, ...(view === 'focus' ? {} : { activeDays: mine.days }), visible: s.profile.visible, showRank: s.profile.showRank, ...(s.profile.showRank && s.profile.visible ? { rank: meE.rank } : {}) },
     }
   }
 
@@ -151,6 +170,20 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
       if (!s.groups.includes(g)) s.groups.push(g)
       return reply(req, 200, { group: groupJson(g) })
     }
+    const foc = /^\/api\/board\/groups\/([^/]+)\/focus$/.exec(p)
+    if (foc) {
+      const g = s.groups.find((x) => x.id === foc[1])
+      if (!g) return reply(req, 403, { error: 'forbidden' })
+      if (m === 'GET') return reply(req, 200, focusBody(g))
+      if (m === 'PUT') {
+        if (!canManage(g)) return reply(req, 403, { error: 'forbidden', message: 'Only group admins can manage this group' })
+        const lessons = [...new Set(Array.isArray(body.lessons) ? body.lessons : [])].filter((x) => LESSON_ID.test(x))
+        if (typeof body.enabled !== 'boolean' || (body.enabled && (lessons.length < 1 || lessons.length > MAX_FOCUS)) || (body.from !== 'now' && body.from !== 'next')) return reply(req, 400, { error: 'bad_request' })
+        const next = { enabled: body.enabled, lessons }
+        if (body.from === 'now') { g.focus = next; g.upcoming = undefined } else g.upcoming = { ...next, from: addDays(mondayOf(Date.now()), 7) }
+        return reply(req, 200, focusBody(g))
+      }
+    }
     const act = /^\/api\/board\/groups\/([^/]+)\/(leave|rotate-code|report|members)$/.exec(p)
     if (act) {
       const g = s.groups.find((x) => x.id === act[1])
@@ -179,7 +212,8 @@ function installFake(page, { leaderboard = true, signedIn = true, customNames = 
       const g = s.groups.find((x) => x.id === url.searchParams.get('group'))
       if (!g) return reply(req, 404, { error: 'not_found' })
       const week = url.searchParams.get('week') ?? mondayOf(Date.now())
-      return reply(req, 200, board(g, week, url.searchParams.get('view') === 'steady' ? 'steady' : 'xp'))
+      const v = url.searchParams.get('view')
+      return reply(req, 200, board(g, week, v === 'steady' ? 'steady' : v === 'focus' ? 'focus' : 'xp'))
     }
     return reply(req, 404, { error: 'not_found' })
   })
@@ -621,6 +655,247 @@ export async function board() {
   for (let i = errors.length - 1; i >= errors0; i--) {
     if (errors[i].startsWith(TAG) && /Failed to load resource: (the server responded with a status of 4(00|01|03|04|29)|net::ERR_INTERNET_DISCONNECTED)/.test(errors[i])) errors.splice(i, 1)
     else if (errors[i].startsWith(TAG) && /requestfailed: .*\/api\/.*(INTERNET_DISCONNECTED|internetdisconnected)/i.test(errors[i])) errors.splice(i, 1)
+  }
+  await ctx.close()
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Weekly focus: the learner's card and Focus ranking, the admin's tool, a disabled group, a plain user, layout.
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Signs the fake learner in, joins the class by code and waits for the board. */
+async function joinClass(p) {
+  await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+  await tab(p, 'Friends')
+  await p.waitForSelector('section.lb #lb-step-h')
+  await click(p, 'Turn on and join a group')
+  await waitText(p, /Find your group/)
+  await p.type('.lb-code', 'abcd2345')
+  await click(p, 'Join group')
+  await p.waitForSelector('table.lb-table', { timeout: 6000 })
+}
+const segLabels = (p) => p.$$eval('.lb-controls .lb-seg button', (bs) => bs.map((b) => b.textContent))
+const focusRows = (p) => p.$$eval('table.lb-table tbody tr', (rs) => rs.filter((r) => r.querySelector('th[scope=row]')).map((r) => ({ rank: r.querySelector('td.lb-rank')?.textContent ?? null, name: r.querySelector('th[scope=row]').textContent, xp: r.querySelector('td.lb-main')?.textContent ?? null, cells: r.cells.length })))
+const clickLesson = (p, n) => p.evaluate((n) => {
+  const l = [...document.querySelectorAll('.lb-pick label')].find((e) => new RegExp(`^Lesson ${n}\\b`).test(e.textContent.trim()))
+  if (!l) return false
+  l.scrollIntoView({ block: 'center' }); l.querySelector('input').click(); return true
+}, n)
+const chipsText = (p) => p.$$eval('.lb-chips li > span', (s) => s.map((e) => e.textContent))
+
+export async function boardFocus() {
+  console.log('\n== Friends: weekly focus (learner card + ranking, admin tool, disabled group, layout) ==')
+  const ctx = await env.browser.createBrowserContext()
+  const errors0 = errors.length
+  const FOCUS = ['2-3', '2-4']
+  const LOSS = /overtaken|demot|relegat|lost|losing|hurry|ends in|countdown|left to|streak|behind|falling|miss/i
+
+  // ---- a group with no focus: nothing about focus anywhere ----------------------------------------------------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'user' })
+    await joinClass(p)
+    const t = (await lbText(p)) ?? ''
+    check('no focus set: no card, no Focus button, no mention of focus', !(await p.$('.lb-focus')) && JSON.stringify(await segLabels(p)) === '["Weekly XP","Steady learners"]' && !/focus/i.test(t), t)
+    check('no focus set: the page never asks for the focus board', !f.calls.some((c) => c.path === '/api/board' && c.query.view === 'focus'))
+    await p.close()
+  }
+
+  // ---- the learner: card, practise button, Focus ranking ------------------------------------------------------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'user', focus: FOCUS })
+    await joinClass(p)
+    await waitText(p, /The Braised Fish Is Very Delicious/) // the chapter titles come from the lessons index
+    const card = (await p.$eval('.lb-focus', (e) => e.innerText.replace(/\s+/g, ' ')))
+    check("focus card: \"This week's focus\" with both chapters as Book · Lesson", /This week's focus/.test(card) && /Book 2 · Lesson 3/.test(card) && /Book 2 · Lesson 4/.test(card), card)
+    check('focus card: says what counts, in plain words, and nothing pressuring', /Focus ranks the XP you earn this week in the focus chapters only/.test(card) && !LOSS.test(card), card)
+    const practise = await p.$$eval('.lb-practise', (bs) => bs.map((b) => ({ t: b.textContent, h: b.getBoundingClientRect().height, label: b.getAttribute('aria-label') })))
+    check('one "Practise this chapter" button per chapter, 44px tall, each named for its chapter', practise.length === 2 && practise.every((b) => b.t === 'Practise this chapter' && b.h >= 43.5) && /Book 2 lesson 3/.test(practise[0].label) && /Book 2 lesson 4/.test(practise[1].label), JSON.stringify(practise))
+    check('the ranking control now has a third segment, Focus', JSON.stringify(await segLabels(p)) === '["Weekly XP","Steady learners","Focus"]', JSON.stringify(await segLabels(p)))
+    check('no edit controls for a plain user (no Weekly focus tool on the board)', !(await p.$('.lb-focus-admin')) && !f.calls.some((c) => /\/focus$/.test(c.path)))
+    await snap(p, 'focus-card-light-390')
+
+    await click(p, 'Focus', '.lb-seg button')
+    await waitFor(p, () => document.querySelector('.lb-table caption')?.textContent.startsWith('Focus XP'))
+    const req = f.calls.filter((c) => c.path === '/api/board' && c.query.view === 'focus')
+    check('Focus requests view=focus for the group (no week for "this week")', req.length >= 1 && req[0].query.group === 'grp-class3b-001' && req[0].query.week === undefined, JSON.stringify(req[0]?.query))
+    const heads = await p.$$eval('table.lb-table thead th', (hs) => hs.map((h) => h.textContent))
+    check('focus table: Rank, Learner and XP only (no Days column)', !heads.includes('Days') && heads.includes('XP') && heads.includes('Learner'), JSON.stringify(heads))
+    const rows = await focusRows(p)
+    check('focus ranking: ties share a rank (1, 1, 3, 4, 4, ...), and You are at 7 with 25 XP', JSON.stringify(rows.map((r) => r.rank)) === '["1","1","3","4","4","6","7","8","9","9"]' && /\(You\)/.test(rows[6].name) && rows[6].xp === '25', JSON.stringify(rows.map((r) => [r.rank, r.name, r.xp])))
+    check('focus ranking: rows show focus XP (90, 90, 60 ...), not the weekly XP', rows[0].xp === '90' && rows[2].xp === '60' && rows.every((r) => r.cells === 4), JSON.stringify(rows.slice(0, 3)))
+    const t = (await lbText(p)) ?? ''
+    check('focus view: "This week you have earned 25 XP in the focus chapters." and your position', /This week you have earned 25 XP in the focus chapters\./.test(t) && /You are number 7 of 15 in the group\./.test(t), t)
+    check('focus view: no loss, streak or pressure wording anywhere on the screen', !LOSS.test(t), t)
+    check('focus view: the Focus segment is the pressed one', await p.$eval('.lb-seg button[aria-pressed=true]', (b) => b.textContent === 'Focus'))
+    await snap(p, 'focus-board-light-390')
+
+    await p.select('.lb-controls select', await p.$eval('.lb-controls select option:nth-child(2)', (o) => o.value))
+    await waitText(p, /Last week you earned 10 XP in the focus chapters\./)
+    const lw = f.calls.filter((c) => c.path === '/api/board' && c.query.view === 'focus' && c.query.week).pop()
+    check('last week + Focus: asks for the previous Monday with view=focus', /^\d{4}-\d\d-\d\d$/.test(lw?.query.week ?? ''), JSON.stringify(lw?.query))
+    await p.select('.lb-controls select', '')
+    await waitText(p, /This week you have earned 25 XP in the focus chapters\./)
+
+    // Hide my rank: only my own row on the focus board, no rank column
+    await click(p, 'Settings')
+    await waitText(p, /Friends settings/)
+    check('a plain user has no Weekly focus tool in settings', !(await p.$('.lb-focus-admin')) && !/Weekly focus/.test((await lbText(p)) ?? ''))
+    await p.evaluate(() => [...document.querySelectorAll('.lb-check')].find((l) => /Hide my rank/.test(l.textContent)).querySelector('input').click())
+    await waitText(p, /Your rank is hidden/)
+    await click(p, 'Back to board')
+    await waitFor(p, () => document.querySelectorAll('table.lb-table tbody tr th[scope=row]').length === 1)
+    check('focus view with a hidden rank: only my own row, no rank column, nobody to compare with', !(await p.$('td.lb-rank')) && /\(You\)/.test(await p.$eval('table.lb-table tbody th[scope=row]', (e) => e.textContent)) && (await p.$eval('.lb-seg button[aria-pressed=true]', (b) => b.textContent)) === 'Focus')
+    await click(p, 'Settings')
+    await waitText(p, /Friends settings/)
+    await p.evaluate(() => [...document.querySelectorAll('.lb-check')].find((l) => /Hide my rank/.test(l.textContent)).querySelector('input').click())
+    await waitText(p, /Your rank is shown/)
+    await click(p, 'Back to board')
+    await waitFor(p, () => document.querySelector('td.lb-rank'))
+
+    // the admin switches the focus off: the card and the segment go quietly and the learner is back on Weekly XP
+    f.groups[0].focus = { enabled: false, lessons: [] }
+    await p.evaluate(() => { const o = Date.now; Date.now = () => o() + 61_000 })
+    await click(p, 'Refresh')
+    await waitFor(p, () => !document.querySelector('.lb-focus') && document.querySelectorAll('.lb-controls .lb-seg button').length === 2)
+    await waitFor(p, () => document.querySelector('.lb-seg button[aria-pressed=true]')?.textContent === 'Weekly XP')
+    const after = (await lbText(p)) ?? ''
+    check('focus switched off: card and Focus button disappear, the board returns to Weekly XP, no error', !/Practise this chapter/.test(after) && !(await p.$('.lb [role=alert]')), after)
+    f.groups[0].focus = { enabled: true, lessons: FOCUS }
+
+    // practise a chapter: the same guided-lesson launcher as the Study tab
+    await p.evaluate(() => { const o = Date.now; Date.now = () => o() + 61_000 })
+    await click(p, 'Refresh')
+    await waitFor(p, () => document.querySelector('.lb-practise'))
+    await click(p, 'Practise this chapter: Book 2 lesson 3')
+    await p.waitForSelector('.guided-app', { timeout: 10000 })
+    check('"Practise this chapter" opens that guided lesson', await p.evaluate(() => !!document.querySelector('.guided-app')))
+    await p.close()
+  }
+
+  // ---- the admin's tool ----------------------------------------------------------------------------------------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'admin', ownClass: true })
+    await joinClass(p)
+    check('admin, no focus yet: the board shows no card and no Focus button', !(await p.$('.lb-focus')) && JSON.stringify(await segLabels(p)) === '["Weekly XP","Steady learners"]')
+    await click(p, 'Settings')
+    await waitText(p, /Admin tools/)
+    await p.waitForSelector('.lb-focus-admin .lb-check')
+    check('admin tools: a "Weekly focus" section that starts switched off, Save disabled', /Weekly focus/.test(await p.$eval('.lb-focus-admin', (e) => e.innerText)) && !(await p.$eval('.lb-focus-admin .lb-check input', (i) => i.checked)) && (await p.$eval('.lb-focus-admin .buttons .primary', (b) => b.disabled)))
+    check('admin tools: nothing is sent until Save (only a GET of the current setting)', f.calls.filter((c) => /\/focus$/.test(c.path)).every((c) => c.m === 'GET'))
+    await p.evaluate(() => document.querySelector('.lb-focus-admin > .lb-check input').click())
+    await p.waitForSelector('.lb-pick')
+    check('switching on asks for at least one chapter and keeps Save disabled', /Pick at least one chapter/.test(await p.$eval('.lb-focus-admin', (e) => e.innerText)) && (await p.$eval('.lb-focus-admin .buttons .primary', (b) => b.disabled)))
+    await p.select('.lb-focus-admin .lb-select select', '2')
+    check('book picker lists the lessons of the book with their titles', (await p.$$eval('.lb-pick li', (l) => l.length)) === 10 && /Braised Fish/.test(await p.$eval('.lb-pick', (e) => e.innerText)))
+    check('a clickable lesson row is at least 44px tall', await p.$$eval('.lb-pick .lb-check', (ls) => ls.every((l) => l.getBoundingClientRect().height >= 43.5)))
+    await clickLesson(p, 3); await clickLesson(p, 4)
+    check('chosen chapters show as chips: Book 2 · Lesson 3 and Lesson 4', JSON.stringify(await chipsText(p)) === JSON.stringify(['Book 2 · Lesson 3', 'Book 2 · Lesson 4']), JSON.stringify(await chipsText(p)))
+    check('chip remove buttons are 44px and named', await p.$$eval('.lb-chip-x', (bs) => bs.length === 2 && bs.every((b) => { const r = b.getBoundingClientRect(); return r.width >= 43.5 && r.height >= 43.5 && /^Remove Book 2 lesson [34]$/.test(b.getAttribute('aria-label')) })))
+    await snap(p, 'focus-admin-light-390')
+    await click(p, 'Save focus')
+    await waitText(p, /Focus saved\. Class 3B will see these 2 chapters this week\./)
+    const put = f.calls.find((c) => /\/focus$/.test(c.path) && c.m === 'PUT')
+    check('Save sends PUT {enabled, lessons, from:"now"} with X-TCT', put?.tct === '1' && put.body.enabled === true && JSON.stringify(put.body.lessons) === JSON.stringify(FOCUS) && put.body.from === 'now', JSON.stringify(put))
+    check('the confirmation is calm and the live region carries it', /Focus saved/.test(await p.$eval('.lb-notice[role=status]', (e) => e.textContent)) && !LOSS.test(await p.$eval('.lb-notice', (e) => e.textContent)))
+    check('Save is disabled again once nothing differs from what is saved', await p.$eval('.lb-focus-admin .buttons .primary', (b) => b.disabled))
+
+    // the limit: at most five chapters
+    await p.select('.lb-focus-admin .lb-select select', '1')
+    await clickLesson(p, 1); await clickLesson(p, 2); await clickLesson(p, 3)
+    check('five chapters chosen', (await chipsText(p)).length === 5, JSON.stringify(await chipsText(p)))
+    await clickLesson(p, 4)
+    await waitText(p, /That is the most you can pick \(5\)/)
+    check('a sixth chapter is refused with a calm message and nothing changes', (await chipsText(p)).length === 5 && !(await p.$eval('.lb-pick li:nth-child(4) input', (i) => i.checked)))
+    await snap(p, 'focus-admin-limit-light-390')
+    // go back to the saved two
+    for (const n of [1, 2, 3]) await clickLesson(p, n)
+    check('removing chapters frees places again', JSON.stringify(await chipsText(p)) === JSON.stringify(['Book 2 · Lesson 3', 'Book 2 · Lesson 4']))
+
+    // the board now shows the card and the Focus segment
+    await click(p, 'Back to board')
+    await waitFor(p, () => document.querySelector('.lb-focus'))
+    check('after saving, the group sees the card and the Focus segment', JSON.stringify(await segLabels(p)) === '["Weekly XP","Steady learners","Focus"]' && /Book 2 · Lesson 3/.test(await p.$eval('.lb-focus', (e) => e.innerText)))
+
+    // from next week, switched off: this week stays as it is
+    await click(p, 'Settings')
+    await waitText(p, /Admin tools/)
+    await p.waitForSelector('.lb-focus-admin .lb-check')
+    await p.evaluate(() => document.querySelector('.lb-focus-admin > .lb-check input').click())
+    await p.evaluate(() => [...document.querySelectorAll('.lb-seg-opt')].find((l) => /Next week/.test(l.textContent)).querySelector('input').click())
+    await click(p, 'Save focus')
+    await waitText(p, /Weekly focus is off for Class 3B/)
+    const put2 = f.calls.filter((c) => /\/focus$/.test(c.path) && c.m === 'PUT').pop()
+    check('"Next week" + off sends from:"next" and enabled:false (the list is kept)', put2.body.from === 'next' && put2.body.enabled === false && JSON.stringify(put2.body.lessons) === JSON.stringify(FOCUS), JSON.stringify(put2.body))
+    await waitText(p, /Saved: the focus switches off on \d+ \w+\./)
+    await click(p, 'Back to board')
+    await waitFor(p, () => document.querySelector('.lb-focus'))
+    check('a change saved for next week leaves this week\'s card in place', !!(await p.$('.lb-focus')))
+
+    await p.close()
+  }
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'admin', ownClass: true, focus: FOCUS })
+    await joinClass(p)
+    await click(p, 'Settings')
+    await waitText(p, /Admin tools/)
+    await p.waitForSelector('.lb-focus-admin .lb-pick')
+    check('an existing focus is loaded into the tool: switched on with its chapters', (await chipsText(p)).length === 2)
+    f.role = 'user' // demoted behind the client's back
+    await p.evaluate(() => [...document.querySelectorAll('.lb-chip-x')][1].click())
+    await click(p, 'Save focus')
+    await waitText(p, /You can't change the focus of this group\./)
+    check('403 on Save: one calm sentence, nothing saved', (await p.$('.lb-focus-admin [role=alert]')) !== null && JSON.stringify(f.groups[0].focus.lessons) === JSON.stringify(FOCUS))
+    // and the raw endpoint answers a plain user with 403
+    const status = await p.evaluate(async () => (await fetch('/api/board/groups/grp-class3b-001/focus', { method: 'PUT', headers: { 'X-TCT': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: true, lessons: ['1-1'], from: 'now' }) })).status)
+    check('a plain user PUT to /focus is refused with 403', status === 403, String(status))
+    await p.close()
+  }
+
+  // ---- layout: 390 and 320, light and dark ----------------------------------------------------------------------
+  for (const w of [390, 320]) {
+    for (const scheme of ['light', 'dark']) {
+      const lctx = await env.browser.createBrowserContext()
+      const p = await newPage(lctx, { tag: TAG, width: w, scheme })
+      await open(p, { role: 'user', focus: ['1-1', '1-2', '2-3', '2-4', '5-10'] })
+      await joinClass(p)
+      await waitText(p, /Book 5 · Lesson 10/)
+      check(`focus card: no horizontal overflow, five chapters (${w}px, ${scheme})`, await noOverflow(p))
+      check(`focus card: every button and select is at least 44px (${w}px, ${scheme})`, await p.$$eval('.lb button, .lb select', (els) => els.filter((e) => e.offsetParent).every((e) => e.getBoundingClientRect().height >= 43.5)))
+      check(`focus card fits inside the page width (${w}px, ${scheme})`, await p.$eval('.lb-focus', (e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 0.5 && e.scrollWidth <= e.clientWidth + 1 }))
+      check(`ranking segments fit on one row without clipping (${w}px, ${scheme})`, await p.$$eval('.lb-controls .lb-seg button', (bs) => bs.length === 3 && bs.every((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().right <= window.innerWidth)))
+      await snap(p, `focus-card-${scheme}-${w}`)
+      await click(p, 'Focus', '.lb-seg button')
+      await waitFor(p, () => document.querySelector('.lb-table caption')?.textContent.startsWith('Focus XP'))
+      check(`focus board: no horizontal overflow and the table fits its box (${w}px, ${scheme})`, (await noOverflow(p)) && (await p.evaluate(() => { const e = document.querySelector('.lb-table-wrap'); return e.scrollWidth <= e.clientWidth + 1 })))
+      await snap(p, `focus-board-${scheme}-${w}`)
+      await p.close(); await lctx.close()
+
+      const actx = await env.browser.createBrowserContext()
+      const a = await newPage(actx, { tag: TAG, width: w, scheme })
+      await open(a, { role: 'admin', ownClass: true })
+      await joinClass(a)
+      await click(a, 'Settings')
+      await waitText(a, /Admin tools/)
+      await a.waitForSelector('.lb-focus-admin .lb-check')
+      await a.evaluate(() => document.querySelector('.lb-focus-admin > .lb-check input').click())
+      await a.waitForSelector('.lb-pick')
+      await a.select('.lb-focus-admin .lb-select select', '2')
+      for (const n of [1, 2, 3, 4, 5]) await clickLesson(a, n)
+      check(`admin tool: no horizontal overflow with five chips (${w}px, ${scheme})`, await noOverflow(a))
+      check(`admin tool: every control is at least 44px (${w}px, ${scheme})`, await a.$$eval('.lb-focus-admin button, .lb-focus-admin select, .lb-focus-admin .lb-check, .lb-focus-admin .lb-seg-opt', (els) => els.filter((e) => e.offsetParent).every((e) => { const r = e.getBoundingClientRect(); return r.height >= 43.5 && (!e.matches('.lb-chip-x') || r.width >= 43.5) })))
+      check(`admin tool: chips wrap inside the card (${w}px, ${scheme})`, await a.$eval('.lb-chips', (e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= window.innerWidth))
+      await snap(a, `focus-admin-${scheme}-${w}`)
+      await a.close(); await actx.close()
+    }
+  }
+
+  // Chrome logs every 4xx response as a console error; the expected 400/403 answers of the fake are not app errors.
+  for (let i = errors.length - 1; i >= errors0; i--) {
+    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 4(00|01|03|04|29)/.test(errors[i])) errors.splice(i, 1)
   }
   await ctx.close()
 }
