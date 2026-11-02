@@ -53,6 +53,14 @@ export function withPendingCookie(request: Request, res: Response): Response {
   return out
 }
 
+/**
+ * Retention clock: records activity on the account (at most once a day, since callers only reach this when the
+ * session's last_used is a day old or it is a new sign-in) and clears any "account will be deleted" warning.
+ */
+function markActive(db: Db, userId: string, now: number) {
+  return db.prepare('UPDATE users SET last_active = ?, warned_at = NULL WHERE id = ?').bind(now, userId)
+}
+
 /** Creates a session for the device (replacing that device's old one) and returns its token and Set-Cookie value. */
 export async function createSession(
   db: Db,
@@ -69,6 +77,7 @@ export async function createSession(
     db
       .prepare('INSERT INTO sessions (token_hash, user_id, device, label, created, last_used, expires) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .bind(hash, userId, deviceId, label, now, now, now + SESSION_TTL_MS),
+    markActive(db, userId, now),
   ])
   return { token, cookie: sessionCookie(env, token) }
 }
@@ -95,10 +104,13 @@ export async function requireSession(request: Request, env: Env, db: Db, now: nu
   }
   const lastRenewed = row.expires - SESSION_TTL_MS
   if (now - lastRenewed >= REFRESH_AFTER_MS) {
-    await db.prepare('UPDATE sessions SET expires = ?, last_used = ? WHERE token_hash = ?').bind(now + SESSION_TTL_MS, now, hash).run()
+    await db.batch([
+      db.prepare('UPDATE sessions SET expires = ?, last_used = ? WHERE token_hash = ?').bind(now + SESSION_TTL_MS, now, hash),
+      markActive(db, row.user_id, now),
+    ])
     pendingCookies.set(request, sessionCookie(env, token))
   } else if (now - row.last_used >= TOUCH_AFTER_MS) {
-    await db.prepare('UPDATE sessions SET last_used = ? WHERE token_hash = ?').bind(now, hash).run()
+    await db.batch([db.prepare('UPDATE sessions SET last_used = ? WHERE token_hash = ?').bind(now, hash), markActive(db, row.user_id, now)])
   }
   return { userId: row.user_id, sessionId: hash, deviceId: row.device }
 }

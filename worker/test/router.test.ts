@@ -8,6 +8,9 @@ const { default: worker, PushStore, accountsEnabled, leaderboardEnabled } = awai
 const { csrfCheck } = await import('../http')
 const { applyMigrations, sqliteDb } = await import('./sqliteDb')
 const { DatabaseSync } = await import('node:sqlite')
+const { readdirSync } = await import('node:fs')
+const { dirname, join } = await import('node:path')
+const { fileURLToPath } = await import('node:url')
 
 import type { Env } from '../env'
 
@@ -124,7 +127,8 @@ describe('migrations', () => {
 
   it('can be run twice safely', () => {
     const sqlite = new DatabaseSync(':memory:')
-    expect(applyMigrations(sqlite)).toEqual(['0001_accounts.sql', '0002_auth.sql', '0003_board.sql'])
+    const files = readdirSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations')).filter((f) => f.endsWith('.sql')).sort()
+    expect(applyMigrations(sqlite)).toEqual(files)
     expect(applyMigrations(sqlite)).toEqual([])
     expect(tables(sqlite)).toHaveLength(10)
   })

@@ -18,8 +18,9 @@
     "bindings": [{ "name": "PUSH", "class_name": "PushStore" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PushStore"] }],
-  // Every 5 minutes: send reminders whose time has come.
-  "triggers": { "crons": ["*/5 * * * *"] },
+  // Every 5 minutes: send reminders whose time has come. Daily 03:17 UTC: account retention job
+  // (worker/retentionJob.ts; does nothing unless accounts are on). Keep in sync with RETENTION_CRON.
+  "triggers": { "crons": ["*/5 * * * *", "17 3 * * *"] },
   // Accounts and the leaderboard are off until go-live: see "Accounts go-live checklist" in
   // app/README.md and wrangler.accounts.example.jsonc (the D1 binding is added only after the
   // database exists, so it is deliberately not here).

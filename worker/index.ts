@@ -12,6 +12,7 @@ import { csrfCheck, errorResponse, json } from './http'
 import { handlePush, runScheduled } from './push'
 import { accountRoutes } from './routes/account'
 import { authRoutes } from './routes/auth'
+import { runRetention, RETENTION_CRON } from './retentionJob'
 import './board/register'
 import { boardRoutes } from './routes/board'
 import { syncRoutes } from './routes/sync'
@@ -59,7 +60,12 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
 
 export default {
   fetch: handleRequest,
-  async scheduled(_controller, env, ctx) {
+  async scheduled(controller, env, ctx) {
+    if (controller.cron === RETENTION_CRON) {
+      // Daily retention job: its own cron, so it never slows the 5-minute push tick.
+      ctx.waitUntil(runRetention(env).then(() => undefined, (e) => console.log('retention: failed', e instanceof Error ? e.name : 'error')))
+      return
+    }
     runScheduled(env, ctx)
   },
 } satisfies ExportedHandler<Env>
