@@ -12,6 +12,7 @@ const KNOWN = 'known@example.com' // already has an account; every other address
 function installFake(page, { accounts = true } = {}) {
   const s = {
     accounts, signedIn: false, meStatus: 200, ageOk: new Set(), calls: [], email: '', deleted: false,
+    userId: 'u1', syncStatus: 200, pushes: [],
     devices: [
       { id: 'thisdevice1', label: 'Windows, Chrome', lastUsed: Date.now(), current: true },
       { id: 'otherdevice2', label: 'iPhone, Safari', lastUsed: Date.now() - 3 * 86_400_000, current: false },
@@ -37,12 +38,22 @@ function installFake(page, { accounts = true } = {}) {
       if (body.code !== GOOD) return reply(req, 400, { error: 'bad_code', message: "That code didn't work or has expired." })
       if (body.email !== KNOWN && !s.ageOk.has(body.email)) return reply(req, 400, { error: 'age_required' })
       s.signedIn = true; s.email = body.email; s.meStatus = 200
-      return reply(req, 200, { ok: true, user: { id: 'u1', email: body.email }, isNew: body.email !== KNOWN })
+      return reply(req, 200, { ok: true, user: { id: s.userId, email: body.email }, isNew: body.email !== KNOWN })
     }
     if (p === '/api/auth/logout' || p === '/api/auth/logout-all') { s.signedIn = false; return reply(req, 200, { ok: true }) }
     if (p === '/api/account/me') {
       if (!s.signedIn || s.meStatus === 401) return reply(req, 401, { error: 'unauthorized' })
-      return reply(req, 200, { email: s.email[0] + '***@' + s.email.split('@')[1], createdAt: Date.now(), devices: s.devices })
+      return reply(req, 200, { id: s.userId, email: s.email[0] + '***@' + s.email.split('@')[1], createdAt: Date.now(), devices: s.devices })
+    }
+    // Minimal sync server: an empty account that accepts every push as-is (no merge data echoed back).
+    if (p === '/api/sync/pull') {
+      if (!s.signedIn || s.syncStatus === 401) return reply(req, 401, { error: 'unauthorized' })
+      return reply(req, 200, { pages: [], seq: 0, more: false, epoch: 1 })
+    }
+    if (p === '/api/sync/push') {
+      if (!s.signedIn || s.syncStatus === 401) return reply(req, 401, { error: 'unauthorized' })
+      s.pushes.push(body)
+      return reply(req, 200, { pages: (body.pages ?? []).map((x) => ({ kind: x.kind, page: x.page, status: 'ok', rev: 1 })), seq: s.pushes.length, epoch: 1 })
     }
     const rev = /^\/api\/account\/devices\/([^/]+)\/revoke$/.exec(p)
     if (rev) { s.devices = s.devices.filter((d) => d.id !== rev[1]); return reply(req, 200, { ok: true }) }
@@ -188,9 +199,12 @@ export async function account() {
   t = await accountText(page)
   check('signed in: masked email shown, never the full address', /Signed in as n\*\*\*@example\.com/.test(t ?? '') && !/newbie/.test(t ?? ''), t ?? '')
   check('focus moves to the Account heading after sign-in', await page.evaluate(() => document.activeElement?.id === 'account-h'))
-  check('sync status chip (stub says it is not on yet)', /Sync is not turned on yet/.test(t ?? ''), t ?? '')
+  await waitFor(page, () => /Synced/.test(document.querySelector('.acct-chip')?.innerText ?? ''))
+  t = await accountText(page)
+  check('sync status chip says Synced after sign-in, with a Sync now button', /Synced/.test(t ?? '') && /Sync now/.test(t ?? ''), t ?? '')
   check('device list: labels, "This device", last used, "Remove" for others', /Windows, Chrome This device/.test(t ?? '') && /iPhone, Safari/.test(t ?? '') && /3 days ago/.test(t ?? '') && /Sign out this device/.test(t ?? '') && /Remove/.test(t ?? ''), t ?? '')
-  check('Sign out, Sign out of all devices, Export (disabled, coming soon), Delete my account', /Sign out of all devices/.test(t ?? '') && /coming soon/i.test(t ?? '') && /Delete my account/.test(t ?? '') && await page.evaluate(() => [...document.querySelectorAll('.account button')].find((b) => /Export my data/.test(b.textContent))?.disabled === true))
+  check('Sign out, Sign out of all devices, Export my data (a real download link), Delete my account', /Sign out of all devices/.test(t ?? '') && /Restoring a file later adds it to your account/.test(t ?? '') && /Delete my account/.test(t ?? '')
+    && await page.$eval('.account a.acct-export', (a) => a.getAttribute('href') === '/api/account/export' && a.hasAttribute('download') && a.getBoundingClientRect().height >= 43.5))
   const marker = await page.evaluate(() => localStorage.getItem('tctrainer.auth'))
   check('only a minimal marker is stored (no token, no full email)', !!marker && JSON.parse(marker).signedIn === true && !/newbie/.test(marker) && !/token/i.test(marker), marker ?? '')
   check('all account buttons are at least 44px tall', await page.$$eval('.account button', (bs) => bs.filter((b) => b.offsetParent).every((b) => b.getBoundingClientRect().height >= 43.5)))
@@ -287,6 +301,177 @@ export async function account() {
   }
 
   // Chrome logs every 4xx response as a console error; the expected 400/401 answers of the fake server are not app errors.
+  for (let i = errors.length - 1; i >= errors0; i--) {
+    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 40[014]/.test(errors[i])) errors.splice(i, 1)
+  }
+  await ctx.close()
+  await accountSync()
+}
+
+// ---- sync wiring (sign-in starts the engine; conflicts; stop on sign-out; 401) ----------------------------------
+
+const syncCalls = (fake) => fake.calls.filter((c) => c.path.startsWith('/api/sync/'))
+
+/** Writes study rows (and optionally another account's sync bookkeeping) straight into IndexedDB, once the app made the DB. */
+async function seedDevice(page, { otherUser = null } = {}) {
+  await page.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
+  await page.evaluate((otherUser) => new Promise((res, rej) => {
+    const r = indexedDB.open('tctrainer')
+    r.onerror = () => rej(r.error)
+    r.onsuccess = () => {
+      const d = r.result
+      const names = ['cards', 'reviews', 'days', 'syncState'].filter((n) => d.objectStoreNames.contains(n))
+      const tx = d.transaction(names, 'readwrite')
+      const t0 = Date.now()
+      tx.objectStore('cards').put({ id: 'b1-1-1:recall', wordId: 'b1-1-1', skill: 'recall', introduced: '2026-10-01', due: new Date(t0 + 86400000), stability: 3, difficulty: 5, elapsed_days: 0, scheduled_days: 3, learning_steps: 0, reps: 2, lapses: 0, state: 2, last_review: new Date(t0 - 3600000) })
+      tx.objectStore('reviews').add({ cardId: 'b1-1-1:recall', rating: 3, stateBefore: 2, reviewedAt: new Date(t0 - 3600000), durationMs: 1500 })
+      tx.objectStore('days').put({ date: '2026-10-05', answers: { flashcards: 5 }, finished: [] })
+      if (otherUser) tx.objectStore('syncState').put({ key: 'main', userId: otherUser, epoch: 1, cursor: 0, revs: {}, dirty: [], reviewsChunk: { deviceId: 'dev', nextN: 0, lastPushedReviewId: 0 } })
+      tx.oncomplete = () => { d.close(); res() }
+      tx.onerror = () => rej(tx.error)
+    }
+  }), otherUser)
+}
+
+const localCounts = (page) => page.evaluate(() => new Promise((res) => {
+  const r = indexedDB.open('tctrainer')
+  r.onsuccess = () => {
+    const d = r.result
+    const tx = d.transaction(['cards', 'syncState'])
+    const out = {}
+    tx.objectStore('cards').count().onsuccess = (e) => { out.cards = e.target.result }
+    tx.objectStore('syncState').get('main').onsuccess = (e) => { out.userId = e.target.result?.userId }
+    tx.oncomplete = () => { d.close(); res(out) }
+  }
+}))
+
+const signInRaw = async (page, email) => {
+  await typeInto(page, '.account input[type=email]', email)
+  await click(page, 'Send code')
+  await page.waitForSelector('.account input.acct-code', { timeout: 5000 })
+  await page.type('.account input.acct-code', GOOD)
+  await waitFor(page, () => /Signed in as|already has progress/.test(document.querySelector('section.account')?.innerText ?? ''))
+}
+const chipSynced = (page) => waitFor(page, () => /Synced/.test(document.querySelector('.acct-chip')?.innerText ?? ''), undefined, 8000)
+
+async function accountSync() {
+  console.log('\n== Account: sync wiring ==')
+  const ctx = await env.browser.createBrowserContext()
+  const errors0 = errors.length
+
+  // ---- same device, never synced, has progress: first push carries it; sign-out stops everything ----------------
+  {
+    const page = await newPage(await env.browser.createBrowserContext(), { tag: TAG }) // own storage: no marker left by the block before
+    const fake = await open(page)
+    await seedDevice(page)
+    await signInRaw(page, KNOWN)
+    await chipSynced(page)
+    const pull = syncCalls(fake).findIndex((c) => c.path === '/api/sync/pull')
+    const push = syncCalls(fake).findIndex((c) => c.path === '/api/sync/push')
+    check('sign-in starts the engine: a pull, then a push', pull >= 0 && push > pull, JSON.stringify(syncCalls(fake).map((c) => c.path)))
+    const kinds = new Set(fake.pushes.flatMap((x) => x.pages.map((q) => q.kind)))
+    check('the first pushes carry the local cards page and the day page', kinds.has('cards') && kinds.has('days'), JSON.stringify([...kinds]))
+    check('sync requests carry X-TCT on POSTs and the same device id as sign-in', syncCalls(fake).filter((c) => c.m === 'POST').every((c) => c.tct === '1') && fake.pushes[0].deviceId === fake.calls.find((c) => c.path === '/api/auth/verify').body.deviceId)
+    const t = await accountText(page)
+    check('first merge note is shown once and can be dismissed', /reviews from this device/.test(t ?? ''))
+    await click(page, 'Dismiss')
+    await waitFor(page, () => !/reviews from this device/.test(document.querySelector('section.account').innerText))
+    check('Export my data is a plain download link', await page.$eval('a.acct-export', (a) => a.getAttribute('href') === '/api/account/export' && a.hasAttribute('download')))
+    await click(page, 'Sync now')
+    await chipSynced(page)
+    // sign out: no further sync traffic
+    await click(page, 'Sign out')
+    await waitFor(page, () => /Send code/.test(document.querySelector('section.account').innerText))
+    const n = syncCalls(fake).length
+    await wait(2500)
+    check('after sign-out no more /api/sync requests are made', syncCalls(fake).length === n)
+    await page.close()
+  }
+
+  // ---- 401 on sync: the sign-in-again banner ------------------------------------------------------------------
+  {
+    const page = await newPage(await env.browser.createBrowserContext(), { tag: TAG }) // own storage: no marker left by the block before
+    const fake = await open(page)
+    await signInRaw(page, KNOWN)
+    await chipSynced(page)
+    fake.syncStatus = 401
+    await click(page, 'Sync now')
+    await waitFor(page, () => /Sign in again to keep syncing/.test(document.querySelector('section.account')?.innerText ?? ''))
+    check('a 401 from sync shows the "Sign in again" banner', true)
+    const n = syncCalls(fake).length
+    await wait(2000)
+    check('and syncing stops', syncCalls(fake).length === n)
+    fake.syncStatus = 200
+    await click(page, 'Sign in again')
+    await page.waitForSelector('.account input[type=email]')
+    await signInRaw(page, KNOWN)
+    await chipSynced(page)
+    check('signing in again resumes syncing', true)
+    await page.close()
+  }
+
+  // ---- progress from a different account on this device ------------------------------------------------------------
+  {
+    const page = await newPage(await env.browser.createBrowserContext(), { tag: TAG }) // own storage: no marker left by the block before
+    const fake = await open(page)
+    await seedDevice(page, { otherUser: 'someone-else' })
+    await signInRaw(page, KNOWN)
+    const t = await accountText(page)
+    check('other-account conflict: clear explanation and three choices', /This device already has progress from a different account\./.test(t ?? '') && /Combine this device's progress into this account/.test(t ?? '') && /Start fresh on this device/.test(t ?? '') && /Cancel/.test(t ?? ''), t ?? '')
+    check('nothing syncs while the question is open', syncCalls(fake).length === 0)
+    // start fresh needs a second confirmation that names what is erased
+    await click(page, 'Start fresh on this device')
+    const t2 = await accountText(page)
+    check('start fresh: second step says this device\'s progress is erased, settings kept, other cloud untouched', /study progress stored on this device will be erased/.test(t2 ?? '') && /settings are kept/.test(t2 ?? '') && /not touched/.test(t2 ?? ''), t2 ?? '')
+    check('nothing was erased by the first click', (await localCounts(page)).cards > 0)
+    await click(page, 'Go back')
+    await click(page, 'Cancel')
+    await waitFor(page, () => /Send code/.test(document.querySelector('section.account').innerText))
+    check('Cancel signs out, keeps local progress and syncs nothing', syncCalls(fake).length === 0 && (await localCounts(page)).cards > 0 && fake.signedIn === false)
+    await signInRaw(page, KNOWN)
+    await click(page, 'Start fresh on this device')
+    await click(page, 'Erase progress on this device')
+    await chipSynced(page)
+    const c = await localCounts(page)
+    check('start fresh: local study rows erased, account adopted, sync runs', c.cards === 0 && c.userId === 'u1', JSON.stringify(c))
+    await page.close()
+  }
+  {
+    const page = await newPage(await env.browser.createBrowserContext(), { tag: TAG }) // own storage: no marker left by the block before
+    const fake = await open(page)
+    await seedDevice(page, { otherUser: 'someone-else' })
+    await signInRaw(page, KNOWN)
+    await click(page, "Combine this device's progress into this account")
+    await chipSynced(page)
+    const c = await localCounts(page)
+    check('combine: progress kept, account adopted, and uploaded', c.cards > 0 && c.userId === 'u1' && fake.pushes[0]?.pages.some((x) => x.kind === 'cards'), JSON.stringify(c))
+    await page.close()
+  }
+
+  // ---- layout and screenshots of the conflict screen and the chip --------------------------------------------------
+  for (const w of [390, 320]) {
+    for (const scheme of ['light', 'dark']) {
+      const lctx = await env.browser.createBrowserContext()
+      const p = await newPage(lctx, { tag: TAG, width: w, scheme })
+      await open(p)
+      await seedDevice(p, { otherUser: 'someone-else' })
+      await signInRaw(p, KNOWN)
+      check(`no horizontal overflow, conflict screen (${w}px, ${scheme})`, await noOverflow(p))
+      check(`conflict buttons are at least 44px tall (${w}px, ${scheme})`, await p.$$eval('.acct-conflict button', (bs) => bs.every((b) => b.getBoundingClientRect().height >= 43.5)))
+      await snapEl(p, `conflict-${scheme}-${w}`)
+      await click(p, 'Start fresh on this device')
+      check(`no horizontal overflow, confirm-fresh step (${w}px, ${scheme})`, await noOverflow(p))
+      await snapEl(p, `conflict-fresh-${scheme}-${w}`)
+      await click(p, 'Go back')
+      await click(p, "Combine this device's progress into this account")
+      await chipSynced(p)
+      check(`no horizontal overflow, signed in with sync chip and note (${w}px, ${scheme})`, await noOverflow(p))
+      await snapEl(p, `syncchip-${scheme}-${w}`)
+      await p.close()
+      await lctx.close()
+    }
+  }
+
   for (let i = errors.length - 1; i >= errors0; i--) {
     if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 40[014]/.test(errors[i])) errors.splice(i, 1)
   }

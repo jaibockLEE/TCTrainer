@@ -5,6 +5,7 @@ import type { Exercise } from '../lib/exercises'
 import { checkDayComplete, dailyProgress, type Completion, type DailyProgress } from '../lib/goal'
 import { syncNotifications } from '../lib/notifications'
 import { recordFinished, recordLessonAnswer } from '../lib/progress'
+import { notifyActivity } from '../lib/sync'
 import { appSentences } from '../lib/sentenceApp'
 import { recordSentence, XP_SENTENCE, type SentenceItem } from '../lib/sentences'
 import { today } from '../lib/db'
@@ -107,6 +108,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     let canceled = false
     ;(async () => {
       if (exercise) await recordFinished(exercise)
+      notifyActivity() // session finished: sync soon
       await celebrateIfComplete()
       const progress = await dailyProgress()
       if (!canceled) setRecap(progress)

@@ -10,6 +10,7 @@
 //     student produce words too.
 //  3. Answers: at least the student's chosen number of answers today.
 import { State } from 'ts-fsrs'
+import { notifyActivity } from './sync'
 import { db, today, type DayRecord, type Skill } from './db'
 import { EXERCISES, type Exercise } from './exercises'
 import { emptyDay, exerciseProgress } from './progress'
@@ -122,6 +123,7 @@ export async function checkDayComplete(now = new Date()): Promise<Completion | n
   // The cheer is XP only: it is written to the day's xp fields, never to what dayCounts/DAY_RULE read.
   if (!done.xpBy?.goal) { try { goalXp = creditXp(done, 'goal', XP_GOAL) } catch { /* best effort */ } }
   await db.days.put(done)
+  notifyActivity() // goal reached: sync soon
   if (goalXp) notifyXpChanged()
   const streak = await streakNow(now)
   return { stats: await dayStats(now, day.lessonMs ?? 0), streak, earnedFreeze: streak.freezes > before.freezes, goalXp }

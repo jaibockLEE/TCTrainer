@@ -1,21 +1,16 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import {
-  confirmDelete, dismissExpired, requestCode, revokeDevice, signOut, signOutAll, startDelete, useAuth, useSyncStatus, verifyCode,
-  type AuthState, type SyncStatus,
+  confirmDelete, describeStatus, dismissExpired, requestCode, revokeDevice, signOut, signOutAll, startDelete, useAuth, useSyncStatus, verifyCode,
+  type AuthState,
 } from '../lib/auth'
+import { applyUpdate, usePwaStatus } from '../lib/pwa'
+import { acknowledgeSyncNotice, syncNow } from '../lib/sync'
+import { syncBoot, useConflictPhase } from '../lib/syncBoot'
 import {
   CODE_LENGTH, COPY, cleanCode, codeComplete, deleteReducer, errorCopy, flowReducer, initialDelete, initialFlow,
   isEmail, lastUsedText, secondsLeft,
 } from './accountModel'
 import './account.css'
-
-const SYNC_TEXT: Record<SyncStatus['state'], string> = {
-  off: 'Sync is not turned on yet',
-  idle: 'Up to date',
-  syncing: 'Syncing',
-  paused: 'Sync paused. Your progress is safe on this device',
-  error: "Sync isn't working right now. Your progress is safe on this device",
-}
 
 function Problem({ children }: { children: string }) {
   if (!children) return null
@@ -29,6 +24,7 @@ export function AccountPanel() {
   const [wantSignIn, setWantSignIn] = useState(false)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const [signedInTick, setSignedInTick] = useState(0)
+  const phase = useConflictPhase()
 
   // After signing in, the form the learner was in is gone: move focus to the section heading.
   useEffect(() => { if (signedInTick) headingRef.current?.focus() }, [signedInTick])
@@ -54,7 +50,7 @@ export function AccountPanel() {
       {(auth.status === 'signed-out' || (expired && wantSignIn)) && (
         <SignIn onDone={() => { setSignedInTick((n) => n + 1); setWantSignIn(false); setNotice('You are signed in.') }} />
       )}
-      {signedIn && <SignedIn auth={auth} say={setNotice} />}
+      {signedIn && (phase.step === 'idle' ? <SignedIn auth={auth} say={setNotice} /> : <SyncConflict phase={phase} />)}
       <details className="acct-store">
         <summary>What we store</summary>
         <ul>
@@ -199,8 +195,85 @@ function SignIn({ onDone }: { onDone: () => void }) {
   )
 }
 
-function SignedIn({ auth, say }: { auth: AuthState; say: (s: string) => void }) {
+/** This device holds progress from a different account: nothing syncs until the learner chooses. */
+function SyncConflict({ phase }: { phase: { step: 'choose' | 'confirm-fresh' } }) {
+  const [pending, setPending] = useState(false)
+  const headRef = useRef<HTMLParagraphElement>(null)
+  useEffect(() => { headRef.current?.focus() }, [phase.step])
+  const decide = async (d: 'merge-into-this-account' | 'start-fresh-on-this-device') => {
+    setPending(true)
+    await syncBoot.decide(d)
+    setPending(false)
+  }
+  if (phase.step === 'confirm-fresh') {
+    return (
+      <div className="acct-conflict" role="group" aria-label="Start fresh on this device">
+        <p tabIndex={-1} ref={headRef}><strong>Erase the study progress on this device?</strong></p>
+        <p>The study progress stored on <strong>this device</strong> will be erased. Your settings are kept, and the other account's data in the cloud is not touched.</p>
+        <div className="buttons">
+          <button type="button" className="danger" disabled={pending} onClick={() => decide('start-fresh-on-this-device')}>
+            {pending ? 'Working...' : 'Erase progress on this device'}
+          </button>
+          <button type="button" className="secondary" disabled={pending} onClick={() => syncBoot.back()}>Go back</button>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="acct-conflict" role="group" aria-label="Progress from a different account">
+      <p tabIndex={-1} ref={headRef}><strong>This device already has progress from a different account.</strong></p>
+      <p>Choose what happens to it. Nothing is changed until you choose.</p>
+      <div className="buttons">
+        <button type="button" className="primary" disabled={pending} onClick={() => decide('merge-into-this-account')}>
+          {pending ? 'Working...' : "Combine this device's progress into this account"}
+        </button>
+        <button type="button" className="secondary" disabled={pending} onClick={() => syncBoot.askFresh()}>Start fresh on this device</button>
+        <button type="button" className="secondary" disabled={pending} onClick={() => { void syncBoot.cancel() }}>Cancel</button>
+      </div>
+      <p className="note small">Cancel signs you out again. Your progress on this device stays as it is.</p>
+    </div>
+  )
+}
+
+function SyncChip() {
   const sync = useSyncStatus()
+  const pwa = usePwaStatus()
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 30_000)
+    return () => clearInterval(t)
+  }, [])
+  const text = sync.state === 'off' ? 'Starting sync...' : describeStatus(sync, now)
+  return (
+    <>
+      <div className="acct-syncrow">
+        <p className="acct-chip" data-state={sync.state} role="status">
+          <span aria-hidden="true">{sync.state === 'idle' ? '*' : '-'}</span> {text}
+        </p>
+        <button type="button" className="secondary" disabled={sync.state === 'syncing' || sync.state === 'off'} onClick={() => { void syncNow() }}>
+          Sync now
+        </button>
+        {sync.state === 'update-needed' && pwa.kind === 'update-ready' && (
+          <button type="button" className="primary" onClick={applyUpdate}>Update now</button>
+        )}
+      </div>
+      {sync.summary && <SyncNote text={sync.summary} />}
+      {sync.epochChanged && <SyncNote text="Your synced data was reset elsewhere; this device kept its progress and re-uploaded it." />}
+    </>
+  )
+}
+
+/** One-time note from the engine; Dismiss tells the engine to forget it. */
+function SyncNote({ text }: { text: string }) {
+  return (
+    <div className="acct-banner" role="status">
+      <p>{text}</p>
+      <div className="buttons"><button type="button" className="secondary" onClick={acknowledgeSyncNotice}>Dismiss</button></div>
+    </div>
+  )
+}
+
+function SignedIn({ auth, say }: { auth: AuthState; say: (s: string) => void }) {
   const [now] = useState(() => Date.now())
   const out = async (all: boolean) => {
     const res = await (all ? signOutAll() : signOut())
@@ -213,7 +286,7 @@ function SignedIn({ auth, say }: { auth: AuthState; say: (s: string) => void }) 
   return (
     <div className="acct-signed">
       <p>Signed in as <strong>{auth.email}</strong></p>
-      <p className="acct-chip" data-state={sync.state}><span aria-hidden="true">{sync.state === 'off' ? '-' : '*'}</span> {SYNC_TEXT[sync.state]}</p>
+      <SyncChip />
       <Problem>{auth.error ? errorCopy(auth.error) : ''}</Problem>
 
       <h4>Your devices</h4>
@@ -237,9 +310,9 @@ function SignedIn({ auth, say }: { auth: AuthState; say: (s: string) => void }) 
       <div className="buttons">
         <button type="button" className="secondary" disabled={auth.busy} onClick={() => out(false)}>Sign out</button>
         <button type="button" className="secondary" disabled={auth.busy} onClick={() => out(true)}>Sign out of all devices</button>
-        <button type="button" className="secondary" disabled aria-describedby="acct-export-note">Export my data</button>
+        <a className="secondary acct-export" href="/api/account/export" download aria-describedby="acct-export-note">Export my data</a>
       </div>
-      <p id="acct-export-note" className="note small">Export my data: coming soon. For now, "Download a backup" below saves everything on this device.</p>
+      <p id="acct-export-note" className="note small">Export my data saves a backup file of what your account holds. Restoring a file later adds it to your account; nothing is deleted.</p>
 
       <DeleteAccount say={say} />
     </div>

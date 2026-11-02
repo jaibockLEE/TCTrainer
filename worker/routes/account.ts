@@ -25,6 +25,7 @@ async function me({ request, env, db }: RouteContext): Promise<Response> {
     .bind(s.userId)
     .all<{ device: string; label: string | null; last_used: number }>()
   return json({
+    id: s.userId,
     email: maskEmail(user.email),
     createdAt: user.created,
     devices: rows.results.map((r) => ({ id: r.device, label: r.label ?? '', lastUsed: r.last_used, current: r.device === s.deviceId })),
