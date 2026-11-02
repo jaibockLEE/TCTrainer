@@ -1,8 +1,10 @@
 // Weekly scores: recomputed on the server from the user's synced `days` pages (never trusted from the client),
 // clamped and cross-checked with the plausibility rules in shared/plausibility.ts.
 import {
+  clampDayLessonXp,
   clampWeeklyXp,
   dayXpVsReviews,
+  maxPlausibleDayXp,
   pageNumber,
   reviewRatePlausible,
   type DaysPage,
@@ -118,6 +120,32 @@ export function computeWeeklyScores(
   return out
 }
 
+// ---------------------------------------------------------------- per-lesson weeks (Focus leaderboard)
+
+/** lesson id -> XP, for one week. */
+export type LessonWeek = Map<string, number>
+
+/**
+ * XP per lesson for the given Mondays, from the synced days' `xpByLesson`. Each day is cleaned and clamped by
+ * clampDayLessonXp against the day's own (plausibility-clamped) XP, so a week's lesson XP can never exceed the week's
+ * score. Weeks with nothing map to an empty Map.
+ */
+export function computeLessonWeeks(days: Record<string, SyncDay>, weeks: readonly string[]): Map<string, LessonWeek> {
+  const max = maxPlausibleDayXp()
+  const out = new Map<string, LessonWeek>()
+  for (const week of weeks) {
+    const sum: LessonWeek = new Map()
+    for (let i = 0; i < 7; i++) {
+      const d = days[addDaysStr(week, i)]
+      if (!d || typeof d !== 'object') continue
+      const clamped = clampDayLessonXp(d.xpByLesson, Math.min(max, dayXp(d)))
+      for (const [lesson, xp] of Object.entries(clamped)) sum.set(lesson, (sum.get(lesson) ?? 0) + xp)
+    }
+    out.set(week, sum)
+  }
+  return out
+}
+
 // ---------------------------------------------------------------- database
 
 /** The weeks that stay writable: the current one and the two before it. Older weeks are immutable. */
@@ -135,8 +163,43 @@ const parse = (data: unknown): unknown => {
 }
 
 /**
+ * Recomputes the user's per-lesson weekly XP and upserts / deletes only the rows that changed (an unchanged push writes
+ * nothing). Returns how many statements were written.
+ */
+export async function recomputeLessonWeeks(db: Db, userId: string, days: Record<string, SyncDay>, weeks: readonly string[], now: number): Promise<number> {
+  const computed = computeLessonWeeks(days, weeks)
+  const existing = await db
+    .prepare(`SELECT week, lesson_id, xp FROM user_lesson_weeks WHERE user_id = ? AND week IN (${weeks.map(() => '?').join(',')})`)
+    .bind(userId, ...weeks)
+    .all<{ week: string; lesson_id: string; xp: number }>()
+  const have = new Map(existing.results.map((r) => [`${r.week}|${r.lesson_id}`, r.xp]))
+  const stmts: Stmt[] = []
+  for (const [week, lessons] of computed) {
+    for (const [lesson, xp] of lessons) {
+      if (have.get(`${week}|${lesson}`) === xp) continue
+      stmts.push(
+        db
+          .prepare(
+            `INSERT INTO user_lesson_weeks (user_id, week, lesson_id, xp, updated) VALUES (?, ?, ?, ?, ?)
+             ON CONFLICT(user_id, week, lesson_id) DO UPDATE SET xp = excluded.xp, updated = excluded.updated`,
+          )
+          .bind(userId, week, lesson, xp, now),
+      )
+    }
+  }
+  for (const key of have.keys()) {
+    const [week, lesson] = key.split('|') as [string, string]
+    if (computed.get(week)?.has(lesson)) continue
+    stmts.push(db.prepare('DELETE FROM user_lesson_weeks WHERE user_id = ? AND week = ? AND lesson_id = ?').bind(userId, week, lesson))
+  }
+  if (stmts.length) await db.batch(stmts)
+  return stmts.length
+}
+
+/**
  * Recomputes the user's scores for the current and previous two weeks from the synced pages and upserts the rows that
- * changed (so an unchanged push writes nothing). Returns how many rows were written.
+ * changed (so an unchanged push writes nothing). Returns how many score rows were written. The per-lesson weekly XP of
+ * the Focus leaderboard is refreshed from the same pages (best effort: a missing table never fails the scores).
  */
 export async function recomputeWeeklyScores(db: Db, userId: string, now: number): Promise<number> {
   const weeks = writableWeeks(now)
@@ -191,5 +254,10 @@ export async function recomputeWeeklyScores(db: Db, userId: string, now: number)
     )
   }
   if (stmts.length) await db.batch(stmts)
+  try {
+    await recomputeLessonWeeks(db, userId, days, weeks, now)
+  } catch {
+    console.warn('board: per-lesson weekly XP not updated (is migration 0006 applied?)')
+  }
   return stmts.length
 }

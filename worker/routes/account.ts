@@ -2,6 +2,7 @@ import { pagesToBackup, type PageKind } from '../../shared'
 import { logEvent, nowMs } from '../auth/clock'
 import { BAD_CODE_MESSAGE, checkCode, issueAndSend, spendCode } from '../auth/otp'
 import { roleOfEmail } from '../auth/roles'
+import { purgeFocusData } from '../board/focus'
 import { clearCookie, isResponse, requireSession } from '../auth/session'
 import { deleteCodeEmail } from '../email/templates'
 import { errorResponse, json } from '../http'
@@ -94,6 +95,7 @@ async function deleteAccount({ request, env, ctx, db }: RouteContext): Promise<R
   }
   // Explicit deletes (not relying on foreign-key cascades being enforced), children first, in one transaction.
   const id = s.userId
+  await purgeFocusData(db, id)
   await db.batch([
     db.prepare('DELETE FROM weekly_scores WHERE user_id = ?').bind(id),
     db.prepare('DELETE FROM memberships WHERE user_id = ? OR group_id IN (SELECT id FROM groups WHERE owner_id = ?)').bind(id, id),

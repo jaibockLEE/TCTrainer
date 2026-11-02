@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { CSRF_HEADER, CSRF_HEADER_VALUE } from '../../shared'
+import { CSRF_HEADER, CSRF_HEADER_VALUE, pageNumber } from '../../shared'
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class {} }))
 
@@ -147,7 +147,7 @@ describe('group lifecycle', () => {
     const row = await h.db.prepare('SELECT code_hash FROM groups WHERE id = ?').bind(id).first<{ code_hash: string }>()
     expect(row!.code_hash).not.toContain(code)
     const me = await h.call(u, 'GET', '/api/board/me')
-    expect(me.json.groups).toEqual([{ id, name: 'Class 1A', role: 'owner', memberCount: 1, canManage: true }])
+    expect(me.json.groups).toEqual([{ id, name: 'Class 1A', role: 'owner', memberCount: 1, canManage: true, focus: { enabled: false, lessons: [] } }])
     expect(JSON.stringify(me.json)).not.toContain(code)
   })
 
@@ -792,5 +792,276 @@ describe('GET /api/admin/groups: the groups a caller may manage', () => {
     const r = await h.call(root, 'GET', '/api/admin/groups')
     expect(r.status).toBe(200)
     expect(r.json).toEqual({ role: 'super', groups: [] })
+  })
+})
+
+describe('focus leaderboard (per-chapter weekly XP)', () => {
+  type H = ReturnType<typeof harness>
+  type U = Awaited<ReturnType<H['user']>>
+  const PREV = '2026-10-19'
+  const NEXT = '2026-11-02'
+
+  async function setup(n: number) {
+    const h = harness()
+    const owner = await h.user('u0')
+    const { id, code } = await groupOf(h, owner)
+    const users = [owner]
+    for (let i = 1; i < n; i++) {
+      const u = await h.user('u' + i)
+      await h.call(u, 'POST', '/api/board/join', { code })
+      users.push(u)
+    }
+    return { h, id, code, users }
+  }
+  const lessonXp = (h: H, u: U, week: string, lesson: string, xp: number) =>
+    h.db.prepare('INSERT OR REPLACE INTO user_lesson_weeks (user_id, week, lesson_id, xp, updated) VALUES (?, ?, ?, ?, ?)').bind(u.id, week, lesson, xp, T0).run()
+  const setFocus = (h: H, u: U, id: string, body: object) => h.call(u, 'PUT', `/api/board/groups/${id}/focus`, body)
+  const focusBoard = (h: H, u: U, id: string, qs = '') => h.call(u, 'GET', `/api/board?group=${id}&view=focus${qs}`)
+  const xps = (r: { json: { rows: { xp: number }[] } }) => r.json.rows.map((x) => x.xp)
+
+  it('only an admin who may manage the group can edit; members can read; strangers cannot', async () => {
+    const { h, id, users } = await setup(2)
+    const [owner, member] = users as [U, U]
+    const stranger = await h.user('stranger')
+    const otherAdmin = await h.user('otheradmin')
+    await h.grantAdmin(otherAdmin)
+    const body = { enabled: true, lessons: ['2-3'] }
+    // plain member: 403 with the calm manage message, nothing saved
+    const denied = await setFocus(h, member, id, body)
+    expect(denied.status).toBe(403)
+    expect(denied.json.message).toBe('Only group admins can manage this group')
+    expect(await h.count('SELECT COUNT(*) AS n FROM group_focus')).toBe(0)
+    // a different current admin does not manage someone else's (non-orphaned) group
+    expect((await setFocus(h, otherAdmin, id, body)).status).toBe(403)
+    // signed-out, missing CSRF header, unknown and malformed group ids
+    expect((await h.raw('PUT', `/api/board/groups/${id}/focus`, body)).status).toBe(401)
+    expect((await h.raw('PUT', `/api/board/groups/${id}/focus`, body, owner.cookie, true)).status).toBe(403)
+    expect((await setFocus(h, owner, 'does-not-exist-123', body)).status).toBe(404)
+    expect((await setFocus(h, owner, 'x', body)).status).toBe(404)
+    // the owner can; the member can then read it; the stranger still cannot
+    const ok = await setFocus(h, owner, id, body)
+    expect(ok.status).toBe(200)
+    expect(ok.json).toMatchObject({ week: WEEK, canManage: true, focus: { enabled: true, lessons: ['2-3'], from: WEEK } })
+    const read = await h.call(member, 'GET', `/api/board/groups/${id}/focus`)
+    expect(read.status).toBe(200)
+    expect(read.json).toEqual({ week: WEEK, canManage: false, focus: { enabled: true, lessons: ['2-3'] } })
+    expect((await h.call(stranger, 'GET', `/api/board/groups/${id}/focus`)).status).toBe(403)
+    expect((await h.call(stranger, 'PUT', `/api/board/groups/${id}/focus`, body)).status).toBe(403)
+    // the super admin manages any group, member or not
+    const root = await h.user('root')
+    const asRoot = await setFocus(h, root, id, { enabled: true, lessons: ['2-3', '2-4'] })
+    expect(asRoot.status).toBe(200)
+    expect((await h.call(root, 'GET', `/api/board/groups/${id}/focus`)).json.focus.lessons).toEqual(['2-3', '2-4'])
+  })
+
+  it('a demoted owner can no longer edit the focus (current role, not the recorded owner)', async () => {
+    const { h, id, users } = await setup(1)
+    const [owner] = users as [U]
+    await h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind(owner.email).run()
+    expect((await setFocus(h, owner, id, { enabled: true, lessons: ['2-3'] })).status).toBe(403)
+    // ...but remains a member and can read
+    expect((await h.call(owner, 'GET', `/api/board/groups/${id}/focus`)).status).toBe(200)
+  })
+
+  it('validates the setting: 1 to 5 well-formed chapters when on', async () => {
+    const { h, id, users } = await setup(1)
+    const [owner] = users as [U]
+    for (const bad of [
+      {}, { enabled: 'yes', lessons: ['2-3'] }, { enabled: true }, { enabled: true, lessons: [] }, { enabled: true, lessons: ['b2-3'] },
+      { enabled: true, lessons: ['1-1', '1-2', '1-3', '1-4', '1-5', '1-6'] }, { enabled: true, lessons: 'all' }, { enabled: true, lessons: ['2-3'], from: 'later' },
+      { enabled: true, lessons: ['2-3'], from: '2026-11-02' },
+    ]) {
+      expect((await setFocus(h, owner, id, bad)).status).toBe(400)
+    }
+    expect(await h.count('SELECT COUNT(*) AS n FROM group_focus')).toBe(0)
+    const five = await setFocus(h, owner, id, { enabled: true, lessons: ['1-5', '1-4', '1-3', '1-2', '1-1', '1-1'] })
+    expect(five.status).toBe(200)
+    expect(five.json.focus.lessons).toEqual(['1-1', '1-2', '1-3', '1-4', '1-5'])
+    const off = await setFocus(h, owner, id, { enabled: false })
+    expect(off.json.focus).toMatchObject({ enabled: false, lessons: [] })
+  })
+
+  it('/api/board/me tells members whether to show the focus card, and the lessons only while it is on', async () => {
+    const { h, id, users } = await setup(2)
+    const [owner, member] = users as [U, U]
+    expect((await h.call(member, 'GET', '/api/board/me')).json.groups[0].focus).toEqual({ enabled: false, lessons: [] })
+    await setFocus(h, owner, id, { enabled: true, lessons: ['2-3', '2-4'] })
+    expect((await h.call(member, 'GET', '/api/board/me')).json.groups[0].focus).toEqual({ enabled: true, lessons: ['2-3', '2-4'] })
+    await setFocus(h, owner, id, { enabled: false, lessons: ['2-3', '2-4'] })
+    expect((await h.call(member, 'GET', '/api/board/me')).json.groups[0].focus).toEqual({ enabled: false, lessons: [] })
+  })
+
+  it('ranks by XP in the focus chapters only; ties share a rank; nothing else leaks', async () => {
+    const { h, id, users } = await setup(4)
+    const [a, b, c, d] = users as [U, U, U, U]
+    for (const u of users) await h.optIn(u)
+    await setFocus(h, a, id, { enabled: true, lessons: ['2-3', '2-4'] })
+    await lessonXp(h, a, WEEK, '2-3', 100); await lessonXp(h, a, WEEK, '2-4', 50); await lessonXp(h, a, WEEK, '9-9', 9000) // 150 in focus
+    await lessonXp(h, b, WEEK, '2-3', 150) // ties with a
+    await lessonXp(h, c, WEEK, '2-4', 400)
+    await lessonXp(h, d, WEEK, '1-1', 700) // lots of XP, none in the focus chapters
+    for (const u of users) await h.setScore(u, WEEK, 5000, 5)
+    const r = await focusBoard(h, a, id)
+    expect(r.status).toBe(200)
+    expect(r.headers.get('Cache-Control')).toBe('private, max-age=60')
+    expect(r.json).toMatchObject({ view: 'focus', week: WEEK, focus: { enabled: true, lessons: ['2-3', '2-4'] }, group: { id, memberCount: 4 } })
+    expect(xps(r)).toEqual([400, 150, 150, 0])
+    expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 2, 4])
+    expect(r.json.me).toMatchObject({ xp: 150, rank: 2, visible: true, showRank: true })
+    // no days column for the focus view, no emails or ids
+    expect('activeDays' in r.json.rows[0]).toBe(false)
+    expect('activeDays' in r.json.me).toBe(false)
+    const text = JSON.stringify(r.json)
+    for (const u of users) { expect(text).not.toContain(u.id); expect(text).not.toContain(u.email) }
+    // the ordinary views are untouched by the focus data
+    expect(xps(await h.call(a, 'GET', `/api/board?group=${id}`))).toEqual([5000, 5000, 5000, 5000])
+  })
+
+  it('focus XP can never exceed the week score, even if lesson rows say more', async () => {
+    const { h, id, users } = await setup(2)
+    const [a, b] = users as [U, U]
+    for (const u of users) await h.optIn(u)
+    await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
+    await lessonXp(h, b, WEEK, '2-3', 9999)
+    await h.setScore(b, WEEK, 120, 2)
+    expect((await focusBoard(h, a, id)).json.rows[0]).toMatchObject({ xp: 120 })
+  })
+
+  it('privacy rules match the main board: not-opted-in and flagged others are not listed, hidden rank sees only itself', async () => {
+    const { h, id, users } = await setup(4)
+    const [a, b, c, d] = users as [U, U, U, U]
+    await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
+    for (const u of [a, b, c]) await h.optIn(u) // d never opts in
+    await lessonXp(h, a, WEEK, '2-3', 100); await lessonXp(h, b, WEEK, '2-3', 300); await lessonXp(h, c, WEEK, '2-3', 900); await lessonXp(h, d, WEEK, '2-3', 5000)
+    for (const u of users) await h.setScore(u, WEEK, 6000, 3, u === c ? 1 : 0) // c is flagged
+    // others never see d (hidden) or c (flagged)
+    expect(xps(await focusBoard(h, a, id))).toEqual([300, 100])
+    // c sees themselves; d sees their own number but no rank and no list entry for them
+    const self = await focusBoard(h, c, id)
+    expect(xps(self)).toEqual([900, 300, 100])
+    expect(self.json.me.rank).toBe(1)
+    const hidden = await focusBoard(h, d, id)
+    expect(hidden.json.me).toMatchObject({ xp: 5000, visible: false })
+    expect(hidden.json.me.rank).toBeUndefined()
+    expect(xps(hidden)).toEqual([300, 100])
+    // hide my rank: only my own row, no rank anywhere
+    await h.call(b, 'PUT', '/api/board/profile', { showRank: false })
+    const mine = await focusBoard(h, b, id)
+    expect(mine.json.rows).toHaveLength(1)
+    expect(mine.json.rows[0]).toMatchObject({ xp: 300, isMe: true })
+    expect('rank' in mine.json.rows[0]).toBe(false)
+    expect('rank' in mine.json.me).toBe(false)
+    // and still ranked for the others
+    expect((await focusBoard(h, a, id)).json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2])
+  })
+
+  it('a group without a focus (or with it switched off) shows nothing, and never an error', async () => {
+    const { h, id, users } = await setup(2)
+    const [a, b] = users as [U, U]
+    for (const u of users) await h.optIn(u)
+    await lessonXp(h, a, WEEK, '2-3', 100)
+    await h.setScore(a, WEEK, 100, 1)
+    for (const state of ['never set', 'switched off']) {
+      if (state === 'switched off') {
+        await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
+        expect(xps(await focusBoard(h, b, id))).toEqual([100, 0])
+        await setFocus(h, a, id, { enabled: false })
+      }
+      const r = await focusBoard(h, b, id)
+      expect(r.status).toBe(200)
+      expect(r.json).toMatchObject({ view: 'focus', rows: [], focus: { enabled: false, lessons: [] } })
+      expect(r.json.me).toMatchObject({ nickname: '', xp: 0, visible: false }) // nothing about anybody
+    }
+  })
+
+  it('history: editing this week leaves last week on the chapters that were in force, "from next week" waits', async () => {
+    const { h, id, users } = await setup(2)
+    const [a, b] = users as [U, U]
+    for (const u of users) await h.optIn(u)
+    // Last week's focus was set back then (a row from the 19th), then changed this week
+    await h.db.prepare("INSERT INTO group_focus (group_id, week, enabled, lessons, updated) VALUES (?, ?, 1, '[\"1-1\"]', 1)").bind(id, PREV).run()
+    await lessonXp(h, b, PREV, '1-1', 80); await lessonXp(h, b, PREV, '2-3', 500)
+    await lessonXp(h, b, WEEK, '1-1', 30); await lessonXp(h, b, WEEK, '2-3', 60)
+    await h.setScore(b, PREV, 9999, 3); await h.setScore(b, WEEK, 9999, 3)
+    expect(xps(await focusBoard(h, a, id))).toEqual([30, 0]) // this week: still 1-1 (inherited: "until changed")
+    await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] }) // from this week
+    expect(xps(await focusBoard(h, a, id))).toEqual([60, 0])
+    expect(xps(await focusBoard(h, a, id, `&week=${PREV}`))).toEqual([80, 0]) // last week is still right
+    // next week: a change saved for the 2nd of November does not touch this week
+    const next = await setFocus(h, a, id, { enabled: true, lessons: ['3-1'], from: 'next' })
+    expect(next.json).toMatchObject({ focus: { lessons: ['2-3'], from: WEEK }, upcoming: { enabled: true, lessons: ['3-1'], from: NEXT } })
+    expect(xps(await focusBoard(h, a, id))).toEqual([60, 0])
+    expect((await h.call(b, 'GET', '/api/board/me')).json.groups[0].focus.lessons).toEqual(['2-3'])
+    expect((await h.call(b, 'GET', `/api/board/groups/${id}/focus`)).json.upcoming).toBeUndefined() // members do not see unannounced changes
+    // when the week turns over, the new set applies
+    h.clock.t = Date.UTC(2026, 10, 2, 0, 0, 1)
+    expect((await h.call(b, 'GET', '/api/board/me')).json.groups[0].focus.lessons).toEqual(['3-1'])
+    expect(xps(await focusBoard(h, a, id))).toEqual([0, 0])
+    expect(xps(await focusBoard(h, a, id, `&week=${WEEK}`))).toEqual([60, 0])
+  })
+
+  it('week parameter rules are the main board rules (a Monday, up to 8 weeks back)', async () => {
+    const { h, id, users } = await setup(1)
+    const [a] = users as [U]
+    await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
+    expect((await focusBoard(h, a, id, '&week=2026-10-27')).status).toBe(400) // a Tuesday
+    expect((await focusBoard(h, a, id, '&week=2026-11-02')).status).toBe(400) // the future
+    expect((await focusBoard(h, a, id, '&week=2026-08-24')).status).toBe(400) // 9 weeks back
+    expect((await focusBoard(h, a, id, '&week=2026-08-31')).status).toBe(200)
+    expect((await h.call(a, 'GET', `/api/board?group=${id}&view=bogus`)).status).toBe(400)
+  })
+
+  it('leaving a group (or being removed) takes you off its focus board at once', async () => {
+    const { h, id, users } = await setup(3)
+    const [a, b, c] = users as [U, U, U]
+    for (const u of users) await h.optIn(u)
+    await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
+    for (const u of users) await lessonXp(h, u, WEEK, '2-3', 100)
+    expect((await focusBoard(h, a, id)).json.rows).toHaveLength(3)
+    await h.call(b, 'POST', `/api/board/groups/${id}/leave`)
+    expect((await focusBoard(h, a, id)).json.rows).toHaveLength(2)
+    expect((await focusBoard(h, b, id)).status).toBe(403)
+    const key = (await h.call(a, 'GET', `/api/board/groups/${id}/members`)).json.members.find((m: { isMe: boolean }) => !m.isMe).key
+    await h.call(a, 'DELETE', `/api/board/groups/${id}/members/${key}`)
+    expect((await focusBoard(h, a, id)).json.rows).toHaveLength(1)
+    expect(c).toBeTruthy()
+  })
+
+  it('"delete my leaderboard data" removes my per-chapter rows; deleting the last member removes the group and its focus', async () => {
+    const { h, id, users } = await setup(2)
+    const [a, b] = users as [U, U]
+    await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
+    await lessonXp(h, b, WEEK, '2-3', 40)
+    expect(await h.count('SELECT COUNT(*) AS n FROM user_lesson_weeks WHERE user_id = ?', b.id)).toBe(1)
+    expect((await h.call(b, 'DELETE', '/api/board/me')).status).toBe(200)
+    expect(await h.count('SELECT COUNT(*) AS n FROM user_lesson_weeks WHERE user_id = ?', b.id)).toBe(0)
+    expect(await h.count('SELECT COUNT(*) AS n FROM group_focus WHERE group_id = ?', id)).toBe(1)
+    await h.call(a, 'POST', `/api/board/groups/${id}/leave`) // last member: the group goes, and its focus rows with it
+    expect(await h.count('SELECT COUNT(*) AS n FROM groups WHERE id = ?', id)).toBe(0)
+    expect(await h.count('SELECT COUNT(*) AS n FROM group_focus WHERE group_id = ?', id)).toBe(0)
+  })
+
+  it('end to end: a real sync push of a day with xpByLesson reaches the focus board; pushing again does not double count', async () => {
+    const { h, id, users } = await setup(2)
+    const [a, b] = users as [U, U]
+    for (const u of users) await h.optIn(u)
+    await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
+    const month = { schema: 1, month: '2026-10', days: { '2026-10-27': { date: '2026-10-27', answers: { lesson: 4 }, finished: [], xp: 90, xpBy: { lesson: 90 }, xpByLesson: { '2-3': 60, '1-1': 30 } } } }
+    const push = (baseRev: number) =>
+      h.raw('POST', '/api/sync/push', { deviceId: 'device-bbbb2222', epoch: 0, schema: 1, pages: [{ kind: 'days', page: pageNumber('days', '2026-10'), baseRev, data: month }] }, b.cookie)
+    const first = await push(0)
+    expect(first.status).toBe(200)
+    expect(xps(await focusBoard(h, a, id))).toEqual([60, 0])
+    expect((await h.call(b, 'GET', '/api/board/me')).json.week.xp).toBe(90)
+    const rev = ((await first.json()) as { pages: { rev: number }[] }).pages[0]!.rev
+    await push(rev)
+    await push(rev + 1)
+    expect(xps(await focusBoard(h, a, id))).toEqual([60, 0])
+    expect(await h.count('SELECT COUNT(*) AS n FROM user_lesson_weeks WHERE user_id = ?', b.id)).toBe(2)
+    // a page with a malformed lesson id is refused at the door and changes nothing
+    const bad = { ...month, days: { '2026-10-27': { ...month.days['2026-10-27'], xpByLesson: { 'not-a-lesson': 5000 } } } }
+    const refused = await h.raw('POST', '/api/sync/push', { deviceId: 'device-bbbb2222', epoch: 0, schema: 1, pages: [{ kind: 'days', page: pageNumber('days', '2026-10'), baseRev: rev + 1, data: bad }] }, b.cookie)
+    expect(((await refused.json()) as { pages: { status: string }[] }).pages[0]!.status).toBe('rejected')
+    expect(xps(await focusBoard(h, a, id))).toEqual([60, 0])
   })
 })

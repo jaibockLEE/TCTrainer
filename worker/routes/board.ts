@@ -6,6 +6,7 @@ import { hit } from '../auth/otp'
 import { canCreateGroups, roleOfUser, type Role } from '../auth/roles'
 import { isResponse, requireSession } from '../auth/session'
 import { AVATARS, customNamesAllowed, generateAvatar, generateNickname, isAvatar, validateGroupName, validateName } from '../board/names'
+import { effectiveFocus, focusStartWeek, loadFocusRows, parseFocusBody, purgeFocusData, saveFocus, upcomingFocus, type EffectiveFocus } from '../board/focus'
 import { addDaysStr, currentWeek, isMonday, recomputeWeeklyScores } from '../board/scores'
 import type { Db, Stmt } from '../db'
 import { errorResponse, json } from '../http'
@@ -128,14 +129,19 @@ export function mayManage(role: Role, ownerRole: Role, ownerId: string, userId: 
   return ownerId === userId || ownerRole === 'user'
 }
 
+/** Whether the user's CURRENT role may manage this group (see mayManage). */
+async function mayManageGroup(env: RouteContext['env'], db: Db, g: { owner_id: string }, userId: string): Promise<boolean> {
+  const role = await roleOfUser(env, db, userId)
+  if (role === 'user') return false
+  const ownerRole = role === 'super' || g.owner_id === userId ? role : await roleOfUser(env, db, g.owner_id)
+  return mayManage(role, ownerRole, g.owner_id, userId)
+}
+
 async function manageGroup(env: RouteContext['env'], db: Db, groupId: string, userId: string): Promise<{ id: string; name: string } | Response> {
   if (!ID.test(groupId)) return errorResponse('not_found')
   const g = await db.prepare('SELECT id, name, owner_id FROM groups WHERE id = ?').bind(groupId).first<{ id: string; name: string; owner_id: string }>()
   if (!g) return errorResponse('not_found')
-  const role = await roleOfUser(env, db, userId)
-  if (role === 'user') return errorResponse('forbidden', MANAGE_DENIED)
-  const ownerRole = role === 'super' || g.owner_id === userId ? role : await roleOfUser(env, db, g.owner_id)
-  return mayManage(role, ownerRole, g.owner_id, userId) ? { id: g.id, name: g.name } : errorResponse('forbidden', MANAGE_DENIED)
+  return (await mayManageGroup(env, db, g, userId)) ? { id: g.id, name: g.name } : errorResponse('forbidden', MANAGE_DENIED)
 }
 
 interface MemberRow {
@@ -150,18 +156,24 @@ interface MemberRow {
   xp: number | null
   active_days: number | null
   flagged: number | null
+  /** XP in the focus chapters that week (only selected for the focus view). */
+  fx?: number | null
 }
 
-async function loadMembers(db: Db, groupId: string, week: string): Promise<MemberRow[]> {
+/** Members of a group with their weekly score for `week`; with `focus` lessons also their XP in those lessons that week. */
+async function loadMembers(db: Db, groupId: string, week: string, focus: readonly string[] = []): Promise<MemberRow[]> {
+  const fxSql = focus.length
+    ? `, (SELECT COALESCE(SUM(l.xp), 0) FROM user_lesson_weeks l WHERE l.user_id = m.user_id AND l.week = ? AND l.lesson_id IN (${focus.map(() => '?').join(',')})) AS fx`
+    : ''
   const r = await db
     .prepare(
-      `SELECT m.user_id, m.role, m.joined, p.nickname, p.emoji, p.opted_in, p.hide_rank, p.custom_nick, s.xp, s.active_days, s.flagged
+      `SELECT m.user_id, m.role, m.joined, p.nickname, p.emoji, p.opted_in, p.hide_rank, p.custom_nick, s.xp, s.active_days, s.flagged${fxSql}
        FROM memberships m
        LEFT JOIN profiles p ON p.user_id = m.user_id
        LEFT JOIN weekly_scores s ON s.user_id = m.user_id AND s.week = ?
        WHERE m.group_id = ? ORDER BY m.joined, m.user_id`,
     )
-    .bind(week, groupId)
+    .bind(...(focus.length ? [week, ...focus] : []), week, groupId)
     .all<MemberRow>()
   return r.results
 }
@@ -190,7 +202,7 @@ async function leaveGroup(db: Db, groupId: string, userId: string): Promise<void
     .bind(groupId)
     .first<{ user_id: string }>()
   if (!next) {
-    await db.prepare('DELETE FROM groups WHERE id = ?').bind(groupId).run()
+    await db.batch([db.prepare('DELETE FROM group_focus WHERE group_id = ?').bind(groupId), db.prepare('DELETE FROM groups WHERE id = ?').bind(groupId)])
     return
   }
   await db.batch([
@@ -215,6 +227,7 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
     .bind(s.userId)
     .all<{ id: string; name: string; owner_id: string; role: string; n: number }>()
   const week = currentWeek(now)
+  const focusRows = await loadFocusRows(db, groups.results.map((g) => g.id))
   const score = await db
     .prepare('SELECT xp, active_days FROM weekly_scores WHERE user_id = ? AND week = ?')
     .bind(s.userId, week)
@@ -230,6 +243,7 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
         name: g.name,
         role: g.role === 'owner' ? 'owner' : 'member',
         memberCount: g.n,
+        focus: focusJson(effectiveFocus(focusRows.get(g.id) ?? [], week)),
         // the owner tools are offered by CURRENT role, not by the recorded owner (see mayManage)
         canManage: mayManage(role, g.owner_id === s.userId ? role : await roleOfUser(env, db, g.owner_id), g.owner_id, s.userId),
       })),
@@ -450,13 +464,17 @@ async function deleteMyData({ request, env, db }: RouteContext): Promise<Respons
     db.prepare('DELETE FROM weekly_scores WHERE user_id = ?').bind(s.userId),
     db.prepare('DELETE FROM profiles WHERE user_id = ?').bind(s.userId),
   ]
+  await purgeFocusData(db, s.userId)
   await db.batch(stmts)
   return json({ ok: true })
 }
 
 // ---------------------------------------------------------------- the board
 
-type View = 'xp' | 'steady'
+type View = 'xp' | 'steady' | 'focus'
+
+/** What members may see of a focus setting: the lessons only while it is switched on. */
+const focusJson = (f: EffectiveFocus) => ({ enabled: f.enabled, lessons: f.enabled ? f.lessons : [] })
 
 interface Entry {
   uid: string
@@ -477,15 +495,18 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
   if (isResponse(s)) return s
   const q = new URL(request.url).searchParams
   const groupId = q.get('group') ?? ''
-  const view: View = q.get('view') === 'steady' ? 'steady' : 'xp'
-  if (q.get('view') !== null && q.get('view') !== 'xp' && q.get('view') !== 'steady') return errorResponse('bad_request', 'Unknown view')
+  const view: View = q.get('view') === 'steady' ? 'steady' : q.get('view') === 'focus' ? 'focus' : 'xp'
+  if (q.get('view') !== null && q.get('view') !== 'xp' && q.get('view') !== 'steady' && q.get('view') !== 'focus') return errorResponse('bad_request', 'Unknown view')
   const cur = currentWeek(now)
   const week = q.get('week') ?? cur
   if (!isMonday(week) || week > cur || week < addDaysStr(cur, -7 * MAX_WEEKS_BACK)) return errorResponse('bad_request', 'Pick a Monday up to 8 weeks back')
   const a = await accessGroup(db, groupId, s.userId)
   if (a instanceof Response) return a
 
-  const [members, reported] = await Promise.all([loadMembers(db, a.id, week), reportedIn(db, a.id)])
+  // Focus view: the chapters in force for THAT week (history is kept). Nothing in force: an empty board, never an error.
+  const focus = view === 'focus' ? effectiveFocus((await loadFocusRows(db, [a.id])).get(a.id) ?? [], week) : null
+  if (focus && !focus.enabled) return json(emptyFocusBoard(a, week, now), 200, { 'Cache-Control': 'private, max-age=60' })
+  const [members, reported] = await Promise.all([loadMembers(db, a.id, week, focus?.lessons ?? []), reportedIn(db, a.id)])
   const seen = new Map<string, number>()
   const entries: Entry[] = []
   for (const m of members) {
@@ -498,8 +519,9 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
       key: await handleOf(a.id, m.user_id),
       nickname,
       avatar: m.emoji ?? generateAvatar(m.user_id),
-      xp: m.xp ?? 0,
-      activeDays: m.active_days ?? 0,
+      // Focus view: the XP earned in the focus chapters only (never more than the week's XP: both come from the same clamps).
+      xp: view === 'focus' ? Math.min(m.fx ?? 0, m.xp ?? 0) : m.xp ?? 0,
+      activeDays: view === 'focus' ? 0 : m.active_days ?? 0,
       visible: m.opted_in === 1,
       flagged: m.flagged === 1,
       isMe: m.user_id === s.userId,
@@ -513,7 +535,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
   // Others appear only when they opted in and are not flagged; I appear to myself when I opted in (flagged or not).
   const listed = entries.filter((e) => e.visible && (e.isMe || !e.flagged))
   const cmp = (x: Entry, y: Entry) =>
-    view === 'steady' ? y.activeDays - x.activeDays || y.xp - x.xp : y.xp - x.xp || y.activeDays - x.activeDays
+    view === 'steady' ? y.activeDays - x.activeDays || y.xp - x.xp : view === 'focus' ? y.xp - x.xp : y.xp - x.xp || y.activeDays - x.activeDays
   listed.sort((x, y) => cmp(x, y) || (x.uid < y.uid ? -1 : 1))
   listed.forEach((e, i) => {
     e.rank = i > 0 && cmp(listed[i - 1]!, e) === 0 ? listed[i - 1]!.rank : i + 1
@@ -525,7 +547,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
     nickname: e.nickname,
     avatar: e.avatar,
     xp: e.xp,
-    activeDays: e.activeDays,
+    ...(view === 'focus' ? {} : { activeDays: e.activeDays }),
     isMe: e.isMe,
   })
 
@@ -550,19 +572,89 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
     week,
     view,
     generatedAt: now,
+    ...(focus ? { focus: focusJson(focus) } : {}),
     rows,
     me: {
       key: meEntry.key,
       nickname: meEntry.nickname,
       avatar: meEntry.avatar,
       xp: meEntry.xp,
-      activeDays: meEntry.activeDays,
+      ...(view === 'focus' ? {} : { activeDays: meEntry.activeDays }),
       visible: meEntry.visible,
       showRank,
       ...(showRank && meEntry.visible ? { rank: meEntry.rank } : {}),
     },
   }
   return json(body, 200, { 'Cache-Control': 'private, max-age=60' })
+}
+
+/** The focus view of a group with no focus in force that week: nothing to rank, nothing about anybody. */
+function emptyFocusBoard(a: GroupAccess, week: string, now: number) {
+  return {
+    group: { id: a.id, name: a.name, memberCount: 0 },
+    week,
+    view: 'focus' as const,
+    generatedAt: now,
+    focus: { enabled: false, lessons: [] as string[] },
+    rows: [],
+    me: { key: '', nickname: '', avatar: '', xp: 0, visible: false, showRank: true },
+  }
+}
+
+// ---------------------------------------------------------------- focus settings
+
+/**
+ * GET /api/board/groups/:id/focus. Members see the setting in force this week (lessons only while it is on). Admins who
+ * may manage the group (members or not) also see whether they can edit, the saved list even when it is switched off, and
+ * any change saved for next week.
+ */
+async function getFocus({ request, env, db }: RouteContext, groupId: string): Promise<Response> {
+  const now = nowMs(env)
+  const s = await requireSession(request, env, db, now)
+  if (isResponse(s)) return s
+  const g = await focusAccess(env, db, groupId, s.userId)
+  if (g instanceof Response) return g
+  return json(await focusBody(db, g.id, g.canManage, now))
+}
+
+async function putFocus({ request, env, db }: RouteContext, groupId: string): Promise<Response> {
+  const now = nowMs(env)
+  const s = await requireSession(request, env, db, now)
+  if (isResponse(s)) return s
+  const g = await manageGroup(env, db, groupId, s.userId)
+  if (g instanceof Response) return g
+  const body = await readJson(request)
+  if (!body) return errorResponse('bad_request')
+  const p = parseFocusBody(body)
+  if (!p.ok) return errorResponse('bad_request', p.message)
+  const cur = currentWeek(now)
+  await saveFocus(db, g.id, focusStartWeek(cur, p.from), p.enabled, p.lessons, cur, now)
+  await logEvent('board-focus-save', 200, s.userId)
+  return json(await focusBody(db, g.id, true, now))
+}
+
+/** A member of the group, or somebody who may manage it (404 for a missing group, 403 for everyone else). */
+async function focusAccess(env: RouteContext['env'], db: Db, groupId: string, userId: string): Promise<{ id: string; canManage: boolean } | Response> {
+  if (!ID.test(groupId)) return errorResponse('not_found')
+  const g = await db.prepare('SELECT id, owner_id FROM groups WHERE id = ?').bind(groupId).first<{ id: string; owner_id: string }>()
+  if (!g) return errorResponse('not_found')
+  const member = await db.prepare('SELECT 1 AS x FROM memberships WHERE group_id = ? AND user_id = ?').bind(groupId, userId).first()
+  const canManage = await mayManageGroup(env, db, g, userId)
+  if (!member && !canManage) return errorResponse('forbidden')
+  return { id: g.id, canManage }
+}
+
+async function focusBody(db: Db, groupId: string, canManage: boolean, now: number) {
+  const week = currentWeek(now)
+  const rows = (await loadFocusRows(db, [groupId])).get(groupId) ?? []
+  const cur = effectiveFocus(rows, week)
+  const next = upcomingFocus(rows, week)
+  return {
+    week,
+    canManage,
+    focus: canManage ? { enabled: cur.enabled, lessons: cur.lessons, from: cur.from } : focusJson(cur),
+    ...(canManage && next ? { upcoming: { enabled: next.enabled, lessons: next.lessons, from: next.from } } : {}),
+  }
 }
 
 // ---------------------------------------------------------------- routing
@@ -576,9 +668,10 @@ export const boardRoutes: RouteHandler = async (c) => {
   if (path === '/api/board/profile') return m === 'PUT' ? putProfile(c) : null
   if (path === '/api/board/groups') return m === 'POST' ? createGroup(c) : null
   if (path === '/api/board/join') return m === 'POST' ? joinGroup(c) : null
-  const g = /^\/api\/board\/groups\/([^/]+)\/(leave|rotate-code|report|members)$/.exec(path)
+  const g = /^\/api\/board\/groups\/([^/]+)\/(leave|rotate-code|report|members|focus)$/.exec(path)
   if (g) {
     const [, id, action] = g as unknown as [string, string, string]
+    if (action === 'focus') return m === 'GET' ? getFocus(c, id) : m === 'PUT' ? putFocus(c, id) : null
     if (action === 'leave' && m === 'POST') return leave(c, id)
     if (action === 'rotate-code' && m === 'POST') return rotateCode(c, id)
     if (action === 'report' && m === 'POST') return report(c, id)

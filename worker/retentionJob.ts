@@ -1,5 +1,6 @@
 // The daily retention job (see retention.ts for the rules). A few D1 queries per run, bounded batches.
 import { logEvent, nowMs } from './auth/clock'
+import { pruneLessonWeeks, purgeFocusData } from './board/focus'
 import { getDb, type Db } from './db'
 import { makeSender } from './email'
 import { inactivityWarningEmail } from './email/templates'
@@ -69,11 +70,13 @@ export async function runRetention(env: Env, sender?: EmailSender, batch = DEFAU
   }
 
   out.pruned = (await db.prepare('DELETE FROM weekly_scores WHERE updated < ?').bind(plan.pruneScoresBefore).run()).changes
+  await pruneLessonWeeks(db, plan.pruneScoresBefore)
   return out
 }
 
 /** Same deletes as the learner-requested deletion, plus reports. */
 async function deleteUser(db: Db, id: string): Promise<void> {
+  await purgeFocusData(db, id)
   await db.batch([
     db.prepare('DELETE FROM reports WHERE reporter_id = ? OR target_id = ? OR group_id IN (SELECT id FROM groups WHERE owner_id = ?)').bind(id, id, id),
     db.prepare('DELETE FROM weekly_scores WHERE user_id = ?').bind(id),
