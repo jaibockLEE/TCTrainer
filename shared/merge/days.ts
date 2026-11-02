@@ -1,7 +1,7 @@
 import { PAGE_SCHEMA, type DaysPage, type SyncDay } from '../pages'
 import { clone, isObj, maxMaps, maxNum, mergeExtras, mergeMaps, mergedSchema, unionStrings, type Obj } from './util'
 
-const KNOWN = new Set(['date', 'answers', 'finished', 'rule', 'complete', 'xp', 'xpBy', 'xpBackfill', 'lessonMs', 'lessonRuns'])
+const KNOWN = new Set(['date', 'answers', 'finished', 'rule', 'complete', 'xp', 'xpBy', 'xpByLesson', 'xpBackfill', 'lessonMs', 'lessonRuns'])
 
 /** true if either is true, else false if either is false, else undefined. */
 function orBool(a: unknown, b: unknown): boolean | undefined {
@@ -22,6 +22,9 @@ export function mergeDay(a: Obj, b: Obj): Obj {
   if (complete !== undefined) out.complete = complete
   const xpBy = maxMaps(a.xpBy, b.xpBy)
   if (xpBy) out.xpBy = xpBy
+  // Per-lesson XP (focus leaderboard): per-key max, so a repeated or reordered sync never adds twice.
+  const xpByLesson = maxMaps(a.xpByLesson, b.xpByLesson)
+  if (xpByLesson) out.xpByLesson = xpByLesson
   // xp = max(own xp, sum of the per-source maxima): a day's total can't be below what its sources add up to.
   let xp = maxNum(a.xp, b.xp)
   if (xpBy) xp = Math.max(xp ?? 0, Object.values(xpBy).reduce((s, v) => s + v, 0))

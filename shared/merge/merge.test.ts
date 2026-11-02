@@ -135,6 +135,17 @@ describe('days rules', () => {
     expect(one({ complete: false }, {}).complete).toBe(false)
     expect(one({}, {}).complete).toBeUndefined()
   })
+  it('xpByLesson merges per lesson by max: a repeated or reordered sync never adds twice', () => {
+    const a = { xpByLesson: { '2-3': 40, '1-1': 10 }, xp: 50 }
+    const b = { xpByLesson: { '2-3': 25, '4-5': 7 }, xp: 32 }
+    const m = one(a, b)
+    expect(m.xpByLesson).toEqual({ '1-1': 10, '2-3': 40, '4-5': 7 })
+    expect(one(b, a).xpByLesson).toEqual(m.xpByLesson)
+    const again = mergeDays(day(m as Record<string, unknown>), day(a)).days['2026-10-01']
+    expect(again.xpByLesson).toEqual(m.xpByLesson)
+    expect(one(a, {}).xpByLesson).toEqual(a.xpByLesson)
+    expect(one({}, {}).xpByLesson).toBeUndefined()
+  })
   it('xpBackfill ORs and unknown fields survive', () => {
     const m = one({ xpBackfill: true, extra: 1 }, { newer: 'x' })
     expect(m).toMatchObject({ xpBackfill: true, extra: 1, newer: 'x' })

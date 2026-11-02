@@ -79,6 +79,8 @@ export interface SyncDay {
   complete?: boolean
   xp?: number
   xpBy?: SyncXpBy
+  /** XP credited that day per guided lesson / word's lesson, keyed by lesson id ("2-3"). Merged by per-key max. */
+  xpByLesson?: Record<string, number>
   xpBackfill?: boolean
   lessonMs?: number
   lessonRuns?: number

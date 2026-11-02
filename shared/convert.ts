@@ -85,6 +85,7 @@ export interface DayRow {
   complete?: boolean
   xp?: number
   xpBy?: Record<string, number | undefined>
+  xpByLesson?: Record<string, number>
   xpBackfill?: boolean
   lessonMs?: number
   lessonRuns?: number

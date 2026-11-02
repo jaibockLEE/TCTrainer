@@ -72,6 +72,7 @@ export function genDays(r: Rng): DaysPage {
       complete: some(r, 0.5, () => chance(r, 0.5)),
       xp: some(r, 0.7, () => int(r, 0, 120)),
       xpBy,
+      xpByLesson: some(r, 0.5, () => defined({ '1-1': some(r, 0.7, () => int(r, 0, 50)), '2-3': some(r, 0.7, () => int(r, 0, 50)) }) as Record<string, number>),
       xpBackfill: some(r, 0.3, () => chance(r, 0.5)),
       lessonMs: some(r, 0.5, () => int(r, 0, 9) * 1000),
       lessonRuns: some(r, 0.5, () => int(r, 0, 4)),

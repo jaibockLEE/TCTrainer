@@ -5,6 +5,7 @@
  */
 import { jsonBytes, pageIdForCard, pageIdForMastery, pageNumber, SYNC_SKILLS, type PageOf } from './pages'
 import type { PageKind } from './types'
+import { MAX_LESSONS_PER_DAY, isLessonId } from './focus'
 
 export const MIN_TIME_MS = Date.UTC(2024, 0, 1)
 export const FUTURE_SLACK_MS = 5 * 60 * 1000
@@ -175,6 +176,17 @@ function checkDays(c: Check, d: Obj, pageId?: string) {
         const ks = Object.keys(day.xpBy)
         if (ks.length > 10) c.bad(p + '.xpBy', 'too many sources')
         for (const k of ks.slice(0, 10)) { c.str(p + '.xpBy key', k, 20); c.int(`${p}.xpBy.${k.slice(0, 20)}`, day.xpBy[k], 0, MAX_COUNT) }
+      }
+    }
+    if (day.xpByLesson !== undefined) {
+      if (!isObj(day.xpByLesson)) c.bad(p + '.xpByLesson', 'object expected')
+      else {
+        const ks = Object.keys(day.xpByLesson)
+        if (ks.length > MAX_LESSONS_PER_DAY) c.bad(p + '.xpByLesson', 'too many lessons')
+        for (const k of ks.slice(0, MAX_LESSONS_PER_DAY)) {
+          if (!isLessonId(k)) c.bad(p + '.xpByLesson key', 'lesson id expected')
+          else c.int(`${p}.xpByLesson.${k}`, day.xpByLesson[k], 0, MAX_COUNT)
+        }
       }
     }
     if (day.lessonMs !== undefined) c.int(p + '.lessonMs', day.lessonMs, 0, 86_400_000)

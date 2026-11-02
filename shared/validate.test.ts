@@ -188,3 +188,15 @@ describe('page ids', () => {
     expect(pageNumber('reviews', 'nodelimiter')).toBe(-1)
   })
 })
+
+describe('days: per-lesson XP bounds', () => {
+  const page = (xpByLesson: unknown) => ({ schema: 1, month: '2026-10', days: { '2026-10-05': { date: '2026-10-05', answers: {}, finished: [], xp: 50, xpByLesson } } })
+  it('accepts lesson ids with whole non-negative XP', () => expect(validatePage('days', page({ '1-1': 10, '2-3': 40 }), { now: NOW }).ok).toBe(true))
+  it.each([[{ b2: 5 }], [{ '2-3': -1 }], [{ '2-3': 1.5 }], [{ '0-1': 3 }], [{ '2-3': 'x' }], ['nope'], [[1]]])('rejects %j', (v) => {
+    expect(validatePage('days', page(v), { now: NOW }).ok).toBe(false)
+  })
+  it('rejects more than 40 lessons in one day', () => {
+    const many = Object.fromEntries(Array.from({ length: 41 }, (_, i) => [`${1 + Math.floor(i / 20)}-${(i % 20) + 1}`, 1]))
+    expect(validatePage('days', page(many), { now: NOW }).ok).toBe(false)
+  })
+})
