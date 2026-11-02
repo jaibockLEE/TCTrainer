@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { chineseVoices, speakText } from '../lib/audio'
 import { BackupError, backupFileName, createBackup, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
-import { db } from '../lib/db'
+import { useAuth } from '../lib/auth'
+import { clearProgress, resetCloud, resetPlan, type ResetChoice } from '../lib/sync'
 import { DAILY_GOALS, DEFAULT_GOAL, REVIEW_CAP } from '../lib/goal'
 import { CALIBRATION_RECORDINGS, loadVoiceProfile, resetVoiceProfile } from '../lib/tones/analyze'
 import type { Strictness } from '../lib/tones/classify'
@@ -46,11 +47,29 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
     location.reload()
   }
 
-  const resetProgress = async () => {
-    if (!confirm('Delete all your progress on this device? This cannot be undone.')) return
-    await db.cards.clear()
-    await db.reviews.clear()
+  const auth = useAuth()
+  const signedIn = auth.config.accounts && auth.status === 'signed-in'
+  const [askReset, setAskReset] = useState(false)
+  const [resetError, setResetError] = useState('')
+  const finishReset = async (choice?: ResetChoice) => {
+    const plan = resetPlan(signedIn, choice)
+    setResetError('')
+    let epoch: number | undefined
+    if (plan.eraseCloud) {
+      const res = await resetCloud()
+      if (!res.ok) {
+        setResetError("Couldn't reach your account, so nothing was erased. Check your connection and try again.")
+        return
+      }
+      epoch = res.epoch
+    }
+    await clearProgress({ cloudEpoch: epoch })
     location.reload()
+  }
+  const resetProgress = async () => {
+    if (resetPlan(signedIn).askCloud) { setAskReset(true); return }
+    if (!confirm('Delete all your progress on this device? This cannot be undone.')) return
+    await finishReset()
   }
 
   return (
@@ -212,6 +231,19 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
           </label>
           <button className="danger" onClick={resetProgress}>Reset progress</button>
         </div>
+        {askReset && (
+          <div className="restore-confirm" role="dialog" aria-label="Reset progress">
+            <strong>Reset your progress?</strong>
+            <p>This erases the progress on this device. It cannot be undone. Also erase the cloud copy?</p>
+            <p className="note small">If you keep the cloud copy, it will sync back to this device on the next sync, unless you sign out first.</p>
+            {resetError && <p className="note error-text" role="alert">{resetError}</p>}
+            <div className="buttons">
+              <button className="danger" onClick={() => finishReset('cloud-too')}>Erase this device and the cloud copy</button>
+              <button className="danger" onClick={() => finishReset('this-device-only')}>Erase this device only</button>
+              <button className="secondary" onClick={() => setAskReset(false)}>Cancel</button>
+            </div>
+          </div>
+        )}
         {restore && 'error' in restore && (
           <p className="note error-text" role="alert">{restore.error}</p>
         )}
@@ -226,6 +258,7 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
             </p>
             {restore.summary.rebuiltDays && <p className="note small">This older backup has no streak history; it will be rebuilt from the answers.</p>}
             <p className="note"><strong>This replaces all progress on this device, including guided-lesson progress.</strong></p>
+            {signedIn && <p className="note">Your account will be updated with the restored data (nothing in the cloud is deleted).</p>}
             <div className="buttons">
               <button className="danger" onClick={confirmRestore}>Replace my progress</button>
               <button className="secondary" onClick={exportData}>Back up this device first</button>

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { checkDayComplete, type Completion } from '../goal'
 import { db, today, type LessonProgress } from '../db'
 import { recordLessonAnswer, recordLessonRun } from '../progress'
+import { notifyActivity } from '../sync'
 
 export interface LessonResult {
   lessonId: string
@@ -50,6 +51,7 @@ export async function finishLesson(result: LessonResult, now = new Date()): Prom
   })
   await recordLessonRun(now)
   if (result.bonusXp) await recordLessonAnswer('lesson', 0, result.bonusXp, now)
+  notifyActivity() // a finished run: sync soon
   return checkDayComplete(now)
 }
 

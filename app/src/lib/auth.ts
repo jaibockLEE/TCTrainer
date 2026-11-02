@@ -5,6 +5,11 @@
 // (IndexedDB) is never touched by signing in or out.
 import { useEffect, useSyncExternalStore } from 'react'
 import { CSRF_HEADER, CSRF_HEADER_VALUE, type ConfigResponse } from '@shared'
+import { stopSync } from './sync'
+
+// The sync status store and its chip text live with the engine; re-exported so the account UI imports one module.
+export { useSyncStatus, describeStatus } from './sync'
+export type { SyncStatus } from './sync'
 
 // ---- types --------------------------------------------------------------------------------------
 
@@ -13,13 +18,15 @@ export type ApiFailure = 'network' | 'rate' | 'unavailable' | 'bad_code' | 'age_
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; kind: ApiFailure }
 
 export interface Device { id: string; label: string; lastUsed: number; current: boolean }
-export interface Me { email: string; createdAt: number; devices: Device[] }
+export interface Me { /** The server's user id (opaque). Missing on servers that predate it. */ id?: string; email: string; createdAt: number; devices: Device[] }
 export type AuthStatus = 'loading' | 'signed-out' | 'signed-in' | 'expired'
 export interface AuthState {
   config: ConfigResponse
   status: AuthStatus
   /** Masked (a***@x.com); the full address is never kept after sign-in. */
   email?: string
+  /** The server's user id, kept in memory only (the sync engine keeps its own copy in syncState). */
+  userId?: string
   devices?: Device[]
   /** True while a store action (sign out, revoke, delete, refresh) is running. */
   busy: boolean
@@ -54,19 +61,42 @@ function storeRemove(key: string) {
 
 let configPromise: Promise<ConfigResponse> | null = null
 
-/** Which optional features the server has switched on. Cached for the session. Never throws; any failure means OFF. */
+export const CONFIG_KEY = 'tctrainer.config'
+export const CONFIG_CACHE_MAX_AGE_MS = 30 * 86_400_000
+
+/** The last config the server really answered, if it is younger than 30 days. Used only when the server cannot be reached. */
+export function readCachedConfig(now = Date.now()): ConfigResponse | null {
+  try {
+    const raw = storeGet(CONFIG_KEY)
+    if (!raw) return null
+    const c = JSON.parse(raw) as { accounts?: unknown; leaderboard?: unknown; at?: unknown } | null
+    if (c && typeof c.at === 'number' && now - c.at >= 0 && now - c.at < CONFIG_CACHE_MAX_AGE_MS) {
+      return { accounts: c.accounts === true, leaderboard: c.leaderboard === true }
+    }
+  } catch { /* corrupt cache: ignore */ }
+  return null
+}
+
+/**
+ * Which optional features the server has switched on. Cached for the session. Never throws.
+ * An answer from the server (200, or a 4xx such as 404) is authoritative and replaces the stored copy. When the server
+ * cannot be reached (offline, timeout, 5xx, unreadable body) the last real answer is used if it is under 30 days old,
+ * so a cold start without a connection keeps the Account section and the Friends tab; with no usable copy: off.
+ */
 export function fetchConfig(): Promise<ConfigResponse> {
   configPromise ??= (async () => {
     const ctl = new AbortController()
     const timer = setTimeout(() => ctl.abort(), CONFIG_TIMEOUT_MS)
+    const remember = (c: ConfigResponse) => { storeSet(CONFIG_KEY, JSON.stringify({ ...c, at: Date.now() })); return c }
     try {
       const res = await fetch('/api/config', { credentials: 'same-origin', signal: ctl.signal })
-      if (!res.ok) return CONFIG_OFF
+      if (res.status >= 400 && res.status < 500) return remember(CONFIG_OFF)
+      if (!res.ok) return readCachedConfig() ?? CONFIG_OFF
       const j: unknown = await res.json()
       const o = (j && typeof j === 'object' ? j : {}) as Record<string, unknown>
-      return { accounts: o.accounts === true, leaderboard: o.leaderboard === true }
+      return remember({ accounts: o.accounts === true, leaderboard: o.leaderboard === true })
     } catch {
-      return CONFIG_OFF
+      return readCachedConfig() ?? CONFIG_OFF
     } finally {
       clearTimeout(timer)
     }
@@ -130,8 +160,8 @@ export function maskEmail(email: string): string {
  * on its own, so say so; a 401 without one is just "not signed in". Offline with a marker keeps the learner
  * looking signed in (their data is on the device either way).
  */
-export function statusFromMe(marker: AuthMarker | null, res: ApiResult<Me>): { status: AuthStatus; email?: string; devices?: Device[] } {
-  if (res.ok) return { status: 'signed-in', email: res.data.email, devices: res.data.devices }
+export function statusFromMe(marker: AuthMarker | null, res: ApiResult<Me>): { status: AuthStatus; email?: string; userId?: string; devices?: Device[] } {
+  if (res.ok) return { status: 'signed-in', email: res.data.email, userId: res.data.id, devices: res.data.devices }
   if (res.kind === 'unauthorised') return marker ? { status: 'expired', email: marker.emailMasked } : { status: 'signed-out' }
   if (marker && (res.kind === 'network' || res.kind === 'rate' || res.kind === 'unavailable')) return { status: 'signed-in', email: marker.emailMasked }
   return { status: 'signed-out' }
@@ -184,7 +214,7 @@ export async function verifyCode(email: string, code: string): Promise<ApiResult
   if (res.ok) {
     const masked = maskEmail(res.data.user.email)
     writeMarker(masked)
-    setState({ status: 'signed-in', email: masked, devices: undefined, error: null })
+    setState({ status: 'signed-in', email: masked, userId: res.data.user.id, devices: undefined, error: null })
     void refresh()
   }
   return res
@@ -195,7 +225,7 @@ export async function getMe(): Promise<ApiResult<Me>> {
   if (!res.ok) return res
   const d = res.data as Partial<Me> | null
   if (!d || typeof d.email !== 'string') return { ok: false, kind: 'other' }
-  return { ok: true, data: { email: d.email, createdAt: Number(d.createdAt) || 0, devices: Array.isArray(d.devices) ? d.devices : [] } }
+  return { ok: true, data: { id: typeof d.id === 'string' ? d.id : undefined, email: d.email, createdAt: Number(d.createdAt) || 0, devices: Array.isArray(d.devices) ? d.devices : [] } }
 }
 
 export function startDelete() {
@@ -210,7 +240,7 @@ export async function confirmDelete(code: string) {
 /** An authed call that came back 401 means the session ended: show the banner. */
 async function guard<T>(p: Promise<ApiResult<T>>): Promise<ApiResult<T>> {
   const res = await p
-  if (!res.ok && res.kind === 'unauthorised' && state.status === 'signed-in') setState({ status: 'expired' })
+  if (!res.ok && res.kind === 'unauthorised' && state.status === 'signed-in') { stopSync(); setState({ status: 'expired' }) }
   return res
 }
 
@@ -229,13 +259,14 @@ export const isSignedIn = () => state.status === 'signed-in'
 
 /** Back to "signed out" without touching any study data. */
 function endSession() {
+  stopSync()
   clearMarker()
-  setState({ status: 'signed-out', email: undefined, devices: undefined, error: null })
+  setState({ status: 'signed-out', email: undefined, userId: undefined, devices: undefined, error: null })
 }
 
 /** Called by other modules (the sync engine) when any call comes back 401. */
 export function markExpired() {
-  if (state.status === 'signed-in') setState({ status: 'expired' })
+  if (state.status === 'signed-in') { stopSync(); setState({ status: 'expired' }) }
 }
 /** "Dismiss" on the expired banner: forget the marker and look signed out. */
 export function dismissExpired() { endSession() }
@@ -293,13 +324,6 @@ export function useAuth(): AuthState {
   useEffect(() => { void initAuth() }, [])
   return useSyncExternalStore(subscribeAuth, getAuthState, getAuthState)
 }
-
-// ---- sync status (stub) -------------------------------------------------------------------------
-
-export interface SyncStatus { state: 'off' | 'idle' | 'syncing' | 'paused' | 'error'; lastSyncedAt?: number }
-const SYNC_OFF: SyncStatus = { state: 'off' }
-/** STUB: the sync engine package replaces this. The account panel already renders a chip from it. */
-export function useSyncStatus(): SyncStatus { return SYNC_OFF }
 
 /** Test helper: forget cached config/state. */
 export function resetAuthForTests() {

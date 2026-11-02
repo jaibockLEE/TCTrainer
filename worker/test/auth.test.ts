@@ -146,6 +146,7 @@ describe('sign-in flow', () => {
     const me = await h.api('GET', '/api/account/me', undefined, { cookie })
     expect(me.status).toBe(200)
     expect(await me.json()).toEqual({
+      id: expect.any(String),
       email: 'n***@example.test',
       createdAt: T0,
       devices: [{ id: 'device-aaaa1111', label: 'Test phone', lastUsed: T0, current: true }],

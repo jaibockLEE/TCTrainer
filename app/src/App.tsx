@@ -12,6 +12,7 @@ import { useActiveTimer } from './lib/activeTime'
 import { checkDayComplete } from './lib/goal'
 import { syncNotifications } from './lib/notifications'
 import { recordLessonTime } from './lib/progress'
+import { useSyncBoot } from './lib/syncBoot'
 
 const GuidedLesson = lazy(() => import('./components/lesson/GuidedLesson'))
 
@@ -50,6 +51,8 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0) }, [view])
   // Tell the reminder server this device is still in use (and today's progress).
   useEffect(() => { syncNotifications() }, [])
+  // Optional account: start/stop the sync engine with the session (does nothing when accounts are off).
+  useSyncBoot()
 
   const start = (title: string, cards: StudyCard[], options: SessionOptions = {}) =>
     setView((back) => ({ name: 'review', title, cards, options, back }))

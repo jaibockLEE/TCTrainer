@@ -60,6 +60,54 @@ describe('fetchConfig', () => {
   })
 })
 
+describe('fetchConfig offline cache', () => {
+  const OFF = { accounts: false, leaderboard: false }
+  const stored = () => JSON.parse(localStorage.getItem('tctrainer.config') ?? 'null') as { accounts: boolean; leaderboard: boolean; at: number } | null
+  const offline = () => fetchMock.mockImplementation(async () => { throw new TypeError('offline') })
+  it('stores a real answer and uses it when the network fails', async () => {
+    fetchMock.mockResolvedValue(reply(200, ON))
+    await fetchConfig()
+    expect(stored()).toMatchObject(ON)
+    resetAuthForTests()
+    offline()
+    expect(await fetchConfig()).toEqual(ON)
+  })
+  it('also falls back on a 5xx and an unreadable body', async () => {
+    localStorage.setItem('tctrainer.config', JSON.stringify({ ...ON, at: Date.now() - 86_400_000 }))
+    fetchMock.mockImplementation(async () => reply(503, {}))
+    expect(await fetchConfig()).toEqual(ON)
+    resetAuthForTests(); localStorage.setItem('tctrainer.config', JSON.stringify({ ...ON, at: Date.now() }))
+    fetchMock.mockImplementation(async () => new Response('<html>', { status: 200 }))
+    expect(await fetchConfig()).toEqual(ON)
+  })
+  it('an authoritative OFF (200 with false flags, or 404) overwrites the cache', async () => {
+    localStorage.setItem('tctrainer.config', JSON.stringify({ ...ON, at: Date.now() }))
+    fetchMock.mockResolvedValue(reply(200, OFF))
+    expect(await fetchConfig()).toEqual(OFF)
+    expect(stored()).toMatchObject(OFF)
+    resetAuthForTests(); localStorage.setItem('tctrainer.config', JSON.stringify({ ...ON, at: Date.now() }))
+    fetchMock.mockResolvedValue(reply(404, { error: 'not_found' }))
+    expect(await fetchConfig()).toEqual(OFF)
+    resetAuthForTests()
+    offline()
+    expect(await fetchConfig()).toEqual(OFF)
+  })
+  it('ignores a cache older than 30 days', async () => {
+    localStorage.setItem('tctrainer.config', JSON.stringify({ ...ON, at: Date.now() - 31 * 86_400_000 }))
+    offline()
+    expect(await fetchConfig()).toEqual(OFF)
+  })
+  it('ignores a corrupt cache, and works when storage is broken', async () => {
+    localStorage.setItem('tctrainer.config', '{nope')
+    offline()
+    expect(await fetchConfig()).toEqual(OFF)
+    resetAuthForTests()
+    vi.stubGlobal('localStorage', brokenStorage)
+    fetchMock.mockResolvedValue(reply(200, ON))
+    expect(await fetchConfig()).toEqual(ON)
+  })
+})
+
 describe('device id', () => {
   it('is 16 random bytes as base64url, generated once and kept', () => {
     const id = getDeviceId()

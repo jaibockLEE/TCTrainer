@@ -7,6 +7,8 @@ export { useSyncStatus, describeStatus, syncStatusStore, createStatusStore } fro
 export type { SyncStatus, SyncState } from './status'
 export { prepareSignIn, clearLocalStudy } from './switching'
 export type { SwitchDecision, PrepareResult } from './switching'
+export { resetCloud, resetPlan, clearProgress, RESET_NOTE_LOCAL_ONLY } from './cloud'
+export type { ResetChoice, ResetPlan } from './cloud'
 export { createSyncEngine, backoffDelay } from './engine'
 
 const DEVICE_KEY = 'tctrainer.deviceId'
