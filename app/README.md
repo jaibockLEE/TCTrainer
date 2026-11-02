@@ -182,8 +182,16 @@ Cannot be fixed from a web page:
 
 - iOS asks for the microphone again each time a home-screen app is opened after being closed (a WebKit limitation).
 - **The ping** is most likely the system dictation sound that plays when speech recognition starts. It cannot be
-  suppressed from web code, so "Check words by voice (may play a sound on iPhone)" is off by default in an iPhone
-  home-screen app and the app then checks tones only. Turn it on to try word checking; recognition is unreliable in home-screen apps.
+  suppressed from web code, so "Check words by voice" is off by default in an iPhone home-screen app and the app
+  then checks tones only. Where the browser has a recogniser, the speaking screens offer a one-tap "Turn on word
+  checking" (`components/WordCheckNotice.tsx`, `lib/wordCheck.ts`) with one honest note about the permission and the
+  sound; recognition is unreliable in home-screen apps, so if it is refused (`not-allowed`, `service-not-allowed`,
+  `audio-capture`) the screen says so, that attempt and later ones in the session are tones-only (the recording is
+  never affected), and "Try word checking again" re-enables it.
+- **Syllable boundaries.** The tone check knows how many syllables to expect, so `lib/tones/segment.ts` finds exactly
+  that many by dynamic programming over loudness, voicing and valley evidence with duration priors (the earlier
+  free-form detector remains as the fallback, and is used for one-syllable targets). Quiet recordings are brought
+  up to level before pitch tracking (`normalizeGain`). Measured on synthetic speech only (`segment.test.ts`); not on real iPhone audio.
 - Ambient audio and the silent switch, as above.
 
 ## Running it

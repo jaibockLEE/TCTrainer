@@ -7,11 +7,13 @@ import { gradeSpeaking } from '../../lib/grading'
 import { useSettings } from '../../lib/settings'
 import { analyzeLearner, analyzeModel, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../lib/tones/analyze'
 import { expectedSyllables } from '../../lib/tones/classify'
-import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, recognitionSupported, type RecognitionOutcome } from '../../lib/voice'
+import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, type RecognitionOutcome } from '../../lib/voice'
 import { biasPhrases, matchSegments, summarize, speechVerdict, type HeardSegment } from '../../lib/speechMatch'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { SpeechResult } from '../SpeechResult'
+import { WordCheckNotice } from '../WordCheckNotice'
+import { useSpeechDenied } from '../../lib/wordCheck'
 import { ToneChart } from '../ToneChart'
 import { AnswerButtons, ContinueButton, NextButton, WordAnswer, type ExerciseProps } from './common'
 
@@ -29,6 +31,7 @@ type ToneState =
  */
 export function Speak({ card, word, onGrade }: ExerciseProps) {
   const { toneStrictness } = useSettings()
+  const denied = useSpeechDenied()
   const expected = useMemo(() => expectedSyllables(word.pinyin), [word.pinyin])
   const [phase, setPhase] = useState<Phase>('ready')
   const [hint, setHint] = useState(false)
@@ -205,6 +208,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
         {phase === 'ready' && canRecord && micError && micFails >= 2 && (
           <button className="secondary reset-mic" onClick={resetMicrophone}>Reset microphone</button>
         )}
+        {phase === 'ready' && <WordCheckNotice quietIfUnsupported />}
         {noSpeech && phase === 'ready' && (
           <p className="note">Didn't hear anything. Tap Record and say the word, a little closer to the microphone.</p>
         )}
@@ -248,7 +252,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
             </div>
 
             {words && <SpeechResult words={words} verdict={{ ...verdict, message: words.pass ? 'The word came through.' : 'The word was not recognised. Try again, speaking a bit slower.' }} />}
-            {canRecognize && (
+            {canRecognize && !denied && (
               <div className="recognize">
                 {heard === 'listening' && <p className="note">Listening... say the word now.</p>}
                 {heard !== 'listening' && !words && (
@@ -263,8 +267,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
                 <p className="note small">Speech recognition is done by your browser's online service.</p>
               </div>
             )}
-            {!canRecognize && recognitionSupported() && <p className="note small">Word checking is off (see Settings, Tone checking). Your tones are checked from the recording.</p>}
-            {!canRecognize && !recognitionSupported() && <p className="note small">Words can't be checked in this browser. Your tones are checked from the recording.</p>}
+            <WordCheckNotice />
             {autoGrade !== undefined && (
               <p className="note">The tone check is a guide. If it got you wrong, correct it below.</p>
             )}

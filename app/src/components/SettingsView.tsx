@@ -173,12 +173,12 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
         ))}
         <label className="radio">
           <input type="checkbox" checked={s.voiceWordCheck} onChange={(e) => updateSettings({ voiceWordCheck: e.target.checked })} />
-          Check words by voice (may play a sound on iPhone)
+          Check words by voice (iPhone asks for speech-recognition permission and may play a sound)
         </label>
         <p className="note small">
           Your browser's speech recognition checks that you said the right words, on top of the tone check.
           On an iPhone, starting it can play the system dictation sound, and in a home-screen app it is
-          often unavailable, so it is off there by default. With it off, your tones are still checked from the recording.
+          often unavailable, so it is off there by default; you can also turn it on with one tap on a speaking screen. With it off, your tones are still checked from the recording.
         </p>
         <p className="note">
           {calibration >= CALIBRATION_RECORDINGS

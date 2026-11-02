@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { matchSegments } from './speechMatch'
+import { clearSpeechDenied } from './wordCheck'
 import {
   Capture, LISTEN_IDLE_MS, MAX_RECOGNITION_RESTARTS, RECOGNITION_GRACE_MS, TranscriptCollector, listenOnce, probeOnDeviceRecognition,
   resetOnDeviceProbe, setConcurrentCaptureUnreliable, startRecognition, type RecognitionLike, type RecognitionSession, type RecorderLike,
@@ -51,6 +52,7 @@ beforeEach(() => {
   FakeRec.instances = []
   FakeRec.throwOnStart = false
   setConcurrentCaptureUnreliable(false)
+  clearSpeechDenied()
   resetOnDeviceProbe()
 })
 afterEach(() => {

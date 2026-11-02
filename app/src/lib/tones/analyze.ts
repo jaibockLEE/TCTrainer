@@ -1,7 +1,7 @@
 // Ties the tone pipeline together: decode audio → pitch → syllables → tones.
 import { getAnalysisContext } from '../audioContext'
 import { classifyTones, expectedSyllables, shapeOf, syllableContour, type ExpectedSyllable, type Strictness, type ToneResult } from './classify'
-import { cleanPitch, medianSemitones, SAMPLE_RATE, trackPitch } from './pitch'
+import { cleanPitch, medianSemitones, normalizeGain, SAMPLE_RATE, trackPitch } from './pitch'
 import { segmentSyllables } from './segment'
 
 export interface ToneAnalysis extends ToneResult {
@@ -27,7 +27,7 @@ export interface AnalyzeOptions {
 export function analyzeSamples(samples: Float32Array, pinyin: string, opts: AnalyzeOptions = {}): ToneAnalysis | null {
   const expected = opts.expectedOverride ?? expectedSyllables(pinyin)
   if (!expected.length) return null
-  const frames = cleanPitch(trackPitch(samples))
+  const frames = cleanPitch(trackPitch(normalizeGain(samples)))
   // Neutral-tone syllables are short; weight the expected durations accordingly.
   const segments = segmentSyllables(frames, expected.map((e) => (e.tone === 5 ? 0.6 : 1)))
   const own = medianSemitones(frames)
