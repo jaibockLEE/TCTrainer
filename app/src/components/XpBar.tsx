@@ -16,8 +16,8 @@ export function XpBar({ onOpenProgress }: { onOpenProgress?: () => void } = {}) 
       <div className="xp-row">
         <strong className="xp-level">{m.heading}</strong>
         <span className="xp-detail">{m.detail}</span>
+        {onOpenProgress && <button type="button" className="xp-more" onClick={onOpenProgress}>Progress</button>}
       </div>
-      {onOpenProgress && <button type="button" className="xp-more" onClick={onOpenProgress}>Progress</button>}
       <div
         className="xp-track"
         role="progressbar"

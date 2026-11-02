@@ -115,7 +115,7 @@ export async function progress() {
   await goHome(page)
   const card = await text(page, '.weekly-card')
   check('Home weekly card shows "This week 300 / 500 XP"', /This week 300 \/ 500 XP/.test(card ?? ''), card ?? '')
-  check('the weekly card sits under the XP bar', await page.evaluate(() => document.querySelector('.xp-card')?.nextElementSibling?.classList.contains('weekly-card') ?? false))
+  check('the XP bar leads Home and the weekly card is on it', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && !!document.querySelector('.weekly-card')))
   check('weekly card has a progressbar', await exists(page, '.weekly-card [role="progressbar"]'))
   await snap(page, 'home-weekly-light-390')
   await clickIn(page, '.weekly-card button', 'Progress')

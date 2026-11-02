@@ -95,10 +95,10 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
 
   return (
     <section className="home">
-      <DailyGoal progress={progress} />
-      {/* The primary action comes first; XP and the weekly goal are secondary and sit below it. */}
-      <GuidedPanel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} />
+      {/* The level and XP bar leads the page; then the daily goal and the primary action; the weekly goal sits below. */}
       <XpBar onOpenProgress={onOpenProgress} />
+      <DailyGoal progress={progress} />
+      <GuidedPanel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} />
       <WeeklyCard onOpenProgress={onOpenProgress} />
       <div className="today panel">
         <h2>Study</h2>

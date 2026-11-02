@@ -78,7 +78,7 @@ export function GuidedPanel({ index, progress, active, onGuided }: Props) {
       )}
       {offline && <p className="note">Needs a connection unless the book is saved offline.</p>}
       <details className="guided-picker">
-        <summary>Choose a guided lesson</summary>
+        <summary>Choose another lesson</summary>
         {books.map(([book, lessons]) => {
           const doneCount = lessons.filter((l) => progress.has(lessonKey(l.book, l.lesson))).length
           return (

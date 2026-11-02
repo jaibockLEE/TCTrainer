@@ -15,6 +15,7 @@ export async function homeGuided() {
   check('lesson list rows have a Guided button', await exists(page, '.lesson-guided'))
   const practice = await page.evaluate(() => [...document.querySelectorAll('.today button.secondary')].map((b) => b.textContent ?? ''))
   check('Study panel offers Review due words with a count (or Nothing due)', practice.some((t) => /^(Review due words \(\d+\)|Nothing due)$/.test(t.trim())), practice.join(' | '))
+  check('the level/XP bar is the first thing on Home, once', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1))
   check('no horizontal overflow at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
 
   // On a phone the button can sit under the fixed tab bar until scrolled; a student scrolls it clear first.
@@ -35,5 +36,50 @@ export async function homeGuided() {
   const d = await dbDump(page)
   const day = (d.days ?? []).find((x) => x.lessonMs > 0)
   check('day record has lessonMs > 0 after time in a lesson', !!day && day.lessonMs >= 3000, JSON.stringify(day ?? d.days))
+  await ctx.close()
+  await nextInSequence()
+}
+
+/** Writes finished guided lessons into the app's database: rows are [lessonId, minutesAgo]. */
+async function seedLessons(page, rows) {
+  await page.evaluate((rows) => new Promise((res, rej) => {
+    const r = indexedDB.open('tctrainer')
+    r.onerror = () => rej(r.error)
+    r.onsuccess = () => {
+      const db = r.result
+      const tx = db.transaction('lessons', 'readwrite')
+      const st = tx.objectStore('lessons')
+      st.clear()
+      for (const [lessonId, ago] of rows) st.put({ lessonId, completedAt: new Date(Date.now() - ago * 60000), runs: 1, bestAccuracy: 0.9, lastAccuracy: 0.9, xpTotal: 10, missed: {} })
+      tx.oncomplete = () => { db.close(); res() }
+      tx.onerror = () => rej(tx.error)
+    }
+  }), rows)
+}
+
+async function suggested(page) {
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.guided-panel .where', { timeout: 8000 })
+  return text(page, '.guided-panel .where')
+}
+
+async function nextInSequence() {
+  console.log('\n== Home: next guided lesson follows the last completed one ==')
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'HN' })
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ dailyGoal: 40, activeLessons: ['1-1', '1-2'] })))
+  await page.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
+  await seedLessons(page, [['1-1', 500], ['1-2', 400], ['2-1', 20], ['2-2', 10]])
+  check('B2L2 finished, only Book 1 ticked: Home suggests Book 2 Lesson 3', (await suggested(page)) === 'Book 2 · Lesson 3', await text(page, '.guided-panel'))
+  check('there is a "Choose another lesson" picker', /Choose another lesson/.test((await text(page, '.guided-picker summary')) ?? ''))
+  await seedLessons(page, [['1-1', 500], ['1-2', 400], ['2-3', 20], ['2-4', 10]])
+  check('latest completed is B2L4: suggests Book 2 Lesson 5 (not the ticked Book 1)', (await suggested(page)) === 'Book 2 · Lesson 5')
+  await seedLessons(page, [['1-9', 20], ['1-10', 10]])
+  check('last lesson of Book 1 done: suggests Book 2 Lesson 1', (await suggested(page)) === 'Book 2 · Lesson 1')
+  await seedLessons(page, [['1-2', 30], ['1-3', 20], ['1-1', 10]])
+  check('completed lessons are skipped: after B1L1 comes Book 1 Lesson 4', (await suggested(page)) === 'Book 1 · Lesson 4')
+  await seedLessons(page, [])
+  check('no history: first lesson of the first ticked book (Book 1 Lesson 1)', (await suggested(page)) === 'Book 1 · Lesson 1')
   await ctx.close()
 }
