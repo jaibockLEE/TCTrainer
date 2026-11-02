@@ -7,6 +7,7 @@ import { canCreateGroups, roleOfUser, type Role } from '../auth/roles'
 import { isResponse, requireSession } from '../auth/session'
 import { AVATARS, customNamesAllowed, generateAvatar, generateNickname, isAvatar, validateGroupName, validateName } from '../board/names'
 import { effectiveFocus, focusStartWeek, loadFocusRows, parseFocusBody, purgeFocusData, saveFocus, upcomingFocus, type EffectiveFocus } from '../board/focus'
+import { decryptCode, encryptCode } from '../board/vault'
 import { addDaysStr, currentWeek, isMonday, recomputeWeeklyScores } from '../board/scores'
 import type { Db, Stmt } from '../db'
 import { errorResponse, json } from '../http'
@@ -43,6 +44,17 @@ function newCode(): string {
     if (out.length === CODE_LENGTH_GROUP) break
   }
   return out.length === CODE_LENGTH_GROUP ? out : newCode()
+}
+
+const NO_STORE = { 'Cache-Control': 'no-store' }
+
+/** The encrypted copy for the admin's re-copyable invite link; null (never an error) when it cannot be made. */
+async function codeEnc(env: RouteContext['env'], groupId: string, code: string): Promise<string | null> {
+  try {
+    return await encryptCode(env, groupId, code)
+  } catch {
+    return null
+  }
 }
 
 async function codeHash(env: RouteContext['env'], code: string): Promise<string> {
@@ -310,7 +322,7 @@ async function createGroup({ request, env, db }: RouteContext): Promise<Response
     const code = newCode()
     try {
       await db.batch([
-        db.prepare('INSERT INTO groups (id, name, code_hash, owner_id, xp_ranking, created) VALUES (?, ?, ?, ?, 1, ?)').bind(id, name.value, await codeHash(env, code), s.userId, now),
+        db.prepare('INSERT INTO groups (id, name, code_hash, code_enc, owner_id, xp_ranking, created) VALUES (?, ?, ?, ?, ?, 1, ?)').bind(id, name.value, await codeHash(env, code), await codeEnc(env, id, code), s.userId, now),
         db.prepare("INSERT INTO memberships (group_id, user_id, joined, role) VALUES (?, ?, ?, 'owner')").bind(id, s.userId, now),
       ])
     } catch {
@@ -318,7 +330,7 @@ async function createGroup({ request, env, db }: RouteContext): Promise<Response
     }
     await recomputeWeeklyScores(db, s.userId, now)
     await logEvent('board-group-create', 201, s.userId)
-    return json({ group: { id, name: name.value, role: 'owner', memberCount: 1 }, code }, 201)
+    return json({ group: { id, name: name.value, role: 'owner', memberCount: 1 }, code }, 201, NO_STORE)
   }
   return errorResponse('unavailable')
 }
@@ -372,13 +384,29 @@ async function rotateCode({ request, env, db }: RouteContext, groupId: string): 
   for (let attempt = 0; attempt < 3; attempt++) {
     const code = newCode()
     try {
-      await db.prepare('UPDATE groups SET code_hash = ? WHERE id = ?').bind(await codeHash(env, code), a.id).run()
-      return json({ code })
+      // the hash and the encrypted copy change together, so an old link can never be revealed again
+      await db.prepare('UPDATE groups SET code_hash = ?, code_enc = ? WHERE id = ?').bind(await codeHash(env, code), await codeEnc(env, a.id, code), a.id).run()
+      return json({ code }, 200, NO_STORE)
     } catch {
       // duplicate code: try another
     }
   }
   return errorResponse('unavailable')
+}
+
+/**
+ * Admin-only (mayManage, same as rotate): the current join code again, so the invite link can be copied any time.
+ * `available: false` for groups made before invite links existed (no encrypted copy) or if it cannot be decrypted;
+ * the admin rotates the code once to get a shareable link. Never cached; never logged.
+ */
+async function revealInvite({ request, env, db }: RouteContext, groupId: string): Promise<Response> {
+  const s = await requireSession(request, env, db, nowMs(env))
+  if (isResponse(s)) return s
+  const a = await manageGroup(env, db, groupId, s.userId)
+  if (a instanceof Response) return a
+  const row = await db.prepare('SELECT code_enc FROM groups WHERE id = ?').bind(a.id).first<{ code_enc: string | null }>()
+  const code = await decryptCode(env, a.id, row?.code_enc ?? null)
+  return json(code ? { available: true, code } : { available: false }, 200, NO_STORE)
 }
 
 /** Owner-only member list: keys, nicknames and whether a nickname has been reported. No ids, no scores. */
@@ -668,12 +696,13 @@ export const boardRoutes: RouteHandler = async (c) => {
   if (path === '/api/board/profile') return m === 'PUT' ? putProfile(c) : null
   if (path === '/api/board/groups') return m === 'POST' ? createGroup(c) : null
   if (path === '/api/board/join') return m === 'POST' ? joinGroup(c) : null
-  const g = /^\/api\/board\/groups\/([^/]+)\/(leave|rotate-code|report|members|focus)$/.exec(path)
+  const g = /^\/api\/board\/groups\/([^/]+)\/(leave|rotate-code|invite|report|members|focus)$/.exec(path)
   if (g) {
     const [, id, action] = g as unknown as [string, string, string]
     if (action === 'focus') return m === 'GET' ? getFocus(c, id) : m === 'PUT' ? putFocus(c, id) : null
     if (action === 'leave' && m === 'POST') return leave(c, id)
     if (action === 'rotate-code' && m === 'POST') return rotateCode(c, id)
+    if (action === 'invite' && m === 'GET') return revealInvite(c, id)
     if (action === 'report' && m === 'POST') return report(c, id)
     if (action === 'members' && m === 'GET') return listMembers(c, id)
     return null

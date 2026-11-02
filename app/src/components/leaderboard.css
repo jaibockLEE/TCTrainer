@@ -32,6 +32,12 @@
 .lb-code-shown { font-weight: 700 !important; }
 .lb-code-panel { border: 2px solid var(--learned); border-radius: var(--radius); padding: 12px; margin: 12px 0; background: var(--surface); }
 
+.lb-link { font-size: 0.9rem !important; letter-spacing: 0 !important; text-transform: none !important; overflow: hidden; text-overflow: ellipsis; }
+.lb-invite { border: 2px solid var(--accent); }
+.lb-invite .lb-invite-code { font-weight: 700; letter-spacing: 0.15em; }
+.lb-invite-note { margin: 8px 0; padding: 4px 12px; }
+.lb-invite-note p { margin: 8px 0; overflow-wrap: anywhere; }
+.lb-invite-note button { min-height: 44px; }
 .lb-check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .lb-check input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
 

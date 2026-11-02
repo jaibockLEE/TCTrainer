@@ -21,6 +21,14 @@ describe('shouldShowLanding', () => {
     ['a saved lesson run exists', { hasSavedRun: true }],
     ['already shown this session (no storage)', { shownThisSession: true }],
   ])('hides when %s', (_n, o) => expect(show(o)).toBe(false))
+
+  it('a waiting group invite shows it to a signed-out learner even after skipping, but never signed in, offline or with accounts off', () => {
+    expect(show({ invite: true, choice: 'skipped', hasSavedRun: true, shownThisSession: true })).toBe(true)
+    expect(show({ invite: true, signedIn: true })).toBe(false)
+    expect(show({ invite: true, online: false })).toBe(false)
+    expect(show({ invite: true, accountsEnabled: false })).toBe(false)
+    expect(show({ invite: true, authResolved: false })).toBe(false)
+  })
 })
 
 class FakeStorage {

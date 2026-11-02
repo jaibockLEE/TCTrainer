@@ -8,6 +8,7 @@
 .landing ul { margin: 8px 0; padding-left: 22px; }
 .landing .landing-signin { border-top: 0; margin-top: 8px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .landing .landing-signin .buttons button, .landing-skip button { min-height: 44px; }
+.landing .landing-invite { border: 2px solid var(--accent); border-radius: 10px; padding: 4px 12px; margin: 12px 0; background: var(--surface-2); overflow-wrap: anywhere; }
 .landing-skip { margin-top: 20px; display: flex; flex-direction: column; align-items: stretch; }
 .landing-wait { text-align: center; margin-top: 40vh; }
 @media (prefers-reduced-motion: no-preference) {

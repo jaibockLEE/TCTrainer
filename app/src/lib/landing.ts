@@ -19,11 +19,14 @@ export interface LandingInput {
   hasSavedRun: boolean
   /** Only when storage is unavailable: the screen was already shown once this session. */
   shownThisSession: boolean
+  /** A group invite link is waiting: a signed-out learner sees the sign-in screen even if they skipped it before. */
+  invite?: boolean
 }
 
-/** True only for a brand-new, signed-out, online learner on a server with accounts on. */
+/** True only for a brand-new, signed-out, online learner on a server with accounts on (or anyone signed out with an invite waiting). */
 export function shouldShowLanding(i: LandingInput): boolean {
   if (!i.authResolved || !i.accountsEnabled) return false
+  if (i.invite) return !i.signedIn && i.online
   if (i.signedIn || i.choice !== null || i.shownThisSession) return false
   if (!i.online || i.hasSavedRun) return false
   return true

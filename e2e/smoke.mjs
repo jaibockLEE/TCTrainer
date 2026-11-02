@@ -1,6 +1,6 @@
 // Browser smoke tests against the production build in ../app/dist.
 //   node smoke.mjs                  default CI set: guided run + Dexie upgrade/backups + offline
-//   node smoke.mjs --only=lesson    guided run only   (also: home | landing | xp | progress | mastery | write | sentences | mic | account | board | dexie | offline | coverage)
+//   node smoke.mjs --only=lesson    guided run only   (also: home | landing | xp | progress | mastery | write | sentences | mic | account | board | invite | dexie | offline | coverage)
 //   node smoke.mjs --full           default set + play every lesson in lessons/index.json (slow; --book=N limits it)
 // Env: E2E_PORT (default: any free port), E2E_LESSON (e.g. 4-5), E2E_CHROME (path to a Chrome/Chromium binary).
 // Exits non-zero when any check fails.
@@ -45,6 +45,7 @@ try {
     ['landing', async () => (await import('./lib/landing.mjs')).landing()],
     ['account', async () => (await import('./lib/account.mjs')).account()],
     ['board', async () => { const m = await import('./lib/board.mjs'); await m.board(); await m.boardFocus() }],
+    ['invite', async () => (await import('./lib/invite.mjs')).invite()],
     ['mic', async () => (await import('./lib/mic.mjs')).mic()],
     ['dexie', async () => (await import('./lib/data.mjs')).dexie()],
     ['offline', async () => (await import('./lib/data.mjs')).offline()],

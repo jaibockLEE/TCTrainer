@@ -212,6 +212,10 @@ export const joinGroup = (code: string) =>
 export const leaveGroupApi = (id: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/leave`)
 export const rotateCode = (id: string) =>
   parsed(api('POST', `/api/board/groups/${enc(id)}/rotate-code`), (d) => (isObj(d) && typeof d.code === 'string' ? d.code : null))
+/** Admin-only: the current join code again (for the invite link). `null` = no stored copy yet: rotate the code once. */
+export const revealInviteCode = (id: string) =>
+  parsed(api('GET', `/api/board/groups/${enc(id)}/invite`), (d) =>
+    isObj(d) && d.available === true && typeof d.code === 'string' ? { code: d.code } : isObj(d) && d.available === false ? { code: null } : null)
 export const listMembers = (id: string) =>
   parsed(api('GET', `/api/board/groups/${enc(id)}/members`), (d) => {
     if (!isObj(d) || !Array.isArray(d.members)) return null
