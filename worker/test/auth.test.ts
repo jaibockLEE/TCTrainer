@@ -594,10 +594,10 @@ describe('account deletion', () => {
     expect(await h.count('users')).toBe(1)
   })
 
-  it('keeps the export endpoint at 501 for the sync package', async () => {
+  it('serves the export endpoint (details in sync.test.ts)', async () => {
     const h = harness()
     const a = await h.signIn('a@x.test')
-    expect((await h.api('GET', '/api/account/export', undefined, { cookie: a.cookie })).status).toBe(501)
+    expect((await h.api('GET', '/api/account/export', undefined, { cookie: a.cookie })).status).toBe(200)
   })
 })
 

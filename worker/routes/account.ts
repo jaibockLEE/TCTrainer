@@ -1,3 +1,4 @@
+import { pagesToBackup, type PageKind } from '../../shared'
 import { logEvent, nowMs } from '../auth/clock'
 import { BAD_CODE_MESSAGE, checkCode, issueAndSend, spendCode } from '../auth/otp'
 import { clearCookie, isResponse, requireSession } from '../auth/session'
@@ -28,6 +29,21 @@ async function me({ request, env, db }: RouteContext): Promise<Response> {
     createdAt: user.created,
     devices: rows.results.map((r) => ({ id: r.device, label: r.label ?? '', lastUsed: r.last_used, current: r.device === s.deviceId })),
   })
+}
+
+/** GET /api/account/export: the user's synced pages rebuilt as an app backup file (format 5). */
+async function exportData({ request, env, db }: RouteContext): Promise<Response> {
+  const now = nowMs(env)
+  const s = await requireSession(request, env, db, now)
+  if (isResponse(s)) return s
+  try {
+    const rows = await db.prepare('SELECT kind, data FROM pages WHERE user_id = ? ORDER BY kind, page').bind(s.userId).all<{ kind: PageKind; data: string }>()
+    const backup = pagesToBackup(rows.results.map((r) => ({ kind: r.kind, data: JSON.parse(r.data) as unknown })), new Date(now))
+    const name = `tctrainer-progress-${new Date(now).toISOString().slice(0, 10)}.json`
+    return json(backup, 200, { 'Content-Disposition': `attachment; filename="${name}"` })
+  } catch {
+    return errorResponse('unavailable')
+  }
 }
 
 async function revoke(c: RouteContext, deviceId: string): Promise<Response> {
@@ -97,7 +113,8 @@ export const accountRoutes: RouteHandler = async (c) => {
   if (!path.startsWith('/api/account/')) return null
   if (path === '/api/account/me' && m === 'GET') return me(c)
   if (path === '/api/account/delete/start' && m === 'POST') return deleteStart(c)
+  if (path === '/api/account/export' && m === 'GET') return exportData(c)
   const dev = /^\/api\/account\/devices\/([^/]+)\/revoke$/.exec(path)
   if (dev && m === 'POST') return revoke(c, decodeURIComponent(dev[1]!))
-  return errorResponse('not_implemented', 'not implemented') // includes GET /api/account/export (sync package)
+  return errorResponse('not_implemented', 'not implemented')
 }
