@@ -1,0 +1,547 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { CSRF_HEADER, CSRF_HEADER_VALUE } from '../../shared'
+
+vi.mock('cloudflare:workers', () => ({ DurableObject: class {} }))
+
+const { default: worker } = await import('../index')
+const { devOutbox } = await import('../email')
+const { sqliteDb } = await import('./sqliteDb')
+const { CODE_ALPHABET, MEMBER_CAP, JOIN_TRIES_PER_HOUR } = await import('../routes/board')
+const { generateNickname, AVATARS } = await import('../board/names')
+
+import type { Env } from '../env'
+
+const T0 = Date.UTC(2026, 10, 1, 12, 0, 0) // Sunday 2026-11-01
+const WEEK = '2026-10-26' // its Monday
+const HOUR = 3600_000
+
+let ipCounter = 0
+
+function harness(extra: Partial<Env> = {}) {
+  const clock = { t: T0 }
+  const db = sqliteDb()
+  const pending: Promise<unknown>[] = []
+  const ctx = { waitUntil: (p: Promise<unknown>) => void pending.push(p) } as unknown as ExecutionContext
+  const env = {
+    ASSETS: { fetch: async () => new Response('asset') } as unknown as Fetcher,
+    PUSH: {} as Env['PUSH'],
+    SITE_URL: 'https://example.test',
+    FEATURE_ACCOUNTS: '1',
+    FEATURE_LEADERBOARD: '1',
+    ENVIRONMENT: 'dev',
+    AUTH_SECRET: 'test-secret-test-secret-test-secret-123456',
+    TEST_DB: db,
+    TEST_NOW: () => clock.t,
+    ...extra,
+  } as Env
+  async function raw(method: string, path: string, body?: unknown, cookie?: string, noCsrf = false) {
+    const headers: Record<string, string> = { Origin: 'https://example.test', 'CF-Connecting-IP': '9.9.9.' + (ipCounter++ % 200) }
+    if (!noCsrf) headers[CSRF_HEADER] = CSRF_HEADER_VALUE
+    if (cookie) headers.Cookie = cookie
+    const res = await worker.fetch!(new Request('https://example.test' + path, { method, headers, body: body === undefined || method === 'GET' ? undefined : JSON.stringify(body) }) as never, env, ctx)
+    await Promise.allSettled(pending.splice(0))
+    return res
+  }
+  interface U { cookie: string; id: string; email: string }
+  async function user(name: string): Promise<U> {
+    const email = `${name}@example.test`
+    const s = await raw('POST', '/api/auth/start', { email, confirm13: true })
+    const code = s.headers.get('X-Dev-Code')!
+    const v = await raw('POST', '/api/auth/verify', { email, code, deviceId: 'device-' + name.padEnd(8, 'x') })
+    expect(v.status).toBe(200)
+    const cookie = v.headers.get('Set-Cookie')!.split(';')[0]!
+    const row = await db.prepare('SELECT id FROM users WHERE email = ?').bind(email).first<{ id: string }>()
+    return { cookie, id: row!.id, email }
+  }
+  const call = async (u: U, method: string, path: string, body?: unknown) => {
+    const res = await raw(method, path, body, u.cookie)
+    const text = await res.text()
+    return { status: res.status, json: text ? JSON.parse(text) : null, headers: res.headers }
+  }
+  const setScore = (u: U, week: string, xp: number, active: number, flagged = 0) =>
+    db.prepare('INSERT OR REPLACE INTO weekly_scores (user_id, week, xp, active_days, flagged, updated) VALUES (?, ?, ?, ?, ?, ?)').bind(u.id, week, xp, active, flagged, T0).run()
+  /** Makes the user visible. */
+  const optIn = (u: U, extra: object = {}) => call(u, 'PUT', '/api/board/profile', { visible: true, ...extra })
+  const count = async (sql: string, ...v: (string | number)[]) => (await db.prepare(sql).bind(...v).first<{ n: number }>())!.n
+  return { clock, db, env, raw, user, call, setScore, optIn, count }
+}
+
+beforeEach(() => { devOutbox.length = 0 })
+
+async function groupOf(h: ReturnType<typeof harness>, owner: Awaited<ReturnType<ReturnType<typeof harness>['user']>>, name = 'Class 1A') {
+  const r = await h.call(owner, 'POST', '/api/board/groups', { name })
+  expect(r.status).toBe(201)
+  return { id: r.json.group.id as string, code: r.json.code as string }
+}
+
+describe('feature flag and sessions', () => {
+  it('answers 404 when the leaderboard flag is off, even for signed-in users', async () => {
+    const h = harness({ FEATURE_LEADERBOARD: undefined })
+    const u = await h.user('ann')
+    for (const [m, p] of [['GET', '/api/board/me'], ['GET', '/api/board?group=x'], ['POST', '/api/board/join'], ['PUT', '/api/board/profile']] as const) {
+      expect((await h.call(u, m, p, {})).status).toBe(404)
+    }
+  })
+
+  it('requires a session (401) and the CSRF header on mutations', async () => {
+    const h = harness()
+    expect((await h.raw('GET', '/api/board/me')).status).toBe(401)
+    const u = await h.user('ann')
+    expect((await h.raw('POST', '/api/board/groups', { name: 'Hello' }, u.cookie, true)).status).toBe(403)
+  })
+})
+
+describe('profile', () => {
+  it('creates a default invisible profile lazily with a generated nickname and no email', async () => {
+    const h = harness()
+    const u = await h.user('ann')
+    expect(await h.count('SELECT COUNT(*) AS n FROM profiles')).toBe(0)
+    const r = await h.call(u, 'GET', '/api/board/me')
+    expect(r.status).toBe(200)
+    expect(r.json.profile).toMatchObject({ visible: false, showRank: true, nickname: generateNickname(u.id), customNamesAllowed: false })
+    expect(AVATARS).toContain(r.json.profile.avatar)
+    expect(r.json.groups).toEqual([])
+    expect(JSON.stringify(r.json)).not.toContain('example.test')
+    expect(JSON.stringify(r.json)).not.toContain(u.id)
+    expect(await h.count('SELECT COUNT(*) AS n FROM profiles')).toBe(1)
+  })
+
+  it('changes visibility and rank settings immediately, and rejects non-boolean values', async () => {
+    const h = harness()
+    const u = await h.user('ann')
+    const r = await h.call(u, 'PUT', '/api/board/profile', { visible: true, showRank: false })
+    expect(r.json.profile).toMatchObject({ visible: true, showRank: false })
+    expect((await h.call(u, 'GET', '/api/board/me')).json.profile).toMatchObject({ visible: true, showRank: false })
+    expect((await h.call(u, 'PUT', '/api/board/profile', { visible: 'yes' })).status).toBe(400)
+    expect((await h.call(u, 'PUT', '/api/board/profile', { avatar: 'not-an-avatar' })).status).toBe(400)
+    expect((await h.call(u, 'PUT', '/api/board/profile', { avatar: AVATARS[3] })).json.profile.avatar).toBe(AVATARS[3])
+  })
+
+  it('refuses custom nicknames unless ALLOW_CUSTOM_NAMES is 1, then validates them', async () => {
+    const off = harness()
+    const a = await off.user('ann')
+    expect((await off.call(a, 'PUT', '/api/board/profile', { nickname: 'Annie' })).status).toBe(400)
+    expect((await off.call(a, 'PUT', '/api/board/profile', { nickname: null })).status).toBe(200)
+
+    const on = harness({ ALLOW_CUSTOM_NAMES: '1' })
+    const b = await on.user('bob')
+    expect((await on.call(b, 'PUT', '/api/board/profile', { nickname: 'Annie  Lee ' })).json.profile).toMatchObject({ nickname: 'Annie Lee', customNickname: true })
+    expect((await on.call(b, 'PUT', '/api/board/profile', { nickname: 'f u c k' })).status).toBe(400)
+    expect((await on.call(b, 'PUT', '/api/board/profile', { nickname: 'Admin' })).status).toBe(400)
+    expect((await on.call(b, 'PUT', '/api/board/profile', { nickname: 'x' })).status).toBe(400)
+    expect((await on.call(b, 'PUT', '/api/board/profile', { nickname: '' })).json.profile).toMatchObject({ customNickname: false, nickname: generateNickname(b.id) })
+  })
+})
+
+describe('group lifecycle', () => {
+  it('creates a group, returns the code once, stores only a hash, and makes the creator owner', async () => {
+    const h = harness()
+    const u = await h.user('ann')
+    const { id, code } = await groupOf(h, u)
+    expect(code).toHaveLength(8)
+    expect([...code].every((c) => CODE_ALPHABET.includes(c))).toBe(true)
+    const row = await h.db.prepare('SELECT code_hash FROM groups WHERE id = ?').bind(id).first<{ code_hash: string }>()
+    expect(row!.code_hash).not.toContain(code)
+    const me = await h.call(u, 'GET', '/api/board/me')
+    expect(me.json.groups).toEqual([{ id, name: 'Class 1A', role: 'owner', memberCount: 1 }])
+    expect(JSON.stringify(me.json)).not.toContain(code)
+  })
+
+  it('validates group names and caps groups per user', async () => {
+    const h = harness()
+    const u = await h.user('ann')
+    expect((await h.call(u, 'POST', '/api/board/groups', { name: 'x' })).status).toBe(400)
+    expect((await h.call(u, 'POST', '/api/board/groups', { name: 'shit club' })).status).toBe(400)
+    expect((await h.call(u, 'POST', '/api/board/groups', {})).status).toBe(400)
+    expect((await h.call(u, 'POST', '/api/board/groups', { name: "Teacher Li's class" })).status).toBe(400) // apostrophe is not allowed
+    expect((await h.call(u, 'POST', '/api/board/groups', { name: 'Teacher Li class' })).status).toBe(201)
+    for (let i = 0; i < 4; i++) expect((await h.call(u, 'POST', '/api/board/groups', { name: 'Group ' + i })).status).toBe(201)
+    const sixth = await h.call(u, 'POST', '/api/board/groups', { name: 'One more' })
+    expect(sixth.status).toBe(409)
+  })
+
+  it('joins with the code (case/space tolerant), is idempotent, and never leaks the code or ids of others', async () => {
+    const h = harness()
+    const [o, m] = [await h.user('owner'), await h.user('mem')]
+    const { id, code } = await groupOf(h, o)
+    const j = await h.call(m, 'POST', '/api/board/join', { code: code.toLowerCase().slice(0, 4) + ' ' + code.slice(4) })
+    expect(j.status).toBe(200)
+    expect(j.json.group).toEqual({ id, name: 'Class 1A', role: 'member', memberCount: 2 })
+    const again = await h.call(m, 'POST', '/api/board/join', { code })
+    expect(again.status).toBe(200)
+    expect(again.json.group.memberCount).toBe(2)
+    expect(await h.count('SELECT COUNT(*) AS n FROM memberships WHERE group_id = ?', id)).toBe(2)
+  })
+
+  it('gives one constant error for every bad code', async () => {
+    const h = harness()
+    const [o, m] = [await h.user('owner'), await h.user('mem')]
+    await groupOf(h, o)
+    const answers = []
+    for (const code of ['ZZZZZZZZ', 'short', '', 'ABCDEFG0', 12345 as unknown as string]) {
+      const r = await h.call(m, 'POST', '/api/board/join', { code })
+      answers.push([r.status, JSON.stringify(r.json)])
+    }
+    expect(new Set(answers.map((a) => a.join('|'))).size).toBe(1)
+    expect(answers[0]![0]).toBe(400)
+  })
+
+  it('rate limits join attempts per user per hour, and resets after the hour', async () => {
+    const h = harness()
+    const m = await h.user('mem')
+    for (let i = 0; i < JOIN_TRIES_PER_HOUR; i++) expect((await h.call(m, 'POST', '/api/board/join', { code: 'ZZZZZZZZ' })).status).toBe(400)
+    expect((await h.call(m, 'POST', '/api/board/join', { code: 'ZZZZZZZZ' })).status).toBe(429)
+    const other = await h.user('other')
+    expect((await h.call(other, 'POST', '/api/board/join', { code: 'ZZZZZZZZ' })).status).toBe(400)
+    h.clock.t += HOUR
+    expect((await h.call(m, 'POST', '/api/board/join', { code: 'ZZZZZZZZ' })).status).toBe(400)
+  })
+
+  it('enforces the member cap of 60', async () => {
+    const h = harness()
+    const o = await h.user('owner')
+    const { id, code } = await groupOf(h, o)
+    // 58 more members straight in the database (cheap), then real joins
+    const stmts = []
+    for (let i = 0; i < MEMBER_CAP - 2; i++) {
+      stmts.push(h.db.prepare('INSERT INTO users (id, email, created) VALUES (?, ?, 0)').bind('u' + i, `u${i}@x.test`))
+      stmts.push(h.db.prepare("INSERT INTO memberships (group_id, user_id, joined, role) VALUES (?, ?, 1, 'member')").bind(id, 'u' + i))
+    }
+    await h.db.batch(stmts)
+    const a = await h.user('a')
+    const b = await h.user('b')
+    expect((await h.call(a, 'POST', '/api/board/join', { code })).status).toBe(200)
+    expect(await h.count('SELECT COUNT(*) AS n FROM memberships WHERE group_id = ?', id)).toBe(60)
+    const full = await h.call(b, 'POST', '/api/board/join', { code })
+    expect(full.status).toBe(409)
+    expect(await h.count('SELECT COUNT(*) AS n FROM memberships WHERE group_id = ?', id)).toBe(60)
+    // an existing member can still re-join (idempotent)
+    expect((await h.call(a, 'POST', '/api/board/join', { code })).status).toBe(200)
+  })
+
+  it('caps the groups a user can join too', async () => {
+    const h = harness()
+    const m = await h.user('mem')
+    for (let i = 0; i < 5; i++) {
+      const o = await h.user('o' + i)
+      const { code } = await groupOf(h, o, 'Group ' + i)
+      expect((await h.call(m, 'POST', '/api/board/join', { code })).status).toBe(200)
+    }
+    const o6 = await h.user('o6')
+    const { code } = await groupOf(h, o6, 'Group six')
+    expect((await h.call(m, 'POST', '/api/board/join', { code })).status).toBe(409)
+  })
+
+  it('rotating the code invalidates the old one; only the owner may rotate', async () => {
+    const h = harness()
+    const [o, m, x] = [await h.user('owner'), await h.user('mem'), await h.user('late')]
+    const { id, code } = await groupOf(h, o)
+    expect((await h.call(m, 'POST', '/api/board/join', { code })).status).toBe(200)
+    expect((await h.call(m, 'POST', `/api/board/groups/${id}/rotate-code`)).status).toBe(403)
+    const r = await h.call(o, 'POST', `/api/board/groups/${id}/rotate-code`)
+    expect(r.status).toBe(200)
+    expect(r.json.code).toMatch(/^[A-Z2-9]{8}$/)
+    expect(r.json.code).not.toBe(code)
+    expect((await h.call(x, 'POST', '/api/board/join', { code })).status).toBe(400)
+    expect((await h.call(x, 'POST', '/api/board/join', { code: r.json.code })).status).toBe(200)
+  })
+
+  it('lets the owner remove a member by key (not themselves); a removed member loses access at once', async () => {
+    const h = harness()
+    const [o, m] = [await h.user('owner'), await h.user('mem')]
+    const { id, code } = await groupOf(h, o)
+    await h.call(m, 'POST', '/api/board/join', { code })
+    await h.optIn(m)
+    const list = await h.call(o, 'GET', `/api/board/groups/${id}/members`)
+    expect(list.json.members).toHaveLength(2)
+    expect(JSON.stringify(list.json)).not.toContain(m.id)
+    expect(JSON.stringify(list.json)).not.toContain('example.test')
+    const memKey = list.json.members.find((x: { isMe: boolean }) => !x.isMe).key
+    const ownKey = list.json.members.find((x: { isMe: boolean }) => x.isMe).key
+    expect((await h.call(m, 'GET', `/api/board/groups/${id}/members`)).status).toBe(403)
+    expect((await h.call(m, 'DELETE', `/api/board/groups/${id}/members/${ownKey}`)).status).toBe(403)
+    expect((await h.call(o, 'DELETE', `/api/board/groups/${id}/members/${ownKey}`)).status).toBe(400)
+    expect((await h.call(o, 'DELETE', `/api/board/groups/${id}/members/0123456789abcdef`)).status).toBe(404)
+    expect((await h.call(o, 'DELETE', `/api/board/groups/${id}/members/${memKey}`)).status).toBe(200)
+    expect((await h.call(m, 'GET', `/api/board?group=${id}`)).status).toBe(403)
+    expect((await h.call(m, 'GET', '/api/board/me')).json.groups).toEqual([])
+  })
+
+  it('lets a member leave at any time; the owner leaving hands the group on, the last one out deletes it', async () => {
+    const h = harness()
+    const [o, m] = [await h.user('owner'), await h.user('mem')]
+    const { id, code } = await groupOf(h, o)
+    await h.call(m, 'POST', '/api/board/join', { code })
+    expect((await h.call(m, 'POST', `/api/board/groups/${id}/leave`)).status).toBe(200)
+    expect((await h.call(m, 'GET', `/api/board?group=${id}`)).status).toBe(403)
+    await h.call(m, 'POST', '/api/board/join', { code })
+    expect((await h.call(o, 'POST', `/api/board/groups/${id}/leave`)).status).toBe(200)
+    expect((await h.call(m, 'GET', '/api/board/me')).json.groups[0]).toMatchObject({ id, role: 'owner' })
+    expect((await h.call(m, 'POST', `/api/board/groups/${id}/leave`)).status).toBe(200)
+    expect(await h.count('SELECT COUNT(*) AS n FROM groups')).toBe(0)
+  })
+
+  it('answers 403 for non-members of a real group and 404 for unknown groups', async () => {
+    const h = harness()
+    const [o, x] = [await h.user('owner'), await h.user('stranger')]
+    const { id } = await groupOf(h, o)
+    expect((await h.call(x, 'GET', `/api/board?group=${id}`)).status).toBe(403)
+    expect((await h.call(x, 'POST', `/api/board/groups/${id}/leave`)).status).toBe(403)
+    expect((await h.call(x, 'POST', `/api/board/groups/${id}/rotate-code`)).status).toBe(403)
+    expect((await h.call(x, 'POST', `/api/board/groups/${id}/report`, { key: '0123456789abcdef' })).status).toBe(403)
+    expect((await h.call(x, 'GET', '/api/board?group=doesnotexist123')).status).toBe(404)
+    expect((await h.call(x, 'GET', '/api/board')).status).toBe(404)
+    expect((await h.call(x, 'POST', '/api/board/groups/doesnotexist123/leave')).status).toBe(404)
+  })
+})
+
+describe('the board', () => {
+  async function setup(n: number) {
+    const h = harness()
+    const owner = await h.user('u0')
+    const { id, code } = await groupOf(h, owner)
+    const users = [owner]
+    for (let i = 1; i < n; i++) {
+      const u = await h.user('u' + i)
+      await h.call(u, 'POST', '/api/board/join', { code })
+      users.push(u)
+    }
+    return { h, id, code, users }
+  }
+  const board = (h: ReturnType<typeof harness>, u: Awaited<ReturnType<ReturnType<typeof harness>['user']>>, id: string, qs = '') =>
+    h.call(u, 'GET', `/api/board?group=${id}${qs}`)
+
+  it('shows only opted-in members to others and never an id or email', async () => {
+    const { h, id, users } = await setup(3)
+    const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
+    await h.optIn(a); await h.optIn(b)
+    await h.setScore(a, WEEK, 100, 2); await h.setScore(b, WEEK, 300, 3); await h.setScore(c, WEEK, 900, 5)
+    const r = await board(h, a, id)
+    expect(r.status).toBe(200)
+    expect(r.headers.get('Cache-Control')).toBe('private, max-age=60')
+    expect(r.json.rows.map((x: { xp: number }) => x.xp)).toEqual([300, 100])
+    expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2])
+    expect(r.json).toMatchObject({ group: { id, name: 'Class 1A', memberCount: 3 }, week: WEEK, view: 'xp', generatedAt: T0 })
+    const text = JSON.stringify(r.json)
+    for (const u of users) { expect(text).not.toContain(u.id); expect(text).not.toContain(u.email) }
+    // c has not opted in: sees their own score, but is in nobody's list and has no rank
+    const mine = await board(h, c, id)
+    expect(mine.json.me).toMatchObject({ xp: 900, visible: false })
+    expect(mine.json.me.rank).toBeUndefined()
+    expect(mine.json.rows.map((x: { xp: number }) => x.xp)).toEqual([300, 100])
+    // opting in is immediate; opting out removes the person at once
+    await h.optIn(c)
+    expect((await board(h, a, id)).json.rows[0]).toMatchObject({ xp: 900, rank: 1 })
+    await h.call(c, 'PUT', '/api/board/profile', { visible: false })
+    expect((await board(h, a, id)).json.rows.map((x: { xp: number }) => x.xp)).toEqual([300, 100])
+  })
+
+  it('omits flagged users from others but still shows them to themselves, without any accusation', async () => {
+    const { h, id, users } = await setup(3)
+    const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
+    for (const u of users) await h.optIn(u)
+    await h.setScore(a, WEEK, 100, 2); await h.setScore(b, WEEK, 50, 1); await h.setScore(c, WEEK, 9999, 7, 1)
+    const others = await board(h, a, id)
+    expect(others.json.rows.map((x: { xp: number }) => x.xp)).toEqual([100, 50])
+    const self = await board(h, c, id)
+    expect(self.json.rows.map((x: { xp: number }) => x.xp)).toEqual([9999, 100, 50])
+    expect(self.json.me.rank).toBe(1)
+    expect(JSON.stringify(self.json).toLowerCase()).not.toContain('flag')
+    expect(JSON.stringify(others.json).toLowerCase()).not.toContain('flag')
+  })
+
+  it('hides ranks entirely for someone who chose to hide theirs, but they still see their score', async () => {
+    const { h, id, users } = await setup(3)
+    const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
+    for (const u of users) await h.optIn(u)
+    await h.setScore(a, WEEK, 100, 2); await h.setScore(b, WEEK, 50, 1); await h.setScore(c, WEEK, 70, 3)
+    await h.call(a, 'PUT', '/api/board/profile', { showRank: false })
+    const mine = await board(h, a, id)
+    expect(mine.json.rows).toHaveLength(1)
+    expect(mine.json.rows[0]).toMatchObject({ xp: 100, isMe: true })
+    expect('rank' in mine.json.rows[0]).toBe(false)
+    expect(mine.json.me).toMatchObject({ xp: 100, activeDays: 2, showRank: false })
+    expect('rank' in mine.json.me).toBe(false)
+    // others still see me ranked
+    const other = await board(h, b, id)
+    expect(other.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3])
+  })
+
+  it('orders the steady view by active days then xp', async () => {
+    const { h, id, users } = await setup(3)
+    const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
+    for (const u of users) await h.optIn(u)
+    await h.setScore(a, WEEK, 900, 2); await h.setScore(b, WEEK, 100, 6); await h.setScore(c, WEEK, 300, 6)
+    const xp = await board(h, a, id)
+    expect(xp.json.rows.map((x: { xp: number }) => x.xp)).toEqual([900, 300, 100])
+    const steady = await board(h, a, id, '&view=steady')
+    expect(steady.json.view).toBe('steady')
+    expect(steady.json.rows.map((x: { xp: number }) => x.xp)).toEqual([300, 100, 900])
+    expect((await board(h, a, id, '&view=bogus')).status).toBe(400)
+  })
+
+  it('gives tied people the same rank', async () => {
+    const { h, id, users } = await setup(4)
+    for (const u of users) await h.optIn(u)
+    await h.setScore(users[0]!, WEEK, 500, 3); await h.setScore(users[1]!, WEEK, 500, 3)
+    await h.setScore(users[2]!, WEEK, 500, 2); await h.setScore(users[3]!, WEEK, 10, 1)
+    const r = await board(h, users[3]!, id)
+    expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 1, 3, 4])
+    expect(r.json.me.rank).toBe(4)
+  })
+
+  describe('top 10 plus neighbours', () => {
+    async function crowd() {
+      const s = await setup(15)
+      for (let i = 0; i < 15; i++) {
+        await s.h.optIn(s.users[i]!)
+        await s.h.setScore(s.users[i]!, WEEK, 1000 - i * 10, 3)
+      }
+      return s
+    }
+    it('top: someone ranked 1 sees only the top 10', async () => {
+      const { h, id, users } = await crowd()
+      const r = await board(h, users[0]!, id)
+      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+      expect(r.json.rows.filter((x: { isMe: boolean }) => x.isMe)).toHaveLength(1)
+    })
+    it('inside the top 10 there is no extra row', async () => {
+      const { h, id, users } = await crowd()
+      const r = await board(h, users[9]!, id)
+      expect(r.json.rows).toHaveLength(10)
+      expect(r.json.me.rank).toBe(10)
+    })
+    it('middle: top 10 plus me with one neighbour either side', async () => {
+      const { h, id, users } = await crowd()
+      const r = await board(h, users[12]!, id)
+      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14])
+      expect(r.json.me.rank).toBe(13)
+    })
+    it('just outside the top: the neighbour above is already in the list', async () => {
+      const { h, id, users } = await crowd()
+      const r = await board(h, users[10]!, id)
+      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+    })
+    it('bottom: only a neighbour above', async () => {
+      const { h, id, users } = await crowd()
+      const r = await board(h, users[14]!, id)
+      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15])
+    })
+    it('with ties around me, neighbours are the adjacent listed rows', async () => {
+      const { h, id, users } = await crowd()
+      for (const i of [11, 12, 13]) await h.setScore(users[i]!, WEEK, 860, 3)
+      const r = await board(h, users[12]!, id)
+      const ranks = r.json.rows.map((x: { rank: number }) => x.rank)
+      expect(ranks.slice(10).length).toBeGreaterThanOrEqual(2)
+      expect(r.json.me.rank).toBe(12)
+      expect(ranks.slice(10).every((x: number) => x === 11 || x === 12)).toBe(true)
+    })
+  })
+
+  it('defaults to the current Monday, allows 8 weeks back, rejects the rest', async () => {
+    const { h, id, users } = await setup(2)
+    const a = users[0]!
+    await h.optIn(a)
+    await h.setScore(a, '2026-09-07', 42, 2) // 7 weeks before 2026-10-26? (that is 7 weeks)
+    expect((await board(h, a, id)).json.week).toBe(WEEK)
+    expect((await board(h, a, id, '&week=2026-09-07')).json.rows[0]).toMatchObject({ xp: 42 })
+    expect((await board(h, a, id, '&week=2026-08-31')).status).toBe(200) // exactly 8 weeks back
+    expect((await board(h, a, id, '&week=2026-08-24')).status).toBe(400) // 9 weeks back
+    expect((await board(h, a, id, '&week=2026-11-02')).status).toBe(400) // the future
+    expect((await board(h, a, id, '&week=2026-10-27')).status).toBe(400) // not a Monday
+    expect((await board(h, a, id, '&week=nope')).status).toBe(400)
+  })
+
+  it('moves to the next week on Monday (UTC) and everyone starts at zero', async () => {
+    const { h, id, users } = await setup(2)
+    const a = users[0]!
+    await h.optIn(a)
+    await h.setScore(a, WEEK, 100, 3)
+    h.clock.t = Date.UTC(2026, 10, 2, 0, 5) // Monday 2026-11-02
+    const r = await board(h, a, id)
+    expect(r.json.week).toBe('2026-11-02')
+    expect(r.json.me).toMatchObject({ xp: 0, activeDays: 0 })
+    expect((await board(h, a, id, `&week=${WEEK}`)).json.me.xp).toBe(100)
+  })
+
+  it('reports hide a custom nickname behind the default until the owner clears it', async () => {
+    const h = harness({ ALLOW_CUSTOM_NAMES: '1' })
+    const [o, m] = [await h.user('owner'), await h.user('mem')]
+    const { id, code } = await groupOf(h, o)
+    await h.call(m, 'POST', '/api/board/join', { code })
+    await h.optIn(o); await h.optIn(m, { nickname: 'Sunny Day' })
+    const row = (r: { json: { rows: { isMe: boolean; nickname: string; key: string }[] } }) => r.json.rows.find((x) => !x.isMe)!
+    const seen = row(await h.call(o, 'GET', `/api/board?group=${id}`))
+    expect(seen.nickname).toBe('Sunny Day')
+    expect((await h.call(o, 'POST', `/api/board/groups/${id}/report`, { key: seen.key })).status).toBe(200)
+    expect(row(await h.call(o, 'GET', `/api/board?group=${id}`)).nickname).toBe(generateNickname(m.id))
+    // the reported person sees their own name as hidden too (consistent for the group)
+    const members = await h.call(o, 'GET', `/api/board/groups/${id}/members`)
+    expect(members.json.members.find((x: { isMe: boolean }) => !x.isMe).reported).toBe(true)
+    expect((await h.call(m, 'POST', `/api/board/groups/${id}/members/${seen.key}/clear-report`)).status).toBe(403)
+    expect((await h.call(o, 'POST', `/api/board/groups/${id}/members/${seen.key}/clear-report`)).status).toBe(200)
+    expect(row(await h.call(o, 'GET', `/api/board?group=${id}`)).nickname).toBe('Sunny Day')
+    // validation of the report itself
+    expect((await h.call(o, 'POST', `/api/board/groups/${id}/report`, { key: 'nonsense' })).status).toBe(404)
+    const own = (await h.call(o, 'GET', `/api/board?group=${id}`)).json.me.key
+    expect((await h.call(o, 'POST', `/api/board/groups/${id}/report`, { key: own })).status).toBe(400)
+  })
+
+  it('keeps generated nicknames distinct inside one board', async () => {
+    const { h, id, users } = await setup(2)
+    for (const u of users) await h.optIn(u)
+    await h.db.prepare('UPDATE profiles SET nickname = ?').bind('Quick Panda').run()
+    const r = await board(h, users[0]!, id)
+    expect(r.json.rows.map((x: { nickname: string }) => x.nickname).sort()).toEqual(['Quick Panda', 'Quick Panda 2'])
+  })
+
+  it('isolates users: two groups never see each other', async () => {
+    const h = harness()
+    const [a, b] = [await h.user('ann'), await h.user('bob')]
+    const g1 = await groupOf(h, a, 'Ann group')
+    const g2 = await groupOf(h, b, 'Bob group')
+    await h.optIn(a); await h.optIn(b)
+    await h.setScore(a, WEEK, 11, 1); await h.setScore(b, WEEK, 22, 2)
+    expect((await h.call(a, 'GET', `/api/board?group=${g1.id}`)).json.rows).toHaveLength(1)
+    expect((await h.call(a, 'GET', `/api/board?group=${g2.id}`)).status).toBe(403)
+    expect((await h.call(b, 'GET', '/api/board/me')).json.groups.map((g: { id: string }) => g.id)).toEqual([g2.id])
+  })
+})
+
+describe('score integration', () => {
+  it('computes my score from the synced days page when I create or join a group', async () => {
+    const h = harness()
+    const u = await h.user('ann')
+    const days = { schema: 1, month: '2026-10', days: { '2026-10-27': { date: '2026-10-27', answers: { a: 3 }, finished: [], xp: 120 }, '2026-10-26': { date: '2026-10-26', answers: {}, finished: [], xp: 30 } } }
+    await h.db.prepare("INSERT INTO pages (user_id, kind, page, rev, seq, data) VALUES (?, 'days', ?, 1, 1, ?)").bind(u.id, 2026 * 12 + 9, JSON.stringify(days)).run()
+    await groupOf(h, u)
+    const me = await h.call(u, 'GET', '/api/board/me')
+    expect(me.json.week).toEqual({ start: WEEK, xp: 150, activeDays: 2 })
+  })
+})
+
+describe('delete my leaderboard data', () => {
+  it('leaves all groups and deletes profile, memberships and scores but not the synced data', async () => {
+    const h = harness()
+    const [o, m] = [await h.user('owner'), await h.user('mem')]
+    const g1 = await groupOf(h, o, 'Owned one')
+    const g2 = await groupOf(h, m, 'Second')
+    await h.call(o, 'POST', '/api/board/join', { code: g2.code })
+    await h.call(m, 'POST', '/api/board/join', { code: g1.code })
+    await h.optIn(o)
+    await h.setScore(o, WEEK, 5, 1)
+    await h.db.prepare("INSERT INTO pages (user_id, kind, page, rev, seq, data) VALUES (?, 'lessons', 0, 1, 1, '{}')").bind(o.id).run()
+    const r = await h.call(o, 'DELETE', '/api/board/me')
+    expect(r.status).toBe(200)
+    expect(await h.count('SELECT COUNT(*) AS n FROM memberships WHERE user_id = ?', o.id)).toBe(0)
+    expect(await h.count('SELECT COUNT(*) AS n FROM profiles WHERE user_id = ?', o.id)).toBe(0)
+    expect(await h.count('SELECT COUNT(*) AS n FROM weekly_scores WHERE user_id = ?', o.id)).toBe(0)
+    expect(await h.count('SELECT COUNT(*) AS n FROM pages WHERE user_id = ?', o.id)).toBe(1)
+    expect(await h.count('SELECT COUNT(*) AS n FROM users WHERE id = ?', o.id)).toBe(1)
+    // group 1 passed to the remaining member; group 2 is untouched
+    expect((await h.call(m, 'GET', '/api/board/me')).json.groups.map((g: { id: string; role: string }) => [g.id, g.role]).sort()).toEqual([[g1.id, 'owner'], [g2.id, 'owner']].sort())
+    // the board no longer lists me, and nothing about me survives in a later view
+    const view = await h.call(m, 'GET', `/api/board?group=${g1.id}`)
+    expect(view.json.group.memberCount).toBe(1)
+  })
+})

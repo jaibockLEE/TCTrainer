@@ -11,6 +11,6 @@
     "noUnusedLocals": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["*.ts", "routes/*.ts", "auth/*.ts", "email/*.ts", "../shared/*.ts", "../shared/merge/*.ts"],
+  "include": ["*.ts", "routes/*.ts", "auth/*.ts", "board/*.ts", "email/*.ts", "../shared/*.ts", "../shared/merge/*.ts"],
   "exclude": ["*.test.ts", "test/**", "../shared/**/*.test.ts"]
 }

@@ -1,0 +1,195 @@
+// Weekly scores: recomputed on the server from the user's synced `days` pages (never trusted from the client),
+// clamped and cross-checked with the plausibility rules in shared/plausibility.ts.
+import {
+  clampWeeklyXp,
+  dayXpVsReviews,
+  pageNumber,
+  reviewRatePlausible,
+  type DaysPage,
+  type ReviewRow,
+  type SyncDay,
+} from '../../shared'
+import type { Db, Stmt } from '../db'
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+// ---------------------------------------------------------------- date-string arithmetic (same as app/src/lib/xp/weekly.ts)
+
+const pad2 = (n: number) => (n < 10 ? '0' : '') + n
+const utcOf = (date: string): number => {
+  const [y, m, d] = date.split('-').map(Number) as [number, number, number]
+  return Date.UTC(y, m - 1, d)
+}
+const fromUtc = (t: number): string => {
+  const d = new Date(t)
+  return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`
+}
+
+/** Calendar arithmetic on YYYY-MM-DD strings (UTC, so DST never matters). */
+export const addDaysStr = (date: string, n: number): string => fromUtc(utcOf(date) + n * DAY_MS)
+
+/** 0 = Monday .. 6 = Sunday. */
+const dayIndexOf = (date: string): number => (new Date(utcOf(date)).getUTCDay() + 6) % 7
+
+/** The Monday (YYYY-MM-DD) of the week containing the date. */
+export const weekStartOf = (date: string): string => addDaysStr(date, -dayIndexOf(date))
+
+/** The Monday of the current week for a clock reading (ms), by the UTC calendar date. */
+export const currentWeek = (now: number): string => weekStartOf(fromUtc(now))
+
+/** A real calendar date in YYYY-MM-DD form. */
+export const isDateString = (s: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(s) && fromUtc(utcOf(s)) === s
+
+export const isMonday = (s: string): boolean => isDateString(s) && dayIndexOf(s) === 0
+
+// ---------------------------------------------------------------- pure computation
+
+export interface WeekScore {
+  xp: number
+  activeDays: number
+  flagged: boolean
+}
+
+const num = (x: unknown): number => (typeof x === 'number' && Number.isFinite(x) ? x : 0)
+
+/** XP a day claims: its own total or the sum of its sources, whichever is larger (the same rule the day merge uses). */
+function dayXp(d: SyncDay): number {
+  const by = d.xpBy && typeof d.xpBy === 'object' ? Object.values(d.xpBy).reduce<number>((s, v) => s + Math.max(0, num(v)), 0) : 0
+  return Math.max(0, num(d.xp), by)
+}
+
+function hasActivity(d: SyncDay): boolean {
+  if (dayXp(d) > 0) return true
+  const a = d.answers
+  return !!a && typeof a === 'object' && Object.values(a).some((v) => num(v) > 0)
+}
+
+/** Review timestamps are UTC while days are local: a day gets the reviews of a generous 50 h window around it. */
+function reviewsNear(rows: readonly ReviewRow[], date: string): ReviewRow[] {
+  const from = utcOf(date) - 14 * 3600_000
+  const to = utcOf(date) + DAY_MS + 12 * 3600_000
+  return rows.filter((r) => typeof r[3] === 'number' && r[3] >= from && r[3] < to)
+}
+
+/**
+ * Scores for the given Mondays. `days` maps date -> day (all months merged). `reviews` is the user's recent review
+ * rows, or null when none are known: the review cross-checks then stay off (nothing proves them wrong), and so do they
+ * for a day outside the span the known reviews cover.
+ */
+export function computeWeeklyScores(
+  days: Record<string, SyncDay>,
+  reviews: readonly ReviewRow[] | null,
+  weeks: readonly string[],
+): Map<string, WeekScore> {
+  let lo = Infinity
+  let hi = -Infinity
+  for (const r of reviews ?? []) {
+    if (typeof r[3] !== 'number') continue
+    lo = Math.min(lo, r[3])
+    hi = Math.max(hi, r[3])
+  }
+  const covered = (date: string) => reviews !== null && reviews.length > 0 && utcOf(date) + DAY_MS + 12 * 3600_000 > lo - DAY_MS && utcOf(date) - 14 * 3600_000 < hi + DAY_MS
+  const out = new Map<string, WeekScore>()
+  for (const week of weeks) {
+    const daily: number[] = []
+    let active = 0
+    let flagged = false
+    for (let i = 0; i < 7; i++) {
+      const date = addDaysStr(week, i)
+      const d = days[date]
+      if (!d || typeof d !== 'object') {
+        daily.push(0)
+        continue
+      }
+      daily.push(dayXp(d))
+      if (hasActivity(d)) active++
+      if (covered(date) && dayXp(d) > 0) {
+        const near = reviewsNear(reviews!, date)
+        const by = d.xpBy && typeof d.xpBy === 'object' ? (d.xpBy as Record<string, number>) : undefined
+        if (!dayXpVsReviews({ xp: dayXp(d), xpBy: by, lessonRuns: num(d.lessonRuns) }, near.length).ok) flagged = true
+      }
+    }
+    if (reviews && reviews.length) {
+      const weekRows = reviews.filter((r) => typeof r[3] === 'number' && r[3] >= utcOf(week) - 14 * 3600_000 && r[3] < utcOf(week) + 7 * DAY_MS + 12 * 3600_000)
+      if (weekRows.length && !reviewRatePlausible(weekRows).ok) flagged = true
+    }
+    out.set(week, { xp: clampWeeklyXp(daily), activeDays: active, flagged })
+  }
+  return out
+}
+
+// ---------------------------------------------------------------- database
+
+/** The weeks that stay writable: the current one and the two before it. Older weeks are immutable. */
+export const writableWeeks = (now: number): string[] => {
+  const cur = currentWeek(now)
+  return [addDaysStr(cur, -14), addDaysStr(cur, -7), cur]
+}
+
+const parse = (data: unknown): unknown => {
+  try {
+    return typeof data === 'string' ? JSON.parse(data) : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Recomputes the user's scores for the current and previous two weeks from the synced pages and upserts the rows that
+ * changed (so an unchanged push writes nothing). Returns how many rows were written.
+ */
+export async function recomputeWeeklyScores(db: Db, userId: string, now: number): Promise<number> {
+  const weeks = writableWeeks(now)
+  const first = weeks[0]!
+  const last = addDaysStr(weeks[2]!, 6)
+  const months = [...new Set([first, addDaysStr(first, 14), last].map((d) => d.slice(0, 7)))]
+  const nums = months.map((m) => pageNumber('days', m))
+  const pages = await db
+    .prepare(`SELECT data FROM pages WHERE user_id = ? AND kind = 'days' AND page IN (${nums.map(() => '?').join(',')})`)
+    .bind(userId, ...nums)
+    .all<{ data: string }>()
+  const days: Record<string, SyncDay> = {}
+  for (const p of pages.results) {
+    const page = parse(p.data) as DaysPage | null
+    if (page && typeof page === 'object' && page.days && typeof page.days === 'object') Object.assign(days, page.days)
+  }
+  const anyXp = Object.values(days).some((d) => d && typeof d === 'object' && hasActivity(d))
+
+  let reviews: ReviewRow[] | null = null
+  if (anyXp) {
+    const chunks = await db
+      .prepare("SELECT data FROM pages WHERE user_id = ? AND kind = 'reviews' ORDER BY seq DESC LIMIT 12")
+      .bind(userId)
+      .all<{ data: string }>()
+    const rows: ReviewRow[] = []
+    for (const c of chunks.results) {
+      const chunk = parse(c.data) as { rows?: unknown } | null
+      if (chunk && Array.isArray(chunk.rows)) for (const r of chunk.rows) if (Array.isArray(r)) rows.push(r as ReviewRow)
+    }
+    reviews = rows.length ? rows : null
+  }
+
+  const computed = computeWeeklyScores(days, reviews, weeks)
+  const existing = await db
+    .prepare(`SELECT week, xp, active_days, flagged FROM weekly_scores WHERE user_id = ? AND week IN (${weeks.map(() => '?').join(',')})`)
+    .bind(userId, ...weeks)
+    .all<{ week: string; xp: number; active_days: number; flagged: number }>()
+  const have = new Map(existing.results.map((r) => [r.week, r]))
+  const stmts: Stmt[] = []
+  for (const week of weeks) {
+    const s = computed.get(week)!
+    const old = have.get(week)
+    if (!old && s.xp === 0 && s.activeDays === 0) continue
+    if (old && old.xp === s.xp && old.active_days === s.activeDays && !!old.flagged === s.flagged) continue
+    stmts.push(
+      db
+        .prepare(
+          `INSERT INTO weekly_scores (user_id, week, xp, active_days, flagged, updated) VALUES (?, ?, ?, ?, ?, ?)
+           ON CONFLICT(user_id, week) DO UPDATE SET xp = excluded.xp, active_days = excluded.active_days, flagged = excluded.flagged, updated = excluded.updated`,
+        )
+        .bind(userId, week, s.xp, s.activeDays, s.flagged ? 1 : 0, now),
+    )
+  }
+  if (stmts.length) await db.batch(stmts)
+  return stmts.length
+}
