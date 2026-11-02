@@ -16,5 +16,7 @@
   //    "FEATURE_ACCOUNTS": "1", "FEATURE_LEADERBOARD": "1",
   //    "EMAIL_PROVIDER": "resend", "EMAIL_FROM": "TC Trainer <login@mail.example.org>",
   //    "ENVIRONMENT": "production", "ALLOWLIST_EMAILS": "you@example.org"   (owner-only trial)
+  //    "SUPER_ADMIN_EMAIL": "you@example.org" (already in wrangler.jsonc: the owner. Only the owner can make admins,
+  //    and only admins and the owner can create leaderboard groups; everyone else joins with a code.)
   // 4. Secrets (never in this file): `wrangler secret put AUTH_SECRET`, `EMAIL_API_KEY`, `ADMIN_TOKEN`.
 }

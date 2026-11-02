@@ -26,6 +26,9 @@ export interface BoardProfile {
 }
 export interface BoardGroup { id: string; name: string; role: 'owner' | 'member'; memberCount: number }
 export interface BoardMe {
+  /** The caller's role from the server; only admins and the owner can create groups. */
+  role: 'user' | 'admin' | 'super'
+  canCreateGroups: boolean
   profile: BoardProfile
   avatars: string[]
   groups: BoardGroup[]
@@ -116,7 +119,10 @@ function asMe(d: unknown): BoardMe | null {
   const p = d.profile
   const w = isObj(d.week) ? d.week : {}
   const l = isObj(d.limits) ? d.limits : {}
+  const role = d.role === 'super' || d.role === 'admin' ? d.role : 'user'
   return {
+    role,
+    canCreateGroups: d.canCreateGroups === true,
     profile: {
       visible: p.visible === true, showRank: p.showRank !== false, nickname: String(p.nickname ?? ''),
       defaultNickname: String(p.defaultNickname ?? p.nickname ?? ''), customNickname: p.customNickname === true,

@@ -11,6 +11,7 @@ import type { Env } from './env'
 import { csrfCheck, errorResponse, json } from './http'
 import { handlePush, runScheduled } from './push'
 import { accountRoutes } from './routes/account'
+import { adminRoutes } from './routes/admin'
 import { authRoutes } from './routes/auth'
 import { runRetention, RETENTION_CRON } from './retentionJob'
 import './board/register'
@@ -26,8 +27,8 @@ export const accountsEnabled = (env: Env) => env.FEATURE_ACCOUNTS === '1' && has
 /** The leaderboard needs accounts, so it is off whenever accounts are. */
 export const leaderboardEnabled = (env: Env) => accountsEnabled(env) && env.FEATURE_LEADERBOARD === '1'
 
-const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes]
-const isAccountPath = (p: string) => /^\/api\/(auth|sync|account)(\/|$)/.test(p)
+const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes, adminRoutes]
+const isAccountPath = (p: string) => /^\/api\/(auth|sync|account|admin)(\/|$)/.test(p)
 const isBoardPath = (p: string) => p === '/api/board' || p.startsWith('/api/board/')
 
 export async function handleRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {

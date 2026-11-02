@@ -122,15 +122,19 @@ describe('migrations', () => {
     db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_%' ESCAPE '\\' ORDER BY name").all().map((r) => String(r.name))
 
   it('create every table', () => {
-    expect(tables(sqliteDb().sqlite)).toEqual(['groups', 'memberships', 'otp', 'pages', 'profiles', 'rate', 'reports', 'sessions', 'users', 'weekly_scores'])
+    expect(tables(sqliteDb().sqlite)).toEqual(['admin_grants', 'groups', 'memberships', 'otp', 'pages', 'profiles', 'rate', 'reports', 'sessions', 'users', 'weekly_scores'])
   })
 
   it('can be run twice safely', () => {
     const sqlite = new DatabaseSync(':memory:')
+<<<<<<< HEAD
     const files = readdirSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations')).filter((f) => f.endsWith('.sql')).sort()
     expect(applyMigrations(sqlite)).toEqual(files)
+=======
+    expect(applyMigrations(sqlite)).toEqual(['0001_accounts.sql', '0002_auth.sql', '0003_board.sql', '0004_roles.sql'])
+>>>>>>> worktree-agent-ab8140f95cb45c74d
     expect(applyMigrations(sqlite)).toEqual([])
-    expect(tables(sqlite)).toHaveLength(10)
+    expect(tables(sqlite)).toHaveLength(11)
   })
 
   it('support the Db interface (insert, first, all, batch, cascade)', async () => {

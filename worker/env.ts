@@ -27,7 +27,11 @@ export interface Env {
   ENVIRONMENT?: string
   /** Comma-separated emails allowed to sign in during the owner-only rollout (empty = everyone). */
   ALLOWLIST_EMAILS?: string
+<<<<<<< HEAD
   /** The owner's email: never warned or auto-deleted by the retention job. May be unset. */
+=======
+  /** The owner's email (compared case-insensitively): the super admin, who alone can grant or revoke the admin role. */
+>>>>>>> worktree-agent-ab8140f95cb45c74d
   SUPER_ADMIN_EMAIL?: string
   /** Secret: bearer token for owner/admin routes. */
   ADMIN_TOKEN?: string

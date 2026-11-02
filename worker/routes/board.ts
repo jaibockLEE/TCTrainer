@@ -3,6 +3,7 @@
 import { logEvent, nowMs } from '../auth/clock'
 import { hmacHex, randomToken, sha256Hex } from '../auth/crypto'
 import { hit } from '../auth/otp'
+import { canCreateGroups, roleOfUser } from '../auth/roles'
 import { isResponse, requireSession } from '../auth/session'
 import { AVATARS, customNamesAllowed, generateAvatar, generateNickname, isAvatar, validateGroupName, validateName } from '../board/names'
 import { addDaysStr, currentWeek, isMonday, recomputeWeeklyScores } from '../board/scores'
@@ -178,6 +179,7 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
   const s = await requireSession(request, env, db, now)
   if (isResponse(s)) return s
   const profile = await ensureProfile(db, s.userId, now)
+  const role = await roleOfUser(env, db, s.userId)
   const groups = await db
     .prepare(
       `SELECT g.id, g.name, m.role, (SELECT COUNT(*) FROM memberships x WHERE x.group_id = g.id) AS n
@@ -191,6 +193,8 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
     .bind(s.userId, week)
     .first<{ xp: number; active_days: number }>()
   return json({
+    role,
+    canCreateGroups: canCreateGroups(role),
     profile: profileJson(profile, env),
     avatars: AVATARS,
     groups: groups.results.map((g) => ({ id: g.id, name: g.name, role: g.role === 'owner' ? 'owner' : 'member', memberCount: g.n })),
@@ -242,6 +246,9 @@ async function createGroup({ request, env, db }: RouteContext): Promise<Response
   const now = nowMs(env)
   const s = await requireSession(request, env, db, now)
   if (isResponse(s)) return s
+  if (!canCreateGroups(await roleOfUser(env, db, s.userId))) {
+    return errorResponse('forbidden', 'Only group admins can create groups. Ask your teacher for a code and use Join with a code')
+  }
   const body = await readJson(request)
   if (!body) return errorResponse('bad_request')
   const name = validateGroupName(body.name)

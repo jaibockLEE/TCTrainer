@@ -18,7 +18,8 @@ export type ApiFailure = 'network' | 'rate' | 'unavailable' | 'bad_code' | 'age_
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; kind: ApiFailure }
 
 export interface Device { id: string; label: string; lastUsed: number; current: boolean }
-export interface Me { /** The server's user id (opaque). Missing on servers that predate it. */ id?: string; email: string; createdAt: number; devices: Device[] }
+export type Role = 'user' | 'admin' | 'super'
+export interface Me { /** The server's user id (opaque). Missing on servers that predate it. */ id?: string; email: string; createdAt: number; devices: Device[]; role?: Role }
 export type AuthStatus = 'loading' | 'signed-out' | 'signed-in' | 'expired'
 export interface AuthState {
   config: ConfigResponse
@@ -28,6 +29,8 @@ export interface AuthState {
   /** The server's user id, kept in memory only (the sync engine keeps its own copy in syncState). */
   userId?: string
   devices?: Device[]
+  /** The server's answer about this account: only the owner sees the Admins section. Missing on older servers. */
+  role?: Role
   /** True while a store action (sign out, revoke, delete, refresh) is running. */
   busy: boolean
   /** Failure of the last store action, cleared when the next one starts. */
@@ -160,8 +163,8 @@ export function maskEmail(email: string): string {
  * on its own, so say so; a 401 without one is just "not signed in". Offline with a marker keeps the learner
  * looking signed in (their data is on the device either way).
  */
-export function statusFromMe(marker: AuthMarker | null, res: ApiResult<Me>): { status: AuthStatus; email?: string; userId?: string; devices?: Device[] } {
-  if (res.ok) return { status: 'signed-in', email: res.data.email, userId: res.data.id, devices: res.data.devices }
+export function statusFromMe(marker: AuthMarker | null, res: ApiResult<Me>): { status: AuthStatus; email?: string; userId?: string; devices?: Device[]; role?: Role } {
+  if (res.ok) return { status: 'signed-in', email: res.data.email, userId: res.data.id, devices: res.data.devices, role: res.data.role }
   if (res.kind === 'unauthorised') return marker ? { status: 'expired', email: marker.emailMasked } : { status: 'signed-out' }
   if (marker && (res.kind === 'network' || res.kind === 'rate' || res.kind === 'unavailable')) return { status: 'signed-in', email: marker.emailMasked }
   return { status: 'signed-out' }
@@ -225,7 +228,7 @@ export async function getMe(): Promise<ApiResult<Me>> {
   if (!res.ok) return res
   const d = res.data as Partial<Me> | null
   if (!d || typeof d.email !== 'string') return { ok: false, kind: 'other' }
-  return { ok: true, data: { id: typeof d.id === 'string' ? d.id : undefined, email: d.email, createdAt: Number(d.createdAt) || 0, devices: Array.isArray(d.devices) ? d.devices : [] } }
+  return { ok: true, data: { id: typeof d.id === 'string' ? d.id : undefined, email: d.email, createdAt: Number(d.createdAt) || 0, devices: Array.isArray(d.devices) ? d.devices : [], role: d.role === 'super' || d.role === 'admin' || d.role === 'user' ? d.role : undefined } }
 }
 
 export function startDelete() {
@@ -261,7 +264,7 @@ export const isSignedIn = () => state.status === 'signed-in'
 function endSession() {
   stopSync()
   clearMarker()
-  setState({ status: 'signed-out', email: undefined, userId: undefined, devices: undefined, error: null })
+  setState({ status: 'signed-out', email: undefined, userId: undefined, devices: undefined, role: undefined, error: null })
 }
 
 /** Called by other modules (the sync engine) when any call comes back 401. */

@@ -1,18 +1,18 @@
 // Leaderboard identities: a deterministic friendly nickname + emoji avatar per user, and the validator
 // used for custom names (only when ALLOW_CUSTOM_NAMES === '1') and for group names.
 import { fnv1a } from '../../shared'
-import { BLOCK_SUBSTRING, BLOCK_WORD, IMPERSONATION_SUBSTRING, IMPERSONATION_WORD } from './blocklist'
+import { IMPERSONATION_SUBSTRING, IMPERSONATION_WORD, isProfane } from './blocklist'
 
-const ADJECTIVES = [
+export const ADJECTIVES = [
   'Quick', 'Calm', 'Bright', 'Brave', 'Cheerful', 'Clever', 'Curious', 'Gentle', 'Happy', 'Kind', 'Lucky', 'Merry',
   'Mighty', 'Patient', 'Playful', 'Proud', 'Quiet', 'Sunny', 'Swift', 'Warm', 'Witty', 'Zesty', 'Steady', 'Eager',
   'Cosy', 'Daring', 'Dreamy', 'Friendly', 'Jolly', 'Lively', 'Noble', 'Snappy',
 ] as const
 
-const ANIMALS = [
+export const ANIMALS = [
   'Panda', 'Tiger', 'Otter', 'Crane', 'Rabbit', 'Dragon', 'Koi', 'Fox', 'Owl', 'Turtle', 'Sparrow', 'Monkey',
   'Dolphin', 'Falcon', 'Lynx', 'Heron', 'Badger', 'Gecko', 'Hedgehog', 'Penguin', 'Koala', 'Swan', 'Whale', 'Deer',
-  'Beaver', 'Finch', 'Pony', 'Seal', 'Robin', 'Lark', 'Newt', 'Bee',
+  'Puffin', 'Finch', 'Pony', 'Seal', 'Robin', 'Lark', 'Newt', 'Bee',
 ] as const
 
 /** The emoji a learner may pick as an avatar (the default is chosen from this set too). */
@@ -57,8 +57,8 @@ const stretch = (w: string) => Array.from(w, (c) => c + '+').join('')
 const subRe = (list: readonly string[]) => list.map((w) => new RegExp(stretch(w), 'u'))
 const wordRe = (list: readonly string[]) => list.map((w) => new RegExp('^' + stretch(w) + '$', 'u'))
 
-const BLOCK_SUB = subRe(BLOCK_SUBSTRING)
-const BLOCK_WRD = wordRe(BLOCK_WORD)
+
+
 const IMP_SUB = subRe(IMPERSONATION_SUBSTRING)
 const IMP_WRD = wordRe(IMPERSONATION_WORD)
 
@@ -73,8 +73,8 @@ const hits = (subs: RegExp[], words: RegExp[], s: string) => {
   return subs.some((r) => r.test(joined)) || words.some((r) => r.test(joined) || tokens.some((t) => r.test(t)))
 }
 
-/** True when the text hits the blocklist after leetspeak, spacing and stretched-letter normalisation. */
-export const isBlocked = (s: string): boolean => hits(BLOCK_SUB, BLOCK_WRD, s)
+/** True when the shared profanity checker (English, pinyin and other romanisations, homophones, Chinese characters) blocks the text. */
+export const isBlocked = (s: string): boolean => isProfane(s)
 
 /** True when the text looks like staff ("Admin", "Mod", "T e a c h e r"). */
 export const isImpersonation = (s: string): boolean => hits(IMP_SUB, IMP_WRD, s)

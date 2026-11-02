@@ -167,7 +167,7 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
           }}
         />
       </label>
-      <p id="lb-join-help" className="note small">Ask the group's owner for the code. Capitals and spaces do not matter.</p>
+      <p id="lb-join-help" className="note small">Ask your teacher or group admin for the code. Capitals and spaces do not matter.</p>
       <Problem>{err}</Problem>
       <div className="buttons">
         <button ref={btn} type="submit" className="primary" disabled={!codeComplete(code) || s.busy}>{s.busy ? 'Joining...' : 'Join group'}</button>
@@ -185,7 +185,7 @@ function CreateForm({ s, onCreated }: { s: BoardState; onCreated: (code: string,
     if (s.busy || !name.trim() || problem) return
     setErr('')
     const res = await createNewGroup(cleanName(name))
-    if (res.ok) { onCreated(res.data.code, res.data.group.name); setName('') } else setErr(failureCopy(res.kind))
+    if (res.ok) { onCreated(res.data.code, res.data.group.name); setName('') } else setErr(res.kind === 'forbidden' ? 'Only group admins can create groups. Ask your teacher for a code and join with it.' : failureCopy(res.kind))
   }
   return (
     <form className="lb-card lb-form" onSubmit={submit}>
@@ -203,13 +203,13 @@ function CreateForm({ s, onCreated }: { s: BoardState; onCreated: (code: string,
   )
 }
 
-function GroupsEntry({ s, say, onCreated, onBack }: { s: BoardState; say: (m: string) => void; onCreated: (code: string, name: string) => void; onBack?: () => void }) {
+function GroupsEntry({ s, me, say, onCreated, onBack }: { s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string) => void; onBack?: () => void }) {
   return (
     <>
       <h3 id="lb-step-h" tabIndex={-1}>{onBack ? 'Add another group' : 'Find your group'}</h3>
-      {!onBack && <p>You are in. Join a group with a code, or start one and share its code.</p>}
+      {!onBack && <p>{me.canCreateGroups ? 'You are in. Join a group with a code, or start one and share its code.' : 'You are in. Ask your teacher or group admin for a code, then join with it below.'}</p>}
       <JoinForm s={s} say={say} />
-      <CreateForm s={s} onCreated={onCreated} />
+      {me.canCreateGroups && <CreateForm s={s} onCreated={onCreated} />}
       {onBack && <div className="buttons"><button type="button" className="secondary" onClick={onBack}>Back</button></div>}
     </>
   )
@@ -395,7 +395,7 @@ function OwnerTools({ s, group, memberCap, onCode, say }: { s: BoardState; group
   }
   return (
     <div className="lb-owner">
-      <h5>Owner tools</h5>
+      <h5>Admin tools</h5>
       <p className="note">{group.memberCount} of {memberCap} places used.</p>
       <Problem>{err}</Problem>
       <div className="buttons">
@@ -493,7 +493,7 @@ function Settings({ s, me, say, onBack, onAdd, onCode }: {
             {g.role === 'owner' && <OwnerTools s={s} group={g} memberCap={me.limits.memberCap} onCode={onCode} say={say} />}
           </div>
         ))}
-        {canAddGroup(me) && <div className="buttons"><button type="button" className="secondary" onClick={onAdd}>Join or create another group</button></div>}
+        {canAddGroup(me) && <div className="buttons"><button type="button" className="secondary" onClick={onAdd}>{me.canCreateGroups ? 'Join or create another group' : 'Join another group'}</button></div>}
       </div>
 
       <div className="lb-card">
@@ -567,11 +567,11 @@ export function Leaderboard() {
   } else if (mode === 'settings') {
     body = <Settings s={s} me={me} say={say} onBack={() => setMode('main')} onAdd={() => { setNotice(''); setMode('add') }} onCode={onCode} />
   } else if (mode === 'add') {
-    body = <GroupsEntry s={s} say={(m) => { say(m); setMode('main') }} onCreated={onCreated} onBack={() => setMode('settings')} />
+    body = <GroupsEntry s={s} me={me} say={(m) => { say(m); setMode('main') }} onCreated={onCreated} onBack={() => setMode('settings')} />
   } else if (screen === 'intro') {
     body = <Intro s={s} me={me} />
   } else if (screen === 'groups') {
-    body = <GroupsEntry s={s} say={say} onCreated={onCreated} />
+    body = <GroupsEntry s={s} me={me} say={say} onCreated={onCreated} />
   } else {
     body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={() => { setNotice(''); setMode('settings') }} />
   }
