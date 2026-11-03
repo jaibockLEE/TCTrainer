@@ -1,7 +1,7 @@
 {
   "name": "tctrainer-deploy",
   "private": true,
-  "description": "Builds and deploys the app in app/ (used by Cloudflare Workers Builds from the repository root).",
+  "description": "Builds and deploys the app in app/. Deploys now run from GitHub Actions (.github/workflows/ci.yml); the "build" script is what the legacy Cloudflare Workers Builds ran.",
   "scripts": {
     "build": "npm ci --prefix app && npm run build --prefix app",
     "deploy": "wrangler deploy",

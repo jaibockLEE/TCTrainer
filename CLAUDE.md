@@ -11,15 +11,26 @@ and loop until green, then push. Use the `ship` skill (`/ship`), which encodes t
 Only interrupt the owner for things only they can do or decide: credentials/permissions,
 proofreading of AI-written lesson content, real-device/microphone checks, licensing.
 
-- The gate is `npm run check` from the repo root (Worker typecheck + tests, app lint + unit tests
-  + lesson validation + build). `.githooks/pre-push` runs it on every push.
-- For UI or lesson changes also run the browser smoke test: `cd e2e && npm run smoke`
-  (needs `app/dist`, which `npm run check` builds). `npm run smoke:lesson` is the quicker subset.
+- `npm run check` (repo root) = Worker typecheck + tests, app lint + unit tests + lesson validation + build. On success it
+  writes a stamp (`.git/tct-check-stamp`, a tree hash of the exact working-directory content); `.githooks/pre-push` skips
+  re-running check only when every pushed commit's tree equals a stamped tree, otherwise it runs it. `scripts/check.mjs`.
+- **Local gate = `npm run gate`**: `check`, then only the browser suites the change can affect
+  (`scripts/affected-suites.mjs` maps changed paths vs `origin/main` + uncommitted files to suites; unknown paths run ALL;
+  docs/tooling-only runs none; `node scripts/affected-suites.mjs --explain` shows why). `npm run gate -- --all` runs every
+  suite. For big or cross-cutting changes the full local run is still `cd e2e && npm run smoke` (~30 min sequential;
+  `npm run smoke:lesson` or `node smoke.mjs --only=a,b` pick suites). Edit the mapping in `scripts/affected-suites.mjs`
+  when adding a feature/suite.
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs the full suite in parallel: `check` and `build` (app/dist artifact)
+  concurrently, then `e2e` as a 5-group matrix on that artifact, then `deploy` (main pushes only, needs check + e2e).
+  The matrix must list every suite exactly once (`scripts/ci-matrix.test.mjs`).
 - Never push red, never `--no-verify`, never weaken or delete a test to get green. If a failure
   persists after several fix rounds, or needs a human, stop and report.
 - After pushing, confirm the GitHub Actions run for that commit is green
   (`gh run list --repo jaibockLEE/TCTrainer --limit 3`) and fix forward if not.
-- Cloudflare deploys `main` on every push (its build does not run tests), so the local gate matters.
+- Deploys come from the Actions `deploy` job (`npx wrangler deploy` of the already-tested `app/dist`), only after every
+  test passed; it needs repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and skips with a notice without them.
+  Cloudflare Workers Builds (deploys on push without tests) must be disconnected once that works. CI never applies D1
+  migrations: run `npx wrangler d1 migrations apply tctrainer --remote` by hand when `worker/migrations/` changes.
 - Commit author is already configured (`Jaibock Lee <jaibock@hotmail.com>`; remote account `jaibockLEE`).
 
 ## Conventions and gotchas
