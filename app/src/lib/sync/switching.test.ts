@@ -76,12 +76,12 @@ describe('prepareSignIn', () => {
     await progress(d)
     await d.db.lessonRuns.put({ lessonId: '1-1', savedAt: 1, v: 1, sig: 1, at: 0, of: 1, snapshot: null, lastUsed: [] })
     await prepareSignIn('u1', undefined, d.db)
-    updateSettings({ newPerDay: 17 })
+    updateSettings({ reminderTime: '07:30' })
     expect(await prepareSignIn('u2', 'start-fresh-on-this-device', d.db)).toEqual({ ok: true, firstLogin: true })
     expect(await Promise.all([d.db.cards.count(), d.db.reviews.count(), d.db.days.count(), d.db.lessons.count(), d.db.mastery.count(), d.db.lessonRuns.count()])).toEqual([0, 0, 0, 0, 0, 0])
     expect(await readState(d.db)).toMatchObject({ userId: 'u2', cursor: 0 })
     expect(getTracker(d.db).size()).toBe(0)
-    expect(getSettings().newPerDay).toBe(17)
+    expect(getSettings().reminderTime).toBe('07:30')
   })
 
   it('a different account on an empty device just proceeds; a stale decision never deletes without a conflict', async () => {

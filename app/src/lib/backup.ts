@@ -152,7 +152,8 @@ export async function restoreBackup(backup: Backup) {
   }))
   try { await markAllDirty(db) } catch { /* sync bookkeeping must never fail a restore */ }
   notifyMasteryChanged()
-  const { activeLessons, ...rest } = backup.settings
+  // The stamps of another time and device are not carried over: the restored ticks and goals count as a change made now.
+  const { activeLessons, syncPrefs: _stamps, ...rest } = backup.settings
   updateSettings({ ...rest, ...(Array.isArray(activeLessons) ? { activeLessons } : {}) })
   try {
     if (backup.voice) localStorage.setItem(VOICE_KEY, JSON.stringify(backup.voice))

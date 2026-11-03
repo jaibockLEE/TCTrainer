@@ -4,6 +4,7 @@
 // syncState.reviewsChunk. Hooks can be suspended (bulk imports, backup restore) and a single transaction can be
 // exempted (pull-apply), so a study write made while a pull is being applied is still tracked.
 import { pageIdForCard, pageIdForDay, pageIdForMastery, pageIdForLessons } from '@shared/pages'
+import { settingsPrefs, type PrefsStore } from './prefsStore'
 import { readStateRow, updateState, type AppDb } from './state'
 
 export const dirtyKey = (kind: string, pageId: string) => `${kind}:${pageId}`
@@ -129,7 +130,7 @@ export async function withTrackingSuspended<T>(db: AppDb, fn: () => Promise<T>):
 }
 
 /** Every page that has local rows. */
-export async function allLocalPageKeys(db: AppDb): Promise<string[]> {
+export async function allLocalPageKeys(db: AppDb, prefs: PrefsStore = settingsPrefs): Promise<string[]> {
   const keys: string[] = []
   for (const w of (await db.cards.orderBy('wordId').uniqueKeys()) as string[]) keys.push(dirtyKey('cards', pageIdForCard(w)))
   const mastery = new Set<string>()
@@ -138,7 +139,7 @@ export async function allLocalPageKeys(db: AppDb): Promise<string[]> {
   for (const d of (await db.days.toCollection().primaryKeys()) as string[]) {
     try { days.add(dirtyKey('days', pageIdForDay(d))) } catch { /* skip */ }
   }
-  if ((await db.lessons.count()) > 0) keys.push(dirtyKey('lessons', pageIdForLessons()))
+  if ((await db.lessons.count()) > 0 || prefs.get() !== undefined) keys.push(dirtyKey('lessons', pageIdForLessons()))
   return [...new Set([...keys, ...mastery, ...days])]
 }
 
@@ -146,9 +147,9 @@ export async function allLocalPageKeys(db: AppDb): Promise<string[]> {
  * Marks every page dirty and makes every local review count as unsent (rows that came from the account lose their
  * marker too). Used after a backup restore, on first sign-in and after the account was reset.
  */
-export async function markAllDirty(db: AppDb): Promise<void> {
+export async function markAllDirty(db: AppDb, prefs: PrefsStore = settingsPrefs): Promise<void> {
   const tracker = getTracker(db)
-  tracker.addAll(await allLocalPageKeys(db))
+  tracker.addAll(await allLocalPageKeys(db, prefs))
   await db.reviews.filter((r) => r.fromSync === true).modify((r) => { delete r.fromSync })
   await updateState(db, (s) => { s.reviewsChunk.lastPushedReviewId = 0 })
   await tracker.flush()

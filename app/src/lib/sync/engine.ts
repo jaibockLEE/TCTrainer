@@ -2,11 +2,12 @@
 // changed here. Study never waits on it and nothing it does throws into the app. Local data is never deleted.
 import Dexie from 'dexie'
 import { MAX_PULL_LIMIT, MAX_PUSH_BYTES, MAX_PUSH_PAGES, SYNC_SCHEMA } from '@shared/constants'
-import { jsonBytes, pageIdFromNumber, pageIdOfPage } from '@shared/pages'
+import { jsonBytes, LESSONS_PAGE_ID, pageIdFromNumber, pageIdOfPage } from '@shared/pages'
 import type { PageKind, PullResponse, PushResponse } from '@shared/types'
 import { db as defaultDb } from '../db'
 import { notifyMasteryChanged } from '../mastery'
 import { dirtyKey, getTracker, markAllDirty as markAllDirtyRows } from './dirty'
+import { settingsPrefs, type PrefsStore } from './prefsStore'
 import { applyServerPage, buildDirtyPages, buildReviewChunks, countUnsentReviews, type UploadPage } from './pages'
 import { readState, readStateRow, updateState, type AppDb } from './state'
 import { OFF_STATUS, syncStatusStore, type StatusStore } from './status'
@@ -44,6 +45,8 @@ export interface SyncEngineOptions {
   schedule?: Scheduler
   env?: SyncEnv
   status?: StatusStore
+  /** Where the synced lesson ticks and settings live (default: the app's Settings). */
+  prefs?: PrefsStore
 }
 
 export interface SyncEngine {
@@ -100,6 +103,9 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
   const sched = opts.schedule ?? browserScheduler
   const env = opts.env ?? browserEnv()
   const tracker = getTracker(db)
+  const prefs = opts.prefs ?? settingsPrefs
+  // A tick or a synced setting changed here: the lessons page is dirty (tracked even while signed out, like study rows).
+  prefs.subscribe(() => tracker.add(dirtyKey('lessons', LESSONS_PAGE_ID)))
   const doFetch: typeof fetch = opts.fetchImpl ?? ((...a) => fetch(...a))
 
   let gen = 0
@@ -213,7 +219,7 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
         const kind = p.kind as PageKind
         const pageId = kind === 'reviews' ? pageIdOfPage(kind, p.data) : pageIdFromNumber(kind, p.page)
         if (pageId === undefined) continue
-        const res = await applyServerPage(db, kind, pageId, p.data)
+        const res = await applyServerPage(db, kind, pageId, p.data, prefs)
         revs[`${kind}:${p.page}`] = p.rev
         if (res.needsPush) tracker.add(dirtyKey(kind, pageId))
         if (kind === 'mastery' && res.written > 0) masteryChanged = true
@@ -245,7 +251,7 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
     if (!force && lastPushAt !== undefined && now() - lastPushAt < PUSH_INTERVAL_MS) { kick(0); return }
     lastPushAt = now()
 
-    const pages = await buildDirtyPages(db, snapshot.map(([k]) => k))
+    const pages = await buildDirtyPages(db, snapshot.map(([k]) => k), prefs)
     // Dirty pages that no longer have rows have nothing to say.
     const built = new Set(pages.map((p) => p.key))
     tracker.clear(snapshot.filter(([k]) => !built.has(k)))
@@ -315,7 +321,7 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
         const stamp = stamps.get(p.key)
         if (stamp !== undefined) clear.push([p.key, stamp])
         if (res.data !== undefined) {
-          const ap = await applyServerPage(db, p.kind, p.pageId, res.data)
+          const ap = await applyServerPage(db, p.kind, p.pageId, res.data, prefs)
           if (p.kind === 'mastery' && ap.written > 0) masteryChanged = true
         }
       }
@@ -349,7 +355,7 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
 
   async function adoptEpoch(epoch: number) {
     await updateState(db, (s) => { s.epoch = epoch; s.cursor = 0; s.revs = {} }, { create: true })
-    await markAllDirtyRows(db)
+    await markAllDirtyRows(db, prefs)
     lastPushAt = undefined
     status.set({ epochChanged: true })
   }
@@ -363,7 +369,7 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
     try {
       if (!(await readStateRow(db))) {
         await updateState(db, () => undefined, { create: true })
-        await markAllDirtyRows(db)
+        await markAllDirtyRows(db, prefs)
       }
       if (!loaded) { await tracker.load(); loaded = true }
       const first = (await readState(db)).epoch === undefined
@@ -454,7 +460,7 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
     },
     syncNow,
     async markAllDirty() {
-      await markAllDirtyRows(db)
+      await markAllDirtyRows(db, prefs)
       await refreshPending()
     },
     notifyActivity() { kick(ACTIVITY_DELAY_MS) },

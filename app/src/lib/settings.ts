@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
+import type { SyncPrefs } from '@shared/merge'
 import { isIosStandalone } from './platform'
+import { applyMerged, localPrefs, stampChanges } from './prefs'
 import type { Strictness } from './tones/classify'
 
 export type Reading = 'pinyin' | 'zhuyin' | 'both'
@@ -45,6 +47,11 @@ export interface Settings {
   mixAudio: boolean
   /** Check spoken words with the browser's speech recognition. Off by default in an iPhone home-screen app, where it plays a system sound. */
   voiceWordCheck: boolean
+  /**
+   * Account sync bookkeeping for the preferences that follow the learner (lesson ticks, daily and weekly goal, new
+   * words per day, writing practice): when each was last changed. Written by updateSettings, never by the UI.
+   */
+  syncPrefs?: SyncPrefs
 }
 
 const KEY = 'tctrainer.settings'
@@ -96,6 +103,39 @@ export function subscribeSettings(fn: () => void): () => void {
 }
 
 export function updateSettings(patch: Partial<Settings>) {
+  const next = { ...current, ...patch }
+  // A change to the lesson ticks or a synced setting is stamped (last writer wins across devices) and announced to sync.
+  const stamped = 'syncPrefs' in patch ? undefined : stampChanges(current, next, Date.now())
+  if (stamped) next.syncPrefs = stamped
+  current = next
+  try { localStorage.setItem(KEY, JSON.stringify(current)) } catch { /* ignore */ }
+  listeners.forEach((l) => l())
+  if (stamped) prefsListeners.forEach((l) => l())
+}
+
+const prefsListeners = new Set<() => void>()
+
+/** What this device offers the account: its lesson ticks and synced settings with their change times (undefined: nothing). */
+export function getLocalPrefs(): SyncPrefs | undefined {
+  return localPrefs(current, { activeLessons: DEFAULTS.activeLessons, values: DEFAULTS as unknown as Record<string, number | boolean | null> })
+}
+
+/** Calls `fn` after the learner changed a synced preference here (not after sync applied one). */
+export function subscribePrefsChanged(fn: () => void): () => void {
+  prefsListeners.add(fn)
+  return () => { prefsListeners.delete(fn) }
+}
+
+/** Clears the lesson ticks and their stamps (when this device starts fresh for another account). Other settings stay. */
+export function resetSyncedPrefs(): void {
+  current = { ...current, activeLessons: DEFAULTS.activeLessons, syncPrefs: undefined }
+  try { localStorage.setItem(KEY, JSON.stringify(current)) } catch { /* ignore */ }
+  listeners.forEach((l) => l())
+}
+
+/** Folds the merged account preferences into the settings. Device-specific settings are never touched; sync is not told. */
+export function applySyncedPrefs(merged: SyncPrefs | undefined): void {
+  const patch = applyMerged(current, merged)
   current = { ...current, ...patch }
   try { localStorage.setItem(KEY, JSON.stringify(current)) } catch { /* ignore */ }
   listeners.forEach((l) => l())
