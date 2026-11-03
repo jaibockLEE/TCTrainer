@@ -316,7 +316,10 @@ async function createGroup({ request, env, db }: RouteContext): Promise<Response
   const name = validateGroupName(body.name)
   if (!name.ok) return errorResponse('bad_request', 'That group name cannot be used')
   if ((await groupCountOf(db, s.userId)) >= MAX_GROUPS) return errorResponse('conflict', `You can be in up to ${MAX_GROUPS} groups`)
-  await ensureProfile(db, s.userId, now)
+  const firstGroup = (await groupCountOf(db, s.userId)) === 0
+  const prof = await ensureProfile(db, s.userId, now)
+  // A group admin starts out visible to their own group. Someone already in a group keeps whatever they chose.
+  if (firstGroup && prof.opted_in !== 1) await db.prepare('UPDATE profiles SET opted_in = 1, updated = ? WHERE user_id = ?').bind(now, s.userId).run()
   const id = randomToken(16)
   for (let attempt = 0; attempt < 3; attempt++) {
     const code = newCode()
@@ -354,6 +357,9 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
     return json({ group: groupJson({ id: g.id, name: g.name, role: already.role === 'owner' ? 'owner' : 'member' }, await memberCount(db, g.id)) })
   }
   if ((await groupCountOf(db, s.userId)) >= MAX_GROUPS) return errorResponse('conflict', `You can be in up to ${MAX_GROUPS} groups`)
+  if (body && 'visible' in body && typeof body.visible !== 'boolean') return errorResponse('bad_request', 'visible must be true or false')
+  // New members are shown on the board unless they chose "hide me". Re-joining a group never changes anything.
+  const wantVisible = body?.visible !== false
   await ensureProfile(db, s.userId, now)
   const ins = await db
     .prepare(
@@ -363,6 +369,7 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
     .bind(g.id, s.userId, now, g.id, MEMBER_CAP)
     .run()
   if (ins.changes === 0) return errorResponse('conflict', 'This group is full')
+  await db.prepare('UPDATE profiles SET opted_in = ?, updated = ? WHERE user_id = ?').bind(wantVisible ? 1 : 0, now, s.userId).run()
   await recomputeWeeklyScores(db, s.userId, now)
   return json({ group: groupJson({ id: g.id, name: g.name, role: 'member' }, await memberCount(db, g.id)) })
 }
@@ -596,7 +603,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
   }
 
   const body = {
-    group: { id: a.id, name: a.name, memberCount: members.length },
+    group: { id: a.id, name: a.name, memberCount: members.length, shownCount: listed.length },
     week,
     view,
     generatedAt: now,
@@ -619,7 +626,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
 /** The focus view of a group with no focus in force that week: nothing to rank, nothing about anybody. */
 function emptyFocusBoard(a: GroupAccess, week: string, now: number) {
   return {
-    group: { id: a.id, name: a.name, memberCount: 0 },
+    group: { id: a.id, name: a.name, memberCount: 0, shownCount: 0 },
     week,
     view: 'focus' as const,
     generatedAt: now,

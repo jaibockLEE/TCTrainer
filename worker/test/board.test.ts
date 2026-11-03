@@ -165,6 +165,70 @@ describe('group lifecycle', () => {
     expect(sixth.status).toBe(409)
   })
 
+  describe('visibility on join', () => {
+    const me = async (h: ReturnType<typeof harness>, u: Awaited<ReturnType<ReturnType<typeof harness>['user']>>) => (await h.call(u, 'GET', '/api/board/me')).json.profile
+    const listedXp = async (h: ReturnType<typeof harness>, u: Awaited<ReturnType<ReturnType<typeof harness>['user']>>, id: string) =>
+      (await h.call(u, 'GET', `/api/board?group=${id}`)).json
+
+    it('creating a group makes the admin visible; joining is visible by default; the board lists both', async () => {
+      const h = harness()
+      const [o, m] = [await h.user('owner'), await h.user('mem')]
+      const { id, code } = await groupOf(h, o)
+      expect((await me(h, o)).visible).toBe(true)
+      expect((await h.call(m, 'POST', '/api/board/join', { code })).status).toBe(200)
+      expect((await me(h, m)).visible).toBe(true)
+      const b = await listedXp(h, o, id)
+      expect(b.rows).toHaveLength(2)
+      expect(b.group).toMatchObject({ memberCount: 2, shownCount: 2 })
+    })
+
+    it('join with visible:false stays hidden, is not listed to others, and counts differ', async () => {
+      const h = harness()
+      const [o, m] = [await h.user('owner'), await h.user('mem')]
+      const { id, code } = await groupOf(h, o)
+      expect((await h.call(m, 'POST', '/api/board/join', { code, visible: false })).status).toBe(200)
+      expect((await me(h, m)).visible).toBe(false)
+      const b = await listedXp(h, o, id)
+      expect(b.rows).toHaveLength(1)
+      expect(b.group).toMatchObject({ memberCount: 2, shownCount: 1 })
+      expect(JSON.stringify(b)).not.toContain(m.id)
+      // the admin member list still has everyone
+      const list = await h.call(o, 'GET', `/api/board/groups/${id}/members`)
+      expect(list.json.members).toHaveLength(2)
+      expect((await h.call(m, 'POST', '/api/board/join', { code, visible: 'no' })).status).toBe(400)
+    })
+
+    it('does not flip people who already joined: re-joining ignores visible, a hidden member stays hidden', async () => {
+      const h = harness()
+      const [o, m] = [await h.user('owner'), await h.user('mem')]
+      const { code } = await groupOf(h, o)
+      await h.call(m, 'POST', '/api/board/join', { code, visible: false })
+      await h.call(m, 'POST', '/api/board/join', { code }) // already a member: idempotent, nothing changes
+      expect((await me(h, m)).visible).toBe(false)
+      await h.db.prepare('UPDATE profiles SET opted_in = 0 WHERE user_id = ?').bind(o.id).run() // an admin from the old rules
+      await h.call(o, 'POST', '/api/board/join', { code })
+      expect((await me(h, o)).visible).toBe(false)
+    })
+
+    it('an admin who already hid themselves keeps that choice when creating another group', async () => {
+      const h = harness()
+      const o = await h.user('owner')
+      await groupOf(h, o)
+      await h.call(o, 'PUT', '/api/board/profile', { visible: false })
+      await h.call(o, 'POST', '/api/board/groups', { name: 'Second group' })
+      expect((await me(h, o)).visible).toBe(false)
+    })
+
+    it('leaving every group keeps the profile as it was', async () => {
+      const h = harness()
+      const [o, m] = [await h.user('owner'), await h.user('mem')]
+      const { id, code } = await groupOf(h, o)
+      await h.call(m, 'POST', '/api/board/join', { code })
+      await h.call(m, 'POST', `/api/board/groups/${id}/leave`)
+      expect((await me(h, m)).visible).toBe(true)
+    })
+  })
+
   it('joins with the code (case/space tolerant), is idempotent, and never leaks the code or ids of others', async () => {
     const h = harness()
     const [o, m] = [await h.user('owner'), await h.user('mem')]
@@ -320,6 +384,7 @@ describe('the board', () => {
     const { h, id, users } = await setup(3)
     const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
     await h.optIn(a); await h.optIn(b)
+    await h.call(c, 'PUT', '/api/board/profile', { visible: false }) // joins are visible by default; c chose to hide
     await h.setScore(a, WEEK, 100, 2); await h.setScore(b, WEEK, 300, 3); await h.setScore(c, WEEK, 900, 5)
     const r = await board(h, a, id)
     expect(r.status).toBe(200)
@@ -931,7 +996,8 @@ describe('focus leaderboard (per-chapter weekly XP)', () => {
     const { h, id, users } = await setup(4)
     const [a, b, c, d] = users as [U, U, U, U]
     await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
-    for (const u of [a, b, c]) await h.optIn(u) // d never opts in
+    for (const u of [a, b, c]) await h.optIn(u)
+    await h.call(d, 'PUT', '/api/board/profile', { visible: false }) // d chose to hide
     await lessonXp(h, a, WEEK, '2-3', 100); await lessonXp(h, b, WEEK, '2-3', 300); await lessonXp(h, c, WEEK, '2-3', 900); await lessonXp(h, d, WEEK, '2-3', 5000)
     for (const u of users) await h.setScore(u, WEEK, 6000, 3, u === c ? 1 : 0) // c is flagged
     // others never see d (hidden) or c (flagged)
