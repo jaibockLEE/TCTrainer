@@ -691,7 +691,7 @@ export async function board() {
     await click(p, 'Turn on and join a group')
     await waitText(p, /Find your group/)
     f.role = 'user' // demoted behind the client's back
-    await p.type('.lb-form input:not(.lb-code)', 'Club Z')
+    await p.type('.lb-form input:not(.lb-code):not([type=checkbox])', 'Club Z')
     await click(p, 'Create group')
     await waitText(p, /Only group admins can create groups/)
     check('create refused with 403: plain, calm explanation shown', (await p.$('.lb [role=alert]')) !== null)
@@ -979,7 +979,7 @@ export async function boardVisibility() {
 
   // ---- existing hidden member: one-time card, Keep me hidden is remembered ---------------------------------------------
   {
-    const p = await newPage(ctx, { tag: TAG })
+    const p = await newPage(await env.browser.createBrowserContext(), { tag: TAG }) // its own storage: the "answered" flag is per device
     const f = await open(p, { role: 'user', hiddenMember: true })
     await goFriends(p)
     await p.waitForSelector('table.lb-table', { timeout: 6000 })
@@ -999,7 +999,7 @@ export async function boardVisibility() {
 
   // ---- existing hidden member: Show me is immediate -----------------------------------------------------------------
   {
-    const p = await newPage(ctx, { tag: TAG })
+    const p = await newPage(await env.browser.createBrowserContext(), { tag: TAG })
     const f = await open(p, { role: 'user', hiddenMember: true })
     await goFriends(p)
     await p.waitForSelector('.lb-banner', { timeout: 6000 })
