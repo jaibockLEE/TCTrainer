@@ -83,13 +83,34 @@ describe('ledger', () => {
     expect(day.xpByLesson).toBeUndefined()
   })
 
-  it('rate() pays nothing for not-due cards, New cards, or when award is false', async () => {
+  it('rate() pays a small practice amount for not-due and New cards, nothing when award is false or on Again', async () => {
     await rate(dueCard('e', { due: new Date(2026, 9, 9) }), Rating.Good, 500, now)
-    await rate(newCard('f', 'pinyin', now), Rating.Good, 500, now)
+    expect(await todayXp(now)).toBe(2)
+    await rate(newCard('f', 'pinyin', now), Rating.Hard, 500, now)
+    expect(await todayXp(now)).toBe(3)
     await rate(dueCard('g'), Rating.Good, 500, now, false)
-    expect(await todayXp(now)).toBe(0)
-    expect(events).toHaveLength(0)
-    expect(await db.reviews.count()).toBe(3)
+    await rate(dueCard('i', { due: new Date(2026, 9, 9) }), Rating.Again, 500, now)
+    expect(await todayXp(now)).toBe(3)
+    expect(await db.reviews.count()).toBe(4)
+  })
+
+  it('practice pays once per card per day, is attributed to the lesson, and respects the quiet cap', async () => {
+    const e = dueCard('b1-3-23', { due: new Date(2026, 9, 9) })
+    await rate(e, Rating.Good, 500, now)
+    await rate(e, Rating.Easy, 500, now)
+    expect(await todayXp(now)).toBe(2)
+    expect((await db.days.get(today(now)))?.xpByLesson).toEqual({ '1-3': 2 })
+    await db.days.put({ date: today(now), answers: {}, finished: [], xp: DAILY_QUIET_CAP })
+    await rate(dueCard('z', { due: new Date(2026, 9, 9) }), Rating.Good, 500, now)
+    expect(await todayXp(now)).toBe(DAILY_QUIET_CAP + 1) // 2 XP at 25% rounds to 1
+  })
+
+  it('a New card paid as practice is not paid again when it comes back due the same day', async () => {
+    const n = newCard('n', 'pinyin', now)
+    const updated = await rate(n, Rating.Good, 500, now)
+    expect(await todayXp(now)).toBe(2)
+    await rate({ ...updated, due: now }, Rating.Good, 500, new Date(+now + 120_000))
+    expect(await todayXp(now)).toBe(2)
   })
 
   it('an Again does not use up the card payment for the day', async () => {

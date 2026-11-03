@@ -26,6 +26,10 @@ export const XP_REVIEW_AGAIN = 0
 /** Due review of a retained word (interval above RETAINED_DAYS) answered Good or Easy. */
 export const XP_REVIEW_RETAINED = 5
 export const RETAINED_DAYS = 7
+/** Practice answer (Good/Easy) on a card that is not due, or on a New card, in a standalone flashcard/review session. */
+export const XP_PRACTICE = 2
+/** The same answered Hard. */
+export const XP_PRACTICE_HARD = 1
 /** Once per local day, when the daily goal completes. Cheer only; never touches the streak. */
 export const XP_GOAL = 10
 /** XP per local day (excluding the goal cheer) above which new XP counts at QUIET_RATE. */
@@ -39,6 +43,12 @@ export function reviewXp(o: { rating: number; stateBefore: number; due: boolean;
     return (o.scheduledDays ?? 0) > RETAINED_DAYS ? XP_REVIEW_RETAINED : XP_REVIEW_GOOD
   }
   return o.rating === Rating.Hard ? XP_REVIEW_HARD : XP_REVIEW_AGAIN
+}
+
+/** What a standalone practice answer earns when it is not a due review (not due yet, or a New card). Again earns nothing. */
+export function practiceXp(rating: number): number {
+  if (rating === Rating.Good || rating === Rating.Easy) return XP_PRACTICE
+  return rating === Rating.Hard ? XP_PRACTICE_HARD : 0
 }
 
 /** `amount` after the quiet cap, given XP already earned today (excluding the goal cheer): the part above the cap counts at 25%. */
