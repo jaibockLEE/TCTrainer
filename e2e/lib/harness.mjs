@@ -61,7 +61,7 @@ export async function launchBrowser() {
 /**
  * fast (default: on unless E2E_DEEP): condition waits and short pauses in playRun/openLessonPage/leaveSummary.
  * reduceMotion (default: same as fast): emulate prefers-reduced-motion (no sheet slide, confetti or count-up animations) and
- * shorten the app's 10 s "dialogue Continue unlocks anyway" timer. Pass reduceMotion:false for a page whose job is to see the real thing.
+ * shorten two of the app's fixed timers (the 10 s "dialogue Continue unlocks anyway" and the 650 ms pause after a written rep). Pass reduceMotion:false for a page whose job is to see the real thing.
  */
 export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '', fast = !DEEP, reduceMotion = fast } = {}) {
   const page = await ctx.newPage()
@@ -88,9 +88,11 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
     // (window.__fastTimers = false keeps the real timer; newPage sets it to reduceMotion below)
     // The first dialogue pass unlocks Continue after one full play or 10 s (DIALOGUE_WAIT_MS): do not sit through the 10 s.
     await page.evaluateOnNewDocument((reduce) => {
+      // The app's own fixed waits: the dialogue Continue fallback (10 s, DIALOGUE_WAIT_MS) and the pause after a written rep (650 ms, REP_PAUSE_MS).
+      const FAST_DELAYS = { 10000: 400, 650: 150 }
       const st = window.setTimeout.bind(window)
       window.__fastTimers = reduce
-      window.setTimeout = (fn, ms, ...a) => st(fn, window.__fastTimers && ms === 10000 ? 400 : ms, ...a)
+      window.setTimeout = (fn, ms, ...a) => st(fn, window.__fastTimers && FAST_DELAYS[ms] !== undefined ? FAST_DELAYS[ms] : ms, ...a)
     }, reduceMotion)
   }
   await page.evaluateOnNewDocument(() => {
