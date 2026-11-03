@@ -18,18 +18,18 @@ export type BoardView = 'xp' | 'steady' | 'focus'
 /** A group's weekly focus as members see it: the chapters (lesson ids like "2-3") only while it is switched on. */
 export interface GroupFocus { enabled: boolean; lessons: string[] }
 export interface BoardProfile {
-  visible: boolean
-  showRank: boolean
   nickname: string
   defaultNickname: string
   customNickname: boolean
   avatar: string
   customNamesAllowed: boolean
 }
-/** canManage: the server says the CURRENT role may use the Admin tools here (admin or super; never a demoted owner). */
-export interface BoardGroup { id: string; name: string; role: 'owner' | 'member'; memberCount: number; canManage: boolean; focus: GroupFocus }
+/** A member's role in one group. The owner is always also an admin. */
+export type GroupRole = 'owner' | 'admin' | 'member'
+/** canManage: the server says the caller is an admin of THIS group (owner or group admin) or the super admin. */
+export interface BoardGroup { id: string; name: string; role: GroupRole; memberCount: number; canManage: boolean; focus: GroupFocus }
 export interface BoardMe {
-  /** The caller's role from the server; only admins and the owner can create groups. */
+  /** The caller's GLOBAL role from the server; only admins and the owner can create groups (group admins cannot). */
   role: 'user' | 'admin' | 'super'
   canCreateGroups: boolean
   profile: BoardProfile
@@ -47,9 +47,9 @@ export interface BoardData {
   /** Focus view only: the chapters in force for that week. */
   focus?: GroupFocus
   rows: BoardRow[]
-  me: { key: string; nickname: string; avatar: string; xp: number; activeDays: number; visible: boolean; showRank: boolean; rank?: number }
+  me: { key: string; nickname: string; avatar: string; xp: number; activeDays: number; rank?: number }
 }
-export interface Member { key: string; nickname: string; avatar: string; role: 'owner' | 'member'; reported: boolean; isMe: boolean }
+export interface Member { key: string; nickname: string; avatar: string; role: GroupRole; reported: boolean; isMe: boolean }
 /** What an admin sees and edits (GET/PUT /api/board/groups/:id/focus). `from` is the Monday the setting started to apply. */
 export interface FocusSettings {
   week: string
@@ -58,7 +58,7 @@ export interface FocusSettings {
   upcoming?: { enabled: boolean; lessons: string[]; from: string }
 }
 export interface FocusPatch { enabled: boolean; lessons: string[]; from: 'now' | 'next' }
-export interface ProfilePatch { visible?: boolean; showRank?: boolean; avatar?: string; nickname?: string | null }
+export interface ProfilePatch { avatar?: string; nickname?: string | null }
 
 export const MIN_REFRESH_MS = 60_000
 export const MAX_WEEKS_BACK = 8
@@ -129,9 +129,11 @@ export function asFocus(f: unknown): GroupFocus {
   return { enabled: f.enabled === true && lessons.length > 0, lessons }
 }
 
+export const asGroupRole = (r: unknown): GroupRole => (r === 'owner' ? 'owner' : r === 'admin' ? 'admin' : 'member')
+
 function asGroup(g: unknown): BoardGroup | null {
   if (!isObj(g) || typeof g.id !== 'string' || typeof g.name !== 'string') return null
-  return { id: g.id, name: g.name, role: g.role === 'owner' ? 'owner' : 'member', memberCount: Number(g.memberCount) || 0, canManage: g.canManage === true, focus: asFocus(g.focus) }
+  return { id: g.id, name: g.name, role: asGroupRole(g.role), memberCount: Number(g.memberCount) || 0, canManage: g.canManage === true, focus: asFocus(g.focus) }
 }
 
 export function asFocusSettings(d: unknown): FocusSettings | null {
@@ -157,7 +159,7 @@ function asMe(d: unknown): BoardMe | null {
     role,
     canCreateGroups: d.canCreateGroups === true,
     profile: {
-      visible: p.visible === true, showRank: p.showRank !== false, nickname: String(p.nickname ?? ''),
+      nickname: String(p.nickname ?? ''),
       defaultNickname: String(p.defaultNickname ?? p.nickname ?? ''), customNickname: p.customNickname === true,
       avatar: String(p.avatar ?? ''), customNamesAllowed: p.customNamesAllowed === true,
     },
@@ -186,7 +188,7 @@ function asBoard(d: unknown): BoardData | null {
     rows: d.rows.map(row).filter((r): r is BoardRow => r !== null),
     me: {
       key: String(m.key ?? ''), nickname: String(m.nickname ?? ''), avatar: String(m.avatar ?? ''),
-      xp: Number(m.xp) || 0, activeDays: Number(m.activeDays) || 0, visible: m.visible === true, showRank: m.showRank !== false,
+      xp: Number(m.xp) || 0, activeDays: Number(m.activeDays) || 0,
       ...(typeof m.rank === 'number' ? { rank: m.rank } : {}),
     },
   }
@@ -207,8 +209,8 @@ export const createGroup = (name: string) =>
     const g = isObj(d) ? asGroup(d.group) : null
     return g && isObj(d) && typeof d.code === 'string' ? { group: g, code: d.code } : null
   })
-export const joinGroup = (code: string, visible = true) =>
-  parsed(api('POST', '/api/board/join', { code, visible }), (d) => (isObj(d) ? asGroup(d.group) : null))
+export const joinGroup = (code: string) =>
+  parsed(api('POST', '/api/board/join', { code }), (d) => (isObj(d) ? asGroup(d.group) : null))
 export const leaveGroupApi = (id: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/leave`)
 export const rotateCode = (id: string) =>
   parsed(api('POST', `/api/board/groups/${enc(id)}/rotate-code`), (d) => (isObj(d) && typeof d.code === 'string' ? d.code : null))
@@ -221,7 +223,7 @@ export const listMembers = (id: string) =>
     if (!isObj(d) || !Array.isArray(d.members)) return null
     return d.members.filter(isObj).map((m): Member => ({
       key: String(m.key), nickname: String(m.nickname ?? ''), avatar: String(m.avatar ?? ''),
-      role: m.role === 'owner' ? 'owner' : 'member', reported: m.reported === true, isMe: m.isMe === true,
+      role: asGroupRole(m.role), reported: m.reported === true, isMe: m.isMe === true,
     }))
   })
 /** A group an admin (or the owner) may manage, from GET /api/admin/groups. `mine`: they created it. */
@@ -236,6 +238,9 @@ export const listManagedGroups = () => parsed(api('GET', '/api/admin/groups'), a
 export const getFocusSettings = (id: string) => parsed(api('GET', `/api/board/groups/${enc(id)}/focus`), asFocusSettings)
 export const putFocusSettings = (id: string, patch: FocusPatch) => parsed(api('PUT', `/api/board/groups/${enc(id)}/focus`, patch), asFocusSettings)
 export const removeMember = (id: string, key: string) => api<{ ok: true }>('DELETE', `/api/board/groups/${enc(id)}/members/${enc(key)}`)
+/** Makes a member an admin of this group, or takes it away. The owner cannot be changed. */
+export const setMemberRole = (id: string, key: string, role: 'admin' | 'member') =>
+  api<{ ok: true; role: string }>('POST', `/api/board/groups/${enc(id)}/members/${enc(key)}/role`, { role })
 export const clearReport = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/members/${enc(key)}/clear-report`)
 export const reportMember = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/report`, { key })
 export const deleteMyBoardData = () => api<{ ok: true }>('DELETE', '/api/board/me')
@@ -428,14 +433,15 @@ async function mutate<T>(run: () => Promise<BoardResult<T>>, after?: (data: T) =
 export const saveProfile = (patch: ProfilePatch) => mutate(() => putProfile(patch))
 export const createNewGroup = (name: string) =>
   mutate(() => createGroup(name), (d) => setState({ sel: { ...state.sel, group: d.group.id } }))
-export const joinWithCode = (code: string, visible = true) =>
-  mutate(() => joinGroup(code, visible),(g) => setState({ sel: { ...state.sel, group: g.id } }))
+export const joinWithCode = (code: string) =>
+  mutate(() => joinGroup(code), (g) => setState({ sel: { ...state.sel, group: g.id } }))
 export const leaveGroup = (id: string) => mutate(() => leaveGroupApi(id), () => { if (state.sel.group === id) setState({ sel: { ...state.sel, group: null }, board: null }) })
 /** Saves a group's focus (admins only), then refreshes /me so members' cards follow. */
 export const saveGroupFocus = (id: string, patch: FocusPatch) => mutate(() => putFocusSettings(id, patch))
 export const rotateGroupCode = (id: string) => mutate(() => rotateCode(id))
 export const reportNickname = (id: string, key: string) => mutate(() => reportMember(id, key))
 export const removeGroupMember = (id: string, key: string) => mutate(() => removeMember(id, key))
+export const setGroupMemberRole = (id: string, key: string, role: 'admin' | 'member') => mutate(() => setMemberRole(id, key, role))
 export const clearMemberReport = (id: string, key: string) => mutate(() => clearReport(id, key))
 export const deleteMyData = () =>
   mutate(() => deleteMyBoardData(), () => { clearBoardCache(); setState({ board: null, boardAt: null, sel: { group: null, week: null, view: 'xp' } }) })

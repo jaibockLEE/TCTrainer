@@ -3,7 +3,7 @@ import { resetAuthForTests } from './auth'
 import {
   boardKey, cacheBoard, cachedBoard, cachedMe, clearBoardCache, createNewGroup, deleteMyData, getBoardState, joinWithCode, leaveGroup,
   mapBoardFailure, pickGroup, refreshBoard, refreshDue, removeGroupMember, reportNickname, resetBoardForTests, revealInviteCode, rotateGroupCode, saveProfile,
-  select, clearMemberReport, listMembers, listManagedGroups, asManagedGroups, MIN_REFRESH_MS, type BoardData, type BoardMe,
+  select, setGroupMemberRole, clearMemberReport, listMembers, listManagedGroups, asManagedGroups, MIN_REFRESH_MS, type BoardData, type BoardMe,
 } from './leaderboard'
 
 class FakeStorage {
@@ -18,7 +18,7 @@ const reply = (status: number, body?: unknown) =>
 
 const ME: BoardMe = {
   role: 'admin', canCreateGroups: true,
-  profile: { visible: true, showRank: true, nickname: 'Brave Otter', defaultNickname: 'Brave Otter', customNickname: false, avatar: '🦦', customNamesAllowed: false },
+  profile: { nickname: 'Brave Otter', defaultNickname: 'Brave Otter', customNickname: false, avatar: '🦦', customNamesAllowed: false },
   avatars: ['🦦', '🐼'],
   groups: [{ id: 'g1abcdefgh', name: 'Class 3B', role: 'owner', memberCount: 3, canManage: true, focus: { enabled: false, lessons: [] } }],
   week: { start: '2026-10-26', xp: 40, activeDays: 2 },
@@ -27,7 +27,7 @@ const ME: BoardMe = {
 const BOARD: BoardData = {
   group: { id: 'g1abcdefgh', name: 'Class 3B', memberCount: 3 }, week: '2026-10-26', view: 'xp', generatedAt: 1000,
   rows: [{ rank: 1, key: 'a'.repeat(16), nickname: 'Brave Otter', avatar: '🦦', xp: 40, activeDays: 2, isMe: true }],
-  me: { key: 'a'.repeat(16), nickname: 'Brave Otter', avatar: '🦦', xp: 40, activeDays: 2, visible: true, showRank: true, rank: 1 },
+  me: { key: 'a'.repeat(16), nickname: 'Brave Otter', avatar: '🦦', xp: 40, activeDays: 2, rank: 1 },
 }
 
 let fetchMock: ReturnType<typeof vi.fn>
@@ -70,13 +70,13 @@ describe('mapBoardFailure', () => {
 describe('API calls', () => {
   it('sends X-TCT on non-GET only, same-origin credentials, JSON bodies', async () => {
     route({ 'PUT /api/board/profile': () => reply(200, { profile: ME.profile }) })
-    await saveProfile({ visible: true, avatar: '🐼' })
+    await saveProfile({ avatar: '🐼' })
     const [url, init] = fetchMock.mock.calls[0]! as [string, RequestInit]
     expect(url).toBe('/api/board/profile')
     expect(init.method).toBe('PUT')
     expect((init.headers as Record<string, string>)['X-TCT']).toBe('1')
     expect(init.credentials).toBe('same-origin')
-    expect(JSON.parse(init.body as string)).toEqual({ visible: true, avatar: '🐼' })
+    expect(JSON.parse(init.body as string)).toEqual({ avatar: '🐼' })
     const get = callsTo('GET /api/board/me')[0]![1] as RequestInit
     expect((get.headers as Record<string, string>)['X-TCT']).toBeUndefined()
   })
@@ -104,12 +104,29 @@ describe('API calls', () => {
     }
   })
 
-  it('sends visible:true by default and visible:false when the learner unticks "Show me"', async () => {
+  it('sends only the code when joining (members are always shown to their group)', async () => {
     route({ 'POST /api/board/join': () => reply(200, { group: { id: 'g1abcdefgh', name: 'Class 3B', role: 'member', memberCount: 4 } }) })
     await joinWithCode('ABCDEFGH')
-    await joinWithCode('ABCDEFGH', false)
     const bodies = callsTo('POST /api/board/join').map((c) => JSON.parse(String((c[1] as RequestInit).body)))
-    expect(bodies).toEqual([{ code: 'ABCDEFGH', visible: true }, { code: 'ABCDEFGH', visible: false }])
+    expect(bodies).toEqual([{ code: 'ABCDEFGH' }])
+  })
+
+  it('sets and removes a group admin with POST .../members/:key/role, reading the three roles', async () => {
+    const k = 'c'.repeat(16)
+    route({
+      ['POST /api/board/groups/g1abcdefgh/members/' + k + '/role']: () => reply(200, { ok: true, role: 'admin' }),
+      'GET /api/board/groups/g1abcdefgh/members': () => reply(200, { members: [
+        { key: k, nickname: 'X', avatar: '🐼', role: 'admin', reported: false, isMe: false },
+        { key: 'd'.repeat(16), nickname: 'Y', avatar: '🦦', role: 'owner', reported: false, isMe: true },
+        { key: 'e'.repeat(16), nickname: 'Z', avatar: '🐯', role: 'weird', reported: false, isMe: false },
+      ] }),
+    })
+    expect((await setGroupMemberRole('g1abcdefgh', k, 'admin')).ok).toBe(true)
+    await setGroupMemberRole('g1abcdefgh', k, 'member')
+    const bodies = callsTo('POST /api/board/groups/g1abcdefgh/members/' + k + '/role').map((c) => JSON.parse(String((c[1] as RequestInit).body)))
+    expect(bodies).toEqual([{ role: 'admin' }, { role: 'member' }])
+    const mem = await listMembers('g1abcdefgh')
+    expect(mem.ok && mem.data.map((m) => m.role)).toEqual(['admin', 'owner', 'member'])
   })
 
   it('covers leave, rotate, members, remove, clear-report, report and delete-my-data', async () => {
@@ -139,9 +156,9 @@ describe('API calls', () => {
 
   it('a thrown fetch is a network failure; a bad body is "other"', async () => {
     fetchMock.mockRejectedValue(new TypeError('offline'))
-    expect(await saveProfile({ visible: false })).toEqual({ ok: false, kind: 'network' })
+    expect(await saveProfile({ avatar: '🐼' })).toEqual({ ok: false, kind: 'network' })
     route({ 'PUT /api/board/profile': () => reply(200, { nope: 1 }) })
-    expect(await saveProfile({ visible: false })).toEqual({ ok: false, kind: 'other' })
+    expect(await saveProfile({ avatar: '🐼' })).toEqual({ ok: false, kind: 'other' })
   })
 })
 

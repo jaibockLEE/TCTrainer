@@ -131,40 +131,16 @@ export function weekHeadline(week: string, now: number): string {
   return week === addDays(currentWeekUtc(now), -7) ? 'Last week' : `Week of ${shortDate(week)}`
 }
 
-/** The supportive sentence above the table. Never mentions losing, falling or time left. */
-export function supportLine(board: BoardData, now: number): string {
-  const me = board.me
-  if (!isCurrentWeek(board.week, now)) {
-    const label = board.week === addDays(currentWeekUtc(now), -7) ? 'Last week' : `In the week of ${shortDate(board.week)}`
-    return `${label} you earned ${me.xp.toLocaleString('en-US')} XP and practised on ${me.activeDays} of 7 days.`
-  }
-  if (me.xp === 0 && me.activeDays === 0) return 'Everyone starts the week at zero. One short practice puts you on the board.'
-  return `This week you have earned ${me.xp.toLocaleString('en-US')} XP and practised on ${me.activeDays} of 7 days.`
-}
-
-/** What to say about the learner's own position, or why there is none. Neutral when they are not listed. */
-export function positionLine(board: BoardData): string {
-  const me = board.me
-  if (!me.visible) return 'You are hidden from your group right now.'
-  if (!me.showRank) return 'Your rank is hidden. Only you can see your own score.'
-  if (!board.rows.some((r) => r.isMe)) return 'You are not shown on this board right now. Your own score is above.'
-  if (me.rank === undefined) return ''
-  const shown = board.group.shownCount
-  return shown === undefined || shown === board.group.memberCount
-    ? `You are number ${me.rank} of ${board.group.memberCount} in the group.`
-    : `You are number ${me.rank} of ${shown} shown on the board.`
-}
-
 /** Rows sorted for display are already ordered by the server; this only confirms there is something to draw. */
 export const hasRows = (b: BoardData | null) => !!b && b.rows.length > 0
 
 // ---- screens ------------------------------------------------------------------------------------
 
-export type Screen = 'loading' | 'unavailable' | 'intro' | 'groups' | 'board'
+export type Screen = 'loading' | 'unavailable' | 'groups' | 'board'
 /** Which screen the learner is on, from what /me says. */
 export function screenFor(me: BoardMe | null, ready: boolean): Screen {
   if (!me) return ready ? 'unavailable' : 'loading'
-  if (me.groups.length === 0) return me.profile.visible ? 'groups' : 'intro'
+  if (me.groups.length === 0) return 'groups'
   return 'board'
 }
 export const canAddGroup = (me: BoardMe) => me.groups.length < me.limits.maxGroups
@@ -174,33 +150,35 @@ export function showFriendsTab(leaderboardFlag: boolean, status: string): boolea
   return leaderboardFlag && status === 'signed-in'
 }
 
-// ---- being shown on the board ----------------------------------------------------------------------
+// ---- being shown to the group ----------------------------------------------------------------------
 
-/** The label next to the "Show me" tick box, shown before the learner confirms a join. */
-export function showMeLabel(nickname: string, avatar: string): string {
+/** Said plainly before a join (no tick box): who sees what. The email is never shown. */
+export function joinNotice(nickname = '', avatar = ''): string {
   const who = [nickname, avatar].filter(Boolean).join(' ')
-  return `Show me on this group's board${who ? ` as ${who}` : ''} (your email is never shown).`
-}
-export const SHOW_ME_HELP = 'You can hide yourself any time in Friends → Settings.'
-
-/** "5 members, 3 shown on the board". Counts only: nobody who is hidden is named. */
-export function membersLine(memberCount: number, shownCount?: number): string {
-  const members = `${memberCount} ${memberCount === 1 ? 'member' : 'members'}`
-  return shownCount === undefined ? members : `${members}, ${shownCount} shown on the board`
+  return `Members of this group will see your nickname${who ? ` (${who})` : ''}, emoji and weekly XP and rank. Your email is never shown.`
 }
 
-export const HIDDEN_CARD_KEY = 'tctrainer.friends.hiddenCard'
-/** A small key/value store (localStorage-shaped) so the dismissal logic can be tested. */
-export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void }
+/** "5 members" */
+export const membersLine = (memberCount: number): string => `${memberCount} ${memberCount === 1 ? 'member' : 'members'}`
 
+// ---- group admin tools -----------------------------------------------------------------------------
+
+export type MemberAction = 'clear-report' | 'make-admin' | 'remove-admin' | 'remove'
 /**
- * The one-time card for a member who is in a group but hidden. It is offered while they are hidden and have not yet
- * answered on this device; answering either way means it is not shown again.
+ * What an admin may do to a member from the expanded row. The owner is always an admin (no actions); nobody removes
+ * themselves here (they use Leave group); an admin can step down from their own row.
  */
-export function shouldOfferShowMe(me: BoardMe | null, store: KV | null): boolean {
-  if (!me || me.groups.length === 0 || me.profile.visible) return false
-  try { return store?.getItem(HIDDEN_CARD_KEY) !== 'done' } catch { return true }
+export function memberActions(m: { role: 'owner' | 'admin' | 'member'; isMe: boolean; reported: boolean }): MemberAction[] {
+  if (m.role === 'owner') return []
+  const out: MemberAction[] = []
+  if (m.reported && !m.isMe) out.push('clear-report')
+  out.push(m.role === 'admin' ? 'remove-admin' : 'make-admin')
+  if (!m.isMe) out.push('remove')
+  return out
 }
-export function rememberShowMeAnswer(store: KV | null): void {
-  try { store?.setItem(HIDDEN_CARD_KEY, 'done') } catch { /* storage unavailable: it may show once more */ }
-}
+export const roleLabel = (r: 'owner' | 'admin' | 'member'): string => (r === 'owner' ? 'Owner' : r === 'admin' ? 'Admin' : 'Member')
+
+/** Groups the signed-in person administers: any group they can manage (the super admin: all, via the admin listing). */
+export const canAdmin = (me: BoardMe): boolean => me.role === 'admin' || me.role === 'super' || me.groups.some((g) => g.canManage)
+/** The selected group when it is still in the list, else the first. */
+export const pickManaged = <T extends { id: string }>(groups: readonly T[], wanted: string | null): T | null => groups.find((g) => g.id === wanted) ?? groups[0] ?? null

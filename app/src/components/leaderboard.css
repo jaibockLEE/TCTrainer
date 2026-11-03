@@ -109,6 +109,20 @@
 .lb-managed li:first-child { border-top: none; }
 .lb-manage { margin-top: 16px; }
 
+/* Group admin member rows: a whole-row button that expands an inline panel (one open at a time). */
+.lb-members-list:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lb-m-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 6px 4px;
+  text-align: left; background: none; border: none; color: var(--text); font: inherit; border-radius: 10px;
+}
+.lb-m-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lb-m-row[aria-expanded='true'] { background: var(--surface-2); }
+.lb-m-caret { flex: none; color: var(--muted); }
+.lb-m-static { padding: 6px 4px; min-height: 32px; }
+.lb-m-panel { margin: 4px 0 4px 8px; padding: 4px 8px 8px; border-left: 3px solid var(--border); min-width: 0; }
+.lb-m-panel .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.lb-join-notice { font-weight: 600; }
+
 /* Weekly focus: the learner's card, the Focus segment, and the admin tool. Tokens only (light and dark); 44px targets. */
 .lb-seg button { white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
 @media (max-width: 380px) { .lb-seg button { font-size: 0.85rem; padding: 6px 4px; } }

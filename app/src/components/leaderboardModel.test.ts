@@ -1,17 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import type { BoardData, BoardMe, BoardRow } from '../lib/leaderboard'
+import type { BoardMe, BoardRow } from '../lib/leaderboard'
 import {
-  addDays, agoText, asOfText, canAddGroup, cleanName, codeComplete, currentWeekUtc, failureCopy, nameProblem, normaliseCode, positionLine,
-  SHOW_ME_HELP, membersLine, rememberShowMeAnswer, shouldOfferShowMe, showMeLabel,
-  rankText, screenFor, segmentRows, showCode, showFriendsTab, supportLine, weekChoices, weekHeadline,
+  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, joinNotice, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
+  rankText, roleLabel, screenFor, segmentRows, showCode, showFriendsTab, weekChoices, weekHeadline,
 } from './leaderboardModel'
 
 const row = (i: number, over: Partial<BoardRow> = {}): BoardRow => ({ rank: i, key: String(i).padStart(16, '0'), nickname: `N${i}`, avatar: '🦦', xp: 100 - i, activeDays: 3, isMe: false, ...over })
 const NOW = Date.UTC(2026, 10, 1, 12) // Sunday 1 Nov 2026
-const board = (over: Partial<BoardData> = {}): BoardData => ({
-  group: { id: 'g', name: 'G', memberCount: 12 }, week: '2026-10-26', view: 'xp', generatedAt: NOW, rows: [row(1, { isMe: true })],
-  me: { key: 'k', nickname: 'N1', avatar: '🦦', xp: 99, activeDays: 3, visible: true, showRank: true, rank: 1 }, ...over,
-})
 
 describe('code input', () => {
   it('uppercases, strips spaces/dashes/punctuation and caps at 8', () => {
@@ -94,25 +89,12 @@ describe('row segments', () => {
 })
 
 describe('copy', () => {
-  it('support line: this week at zero, this week with progress, last week', () => {
-    const zero = board({ me: { ...board().me, xp: 0, activeDays: 0 } })
-    expect(supportLine(zero, NOW)).toMatch(/Everyone starts the week at zero/)
-    expect(supportLine(board(), NOW)).toBe('This week you have earned 99 XP and practised on 3 of 7 days.')
-    expect(supportLine(board({ week: '2026-10-19' }), NOW)).toMatch(/^Last week you earned 99 XP/)
-  })
   it('none of the copy uses loss, demotion or time-pressure language', () => {
     const all = [
-      supportLine(board(), NOW), supportLine(board({ week: '2026-10-19' }), NOW), positionLine(board()),
-      positionLine(board({ me: { ...board().me, showRank: false } })), positionLine(board({ rows: [] })),
+      joinNotice('Quick Panda', '🐼'),
       ...(['network', 'rate', 'unavailable', 'unauthorised', 'bad_code', 'full', 'limit', 'off', 'forbidden', 'bad_request', 'other'] as const).map(failureCopy),
     ].join(' ')
-    expect(all).not.toMatch(/overtaken|demot|relegat|lost|losing|falling|flagged|hurry|ends in|countdown|left to/i)
-  })
-  it('position line: hidden rank, hidden me, not listed (neutral), ranked', () => {
-    expect(positionLine(board({ me: { ...board().me, showRank: false, rank: undefined } }))).toMatch(/Your rank is hidden/)
-    expect(positionLine(board({ me: { ...board().me, visible: false } }))).toMatch(/hidden from your group/)
-    expect(positionLine(board({ rows: [row(1)] }))).toMatch(/not shown on this board right now/)
-    expect(positionLine(board())).toBe('You are number 1 of 12 in the group.')
+    expect(all).not.toMatch(/overtaken|demot|relegat|lost|losing|falling|flagged|hurry|ends in|countdown|left to|practise/i)
   })
   it('rate-limited copy is calm', () => {
     expect(failureCopy('rate')).toBe('Too many tries, wait a little and try again.')
@@ -123,17 +105,15 @@ describe('copy', () => {
 describe('screens', () => {
   const me = (over: Partial<BoardMe['profile']> = {}, groups = 0): BoardMe => ({
     role: 'user', canCreateGroups: false,
-    profile: { visible: false, showRank: true, nickname: 'A', defaultNickname: 'A', customNickname: false, avatar: '🦦', customNamesAllowed: false, ...over },
+    profile: { nickname: 'A', defaultNickname: 'A', customNickname: false, avatar: '🦦', customNamesAllowed: false, ...over },
     avatars: [], groups: Array.from({ length: groups }, (_, i) => ({ id: `g${i}`, name: 'G', role: 'member' as const, memberCount: 1, canManage: false, focus: { enabled: false, lessons: [] } })),
     week: { start: '', xp: 0, activeDays: 0 }, limits: { maxGroups: 5, memberCap: 60 },
   })
   it('picks the screen from /me', () => {
     expect(screenFor(null, false)).toBe('loading')
     expect(screenFor(null, true)).toBe('unavailable')
-    expect(screenFor(me(), true)).toBe('intro')
-    expect(screenFor(me({ visible: true }), true)).toBe('groups')
-    expect(screenFor(me({ visible: true }, 1), true)).toBe('board')
-    expect(screenFor(me({ visible: false }, 1), true)).toBe('board')
+    expect(screenFor(me(), true)).toBe('groups')
+    expect(screenFor(me({}, 1), true)).toBe('board')
   })
   it('group limit', () => {
     expect(canAddGroup(me({}, 4))).toBe(true)
@@ -146,35 +126,41 @@ describe('screens', () => {
   })
 })
 
-describe('showing me on the board', () => {
-  const mem = () => { const d = new Map<string, string>(); return { getItem: (k: string) => d.get(k) ?? null, setItem: (k: string, v: string) => void d.set(k, v) } }
-  const meWith = (visible: boolean, groups = 1): BoardMe => ({
-    role: 'user', canCreateGroups: false, avatars: [], week: { start: '2026-10-26', xp: 0, activeDays: 0 }, limits: { maxGroups: 5, memberCap: 60 },
-    profile: { visible, showRank: true, nickname: 'Quick Panda', defaultNickname: 'Quick Panda', customNickname: false, avatar: '🐼', customNamesAllowed: false },
-    groups: Array.from({ length: groups }, (_, i) => ({ id: `g${i}`, name: 'G', role: 'member' as const, memberCount: 2, canManage: false, focus: { enabled: false, lessons: [] } })),
-  } as unknown as BoardMe)
-
-  it('words the tick box with nickname, emoji and the email promise', () => {
-    expect(showMeLabel('Quick Panda', '🐼')).toBe("Show me on this group's board as Quick Panda 🐼 (your email is never shown).")
-    expect(showMeLabel('', '')).toBe("Show me on this group's board (your email is never shown).")
-    expect(SHOW_ME_HELP).toBe('You can hide yourself any time in Friends → Settings.')
+describe('shown to the group', () => {
+  it('says plainly who sees what before joining, with the email promise', () => {
+    expect(joinNotice('Quick Panda', '🐼')).toBe('Members of this group will see your nickname (Quick Panda 🐼), emoji and weekly XP and rank. Your email is never shown.')
+    expect(joinNotice()).toBe('Members of this group will see your nickname, emoji and weekly XP and rank. Your email is never shown.')
   })
-
-  it('counts members and those shown, with no names', () => {
-    expect(membersLine(5, 3)).toBe('5 members, 3 shown on the board')
-    expect(membersLine(1, 1)).toBe('1 member, 1 shown on the board')
-    expect(membersLine(4)).toBe('4 members')
-    expect(positionLine(board({ group: { id: 'g', name: 'G', memberCount: 5, shownCount: 3 } }))).toBe('You are number 1 of 3 shown on the board.')
+  it('counts members', () => {
+    expect(membersLine(5)).toBe('5 members')
+    expect(membersLine(1)).toBe('1 member')
   })
+})
 
-  it('offers the one-time card only to a hidden member of a group, once per device', () => {
-    const store = mem()
-    expect(shouldOfferShowMe(meWith(false), store)).toBe(true)
-    expect(shouldOfferShowMe(meWith(true), store)).toBe(false)
-    expect(shouldOfferShowMe(meWith(false, 0), store)).toBe(false)
-    expect(shouldOfferShowMe(null, store)).toBe(false)
-    rememberShowMeAnswer(store)
-    expect(shouldOfferShowMe(meWith(false), store)).toBe(false)
-    expect(shouldOfferShowMe(meWith(false), null)).toBe(true)
+describe('group admin tools', () => {
+  const m = (role: 'owner' | 'admin' | 'member', isMe = false, reported = false) => ({ role, isMe, reported })
+  it('member row actions: owner none, member can be made admin or removed, admin can lose admin, self cannot be removed', () => {
+    expect(memberActions(m('owner'))).toEqual([])
+    expect(memberActions(m('owner', true))).toEqual([])
+    expect(memberActions(m('member'))).toEqual(['make-admin', 'remove'])
+    expect(memberActions(m('admin'))).toEqual(['remove-admin', 'remove'])
+    expect(memberActions(m('member', false, true))).toEqual(['clear-report', 'make-admin', 'remove'])
+    expect(memberActions(m('admin', true))).toEqual(['remove-admin'])
+  })
+  it('role labels and group picking', () => {
+    expect([roleLabel('owner'), roleLabel('admin'), roleLabel('member')]).toEqual(['Owner', 'Admin', 'Member'])
+    const gs = [{ id: 'a' }, { id: 'b' }]
+    expect(pickManaged(gs, 'b')).toBe(gs[1])
+    expect(pickManaged(gs, 'zzz')).toBe(gs[0])
+    expect(pickManaged(gs, null)).toBe(gs[0])
+    expect(pickManaged([], 'a')).toBeNull()
+  })
+  it('the admin tools are offered to global admins and to group admins, not to plain members', () => {
+    const base = { role: 'user', groups: [] } as unknown as BoardMe
+    expect(canAdmin(base)).toBe(false)
+    expect(canAdmin({ ...base, role: 'admin' } as BoardMe)).toBe(true)
+    expect(canAdmin({ ...base, role: 'super' } as BoardMe)).toBe(true)
+    expect(canAdmin({ ...base, groups: [{ canManage: true }] } as unknown as BoardMe)).toBe(true)
+    expect(canAdmin({ ...base, groups: [{ canManage: false }] } as unknown as BoardMe)).toBe(false)
   })
 })
