@@ -52,6 +52,8 @@ export function StudyCarousel({ index, progress, active, onGuided }: Props) {
   const slides: SlideId[] = slidesFor({ focus: focus.lessons, focusHidden: isFocusHidden(hiddenWeek, focus.week), hasContinue: !!next })
   const track = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
+  const goal = useRef<number | null>(null)
+  const goalTimer = useRef(0)
   const count = slides.length
 
   const goTo = useCallback((i: number) => {
@@ -60,6 +62,10 @@ export function StudyCarousel({ index, progress, active, onGuided }: Props) {
     const to = Math.min(count - 1, Math.max(0, i))
     el.scrollTo({ left: to * el.clientWidth, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
     setAt(to)
+    // While the smooth scroll runs its scroll events pass through the slide we left; they must not move the dot back.
+    goal.current = to
+    window.clearTimeout(goalTimer.current)
+    goalTimer.current = window.setTimeout(() => { goal.current = null }, 800)
   }, [count])
 
   // Hiding the focus slide leaves one slide: start from the beginning.
@@ -76,7 +82,11 @@ export function StudyCarousel({ index, progress, active, onGuided }: Props) {
     <section className="carousel" aria-roledescription="carousel" aria-label="This week and where you left off" data-slides={count}>
       <div
         className="car-track" ref={track} tabIndex={count > 1 ? 0 : undefined}
-        onScroll={(e) => setAt(slideAt(e.currentTarget.scrollLeft, e.currentTarget.clientWidth, count))}
+        onScroll={(e) => {
+          const i = slideAt(e.currentTarget.scrollLeft, e.currentTarget.clientWidth, count)
+          if (goal.current !== null) { if (i === goal.current) goal.current = null; return }
+          setAt(i)
+        }}
         onKeyDown={(e) => {
           if (e.target !== e.currentTarget || count < 2) return
           if (e.key === 'ArrowRight') { e.preventDefault(); goTo(at + 1) }

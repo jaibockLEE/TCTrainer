@@ -62,7 +62,7 @@ async function fresh(page, settings) {
   await setSettings(page, settings)
   await seed(page, rows, l43[12].id)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
-  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
   await page.waitForSelector('.guided-continue', { timeout: 8000 }).catch(() => {})
   await wait(600)
 }
@@ -94,6 +94,17 @@ export async function mastery() {
   check('Home lesson row 4-3 shows a mini mastery percent of 50%', r43?.text === '50%' && r43.mini === 'Mastery 50 percent', JSON.stringify(r43))
   check('Home lesson row 4-4 shows 100% with the Mastered state', /100%/.test(r44?.text ?? '') && /Mastered/.test(r44?.mini ?? ''), JSON.stringify(r44))
   check('Home lesson row 1-1 shows a small percent for two started words', /^\d+%$/.test(r11?.text ?? '') && Number.parseInt(r11.text) < 10, JSON.stringify(r11))
+  // The bar in a lesson row is the same size for every row, with or without a mastery percent or badge and with either Guided label.
+  const bars = await page.evaluate(() => {
+    document.querySelectorAll('details.book').forEach((d) => { d.open = true })
+    return [...document.querySelectorAll('.lesson-list li')].map((li) => {
+      const r = li.querySelector('.progress').getBoundingClientRect()
+      return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, mini: !!li.querySelector('[data-mastery-mini]'), guided: li.querySelector('.lesson-guided')?.textContent ?? '' }
+    })
+  })
+  const widths = new Set(bars.map((b) => b.w)), heights = new Set(bars.map((b) => b.h))
+  check('lesson-row bars have the same width and height in every row, whatever badge the row shows', bars.length > 20 && widths.size === 1 && heights.size === 1 && [...widths][0] > 40 && bars.some((b) => b.mini) && bars.some((b) => !b.mini), JSON.stringify([...widths]) + JSON.stringify([...heights]) + ` rows=${bars.length}`)
+  check('lesson-row bars are the same size with the "Guided ✓" label too', new Set(bars.filter((b) => /✓/.test(b.guided)).map((b) => b.w)).size <= 1)
   const where = (await text(page, '.guided-next .where')) ?? ''
   const suggest = (await text(page, '[data-testid="mastery-suggestion"]')) ?? ''
   const target = /Book (\d+) · Lesson (\d+)/.exec(where)
@@ -141,7 +152,7 @@ export async function mastery() {
 
   // ---- Progress -----------------------------------------------------------------------------
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
-  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
   await openProgress(page)
   check('Progress has a Mastery section with plain copy about the levels', /Mastery/.test((await text(page, '#pv-mastery')) ?? '') && /never go down/.test((await text(page, '[data-section="mastery"]')) ?? ''))
   const books = await page.$$eval('.mastery-book', (l) => l.map((e) => ({ book: e.dataset.book, text: e.innerText.replace(/\n+/g, ' '), label: e.querySelector('[role="img"]')?.getAttribute('aria-label') })))
@@ -162,7 +173,7 @@ export async function mastery() {
   // ---- mastery does not depend on "Show XP and levels" -----------------------------------------
   await setSettings(page, { dailyGoal: 40, showXp: false })
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
-  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
   await wait(500)
   check('with XP hidden, Home still shows mastery percents', (await rowFor(page, 4, 3))?.text === '50%')
   await openProgress(page)
@@ -184,7 +195,7 @@ export async function mastery() {
   await page.waitForSelector('.progress-view', { timeout: 5000 })
   check('off: Progress has no Mastery section', !(await exists(page, '[data-section="mastery"]')) && !(await exists(page, '[data-chart="mastery"]')))
   await tab(page, 'Study')
-  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 5000 })
+  await page.waitForSelector('.home[data-ready]', { timeout: 5000 })
   await wait(500)
   check('off: Home has no mini percents and no suggestion', !(await exists(page, '[data-mastery-mini]')) && !(await exists(page, '[data-testid="mastery-suggestion"]')))
   check('off: Home still shows the Continue button', await exists(page, '.guided-continue'))
@@ -206,7 +217,7 @@ export async function mastery() {
       check(`no horizontal overflow on the lesson page at ${w}px (${scheme})`, await noOverflow(p))
       if (w !== 390 || scheme !== 'light') await snap(p, `lesson-${scheme}-${w}`)
       await p.goto(env.base + '/', { waitUntil: 'networkidle0' })
-      await p.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+      await p.waitForSelector('.home[data-ready]', { timeout: 10000 })
       await openProgress(p)
       check(`no horizontal overflow on Progress at ${w}px (${scheme})`, await noOverflow(p))
       await p.$eval('[data-section="mastery"]', (e) => e.scrollIntoView({ block: 'start' }))

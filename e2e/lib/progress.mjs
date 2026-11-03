@@ -35,7 +35,7 @@ const HISTORY = [
 
 const load = async (page) => {
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
-  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
   await wait(500)
 }
 const reloadWith = async (page, rows, settings) => {
@@ -54,7 +54,7 @@ const openProgress = async (page) => {
 }
 const goHome = async (page) => {
   await tab(page, 'Study')
-  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 5000 })
+  await page.waitForSelector('.home[data-ready]', { timeout: 5000 })
   await wait(600)
 }
 const clickIn = (page, sel, t) => page.evaluate((sel, t) => {
@@ -63,7 +63,7 @@ const clickIn = (page, sel, t) => page.evaluate((sel, t) => {
 }, sel, t)
 
 export async function progress() {
-  console.log('\n== Progress: chart, table, goal presets, Home weekly card ==')
+  console.log('\n== Progress: XP box, chart, table, goal presets, Home weekly part ==')
   const ctx = await env.browser.createBrowserContext()
   const page = await newPage(ctx, { tag: 'PR' })
   await load(page)
@@ -72,15 +72,15 @@ export async function progress() {
   // ---- Home: the one-time prompt, then the tab ------------------------------------------
   const tabs = await page.$$eval('.tabs button', (b) => b.map((x) => x.textContent))
   check('bottom tabs are Study | Progress | Settings', JSON.stringify(tabs) === JSON.stringify(['Study', 'Progress', 'Settings']), JSON.stringify(tabs))
-  const prompt = await text(page, '.weekly-prompt')
-  check('Home offers a weekly goal with the three presets and Not now', /Set a weekly goal\?/.test(prompt ?? '') && /Gentle 500/.test(prompt ?? '') && /Steady 900/.test(prompt ?? '') && /Keen 1,400/.test(prompt ?? '') && /Not now/.test(prompt ?? ''), prompt ?? '')
-  check('the prompt has no pressure copy', !/lose|lost|miss|streak|expire|hurry|ends in|last chance/i.test(prompt ?? ''))
+  const box = await text(page, '.xp-card')
+  check('Home XP box: no goal yet, so a calm "No goal set" line with a way to set one (no popup card, no pressure)', /This week 300 XP/.test(box ?? '') && /No goal set/.test(box ?? '') && /Set a goal/.test(box ?? '') && !/lose|lost|miss|streak|expire|hurry|ends in|last chance/i.test(box ?? '') && !(await exists(page, '.weekly-card, .weekly-prompt')), box ?? '')
   await snap(page, 'home-prompt-light-390')
 
   await openProgress(page)
   check('Progress tab is marked active', await page.$eval('.tabs button.active', (b) => b.textContent === 'Progress').catch(() => false))
-  const lvl = await page.$eval('.progress-view [aria-label="Progress to the next level"]', (e) => ({ max: Number(e.getAttribute('aria-valuemax')), now: Number(e.getAttribute('aria-valuenow')), t: e.getAttribute('aria-valuetext') })).catch(() => null)
-  check('level bar is a progressbar with a text label', !!lvl && lvl.max > 0 && lvl.now >= 0 && /Level \d+ · /.test(lvl.t ?? ''), JSON.stringify(lvl))
+  const lvl = await page.$eval('.progress-view .xp-ring', (e) => ({ max: Number(e.getAttribute('aria-valuemax')), now: Number(e.getAttribute('aria-valuenow')), t: e.getAttribute('aria-valuetext'), role: e.getAttribute('role'), num: e.querySelector('.xp-ring-num')?.textContent })).catch(() => null)
+  check('level ring is a progressbar with a spoken label like "Level 13, 390 XP to level 14"', !!lvl && lvl.role === 'progressbar' && lvl.max > 0 && lvl.now >= 0 && /^Level \d+, \d+ XP to level \d+$/.test(lvl.t ?? '') && /^\d+$/.test(lvl.num ?? ''), JSON.stringify(lvl))
+  check('Progress has no page title and the XP box (all bars) is the first thing on it', await page.evaluate(() => !document.querySelector('.progress-view h2') && document.querySelector('.progress-view').firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.progress-view .xp-card').length === 1 && !!document.querySelector('.progress-view .xp-week [role="progressbar"]')))
   const view = (await text(page, '.progress-view')) ?? ''
   check('lifetime XP and personal bests are shown', /Lifetime XP/.test(view) && /Best day/.test(view) && /Best week/.test(view), view.slice(0, 300))
   const rects = await page.$$eval('[data-chart="weeks"] rect.pv-bar', (r) => r.length)
@@ -131,14 +131,13 @@ export async function progress() {
   check('goal is saved in settings', stored === 500, String(stored))
   await snap(page, 'screen-goal-light-390')
   await goHome(page)
-  const card = await text(page, '.weekly-card')
-  check('Home weekly card shows "This week 300 / 500 XP"', /This week 300 \/ 500 XP/.test(card ?? ''), card ?? '')
-  check('the XP bar leads Home and the weekly card is on it', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && !!document.querySelector('.weekly-card')))
-  check('weekly card has a progressbar', await exists(page, '.weekly-card [role="progressbar"]'))
+  const card = await text(page, '.xp-card')
+  check('Home XP box shows "This week 300 / 500 XP"', /This week 300 \/ 500 XP/.test(card ?? ''), card ?? '')
+  check('the XP box leads Home and holds both the ring and the weekly bar (one copy)', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1 && !!document.querySelector('.xp-card .xp-ring') && !document.querySelector('.weekly-card')))
+  check('weekly part has a progressbar with a spoken value', /300 of 500 XP this week/.test((await page.$eval('.xp-week [role="progressbar"]', (e) => e.getAttribute('aria-valuetext')).catch(() => '')) ?? ''))
   await snap(page, 'home-weekly-light-390')
-  await clickIn(page, '.weekly-card button', 'Progress')
+  await tab(page, 'Progress')
   await page.waitForSelector('.progress-view', { timeout: 3000 }).catch(() => {})
-  check('the card\'s Progress link opens the Progress screen', await exists(page, '.progress-view'))
 
   // ---- custom goal, then Turn off -----------------------------------------------------------
   await page.click('.pv-preset[data-preset="custom"]')
@@ -154,21 +153,18 @@ export async function progress() {
   const off = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings')).weeklyXpGoal)
   check('"Turn off" clears the goal', off === null || off === undefined, String(off))
   await goHome(page)
-  check('Home no longer shows a goal bar', !/\/ \d/.test((await text(page, '.weekly-card')) ?? ''))
+  check('Home no longer shows a goal figure', !/\/ \d/.test((await text(page, '.xp-card')) ?? ''))
 
-  // ---- Not now hides the prompt for this week -------------------------------------------
-  if (await exists(page, '.weekly-prompt')) {
-    await clickIn(page, '.weekly-prompt button', 'Not now')
-    await wait(300)
-  }
-  check('"Not now" hides the prompt', !(await exists(page, '.weekly-card')))
-  const dismissed = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings')).weeklyPromptDismissed)
-  check('"Not now" records the week it was dismissed', /^\d{4}-\d{2}-\d{2}$/.test(dismissed ?? ''), String(dismissed))
+  // ---- "Set a goal" on Home opens Progress ---------------------------------------------------
+  await clickIn(page, '.xp-card button', 'Set a goal')
+  await page.waitForSelector('.progress-view', { timeout: 3000 }).catch(() => {})
+  check('"Set a goal" in the XP box opens the Progress tab', await exists(page, '.progress-view') && await exists(page, '.pv-presets'))
+  await goHome(page)
 
-  // ---- goal met collapses to one calm line ---------------------------------------------------
+  // ---- goal met: one calm line ---------------------------------------------------
   await reloadWith(page, [{ ago: 0, xp: 600 }, ...HISTORY.slice(1)], { weeklyXpGoal: 500 })
-  const met = await text(page, '.weekly-card')
-  check('goal met: Home shows one calm line "Weekly goal met"', /Weekly goal met/.test(met ?? '') && !(await exists(page, '.weekly-card [role="progressbar"]')), met ?? '')
+  const met = await text(page, '.xp-card')
+  check('goal met: the XP box says "Weekly goal met" with a full bar', /Weekly goal met/.test(met ?? '') && (await page.$eval('.xp-week [role="progressbar"]', (e) => e.getAttribute('aria-valuenow') === e.getAttribute('aria-valuemax'))), met ?? '')
   await snap(page, 'home-goal-met-light-390')
   await openProgress(page)
   check('Progress also says "Weekly goal met"', /Weekly goal met/.test((await text(page, '[data-testid="pv-goal-line"]')) ?? ''))
@@ -180,7 +176,7 @@ export async function progress() {
   check('"Show weekly goal" is on by default', await (await wk()).evaluate((i) => i.checked))
   await (await wk()).evaluate((i) => i.click())
   await goHome(page)
-  check('with "Show weekly goal" off, Home has no weekly card', !(await exists(page, '.weekly-card')))
+  check('with "Show weekly goal" off, the XP box keeps the level ring but has no weekly bar', !(await exists(page, '.xp-week')) && (await exists(page, '.xp-card .xp-ring')))
   await openProgress(page)
   check('with it off, Progress has no goal section but keeps the level and chart', !(await exists(page, '#pv-goal')) && (await exists(page, '[data-chart="weeks"]')) && !(await exists(page, '.pv-goal-rule')))
 
@@ -190,7 +186,7 @@ export async function progress() {
   await page.waitForSelector('.progress-view', { timeout: 3000 })
   const hidden = await text(page, '.progress-view')
   check('with XP hidden, Progress shows a short note and no chart', /hidden/.test(hidden ?? '') && !(await exists(page, '[data-chart="weeks"]')), hidden ?? '')
-  check('with XP hidden, Home has no weekly card or XP card', await (async () => { await goHome(page); return !(await exists(page, '.weekly-card')) && !(await exists(page, '.xp-card')) })())
+  check('with XP hidden, Home has no XP box', await (async () => { await goHome(page); return !(await exists(page, '.xp-week')) && !(await exists(page, '.xp-card')) })())
 
   // ---- layout, light and dark, 390 and 320 ------------------------------------------------------
   await ctx.close()
@@ -202,6 +198,7 @@ export async function progress() {
       await reloadWith(p, HISTORY, { weeklyXpGoal: 900 })
       check(`no horizontal overflow on Home at ${w}px (${scheme}, goal set)`, await noOverflow(p))
       if (w === 320) await snap(p, `home-weekly-${scheme}-320`)
+      check(`Home at ${w}px (${scheme}): ring and weekly bar share a row inside the box`, await p.evaluate(() => { const b = document.querySelector('.xp-card').getBoundingClientRect(); const r = document.querySelector('.xp-ring').getBoundingClientRect(); const t = document.querySelector('.xp-week .xp-track').getBoundingClientRect(); return r.left >= b.left && t.right <= b.right + 1 && t.left >= r.right - 1 && t.width > 60 }))
       await openProgress(p)
       check(`no horizontal overflow on Progress at ${w}px (${scheme})`, await noOverflow(p))
       const clear = await p.evaluate(() => {
