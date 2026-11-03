@@ -26,13 +26,13 @@ afterEach(() => { vi.unstubAllGlobals() })
 const GROUP = { id: 'g1abcdefgh', name: 'Class 3B', role: 'member', memberCount: 3, canManage: false, focus: { enabled: true, lessons: ['2-3', '2-4'] } }
 const ME = {
   role: 'user', canCreateGroups: false,
-  profile: { visible: true, showRank: true, nickname: 'Brave Otter', defaultNickname: 'Brave Otter', customNickname: false, avatar: '🦦', customNamesAllowed: false },
+  profile: { nickname: 'Brave Otter', defaultNickname: 'Brave Otter', customNickname: false, avatar: '🦦', customNamesAllowed: false },
   avatars: ['🦦'], groups: [GROUP], week: { start: '2026-10-26', xp: 40, activeDays: 2 }, limits: { maxGroups: 5, memberCap: 60 },
 }
 const FOCUS_BOARD = {
   group: { id: 'g1abcdefgh', name: 'Class 3B', memberCount: 3 }, week: '2026-10-26', view: 'focus', generatedAt: 5, focus: { enabled: true, lessons: ['2-3', '2-4'] },
   rows: [{ rank: 1, key: 'a'.repeat(16), nickname: 'Brave Otter', avatar: '🦦', xp: 55, isMe: true }],
-  me: { key: 'a'.repeat(16), nickname: 'Brave Otter', avatar: '🦦', xp: 55, visible: true, showRank: true, rank: 1 },
+  me: { key: 'a'.repeat(16), nickname: 'Brave Otter', avatar: '🦦', xp: 55, rank: 1 },
 }
 
 describe('parsing focus data from the server', () => {

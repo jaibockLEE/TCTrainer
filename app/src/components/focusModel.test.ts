@@ -10,7 +10,7 @@ const entry = (book: number, lesson: number): LessonIndexEntry => ({
 const settings = (enabled: boolean, lessons: string[], extra: Partial<FocusSettings> = {}): FocusSettings => ({ week: '2026-10-26', canManage: true, focus: { enabled, lessons, from: '2026-10-26' }, ...extra })
 const board = (xp: number, week = '2026-10-26'): BoardData => ({
   group: { id: 'g', name: 'G', memberCount: 3 }, week, view: 'focus', generatedAt: 1, rows: [],
-  me: { key: 'k', nickname: 'n', avatar: 'a', xp, activeDays: 0, visible: true, showRank: true },
+  me: { key: 'k', nickname: 'n', avatar: 'a', xp, activeDays: 0 },
 })
 
 describe('labels', () => {
