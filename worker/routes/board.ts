@@ -346,6 +346,7 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
   const tries = await hit(db, `board-join:${s.userId}:${hourStart}`, hourStart)
   if (tries > JOIN_TRIES_PER_HOUR) return errorResponse('rate_limited', 'Too many tries. Please wait a while and try again')
   const body = await readJson(request)
+  if (body && 'visible' in body && typeof body.visible !== 'boolean') return errorResponse('bad_request', 'visible must be true or false')
   const raw = typeof body?.code === 'string' ? body.code.toUpperCase().replace(/[\s-]/g, '') : ''
   const valid = raw.length === CODE_LENGTH_GROUP && [...raw].every((c) => CODE_ALPHABET.includes(c))
   const g = valid
@@ -357,7 +358,6 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
     return json({ group: groupJson({ id: g.id, name: g.name, role: already.role === 'owner' ? 'owner' : 'member' }, await memberCount(db, g.id)) })
   }
   if ((await groupCountOf(db, s.userId)) >= MAX_GROUPS) return errorResponse('conflict', `You can be in up to ${MAX_GROUPS} groups`)
-  if (body && 'visible' in body && typeof body.visible !== 'boolean') return errorResponse('bad_request', 'visible must be true or false')
   // New members are shown on the board unless they chose "hide me". Re-joining a group never changes anything.
   const wantVisible = body?.visible !== false
   await ensureProfile(db, s.userId, now)
