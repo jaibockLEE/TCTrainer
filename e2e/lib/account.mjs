@@ -9,7 +9,23 @@ const GOOD = '123456'
 const KNOWN = 'known@example.com' // already has an account; every other address is new and needs the age tick
 
 /** One fake backend per page. `s` is its mutable state (read it in checks). */
-export function installFake(page, { accounts = true } = {}) {
+/**
+ * One account's lessons page shared by several fake backends (devices): the last-writer-wins merge of the lesson ticks,
+ * written out again here because the real one is TypeScript. A per-entry register {on, at}; a tie keeps the tick.
+ */
+export function newAccountStore() {
+  return { seq: 0, rev: 0, lessons: null }
+}
+function mergeSel(a = {}, b = {}) {
+  const out = {}
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const x = a[k], y = b[k]
+    out[k] = !x ? y : !y ? x : x.at !== y.at ? (x.at > y.at ? x : y) : x.on ? x : y
+  }
+  return out
+}
+
+export function installFake(page, { accounts = true, store = null } = {}) {
   const s = {
     accounts, signedIn: false, meStatus: 200, ageOk: new Set(), verifyFail: null, ageStrict: false, calls: [], email: '', deleted: false,
     userId: 'u1', syncStatus: 200, pushes: [],
@@ -50,11 +66,23 @@ export function installFake(page, { accounts = true } = {}) {
     // Minimal sync server: an empty account that accepts every push as-is (no merge data echoed back).
     if (p === '/api/sync/pull') {
       if (!s.signedIn || s.syncStatus === 401) return reply(req, 401, { error: 'unauthorized' })
-      return reply(req, 200, { pages: [], seq: 0, more: false, epoch: 1 })
+      const since = Number(url.searchParams.get('since') ?? 0)
+      const pages = store?.lessons && store.seq > since ? [{ kind: 'lessons', page: 0, rev: store.rev, seq: store.seq, data: store.lessons }] : []
+      return reply(req, 200, { pages, seq: store?.seq ?? 0, more: false, epoch: 1 })
     }
     if (p === '/api/sync/push') {
       if (!s.signedIn || s.syncStatus === 401) return reply(req, 401, { error: 'unauthorized' })
       s.pushes.push(body)
+      if (store) {
+        const lp = (body.pages ?? []).find((x) => x.kind === 'lessons')
+        if (lp) {
+          const before = JSON.stringify(store.lessons?.prefs ?? null)
+          const merged = { schema: lp.data.schema, lessons: lp.data.lessons ?? {}, prefs: { sel: mergeSel(store.lessons?.prefs?.sel, lp.data.prefs?.sel) } }
+          store.lessons = merged
+          if (JSON.stringify(merged.prefs) !== before) { store.seq++; store.rev++ }
+        }
+        return reply(req, 200, { pages: (body.pages ?? []).map((x) => ({ kind: x.kind, page: x.page, status: 'ok', rev: store.rev, ...(x.kind === 'lessons' ? { data: store.lessons } : {}) })), seq: store.seq, epoch: 1 })
+      }
       return reply(req, 200, { pages: (body.pages ?? []).map((x) => ({ kind: x.kind, page: x.page, status: 'ok', rev: 1 })), seq: s.pushes.length, epoch: 1 })
     }
     const rev = /^\/api\/account\/devices\/([^/]+)\/revoke$/.exec(p)
@@ -351,6 +379,7 @@ export async function account() {
   }
   await ctx.close()
   await accountSync()
+  await lessonSelectionSync()
 }
 
 // ---- sync wiring (sign-in starts the engine; conflicts; stop on sign-out; 401) ----------------------------------
@@ -533,4 +562,69 @@ async function accountSync() {
     if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of (40[014]|503)/.test(errors[i])) errors.splice(i, 1)
   }
   await ctx.close()
+}
+
+// ---- the lesson selection follows the account: two devices (two browser contexts) share one fake account -----------------
+
+const tickedOf = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings') || '{}').activeLessons ?? null)
+const online = (page) => page.evaluate(() => window.dispatchEvent(new Event('online'))) // a forced sync pass
+
+/** Ticks "Study Book B lesson L" on Home (opening the book if it is collapsed). */
+async function tickOnHome(page, book, lesson) {
+  await tab(page, 'Study')
+  await page.waitForSelector('details.book', { timeout: 8000 })
+  await page.evaluate((book, lesson) => {
+    const d = [...document.querySelectorAll('details.book')].find((x) => x.querySelector('.book-name')?.textContent.trim() === `Book ${book}`)
+    d.open = true
+    d.querySelector(`input[aria-label="Study Book ${book} lesson ${lesson}"]`).click()
+  }, book, lesson)
+}
+
+async function lessonSelectionSync() {
+  console.log('\n== Account: the lesson selection syncs between two devices ==')
+  const errors0 = errors.length
+  const store = newAccountStore()
+  const mk = async () => {
+    const ctx = await env.browser.createBrowserContext()
+    const page = await newPage(ctx, { tag: TAG })
+    const fake = await open(page, { store })
+    return { ctx, page, fake }
+  }
+  const A = await mk()
+  const B = await mk()
+  await signInRaw(A.page, KNOWN); await chipSynced(A.page)
+  await tickOnHome(A.page, 2, 3)
+  await tab(A.page, 'Settings'); await A.page.waitForSelector('.settings')
+  await online(A.page)
+  for (let i = 0; i < 40 && !Object.keys(store.lessons?.prefs?.sel ?? {}).includes('2-3'); i++) await wait(150)
+  const sel = () => Object.keys(store.lessons?.prefs?.sel ?? {}).sort()
+  check('device A ticked 2-3: the account now holds that tick (and not the untouched default 1-1)', sel().includes('2-3') && !sel().includes('1-1'), JSON.stringify(store.lessons?.prefs))
+  await signInRaw(B.page, KNOWN); await chipSynced(B.page)
+  await waitFor(B.page, () => (JSON.parse(localStorage.getItem('tctrainer.settings') || '{}').activeLessons ?? []).includes('2-3'), undefined, 8000).catch(() => {})
+  check('device B signs in and gets the tick', (await tickedOf(B.page))?.includes('2-3'), JSON.stringify(await tickedOf(B.page)))
+  await tickOnHome(B.page, 3, 1)
+  await tab(B.page, 'Settings'); await B.page.waitForSelector('.settings')
+  await online(B.page)
+  for (let i = 0; i < 40 && !sel().includes('3-1'); i++) await wait(150)
+  await online(A.page)
+  for (let i = 0; i < 40 && !(await tickedOf(A.page))?.includes('3-1'); i++) await wait(150)
+  const a = (await tickedOf(A.page)) ?? [], b = (await tickedOf(B.page)) ?? []
+  check('both devices ticking different lessons keep both ticks on both devices', ['2-3', '3-1'].every((k) => a.includes(k) && b.includes(k)), JSON.stringify({ a, b, account: sel() }))
+  // B unticks 2-3 later; A follows.
+  await tickOnHome(B.page, 2, 3)
+  await tab(B.page, 'Settings'); await B.page.waitForSelector('.settings')
+  await online(B.page)
+  await wait(500)
+  await online(A.page)
+  for (let i = 0; i < 40 && (await tickedOf(A.page))?.includes('2-3'); i++) await wait(150)
+  check('an untick on one device reaches the other', !(await tickedOf(A.page))?.includes('2-3') && (await tickedOf(A.page))?.includes('3-1'), JSON.stringify(await tickedOf(A.page)))
+  // The synced Home list opens the books that hold ticks.
+  await A.page.reload({ waitUntil: 'networkidle0' })
+  await A.page.waitForSelector('details.book')
+  const open_ = await A.page.evaluate(() => [...document.querySelectorAll('details.book')].map((d) => d.open))
+  check('after a reload Home expands the ticked book (3) and not the others', open_[2] === true && open_[1] === false, JSON.stringify(open_))
+  await A.ctx.close(); await B.ctx.close()
+  for (let i = errors.length - 1; i >= errors0; i--) {
+    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of (40[014]|503)/.test(errors[i])) errors.splice(i, 1)
+  }
 }

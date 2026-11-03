@@ -24,3 +24,8 @@ export function booksToAdd(open: ReadonlySet<number>, manual: Readonly<Record<nu
 
 /** Whether a book shows expanded: the learner's own toggle this session if there is one, else the rule. */
 export const isBookOpen = (book: number, open: ReadonlySet<number>, manual: Readonly<Record<number, boolean>>): boolean => manual[book] ?? open.has(book)
+
+// The learner's own toggles live until the app is closed (not in storage), so leaving the Study tab and coming back keeps them.
+const sessionManual: Record<number, boolean> = {}
+export const sessionToggles = (): Record<number, boolean> => ({ ...sessionManual })
+export function rememberToggle(book: number, open: boolean): void { sessionManual[book] = open }
