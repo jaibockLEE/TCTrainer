@@ -639,7 +639,7 @@ export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) 
   }
   // Group admins, owners and the super admin always get the group tools, even before they have joined anything.
   const manage = me && mode === 'main' && !shown && canAdmin(me)
-    ? <ManageGroups s={s} me={me} say={say} onCreated={onCreated} onCode={onCode} showCreate={screen !== 'groups'} />
+    ? <ManageGroups s={s} me={me} say={say} onCreated={onCreated} onCode={onCode} showCreate={screen !== 'groups' && me.canCreateGroups} />
     : null
 
   return (
