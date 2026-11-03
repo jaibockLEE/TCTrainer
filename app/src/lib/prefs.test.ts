@@ -63,3 +63,24 @@ describe('old backups', () => {
     expect(withStamps.backup.settings.syncPrefs?.sel?.['2-1']?.on).toBe(true)
   })
 })
+
+describe('the Settings store', () => {
+  it('stamps a tick (auto-tick) and its undo, announces them to sync, and keeps device settings out', async () => {
+    const { getSettings, getLocalPrefs, subscribePrefsChanged, updateSettings, applySyncedPrefs } = await import('./settings')
+    let announced = 0
+    const off = subscribePrefsChanged(() => { announced++ })
+    updateSettings({ activeLessons: ['1-1', '1-2'] })
+    expect(announced).toBe(1)
+    expect(getLocalPrefs()!.sel!['1-2']!.on).toBe(true)
+    updateSettings({ activeLessons: ['1-1'] }) // undo
+    expect(getLocalPrefs()!.sel!['1-2']!.on).toBe(false)
+    expect(announced).toBe(2)
+    updateSettings({ reminderTime: '08:00', voiceURI: 'x' })
+    expect(announced).toBe(2)
+    expect(JSON.stringify(getLocalPrefs())).not.toMatch(/reminder|voice/)
+    applySyncedPrefs({ sel: { '3-3': { on: true, at: Date.now() + 10 } } })
+    expect(getSettings().activeLessons).toContain('3-3')
+    expect(announced).toBe(2) // applying what the account said is not a local change
+    off()
+  })
+})

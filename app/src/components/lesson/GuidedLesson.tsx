@@ -15,9 +15,11 @@ import { finishCharacter, loadWriteCandidates, rateCompletedWords, writeXpPaidCh
 import { clearResumeIntent, getResumeIntent } from '../../lib/lesson/resume'
 import { syncNotifications } from '../../lib/notifications'
 import { recordLessonAnswer } from '../../lib/progress'
-import { getSettings } from '../../lib/settings'
+import { getSettings, updateSettings } from '../../lib/settings'
+import { lessonToAutoTick, tickedLabel } from '../../lib/lesson/autoTick'
+import { loadLessonIndex } from '../../lib/lesson/load'
 import { getLifetimeXp } from '../../lib/xp'
-import { WORDS, WORDS_BY_ID, lessonKey } from '../../lib/vocab'
+import { WORDS, WORDS_BY_ID, findLesson, lessonKey } from '../../lib/vocab'
 import { canRecord } from '../../lib/voice'
 import { OutOfHearts } from './OutOfHearts'
 import { rateVocabAttempt } from './rateWord'
@@ -190,6 +192,8 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   /** Lifetime XP when the run began, and once it has been finalized (for the Summary's level bar). */
   const [startXp, setStartXp] = useState<number | null>(null)
   const [endXp, setEndXp] = useState<number | null>(null)
+  /** The next lesson this run added to the study list (a flawless run), until the learner undoes it. */
+  const [autoTicked, setAutoTicked] = useState<{ key: string; label: string; undone: boolean } | null>(null)
 
   const latest = useRef(state)
   useEffect(() => { latest.current = state })
@@ -370,6 +374,17 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
           })
           : await exitLesson()
         if (completion) syncNotifications()
+        if (s.phase === 'done') {
+          // A run cleared without losing a heart adds the next lesson to the study list (never removes anything).
+          try {
+            const next = lessonToAutoTick(await loadLessonIndex(), lesson.id, getSettings().activeLessons, sum, (b, l) => !!findLesson(b, l))
+            if (next) {
+              const key = lessonKey(next.book, next.lesson)
+              updateSettings({ activeLessons: [...getSettings().activeLessons, key] })
+              setAutoTicked({ key, label: tickedLabel(next, Number(lesson.id.split('-')[0])), undone: false })
+            }
+          } catch { /* the study list stays as it was */ }
+        }
         setCelebration(completion)
         setRecap(await dailyProgress())
       } catch { /* the summary still shows */ }
@@ -399,6 +414,12 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
         masteryBefore={masteryBefore}
         startXp={startXp}
         endXp={endXp}
+        autoTicked={autoTicked}
+        onUndoTick={() => {
+          if (!autoTicked || autoTicked.undone) return
+          updateSettings({ activeLessons: getSettings().activeLessons.filter((k) => k !== autoTicked.key) })
+          setAutoTicked({ ...autoTicked, undone: true })
+        }}
         onCloseCelebration={() => setCelebration(null)}
         onDone={onDone}
       />

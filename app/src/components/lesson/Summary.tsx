@@ -22,7 +22,7 @@ const duration = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-export function Summary({ summary, partial, title, missed, completion, recap, startXp, endXp, onCloseCelebration, onDone, masteryBefore }: {
+export function Summary({ summary, partial, title, missed, completion, recap, startXp, endXp, onCloseCelebration, onDone, masteryBefore, autoTicked, onUndoTick }: {
   summary: RunSummary
   /** Left early: nothing is marked complete. */
   partial: boolean
@@ -37,6 +37,9 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
   onDone: () => void
   /** Mastery rows at the start of the run: when given, words whose level rose since are listed. */
   masteryBefore?: ReadonlyMap<string, MasteryRecord>
+  /** The next lesson a flawless run added to the study list. */
+  autoTicked?: { label: string; undone: boolean } | null
+  onUndoTick?: () => void
 }) {
   const { showXp, showWeekly, showMastery } = useSettings()
   const masteryNow = useMastery()
@@ -126,6 +129,13 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
             ))}
           </ul>
         </div>
+      )}
+
+      {autoTicked && (
+        <p className="note gl-ticked" data-testid="auto-tick" role="status">
+          {autoTicked.undone ? `${autoTicked.label} removed from your study list.` : `${autoTicked.label} added to your study list.`}
+          {!autoTicked.undone && onUndoTick && <> <button type="button" className="ghost small" onClick={onUndoTick}>Undo</button></>}
+        </p>
       )}
 
       {recap && !completion && <GoalRecap progress={recap} />}
