@@ -148,7 +148,7 @@ export async function guidedRun() {
 
   // ---- R1: light, 390: card presence, full run with a deliberate miss ------------------
   console.log(`\n== R1: full run of ${T.id}, light, 390px ==`)
-  let page = await newPage(ctx, { tag: 'R1', reduceMotion: false }); watch(page) // the one real-motion, real-timer playthrough
+  let page = await newPage(ctx, { tag: 'R1', reduceMotion: false, fastTimers: false }); watch(page) // the one real-motion, real-timer playthrough
   // Fixed expectation: all five books ship guided lessons, so Book 1 Lesson 1 has a card.
   await openLessonPage(page, 1, 1)
   check('Book 1 Lesson 1: guided card present', await exists(page, '.guided-card'))
