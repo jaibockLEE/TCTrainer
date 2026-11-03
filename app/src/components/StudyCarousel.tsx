@@ -4,12 +4,17 @@ import type { LessonProgress } from '../lib/db'
 import { cachedMe, refreshBoard, useLeaderboard, type BoardMe } from '../lib/leaderboard'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { nextGuided } from '../lib/lesson/next'
-import { resumeLabel, setResumeIntent, useSavedRuns } from '../lib/lesson/resume'
+import { discardRun, resumeLabel, setResumeIntent, useSavedRuns } from '../lib/lesson/resume'
+import { useMastery } from '../lib/mastery'
+import { useSettings } from '../lib/settings'
+import { lessonKey } from '../lib/vocab'
 import { FocusCard } from './Focus'
-import { FOCUS_HIDDEN_KEY, focusLessonsOf, isFocusHidden, slideAt, slidesFor, type SlideId } from './focusModel'
+import { FOCUS_HIDDEN_KEY, focusLessonsOf, isFocusHidden, practiceRows, slideAt, slidesFor, type SlideId } from './focusModel'
+import { chooseSuggestion, formatPct, lessonMasteryView } from './masteryView'
 import { currentWeekUtc, showFriendsTab } from './leaderboardModel'
 import { prefersReducedMotion } from './xpView'
 import './carousel.css'
+import './mastery.css'
 
 interface Props {
   index: LessonIndexEntry[]
@@ -17,6 +22,8 @@ interface Props {
   /** Ticked lessons (settings.activeLessons). */
   active: string[]
   onGuided: (book: number, lesson: number) => void
+  /** "See all" on the practice slide: bring the book list into view. */
+  onSeeAll?: () => void
 }
 
 const readHidden = (): string | null => { try { return localStorage.getItem(FOCUS_HIDDEN_KEY) } catch { return null } }
@@ -42,14 +49,21 @@ function useWeeklyFocus(): { lessons: string[]; week: string } {
 
 /**
  * Study tab, under the XP box: a swipeable strip of cards. This week's focus (when one of the learner's groups has one),
- * then "pick up where you left off". Plain CSS scroll-snap, so it also works with keys, the arrows and the dots.
+ * then "pick up where you left off", then "practice a previous lesson" (once a lesson is finished). Plain CSS scroll-snap, so it also works with keys, the arrows and the dots.
  */
-export function StudyCarousel({ index, progress, active, onGuided }: Props) {
+export function StudyCarousel({ index, progress, active, onGuided, onSeeAll }: Props) {
   const focus = useWeeklyFocus()
   const [hiddenWeek, setHiddenWeek] = useState(readHidden)
   const runs = useSavedRuns()
   const next = useMemo(() => nextGuided(index, progress, active, runs), [index, progress, active, runs])
-  const slides: SlideId[] = slidesFor({ focus: focus.lessons, focusHidden: isFocusHidden(hiddenWeek, focus.week), hasContinue: !!next })
+  const mastery = useMastery()
+  const { showMastery } = useSettings()
+  const suggestion = useMemo(() => (showMastery && next ? chooseSuggestion(index, mastery, next.entry) : null), [showMastery, index, mastery, next])
+  const practice = useMemo(
+    () => practiceRows(index, (e) => progress.has(lessonKey(e.book, e.lesson)), (e) => lessonMasteryView(e.book, e.lesson, mastery).pct),
+    [index, progress, mastery],
+  )
+  const slides: SlideId[] = slidesFor({ focus: focus.lessons, focusHidden: isFocusHidden(hiddenWeek, focus.week), hasContinue: !!next, hasPractice: practice.total > 0 })
   const track = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
   const goal = useRef<number | null>(null)
@@ -77,9 +91,10 @@ export function StudyCarousel({ index, progress, active, onGuided }: Props) {
 
   if (count === 0) return null
   const entry = next?.entry
+  const offline = typeof navigator !== 'undefined' && !navigator.onLine
 
   return (
-    <section className="carousel" aria-roledescription="carousel" aria-label="This week and where you left off" data-slides={count}>
+    <section className="carousel" aria-roledescription="carousel" aria-label="This week, where you left off, and lessons to practice" data-slides={count}>
       <div
         className="car-track" ref={track} tabIndex={count > 1 ? 0 : undefined}
         onScroll={(e) => {
@@ -100,11 +115,36 @@ export function StudyCarousel({ index, progress, active, onGuided }: Props) {
                 lessons={focus.lessons} index={index} onGuided={onGuided}
                 onDismiss={() => { writeHidden(focus.week); setHiddenWeek(focus.week) }}
               />
+            ) : s === 'practice' ? (
+              <section className="focus-slide-card practice-slide" aria-labelledby="home-practice-h">
+                <h3 id="home-practice-h" className="focus-slide-h">Practice a previous lesson</h3>
+                <ul className="practice-list">
+                  {practice.rows.map(({ entry: e, pct }) => (
+                    <li key={e.id} data-lesson={e.id}>
+                      <span className="practice-text">
+                        <strong>Book {e.book} · Lesson {e.lesson}</strong>
+                        <small><span lang="zh-TW">{e.title.zh}</span> · {e.title.en}</small>
+                      </span>
+                      {showMastery && <span className="practice-pct" aria-label={`Mastery ${Math.round(pct)} percent`}>{formatPct(pct)}</span>}
+                      <button type="button" className="secondary practice-go" onClick={() => onGuided(e.book, e.lesson)}>
+                        Practice<span className="guided-sr"> guided lesson: Book {e.book} lesson {e.lesson}, {e.title.en}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {practice.total > practice.rows.length && onSeeAll && (
+                  <button type="button" className="practice-all" onClick={onSeeAll}>See all {practice.total} finished lessons</button>
+                )}
+              </section>
             ) : entry && next && (
               <section className="focus-slide-card continue-slide" aria-labelledby="home-continue-h">
                 <h3 id="home-continue-h" className="focus-slide-h">{next.resume || next.completed > 0 ? 'Pick up where you left off' : 'Start here'}</h3>
                 <p className="continue-where"><strong>Book {entry.book} · Lesson {entry.lesson}</strong></p>
                 <p className="note small continue-title"><span lang="zh-TW">{entry.title.zh}</span> · {entry.title.en}</p>
+                <p className="note small continue-hint">
+                  {next.allDone ? 'All guided lessons completed. Practice the one you know least. ' : ''}
+                  Lesson {next.position} of {next.inBook} in Book {entry.book}, {next.completed} completed overall
+                </p>
                 <button
                   type="button" className="primary carousel-continue"
                   onClick={() => {
@@ -115,6 +155,24 @@ export function StudyCarousel({ index, progress, active, onGuided }: Props) {
                   {next.resume ? resumeLabel(next.resume) : next.allDone ? 'Practice again' : next.completed > 0 ? 'Continue' : 'Start'}
                   <span className="guided-sr"> guided lesson: Book {entry.book} lesson {entry.lesson}, {entry.title.en}</span>
                 </button>
+                {next.resume && (
+                  <button
+                    type="button" className="secondary carousel-restart"
+                    onClick={async () => {
+                      await discardRun(entry.id)
+                      setResumeIntent(entry.id, 'fresh')
+                      onGuided(entry.book, entry.lesson)
+                    }}
+                  >
+                    Start over<span className="guided-sr"> guided lesson: Book {entry.book} lesson {entry.lesson}</span>
+                  </button>
+                )}
+                {suggestion && (
+                  <p className="guided-suggest" data-testid="mastery-suggestion">
+                    <button type="button" onClick={() => onGuided(suggestion.book, suggestion.lesson)}>{suggestion.text}</button>
+                  </p>
+                )}
+                {offline && <p className="note small">Needs a connection unless the book is saved offline.</p>}
               </section>
             )}
           </div>

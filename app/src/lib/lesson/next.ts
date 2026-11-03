@@ -1,4 +1,4 @@
-// Which guided lesson to suggest from the Home screen (pure; see components/GuidedPanel.tsx).
+// Which guided lesson to suggest from the Home screen (pure; see components/StudyCarousel.tsx).
 import type { LessonProgress } from '../db'
 import { lessonKey } from '../vocab'
 import type { LessonIndexEntry } from './load'

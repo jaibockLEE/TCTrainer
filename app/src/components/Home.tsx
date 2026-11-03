@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { State } from 'ts-fsrs'
 import { db, type StudyCard } from '../lib/db'
 import { updateSettings, useSettings } from '../lib/settings'
@@ -11,12 +11,13 @@ import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
 import { booksOpenOnLoad, booksToAdd, isBookOpen, rememberToggle, sessionToggles } from '../lib/bookOpen'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { useLessonProgress } from '../lib/lesson/complete'
-import { GuidedPanel } from './GuidedPanel'
 import { MasteryBadge } from './MasteryBadge'
 import { lessonMasteryView } from './masteryView'
 import { OfflineChip } from './OfflineBooks'
 import { StudyCarousel } from './StudyCarousel'
 import { XpBar } from './XpBar'
+import { prefersReducedMotion } from './xpView'
+import './home-guided.css'
 
 /** Stability (days) after which a word counts as mastered. */
 const MASTERED_DAYS = 21
@@ -102,6 +103,15 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
     if (add.length) setOpenBooks((o) => new Set([...o, ...add]))
   }, [settings.activeLessons, openBooks, manualBooks, keysOfBook])
 
+  /** "See all" on the strip's practice slide: the book list is where every finished lesson has its Guided button. */
+  const lessonsPanel = useRef<HTMLDivElement>(null)
+  const seeAllLessons = () => {
+    const el = lessonsPanel.current
+    if (!el) return
+    el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
+    el.focus({ preventScroll: true })
+  }
+
   const setLessons = (keys: string[], on: boolean) => {
     const rest = settings.activeLessons.filter((k) => !keys.includes(k))
     updateSettings({ activeLessons: on ? [...rest, ...keys] : rest })
@@ -109,10 +119,20 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
 
   return (
     <section className="home" data-ready={progress ? 'true' : undefined}>
-      {/* One XP box (level ring and the week) leads the page; then this week's focus / where you left off, and the guided lessons. */}
+      {/* One XP box (level ring and the week) leads the page; then the strip (this week's focus, where you left off, lessons to practice), the due/weak words, the exercises and the book list. */}
       <XpBar onOpenProgress={onOpenProgress} />
-      <StudyCarousel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} />
-      <GuidedPanel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} />
+      <StudyCarousel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} onSeeAll={seeAllLessons} />
+      <section className="review-panel panel" aria-label="Due and weak words">
+        <div className="practice-options">
+          <button className="secondary wide" disabled={!dueCount} onClick={startDue}>
+            {dueCount ? `Review due words (${dueCount})` : 'Nothing due'}
+          </button>
+          <button className="secondary wide" disabled={!weak.length} onClick={() => onStart('Weak words', weak)}>
+            Practice weak words{weak.length ? ` (${weak.length})` : ''}
+          </button>
+        </div>
+        {leeches > 0 && <p className="note">{leeches} tricky card{leeches === 1 ? ' is' : 's are'} in your weak words.</p>}
+      </section>
       <div className="today panel">
         <h2>Study</h2>
         <ul className="exercise-list">
@@ -140,18 +160,9 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
             )
           })}
         </ul>
-        <div className="practice-options">
-          <button className="secondary wide" disabled={!dueCount} onClick={startDue}>
-            {dueCount ? `Review due words (${dueCount})` : 'Nothing due'}
-          </button>
-          <button className="secondary wide" disabled={!weak.length} onClick={() => onStart('Weak words', weak)}>
-            Practice weak words{weak.length ? ` (${weak.length})` : ''}
-          </button>
-        </div>
-        {leeches > 0 && <p className="note">{leeches} tricky card{leeches === 1 ? ' is' : 's are'} in your weak words.</p>}
       </div>
 
-      <div className="panel">
+      <div className="panel" ref={lessonsPanel} id="home-lessons" tabIndex={-1}>
         <h2>Lessons</h2>
         <p className="note">Tick the lessons you want new words from. Tap a lesson to see its words.</p>
         {BOOKS.map((book) => {

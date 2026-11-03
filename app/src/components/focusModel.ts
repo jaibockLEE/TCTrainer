@@ -96,14 +96,31 @@ export function focusLessonsOf(groups: readonly { focus: { enabled: boolean; les
   return [...seen].sort(compareLessonIds).slice(0, MAX_FOCUS_LESSONS)
 }
 
-export type SlideId = 'focus' | 'continue'
+export type SlideId = 'focus' | 'continue' | 'practice'
 
-/** Which slides the carousel shows, in order: the focus (unless hidden for this week), then "pick up where you left off". */
-export function slidesFor(o: { focus: readonly string[]; focusHidden: boolean; hasContinue: boolean }): SlideId[] {
+/** Which slides the carousel shows, in order: the focus (unless hidden for this week), "pick up where you left off", then "practice a previous lesson" (only when a lesson is finished). */
+export function slidesFor(o: { focus: readonly string[]; focusHidden: boolean; hasContinue: boolean; hasPractice?: boolean }): SlideId[] {
   const out: SlideId[] = []
   if (o.focus.length > 0 && !o.focusHidden) out.push('focus')
   if (o.hasContinue) out.push('continue')
+  if (o.hasPractice) out.push('practice')
   return out
+}
+
+/** Rows shown on the "Practice a previous lesson" slide. */
+export const PRACTICE_ROWS = 4
+export interface PracticeRow { entry: LessonIndexEntry; pct: number }
+
+/**
+ * The finished guided lessons, lowest mastery first (ties in book/lesson order). `rows` is capped at `limit`; `total`
+ * is how many there are, so the slide can offer "See all". Lessons without a guided entry cannot be launched and are left out.
+ */
+export function practiceRows(
+  index: readonly LessonIndexEntry[], done: (e: LessonIndexEntry) => boolean, pctOf: (e: LessonIndexEntry) => number, limit = PRACTICE_ROWS,
+): { rows: PracticeRow[]; total: number } {
+  const all = index.filter(done).map((entry) => ({ entry, pct: pctOf(entry) }))
+    .sort((a, b) => a.pct - b.pct || a.entry.book - b.entry.book || a.entry.lesson - b.entry.lesson)
+  return { rows: all.slice(0, limit), total: all.length }
 }
 
 /** Index of the slide a scroll position rests on (clamped; 0 for a track with no width yet). */

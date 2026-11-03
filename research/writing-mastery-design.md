@@ -44,7 +44,7 @@ Per-character writing levels: 0 untouched, 1 traced with assists, 2 qualified, 3
 1. Mastery core: `lib/mastery.ts`, `db.ts` v6 + backfill, `backup.ts`, `srs.ts` hook (after v5 lands).
 2. Planner and runner: step types, validate, generate (selection in `writeSelect.ts`), grade, xp, runner.
 3. Writing UI: `hanziWriter.ts` extraction, `WriteChar.tsx`, `GuidedLesson.tsx` switch and `onAnswer`, `rateWord.ts`, `Summary.tsx`, setting.
-4. Mastery display: `MasteryBadge.tsx`; `Lesson.tsx`, `GuidedPanel.tsx`, `ProgressView`, `Summary.tsx`.
+4. Mastery display: `MasteryBadge.tsx`; `Lesson.tsx`, `StudyCarousel.tsx`, `ProgressView`, `Summary.tsx`.
 5. Stroke gap: `book-packs.mjs`, `strokeChars.json`, coverage test (independent).
 6. E2E: stroke-driving helper and suites (last).
 Risks: merge conflicts in `runner.ts` / `generate.ts` / `GuidedLesson.tsx` (sequence behind resume/variety); hanzi-writer touch behaviour differs from headless Chromium (needs a real-phone pass); a 4-character budget may still feel long (make it a setting); stageless `rate()` is a subtle change to a shared function.

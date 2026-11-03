@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { BoardData, FocusSettings } from '../lib/leaderboard'
 import type { LessonIndexEntry } from '../lib/lesson/load'
-import { booksOf, canSaveFocus, draftFromSettings, entryFor, focusLessonsOf, focusOn, focusSupportLine, isFocusHidden, lessonLabel, lessonLabelPlain, savedMessage, slideAt, slidesFor, toggleChapter, upcomingNote } from './focusModel'
+import { booksOf, canSaveFocus, draftFromSettings, entryFor, focusLessonsOf, focusOn, focusSupportLine, isFocusHidden, lessonLabel, lessonLabelPlain, savedMessage, slideAt, practiceRows, slidesFor, toggleChapter, upcomingNote } from './focusModel'
 
 describe('Study tab carousel model', () => {
   const g = (enabled: boolean, lessons: string[]) => ({ focus: { enabled, lessons } })
@@ -15,6 +15,21 @@ describe('Study tab carousel model', () => {
     expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true })).toEqual(['continue'])
     expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true })).toEqual(['continue'])
     expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false })).toEqual([])
+  })
+  it('puts the practice slide last, and only when a lesson is finished', () => {
+    expect(slidesFor({ focus: ['2-3'], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'practice'])
+    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['continue', 'practice'])
+    expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true, hasPractice: false })).toEqual(['continue'])
+  })
+  it('orders finished lessons by lowest mastery, caps the rows and counts them all', () => {
+    const e = (book: number, lesson: number) => ({ id: `${book}-${lesson}`, book, lesson, title: { zh: '', pinyin: '', en: '' } }) as LessonIndexEntry
+    const idx = [e(1, 1), e(1, 2), e(2, 1), e(2, 2), e(2, 3), e(3, 1)]
+    const pct: Record<string, number> = { '1-1': 80, '1-2': 20, '2-1': 20, '2-2': 5, '2-3': 99, '3-1': 0 }
+    const r = practiceRows(idx, (x) => x.id !== '3-1', (x) => pct[x.id]!)
+    expect(r.rows.map((x) => x.entry.id)).toEqual(['2-2', '1-2', '2-1', '1-1'])
+    expect(r.total).toBe(5)
+    expect(practiceRows(idx, () => false, () => 0)).toEqual({ rows: [], total: 0 })
+    expect(practiceRows(idx, () => true, (x) => pct[x.id]!, 2).rows.map((x) => x.entry.id)).toEqual(['3-1', '2-2'])
   })
   it('finds the slide a scroll position rests on', () => {
     expect(slideAt(0, 300, 2)).toBe(0)
