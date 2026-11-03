@@ -1,6 +1,6 @@
 // Browser smoke tests against the production build in ../app/dist.
 //   node smoke.mjs                  default CI set: guided run + Dexie upgrade/backups + offline
-//   node smoke.mjs --only=lesson    guided run only   (also: home | landing | xp | progress | mastery | write | sentences | mic | account | board | invite | dexie | offline | coverage)
+//   node smoke.mjs --only=lesson    guided run only; a comma list runs several: --only=xp,board   (also: home | landing | xp | progress | mastery | write | sentences | mic | account | board | invite | dexie | offline | coverage)
 //   node smoke.mjs --full           default set + play every lesson in lessons/index.json (slow; --book=N limits it)
 // Env: E2E_PORT (default: any free port), E2E_LESSON (e.g. 4-5), E2E_CHROME (path to a Chrome/Chromium binary).
 // Exits non-zero when any check fails.
@@ -19,10 +19,11 @@ setInterval(() => { const now = Date.now(); if (now - lastBeat > 30_000) sleepEv
 
 const args = process.argv.slice(2)
 const flag = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3)
-const only = flag('only')
+const only = flag('only') // one suite or a comma list (--only=a,b,c), run in the order of the suite table below
+const onlySet = only ? new Set(only.split(',').map((x) => x.trim()).filter(Boolean)) : null
 const full = args.includes('--full')
 const book = Number(flag('book')) || undefined
-const want = (s) => (only ? only === s : s !== 'coverage' || full)
+const want = (s) => (onlySet ? onlySet.has(s) : s !== 'coverage' || full)
 
 const started = Date.now()
 let server
