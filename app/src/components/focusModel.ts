@@ -74,7 +74,7 @@ export function focusSupportLine(board: BoardData, now: number): string {
     const label = board.week === addDays(currentWeekUtc(now), -7) ? 'Last week' : `In the week of ${shortDate(board.week)}`
     return `${label} you earned ${xpText(xp)} in the focus chapters.`
   }
-  if (xp === 0) return 'Practise a focus chapter and your focus XP starts here.'
+  if (xp === 0) return 'Practice a focus chapter and your focus XP starts here.'
   return `This week you have earned ${xpText(xp)} in the focus chapters.`
 }
 
@@ -83,3 +83,36 @@ export const FOCUS_EXPLAINER = 'Focus ranks the XP you earn this week in the foc
 
 /** True when the focus view should be on offer for a group. */
 export const focusOn = (g: { focus?: { enabled: boolean } } | undefined): boolean => g?.focus?.enabled === true
+
+// ---- the Study tab carousel ---------------------------------------------------------------------------
+
+/** The chapters to practice this week across all of a learner's groups: switched-on groups only, no repeats, in book/lesson order. */
+export function focusLessonsOf(groups: readonly { focus: { enabled: boolean; lessons: string[] } }[] | null | undefined): string[] {
+  const seen = new Set<string>()
+  for (const g of groups ?? []) {
+    if (!g.focus.enabled) continue
+    for (const id of g.focus.lessons) if (parseLessonId(id)) seen.add(id)
+  }
+  return [...seen].sort(compareLessonIds).slice(0, MAX_FOCUS_LESSONS)
+}
+
+export type SlideId = 'focus' | 'continue'
+
+/** Which slides the carousel shows, in order: the focus (unless hidden for this week), then "pick up where you left off". */
+export function slidesFor(o: { focus: readonly string[]; focusHidden: boolean; hasContinue: boolean }): SlideId[] {
+  const out: SlideId[] = []
+  if (o.focus.length > 0 && !o.focusHidden) out.push('focus')
+  if (o.hasContinue) out.push('continue')
+  return out
+}
+
+/** Index of the slide a scroll position rests on (clamped; 0 for a track with no width yet). */
+export function slideAt(scrollLeft: number, slideWidth: number, count: number): number {
+  if (!(slideWidth > 0) || count < 1) return 0
+  return Math.min(count - 1, Math.max(0, Math.round(scrollLeft / slideWidth)))
+}
+
+/** localStorage key remembering which week the learner hid the focus slide for. */
+export const FOCUS_HIDDEN_KEY = 'tct.focusHidden'
+
+export const isFocusHidden = (stored: string | null | undefined, weekKey: string): boolean => !!stored && stored === weekKey

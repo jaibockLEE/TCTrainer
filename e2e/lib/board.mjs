@@ -740,7 +740,7 @@ export async function boardFocus() {
     await p.close()
   }
 
-  // ---- the learner: card, practise button, Focus ranking ------------------------------------------------------
+  // ---- the learner: card, practice button, Focus ranking ------------------------------------------------------
   {
     const p = await newPage(ctx, { tag: TAG })
     const f = await open(p, { role: 'user', focus: FOCUS })

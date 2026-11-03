@@ -26,10 +26,15 @@ async function seedXp(page, xp) {
 
 const home = async (page) => {
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
-  await page.waitForSelector('.daily-goal:not([aria-busy])', { timeout: 10000 })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
   await page.waitForSelector('.xp-card:not(.xp-loading)', { timeout: 10000 }).catch(() => {})
   await wait(500)
 }
+const ringInfo = (page) => page.$eval('.xp-card .xp-ring', (e) => ({
+  now: e.getAttribute('aria-valuenow'), min: e.getAttribute('aria-valuemin'), max: e.getAttribute('aria-valuemax'), label: e.getAttribute('aria-valuetext'), role: e.getAttribute('role'),
+  num: e.querySelector('.xp-ring-num')?.textContent, circle: !!e.querySelector('svg circle.xp-ring-fill'),
+  dash: Number(e.querySelector('.xp-ring-fill')?.getAttribute('stroke-dasharray')), off: Number(e.querySelector('.xp-ring-fill')?.getAttribute('stroke-dashoffset')),
+})).catch(() => null)
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
 
 export async function xp() {
@@ -42,14 +47,12 @@ export async function xp() {
   await home(page)
   check('Home shows the XP card', await exists(page, '.xp-card'))
   const fresh = await text(page, '.xp-card')
-  check('new account: level label and an honest first-level line', /(Level \d+|Getting started) · \w/.test(fresh ?? '') && /first level is \d+ XP/.test(fresh ?? ''), fresh ?? '')
-  const bar = await page.$eval('.xp-card [role="progressbar"]', (e) => ({
-    now: e.getAttribute('aria-valuenow'), min: e.getAttribute('aria-valuemin'), max: e.getAttribute('aria-valuemax'), label: e.getAttribute('aria-valuetext'),
-  })).catch(() => null)
-  check('XP bar is a progressbar with min/max/now and a text label', !!bar && bar.min === '0' && Number(bar.max) > 0 && bar.now === '0' && /(Level|Getting started) · /.test(bar.label ?? ''), JSON.stringify(bar))
-  const filled = await page.$eval('.xp-card .goal-step-bar span', (e) => e.getBoundingClientRect().width).catch(() => 0)
-  check('new account: the bar starts visibly filled (but aria-valuenow is 0)', filled > 4, `width=${filled}`)
-  check('the XP card is the first block on Home, above the daily goal, and there is only one', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelector('.xp-card')?.nextElementSibling?.classList.contains('daily-goal') && document.querySelectorAll('.xp-card').length === 1))
+  check('new account: tier and an honest first-level line', /\w+ · Your first level is \d+ XP/.test(fresh ?? ''), fresh ?? '')
+  const ring = await ringInfo(page)
+  check('the level is a number inside a ring that is a progressbar with min/max/now and a spoken label', !!ring && ring.role === 'progressbar' && ring.circle && ring.min === '0' && Number(ring.max) > 0 && ring.now === '0' && /^(Level \d+|Getting started), /.test(ring.label ?? '') && /^\d+$/.test(ring.num ?? ''), JSON.stringify(ring))
+  check('new account: the ring starts visibly filled (but aria-valuenow is 0)', !!ring && ring.off < ring.dash - 4, JSON.stringify(ring))
+  check('the weekly XP is a straight bar beside the ring, on the same row', await page.evaluate(() => { const r = document.querySelector('.xp-ring').getBoundingClientRect(); const w = document.querySelector('.xp-week .xp-track').getBoundingClientRect(); return w.left >= r.right - 1 && w.top < r.bottom && w.height < 16 && w.width > 60 }))
+  check('one XP box, the first block on Home, and no separate level bar, weekly card or Today\'s goal card', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1 && !document.querySelector('.weekly-card, .daily-goal') && document.querySelectorAll('.xp-ring').length === 1))
   const pressure = /lose|lost|streak|expire|hurry|ends in|countdown/i.test(fresh ?? '')
   check('XP card has no pressure copy', !pressure, fresh ?? '')
   await snap(page, 'home-fresh-light-390')
@@ -86,8 +89,9 @@ export async function xp() {
   await seedXp(page, 1200)
   await home(page)
   const seeded = await text(page, '.xp-card')
-  check('seeded 1200 XP: level and "XP to level" show, no first-level line', /Level [1-9]\d* · /.test(seeded ?? '') && /\d+ XP to level \d+/.test(seeded ?? '') && !/first level/.test(seeded ?? ''), seeded ?? '')
-  check('seeded: progressbar value is inside its range', await page.$eval('.xp-card [role="progressbar"]', (e) => Number(e.getAttribute('aria-valuenow')) > 0 && Number(e.getAttribute('aria-valuenow')) <= Number(e.getAttribute('aria-valuemax'))))
+  const seededRing = await ringInfo(page)
+  check('seeded 1200 XP: ring says the level and "XP to level" (spoken like "Level 13, 390 XP to level 14"), no first-level line', /^Level [1-9]\d*, \d+ XP to level \d+$/.test(seededRing?.label ?? '') && Number(seededRing?.num) >= 1 && /\d+ XP to level \d+/.test(seeded ?? '') && !/first level/.test(seeded ?? ''), `${seeded} ${JSON.stringify(seededRing)}`)
+  check('seeded: progressbar value is inside its range', await page.$eval('.xp-card .xp-ring', (e) => Number(e.getAttribute('aria-valuenow')) > 0 && Number(e.getAttribute('aria-valuenow')) <= Number(e.getAttribute('aria-valuemax'))))
   await snap(page, 'home-seeded-light-390')
   await seedXp(page, 0)
 
@@ -138,7 +142,7 @@ export async function xp() {
   await leaveSummary(page)
   await home(page)
   const afterText = await text(page, '.xp-card')
-  check('back on Home the XP card shows the new level and no first-level line', /Level [1-9]\d* · /.test(afterText ?? '') && !/first level/.test(afterText ?? ''), afterText ?? '')
+  check('back on Home the XP box shows the new level and no first-level line', /^Level [1-9]\d*, /.test((await ringInfo(page))?.label ?? '') && !/first level/.test(afterText ?? ''), afterText ?? '')
   await snap(page, 'home-after-run-light-390')
 
   // ---- the setting hides all XP UI ---------------------------------------------------------
@@ -148,7 +152,7 @@ export async function xp() {
   check('"Show XP and levels" is on by default', on)
   await page.evaluate(() => [...document.querySelectorAll('label')].find((l) => /Show XP and levels/.test(l.textContent)).querySelector('input').click())
   await clickText(page, 'Study', '.tabs button')
-  await page.waitForSelector('.daily-goal')
+  await page.waitForSelector('.home[data-ready]')
   await wait(300)
   check('with the setting off, the XP card is gone from Home', !(await exists(page, '.xp-card')))
   await ctx.close()

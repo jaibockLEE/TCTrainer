@@ -111,13 +111,17 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .lesson-list li:first-child { border-top: none; }
 .check { padding: 12px 4px; }
 .check input { width: 20px; height: 20px; accent-color: var(--accent); }
+/* A row: the lesson name, a fixed slot for the mastery percent and the count on top, and the bar on its own line below,
+   so every row's bar has the same width and height whatever badges the row shows (or which Guided label sits beside it). */
 .lesson-open {
-  flex: 1; display: flex; align-items: center; gap: 12px;
-  background: none; border: none; padding: 12px 0; text-align: left;
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 48px; grid-template-areas: "name count" "name mastery" "bar bar";
+  align-items: center; column-gap: 8px; row-gap: 2px; background: none; border: none; padding: 8px 0; text-align: left;
 }
-.lesson-name { width: 76px; flex-shrink: 0; font-weight: 600; }
-.lesson-count { width: 48px; text-align: right; color: var(--muted); font-size: 0.85rem; }
-.progress { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); display: flex; gap: 2px; overflow: hidden; }
+.lesson-name { grid-area: name; font-weight: 600; min-width: 0; white-space: nowrap; align-self: start; }
+.lesson-count { grid-area: count; text-align: right; color: var(--muted); font-size: 0.85rem; }
+.lesson-mastery-slot { grid-area: mastery; display: flex; justify-content: flex-end; min-width: 0; min-height: 1.1em; margin-bottom: 4px; }
+.lesson-mastery-slot .mastery-mini { min-width: 0; }
+.progress { grid-area: bar; min-width: 0; height: 10px; border-radius: 5px; background: var(--surface-2); display: flex; gap: 2px; overflow: hidden; }
 .bar { display: inline-block; height: 100%; }
 .bar.mastered { background: var(--mastered); }
 .bar.learned { background: var(--learned); }

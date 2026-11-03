@@ -150,7 +150,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   const anyHelped = first.some((r) => r.helped)
 
   const reason = (c: string): string => {
-    if (modes[c] === 'guided') return chosen[c] ? 'You chose the guide. That is always a good way to practise.' : 'The guide is on while this character settles in.'
+    if (modes[c] === 'guided') return chosen[c] ? 'You chose the guide. That is always a good way to practice.' : 'The guide is on while this character settles in.'
     if (chosen[c]) return 'You chose a blank square.'
     return writingMode(info?.[c]?.profile, info?.[c]?.strokes) === 'unguided'
       ? 'Blank square: you have written this one from memory before.'
@@ -199,7 +199,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
             <div className="write-box" ref={box} />
             <div className="compare">
               <button className="secondary" onClick={showMe}>Show me the strokes</button>
-              {!tracing && <button className="secondary" onClick={() => choose('guided')}>Practise with guides</button>}
+              {!tracing && <button className="secondary" onClick={() => choose('guided')}>Practice with guides</button>}
               {tracing && canGoBlank && <button className="secondary" onClick={() => choose('blank')}>Try it blank</button>}
             </div>
           </>

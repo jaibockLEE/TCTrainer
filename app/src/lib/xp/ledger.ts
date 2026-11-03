@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { Rating, State, type Grade } from 'ts-fsrs'
 import { db, today, type StudyCard, type XpSource } from '../db'
 import { emptyDay } from '../progress'
-import { creditXp, reviewXp } from './award'
+import { creditXp, practiceXp, reviewXp } from './award'
 import { XP_CHANGED_EVENT, notifyXpChanged } from './events'
 
 export { XP_CHANGED_EVENT, notifyXpChanged }
@@ -55,15 +55,19 @@ export async function recordXp(source: XpSource, amount: number, now = new Date(
 
 /**
  * Review XP for answering `card` with `grade` (call inside rate()'s transaction, before the review
- * is added): only a card that is due and not New earns, and a card is paid at most once per local day.
+ * is added): only a card that is due and not New earns a review payment; others earn the smaller practice payment; a card is paid at most once per local day.
  */
 export async function reviewXpFor(card: StudyCard, grade: Grade, now: Date): Promise<number> {
   const base = reviewXp({ rating: grade, stateBefore: card.state, due: +card.due <= +now, scheduledDays: card.scheduled_days })
-  if (base <= 0) return 0
+  // Not due, or a New card: a small practice payment instead, so extra flashcard sessions still earn.
+  const isReview = card.state !== State.New && +card.due <= +now
+  const amount = base > 0 ? base : isReview ? 0 : practiceXp(grade)
+  if (amount <= 0) return 0
   const date = today(now)
   const earlier = await db.reviews.where('cardId').equals(card.id).filter((r) => today(r.reviewedAt) === date).toArray()
-  const paid = earlier.some((r) => r.stateBefore !== State.New && (r.rating === Rating.Hard || r.rating === Rating.Good || r.rating === Rating.Easy))
-  return paid ? 0 : base
+  // One payment per card per local day (the taper): any earlier non-Again answer today, due or practice, used it up.
+  const paid = earlier.some((r) => r.rating === Rating.Hard || r.rating === Rating.Good || r.rating === Rating.Easy)
+  return paid ? 0 : amount
 }
 
 /** Credits already-computed XP to a day inside an open transaction on db.days. Swallows errors. Returns credited XP. */

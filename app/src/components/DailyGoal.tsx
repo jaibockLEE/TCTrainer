@@ -1,14 +1,9 @@
 import { useState } from 'react'
 import { wasFull } from '../lib/barMemory'
 import { today } from '../lib/db'
-import { DAILY_GOALS, LESSON_RECALL_MINUTES, goalFractions, overallFraction, type DailyProgress, type GoalStatus } from '../lib/goal'
+import { LESSON_RECALL_MINUTES, goalFractions, overallFraction, type DailyProgress, type GoalStatus } from '../lib/goal'
 import { GOAL_ANSWERS } from '../lib/progress'
-import { updateSettings } from '../lib/settings'
-import { FREEZE_EVERY, MAX_FREEZES } from '../lib/streak'
 import { AnimatedBar } from './AnimatedBar'
-
-const WEEKDAY = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
-const GOAL_NAMES: Record<number, string> = { 20: 'Casual', 40: 'Regular', 60: 'Serious' }
 
 function Step({ id, done, label, detail, progress, doneText = 'Done' }: { id: string; done: boolean; label: string; detail: string; progress: number; doneText?: string }) {
   // A step that finishes since its bar was last shown gets a pop when the bar fills.
@@ -77,82 +72,6 @@ export function GoalRecap({ progress }: { progress: DailyProgress }) {
       <GoalSteps status={status} />
       <p className="goal-message" role="status">
         {status.complete ? 'Day complete! Your streak is safe.' : `${left} part${left === 1 ? '' : 's'} of today's goal left. You're getting there!`}
-      </p>
-    </div>
-  )
-}
-
-/** Today's goal (reviews, a recall exercise, the student's number of answers) and the streak. */
-export function DailyGoal({ progress }: { progress: DailyProgress | null }) {
-  if (!progress) return <div className="panel daily-goal" aria-busy="true" />
-  const { status, streak, best, todayCounts, week, freezes, towardFreeze, goalChosen } = progress
-  const { reviews, recall, answers, complete } = status
-  const stepsDone = [reviews.ok, recall.ok, answers.ok].filter(Boolean).length
-  const s = (n: number) => (n === 1 ? '' : 's')
-
-  const message = complete
-    ? 'Day complete! Come back tomorrow to keep your streak going.'
-    : streak > 0
-      ? `Finish today's goal to keep your ${streak}-day streak.`
-      : "Finish today's goal to start a streak."
-
-  return (
-    <div className={`panel daily-goal${complete ? ' complete' : ''}`}>
-      <div className="goal-head">
-        <div>
-          <h2>Today's goal</h2>
-          <p className="goal-count">{stepsDone} of 3 done</p>
-        </div>
-        <div className="streak-box">
-          <div className={`streak${todayCounts ? ' lit' : ''}`} title={`Best streak: ${best} day${s(best)}`}>
-            <span className="flame" aria-hidden="true">🔥</span>
-            <span className="streak-days">{streak}</span>
-            <span className="streak-label">day{s(streak)}</span>
-          </div>
-          {freezes > 0 && (
-            <span className="freeze-badge" title="A streak freeze covers one missed day">
-              <span aria-hidden="true">❄</span> {freezes} saved
-            </span>
-          )}
-        </div>
-      </div>
-
-      {!goalChosen && (
-        <div className="goal-picker" role="group" aria-labelledby="goal-picker-title">
-          <p id="goal-picker-title" className="goal-picker-title">How many answers a day will you aim for?</p>
-          <div className="goal-picker-options">
-            {DAILY_GOALS.map((g) => (
-              <button key={g} className="secondary" onClick={() => updateSettings({ dailyGoal: g })}>
-                <strong>{g}</strong> <small>{GOAL_NAMES[g]}</small>
-              </button>
-            ))}
-          </div>
-          <p className="note small">You can change it later in Settings.</p>
-        </div>
-      )}
-
-      <AnimatedBar id={`${today()}:overall`} value={overallFraction(status)} className="overall" />
-      <GoalSteps status={status} />
-
-      <p className="goal-message" role="status">{message}</p>
-
-      <div className="week" aria-label="Completed days in the last week">
-        {week.map((d, i) => {
-          const [y, m, day] = d.date.split('-').map(Number)
-          const isToday = i === week.length - 1
-          const state = d.counted ? 'complete' : d.frozen ? 'covered by a streak freeze' : 'not complete'
-          return (
-            <span key={d.date} className={`week-day${d.counted ? ' on' : ''}${d.frozen ? ' frozen' : ''}${isToday ? ' today' : ''}`} title={d.date} aria-label={`${d.date}: ${state}`}>
-              <span className="dot" aria-hidden="true">{d.counted ? '✓' : d.frozen ? '❄' : ''}</span>
-              <span aria-hidden="true">{WEEKDAY[new Date(y, m - 1, day).getDay()]}</span>
-            </span>
-          )
-        })}
-      </div>
-      <p className="note small">
-        {freezes >= MAX_FREEZES
-          ? 'Streak freeze saved: one missed day won’t break your streak.'
-          : `${FREEZE_EVERY - towardFreeze} more complete day${s(FREEZE_EVERY - towardFreeze)} in a row earn${FREEZE_EVERY - towardFreeze === 1 ? 's' : ''} a streak freeze, which covers one missed day.`}
       </p>
     </div>
   )

@@ -254,7 +254,7 @@ export async function write() {
   await page.waitForSelector('.gl-summary', { timeout: 8000 }).catch(() => {})
   await wait(1200)
   const sumA = (await text(page, '.gl-summary')) ?? ''
-  check('A: the Summary shows one calm Writing line with the qualified count', /Writing: 2 of 2 characters practised \(2 qualified\)/.test(sumA) || (logA && /Writing: 2 of 2/.test(sumA)), sumA.slice(0, 400))
+  check('A: the Summary shows one calm Writing line with the qualified count', /Writing: 2 of 2 characters practiced \(2 qualified\)/.test(sumA) || (logA && /Writing: 2 of 2/.test(sumA)), sumA.slice(0, 400))
   const writeXp = Number(/Writing \| \+(\d+)/.exec(sumA)?.[1] ?? 0)
   const answersXp = Number(/Answers \| (\d+)/.exec(sumA)?.[1] ?? 0)
   const dayA = ((await readStore(page, 'days')) ?? []).at(-1)
@@ -316,7 +316,7 @@ export async function write() {
   check('B: the saved run records skipWriting and no pending write step', stB?.skipWriting === true && !stB.queue.some((q) => q.type === 'write-word'), JSON.stringify({ sw: stB?.skipWriting, queue: stB?.queue?.map((q) => q.type) }))
   const sumB = (await text(page, '.gl-summary')) ?? ''
   const plannedB = stB?.plan?.filter((q) => q.type === 'write-word').reduce((t, q) => t + q.chars.length, 0) ?? -1
-  check('B: the Summary shows "Writing: 0 of N characters practised" (all skipped)', new RegExp(`Writing: 0 of ${plannedB} characters? practised`).test(sumB) && plannedB >= 2, `${plannedB}: ${sumB.slice(0, 300)}`)
+  check('B: the Summary shows "Writing: 0 of N characters practiced" (all skipped)', new RegExp(`Writing: 0 of ${plannedB} characters? practiced`).test(sumB) && plannedB >= 2, `${plannedB}: ${sumB.slice(0, 300)}`)
   check('B: skipping gave no mastery rows and no writing cards', ((await readStore(page, 'mastery')) ?? []).filter((m) => m.key.startsWith('c:')).length === 0 && ((await readStore(page, 'cards')) ?? []).filter((c) => c.skill === 'writing').length === 0)
   check('B: no horizontal overflow at 320 (write screen and summary)', overB.sw <= overB.iw && (logB?.overflow?.length ?? 0) === 0, JSON.stringify(overB))
   await page.close()
@@ -378,7 +378,7 @@ export async function write() {
   await page.waitForSelector('.gl-summary', { timeout: 8000 }).catch(() => {})
   await wait(1500)
   const sumC = (await text(page, '.gl-summary')) ?? ''
-  check('C: the finished run shows "Lesson complete" and one practised character', /Lesson complete/.test(sumC) && /Writing: 1 of 2 characters practised/.test(sumC), sumC.slice(0, 260))
+  check('C: the finished run shows "Lesson complete" and one practiced character', /Lesson complete/.test(sumC) && /Writing: 1 of 2 characters practiced/.test(sumC), sumC.slice(0, 260))
   const rowC = await readStore(page, 'mastery', `c:${obsC.char}`)
   check('C: the resumed character counts all 5 reps (2 before the reload, 3 after)', rowC?.writing?.guided === 5, JSON.stringify(rowC?.writing))
   check('C: a skipped character left no mastery row', ((await readStore(page, 'mastery')) ?? []).filter((m) => m.key.startsWith('c:') && m.writing?.guided !== undefined && m.key !== `c:${obsC.char}` && m.writing.blindDays.length < 2).length === 0)
@@ -482,7 +482,7 @@ export async function write() {
   await page.waitForSelector('.gl-summary', { timeout: 8000 }).catch(() => {})
   await wait(1200)
   const sumG = (await text(page, '.gl-summary')) ?? ''
-  check('G: the Summary counts characters: "Writing: 2 of 2 characters practised (2 qualified)"', /Writing: 2 of 2 characters practised \(2 qualified\)/.test(sumG), sumG.slice(0, 400))
+  check('G: the Summary counts characters: "Writing: 2 of 2 characters practiced (2 qualified)"', /Writing: 2 of 2 characters practiced \(2 qualified\)/.test(sumG), sumG.slice(0, 400))
   check('G: write XP is 6 per qualified character (12)', Number(/Writing \| \+(\d+)/.exec(sumG)?.[1] ?? 0) === 12, sumG.slice(0, 500))
   for (const c of WORD_TARGETS) {
     const row = await readStore(page, 'mastery', `c:${c}`)
