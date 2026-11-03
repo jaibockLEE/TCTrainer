@@ -53,6 +53,12 @@ try {
   ]
   for (const [name, run] of suites) {
     if (!want(name)) continue
+    // A browser that died during the previous suite (out of memory, machine sleep) would fail every suite after it: start a fresh one.
+    if (env.browser && !env.browser.connected) {
+      console.log(`  !! the browser was gone before suite ${name}; launching a new one`)
+      await env.browser.close().catch(() => {})
+      await launchBrowser()
+    }
     for (let attempt = 0; attempt < 2; attempt++) {
       const t0 = Date.now()
       const sleeps0 = sleepEvents
