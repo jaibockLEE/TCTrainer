@@ -40,7 +40,7 @@ export interface BoardMe {
 }
 export interface BoardRow { rank?: number; key: string; nickname: string; avatar: string; xp: number; activeDays: number; isMe: boolean }
 export interface BoardData {
-  group: { id: string; name: string; memberCount: number }
+  group: { id: string; name: string; memberCount: number; shownCount?: number }
   week: string
   view: BoardView
   generatedAt: number
@@ -180,7 +180,7 @@ function asBoard(d: unknown): BoardData | null {
   }
   const m = d.me
   return {
-    group: { id: String(d.group.id), name: String(d.group.name ?? ''), memberCount: Number(d.group.memberCount) || 0 },
+    group: { id: String(d.group.id), name: String(d.group.name ?? ''), memberCount: Number(d.group.memberCount) || 0, ...(typeof d.group.shownCount === 'number' ? { shownCount: d.group.shownCount } : {}) },
     week: d.week, view: d.view === 'steady' ? 'steady' : d.view === 'focus' ? 'focus' : 'xp', generatedAt: Number(d.generatedAt) || 0,
     ...(isObj(d.focus) ? { focus: asFocus(d.focus) } : {}),
     rows: d.rows.map(row).filter((r): r is BoardRow => r !== null),
@@ -207,8 +207,8 @@ export const createGroup = (name: string) =>
     const g = isObj(d) ? asGroup(d.group) : null
     return g && isObj(d) && typeof d.code === 'string' ? { group: g, code: d.code } : null
   })
-export const joinGroup = (code: string) =>
-  parsed(api('POST', '/api/board/join', { code }), (d) => (isObj(d) ? asGroup(d.group) : null))
+export const joinGroup = (code: string, visible = true) =>
+  parsed(api('POST', '/api/board/join', { code, visible }), (d) => (isObj(d) ? asGroup(d.group) : null))
 export const leaveGroupApi = (id: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/leave`)
 export const rotateCode = (id: string) =>
   parsed(api('POST', `/api/board/groups/${enc(id)}/rotate-code`), (d) => (isObj(d) && typeof d.code === 'string' ? d.code : null))
@@ -428,8 +428,8 @@ async function mutate<T>(run: () => Promise<BoardResult<T>>, after?: (data: T) =
 export const saveProfile = (patch: ProfilePatch) => mutate(() => putProfile(patch))
 export const createNewGroup = (name: string) =>
   mutate(() => createGroup(name), (d) => setState({ sel: { ...state.sel, group: d.group.id } }))
-export const joinWithCode = (code: string) =>
-  mutate(() => joinGroup(code), (g) => setState({ sel: { ...state.sel, group: g.id } }))
+export const joinWithCode = (code: string, visible = true) =>
+  mutate(() => joinGroup(code, visible),(g) => setState({ sel: { ...state.sel, group: g.id } }))
 export const leaveGroup = (id: string) => mutate(() => leaveGroupApi(id), () => { if (state.sel.group === id) setState({ sel: { ...state.sel, group: null }, board: null }) })
 /** Saves a group's focus (admins only), then refreshes /me so members' cards follow. */
 export const saveGroupFocus = (id: string, patch: FocusPatch) => mutate(() => putFocusSettings(id, patch))

@@ -6,8 +6,9 @@ import {
 } from '../lib/leaderboard'
 import {
   CODE_LENGTH, asOfText, canAddGroup, cleanName, codeComplete, daysText, failureCopy, nameProblem, normaliseCode, positionLine, rankText,
-  screenFor, segmentRows, showCode, supportLine, weekChoices, weekHeadline,
+  membersLine, rememberShowMeAnswer, screenFor, segmentRows, shouldOfferShowMe, showCode, supportLine, weekChoices, weekHeadline,
 } from './leaderboardModel'
+import { ShowMeCheck } from './ShowMeCheck'
 import { FocusAdmin, FocusCard } from './Focus'
 import { FOCUS_EXPLAINER, focusOn, focusSupportLine } from './focusModel'
 import { inviteLink } from '../lib/invite'
@@ -169,14 +170,15 @@ function Intro({ s, me }: { s: BoardState; me: BoardMe }) {
 
 function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
   const [code, setCode] = useState('')
+  const [show, setShow] = useState(true)
   const [err, setErr] = useState<string>('')
   const btn = useRef<HTMLButtonElement>(null)
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!codeComplete(code) || s.busy) return
     setErr('')
-    const res = await joinWithCode(code)
-    if (res.ok) { say(`You joined ${res.data.name}.`); setCode('') } else setErr(failureCopy(res.kind))
+    const res = await joinWithCode(code, show)
+    if (res.ok) { say(`You joined ${res.data.name}.`); setCode(''); setShow(true) } else setErr(failureCopy(res.kind))
   }
   return (
     <form className="lb-card lb-form" onSubmit={submit}>
@@ -195,6 +197,7 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
         />
       </label>
       <p id="lb-join-help" className="note small">Ask your teacher or group admin for the code. Capitals and spaces do not matter.</p>
+      <ShowMeCheck me={s.me} checked={show} disabled={s.busy} onChange={setShow} />
       <Problem>{err}</Problem>
       <div className="buttons">
         <button ref={btn} type="submit" className="primary" disabled={!codeComplete(code) || s.busy}>{s.busy ? 'Joining...' : 'Join group'}</button>
@@ -315,6 +318,8 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
   )
 }
 
+const store = () => { try { return localStorage } catch { return null } }
+
 /** tbody children must be rows; a keyed wrapper for two sibling rows. */
 function FragmentRow({ children }: { children: ReactNode }) { return <>{children}</> }
 
@@ -331,6 +336,8 @@ function BoardScreen({ s, me, now, say, openSettings, onGuided }: { s: BoardStat
   }
   const setView = (view: BoardView) => select({ view })
   const hasFocus = focusOn(group)
+  const [answered, setAnswered] = useState(false)
+  const offerShowMe = !answered && shouldOfferShowMe(me, store())
   // A group whose focus was switched off (or a group without one) never leaves the learner on the Focus view.
   const wantsFocus = s.sel.view === 'focus'
   useEffect(() => { if (wantsFocus && !hasFocus && s.ready) select({ view: 'xp' }) }, [wantsFocus, hasFocus, s.ready, group.id])
@@ -349,12 +356,15 @@ function BoardScreen({ s, me, now, say, openSettings, onGuided }: { s: BoardStat
           </select>
         </label>
       )}
-      <p className="note lb-members">{group.memberCount} {group.memberCount === 1 ? 'member' : 'members'}</p>
+      <p className="note lb-members">{membersLine(group.memberCount, board?.group.id === group.id ? board.group.shownCount : undefined)}</p>
 
-      {!me.profile.visible && (
-        <div className="lb-banner" role="status">
-          <p><strong>You are hidden from your group.</strong> Nobody sees your nickname or score.</p>
-          <div className="buttons"><button type="button" className="primary" disabled={s.busy} onClick={() => saveProfile({ visible: true })}>Show me to my group</button></div>
+      {offerShowMe && (
+        <div className="lb-banner" role="group" aria-labelledby="lb-showme-h">
+          <p id="lb-showme-h"><strong>Other members can't see you on the board yet.</strong></p>
+          <div className="buttons">
+            <button type="button" className="primary" disabled={s.busy} onClick={async () => { const r = await saveProfile({ visible: true }); if (r.ok) { rememberShowMeAnswer(store()); setAnswered(true); say('You are shown to your group.') } }}>Show me on the board</button>
+            <button type="button" className="secondary" disabled={s.busy} onClick={() => { rememberShowMeAnswer(store()); setAnswered(true) }}>Keep me hidden</button>
+          </div>
         </div>
       )}
 
@@ -668,7 +678,6 @@ export function Leaderboard({ onGuided }: { onGuided: (book: number, lesson: num
       <>
         <Intro s={s} me={me} />
         <JoinForm s={s} say={say} />
-        <p className="note small">Joining with a code keeps you hidden from the group until you choose to show yourself.</p>
       </>
     )
   } else if (screen === 'groups') {

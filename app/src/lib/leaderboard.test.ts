@@ -104,6 +104,14 @@ describe('API calls', () => {
     }
   })
 
+  it('sends visible:true by default and visible:false when the learner unticks "Show me"', async () => {
+    route({ 'POST /api/board/join': () => reply(200, { group: { id: 'g1abcdefgh', name: 'Class 3B', role: 'member', memberCount: 4 } }) })
+    await joinWithCode('ABCDEFGH')
+    await joinWithCode('ABCDEFGH', false)
+    const bodies = callsTo('POST /api/board/join').map((c) => JSON.parse(String((c[1] as RequestInit).body)))
+    expect(bodies).toEqual([{ code: 'ABCDEFGH', visible: true }, { code: 'ABCDEFGH', visible: false }])
+  })
+
   it('covers leave, rotate, members, remove, clear-report, report and delete-my-data', async () => {
     const k = 'c'.repeat(16)
     route({

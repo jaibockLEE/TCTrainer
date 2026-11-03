@@ -3,6 +3,7 @@ import { useAuth } from '../lib/auth'
 import { clearPendingInvite, usePendingInvite } from '../lib/invite'
 import { joinWithCode, type BoardFailure, type BoardState } from '../lib/leaderboard'
 import { failureCopy, showCode } from './leaderboardModel'
+import { ShowMeCheck } from './ShowMeCheck'
 import './leaderboard.css'
 
 /** Failures that mean this link cannot work, so it is forgotten (a network or rate problem keeps it for another try). */
@@ -15,11 +16,12 @@ const closedCopy = (kind: BoardFailure): string =>
 
 /**
  * "Join this group": shown on the Friends tab for a signed-in learner with a pending invite link. The group's name is
- * not shown until the server has accepted the code. Joining keeps the learner hidden until they choose to appear.
+ * not shown until the server has accepted the code. Joining shows the learner on the board unless they untick "Show me".
  */
 export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void }) {
   const code = usePendingInvite()
   const [err, setErr] = useState('')
+  const [show, setShow] = useState(true)
   const [closed, setClosed] = useState('')
   const headRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (code) headRef.current?.focus() }, [code])
@@ -37,21 +39,16 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
   const join = async () => {
     if (s.busy) return
     setErr('')
-    const res = await joinWithCode(code)
+    const res = await joinWithCode(code, show)
     if (res.ok) { clearPendingInvite(); say(`You joined ${res.data.name}.`); return }
     if (FINAL.includes(res.kind)) { clearPendingInvite(); setClosed(closedCopy(res.kind)) } else setErr(failureCopy(res.kind))
   }
-  const hidden = !s.me?.profile.visible
   return (
     <div className="lb-card lb-invite" role="group" aria-labelledby="lb-invite-h">
       <h3 id="lb-invite-h" tabIndex={-1} ref={headRef}>You've been invited to join a group</h3>
       <p>Invite code: <span className="lb-invite-code">{showCode(code)}</span></p>
-      <p className="note">
-        {hidden || !s.me
-          ? 'You stay hidden from the group until you choose to show yourself. Only then are your nickname, emoji and weekly score seen by members.'
-          : 'Members will see your nickname, emoji and weekly score.'}
-        {s.me ? ` Your nickname: ${s.me.profile.nickname}.` : ''}
-      </p>
+      <p className="note">Members who are shown see your nickname, emoji and weekly XP.</p>
+      <ShowMeCheck me={s.me} checked={show} disabled={s.busy} onChange={setShow} />
       {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       <div className="buttons">
         <button type="button" className="primary" disabled={s.busy} onClick={join}>{s.busy ? 'Joining...' : 'Join this group'}</button>

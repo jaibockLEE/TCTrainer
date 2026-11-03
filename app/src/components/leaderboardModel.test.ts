@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { BoardData, BoardMe, BoardRow } from '../lib/leaderboard'
 import {
   addDays, agoText, asOfText, canAddGroup, cleanName, codeComplete, currentWeekUtc, failureCopy, nameProblem, normaliseCode, positionLine,
+  SHOW_ME_HELP, membersLine, rememberShowMeAnswer, shouldOfferShowMe, showMeLabel,
   rankText, screenFor, segmentRows, showCode, showFriendsTab, supportLine, weekChoices, weekHeadline,
 } from './leaderboardModel'
 
@@ -142,5 +143,38 @@ describe('screens', () => {
     expect(showFriendsTab(true, 'signed-in')).toBe(true)
     expect(showFriendsTab(false, 'signed-in')).toBe(false)
     for (const st of ['signed-out', 'loading', 'expired']) expect(showFriendsTab(true, st)).toBe(false)
+  })
+})
+
+describe('showing me on the board', () => {
+  const mem = () => { const d = new Map<string, string>(); return { getItem: (k: string) => d.get(k) ?? null, setItem: (k: string, v: string) => void d.set(k, v) } }
+  const meWith = (visible: boolean, groups = 1): BoardMe => ({
+    role: 'user', canCreateGroups: false, avatars: [], week: { start: '2026-10-26', xp: 0, activeDays: 0 }, limits: { maxGroups: 5, memberCap: 60 },
+    profile: { visible, showRank: true, nickname: 'Quick Panda', defaultNickname: 'Quick Panda', customNickname: false, avatar: '🐼', customNamesAllowed: false },
+    groups: Array.from({ length: groups }, (_, i) => ({ id: `g${i}`, name: 'G', role: 'member' as const, memberCount: 2, canManage: false, focus: { enabled: false, lessons: [] } })),
+  } as unknown as BoardMe)
+
+  it('words the tick box with nickname, emoji and the email promise', () => {
+    expect(showMeLabel('Quick Panda', '🐼')).toBe("Show me on this group's board as Quick Panda 🐼 (your email is never shown).")
+    expect(showMeLabel('', '')).toBe("Show me on this group's board (your email is never shown).")
+    expect(SHOW_ME_HELP).toBe('You can hide yourself any time in Friends → Settings.')
+  })
+
+  it('counts members and those shown, with no names', () => {
+    expect(membersLine(5, 3)).toBe('5 members, 3 shown on the board')
+    expect(membersLine(1, 1)).toBe('1 member, 1 shown on the board')
+    expect(membersLine(4)).toBe('4 members')
+    expect(positionLine(board({ group: { id: 'g', name: 'G', memberCount: 5, shownCount: 3 } }))).toBe('You are number 1 of 3 shown on the board.')
+  })
+
+  it('offers the one-time card only to a hidden member of a group, once per device', () => {
+    const store = mem()
+    expect(shouldOfferShowMe(meWith(false), store)).toBe(true)
+    expect(shouldOfferShowMe(meWith(true), store)).toBe(false)
+    expect(shouldOfferShowMe(meWith(false, 0), store)).toBe(false)
+    expect(shouldOfferShowMe(null, store)).toBe(false)
+    rememberShowMeAnswer(store)
+    expect(shouldOfferShowMe(meWith(false), store)).toBe(false)
+    expect(shouldOfferShowMe(meWith(false), null)).toBe(true)
   })
 })

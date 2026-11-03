@@ -148,7 +148,11 @@ export function positionLine(board: BoardData): string {
   if (!me.visible) return 'You are hidden from your group right now.'
   if (!me.showRank) return 'Your rank is hidden. Only you can see your own score.'
   if (!board.rows.some((r) => r.isMe)) return 'You are not shown on this board right now. Your own score is above.'
-  return me.rank === undefined ? '' : `You are number ${me.rank} of ${board.group.memberCount} in the group.`
+  if (me.rank === undefined) return ''
+  const shown = board.group.shownCount
+  return shown === undefined || shown === board.group.memberCount
+    ? `You are number ${me.rank} of ${board.group.memberCount} in the group.`
+    : `You are number ${me.rank} of ${shown} shown on the board.`
 }
 
 /** Rows sorted for display are already ordered by the server; this only confirms there is something to draw. */
@@ -168,4 +172,35 @@ export const canAddGroup = (me: BoardMe) => me.groups.length < me.limits.maxGrou
 /** The "Friends" tab shows only with the flag on AND a signed-in learner. */
 export function showFriendsTab(leaderboardFlag: boolean, status: string): boolean {
   return leaderboardFlag && status === 'signed-in'
+}
+
+// ---- being shown on the board ----------------------------------------------------------------------
+
+/** The label next to the "Show me" tick box, shown before the learner confirms a join. */
+export function showMeLabel(nickname: string, avatar: string): string {
+  const who = [nickname, avatar].filter(Boolean).join(' ')
+  return `Show me on this group's board${who ? ` as ${who}` : ''} (your email is never shown).`
+}
+export const SHOW_ME_HELP = 'You can hide yourself any time in Friends → Settings.'
+
+/** "5 members, 3 shown on the board". Counts only: nobody who is hidden is named. */
+export function membersLine(memberCount: number, shownCount?: number): string {
+  const members = `${memberCount} ${memberCount === 1 ? 'member' : 'members'}`
+  return shownCount === undefined ? members : `${members}, ${shownCount} shown on the board`
+}
+
+export const HIDDEN_CARD_KEY = 'tctrainer.friends.hiddenCard'
+/** A small key/value store (localStorage-shaped) so the dismissal logic can be tested. */
+export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void }
+
+/**
+ * The one-time card for a member who is in a group but hidden. It is offered while they are hidden and have not yet
+ * answered on this device; answering either way means it is not shown again.
+ */
+export function shouldOfferShowMe(me: BoardMe | null, store: KV | null): boolean {
+  if (!me || me.groups.length === 0 || me.profile.visible) return false
+  try { return store?.getItem(HIDDEN_CARD_KEY) !== 'done' } catch { return true }
+}
+export function rememberShowMeAnswer(store: KV | null): void {
+  try { store?.setItem(HIDDEN_CARD_KEY, 'done') } catch { /* storage unavailable: it may show once more */ }
 }
