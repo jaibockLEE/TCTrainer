@@ -1,5 +1,14 @@
 name: CI
 
+# Job graph (wall clock is roughly build ~2 min -> e2e ~13 min -> deploy ~1 min; `check` runs alongside build and e2e):
+#
+#   check  (lint, tests, build, generated files)  -----------------------------+
+#   build  (app/dist -> artifact "app-dist")  --> e2e x5 (suite groups, parallel) --> deploy  (main pushes only)
+#
+# `deploy` needs check + e2e (+ build), so nothing reaches Cloudflare unless every test passed, and it ships the very
+# app/dist that e2e tested (the artifact), not a rebuild. D1 migrations are NOT applied here: the owner runs
+#   npx wrangler d1 migrations apply tctrainer --remote
+# by hand when a change adds a file under worker/migrations/.
 on:
   pull_request:
   push:
@@ -9,14 +18,15 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch/PR supersedes the run in progress.
+# A newer push to the same PR supersedes the run in progress. Runs on main are never cancelled (a run may be deploying);
+# the deploy job additionally has its own queue below.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
-    name: Lint, test, build
+    name: Lint, test, generated files
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,20 +38,24 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             app/package-lock.json
-      - run: npm ci
-      - run: npm ci --prefix app
+      - name: Install root dependencies
+        run: npm ci
+      - name: Install app dependencies
+        run: npm ci --prefix app
       # Worker typecheck + tests, then app lint + unit tests + lesson validation + build.
-      - run: npm run check
+      # (check:run, not check: the stamp wrapper only matters for local pushes.)
+      - name: Typecheck, lint, unit tests, build
+        run: npm run check:run
       # public/books.json and public/lessons/index.json are generated and committed;
       # fail if the build would change them (someone changed lessons without rebuilding).
       - name: Generated files are up to date
         run: git diff --exit-code -- app/public/books.json app/public/lessons/index.json app/src/data/strokeChars.json
 
-  e2e:
-    name: Browser smoke test
-    needs: check
+  # Builds the production bundle once. The e2e jobs test it and the deploy job ships it.
+  build:
+    name: Build app/dist
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -51,22 +65,136 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             app/package-lock.json
-            e2e/package-lock.json
-      - run: npm ci
-      - run: npm ci --prefix app
-      - run: npm run build --prefix app
+      - name: Install root dependencies
+        run: npm ci
+      - name: Install app dependencies
+        run: npm ci --prefix app
+      - name: Build app
+        run: npm run build --prefix app
+      - name: Upload app/dist
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-dist
+          path: app/dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+
+  e2e:
+    name: E2E (${{ matrix.name }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false # every group reports, so one red suite does not hide another
+      matrix:
+        # Balanced by measured duration: lesson ~11m, write ~9m, xp 3.5m, mic 2.5m, board/dexie+offline 2m each, the rest ~1m or less.
+        # Every suite of e2e/smoke.mjs's default set must appear exactly once (scripts/ci-matrix.test.mjs enforces it).
+        include:
+          - { name: lesson, suites: 'lesson' }                                     # ~11m
+          - { name: write, suites: 'write,landing' }                               # ~9.5m
+          - { name: xp-home, suites: 'xp,home,sentences' }                         # ~5m
+          - { name: mic-data, suites: 'mic,dexie,offline,invite' }                 # ~5.5m
+          - { name: board-account, suites: 'board,account,progress,mastery' }      # ~5m
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: app/.node-version
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Download app/dist (built once by the build job)
+        uses: actions/download-artifact@v8
+        with:
+          name: app-dist
+          path: app/dist
       - name: Cache Chromium for puppeteer
         uses: actions/cache@v6
         with:
           path: ~/.cache/puppeteer
           key: puppeteer-${{ runner.os }}-${{ hashFiles('e2e/package-lock.json') }}
-      - run: npm ci --prefix e2e
-      - run: npm run smoke --prefix e2e
-      - name: Upload screenshots
+      - name: Install e2e dependencies (downloads Chromium on a cache miss)
+        run: npm ci --prefix e2e
+      - name: Run suites (${{ matrix.suites }})
+        run: |
+          set -o pipefail
+          mkdir -p e2e/artifacts
+          echo "suites: ${{ matrix.suites }}"
+          npm run smoke --prefix e2e -- --only=${{ matrix.suites }} 2>&1 | tee e2e/artifacts/smoke-${{ matrix.name }}.log
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### E2E group \`${{ matrix.name }}\` - suites: \`${{ matrix.suites }}\`"
+            echo '```'
+            grep -E '^\s*\(suite |^(PASS|FAIL):|^\s*FAILED:|machine slept' e2e/artifacts/smoke-${{ matrix.name }}.log | grep -v '^PASS  ' | head -60 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload screenshots and log
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: e2e-artifacts
+          name: e2e-artifacts-${{ matrix.name }}
           path: e2e/artifacts
           if-no-files-found: ignore
           retention-days: 7
+
+  # Ships to Cloudflare, only after check + every e2e group passed, only for pushes to main (never PRs or forks).
+  deploy:
+    name: Deploy to Cloudflare
+    needs: [check, build, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Deploys queue one at a time and are never cancelled half-way (a newer pending deploy replaces an older pending one).
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      # Secrets cannot be read in `if:`, so copy their presence into env and test it in the first step.
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Decide whether to deploy
+        id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice title=Deploy skipped::CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID repository secrets are not set, so this job did nothing. Tests passed; Cloudflare Workers Builds is still the deployer until they are added."
+            echo "### Deploy skipped: Cloudflare secrets not configured" >> "$GITHUB_STEP_SUMMARY"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Do not let an older commit overwrite a newer one if runs finish out of order.
+          tip=$(gh api "repos/${{ github.repository }}/commits/main" --jq .sha)
+          if [ "$tip" != "${{ github.sha }}" ]; then
+            echo "::notice title=Deploy skipped::main has moved on to $tip; the newer run deploys instead."
+            echo "### Deploy skipped: superseded by $tip" >> "$GITHUB_STEP_SUMMARY"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.gate.outputs.deploy == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.gate.outputs.deploy == 'true'
+        with:
+          node-version-file: app/.node-version
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install root dependencies (wrangler, worker deps)
+        if: steps.gate.outputs.deploy == 'true'
+        run: npm ci
+      - name: Download the tested app/dist
+        if: steps.gate.outputs.deploy == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: app-dist
+          path: app/dist
+      - name: Deploy (wrangler uses the downloaded app/dist, no rebuild)
+        if: steps.gate.outputs.deploy == 'true'
+        run: |
+          test -f app/dist/index.html || { echo "::error::app/dist/index.html missing; refusing to deploy"; exit 1; }
+          # wrangler.jsonc has no `build` command, so wrangler only bundles worker/index.ts and uploads app/dist as-is.
+          npx wrangler deploy
+          echo "### Deployed ${{ github.sha }} to Cloudflare" >> "$GITHUB_STEP_SUMMARY"
