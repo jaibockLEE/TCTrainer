@@ -38,8 +38,9 @@ const valueOf = (s: PrefsInput, key: string): PrefValue => (s as unknown as Reco
 export function localPrefs(s: PrefsInput, d: PrefsDefaults): SyncPrefs | undefined {
   const stamped = normalisePrefs(s.syncPrefs)
   const sel = { ...(stamped.sel ?? {}) }
-  const untouched = !stamped.sel && sameList(s.activeLessons, d.activeLessons)
-  if (!untouched) for (const id of s.activeLessons) if (!sel[id]) sel[id] = { on: true, at: 0 }
+  // Ticks without a stamp are older than stamps. Exactly the default list is not an opinion worth sharing.
+  const unstamped = s.activeLessons.filter((id) => !sel[id])
+  if (!sameList(unstamped, d.activeLessons)) for (const id of unstamped) sel[id] = { on: true, at: 0 }
   const vals = { ...(stamped.vals ?? {}) }
   for (const k of SYNCED_VALUE_KEYS) {
     if (!vals[k] && valueOf(s, k) !== d.values[k]) vals[k] = { v: valueOf(s, k), at: 0 }

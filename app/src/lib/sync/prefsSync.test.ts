@@ -72,17 +72,17 @@ describe('lesson selection sync', () => {
     const { clock, devices: [a, b] } = await setup(2)
     await signIn(a)
     clock.advance(1000)
-    a.prefs.update({ activeLessons: ['1-1', '1-2'] })
+    a.prefs.update({ activeLessons: ['1-3', '1-2'] })
     clock.advance(1000)
-    a.prefs.update({ activeLessons: ['1-1'] }) // unticked 1-2
+    a.prefs.update({ activeLessons: ['1-3'] }) // unticked 1-2 (and the default 1-1)
     await a.engine.syncNow({ force: true })
     // b predates stamps: it holds 1-2 and 5-1 as plain old ticks
     b.prefs.s = { ...b.prefs.s, activeLessons: ['1-2', '5-1'] }
     await signIn(b)
     clock.advance(31_000)
     await rounds(clock, [b, a])
-    expect(ticked(b)).toEqual(['1-1', '5-1'])
-    expect(ticked(a)).toEqual(['1-1', '5-1'])
+    expect(ticked(b)).toEqual(['1-3', '5-1'])
+    expect(ticked(a)).toEqual(['1-3', '5-1'])
   })
 
   it('synced settings follow the learner; device-specific ones are left alone (not even in the page)', async () => {
