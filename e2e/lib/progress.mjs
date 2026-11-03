@@ -92,7 +92,25 @@ export async function progress() {
   check('chart has axis tick labels starting at 0', ticks.includes('0'), ticks.join(','))
   check('chart has an accessible name and the table is visually hidden', !!(await page.$eval('[data-chart="weeks"]', (e) => e.getAttribute('aria-label'))) && (await page.$eval('table[data-table="weeks"]', (t) => t.parentElement.getBoundingClientRect().width <= 2)))
   check('no goal line before a goal exists', !(await exists(page, '[data-chart="weeks"] .pv-goal-rule')))
-  check('with no goal, all three presets show and one is suggested', (await page.$$eval('.pv-preset[data-preset]', (b) => b.length)) === 4 && (await exists(page, '.pv-preset.suggested')))
+  // The suggestion is the median of the last 4 completed non-empty weeks (to the nearest 50). The seeded days fall into different weeks
+  // depending on the weekday, so work out what the app should show today: a highlighted preset when that median equals one of them, else a "would suit you" line.
+  const weekTotals = new Map()
+  for (const h of HISTORY) {
+    const d = new Date(); d.setDate(d.getDate() - h.ago)
+    const mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7))
+    const k = mon.getFullYear() * 10000 + (mon.getMonth() + 1) * 100 + mon.getDate()
+    weekTotals.set(k, (weekTotals.get(k) ?? 0) + h.xp)
+  }
+  const now0 = new Date(); const thisMon = new Date(now0); thisMon.setDate(now0.getDate() - ((now0.getDay() + 6) % 7))
+  const thisKey = thisMon.getFullYear() * 10000 + (thisMon.getMonth() + 1) * 100 + thisMon.getDate()
+  const done = [...weekTotals].filter(([k, xp]) => k < thisKey && xp > 0).sort((a, b) => a[0] - b[0]).slice(-4).map(([, xp]) => xp).sort((a, b) => a - b)
+  const med = done.length % 2 ? done[done.length >> 1] : (done[done.length / 2 - 1] + done[done.length / 2]) / 2
+  const sugg = done.length ? Math.min(3000, Math.max(300, Math.round(med / 50) * 50)) : 500
+  const wantsHighlight = [500, 900, 1400].includes(sugg)
+  const hasHighlight = await exists(page, '.pv-preset.suggested')
+  const hasLine = /would suit you/.test(view)
+  check('with no goal, all three presets show and the suggestion is shown (highlighted preset or "would suit you" line)',
+    (await page.$$eval('.pv-preset[data-preset]', (b) => b.length)) === 4 && (wantsHighlight ? hasHighlight : hasLine && !hasHighlight), `suggestion ${sugg}, highlight ${hasHighlight}, line ${hasLine}, presets ${await page.$$eval('.pv-preset[data-preset]', (b) => b.map((x) => x.dataset.preset).join(','))}`)
   check('past-self chart is drawn with a usual-week line', (await exists(page, '[data-chart="compare"] .pv-line.usual')) && /by this day you usually have/.test(view), view.slice(0, 400))
   check('pace label is one of the neutral labels', /Warming up|On pace|Beating your usual/.test(view))
   // The seeded days sit 8+ days back, so on a Monday (browser-local, weeks start Monday) last week has no XP and no recap is right.
