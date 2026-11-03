@@ -75,7 +75,7 @@ async function carouselChecks() {
 
   // ---- with a focus: two slides, focus first ------------------------------------------------
   const p = await newPage(ctx, { tag: 'HC' })
-  const f = await open(p, { role: 'user', focus: FOCUS, hiddenMember: true })
+  const f = await open(p, { role: 'user', focus: FOCUS, joined: true })
   await p.waitForSelector('.carousel[data-slides="2"]', { timeout: 10000 })
   await p.waitForFunction(() => /The Braised Fish Is Very Delicious/.test(document.querySelector('.car-slide')?.textContent ?? ''), { timeout: 8000 }).catch(() => {})
   const first = await p.$eval('.car-slide[data-slide="focus"]', (e) => e.innerText.replace(/\s+/g, ' '))
@@ -117,7 +117,7 @@ async function carouselChecks() {
 
   // ---- Practice this chapter opens that lesson; the x hides the focus for the week -----------
   const q = await newPage(ctx, { tag: 'HC2' })
-  const f2 = await open(q, { role: 'user', focus: FOCUS, hiddenMember: true })
+  const f2 = await open(q, { role: 'user', focus: FOCUS, joined: true })
   await q.waitForSelector('.carousel[data-slides="2"]', { timeout: 10000 })
   await q.waitForSelector('.car-slide[data-slide="focus"] .lb-practise', { timeout: 8000 })
   await q.click('.slide-x')
@@ -148,18 +148,18 @@ async function carouselChecks() {
 
   // ---- no focus / flag off / signed out: nothing fetched or shown ------------------------------
   const n = await newPage(ctx, { tag: 'HC3' })
-  const f3 = await open(n, { role: 'user', hiddenMember: true })
+  const f3 = await open(n, { role: 'user', joined: true })
   await wait(600)
   check('a group without a focus: only the continue slide, no dots', (await slides(n)) === '1' && !(await exists(n, '.car-dot')))
   await n.close()
   const o = await newPage(ctx, { tag: 'HC4' })
-  const f4 = await open(o, { role: 'user', focus: FOCUS, hiddenMember: true, leaderboard: false })
+  const f4 = await open(o, { role: 'user', focus: FOCUS, joined: true, leaderboard: false })
   await wait(600)
   check('Friends off on the server: no board request at all and no focus slide', !f4.calls.some((c) => c.path.startsWith('/api/board')) && (await slides(o)) === '1')
   await o.close()
   const g = await newPage(ctx, { tag: 'HC5' })
   const before5 = errors.length
-  const f5 = await open(g, { role: 'user', focus: FOCUS, hiddenMember: true, signedIn: false })
+  const f5 = await open(g, { role: 'user', focus: FOCUS, joined: true, signedIn: false })
   await wait(600)
   errors.length = before5 // the browser logs the signed-out 401 of /api/account/me; that is the expected answer here
   check('signed out: no board request and no focus slide', !f5.calls.some((c) => c.path.startsWith('/api/board')) && (await slides(g)) === '1')
@@ -170,7 +170,7 @@ async function carouselChecks() {
   for (const scheme of ['light', 'dark']) {
     const w = await newPage(ctx, { tag: `HC320${scheme}`, width: 320, height: 640, scheme })
     await w.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }, { name: 'prefers-reduced-motion', value: 'reduce' }])
-    await open(w, { role: 'user', focus: FOCUS, hiddenMember: true })
+    await open(w, { role: 'user', focus: FOCUS, joined: true })
     await w.waitForSelector('.carousel[data-slides="2"]', { timeout: 10000 })
     await w.waitForSelector('.car-slide[data-slide="focus"] .lb-practise', { timeout: 8000 })
     await wait(500)
