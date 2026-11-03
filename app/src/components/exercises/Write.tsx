@@ -8,6 +8,7 @@ import { writtenForm } from '../../lib/vocab'
 import { recordStandaloneCharEvidence } from '../../lib/writeEvidence'
 import { Reading } from '../Reading'
 import { createWriter, loadStrokes, writerSize } from './hanziWriter'
+import { hiddenCharLabel, revealChar, type WriteView } from './writeReveal'
 import { AnswerButtons, NextButton, WordAnswer, type ExerciseProps } from './common'
 
 type Info = Record<string, { profile?: WritingProfile; strokes?: number }>
@@ -156,7 +157,8 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
       : 'Blank square: you have traced this one steadily.'
   }
 
-  const canGoBlank = loaded && !done && writingMode(info[char]?.profile, info[char]?.strokes) !== 'guided'
+  const view: WriteView = { chars, modes, index, done }
+  const canGoBlank =loaded && !done && writingMode(info[char]?.profile, info[char]?.strokes) !== 'guided'
 
   return (
     <>
@@ -170,7 +172,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
 
         {!done && loaded && <div className="write-progress" aria-label={`Character ${Math.min(index + 1, chars.length)} of ${chars.length}`}>
           {chars.map((c, i) => (
-            <span key={i} className={`write-slot${i === index ? ' current' : ''}`} lang="zh-TW">{i < index || modes[c] === 'guided' ? c : ''}</span>
+            <span key={i} className={`write-slot${i === index ? ' current' : ''}`} lang="zh-TW">{revealChar(view, i) ? c : ''}</span>
           ))}
         </div>}
 
@@ -178,9 +180,17 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
 
         {loaded && (
           <ul className="write-status" aria-label="Writing progress for each character">
-            {[...new Set(chars)].filter((c) => !skipped.includes(c)).map((c) => (
-              <li key={c}><span lang="zh-TW">{c}</span> {writingStatus(info[c]?.profile, info[c]?.strokes).label}</li>
-            ))}
+            {[...new Set(chars)].filter((c) => !skipped.includes(c)).map((c) => {
+              // A character still to be written in a blank square is not shown here: the label would give the answer away.
+              const at = chars.indexOf(c)
+              const shown = revealChar(view, at)
+              return (
+                <li key={c}>
+                  {shown ? <span lang="zh-TW">{c}</span> : <span data-hidden-char>{hiddenCharLabel(at)}</span>}{' '}
+                  {writingStatus(info[c]?.profile, info[c]?.strokes).label}
+                </li>
+              )
+            })}
           </ul>
         )}
 
