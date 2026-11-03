@@ -185,7 +185,8 @@ let counter = 0
 export class MemoryPrefs implements PrefsStore {
   s: PrefsInput = { activeLessons: ['1-1'], dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, writeInLessons: true }
   private subs = new Set<() => void>()
-  constructor(private clock: FakeClock) {}
+  private clock: FakeClock
+  constructor(clock: FakeClock) { this.clock = clock }
   get(): SyncPrefs | undefined {
     return localPrefs(this.s, { activeLessons: ['1-1'], values: { dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, writeInLessons: true } })
   }
