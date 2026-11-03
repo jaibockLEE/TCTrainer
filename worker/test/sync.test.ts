@@ -382,6 +382,37 @@ describe('push and pull', () => {
   })
 })
 
+describe('synced lesson selection (prefs on the lessons page)', () => {
+  const page = (prefs?: unknown) => [{ kind: 'lessons' as const, pageId: 'all', data: { schema: SYNC_SCHEMA, lessons: {}, ...(prefs ? { prefs } : {}) } as never }] as PageDraft[]
+
+  it('merges what two devices pushed per lesson, keeps it when an older client pushes a page without prefs, and rejects bad data', async () => {
+    const h = harness()
+    const cookie = await h.signIn('p@x.test')
+    const t = h.clock.t
+    const a = await h.pushDrafts(cookie, page({ sel: { '1-1': { on: true, at: t } }, vals: { dailyGoal: { v: 20, at: t } } }), { epoch: 0 })
+    expect(a.status).toBe(200)
+    const b = await jsonOf<PushResponse>(await h.pushDrafts(cookie, page({ sel: { '1-2': { on: true, at: t + 1 }, '1-1': { on: false, at: t + 2 } } }), { epoch: 0, baseRevs: { 'lessons/all': 1 } }))
+    expect(b.pages[0]!.status).toBe('ok')
+    // an older client's page has no prefs: the stored ones survive
+    await h.pushDrafts(cookie, page(), { epoch: 0, baseRevs: { 'lessons/all': 2 } })
+    const pulled = await jsonOf<PullResponse>(await h.pull(cookie))
+    const stored = pulled.pages.find((p) => p.kind === 'lessons')!.data as { prefs: { sel: Record<string, unknown>; vals: Record<string, unknown> } }
+    expect(stored.prefs.sel).toEqual({ '1-1': { on: false, at: t + 2 }, '1-2': { on: true, at: t + 1 } })
+    expect(stored.prefs.vals).toEqual({ dailyGoal: { v: 20, at: t } })
+
+    for (const bad of [
+      { sel: { nope: { on: true, at: t } } },
+      { sel: { '1-1': { on: 'yes', at: t } } },
+      { sel: { '1-1': { on: true, at: t + 60 * 60_000 } } },
+      { vals: { dailyGoal: { v: 'x', at: t } } },
+      { sel: Object.fromEntries(Array.from({ length: 600 }, (_, i) => [`${(i % 99) + 1}-${Math.floor(i / 99) + 1}`, { on: true, at: t }])) },
+    ]) {
+      const r = await jsonOf<PushResponse>(await h.pushDrafts(cookie, page(bad), { epoch: 0, baseRevs: { 'lessons/all': 3 } }))
+      expect(r.pages[0]!.status, JSON.stringify(bad).slice(0, 60)).toBe('rejected')
+    }
+  })
+})
+
 describe('after-push hooks', () => {
   it('runs registered hooks with the changed kinds, only when something changed', async () => {
     const h = harness()

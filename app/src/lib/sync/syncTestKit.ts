@@ -8,6 +8,9 @@ import { jsonBytes, pageIdFromNumber, pageIdOfPage, pageNumber } from '@shared/p
 import type { PageKind, PullResponse, PushResponse, PushResult, SyncPage } from '@shared/types'
 import { PAGE_KINDS } from '@shared/types'
 import { validatePage } from '@shared/validate'
+import type { SyncPrefs } from '@shared/merge'
+import { applyMerged, localPrefs, stampChanges, type PrefsInput } from '../prefs'
+import type { PrefsStore } from './prefsStore'
 import { createSyncEngine, type Scheduler, type SyncEngine, type SyncEnv } from './engine'
 import { createStatusStore, type StatusStore } from './status'
 import type { AppDb } from './state'
@@ -178,8 +181,30 @@ export const STORES = {
 
 let counter = 0
 
+/** A device's synced preferences held in memory (the app keeps them in Settings), with the same stamping rules. */
+export class MemoryPrefs implements PrefsStore {
+  s: PrefsInput = { activeLessons: ['1-1'], dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, writeInLessons: true }
+  private subs = new Set<() => void>()
+  private clock: FakeClock
+  constructor(clock: FakeClock) { this.clock = clock }
+  get(): SyncPrefs | undefined {
+    return localPrefs(this.s, { activeLessons: ['1-1'], values: { dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, writeInLessons: true } })
+  }
+  apply(merged: SyncPrefs | undefined) { this.s = { ...this.s, ...applyMerged(this.s, merged) } }
+  subscribe(fn: () => void) { this.subs.add(fn); return () => { this.subs.delete(fn) } }
+  /** What the learner does: change the ticks or a synced setting (stamped with the clock). */
+  update(patch: Partial<PrefsInput>) {
+    const next = { ...this.s, ...patch }
+    const st = stampChanges(this.s, next, this.clock.t)
+    if (st) next.syncPrefs = st
+    this.s = next
+    if (st) this.subs.forEach((f) => f())
+  }
+}
+
 export interface Device {
   name: string
+  prefs: MemoryPrefs
   db: AppDb
   engine: SyncEngine
   status: StatusStore
@@ -192,11 +217,12 @@ export async function makeDevice(server: FakeServer, clock: FakeClock, name = `d
   await (db as unknown as Dexie).open()
   const status = createStatusStore()
   const env = new FakeEnv()
+  const prefs = new MemoryPrefs(clock)
   const engine = createSyncEngine({
     db, isSignedIn: () => true, getDeviceId: () => name, fetchImpl: server.fetch as typeof fetch,
-    now: clock.now, schedule: clock.scheduler, env, status,
+    now: clock.now, schedule: clock.scheduler, env, status, prefs,
   })
-  return { name, db, engine, status, env }
+  return { name, prefs, db, engine, status, env }
 }
 
 // ---------------------------------------------------------------- data

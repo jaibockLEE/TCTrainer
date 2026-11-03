@@ -6,6 +6,7 @@
 import { jsonBytes, pageIdForCard, pageIdForMastery, pageNumber, SYNC_SKILLS, type PageOf } from './pages'
 import type { PageKind } from './types'
 import { MAX_LESSONS_PER_DAY, isLessonId } from './focus'
+import { MAX_PREF_SEL, MAX_PREF_VALS } from './merge/prefs'
 
 export const MIN_TIME_MS = Date.UTC(2024, 0, 1)
 export const FUTURE_SLACK_MS = 5 * 60 * 1000
@@ -194,7 +195,43 @@ function checkDays(c: Check, d: Obj, pageId?: string) {
   }
 }
 
+function checkPrefs(c: Check, prefs: unknown) {
+  if (!isObj(prefs)) return c.bad('prefs', 'object expected')
+  /** 0 marks a pre-stamp value from an old device. */
+  const at = (p: string, v: unknown) => { if (v !== 0) c.time(p, v) }
+  if (prefs.sel !== undefined) {
+    if (!isObj(prefs.sel)) c.bad('prefs.sel', 'object expected')
+    else {
+      const ks = Object.keys(prefs.sel)
+      if (ks.length > MAX_PREF_SEL) return c.bad('prefs.sel', `more than ${MAX_PREF_SEL} lessons`)
+      for (const k of ks) {
+        if (c.full) return
+        const e = prefs.sel[k]
+        if (!isLessonId(k)) c.bad('prefs.sel key', 'lesson id expected')
+        else if (!isObj(e) || typeof e.on !== 'boolean') c.bad(`prefs.sel.${k}`, '{ on, at } expected')
+        else at(`prefs.sel.${k}.at`, e.at)
+      }
+    }
+  }
+  if (prefs.vals !== undefined) {
+    if (!isObj(prefs.vals)) c.bad('prefs.vals', 'object expected')
+    else {
+      const ks = Object.keys(prefs.vals)
+      if (ks.length > MAX_PREF_VALS) return c.bad('prefs.vals', `more than ${MAX_PREF_VALS} settings`)
+      for (const k of ks) {
+        if (c.full) return
+        const e = prefs.vals[k]
+        const v = isObj(e) ? e.v : undefined
+        if (!/^[A-Za-z][A-Za-z0-9]{0,31}$/.test(k)) c.bad('prefs.vals key', 'setting name expected')
+        else if (!isObj(e) || !(v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= 1e9))) c.bad(`prefs.vals.${k}`, '{ v, at } expected')
+        else at(`prefs.vals.${k}.at`, e.at)
+      }
+    }
+  }
+}
+
 function checkLessons(c: Check, d: Obj) {
+  if (d.prefs !== undefined) checkPrefs(c, d.prefs)
   if (!isObj(d.lessons)) return c.bad('lessons', 'object expected')
   const keys = Object.keys(d.lessons)
   if (keys.length > MAX_LESSONS) return c.bad('lessons', `more than ${MAX_LESSONS} lessons`)

@@ -1,15 +1,16 @@
 // Between Dexie rows and synced pages: apply a server page into local rows (merge), and build the pages to upload.
 import { canon } from '@shared/merge/util'
-import { mergePage } from '@shared/merge'
+import { mergePage, prefsCanon } from '@shared/merge'
 import {
   cardFromWire, dayFromWire, dayToWire, groupCards, groupDays, groupLessons, groupMastery, groupReviews,
   lessonFromWire, lessonToWire, masteryFromWire, masteryToWire, reviewFromRow, type PageDraft,
 } from '@shared/convert'
 import { MAX_REVIEW_ROWS } from '@shared/validate'
-import { emptyPage, pageIdForCard, pageNumber, type CardsPage, type ReviewsChunk, type SyncCard } from '@shared/pages'
+import { emptyPage, LESSONS_PAGE_ID, pageIdForCard, pageNumber, type CardsPage, type ReviewsChunk, type SyncCard } from '@shared/pages'
 import type { PageKind } from '@shared/types'
 import type { ReviewEntry } from '../db'
 import { dirtyKey, getTracker } from './dirty'
+import { settingsPrefs, type PrefsStore } from './prefsStore'
 import type { AppDb } from './state'
 
 export interface ApplyResult {
@@ -20,18 +21,18 @@ export interface ApplyResult {
 }
 
 /** Merges a page received from the server into the local rows. Hooks are exempt for this transaction only. */
-export async function applyServerPage(db: AppDb, kind: PageKind, pageId: string, data: unknown): Promise<ApplyResult> {
+export async function applyServerPage(db: AppDb, kind: PageKind, pageId: string, data: unknown, prefs: PrefsStore = settingsPrefs): Promise<ApplyResult> {
   const tracker = getTracker(db)
   const tables = [db.cards, db.reviews, db.days, db.lessons, db.mastery]
   let result: ApplyResult = { needsPush: false, written: 0 }
   await db.transaction('rw', tables, async (tx) => {
     tracker.exempt(tx)
-    result = await applyInTx(db, kind, pageId, data)
+    result = await applyInTx(db, kind, pageId, data, prefs)
   })
   return result
 }
 
-async function applyInTx(db: AppDb, kind: PageKind, pageId: string, data: unknown): Promise<ApplyResult> {
+async function applyInTx(db: AppDb, kind: PageKind, pageId: string, data: unknown, prefs: PrefsStore): Promise<ApplyResult> {
   if (kind === 'reviews') return applyReviews(db, data)
   if (kind === 'cards') {
     const srv = mergePage('cards', null, data)
@@ -68,7 +69,11 @@ async function applyInTx(db: AppDb, kind: PageKind, pageId: string, data: unknow
   const ids = Object.keys(srv.lessons)
   const local = emptyPage('lessons')
   ;(await db.lessons.bulkGet(ids)).forEach((r) => { if (r) local.lessons[r.lessonId] = lessonToWire(r) })
+  const mine = prefs.get()
+  if (mine) local.prefs = mine
   const merged = mergePage('lessons', local, srv)
+  // The merged ticks and settings become this device's (device-specific settings are never part of them).
+  if (prefsCanon(merged.prefs) !== prefsCanon(mine)) prefs.apply(merged.prefs)
   const put = Object.entries(merged.lessons).filter(([k, l]) => canon(l) !== canon(local.lessons[k])).map(([, l]) => lessonFromWire(l))
   if (put.length) await db.lessons.bulkPut(put as never)
   return { needsPush: canon(merged) !== canon(srv), written: put.length }
@@ -99,7 +104,7 @@ export interface UploadPage {
 const toUpload = (d: PageDraft): UploadPage => ({ key: dirtyKey(d.kind, d.pageId), kind: d.kind, pageId: d.pageId, page: pageNumber(d.kind, d.pageId), data: d.data })
 
 /** Builds the pages for dirty keys from the local rows. A dirty page with no rows left is simply skipped. */
-export async function buildDirtyPages(db: AppDb, keys: string[]): Promise<UploadPage[]> {
+export async function buildDirtyPages(db: AppDb, keys: string[], prefs: PrefsStore = settingsPrefs): Promise<UploadPage[]> {
   const want = new Map<PageKind, Set<string>>()
   for (const k of keys) {
     const i = k.indexOf(':')
@@ -117,7 +122,13 @@ export async function buildDirtyPages(db: AppDb, keys: string[]): Promise<Upload
   for (const month of want.get('days') ?? []) {
     out.push(...groupDays(await db.days.where('date').between(month + '-', month + '-￿').toArray()).map(toUpload))
   }
-  if (want.get('lessons')?.size) out.push(...groupLessons(await db.lessons.toArray()).map(toUpload))
+  if (want.get('lessons')?.size) {
+    const draft = groupLessons(await db.lessons.toArray())[0] ?? { kind: 'lessons' as const, pageId: LESSONS_PAGE_ID, data: emptyPage('lessons') }
+    const mine = prefs.get()
+    // With neither lesson records nor preferences there is nothing to say.
+    if (mine) draft.data = { ...draft.data, prefs: mine }
+    if (mine || Object.keys(draft.data.lessons).length) out.push(toUpload(draft))
+  }
   return out
 }
 

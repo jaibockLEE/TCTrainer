@@ -2,6 +2,7 @@
 // account B (a shared school device): the caller has to choose explicitly.
 import { db as defaultDb } from '../db'
 import { notifyMasteryChanged } from '../mastery'
+import { resetSyncedPrefs } from '../settings'
 import { getTracker, markAllDirty } from './dirty'
 import { hasLocalProgress } from './pages'
 import { clearState, emptyState, readStateRow, updateState, type AppDb } from './state'
@@ -20,7 +21,7 @@ async function adoptUser(db: AppDb, userId: string): Promise<void> {
   }, { create: true })
 }
 
-/** Deletes every study table of this device (settings live elsewhere and are kept) and the sync bookkeeping. */
+/** Deletes every study table of this device (device settings live elsewhere and are kept; the lesson ticks go back to the default) and the sync bookkeeping. */
 export async function clearLocalStudy(db: AppDb = defaultDb): Promise<void> {
   const tracker = getTracker(db)
   const resume = tracker.suspend()
@@ -30,6 +31,8 @@ export async function clearLocalStudy(db: AppDb = defaultDb): Promise<void> {
     })
   } finally { resume() }
   await clearState(db)
+  // The lesson ticks belong to the account being left: they must not be offered to the next one.
+  resetSyncedPrefs()
   tracker.reset()
   notifyMasteryChanged()
 }

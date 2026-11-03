@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { State } from 'ts-fsrs'
 import { db, type StudyCard } from '../lib/db'
 import { updateSettings, useSettings } from '../lib/settings'
@@ -8,6 +8,7 @@ import { useMastery } from '../lib/mastery'
 import { dailyProgress, type DailyProgress } from '../lib/goal'
 import { dueAll, exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
+import { booksOpenOnLoad, booksToAdd, isBookOpen, rememberToggle, sessionToggles } from '../lib/bookOpen'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { useLessonProgress } from '../lib/lesson/complete'
 import { DailyGoal } from './DailyGoal'
@@ -88,6 +89,20 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
     if (batch.length) onStart('Due words', batch, { onMore: () => dueAll() })
   }
 
+  // Books with a ticked lesson start expanded (the first book when none is ticked). A book the learner opened or closed
+  // keeps that for the session; a tick arriving later (synced from another device) only ever opens a book.
+  const keysOfBook = useMemo(() => {
+    const m = new Map<number, string[]>()
+    for (const l of LESSONS) m.set(l.book, [...(m.get(l.book) ?? []), lessonKey(l.book, l.lesson)])
+    return (b: number) => m.get(b) ?? []
+  }, [])
+  const [openBooks, setOpenBooks] = useState(() => booksOpenOnLoad(BOOKS, keysOfBook, settings.activeLessons))
+  const [manualBooks, setManualBooks] = useState<Record<number, boolean>>(sessionToggles)
+  useEffect(() => {
+    const add = booksToAdd(openBooks, manualBooks, BOOKS, keysOfBook, settings.activeLessons)
+    if (add.length) setOpenBooks((o) => new Set([...o, ...add]))
+  }, [settings.activeLessons, openBooks, manualBooks, keysOfBook])
+
   const setLessons = (keys: string[], on: boolean) => {
     const rest = settings.activeLessons.filter((k) => !keys.includes(k))
     updateSettings({ activeLessons: on ? [...rest, ...keys] : rest })
@@ -147,7 +162,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
           const allOn = keys.every((k) => settings.activeLessons.includes(k))
           const anyOn = keys.some((k) => settings.activeLessons.includes(k))
           return (
-            <details key={book} className="book" open={anyOn || book === BOOKS[0]}>
+            <details key={book} className="book" open={isBookOpen(book, openBooks, manualBooks)} onToggle={(e) => { const o = e.currentTarget.open; rememberToggle(book, o); setManualBooks((m) => (m[book] === o ? m : { ...m, [book]: o })) }}>
               <summary>
                 <span className="book-name">Book {book}</span>
                 <span className="book-meta">{lessons.length} lessons</span>

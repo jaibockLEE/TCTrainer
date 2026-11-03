@@ -189,6 +189,7 @@ export async function guidedRun() {
   check('speak-line: headless fallback to self-report works', speakOk && logA.spoke.filter((s) => s.how !== 'skip').every((s) => s.self), JSON.stringify(logA.spoke))
   sayChecks(logA.said, true)
   check('R1 reached Summary', await exists(page, '.gl-summary'))
+  check('R1 lost a heart: the next lesson is NOT added to the study list', !(await exists(page, '[data-testid=auto-tick]')))
   const sumText = await text(page, '.gl-summary')
   console.log('Summary:', sumText)
   check('Summary: complete, shows XP + first-try %', /Lesson complete/.test(sumText) && /XP/.test(sumText) && /%/.test(sumText))
@@ -313,6 +314,41 @@ await page.click('.guided-card .primary')
   const logE = await playRun(page, { prefix: 'light-r5', overflow: false, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
   sayChecks(logE.said, false)
   await page.close()
+
+  // ---- R9: a run cleared without losing a heart adds the next lesson to the study list, with Undo ----
+  console.log('\n== R9: flawless run ticks the next lesson ==')
+  {
+    const sorted = [...env.index].sort((a, b) => a.book - b.book || a.lesson - b.lesson)
+    const at = sorted.findIndex((l) => l.id === T.id)
+    const nxt = sorted[at + 1]
+    const settingsOf = () => page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings') || '{}'))
+    page = await newPage(ctx, { tag: 'R9' }); watch(page)
+    await page.evaluateOnNewDocument(() => {
+      try { if (!sessionStorage.getItem('r9')) { sessionStorage.setItem('r9', '1'); localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: ['1-1'] })) } } catch { /* ignore */ }
+    })
+    await openLessonPage(page, T.book, T.lesson)
+    await page.click('.guided-card .secondary') // R4 left a run in progress: start over
+    await page.waitForSelector('.guided'); await wait(500)
+    await playRun(page, { prefix: 'light-r9', overflow: false, dialogueDone: false, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
+    check('R9 reached Summary', await exists(page, '.gl-summary'))
+    await wait(800)
+    if (nxt) {
+      const note = await text(page, '[data-testid=auto-tick]')
+      check('flawless run: summary says the next lesson was added to the study list, with Undo', /added to your study list/.test(note ?? '') && /Undo/.test(note ?? ''), note ?? '')
+      check(`flawless run: ${nxt.id} is ticked, nothing was unticked`, (await settingsOf()).activeLessons?.includes(nxt.id) && (await settingsOf()).activeLessons?.includes('1-1'), JSON.stringify((await settingsOf()).activeLessons))
+      await clickText(page, 'Undo', '.gl-ticked button')
+      await wait(300)
+      check('Undo takes the lesson off the study list again', !(await settingsOf()).activeLessons?.includes(nxt.id) && /removed from your study list/.test((await text(page, '[data-testid=auto-tick]')) ?? ''))
+    } else {
+      check('last lesson: nothing to add', !(await exists(page, '[data-testid=auto-tick]')))
+    }
+    // Leave a run in progress again, as R5 did, for the speaking runs below.
+    await leaveSummary(page); await page.waitForSelector('.lesson-head'); await wait(300)
+    await page.click('.guided-card .primary')
+    await page.waitForSelector('.guided'); await wait(500)
+    await playRun(page, { prefix: 'light-r9b', overflow: false, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
+    await page.close()
+  }
 
   // ---- R6/R7: speak-line with a fake microphone and a fake speech recogniser ----------------
   // Headless Chromium has no microphone or speech service, so both are faked on the page: a tone

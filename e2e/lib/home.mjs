@@ -37,6 +37,7 @@ export async function homeGuided() {
   const day = (d.days ?? []).find((x) => x.lessonMs > 0)
   check('day record has lessonMs > 0 after time in a lesson', !!day && day.lessonMs >= 3000, JSON.stringify(day ?? d.days))
   await ctx.close()
+  await expandedOnLoad()
   await nextInSequence()
 }
 
@@ -81,5 +82,33 @@ async function nextInSequence() {
   check('completed lessons are skipped: after B1L1 comes Book 1 Lesson 4', (await suggested(page)) === 'Book 1 · Lesson 4')
   await seedLessons(page, [])
   check('no history: first lesson of the first ticked book (Book 1 Lesson 1)', (await suggested(page)) === 'Book 1 · Lesson 1')
+  await ctx.close()
+}
+
+/** Books with a ticked lesson open when Home loads; the rest are collapsed; a manual toggle survives re-renders. */
+async function expandedOnLoad() {
+  console.log('\n== Home: books with ticked lessons start expanded ==')
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'HB' })
+  const open = () => page.evaluate(() => [...document.querySelectorAll('details.book')].map((d) => d.open))
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: ['2-1', '3-2'] })))
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('details.book')
+  const o = await open()
+  check('ticked lessons in Books 2 and 3 only: those two are expanded, the others collapsed', o.length >= 3 && o[0] === false && o[1] === true && o[2] === true && o.slice(3).every((x) => !x), JSON.stringify(o))
+  // The learner opens Book 1 and closes Book 2; ticking a lesson (a re-render) must not undo either.
+  await page.$eval('details.book:nth-of-type(1) summary', (s) => s.click())
+  await page.$eval('details.book:nth-of-type(2) summary', (s) => s.click())
+  await wait(200)
+  await page.$eval('details.book:nth-of-type(1) .lesson-list input[type=checkbox]', (c) => c.click())
+  await wait(300)
+  const o2 = await open()
+  check('manual toggles are kept after a selection change', o2[0] === true && o2[1] === false && o2[2] === true, JSON.stringify(o2))
+  await page.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: [] })))
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('details.book')
+  const o3 = await open()
+  check('nothing ticked anywhere: only the first book is expanded', o3[0] === true && o3.slice(1).every((x) => !x), JSON.stringify(o3))
   await ctx.close()
 }
