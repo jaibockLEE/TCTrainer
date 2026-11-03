@@ -9,7 +9,8 @@ let recorded: Set<string> | null = null
 const manifestReady = fetch(`${import.meta.env.BASE_URL}audio/manifest.json`)
   .then((r) => (r.ok ? r.json() : []))
   .then((ids: string[]) => { recorded = new Set(ids) })
-  .catch(() => { recorded = new Set() })
+  // Unknown (not "none"): playWord then still tries the file instead of giving up on every recording for the session.
+  .catch(() => { recorded = null })
 
 let current: HTMLAudioElement | null = null
 
@@ -95,20 +96,50 @@ export function speakTextAsync(text: string, rate = 0.85): Promise<void> {
   })
 }
 
+/** Plays one clip; false when it could not start, errored, or never advanced (so the caller can use the device voice). */
+function playClip(url: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const a = new Audio(url)
+    current = a
+    let settled = false
+    const finish = (ok: boolean) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      a.removeEventListener('error', onError)
+      a.removeEventListener('timeupdate', onTime)
+      a.removeEventListener('ended', onEnded)
+      resolve(ok)
+    }
+    const onError = () => finish(false)
+    const onEnded = () => finish(a.duration > 0.2)
+    const onTime = () => { if (a.currentTime > 0) finish(true) }
+    // A clip that "plays" but never moves (zero-length, truncated or stale cached copy) is silent.
+    const timer = setTimeout(() => { if (a.currentTime === 0) { a.pause(); finish(false) } else finish(true) }, 3000)
+    a.addEventListener('error', onError)
+    a.addEventListener('timeupdate', onTime)
+    a.addEventListener('ended', onEnded)
+    a.play().catch(() => finish(false))
+  })
+}
+
+/** Increments per call, so a call that has been replaced by a newer one (autoplay then a tap) stays quiet. */
+let playToken = 0
+
 export async function playWord(word: Word | string) {
   const w = typeof word === 'string' ? WORDS_BY_ID.get(word)! : word
   const id = w.repeatOf ?? w.id
+  const token = ++playToken
   preparePlayback()
   await manifestReady
+  if (token !== playToken) return
   runStopHooks()
   current?.pause()
   if ('speechSynthesis' in window) speechSynthesis.cancel()
-  if (hasRecording(id)) {
-    current = new Audio(`${import.meta.env.BASE_URL}audio/${id}.mp3`)
-    try {
-      await current.play()
-      return
-    } catch { /* fall back to speech synthesis */ }
+  // When the manifest could not be loaded, try the file anyway; the device voice is the fallback either way.
+  if (recorded === null || hasRecording(id)) {
+    const ok = await playClip(`${import.meta.env.BASE_URL}audio/${id}.mp3`)
+    if (token !== playToken || ok) return
   }
   speakText(speakableText(w))
 }
