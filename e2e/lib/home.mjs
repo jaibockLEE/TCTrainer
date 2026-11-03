@@ -335,6 +335,16 @@ async function booksPersist() {
   const ticked = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings') ?? '{}').activeLessons ?? null)
   const o0 = await open()
   check('first launch: Book 1 is open because it holds the default-ticked lesson 1-1, the rest are closed', o0[0] === true && o0.slice(1).every((x) => !x), JSON.stringify({ o0, ticked }))
+  // A learner who never toggles anything: nothing is saved, on first load, after ticks arrive and after reloads.
+  const saved = () => page.evaluate(() => localStorage.getItem('tct.booksOpen'))
+  check('nothing is saved for a first launch where the learner toggled nothing', (await saved()) === null)
+  await reload()
+  await page.evaluate(() => { localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: ['2-1', '3-2'] })) })
+  await reload()
+  const oR = await open()
+  check('without saved state only the ticked books open (2 and 3), on every reload, and still nothing is saved', oR[0] === false && oR[1] === true && oR[2] === true && oR.slice(3).every((x) => !x) && (await saved()) === null, JSON.stringify({ oR, saved: await saved() }))
+  await page.evaluate(() => { localStorage.removeItem('tctrainer.settings') })
+  await reload()
   // close Book 1 and open Book 3, then relaunch
   await page.$eval('details.book:nth-of-type(1) summary', (s) => s.click())
   await page.$eval('details.book:nth-of-type(3) summary', (s) => s.click())

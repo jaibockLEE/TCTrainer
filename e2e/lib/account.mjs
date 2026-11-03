@@ -619,6 +619,8 @@ async function lessonSelectionSync() {
   for (let i = 0; i < 40 && (await tickedOf(A.page))?.includes('2-3'); i++) await wait(150)
   check('an untick on one device reaches the other', !(await tickedOf(A.page))?.includes('2-3') && (await tickedOf(A.page))?.includes('3-1'), JSON.stringify(await tickedOf(A.page)))
   // The synced Home list opens the books that hold ticks.
+  // tickOnHome opens books by hand, which is saved as the learner's own choice (and rightly wins); this check is about the tick rule, so start from no saved state.
+  await A.page.evaluate(() => localStorage.removeItem('tct.booksOpen'))
   await A.page.reload({ waitUntil: 'networkidle0' })
   await A.page.waitForSelector('details.book')
   const open_ = await A.page.evaluate(() => [...document.querySelectorAll('details.book')].map((d) => d.open))
