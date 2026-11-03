@@ -96,13 +96,15 @@ describe('feature flag and sessions', () => {
 })
 
 describe('profile', () => {
-  it('creates a default invisible profile lazily with a generated nickname and no email', async () => {
+  it('creates a default profile lazily with a generated nickname and no email', async () => {
     const h = harness()
     const u = await h.user('ann')
     expect(await h.count('SELECT COUNT(*) AS n FROM profiles')).toBe(0)
     const r = await h.call(u, 'GET', '/api/board/me')
     expect(r.status).toBe(200)
-    expect(r.json.profile).toMatchObject({ visible: false, showRank: true, nickname: generateNickname(u.id), customNamesAllowed: false })
+    expect(r.json.profile).toMatchObject({ nickname: generateNickname(u.id), customNamesAllowed: false })
+    expect(r.json.profile).not.toHaveProperty('visible')
+    expect(r.json.profile).not.toHaveProperty('showRank')
     expect(AVATARS).toContain(r.json.profile.avatar)
     expect(r.json.groups).toEqual([])
     expect(JSON.stringify(r.json)).not.toContain('example.test')
@@ -110,13 +112,13 @@ describe('profile', () => {
     expect(await h.count('SELECT COUNT(*) AS n FROM profiles')).toBe(1)
   })
 
-  it('changes visibility and rank settings immediately, and rejects non-boolean values', async () => {
+  it('has no visibility or rank settings any more: old fields are ignored, avatar changes still work', async () => {
     const h = harness()
     const u = await h.user('ann')
-    const r = await h.call(u, 'PUT', '/api/board/profile', { visible: true, showRank: false })
-    expect(r.json.profile).toMatchObject({ visible: true, showRank: false })
-    expect((await h.call(u, 'GET', '/api/board/me')).json.profile).toMatchObject({ visible: true, showRank: false })
-    expect((await h.call(u, 'PUT', '/api/board/profile', { visible: 'yes' })).status).toBe(400)
+    const r = await h.call(u, 'PUT', '/api/board/profile', { visible: false, showRank: false })
+    expect(r.status).toBe(200)
+    expect(r.json.profile).not.toHaveProperty('visible')
+    expect(r.json.profile).not.toHaveProperty('showRank')
     expect((await h.call(u, 'PUT', '/api/board/profile', { avatar: 'not-an-avatar' })).status).toBe(400)
     expect((await h.call(u, 'PUT', '/api/board/profile', { avatar: AVATARS[3] })).json.profile.avatar).toBe(AVATARS[3])
   })
@@ -165,58 +167,46 @@ describe('group lifecycle', () => {
     expect(sixth.status).toBe(409)
   })
 
-  describe('visibility on join', () => {
+  describe('members are always shown to their group', () => {
     const me = async (h: ReturnType<typeof harness>, u: Awaited<ReturnType<ReturnType<typeof harness>['user']>>) => (await h.call(u, 'GET', '/api/board/me')).json.profile
-    const listedXp = async (h: ReturnType<typeof harness>, u: Awaited<ReturnType<ReturnType<typeof harness>['user']>>, id: string) =>
+    const board = async (h: ReturnType<typeof harness>, u: Awaited<ReturnType<ReturnType<typeof harness>['user']>>, id: string) =>
       (await h.call(u, 'GET', `/api/board?group=${id}`)).json
 
-    it('creating a group makes the admin visible; joining is visible by default; the board lists both', async () => {
+    it('creating and joining store opted_in = 1; the board lists both with ranks', async () => {
       const h = harness()
       const [o, m] = [await h.user('owner'), await h.user('mem')]
       const { id, code } = await groupOf(h, o)
-      expect((await me(h, o)).visible).toBe(true)
       expect((await h.call(m, 'POST', '/api/board/join', { code })).status).toBe(200)
-      expect((await me(h, m)).visible).toBe(true)
-      const b = await listedXp(h, o, id)
+      for (const u of [o, m]) expect(await h.count('SELECT opted_in AS n FROM profiles WHERE user_id = ?', u.id)).toBe(1)
+      const b = await board(h, o, id)
       expect(b.rows).toHaveLength(2)
+      expect(b.rows.every((r: { rank: number }) => typeof r.rank === 'number')).toBe(true)
       expect(b.group).toMatchObject({ memberCount: 2, shownCount: 2 })
+      expect(JSON.stringify(await me(h, m))).not.toContain('visible')
     })
 
-    it('join with visible:false stays hidden, is not listed to others, and counts differ', async () => {
+    it('a join body with visible:false (an old client) changes nothing: the member is still listed', async () => {
       const h = harness()
       const [o, m] = [await h.user('owner'), await h.user('mem')]
       const { id, code } = await groupOf(h, o)
       expect((await h.call(m, 'POST', '/api/board/join', { code, visible: false })).status).toBe(200)
-      expect((await me(h, m)).visible).toBe(false)
-      const b = await listedXp(h, o, id)
-      expect(b.rows).toHaveLength(1)
-      expect(b.group).toMatchObject({ memberCount: 2, shownCount: 1 })
-      expect(JSON.stringify(b)).not.toContain(m.id)
-      // the admin member list still has everyone
-      const list = await h.call(o, 'GET', `/api/board/groups/${id}/members`)
-      expect(list.json.members).toHaveLength(2)
-      expect((await h.call(m, 'POST', '/api/board/join', { code, visible: 'no' })).status).toBe(400)
+      expect(await h.count('SELECT opted_in AS n FROM profiles WHERE user_id = ?', m.id)).toBe(1)
+      expect((await board(h, o, id)).rows).toHaveLength(2)
     })
 
-    it('does not flip people who already joined: re-joining ignores visible, a hidden member stays hidden', async () => {
+    it('legacy opted_in = 0 / hide_rank = 1 rows are ignored by the board', async () => {
       const h = harness()
       const [o, m] = [await h.user('owner'), await h.user('mem')]
-      const { code } = await groupOf(h, o)
-      await h.call(m, 'POST', '/api/board/join', { code, visible: false })
-      await h.call(m, 'POST', '/api/board/join', { code }) // already a member: idempotent, nothing changes
-      expect((await me(h, m)).visible).toBe(false)
-      await h.db.prepare('UPDATE profiles SET opted_in = 0 WHERE user_id = ?').bind(o.id).run() // an admin from the old rules
-      await h.call(o, 'POST', '/api/board/join', { code })
-      expect((await me(h, o)).visible).toBe(false)
-    })
-
-    it('an admin who already hid themselves keeps that choice when creating another group', async () => {
-      const h = harness()
-      const o = await h.user('owner')
-      await groupOf(h, o)
-      await h.call(o, 'PUT', '/api/board/profile', { visible: false })
-      await h.call(o, 'POST', '/api/board/groups', { name: 'Second group' })
-      expect((await me(h, o)).visible).toBe(false)
+      const { id, code } = await groupOf(h, o)
+      await h.call(m, 'POST', '/api/board/join', { code })
+      await h.db.prepare('UPDATE profiles SET opted_in = 0, hide_rank = 1').run()
+      await h.setScore(o, WEEK, 50, 1)
+      await h.setScore(m, WEEK, 80, 2)
+      const b = await board(h, m, id)
+      expect(b.rows.map((r: { xp: number }) => r.xp)).toEqual([80, 50])
+      expect(b.rows.map((r: { rank: number }) => r.rank)).toEqual([1, 2])
+      expect(b.me).toMatchObject({ xp: 80, rank: 1 })
+      expect((await board(h, o, id)).rows).toHaveLength(2)
     })
 
     it('leaving every group keeps the profile as it was', async () => {
@@ -225,7 +215,7 @@ describe('group lifecycle', () => {
       const { id, code } = await groupOf(h, o)
       await h.call(m, 'POST', '/api/board/join', { code })
       await h.call(m, 'POST', `/api/board/groups/${id}/leave`)
-      expect((await me(h, m)).visible).toBe(true)
+      expect(await h.count('SELECT COUNT(*) AS n FROM profiles WHERE user_id = ?', m.id)).toBe(1)
     })
   })
 
@@ -380,30 +370,21 @@ describe('the board', () => {
   const board = (h: ReturnType<typeof harness>, u: Awaited<ReturnType<ReturnType<typeof harness>['user']>>, id: string, qs = '') =>
     h.call(u, 'GET', `/api/board?group=${id}${qs}`)
 
-  it('shows only opted-in members to others and never an id or email', async () => {
+  it('lists every member with a rank and never an id or email; the response is cacheable per user', async () => {
     const { h, id, users } = await setup(3)
     const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
-    await h.optIn(a); await h.optIn(b)
-    await h.call(c, 'PUT', '/api/board/profile', { visible: false }) // joins are visible by default; c chose to hide
     await h.setScore(a, WEEK, 100, 2); await h.setScore(b, WEEK, 300, 3); await h.setScore(c, WEEK, 900, 5)
     const r = await board(h, a, id)
     expect(r.status).toBe(200)
     expect(r.headers.get('Cache-Control')).toBe('private, max-age=60')
-    expect(r.json.rows.map((x: { xp: number }) => x.xp)).toEqual([300, 100])
-    expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2])
+    expect(r.json.rows.map((x: { xp: number }) => x.xp)).toEqual([900, 300, 100])
+    expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3])
     expect(r.json).toMatchObject({ group: { id, name: 'Class 1A', memberCount: 3 }, week: WEEK, view: 'xp', generatedAt: T0 })
+    expect(r.json.me).toMatchObject({ xp: 100, rank: 3 })
+    expect(r.json.me).not.toHaveProperty('visible')
+    expect(r.json.me).not.toHaveProperty('showRank')
     const text = JSON.stringify(r.json)
     for (const u of users) { expect(text).not.toContain(u.id); expect(text).not.toContain(u.email) }
-    // c has not opted in: sees their own score, but is in nobody's list and has no rank
-    const mine = await board(h, c, id)
-    expect(mine.json.me).toMatchObject({ xp: 900, visible: false })
-    expect(mine.json.me.rank).toBeUndefined()
-    expect(mine.json.rows.map((x: { xp: number }) => x.xp)).toEqual([300, 100])
-    // opting in is immediate; opting out removes the person at once
-    await h.optIn(c)
-    expect((await board(h, a, id)).json.rows[0]).toMatchObject({ xp: 900, rank: 1 })
-    await h.call(c, 'PUT', '/api/board/profile', { visible: false })
-    expect((await board(h, a, id)).json.rows.map((x: { xp: number }) => x.xp)).toEqual([300, 100])
   })
 
   it('omits flagged users from others but still shows them to themselves, without any accusation', async () => {
@@ -418,23 +399,6 @@ describe('the board', () => {
     expect(self.json.me.rank).toBe(1)
     expect(JSON.stringify(self.json).toLowerCase()).not.toContain('flag')
     expect(JSON.stringify(others.json).toLowerCase()).not.toContain('flag')
-  })
-
-  it('hides ranks entirely for someone who chose to hide theirs, but they still see their score', async () => {
-    const { h, id, users } = await setup(3)
-    const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
-    for (const u of users) await h.optIn(u)
-    await h.setScore(a, WEEK, 100, 2); await h.setScore(b, WEEK, 50, 1); await h.setScore(c, WEEK, 70, 3)
-    await h.call(a, 'PUT', '/api/board/profile', { showRank: false })
-    const mine = await board(h, a, id)
-    expect(mine.json.rows).toHaveLength(1)
-    expect(mine.json.rows[0]).toMatchObject({ xp: 100, isMe: true })
-    expect('rank' in mine.json.rows[0]).toBe(false)
-    expect(mine.json.me).toMatchObject({ xp: 100, activeDays: 2, showRank: false })
-    expect('rank' in mine.json.me).toBe(false)
-    // others still see me ranked
-    const other = await board(h, b, id)
-    expect(other.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3])
   })
 
   it('orders the steady view by active days then xp', async () => {
@@ -746,65 +710,135 @@ describe('roles: super admin, admins and plain users', () => {
   })
 })
 
-describe('owner tools follow the CURRENT role, not the recorded owner', () => {
-  const revoke = (h: ReturnType<typeof harness>, u: { email: string }) => h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind(u.email).run()
-  const tools = async (h: ReturnType<typeof harness>, u: Parameters<ReturnType<typeof harness>['call']>[0], id: string, key = 'abcdef0123456789') => ({
+describe('group admins: per-group roles, independent of the global admin grant', () => {
+  type H = ReturnType<typeof harness>
+  type U = Awaited<ReturnType<H['user']>>
+  const revoke = (h: H, u: { email: string }) => h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind(u.email).run()
+  const keyOf = async (h: H, mgr: U, id: string, target: U) => {
+    const list = (await h.call(mgr, 'GET', `/api/board/groups/${id}/members`)).json.members as { key: string; nickname: string }[]
+    return list.find((m) => m.nickname === generateNickname(target.id))!.key
+  }
+  const setRole = (h: H, by: U, id: string, key: string, role: unknown) => h.call(by, 'POST', `/api/board/groups/${id}/members/${key}/role`, { role })
+  const tools = async (h: H, u: U, id: string, key = 'abcdef0123456789') => ({
     rotate: (await h.call(u, 'POST', `/api/board/groups/${id}/rotate-code`)).status,
     list: (await h.call(u, 'GET', `/api/board/groups/${id}/members`)).status,
     remove: (await h.call(u, 'DELETE', `/api/board/groups/${id}/members/${key}`)).status,
     clear: (await h.call(u, 'POST', `/api/board/groups/${id}/members/${key}/clear-report`)).status,
+    role: (await h.call(u, 'POST', `/api/board/groups/${id}/members/${key}/role`, { role: 'admin' })).status,
   })
-
-  it('revoke -> rotate/list/remove/clear are 403 with a calm message; member actions still work; re-grant restores them', async () => {
+  async function world() {
     const h = harness()
-    const [ann, mem] = [await h.user('ann'), await h.user('mem')]
-    const g = await groupOf(h, ann)
+    const [root, own, mem, other] = [await h.user('root'), await h.user('own'), await h.user('mem'), await h.user('other')]
+    const g = await groupOf(h, own)
     await h.call(mem, 'POST', '/api/board/join', { code: g.code })
-    expect(await tools(h, ann, g.id)).toMatchObject({ rotate: 200, list: 200, remove: 404, clear: 404 })
-    await revoke(h, ann)
-    const denied = await h.call(ann, 'POST', `/api/board/groups/${g.id}/rotate-code`)
-    expect(denied.status).toBe(403)
+    return { h, root, own, mem, other, ...g }
+  }
+
+  it('permissions matrix: owner and super manage; a plain member, a stranger and a foreign global admin do not', async () => {
+    const { h, root, own, mem, other, id } = await world()
+    expect(await tools(h, own, id)).toEqual({ rotate: 200, list: 200, remove: 404, clear: 404, role: 404 })
+    expect(await tools(h, root, id)).toEqual({ rotate: 200, list: 200, remove: 404, clear: 404, role: 404 })
+    const none = { rotate: 403, list: 403, remove: 403, clear: 403, role: 403 }
+    expect(await tools(h, mem, id)).toEqual(none)
+    expect(await tools(h, other, id)).toEqual(none)
+    await h.grantAdmin(other) // a global admin who is not an admin of THIS group has no rights over it
+    expect(await tools(h, other, id)).toEqual(none)
+    const denied = await h.call(mem, 'POST', `/api/board/groups/${id}/rotate-code`)
     expect(denied.json).toEqual({ error: 'forbidden', message: 'Only group admins can manage this group' })
-    expect(await tools(h, ann, g.id)).toEqual({ rotate: 403, list: 403, remove: 403, clear: 403 })
-    // still the recorded owner, still a member: sees the board, reports, leaves; /me hides the tools
-    const me = (await h.call(ann, 'GET', '/api/board/me')).json
-    expect(me.groups[0]).toMatchObject({ id: g.id, role: 'owner', canManage: false })
-    expect((await h.call(ann, 'GET', `/api/board?group=${g.id}`)).status).toBe(200)
-    await h.grantAdmin(ann)
-    expect((await h.call(ann, 'GET', '/api/board/me')).json.groups[0].canManage).toBe(true)
-    expect((await h.call(ann, 'POST', `/api/board/groups/${g.id}/rotate-code`)).status).toBe(200)
-  })
-
-  it('a plain member can still report and leave after the owner is demoted; the group is not orphaned', async () => {
-    const h = harness()
-    const [ann, mem, adm] = [await h.user('ann'), await h.user('mem'), await h.user('adm')]
-    const g = await groupOf(h, ann)
-    await h.call(mem, 'POST', '/api/board/join', { code: g.code })
-    await revoke(h, ann)
-    expect((await h.call(mem, 'POST', `/api/board/groups/${g.id}/leave`)).status).toBe(200)
-    expect(await h.count('SELECT COUNT(*) AS n FROM groups WHERE id = ?', g.id)).toBe(1)
-    // another admin (not a member) can manage the orphaned group; the demoted owner still cannot
-    await h.grantAdmin(adm)
-    expect(await tools(h, adm, g.id)).toMatchObject({ rotate: 200, list: 200 })
-    expect((await h.call(ann, 'POST', `/api/board/groups/${g.id}/rotate-code`)).status).toBe(403)
-  })
-
-  it('an admin cannot manage a group whose owner is still an admin; the super admin manages anything', async () => {
-    const h = harness()
-    const [root, ann, adm, mem] = [await h.user('root'), await h.user('ann'), await h.user('adm'), await h.user('mem')]
-    const g = await groupOf(h, ann)
-    await h.call(mem, 'POST', '/api/board/join', { code: g.code })
-    await h.grantAdmin(adm)
-    expect(await tools(h, adm, g.id)).toEqual({ rotate: 403, list: 403, remove: 403, clear: 403 })
-    expect(await tools(h, root, g.id)).toMatchObject({ rotate: 200, list: 200 })
-    // super can remove a member of a group they are not in
-    const members = (await h.call(root, 'GET', `/api/board/groups/${g.id}/members`)).json.members as { key: string; isMe: boolean }[]
-    const other = members.find((m) => m.key && !m.isMe && m.key !== members[0].key) ?? members[1]
-    expect((await h.call(root, 'DELETE', `/api/board/groups/${g.id}/members/${other.key}`)).status).toBe(200)
-    // and after the owner is demoted the other admin takes over
-    await revoke(h, ann)
-    expect((await h.call(adm, 'POST', `/api/board/groups/${g.id}/rotate-code`)).status).toBe(200)
+    expect((await h.raw('POST', `/api/board/groups/${id}/members/abcdef0123456789/role`, { role: 'admin' })).status).toBe(401)
     expect((await h.call(root, 'POST', '/api/board/groups/nonexistent1/rotate-code')).status).toBe(404)
+  })
+
+  it('an admin can make another member an admin of that group, who then manages it, and can remove admin again', async () => {
+    const { h, own, mem, id } = await world()
+    const key = await keyOf(h, own, id, mem)
+    expect((await h.call(mem, 'GET', '/api/board/me')).json.groups[0]).toMatchObject({ role: 'member', canManage: false })
+    const r = await setRole(h, own, id, key, 'admin')
+    expect(r.status).toBe(200)
+    expect(r.json).toEqual({ ok: true, role: 'admin' })
+    expect((await h.call(mem, 'GET', '/api/board/me')).json.groups[0]).toMatchObject({ role: 'admin', canManage: true })
+    expect(await tools(h, mem, id)).toMatchObject({ rotate: 200, list: 200, remove: 404 })
+    const listed = (await h.call(own, 'GET', `/api/board/groups/${id}/members`)).json.members as { role: string }[]
+    expect(listed.map((m) => m.role).sort()).toEqual(['admin', 'owner'])
+    expect((await setRole(h, own, id, key, 'member')).status).toBe(200)
+    expect((await h.call(mem, 'GET', '/api/board/me')).json.groups[0]).toMatchObject({ role: 'member', canManage: false })
+    expect((await h.call(mem, 'POST', `/api/board/groups/${id}/rotate-code`)).status).toBe(403)
+  })
+
+  it('a group admin cannot create groups unless they hold the global admin role', async () => {
+    const { h, own, mem, id } = await world()
+    await setRole(h, own, id, await keyOf(h, own, id, mem), 'admin')
+    const me = (await h.call(mem, 'GET', '/api/board/me')).json
+    expect(me.canCreateGroups).toBe(false)
+    expect((await h.call(mem, 'POST', '/api/board/groups', { name: 'Mine now' })).status).toBe(403)
+    await h.grantAdmin(mem)
+    expect((await h.call(mem, 'POST', '/api/board/groups', { name: 'Mine now' })).status).toBe(201)
+  })
+
+  it('revoking a GLOBAL admin grant removes group creation but keeps the per-group admin role', async () => {
+    const { h, own, id } = await world()
+    await revoke(h, own)
+    expect((await h.call(own, 'GET', '/api/board/me')).json.canCreateGroups).toBe(false)
+    expect((await h.call(own, 'POST', '/api/board/groups', { name: 'Another' })).status).toBe(403)
+    expect((await h.call(own, 'GET', '/api/board/me')).json.groups[0]).toMatchObject({ role: 'owner', canManage: true })
+    expect((await h.call(own, 'POST', `/api/board/groups/${id}/rotate-code`)).status).toBe(200)
+  })
+
+  it('last-admin protection: the owner cannot be demoted or removed by a group admin; the last admin cannot be demoted', async () => {
+    const { h, root, own, mem, id } = await world()
+    const ownKey = await keyOf(h, own, id, own)
+    const memKey = await keyOf(h, own, id, mem)
+    expect((await setRole(h, own, id, ownKey, 'member')).status).toBe(409) // owner demoting self
+    await setRole(h, own, id, memKey, 'admin')
+    expect((await setRole(h, mem, id, ownKey, 'member')).status).toBe(409) // admin demoting the owner
+    expect((await h.call(mem, 'DELETE', `/api/board/groups/${id}/members/${ownKey}`)).status).toBe(403)
+    expect((await h.call(mem, 'DELETE', `/api/board/groups/${id}/members/${memKey}`)).status).toBe(400) // not themselves
+    expect(await h.count("SELECT COUNT(*) AS n FROM memberships WHERE group_id = ? AND role IN ('owner','admin')", id)).toBe(2)
+    // an inconsistent group whose only admin row is the target: demotion is refused
+    await h.db.prepare("UPDATE memberships SET role = 'member' WHERE group_id = ? AND role = 'owner'").bind(id).run()
+    expect((await setRole(h, root, id, memKey, 'member')).status).toBe(409)
+  })
+
+  it('validates the role and the key, and never exposes emails or ids', async () => {
+    const { h, own, mem, id } = await world()
+    const key = await keyOf(h, own, id, mem)
+    for (const bad of [undefined, 'owner', 'ADMIN', 1, null]) expect((await setRole(h, own, id, key, bad)).status).toBe(400)
+    expect((await setRole(h, own, id, 'abcdef0123456789', 'admin')).status).toBe(404)
+    expect((await setRole(h, own, id, 'zz', 'admin')).status).toBe(404)
+    const text = JSON.stringify((await h.call(own, 'GET', `/api/board/groups/${id}/members`)).json)
+    expect(text).not.toContain('example.test')
+    expect(text).not.toContain(mem.id)
+  })
+
+  it('removing the owner is for the super admin only and hands the group on, preferring an admin', async () => {
+    const { h, root, own, mem, id } = await world()
+    const third = await h.user('third')
+    const code = (await h.call(own, 'POST', `/api/board/groups/${id}/rotate-code`)).json.code as string
+    await h.call(third, 'POST', '/api/board/join', { code })
+    await setRole(h, own, id, await keyOf(h, own, id, third), 'admin')
+    expect((await h.call(root, 'DELETE', `/api/board/groups/${id}/members/${await keyOf(h, root, id, own)}`)).status).toBe(200)
+    const roles = await h.db.prepare('SELECT user_id, role FROM memberships WHERE group_id = ?').bind(id).all<{ user_id: string; role: string }>()
+    expect(roles.results.find((r) => r.user_id === third.id)!.role).toBe('owner')
+    expect(roles.results.find((r) => r.user_id === mem.id)!.role).toBe('member')
+    expect((await h.db.prepare('SELECT owner_id FROM groups WHERE id = ?').bind(id).first<{ owner_id: string }>())!.owner_id).toBe(third.id)
+  })
+
+  it('an owner who leaves hands the group to an existing admin first', async () => {
+    const { h, own, mem, id } = await world()
+    const third = await h.user('third')
+    const code = (await h.call(own, 'POST', `/api/board/groups/${id}/rotate-code`)).json.code as string
+    await h.call(third, 'POST', '/api/board/join', { code })
+    await setRole(h, own, id, await keyOf(h, own, id, third), 'admin')
+    await h.call(own, 'POST', `/api/board/groups/${id}/leave`)
+    expect((await h.call(third, 'GET', '/api/board/me')).json.groups[0]).toMatchObject({ role: 'owner', canManage: true })
+    expect((await h.call(mem, 'GET', '/api/board/me')).json.groups[0]).toMatchObject({ role: 'member' })
+  })
+
+  it('a plain member can still leave; the group stays when the owner loses the global grant', async () => {
+    const { h, own, mem, id } = await world()
+    await revoke(h, own)
+    expect((await h.call(mem, 'POST', `/api/board/groups/${id}/leave`)).status).toBe(200)
+    expect(await h.count('SELECT COUNT(*) AS n FROM groups WHERE id = ?', id)).toBe(1)
   })
 })
 
@@ -835,20 +869,23 @@ describe('GET /api/admin/groups: the groups a caller may manage', () => {
     expect(text).not.toContain(a.code)
   })
 
-  it("shows an admin their own groups plus orphaned ones, not another current admin's", async () => {
+  it('shows each caller the groups where they are an owner or group admin, whatever their global role', async () => {
     const h = harness()
     const [ann, bob, carl] = [await h.user('ann'), await h.user('bob'), await h.user('carl')]
-    await groupOf(h, ann, 'Ann group')
+    const a = await groupOf(h, ann, 'Ann group')
     await groupOf(h, bob, 'Bob group')
-    await h.grantAdmin(carl)
-    const own = await groupOf(h, carl, 'Carl group')
-    expect(names(await h.call(carl, 'GET', '/api/admin/groups'))).toEqual(['Carl group'])
-    expect((await h.call(carl, 'GET', '/api/admin/groups')).json.groups[0]).toMatchObject({ id: own.id, mine: true })
-    // Bob is demoted: his group is orphaned and any admin may tidy it
+    await h.call(carl, 'POST', '/api/board/join', { code: a.code })
+    expect((await h.call(carl, 'GET', '/api/admin/groups')).status).toBe(403) // a plain member of a group
+    const key = ((await h.call(ann, 'GET', `/api/board/groups/${a.id}/members`)).json.members as { key: string; isMe: boolean }[]).find((m) => !m.isMe)!.key
+    await h.call(ann, 'POST', `/api/board/groups/${a.id}/members/${key}/role`, { role: 'admin' })
+    // carl is a group admin without the global admin role: he sees that group only
+    const r = await h.call(carl, 'GET', '/api/admin/groups')
+    expect(r.status).toBe(200)
+    expect(names(r)).toEqual(['Ann group'])
+    expect(r.json.groups[0]).toMatchObject({ id: a.id, mine: false })
+    // Bob loses the global admin role: he still administers his own group
     await h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind('bob@example.test').run()
-    expect(names(await h.call(carl, 'GET', '/api/admin/groups'))).toEqual(['Bob group', 'Carl group'])
-    // the demoted owner is a plain user now
-    expect((await h.call(bob, 'GET', '/api/admin/groups')).status).toBe(403)
+    expect(names(await h.call(bob, 'GET', '/api/admin/groups'))).toEqual(['Bob group'])
   })
 
   it('works for the super admin who has no group and has not opted in to the board', async () => {
@@ -880,6 +917,10 @@ describe('focus leaderboard (per-chapter weekly XP)', () => {
   }
   const lessonXp = (h: H, u: U, week: string, lesson: string, xp: number) =>
     h.db.prepare('INSERT OR REPLACE INTO user_lesson_weeks (user_id, week, lesson_id, xp, updated) VALUES (?, ?, ?, ?, ?)').bind(u.id, week, lesson, xp, T0).run()
+  const keyOf = async (h: H, mgr: U, id: string, target: U) => {
+    const list = (await h.call(mgr, 'GET', `/api/board/groups/${id}/members`)).json.members as { key: string; nickname: string }[]
+    return list.find((m) => m.nickname === generateNickname(target.id))!.key
+  }
   const setFocus = (h: H, u: U, id: string, body: object) => h.call(u, 'PUT', `/api/board/groups/${id}/focus`, body)
   const focusBoard = (h: H, u: U, id: string, qs = '') => h.call(u, 'GET', `/api/board?group=${id}&view=focus${qs}`)
   const xps = (r: { json: { rows: { xp: number }[] } }) => r.json.rows.map((x) => x.xp)
@@ -919,13 +960,15 @@ describe('focus leaderboard (per-chapter weekly XP)', () => {
     expect((await h.call(root, 'GET', `/api/board/groups/${id}/focus`)).json.focus.lessons).toEqual(['2-3', '2-4'])
   })
 
-  it('a demoted owner can no longer edit the focus (current role, not the recorded owner)', async () => {
-    const { h, id, users } = await setup(1)
-    const [owner] = users as [U]
+  it('a group admin can edit the focus; revoking the global grant keeps group rights', async () => {
+    const { h, id, users } = await setup(2)
+    const [owner, member] = users as [U, U]
+    const body = { enabled: true, lessons: ['2-3'] }
+    expect((await setFocus(h, member, id, body)).status).toBe(403)
+    await h.call(owner, 'POST', `/api/board/groups/${id}/members/${await keyOf(h, owner, id, member)}/role`, { role: 'admin' })
+    expect((await setFocus(h, member, id, body)).status).toBe(200)
     await h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind(owner.email).run()
-    expect((await setFocus(h, owner, id, { enabled: true, lessons: ['2-3'] })).status).toBe(403)
-    // ...but remains a member and can read
-    expect((await h.call(owner, 'GET', `/api/board/groups/${id}/focus`)).status).toBe(200)
+    expect((await setFocus(h, owner, id, { enabled: false })).status).toBe(200)
   })
 
   it('validates the setting: 1 to 5 well-formed chapters when on', async () => {
@@ -972,7 +1015,7 @@ describe('focus leaderboard (per-chapter weekly XP)', () => {
     expect(r.json).toMatchObject({ view: 'focus', week: WEEK, focus: { enabled: true, lessons: ['2-3', '2-4'] }, group: { id, memberCount: 4 } })
     expect(xps(r)).toEqual([400, 150, 150, 0])
     expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 2, 4])
-    expect(r.json.me).toMatchObject({ xp: 150, rank: 2, visible: true, showRank: true })
+    expect(r.json.me).toMatchObject({ xp: 150, rank: 2 })
     // no days column for the focus view, no emails or ids
     expect('activeDays' in r.json.rows[0]).toBe(false)
     expect('activeDays' in r.json.me).toBe(false)
@@ -992,33 +1035,20 @@ describe('focus leaderboard (per-chapter weekly XP)', () => {
     expect((await focusBoard(h, a, id)).json.rows[0]).toMatchObject({ xp: 120 })
   })
 
-  it('privacy rules match the main board: not-opted-in and flagged others are not listed, hidden rank sees only itself', async () => {
+  it('privacy rules match the main board: everyone is listed with a rank, flagged others are not', async () => {
     const { h, id, users } = await setup(4)
     const [a, b, c, d] = users as [U, U, U, U]
     await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
-    for (const u of [a, b, c]) await h.optIn(u)
-    await h.call(d, 'PUT', '/api/board/profile', { visible: false }) // d chose to hide
     await lessonXp(h, a, WEEK, '2-3', 100); await lessonXp(h, b, WEEK, '2-3', 300); await lessonXp(h, c, WEEK, '2-3', 900); await lessonXp(h, d, WEEK, '2-3', 5000)
     for (const u of users) await h.setScore(u, WEEK, 6000, 3, u === c ? 1 : 0) // c is flagged
-    // others never see d (hidden) or c (flagged)
-    expect(xps(await focusBoard(h, a, id))).toEqual([300, 100])
-    // c sees themselves; d sees their own number but no rank and no list entry for them
+    // others never see c (flagged)
+    const others = await focusBoard(h, a, id)
+    expect(xps(others)).toEqual([5000, 300, 100])
+    expect(others.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3])
+    // c sees themselves
     const self = await focusBoard(h, c, id)
-    expect(xps(self)).toEqual([900, 300, 100])
-    expect(self.json.me.rank).toBe(1)
-    const hidden = await focusBoard(h, d, id)
-    expect(hidden.json.me).toMatchObject({ xp: 5000, visible: false })
-    expect(hidden.json.me.rank).toBeUndefined()
-    expect(xps(hidden)).toEqual([300, 100])
-    // hide my rank: only my own row, no rank anywhere
-    await h.call(b, 'PUT', '/api/board/profile', { showRank: false })
-    const mine = await focusBoard(h, b, id)
-    expect(mine.json.rows).toHaveLength(1)
-    expect(mine.json.rows[0]).toMatchObject({ xp: 300, isMe: true })
-    expect('rank' in mine.json.rows[0]).toBe(false)
-    expect('rank' in mine.json.me).toBe(false)
-    // and still ranked for the others
-    expect((await focusBoard(h, a, id)).json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2])
+    expect(xps(self)).toEqual([5000, 900, 300, 100])
+    expect(self.json.me.rank).toBe(2)
   })
 
   it('a group without a focus (or with it switched off) shows nothing, and never an error', async () => {
@@ -1036,7 +1066,7 @@ describe('focus leaderboard (per-chapter weekly XP)', () => {
       const r = await focusBoard(h, b, id)
       expect(r.status).toBe(200)
       expect(r.json).toMatchObject({ view: 'focus', rows: [], focus: { enabled: false, lessons: [] } })
-      expect(r.json.me).toMatchObject({ nickname: '', xp: 0, visible: false }) // nothing about anybody
+      expect(r.json.me).toMatchObject({ nickname: '', xp: 0 }) // nothing about anybody
     }
   })
 
@@ -1166,7 +1196,7 @@ describe('invite links: the code encrypted at rest, re-revealed to admins only',
     await expect(encryptCode({}, 'g', 'ABCD2345')).rejects.toThrow() // no usable secret: callers store no encrypted copy
   })
 
-  it('only someone who may manage the group can reveal it (members, strangers, signed-out, demoted owners cannot)', async () => {
+  it('only someone who may manage the group can reveal it (members, strangers and signed-out callers cannot)', async () => {
     const h = harness()
     const [o, m, x] = [await h.user('owner'), await h.user('mem'), await h.user('stranger')]
     const { id, code } = await groupOf(h, o)
@@ -1176,8 +1206,9 @@ describe('invite links: the code encrypted at rest, re-revealed to admins only',
     expect(JSON.stringify((await invite(h, m, id)).json)).not.toContain(code)
     expect((await h.raw('GET', `/api/board/groups/${id}/invite`)).status).toBe(401)
     expect((await invite(h, o, 'nonexistent1')).status).toBe(404)
+    // a group admin (owner) keeps the tool even after their GLOBAL admin grant is revoked
     await h.db.prepare('DELETE FROM admin_grants WHERE email = ?').bind(o.email).run()
-    expect((await invite(h, o, id)).status).toBe(403)
+    expect((await invite(h, o, id)).status).toBe(200)
   })
 
   it('rotating replaces the revealed code and kills the old one', async () => {

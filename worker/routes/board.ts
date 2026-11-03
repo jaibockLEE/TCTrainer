@@ -1,4 +1,5 @@
-// The leaderboard: opt-in, small private groups joined by a code, no global board, no demotion.
+// The leaderboard: small private groups joined by a code, no global board, no demotion. Every member of a group is
+// shown to that group (nickname, emoji, weekly XP, rank); the legacy profiles.opted_in / hide_rank columns are ignored.
 // Nobody's email or user id is ever returned; other members are identified by an opaque per-group `key`.
 import { logEvent, nowMs } from '../auth/clock'
 import { hmacHex, randomToken, sha256Hex } from '../auth/crypto'
@@ -82,15 +83,13 @@ async function ensureProfile(db: Db, userId: string, now: number): Promise<Profi
   const row = await sel()
   if (row) return row
   await db
-    .prepare('INSERT OR IGNORE INTO profiles (user_id, nickname, emoji, opted_in, hide_rank, flagged, updated) VALUES (?, ?, ?, 0, 0, 0, ?)')
+    .prepare('INSERT OR IGNORE INTO profiles (user_id, nickname, emoji, opted_in, hide_rank, flagged, updated) VALUES (?, ?, ?, 1, 0, 0, ?)')
     .bind(userId, generateNickname(userId), generateAvatar(userId), now)
     .run()
   return (await sel())!
 }
 
 const profileJson = (p: ProfileRow, env: RouteContext['env']) => ({
-  visible: p.opted_in === 1,
-  showRank: p.hide_rank === 0,
   nickname: p.custom_nick ?? p.nickname,
   defaultNickname: p.nickname,
   customNickname: p.custom_nick !== null,
@@ -106,10 +105,14 @@ async function groupCountOf(db: Db, userId: string): Promise<number> {
   return (await db.prepare('SELECT COUNT(*) AS n FROM memberships WHERE user_id = ?').bind(userId).first<{ n: number }>())?.n ?? 0
 }
 
+/** A member's role inside one group. 'owner' (the creator, or whoever inherited the group) is always also an admin. */
+export type GroupRole = 'owner' | 'admin' | 'member'
+const groupRoleOf = (r: string | null | undefined): GroupRole => (r === 'owner' ? 'owner' : r === 'admin' ? 'admin' : 'member')
+
 interface GroupAccess {
   id: string
   name: string
-  role: 'owner' | 'member'
+  role: GroupRole
 }
 
 /** The group as seen by a user: 404 when it does not exist, 403 when they are not a member. */
@@ -119,7 +122,7 @@ async function accessGroup(db: Db, groupId: string, userId: string): Promise<Gro
   if (!g) return errorResponse('not_found')
   const m = await db.prepare('SELECT role FROM memberships WHERE group_id = ? AND user_id = ?').bind(groupId, userId).first<{ role: string }>()
   if (!m) return errorResponse('forbidden')
-  return { id: g.id, name: g.name, role: m.role === 'owner' ? 'owner' : 'member' }
+  return { id: g.id, name: g.name, role: groupRoleOf(m.role) }
 }
 
 const groupJson = (g: GroupAccess, memberCount: number) => ({ id: g.id, name: g.name, role: g.role, memberCount })
@@ -127,33 +130,33 @@ const groupJson = (g: GroupAccess, memberCount: number) => ({ id: g.id, name: g.
 const MANAGE_DENIED = 'Only group admins can manage this group'
 
 /**
- * Who may use the owner-only tools (rotate code, member list, remove member, clear report). The CURRENT role is
- * derived at request time; being recorded as the group owner (groups.owner_id / memberships.role) is never enough.
+ * Who may use the group-admin tools (rotate/reveal the invite link, member list, remove member, make/remove admin,
+ * clear report, edit the weekly focus). Derived at request time:
  *  - super: any group.
- *  - admin: a group they own, or any group whose owner is no longer an admin or super (a demoted owner leaves the
- *    group orphaned; any current admin may take care of it, so it is never stranded).
- *  - user: never, even if they created the group while they were an admin.
- * Membership is not required (an admin can tidy an orphaned group without joining it).
+ *  - a member whose role IN THAT GROUP is 'owner' or 'admin'. This is independent of the global admin role: it is
+ *    granted per group (by the owner, another group admin or the super admin) and revoking someone's GLOBAL admin
+ *    only removes their ability to CREATE groups (canCreateGroups), not their admin rights in groups they already run.
+ *  - everyone else: never (a global admin who is not an admin of the group has no rights over it).
+ * The owner is always a group admin and cannot be demoted; if a group somehow has no admin left only the super admin
+ * can manage it.
  */
-export function mayManage(role: Role, ownerRole: Role, ownerId: string, userId: string): boolean {
-  if (role === 'super') return true
-  if (role !== 'admin') return false
-  return ownerId === userId || ownerRole === 'user'
+export function mayManage(role: Role, membershipRole: string | null | undefined): boolean {
+  return role === 'super' || membershipRole === 'owner' || membershipRole === 'admin'
 }
 
-/** Whether the user's CURRENT role may manage this group (see mayManage). */
-async function mayManageGroup(env: RouteContext['env'], db: Db, g: { owner_id: string }, userId: string): Promise<boolean> {
+/** Whether the user's CURRENT roles may manage this group (see mayManage). */
+async function mayManageGroup(env: RouteContext['env'], db: Db, groupId: string, userId: string): Promise<boolean> {
   const role = await roleOfUser(env, db, userId)
-  if (role === 'user') return false
-  const ownerRole = role === 'super' || g.owner_id === userId ? role : await roleOfUser(env, db, g.owner_id)
-  return mayManage(role, ownerRole, g.owner_id, userId)
+  if (role === 'super') return true
+  const m = await db.prepare('SELECT role FROM memberships WHERE group_id = ? AND user_id = ?').bind(groupId, userId).first<{ role: string }>()
+  return mayManage(role, m?.role)
 }
 
 async function manageGroup(env: RouteContext['env'], db: Db, groupId: string, userId: string): Promise<{ id: string; name: string } | Response> {
   if (!ID.test(groupId)) return errorResponse('not_found')
-  const g = await db.prepare('SELECT id, name, owner_id FROM groups WHERE id = ?').bind(groupId).first<{ id: string; name: string; owner_id: string }>()
+  const g = await db.prepare('SELECT id, name FROM groups WHERE id = ?').bind(groupId).first<{ id: string; name: string }>()
   if (!g) return errorResponse('not_found')
-  return (await mayManageGroup(env, db, g, userId)) ? { id: g.id, name: g.name } : errorResponse('forbidden', MANAGE_DENIED)
+  return (await mayManageGroup(env, db, g.id, userId)) ? g : errorResponse('forbidden', MANAGE_DENIED)
 }
 
 interface MemberRow {
@@ -162,8 +165,6 @@ interface MemberRow {
   joined: number
   nickname: string | null
   emoji: string | null
-  opted_in: number | null
-  hide_rank: number | null
   custom_nick: string | null
   xp: number | null
   active_days: number | null
@@ -179,7 +180,7 @@ async function loadMembers(db: Db, groupId: string, week: string, focus: readonl
     : ''
   const r = await db
     .prepare(
-      `SELECT m.user_id, m.role, m.joined, p.nickname, p.emoji, p.opted_in, p.hide_rank, p.custom_nick, s.xp, s.active_days, s.flagged${fxSql}
+      `SELECT m.user_id, m.role, m.joined, p.nickname, p.emoji, p.custom_nick, s.xp, s.active_days, s.flagged${fxSql}
        FROM memberships m
        LEFT JOIN profiles p ON p.user_id = m.user_id
        LEFT JOIN weekly_scores s ON s.user_id = m.user_id AND s.week = ?
@@ -209,8 +210,9 @@ async function leaveGroup(db: Db, groupId: string, userId: string): Promise<void
     db.prepare('DELETE FROM reports WHERE group_id = ? AND (target_id = ? OR reporter_id = ?)').bind(groupId, userId, userId),
   ])
   if (m.role !== 'owner') return
+  // ownership passes to an existing group admin first, else to the longest-standing member
   const next = await db
-    .prepare('SELECT user_id FROM memberships WHERE group_id = ? ORDER BY joined, user_id LIMIT 1')
+    .prepare("SELECT user_id FROM memberships WHERE group_id = ? ORDER BY (role = 'admin') DESC, joined, user_id LIMIT 1")
     .bind(groupId)
     .first<{ user_id: string }>()
   if (!next) {
@@ -250,14 +252,14 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
     profile: profileJson(profile, env),
     avatars: AVATARS,
     groups: await Promise.all(
-      groups.results.map(async (g) => ({
+      groups.results.map((g) => ({
         id: g.id,
         name: g.name,
-        role: g.role === 'owner' ? 'owner' : 'member',
+        role: groupRoleOf(g.role),
         memberCount: g.n,
         focus: focusJson(effectiveFocus(focusRows.get(g.id) ?? [], week)),
-        // the owner tools are offered by CURRENT role, not by the recorded owner (see mayManage)
-        canManage: mayManage(role, g.owner_id === s.userId ? role : await roleOfUser(env, db, g.owner_id), g.owner_id, s.userId),
+        // the admin tools are offered to the group's admins (and the super admin), see mayManage
+        canManage: mayManage(role, g.role),
       })),
     ),
     week: { start: week, xp: score?.xp ?? 0, activeDays: score?.active_days ?? 0 },
@@ -272,18 +274,8 @@ async function putProfile({ request, env, db }: RouteContext): Promise<Response>
   const body = await readJson(request)
   if (!body) return errorResponse('bad_request')
   const p = await ensureProfile(db, s.userId, now)
-  let visible = p.opted_in === 1
-  let hideRank = p.hide_rank === 1
   let custom = p.custom_nick
   let avatar = p.emoji
-  if ('visible' in body) {
-    if (typeof body.visible !== 'boolean') return errorResponse('bad_request', 'visible must be true or false')
-    visible = body.visible
-  }
-  if ('showRank' in body) {
-    if (typeof body.showRank !== 'boolean') return errorResponse('bad_request', 'showRank must be true or false')
-    hideRank = !body.showRank
-  }
   if ('avatar' in body && body.avatar !== undefined) {
     if (!isAvatar(body.avatar)) return errorResponse('bad_request', 'Pick one of the offered avatars')
     avatar = body.avatar
@@ -298,10 +290,10 @@ async function putProfile({ request, env, db }: RouteContext): Promise<Response>
     }
   }
   await db
-    .prepare('UPDATE profiles SET opted_in = ?, hide_rank = ?, custom_nick = ?, emoji = ?, updated = ? WHERE user_id = ?')
-    .bind(visible ? 1 : 0, hideRank ? 1 : 0, custom, avatar, now, s.userId)
+    .prepare('UPDATE profiles SET custom_nick = ?, emoji = ?, updated = ? WHERE user_id = ?')
+    .bind(custom, avatar, now, s.userId)
     .run()
-  return json({ profile: profileJson({ ...p, opted_in: visible ? 1 : 0, hide_rank: hideRank ? 1 : 0, custom_nick: custom, emoji: avatar }, env) })
+  return json({ profile: profileJson({ ...p, custom_nick: custom, emoji: avatar }, env) })
 }
 
 async function createGroup({ request, env, db }: RouteContext): Promise<Response> {
@@ -316,10 +308,9 @@ async function createGroup({ request, env, db }: RouteContext): Promise<Response
   const name = validateGroupName(body.name)
   if (!name.ok) return errorResponse('bad_request', 'That group name cannot be used')
   if ((await groupCountOf(db, s.userId)) >= MAX_GROUPS) return errorResponse('conflict', `You can be in up to ${MAX_GROUPS} groups`)
-  const firstGroup = (await groupCountOf(db, s.userId)) === 0
-  const prof = await ensureProfile(db, s.userId, now)
-  // A group admin starts out visible to their own group. Someone already in a group keeps whatever they chose.
-  if (firstGroup && prof.opted_in !== 1) await db.prepare('UPDATE profiles SET opted_in = 1, updated = ? WHERE user_id = ?').bind(now, s.userId).run()
+  await ensureProfile(db, s.userId, now)
+  // Members are always shown to their group: keep the legacy column in step.
+  await db.prepare('UPDATE profiles SET opted_in = 1, updated = ? WHERE user_id = ?').bind(now, s.userId).run()
   const id = randomToken(16)
   for (let attempt = 0; attempt < 3; attempt++) {
     const code = newCode()
@@ -346,7 +337,6 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
   const tries = await hit(db, `board-join:${s.userId}:${hourStart}`, hourStart)
   if (tries > JOIN_TRIES_PER_HOUR) return errorResponse('rate_limited', 'Too many tries. Please wait a while and try again')
   const body = await readJson(request)
-  if (body && 'visible' in body && typeof body.visible !== 'boolean') return errorResponse('bad_request', 'visible must be true or false')
   const raw = typeof body?.code === 'string' ? body.code.toUpperCase().replace(/[\s-]/g, '') : ''
   const valid = raw.length === CODE_LENGTH_GROUP && [...raw].every((c) => CODE_ALPHABET.includes(c))
   const g = valid
@@ -355,11 +345,10 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
   if (!g) return errorResponse('bad_code', BAD_JOIN)
   const already = await db.prepare('SELECT role FROM memberships WHERE group_id = ? AND user_id = ?').bind(g.id, s.userId).first<{ role: string }>()
   if (already) {
-    return json({ group: groupJson({ id: g.id, name: g.name, role: already.role === 'owner' ? 'owner' : 'member' }, await memberCount(db, g.id)) })
+    return json({ group: groupJson({ id: g.id, name: g.name, role: groupRoleOf(already.role) }, await memberCount(db, g.id)) })
   }
   if ((await groupCountOf(db, s.userId)) >= MAX_GROUPS) return errorResponse('conflict', `You can be in up to ${MAX_GROUPS} groups`)
-  // New members are shown on the board unless they chose "hide me". Re-joining a group never changes anything.
-  const wantVisible = body?.visible !== false
+  // Members are always shown to their group. Re-joining a group never changes anything.
   await ensureProfile(db, s.userId, now)
   const ins = await db
     .prepare(
@@ -369,7 +358,7 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
     .bind(g.id, s.userId, now, g.id, MEMBER_CAP)
     .run()
   if (ins.changes === 0) return errorResponse('conflict', 'This group is full')
-  await db.prepare('UPDATE profiles SET opted_in = ?, updated = ? WHERE user_id = ?').bind(wantVisible ? 1 : 0, now, s.userId).run()
+  await db.prepare('UPDATE profiles SET opted_in = 1, updated = ? WHERE user_id = ?').bind(now, s.userId).run()
   await recomputeWeeklyScores(db, s.userId, now)
   return json({ group: groupJson({ id: g.id, name: g.name, role: 'member' }, await memberCount(db, g.id)) })
 }
@@ -430,7 +419,7 @@ async function listMembers({ request, env, db }: RouteContext, groupId: string):
       key: await handleOf(a.id, m.user_id),
       nickname: displayName(m, reported.has(m.user_id)),
       avatar: m.emoji ?? generateAvatar(m.user_id),
-      role: m.role === 'owner' ? 'owner' : 'member',
+      role: groupRoleOf(m.role),
       reported: reported.has(m.user_id),
       isMe: m.user_id === s.userId,
     })
@@ -454,11 +443,40 @@ async function removeMember({ request, env, db }: RouteContext, groupId: string,
   const target = await memberByKey(db, a.id, key)
   if (!target) return errorResponse('not_found')
   if (target === s.userId) return errorResponse('bad_request', 'Use leave to leave your own group')
-  await db.batch([
-    db.prepare('DELETE FROM memberships WHERE group_id = ? AND user_id = ?').bind(a.id, target),
-    db.prepare('DELETE FROM reports WHERE group_id = ? AND (target_id = ? OR reporter_id = ?)').bind(a.id, target, target),
-  ])
+  const t = await db.prepare('SELECT role FROM memberships WHERE group_id = ? AND user_id = ?').bind(a.id, target).first<{ role: string }>()
+  if (t?.role === 'owner' && (await roleOfUser(env, db, s.userId)) !== 'super') {
+    return errorResponse('forbidden', 'Only the owner or the super admin can remove the group owner')
+  }
+  await leaveGroup(db, a.id, target) // also hands ownership on when the owner is removed
   return json({ ok: true })
+}
+
+/**
+ * POST /api/board/groups/:id/members/:key/role {role: 'admin' | 'member'}. Group admins (and the super admin) make or
+ * remove admins of THIS group. The owner is always an admin and cannot be changed; the last admin can never be demoted.
+ */
+async function setMemberRole({ request, env, db }: RouteContext, groupId: string, key: string): Promise<Response> {
+  const s = await requireSession(request, env, db, nowMs(env))
+  if (isResponse(s)) return s
+  const a = await manageGroup(env, db, groupId, s.userId)
+  if (a instanceof Response) return a
+  const body = await readJson(request)
+  const want = body?.role
+  if (want !== 'admin' && want !== 'member') return errorResponse('bad_request', "role must be 'admin' or 'member'")
+  const target = await memberByKey(db, a.id, key)
+  if (!target) return errorResponse('not_found')
+  const t = await db.prepare('SELECT role FROM memberships WHERE group_id = ? AND user_id = ?').bind(a.id, target).first<{ role: string }>()
+  if (t?.role === 'owner') return errorResponse('conflict', 'The group owner is always an admin')
+  if (want === 'member') {
+    const others = await db
+      .prepare("SELECT COUNT(*) AS n FROM memberships WHERE group_id = ? AND user_id <> ? AND role IN ('owner', 'admin')")
+      .bind(a.id, target)
+      .first<{ n: number }>()
+    if ((others?.n ?? 0) < 1) return errorResponse('conflict', 'A group needs at least one admin')
+  }
+  await db.prepare('UPDATE memberships SET role = ? WHERE group_id = ? AND user_id = ?').bind(want, a.id, target).run()
+  await logEvent('board-group-role', 200, s.userId)
+  return json({ ok: true, role: want })
 }
 
 async function clearReport({ request, env, db }: RouteContext, groupId: string, key: string): Promise<Response> {
@@ -518,7 +536,6 @@ interface Entry {
   avatar: string
   xp: number
   activeDays: number
-  visible: boolean
   flagged: boolean
   isMe: boolean
   rank: number
@@ -557,18 +574,15 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
       // Focus view: the XP earned in the focus chapters only (never more than the week's XP: both come from the same clamps).
       xp: view === 'focus' ? Math.min(m.fx ?? 0, m.xp ?? 0) : m.xp ?? 0,
       activeDays: view === 'focus' ? 0 : m.active_days ?? 0,
-      visible: m.opted_in === 1,
       flagged: m.flagged === 1,
       isMe: m.user_id === s.userId,
       rank: 0,
     })
   }
   const meEntry = entries.find((e) => e.isMe)!
-  const meProfile = members.find((m) => m.user_id === s.userId)!
-  const showRank = meProfile.hide_rank !== 1
 
-  // Others appear only when they opted in and are not flagged; I appear to myself when I opted in (flagged or not).
-  const listed = entries.filter((e) => e.visible && (e.isMe || !e.flagged))
+  // Every member is listed with a rank; others who are flagged by the plausibility checks are left out (I always see myself).
+  const listed = entries.filter((e) => e.isMe || !e.flagged)
   const cmp = (x: Entry, y: Entry) =>
     view === 'steady' ? y.activeDays - x.activeDays || y.xp - x.xp : view === 'focus' ? y.xp - x.xp : y.xp - x.xp || y.activeDays - x.activeDays
   listed.sort((x, y) => cmp(x, y) || (x.uid < y.uid ? -1 : 1))
@@ -576,8 +590,8 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
     e.rank = i > 0 && cmp(listed[i - 1]!, e) === 0 ? listed[i - 1]!.rank : i + 1
   })
 
-  const row = (e: Entry, withRank: boolean) => ({
-    ...(withRank ? { rank: e.rank } : {}),
+  const row = (e: Entry) => ({
+    rank: e.rank,
     key: e.key,
     nickname: e.nickname,
     avatar: e.avatar,
@@ -586,21 +600,15 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
     isMe: e.isMe,
   })
 
-  let rows: ReturnType<typeof row>[]
-  if (!showRank) {
-    // "Hide my rank": I see only my own score, with no position and no one to compare with.
-    rows = meEntry.visible ? [row(meEntry, false)] : []
-  } else {
-    const meIdx = listed.indexOf(meEntry)
-    const pick = new Set<number>()
-    for (let i = 0; i < Math.min(TOP_N, listed.length); i++) pick.add(i)
-    if (meIdx >= TOP_N) {
-      pick.add(meIdx - 1)
-      pick.add(meIdx)
-      if (meIdx + 1 < listed.length) pick.add(meIdx + 1)
-    }
-    rows = [...pick].sort((x, y) => x - y).map((i) => row(listed[i]!, true))
+  const meIdx = listed.indexOf(meEntry)
+  const pick = new Set<number>()
+  for (let i = 0; i < Math.min(TOP_N, listed.length); i++) pick.add(i)
+  if (meIdx >= TOP_N) {
+    pick.add(meIdx - 1)
+    pick.add(meIdx)
+    if (meIdx + 1 < listed.length) pick.add(meIdx + 1)
   }
+  const rows = [...pick].sort((x, y) => x - y).map((i) => row(listed[i]!))
 
   const body = {
     group: { id: a.id, name: a.name, memberCount: members.length, shownCount: listed.length },
@@ -615,9 +623,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
       avatar: meEntry.avatar,
       xp: meEntry.xp,
       ...(view === 'focus' ? {} : { activeDays: meEntry.activeDays }),
-      visible: meEntry.visible,
-      showRank,
-      ...(showRank && meEntry.visible ? { rank: meEntry.rank } : {}),
+      rank: meEntry.rank,
     },
   }
   return json(body, 200, { 'Cache-Control': 'private, max-age=60' })
@@ -632,7 +638,7 @@ function emptyFocusBoard(a: GroupAccess, week: string, now: number) {
     generatedAt: now,
     focus: { enabled: false, lessons: [] as string[] },
     rows: [],
-    me: { key: '', nickname: '', avatar: '', xp: 0, visible: false, showRank: true },
+    me: { key: '', nickname: '', avatar: '', xp: 0 },
   }
 }
 
@@ -671,10 +677,10 @@ async function putFocus({ request, env, db }: RouteContext, groupId: string): Pr
 /** A member of the group, or somebody who may manage it (404 for a missing group, 403 for everyone else). */
 async function focusAccess(env: RouteContext['env'], db: Db, groupId: string, userId: string): Promise<{ id: string; canManage: boolean } | Response> {
   if (!ID.test(groupId)) return errorResponse('not_found')
-  const g = await db.prepare('SELECT id, owner_id FROM groups WHERE id = ?').bind(groupId).first<{ id: string; owner_id: string }>()
+  const g = await db.prepare('SELECT id FROM groups WHERE id = ?').bind(groupId).first<{ id: string }>()
   if (!g) return errorResponse('not_found')
   const member = await db.prepare('SELECT 1 AS x FROM memberships WHERE group_id = ? AND user_id = ?').bind(groupId, userId).first()
-  const canManage = await mayManageGroup(env, db, g, userId)
+  const canManage = await mayManageGroup(env, db, g.id, userId)
   if (!member && !canManage) return errorResponse('forbidden')
   return { id: g.id, canManage }
 }
@@ -714,10 +720,11 @@ export const boardRoutes: RouteHandler = async (c) => {
     if (action === 'members' && m === 'GET') return listMembers(c, id)
     return null
   }
-  const mem = /^\/api\/board\/groups\/([^/]+)\/members\/([^/]+)(\/clear-report)?$/.exec(path)
+  const mem = /^\/api\/board\/groups\/([^/]+)\/members\/([^/]+)(\/clear-report|\/role)?$/.exec(path)
   if (mem) {
     const [, id, key, clear] = mem as unknown as [string, string, string, string | undefined]
-    if (clear && m === 'POST') return clearReport(c, id, key)
+    if (clear === '/clear-report' && m === 'POST') return clearReport(c, id, key)
+    if (clear === '/role' && m === 'POST') return setMemberRole(c, id, key)
     if (!clear && m === 'DELETE') return removeMember(c, id, key)
   }
   return null
