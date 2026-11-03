@@ -2,7 +2,7 @@
 import { resolve } from 'node:path'
 import {
   ARTIFACTS, check, clickText, dbDump, env, exists, heartsNow, leaveSummary, loadLessonJson, newPage, openLessonPage, overflow,
-  playRun, readStep, shot, text, wait,
+  DEEP, guidedUp, nap, playRun, putStore, readStep, readStore, setScheme, shot, text, wait,
 } from './harness.mjs'
 
 // ---- dialogue + audio checks -----------------------------------------------------
@@ -56,7 +56,8 @@ async function dialogueChecks(page, lessonJson, netAudio) {
 
   // play all
   await clickText(page, 'Play all')
-  await wait(1500)
+  if (page.__fast) await page.waitForFunction(() => !!document.querySelector('.gl-line.gl-active') && /Stop/.test(document.querySelector('.gl-playall')?.textContent ?? ''), { timeout: 1500 }).catch(() => {})
+  else await wait(1500)
   const pa = await page.evaluate(() => ({ active: !!document.querySelector('.gl-line.gl-active'), btn: document.querySelector('.gl-playall').textContent }))
   check('Play all: highlights lines and flips to Stop', pa.active && /Stop/.test(pa.btn), JSON.stringify(pa))
   await page.screenshot({ path: resolve(ARTIFACTS, 'lesson-light-dialogue-playing.png') })
@@ -147,7 +148,7 @@ export async function guidedRun() {
 
   // ---- R1: light, 390: card presence, full run with a deliberate miss ------------------
   console.log(`\n== R1: full run of ${T.id}, light, 390px ==`)
-  let page = await newPage(ctx, { tag: 'R1' }); watch(page)
+  let page = await newPage(ctx, { tag: 'R1', reduceMotion: false }); watch(page) // the one real-motion, real-timer playthrough
   // Fixed expectation: all five books ship guided lessons, so Book 1 Lesson 1 has a card.
   await openLessonPage(page, 1, 1)
   check('Book 1 Lesson 1: guided card present', await exists(page, '.guided-card'))
@@ -158,12 +159,18 @@ export async function guidedRun() {
   const lessonJson = loadLessonJson(T.id)
   const netWords = netAll
   await page.click('.guided-card .primary')
-  await page.waitForSelector('.guided', { timeout: 10000 })
-  await wait(500)
+  await guidedUp(page)
   let logA_speak = 0, logA_wrongDone = false
+  // The saved run at the first speak-line step: R6-R8 resume it instead of replaying the whole lesson to get there (fast mode).
+  let speakRow = null
+  const captureRun = async (p, stepId) => {
+    for (let i = 0; i < 30; i++) { const row = await readStore(p, 'lessonRuns', T.id); if (row?.snapshot?.state?.current?.id === stepId) return row; await wait(100) }
+    return null
+  }
   const probeA = feedbackProbe('light')
   const logA = await playRun(page, {
-    prefix: 'light', overflow: false, netWords, onSheet: probeA.onSheet,
+    prefix: 'light', overflow: false, trackSaid: true, shots: true, netWords, onSheet: probeA.onSheet,
+    beforeSpeak: async (p, step) => { speakRow ??= await captureRun(p, step.id) },
     dialogue: (p) => dialogueChecks(p, lessonJson, netAll),
     decide: (step) => {
       if (step.type === 'speak-line') return ['selfreport-yes', 'skip', 'selfreport-no'][logA_speak++ % 3]
@@ -203,13 +210,14 @@ export async function guidedRun() {
   check('vocab-choice answers SRS-rated (reviews rows exist)', (dump.reviews?.length ?? 0) > 0, `reviews=${dump.reviews?.length}`)
   const xpAfterR1 = day?.xp ?? 0
   await leaveSummary(page)
-  await page.waitForSelector('.lesson-head'); await wait(500)
+  await page.waitForSelector('.lesson-head'); await nap(page, 100, 500)
   check('back on lesson page with "Completed" badge', /Completed/.test(await text(page, '.guided-card')) && (await text(page, '.guided-card .primary')) === 'Practice again', await text(page, '.guided-card'))
 
   // ---- R2: lose all hearts -------------------------------------------------------------
   console.log('\n== R2: hearts, restart, continue without hearts ==')
   await page.click('.guided-card .primary')
-  await page.waitForSelector('.guided'); await wait(500)
+  await page.evaluate(() => { if (window.__fastTimers !== undefined) window.__fastTimers = true }) // R1 ran on real timers; the 10 s dialogue wait is not what R2 is about
+  await guidedUp(page)
   let oohSeen = 0
   const logB = await playRun(page, {
     prefix: 'light-r2', overflow: false, dialogueDone: false,
@@ -221,10 +229,10 @@ export async function guidedRun() {
       log.ooh.push(msg)
       await shot(p, `light-out-of-hearts-${oohSeen}`)
       if (oohSeen === 1) {
-        await clickText(p, 'Restart exercises'); await wait(300)
+        await clickText(p, 'Restart exercises'); await nap(p, 100, 300)
         log.afterRestart = { hearts: await heartsNow(p), step: (await readStep(p))?.id, progress: await p.$eval('.gl-bar', (e) => e.getAttribute('aria-valuenow')) }
       } else {
-        await clickText(p, 'Continue without hearts'); await wait(300)
+        await clickText(p, 'Continue without hearts'); await nap(p, 100, 300)
         log.afterNoHearts = { heartsShown: await exists(p, '.gl-hearts') }
       }
     },
@@ -252,10 +260,10 @@ export async function guidedRun() {
   const o0 = await overflow(page)
   check('320px: lesson page has no horizontal overflow', o0.sw <= o0.iw, JSON.stringify(o0))
   await page.click('.guided-card .primary')
-  await page.waitForSelector('.guided'); await wait(500)
+  await guidedUp(page)
   const probeC = feedbackProbe('dark-320')
   const logC = await playRun(page, {
-    prefix: 'dark-320', overflow: true, onSheet: probeC.onSheet,
+    prefix: 'dark-320', overflow: true, shots: true, onSheet: probeC.onSheet,
     decide: (step) => (step.type === 'speak-line' ? 'skip' : probeC.decideFor(step) ?? 'correct'),
   })
   feedbackChecks('R3 (dark, 320)', probeC.res)
@@ -276,17 +284,17 @@ export async function guidedRun() {
   // ---- R4: early exit -----------------------------------------------------------------
   console.log('\n== R4: early exit ==')
   await page.setViewport({ width: 390, height: 844, isMobile: true })
-  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }])
+  await setScheme(page, 'dark')
 await page.click('.guided-card .primary')
-  await page.waitForSelector('.guided'); await wait(500)
+  await guidedUp(page)
   const logExit = await playRun(page, { prefix: 'dark', overflow: false, stopAfter: 3, dialogueDone: false, decide: () => 'correct' })
-  await page.click('.gl-exit'); await wait(400)
+  await page.click('.gl-exit'); await nap(page, 100, 400)
   check('exit dialog opens (native dialog, modal)', await page.$eval('dialog.gl-dialog', (d) => d.open))
   check('exit dialog: Keep going has focus', await page.evaluate(() => document.activeElement?.textContent === 'Keep going'))
   await shot(page, 'dark-exit-dialog')
-  await page.keyboard.press('Escape'); await wait(300)
+  await page.keyboard.press('Escape'); await nap(page, 100, 300)
   check('Escape closes the exit dialog', !(await page.$eval('dialog.gl-dialog', (d) => d.open)))
-  await page.click('.gl-exit'); await wait(300)
+  await page.click('.gl-exit'); await nap(page, 100, 300)
   await clickText(page, 'Leave', '.gl-dialog-actions button')
   await page.waitForSelector('.gl-summary', { timeout: 5000 })
   const partial = await text(page, '.gl-summary')
@@ -298,7 +306,7 @@ await page.click('.guided-card .primary')
   check('early exit does NOT mark complete (runs/completedAt unchanged)', runsAfter.runs === runsBefore.runs && +new Date(runsAfter.completedAt) === +new Date(runsBefore.completedAt), `runs ${runsBefore.runs}->${runsAfter.runs}`)
   check('early exit keeps the answers recorded (all answered steps counted)', logExit.answered > 0 && answersTotal(dump) - answersBefore >= logExit.answered, `${answersBefore} -> ${answersTotal(dump)} for ${logExit.answered} answered; ${JSON.stringify(dump.days.at(-1).answers)}`)
   check('early exit says the progress is saved', /resume any time/.test(partial), partial.slice(0, 220))
-  await leaveSummary(page); await page.waitForSelector('.lesson-head'); await wait(300)
+  await leaveSummary(page); await page.waitForSelector('.lesson-head'); await nap(page, 100, 300)
   check('lesson page now offers Resume with the step, and Start over', /^Resume · step [0-9]+ of [0-9]+$/.test(await text(page, '.guided-card .primary')) && (await text(page, '.guided-card .secondary')) === 'Start over', await text(page, '.guided-card'))
   // The unfinished run is also reachable from the Home strip (the old Guided lessons panel is gone).
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
@@ -315,8 +323,8 @@ await page.click('.guided-card .primary')
   })
   await openLessonPage(page, T.book, T.lesson)
   await page.click('.guided-card .secondary') // R4 left a run in progress: start over so this one begins at the first card
-  await page.waitForSelector('.guided'); await wait(500)
-  const logE = await playRun(page, { prefix: 'light-r5', overflow: false, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
+  await guidedUp(page)
+  const logE = await playRun(page, { prefix: 'light-r5', overflow: false, trackSaid: true, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
   sayChecks(logE.said, false)
   await page.close()
 
@@ -333,25 +341,28 @@ await page.click('.guided-card .primary')
     })
     await openLessonPage(page, T.book, T.lesson)
     await page.click('.guided-card .secondary') // R4 left a run in progress: start over
-    await page.waitForSelector('.guided'); await wait(500)
+    await guidedUp(page)
     await playRun(page, { prefix: 'light-r9', overflow: false, dialogueDone: false, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
     check('R9 reached Summary', await exists(page, '.gl-summary'))
-    await wait(800)
+    if (page.__fast) await page.waitForSelector('[data-testid=auto-tick]', { timeout: 2500 }).catch(() => {})
+    else await wait(800)
     if (nxt) {
       const note = await text(page, '[data-testid=auto-tick]')
       check('flawless run: summary says the next lesson was added to the study list, with Undo', /added to your study list/.test(note ?? '') && /Undo/.test(note ?? ''), note ?? '')
       check(`flawless run: ${nxt.id} is ticked, nothing was unticked`, (await settingsOf()).activeLessons?.includes(nxt.id) && (await settingsOf()).activeLessons?.includes('1-1'), JSON.stringify((await settingsOf()).activeLessons))
       await clickText(page, 'Undo', '.gl-ticked button')
-      await wait(300)
+      await nap(page, 100, 300)
       check('Undo takes the lesson off the study list again', !(await settingsOf()).activeLessons?.includes(nxt.id) && /removed from your study list/.test((await text(page, '[data-testid=auto-tick]')) ?? ''))
     } else {
       check('last lesson: nothing to add', !(await exists(page, '[data-testid=auto-tick]')))
     }
-    // Leave a run in progress again, as R5 did, for the speaking runs below.
-    await leaveSummary(page); await page.waitForSelector('.lesson-head'); await wait(300)
-    await page.click('.guided-card .primary')
-    await page.waitForSelector('.guided'); await wait(500)
-    await playRun(page, { prefix: 'light-r9b', overflow: false, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
+    // Leave a run in progress again, as R5 did, for the speaking runs below (fast mode resumes a saved run instead, see openSpeakRun).
+    await leaveSummary(page); await page.waitForSelector('.lesson-head'); await nap(page, 100, 300)
+    if (DEEP || !speakRow) {
+      await page.click('.guided-card .primary')
+      await guidedUp(page)
+      await playRun(page, { prefix: 'light-r9b', overflow: false, dialogueDone: false, stopAfter: 6, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
+    }
     await page.close()
   }
 
@@ -363,9 +374,9 @@ await page.click('.guided-card .primary')
   console.log('\n== R6: speak-line, one utterance (fake microphone + fake recogniser) ==')
   page = await newPage(ctx, { tag: 'R6' }); watch(page)
   await installFakeSpeech(page, { recognizer: true })
-  await openLessonPage(page, T.book, T.lesson)
-  await page.click('.guided-card .secondary')
-  await page.waitForSelector('.guided'); await wait(500)
+  await openSpeakRun(page, T, speakRow)
+  await page.click(!DEEP && speakRow ? '.guided-card .primary' : '.guided-card .secondary')
+  await guidedUp(page)
   const speakLog = { checks: [] }
   try {
     await playRun(page, { prefix: 'light-r6', overflow: false, dialogueDone: false, decide: () => 'correct', onSpeak: (p, step) => fakeSpeakChecks(p, step, speakLog) })
@@ -389,13 +400,13 @@ await page.click('.guided-card .primary')
     Object.defineProperty(navigator, 'standalone', { configurable: true, get: () => true })
     try { localStorage.setItem('tctrainer.settings', JSON.stringify({ ...JSON.parse(localStorage.getItem('tctrainer.settings') || '{}'), voiceWordCheck: false })) } catch { /* ignore */ }
   })
-  await openLessonPage(page, T.book, T.lesson)
+  await openSpeakRun(page, T, speakRow)
   // A home-screen app is offered study reminders on the first visit: dismiss it.
   await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Not now')?.click())
-  await wait(300)
-  await page.click('.guided-card .secondary')
+  await nap(page, 100, 300)
+  await page.click(!DEEP && speakRow ? '.guided-card .primary' : '.guided-card .secondary')
   await page.waitForSelector('.guided', { timeout: 8000 }).catch(async (e) => { await shot(page, 'r8-no-guided'); console.log(await page.evaluate(() => document.body.innerText.slice(0, 400))); throw e })
-  await wait(500)
+  await nap(page, 100, 500)
   const wc = {}
   const clickIn = (p, sel, label) => p.evaluate((sel, label) => [...document.querySelectorAll(sel)].find((b) => !label || b.textContent.includes(label)).click(), sel, label)
   try {
@@ -406,7 +417,7 @@ await page.click('.guided-card .primary')
         wc.offOffered = await exists(p, '.wc-enable')
         wc.offText = await p.evaluate(() => document.querySelector('.wc-text')?.textContent ?? '')
         await clickIn(p, '.wc-enable')
-        await wait(300)
+        await nap(p, 100, 300)
         wc.setting = await p.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings') || '{}').voiceWordCheck)
         wc.note = await p.evaluate(() => document.querySelector('.wc-text')?.textContent ?? '')
         wc.buttonGone = !(await exists(p, '.wc-enable'))
@@ -414,7 +425,7 @@ await page.click('.guided-card .primary')
         await p.evaluate(() => { window.__speechError = 'not-allowed' })
         await clickIn(p, '.sl-record')
         await p.waitForSelector('.sl-review', { timeout: 25000 })
-        await wait(500)
+        await nap(p, 150, 500)
         wc.startsAfter = await p.evaluate(() => window.__speechStarts)
         wc.hint = await p.evaluate(() => document.querySelector('.sl-review .wc-text')?.textContent ?? '')
         wc.chart = await exists(p, '.sl-review .tone-chart')
@@ -422,13 +433,13 @@ await page.click('.guided-card .primary')
         // The next attempt is tones-only (the refused recogniser is not started again), and recording still works.
         await clickIn(p, '.sl-review button', 'Try again')
         await p.waitForSelector('.sl-review', { timeout: 25000 })
-        await wait(500)
+        await nap(p, 150, 500)
         wc.startsSkipped = await p.evaluate(() => window.__speechStarts)
         // "Try word checking again" lets the recogniser start on the following attempt.
         await clickIn(p, '.sl-review .wc-retry')
         await clickIn(p, '.sl-review button', 'Try again')
         await p.waitForSelector('.sl-review', { timeout: 25000 })
-        await wait(500)
+        await nap(p, 150, 500)
         wc.startsRetry = await p.evaluate(() => window.__speechStarts)
         throw new Error('SPEAK_DONE')
       },
@@ -445,9 +456,9 @@ await page.click('.guided-card .primary')
   console.log('\n== R7: speak-line, browser without speech recognition ==')
   page = await newPage(ctx, { tag: 'R7' }); watch(page)
   await installFakeSpeech(page, { recognizer: false })
-  await openLessonPage(page, T.book, T.lesson)
-  await page.click('.guided-card .secondary')
-  await page.waitForSelector('.guided'); await wait(500)
+  await openSpeakRun(page, T, speakRow)
+  await page.click(!DEEP && speakRow ? '.guided-card .primary' : '.guided-card .secondary')
+  await guidedUp(page)
   const noRec = { checks: [], mode: 'no-recognizer' }
   try {
     await playRun(page, { prefix: 'light-r7', overflow: false, dialogueDone: false, decide: () => 'correct', onSpeak: (p, step) => fakeSpeakChecks(p, step, noRec) })
@@ -456,6 +467,19 @@ await page.click('.guided-card .primary')
   check('speak-line (no recogniser): graded from tones, calm note, no character marks', nr && nr.total === 0 && /can.t be checked in this browser/.test(nr.noteText), JSON.stringify(nr))
   await page.close()
   await ctx.close()
+}
+
+/**
+ * Gets the page to the guided lesson's speak-line step. Deep mode (or when R1 captured no run): "Start over" and play up to it, as always.
+ * Fast mode: seed the saved run R1 captured at that very step and tap Resume (the resume path itself is checked by R4, C and H).
+ */
+async function openSpeakRun(page, T, speakRow) {
+  if (!DEEP && speakRow) {
+    await page.goto(env.base + '/', { waitUntil: 'load' })
+    await page.waitForSelector('details.book')
+    await putStore(page, 'lessonRuns', { ...speakRow, savedAt: Date.now() })
+  }
+  await openLessonPage(page, T.book, T.lesson)
 }
 
 /** Fakes the microphone (a tone that stops by itself) and, optionally, webkitSpeechRecognition (replays window.__speechScript). */
@@ -522,7 +546,7 @@ async function fakeSpeakChecks(page, step, state) {
       await page.waitForSelector('.sl-recording', { timeout: 5000 })
     }
     await page.waitForSelector('.sl-review', { timeout: 25000 })
-    await wait(400)
+    await nap(page, 150, 400)
     if (state.mode !== 'no-recognizer') await page.waitForSelector('.sp-line', { timeout: 5000 })
     state.checks.push(await page.evaluate(() => {
       const status = (el) => ['heard', 'sound-alike', 'missed'].find((s) => el.classList.contains('sp-' + s))
@@ -558,7 +582,7 @@ export async function coverage({ book } = {}) {
       await openLessonPage(page, l.book, l.lesson)
       if (!(await exists(page, '.guided-card'))) { check(`${l.id}: guided card present`, false); continue }
       await page.click('.guided-card .primary')
-      await page.waitForSelector('.guided'); await wait(500)
+      await guidedUp(page)
       const log = await playRun(page, { prefix: `cov-${l.id}`, overflow: true, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
       log.types.forEach((t) => allTypes.add(t))
       check(`${l.id}: run reaches Summary`, await exists(page, '.gl-summary'), `types=${log.types.join(',')} teach=${log.teach.join(',')}`)

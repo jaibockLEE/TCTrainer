@@ -14,11 +14,18 @@ mkdirSync(ARTIFACTS, { recursive: true })
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
 // ---- reporting -----------------------------------------------------------------
+/**
+ * E2E_DEEP=1 keeps the original slow, exhaustive behaviour (real animations, real timers, human-pace waits, every
+ * playthrough); the default is a fast mode that checks the same things (see e2e/README.md "Fast mode vs DEEP").
+ */
+export const DEEP = !!process.env.E2E_DEEP
+const TIMING = !!process.env.E2E_TIMING // E2E_TIMING=1 prefixes every check with the seconds since the run began (for profiling)
+const T0 = Date.now()
 export const results = []
 export const errors = []
 export const check = (name, ok, detail = '') => {
   results.push({ name, ok: !!ok, detail })
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  -- ' + String(detail).slice(0, 400) : ''}`)
+  console.log(`${TIMING ? `[${((Date.now() - T0) / 1000).toFixed(0)}s] ` : ''}${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  -- ' + String(detail).slice(0, 400) : ''}`)
 }
 
 // ---- data-driven expectations (public/lessons/index.json) ---------------------------
@@ -51,10 +58,18 @@ export async function launchBrowser() {
 }
 
 // ---- page helpers --------------------------------------------------------------
-export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '' } = {}) {
+/**
+ * fast (default: on unless E2E_DEEP): condition waits and short pauses in playRun/openLessonPage/leaveSummary.
+ * reduceMotion (default: same as fast): emulate prefers-reduced-motion (no sheet slide, confetti or count-up animations) and
+ * shorten the app's 10 s "dialogue Continue unlocks anyway" timer. Pass reduceMotion:false for a page whose job is to see the real thing.
+ */
+export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '', fast = !DEEP, reduceMotion = fast } = {}) {
   const page = await ctx.newPage()
+  page.__fast = fast
+  page.__reduced = reduceMotion
+  page.__scheme = scheme
   await page.setViewport({ width, height, isMobile: true })
-  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }])
+  await setScheme(page, scheme)
   if (process.env.E2E_TRACE) { page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0,200))); page.on('error', (e) => console.log('PAGE ERROR(crash)', e.message)); page.on('framenavigated', (f) => { if (f === page.mainFrame()) console.log('NAV', f.url()) }); env.browser.on('disconnected', () => console.log('BROWSER DISCONNECTED')) }
   page.on('pageerror', (e) => errors.push(`${tag} pageerror: ${e.message}`))
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${tag} console: ${m.text()}`) })
@@ -68,6 +83,15 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
         document.head.appendChild(st)
       })
     })
+  }
+  if (fast) {
+    // (window.__fastTimers = false keeps the real timer; newPage sets it to reduceMotion below)
+    // The first dialogue pass unlocks Continue after one full play or 10 s (DIALOGUE_WAIT_MS): do not sit through the 10 s.
+    await page.evaluateOnNewDocument((reduce) => {
+      const st = window.setTimeout.bind(window)
+      window.__fastTimers = reduce
+      window.setTimeout = (fn, ms, ...a) => st(fn, window.__fastTimers && ms === 10000 ? 400 : ms, ...a)
+    }, reduceMotion)
   }
   await page.evaluateOnNewDocument(() => {
     window.addEventListener('unhandledrejection', (e) => console.error('UNHANDLED REJECTION: ' + (e.reason?.stack ?? e.reason)))
@@ -88,6 +112,14 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
   return page
 }
 
+/** Colour scheme (and, on fast pages, reduced motion) for a page; emulateMediaFeatures replaces the whole set, so always go through here. */
+export const setScheme = (page, scheme) => {
+  page.__scheme = scheme
+  return page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }, ...(page.__reduced ? [{ name: 'prefers-reduced-motion', value: 'reduce' }] : [])])
+}
+/** A fixed pause that fast pages shorten (the slow value is what the suite always used). */
+export const nap = (page, fastMs, slowMs) => wait(page.__fast ? fastMs : slowMs)
+
 export const text = (page, sel) => page.$eval(sel, (e) => e.innerText.replace(/\n+/g, ' | ')).catch(() => null)
 export const exists = (page, sel) => page.$(sel).then((e) => !!e)
 export async function clickText(page, t, sel = 'button') {
@@ -103,8 +135,14 @@ export async function clickText(page, t, sel = 'button') {
 }
 /** Leaves the Summary: closes the day-complete celebration if it is up, then taps Done. */
 export async function leaveSummary(page) {
-  await wait(600)
-  if (await exists(page, '.celebration-continue')) { await page.click('.celebration-continue'); await wait(400) }
+  if (page.__fast) {
+    // The day-complete card appears a moment after the Summary: wait for it as long as before, but go on the moment it is there.
+    await page.waitForSelector('.celebration-continue', { timeout: 600 }).catch(() => {})
+    if (await exists(page, '.celebration-continue')) { await page.click('.celebration-continue'); await page.waitForSelector('.celebration-continue', { hidden: true, timeout: 2000 }).catch(() => {}) }
+  } else {
+    await wait(600)
+    if (await exists(page, '.celebration-continue')) { await page.click('.celebration-continue'); await wait(400) }
+  }
   await clickText(page, 'Done')
 }
 export const shot = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `lesson-${name}.png`) })
@@ -113,6 +151,31 @@ export const overflow = (page) => page.evaluate(() => {
   const wide = [...document.querySelectorAll('.guided *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(e).position !== 'fixed').slice(0, 3).map((e) => e.className || e.tagName)
   return { sw: d.scrollWidth, iw: innerWidth, wide }
 })
+
+/** One IndexedDB record (or, without a key, every record) of the app's own database, as plain JSON; null when the store is missing. */
+export const readStore = (page, store, key) => page.evaluate((store, key) => new Promise((res, rej) => {
+  const r = indexedDB.open('tctrainer')
+  r.onerror = () => rej(r.error)
+  r.onsuccess = () => {
+    const db = r.result
+    if (!db.objectStoreNames.contains(store)) { db.close(); res(null); return }
+    const q = key === undefined ? db.transaction(store).objectStore(store).getAll() : db.transaction(store).objectStore(store).get(key)
+    q.onsuccess = () => { db.close(); res(JSON.parse(JSON.stringify(q.result ?? null))) }
+    q.onerror = () => { db.close(); rej(q.error) }
+  }
+}), store, key)
+/** Puts one record into a store of the app's own database (the app must have opened it already, so the schema exists). */
+export const putStore = (page, store, row) => page.evaluate((store, row) => new Promise((res, rej) => {
+  const r = indexedDB.open('tctrainer')
+  r.onerror = () => rej(r.error)
+  r.onsuccess = () => {
+    const db = r.result
+    const tx = db.transaction(store, 'readwrite')
+    tx.objectStore(store).put(row)
+    tx.oncomplete = () => { db.close(); res() }
+    tx.onerror = () => rej(tx.error)
+  }
+}), store, row)
 
 export async function dbDump(page) {
   return page.evaluate(() => new Promise((res, rej) => {
@@ -135,7 +198,7 @@ export async function dbDump(page) {
 
 // ---- opening the lesson ----------------------------------------------------------
 export async function openLessonPage(page, book, lesson, base = env.base) {
-  await page.goto(base + '/', { waitUntil: 'networkidle0' })
+  await page.goto(base + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
   await page.waitForSelector('details.book')
   await page.evaluate((book, lesson) => {
     const d = [...document.querySelectorAll('details.book')].find((x) => x.querySelector('.book-name')?.textContent.trim() === `Book ${book}`)
@@ -144,7 +207,16 @@ export async function openLessonPage(page, book, lesson, base = env.base) {
     b.click()
   }, book, lesson)
   await page.waitForSelector('.lesson-head')
-  await wait(500)
+  // the guided card appears once the lesson index is read
+  if (page.__fast) await page.waitForSelector('.guided-card', { timeout: 3000 }).catch(() => {})
+  else await wait(500)
+}
+
+/** The guided lesson is on screen (its first card or step is up). */
+export async function guidedUp(page, timeout = 10000) {
+  await page.waitForSelector('.guided', { timeout })
+  if (page.__fast) await page.waitForSelector('.gl-teach-wrap, .gl-step, .gl-sheet, .gl-summary, .gl-out', { timeout: 5000 }).catch(() => {})
+  else await wait(500)
 }
 
 // ---- reading the step from the React fiber (production build, no test hooks) ----
@@ -192,9 +264,9 @@ async function act(page, step, how) {
     // 'scramble': a bank distractor first, then the answer tiles reversed (gives misplaced + absent tiles).
     const stray = step.bank.findIndex((_, k) => !used.has(k))
     const clicks = how === 'wrong' ? [order[0]] : how === 'scramble' ? [...(stray >= 0 ? [stray] : []), ...[...order].reverse()] : order
-    for (const i of clicks) { await kids[i].evaluate((e) => e.scrollIntoView({ block: 'center' })); await kids[i].click(); await wait(40) }
+    for (const i of clicks) { await kids[i].evaluate((e) => e.scrollIntoView({ block: 'center' })); await kids[i].click(); await nap(page, 5, 40) }
     if (how === 'wrong' && step.answer.length === 1) throw new Error('cannot miss a 1-tile word-order')
-    await wait(80)
+    await nap(page, 20, 80)
     await clickText(page, 'Check', '.gl-continue')
     return
   }
@@ -208,9 +280,9 @@ async function act(page, step, how) {
     const L = await keyed(l); const R = await keyed(r)
     const ids = Object.keys(L)
     if (how === 'wrong') {
-      for (let m = 0; m < 3; m++) { await L[ids[0]].click(); await R[ids[1 + (m % (ids.length - 1))]].click(); await wait(80) }
+      for (let m = 0; m < 3; m++) { await L[ids[0]].click(); await R[ids[1 + (m % (ids.length - 1))]].click(); await nap(page, 20, 80) }
     }
-    for (const id of ids) { await L[id].evaluate((e) => e.scrollIntoView({ block: 'center' })); await L[id].click(); await R[id].click(); await wait(60) }
+    for (const id of ids) { await L[id].evaluate((e) => e.scrollIntoView({ block: 'center' })); await L[id].click(); await R[id].click(); await nap(page, 10, 60) }
     return
   }
   throw new Error('no handler for ' + t)
@@ -226,6 +298,8 @@ export async function playRun(page, opts) {
   const attempts = new Map()      // step id -> max data-attempt seen
   const log = { sheets: [], answered: 0, types: [], teach: [], retries: [], overflow: [], hearts: [], spoke: [] }
   let guard = 0; let i = 0; let dialogueDone = opts.dialogueDone
+  // Review screenshots (artifacts/): ~0.5 s each, so fast mode only takes them on runs that ask (opts.shots) -- the primary light and dark runs.
+  const snapshot = async (name) => { if (opts.shots ?? !page.__fast) await shot(page, `${opts.prefix}-${name}`) }
   const checkOverflow = async (label) => {
     if (!opts.overflow) return
     const o = await overflow(page)
@@ -237,11 +311,12 @@ export async function playRun(page, opts) {
     if (await exists(page, '.gl-out')) { const r = await opts.onOutOfHearts?.(page, log); if (r === 'stop') break; continue }
     if (await exists(page, '.gl-teach-wrap')) {
       const kind = await page.evaluate(() => document.querySelector('.gl-dialogue') ? 'dialogue' : document.querySelector('.gl-vocab') ? 'vocab' : document.querySelector('.gl-pattern') ? 'grammar' : 'text')
-      await wait(200)
+      if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), 'teach', kind)
+      if (!page.__fast || opts.overflow || !seenTeach.has(kind)) await nap(page, 80, 200)
       await checkOverflow('teach:' + kind)
       if (!seenTeach.has(kind)) {
         seenTeach.add(kind); log.teach.push(kind)
-        await shot(page, `${opts.prefix}-teach-${kind}`)
+        await snapshot(`teach-${kind}`)
       }
       if (kind === 'vocab') {
         const before = opts.netWords?.length ?? 0
@@ -250,39 +325,49 @@ export async function playRun(page, opts) {
         const lockedBefore = await page.$eval('.gl-teach-wrap .gl-continue', (b) => b.disabled)
         const hasLead = await exists(page, '.gl-lead')
         const cards = await page.$$('.gl-vocab-card .gl-hear')
-        for (const b of cards) { await b.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b.click(); await wait(60) }
-        await wait(250)
+        for (const b of cards) { await b.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b.click(); await nap(page, 0, 60) }
+        if (page.__fast) await page.waitForFunction(() => !document.querySelector('.gl-teach-wrap .gl-continue')?.disabled, { timeout: 1500 }).catch(() => {})
+        else await wait(250)
         const lockedAfter = await page.$eval('.gl-teach-wrap .gl-continue', (b) => b.disabled)
         log.vocabGate.push({ cards: cards.length, lockedBefore, lockedAfter, hasLead })
         if (opts.netWords) log.vocabAudio = opts.netWords.slice(before).map((r) => r.status)
       }
-      if (kind === 'grammar') { { const b = await page.$('.gl-example .play, .gl-turn .play'); await b?.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b?.click() } await wait(300) }
+      if (kind === 'grammar') { { const b = await page.$('.gl-example .play, .gl-turn .play'); await b?.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b?.click() } await nap(page, 60, 300) }
       if (kind === 'dialogue') {
         if (opts.dialogue && !dialogueDone) { await opts.dialogue(page); dialogueDone = true }
         // Continue unlocks after one full play or 10 s.
         await page.waitForFunction(() => !document.querySelector('.gl-teach-wrap .gl-continue')?.disabled, { timeout: 15000 })
       }
+      const teachSig = await page.$eval('.gl-teach-wrap', (w) => w.innerText.slice(0, 300)).catch(() => '')
       try { await clickText(page, 'Continue', '.gl-continue') } catch (e) { await shot(page, `${opts.prefix}-FAIL-teach-${kind}`); console.log('teach continue failed', kind, await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 300))); throw e }
-      await wait(150)
+      if (page.__fast) await page.waitForFunction((was) => { const w = document.querySelector('.gl-teach-wrap'); return !w || w.innerText.slice(0, 300) !== was }, { timeout: 4000 }, teachSig).catch(() => {})
+      else await wait(150)
       continue
     }
     if (await exists(page, '.gl-sheet')) {
-      await wait(320)
+      const sheetSeen = Date.now() // the sheet ignores Continue taps for its first 250 ms (FeedbackSheet.go), so do not click before then
+      // fast: the sheet takes focus when it is up (no slide to sit through); deep: the 0.2 s slide plus margin
+      if (page.__fast) await page.waitForFunction(() => { const s = document.querySelector('.gl-sheet'); return !s || s.contains(document.activeElement) }, { timeout: 1500 }).catch(() => {})
+      if (!page.__reduced) await wait(page.__fast ? 220 : 320)
       const info = await page.evaluate(() => {
         const s = document.querySelector('.gl-sheet'); const a = document.activeElement
         return { title: s.querySelector('.gl-sheet-title').innerText, focusInSheet: !!a && s.contains(a), focusedIsContinue: a?.classList.contains('gl-continue'), text: s.innerText.replace(/\n+/g, ' | ') }
       })
       log.sheets.push(info)
       await checkOverflow('sheet')
+      if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), 'sheet', info.title)
       const key = info.title.includes('Correct') ? 'right' : 'wrong'
-      if (!seenTeach.has('sheet-' + key)) { seenTeach.add('sheet-' + key); await shot(page, `${opts.prefix}-sheet-${key}`) }
+      if (!seenTeach.has('sheet-' + key)) { seenTeach.add('sheet-' + key); await snapshot(`sheet-${key}`) }
       await opts.onSheet?.(page, info, log)
+      const sheetEl = await page.$('.gl-sheet')
+      if (page.__fast) await wait(Math.max(0, 280 - (Date.now() - sheetSeen)))
       try { await clickText(page, 'Continue', '.gl-continue') } catch (e) { await shot(page, `${opts.prefix}-FAIL-sheet`); console.log('sheet continue failed', JSON.stringify(info), await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 300))); throw e }
-      await wait(150)
+      if (page.__fast) await page.waitForFunction((el) => !el.isConnected, { timeout: 4000 }, sheetEl).catch(() => {})
+      else await wait(150)
       continue
     }
     const step = await readStep(page)
-    if (!step) { await wait(120); continue }
+    if (!step) { await nap(page, 40, 120); continue }
     const wrap = await page.$eval('.gl-step', (e) => ({ id: e.dataset.stepId, attempt: Number(e.dataset.attempt) }))
     if (wrap.id !== step.id || wrap.attempt !== step.attempt) {
       log.attrMismatch = `${wrap.id}/${wrap.attempt} vs ${step.id}/${step.attempt}`
@@ -290,11 +375,11 @@ export async function playRun(page, opts) {
     const prev = attempts.get(step.id)
     if (prev !== undefined && wrap.attempt > prev) log.retries.push({ id: step.id, attempt: wrap.attempt, after: i })
     attempts.set(step.id, Math.max(prev ?? 0, wrap.attempt))
-    await wait(120)
+    await nap(page, 0, 120)
     await checkOverflow('step:' + step.type)
     if (!seenTypes.has(step.type)) {
       seenTypes.add(step.type); log.types.push(step.type)
-      await shot(page, `${opts.prefix}-step-${step.type}`)
+      await snapshot(`step-${step.type}`)
     }
     if (step.type === 'write-word') {
       // Generic runs do not write (that needs stroke data and many pointer events): "I can't write right now" never traps.
@@ -304,13 +389,14 @@ export async function playRun(page, opts) {
       if (opts.onWrite) { await opts.onWrite(page, step, log); continue }
       await clickText(page, "I can't write right now", 'button')
       log.write.skipped++
-      await wait(150)
+      await nap(page, 40, 150)
       continue
     }
     log.lastStep = step
     const how = opts.decide(step, i++, wrap)
     if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), step.type, step.id, how)
     if (step.type === 'speak-line') {
+      await opts.beforeSpeak?.(page, step)
       if (opts.onSpeak) { await opts.onSpeak(page, step, log); continue } // custom driver (fake microphone checks)
       await speak(page, how, log, opts)
       continue
@@ -320,7 +406,9 @@ export async function playRun(page, opts) {
     try { await act(page, step, how) } catch (e) { await shot(page, `${opts.prefix}-FAIL-${step.type}`); console.log('act failed', step.id, JSON.stringify(step).slice(0, 400), await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 400))); throw e }
     log.answered++
     await page.waitForSelector('.gl-sheet', { timeout: 6000 })
-    await wait(700) // the answer is spoken ~350 ms after the sheet opens
+    // The answer is spoken ~350 ms after the sheet opens. Only the runs that count word playbacks (opts.trackSaid) sit through it,
+    // and in fast mode only after the step types whose playback they check (see sayChecks in lesson.mjs).
+    if (!page.__fast || (opts.trackSaid && (step.type === 'vocab-choice' || step.type === 'match-pairs'))) await wait(700)
     log.said ??= []
     log.said.push({ type: step.type, mode: step.mode, how, pairs: step.pairs?.length, delta: (await page.evaluate(() => window.__said)) - saidBefore })
     if (how === 'wrong') {
@@ -335,13 +423,17 @@ async function speak(page, how, log, opts) {
   const info = { how, canRecordButton: await exists(page, '.sl-record'), self: false, micMsg: null }
   if (how === 'skip') {
     await clickText(page, 'Skip this one', 'button')
-    await wait(200); log.spoke.push({ ...info, result: 'skipped' }); return
+    await nap(page, 50, 200); log.spoke.push({ ...info, result: 'skipped' }); return
   }
   // Try the microphone (none in headless): must fall back to self-report, not hang or throw.
-  if (info.canRecordButton) { await (await page.$('.sl-record')).click(); await wait(800) }
+  if (info.canRecordButton) {
+    await (await page.$('.sl-record')).click()
+    if (page.__fast) await page.waitForSelector('.sl-self', { timeout: 3000 }).catch(() => {})
+    else await wait(800)
+  }
   info.micMsg = await text(page, '.sl-status')
   info.self = await exists(page, '.sl-self')
-  await shot(page, `${opts.prefix}-step-speak-line-fallback`)
+  if (opts.shots ?? !page.__fast) await shot(page, `${opts.prefix}-step-speak-line-fallback`)
   if (!info.self) { log.spoke.push({ ...info, result: 'no self-report' }); await clickText(page, 'Skip this one'); return }
   await clickText(page, how === 'selfreport-no' ? 'Not yet' : 'Got it', '.sl-self button')
   await page.waitForSelector('.gl-sheet', { timeout: 5000 })
