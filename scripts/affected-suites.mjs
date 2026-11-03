@@ -1,0 +1,127 @@
+// Maps the files changed on this branch to the browser smoke suites worth running locally.
+//
+//   node scripts/affected-suites.mjs                 comma list for `smoke.mjs --only=...` ("" = nothing to run)
+//   node scripts/affected-suites.mjs --explain       also say which rule matched each file (stderr)
+//   node scripts/affected-suites.mjs --base=<ref>    compare against <ref> instead of origin/main
+//   node scripts/affected-suites.mjs --json
+//
+// Changed files = `git diff <base>...HEAD` + uncommitted tracked changes + untracked files.
+// Rules are checked top to bottom, first match wins. A path that matches no rule runs ALL suites (the safe default).
+// GitHub CI always runs every suite in parallel, so this only decides what the *local* gate (`npm run gate`) runs.
+import { execFileSync } from 'node:child_process'
+import { pathToFileURL } from 'node:url'
+
+/** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
+export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'account', 'board', 'invite', 'mic', 'dexie', 'offline']
+const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing']
+
+/** [glob, suites]. `**` crosses folders, `*` does not. Documented in CLAUDE.md. */
+export const RULES = [
+  // Nothing a browser test can see.
+  ['**/*.md', []],
+  ['docs/**', []],
+  ['research/**', []],
+  ['sources/**', []],
+  ['.claude/**', []],
+  ['.github/**', []], // workflows can only be tested by Actions itself
+  ['.githooks/**', []],
+  ['.gitignore', []],
+  ['.gitattributes', []],
+  ['scripts/**', []],
+  ['app/src/**/*.test.*', []], // unit tests run in `npm run check`
+  ['app/src/**/__tests__/**', []],
+  ['worker/**/*.test.*', []],
+  ['shared/**/*.test.*', []],
+  // Worker / shared contract: the account-backed suites.
+  ['worker/**', ['account', 'board', 'invite']],
+  ['shared/**', ['account', 'board', 'invite']],
+  ['wrangler*.jsonc', ['account', 'board', 'invite']],
+  // App features.
+  ['app/src/components/Leaderboard*', ['board', 'invite', 'home']],
+  ['app/src/components/Focus*', ['board', 'invite', 'home']],
+  ['app/src/components/Invite*', ['board', 'invite', 'home']],
+  ['app/src/lib/xp/**', ['xp', 'progress', 'home', 'lesson']],
+  ['app/src/components/exercises/Write*', ['write']],
+  ['app/public/lessons/**', ['lesson', 'home']],
+  ['app/scripts/lesson-*', ['lesson', 'home']],
+  ['app/scripts/lesson-overrides/**', ['lesson', 'home']],
+  ['app/src/**/*.css', STYLE],
+  ['app/index.html', STYLE],
+  // The e2e suite itself: a lib file maps to the suite it implements; shared plumbing runs everything.
+  ['e2e/artifacts/**', []],
+  ['e2e/lib/lesson.mjs', ['lesson']],
+  ['e2e/lib/home.mjs', ['home']],
+  ['e2e/lib/xp.mjs', ['xp']],
+  ['e2e/lib/progress.mjs', ['progress']],
+  ['e2e/lib/mastery.mjs', ['mastery']],
+  ['e2e/lib/write.mjs', ['write']],
+  ['e2e/lib/sentences.mjs', ['sentences']],
+  ['e2e/lib/landing.mjs', ['landing']],
+  ['e2e/lib/account.mjs', ['account']],
+  ['e2e/lib/board.mjs', ['board']],
+  ['e2e/lib/invite.mjs', ['invite']],
+  ['e2e/lib/mic.mjs', ['mic']],
+  ['e2e/lib/data.mjs', ['dexie', 'offline']],
+  // Anything else (harness.mjs, server.mjs, smoke.mjs, fixtures, lockfiles, other app/src/**, package.json, ...) falls through to ALL.
+]
+
+const toRegExp = (glob) =>
+  new RegExp(
+    '^' +
+      glob
+        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*\*\//g, '\u0001')
+        .replace(/\*\*/g, '\u0002')
+        .replace(/\*/g, '[^/]*')
+        .replace(/\u0001/g, '(?:.*/)?')
+        .replace(/\u0002/g, '.*') +
+      '$',
+  )
+const compiled = RULES.map(([glob, suites]) => ({ glob, suites, rx: toRegExp(glob) }))
+
+/** @returns {{ file: string, rule: string, suites: string[] }[]} */
+export function classify(files) {
+  return files.map((raw) => {
+    const file = raw.replace(/\\/g, '/').replace(/^\.\//, '')
+    const hit = compiled.find((r) => r.rx.test(file))
+    if (!hit) return { file, rule: '(no rule: run everything)', suites: ALL_SUITES }
+    return { file, rule: hit.glob, suites: hit.suites }
+  })
+}
+
+/** Suites to run for a list of changed files, in canonical (smoke.mjs) order. */
+export function suitesFor(files) {
+  const set = new Set(classify(files).flatMap((c) => c.suites))
+  return ALL_SUITES.filter((s) => set.has(s))
+}
+
+const git = (args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).split(/\r?\n/).filter(Boolean)
+
+/** Files changed vs. base (committed on this branch), plus uncommitted and untracked. Returns null when the base ref does not exist. */
+export function changedFiles(base = 'origin/main') {
+  let committed
+  try {
+    committed = git(['diff', '--name-only', `${base}...HEAD`])
+  } catch {
+    return null
+  }
+  return [...new Set([...committed, ...git(['diff', '--name-only', 'HEAD']), ...git(['ls-files', '--others', '--exclude-standard'])])]
+}
+
+/** The suites to run for the current checkout (ALL when the base is missing). */
+export function currentSuites(base = 'origin/main', explain = false) {
+  const files = changedFiles(base)
+  if (files === null) {
+    console.error(`affected-suites: cannot diff against ${base} (run \`git fetch origin\`); running ALL suites`)
+    return ALL_SUITES
+  }
+  if (explain) for (const c of classify(files)) console.error(`  ${c.file}  <-  ${c.rule}  =>  ${c.suites.join(',') || '(none)'}`)
+  return suitesFor(files)
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const args = process.argv.slice(2)
+  const base = args.find((a) => a.startsWith('--base='))?.slice(7) || 'origin/main'
+  const suites = currentSuites(base, args.includes('--explain'))
+  console.log(args.includes('--json') ? JSON.stringify(suites) : suites.join(','))
+}

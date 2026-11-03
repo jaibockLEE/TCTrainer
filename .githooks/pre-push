@@ -1,3 +1,4 @@
 #!/bin/sh
-# Runs the same checks as CI before anything is pushed. Skip once with `git push --no-verify`.
-exec npm run check
+# Runs the same checks as CI before anything is pushed, but skips them when `npm run check` already passed on exactly the
+# content being pushed (see scripts/check.mjs). Skip once with `git push --no-verify`.
+exec node scripts/check.mjs --for-push

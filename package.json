@@ -7,7 +7,9 @@
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "typecheck": "tsc -p shared && tsc -p worker",
-    "check": "npm run typecheck && npm test && npm run check --prefix app",
+    "check": "node scripts/check.mjs",
+    "check:run": "npm run typecheck && npm test && npm run check --prefix app",
+    "gate": "node scripts/gate.mjs",
     "prepare": "node scripts/setup-hooks.mjs"
   },
   "devDependencies": {
