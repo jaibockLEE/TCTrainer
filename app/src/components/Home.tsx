@@ -95,8 +95,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
     for (const l of LESSONS) m.set(l.book, [...(m.get(l.book) ?? []), lessonKey(l.book, l.lesson)])
     return (b: number) => m.get(b) ?? []
   }, [])
-  const [openBooks, setOpenBooks] = useState(() => booksOpenOnLoad(BOOKS, keysOfBook, settings.activeLessons))
   const [manualBooks, setManualBooks] = useState<Record<number, boolean>>(sessionToggles)
+  const [openBooks, setOpenBooks] = useState(() => booksOpenOnLoad(BOOKS, keysOfBook, settings.activeLessons, manualBooks))
   useEffect(() => {
     const add = booksToAdd(openBooks, manualBooks, BOOKS, keysOfBook, settings.activeLessons)
     if (add.length) setOpenBooks((o) => new Set([...o, ...add]))
