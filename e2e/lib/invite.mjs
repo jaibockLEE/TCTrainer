@@ -1,6 +1,6 @@
 // Group invite links (#join=CODE) against the FAKE board server from board.mjs (puppeteer request interception).
-// Covers: link opened signed out -> landing banner (no group name) -> sign in -> Friends "Join this group" card -> joined (still hidden
-// until the learner opts in); already signed in -> card straight away; "Not now"; garbage fragment ignored and the URL cleaned;
+// Covers: link opened signed out -> landing banner (no group name) -> sign in -> Friends "Join this group" card -> joined (shown on the board
+// by default; unticking "Show me" joins hidden); already signed in -> card straight away; "Not now"; garbage fragment ignored and the URL cleaned;
 // a wrong/rotated code -> friendly message and the invite is forgotten; Friends off -> calm notice; layout at 320/390 light/dark.
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, env, errors, newPage, wait } from './harness.mjs'
@@ -69,16 +69,17 @@ export async function invite() {
     await page.waitForSelector('.lb-invite', { timeout: 10000 })
     check('after sign-in: lands on the Friends tab with the "Join this group" card', await page.evaluate(() => /invited to join a group/.test(document.querySelector('.lb-invite')?.innerText ?? '') && document.querySelector('nav.tabs button.active')?.textContent === 'Friends'))
     const c = await text('.lb-invite')(page)
-    check('card: code prefilled, "Join this group", "Not now", opt-in reassurance, installed-app hint', /ABCD 2345/.test(c) && /Join this group/.test(c) && /Not now/.test(c) && /hidden from the group until you choose/.test(c) && /Signed in on the app already\? Open Settings → Account to sign in there too/.test(c), c)
-    check('card: shows the learner\'s nickname before they appear anywhere', /Your nickname: Brave Otter/.test(c), c)
+    check('card: code prefilled, "Join this group", "Not now", installed-app hint', /ABCD 2345/.test(c) && /Join this group/.test(c) && /Not now/.test(c) && /Signed in on the app already\? Open Settings → Account to sign in there too/.test(c), c)
+    check('card: the Show-me box is ticked by default, names the nickname and emoji, promises no email, and points to Settings; no "stay hidden" copy', await page.$eval('.lb-invite .lb-showme input', (i) => i.checked) && /Show me on this group's board as Brave Otter 🦦 \(your email is never shown\)\. You can hide yourself any time in Friends → Settings\./.test(c) && !/stay hidden|until you choose/.test(c), c)
+    check('card: the Show-me row is at least 44px tall', await page.$eval('.lb-invite .lb-showme label', (e) => e.getBoundingClientRect().height >= 43.5))
     check('card: buttons are at least 44px tall', await sizesOk(page, '.lb-invite button'))
     await page.screenshot({ path: resolve(ARTIFACTS, 'invite-card-390.png'), fullPage: true }).catch(() => {})
     await press(page, 'Join this group', '.lb-invite button')
     await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
     const join = fake.calls.find((x) => x.path === '/api/board/join')
-    check('join: one POST /api/board/join with just the code and X-TCT', fake.calls.filter((x) => x.path === '/api/board/join').length === 1 && join.body.code === CODE && Object.keys(join.body).length === 1 && join.tct === '1', JSON.stringify(join))
+    check('join: one POST /api/board/join with the code, visible:true and X-TCT', fake.calls.filter((x) => x.path === '/api/board/join').length === 1 && join.body.code === CODE && join.body.visible === true && Object.keys(join.body).length === 2 && join.tct === '1', JSON.stringify(join))
     check('joined: the card and the stored invite are gone', !(await page.$('.lb-invite')) && (await stored(page)) === null)
-    check('joined: still hidden until the learner opts in (privacy step honoured)', fake.profile.visible === false && /You are hidden from your group/.test(await lbText(page)))
+    check('joined: shown on the board by default, no hidden card, other members listed', fake.profile.visible === true && !/can't see you/.test(await lbText(page)) && (await page.$$eval('table.lb-table tbody th[scope=row]', (r) => r.length)) >= 10)
     await page.browserContext().close()
   }
 
@@ -94,6 +95,18 @@ export async function invite() {
     await page.reload({ waitUntil: 'networkidle0' })
     await wait(300)
     check('Not now: the card does not come back after a reload', !(await page.$('.lb-invite')))
+    await page.browserContext().close()
+  }
+
+  // ---- untick "Show me": joins hidden ------------------------------------------------------------------------------
+  {
+    const { page, fake } = await open(ctx, `#join=${CODE}`, {})
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    await page.click('.lb-invite .lb-showme input')
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
+    const join = fake.calls.find((x) => x.path === '/api/board/join')
+    check('unticked: join is sent with visible:false and they stay hidden, with no nag card', join.body.visible === false && fake.profile.visible === false && !/can't see you/.test(await lbText(page)))
     await page.browserContext().close()
   }
 

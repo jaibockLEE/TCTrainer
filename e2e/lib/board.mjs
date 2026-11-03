@@ -36,7 +36,7 @@ const LESSON_ID = /^[1-9]\d?-[1-9]\d?$/
 
 /** One fake backend per page. `s` is its mutable state (read it in checks).
  *  focus: lesson ids the class group (already joined by code ABCD2345) has as its weekly focus; ownClass: the signed-in admin owns that group. */
-export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false } = {}) {
+export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, hiddenMember = false } = {}) {
   const s = {
     leaderboard, signedIn, customNames, role, admins: [{ email: 'teacher@example.com', signedUp: true, since: 1 }], offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
     profile: { visible: false, showRank: true, custom: null, avatar: '🦦', nick: 'Brave Otter' },
@@ -57,6 +57,7 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
     return g
   }
   const classGroup = joinClass()
+  if (hiddenMember) s.groups.push(classGroup) // a member from before joins were visible by default: in the group, profile still hidden
   const meKey = (g) => key(g.id, 'me')
   const nickOf = () => s.profile.custom ?? s.profile.nick
   const canManage = (g) => s.role === 'super' || (s.role === 'admin' && !!g.ownerMe)
@@ -94,7 +95,7 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
     }
     const meE = entries.find((e) => e.isMe)
     return {
-      group: { id: g.id, name: g.name, memberCount: g.members.length + 1 }, week, view, generatedAt: Date.now(), ...(view === 'focus' ? { focus: memberFocus(g) } : {}), rows,
+      group: { id: g.id, name: g.name, memberCount: g.members.length + 1, shownCount: entries.length }, week, view, generatedAt: Date.now(), ...(view === 'focus' ? { focus: memberFocus(g) } : {}), rows,
       me: { key: mine.key, nickname: mine.nickname, avatar: mine.avatar, xp: mine.xp, ...(view === 'focus' ? {} : { activeDays: mine.days }), visible: s.profile.visible, showRank: s.profile.showRank, ...(s.profile.showRank && s.profile.visible ? { rank: meE.rank } : {}) },
     }
   }
@@ -168,6 +169,7 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
         { key: key(id, 'Calm'), nick: 'Calm Panda', avatar: '🐼', role: 'member', reported: false, xp: 10, days: 1, lastXp: 0, lastDays: 0 },
         { key: key(id, 'Odd'), nick: 'Odd Fox', avatar: '🦊', role: 'member', reported: true, xp: 20, days: 1, lastXp: 0, lastDays: 0 },
       ] }
+      if (s.groups.length === 0) s.profile.visible = true // a group admin starts out visible
       s.groups.push(g)
       return reply(req, 201, { group: groupJson(g), code: NEW_CODE })
     }
@@ -176,7 +178,7 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
       const code = String(body.code ?? '')
       const g = [classGroup, ...s.groups].find((x) => x.code === code)
       if (!g) return reply(req, 400, { error: 'bad_code', message: 'That code did not work' })
-      if (!s.groups.includes(g)) s.groups.push(g)
+      if (!s.groups.includes(g)) { s.groups.push(g); s.profile.visible = body.visible !== false } // new members are shown unless they chose to hide
       return reply(req, 200, { group: groupJson(g) })
     }
     const foc = /^\/api\/board\/groups\/([^/]+)\/focus$/.exec(p)
@@ -318,15 +320,19 @@ export async function board() {
   fake.rateLimited = false
   await page.$eval('.lb-code', (i) => i.select()); await page.keyboard.press('Backspace')
   await page.type('.lb-code', 'abcd-2345')
+  const sm = await page.$eval('.lb-showme', (e) => ({ text: e.innerText.replace(/\s+/g, ' '), ticked: e.querySelector('input').checked, h: e.querySelector('label').getBoundingClientRect().height }))
+  check('join form: the "Show me" box is ticked by default with the nickname, emoji, email promise and Settings hint', sm.ticked && /Show me on this group's board as Brave Otter 🐼 \(your email is never shown\)\. You can hide yourself any time in Friends → Settings\./.test(sm.text) && sm.h >= 43.5, JSON.stringify(sm))
+  check('join form: no leftover "you stay hidden" wording', !/stay hidden|keeps you hidden/i.test((await lbText(page)) ?? ''))
   await click(page, 'Join group')
   await page.waitForSelector('table.lb-table', { timeout: 6000 })
   const join = fake.calls.filter((c) => c.path === '/api/board/join').pop()
-  check('right code sent normalised as ABCD2345 with X-TCT', join.body.code === 'ABCD2345' && join.tct === '1', JSON.stringify(join.body))
+  check('right code sent normalised as ABCD2345 with X-TCT, and visible:true', join.body.code === 'ABCD2345' && join.body.visible === true && join.tct === '1', JSON.stringify(join.body))
+  check('joined and shown: the board lists the other members', (await page.$$eval('table.lb-table tbody th[scope=row]', (r) => r.length)) >= 10)
   check('joined: focus moves to the board heading and the live region announces it', (await focusedId(page)) === 'lb-step-h' && /You joined Class 3B/.test(await page.$eval('.lb-notice[role=status][aria-live=polite]', (e) => e.textContent)))
 
   // ---- the board ---------------------------------------------------------------------------------------------
   t = await lbText(page)
-  check('board: group name, member count, week and view controls', /Class 3B/.test(t ?? '') && /15 members/.test(t ?? '') && /Weekly XP/.test(t ?? '') && /Steady learners/.test(t ?? ''))
+  check('board: group name, member count, week and view controls', /Class 3B/.test(t ?? '') && /15 members, 15 shown on the board/.test(t ?? '') && /Weekly XP/.test(t ?? '') && /Steady learners/.test(t ?? ''))
   check('board: supportive copy and no loss / pressure words', /This week you have earned 70 XP and practised on 2 of 7 days/.test(t ?? '') && !/overtaken|demot|relegat|lost|losing|hurry|ends in|countdown|left to/i.test(t ?? ''), t ?? '')
   const tbl = await page.evaluate(() => {
     const tb = document.querySelector('table.lb-table')
@@ -419,8 +425,9 @@ export async function board() {
   await waitText(page, /You are hidden from your group/)
   await click(page, 'Back to board')
   await waitText(page, /hidden from your group/)
-  check('hidden from group: the board says so and offers "Show me to my group"', /Show me to my group/.test((await lbText(page)) ?? ''))
-  await click(page, 'Show me to my group')
+  check('hidden member: the one-time card says others cannot see them yet and offers both choices (44px)', /Other members can't see you on the board yet\./.test((await lbText(page)) ?? '') && /Show me on the board/.test((await lbText(page)) ?? '') && /Keep me hidden/.test((await lbText(page)) ?? '') && await page.$$eval('.lb-banner button', (bs) => bs.length === 2 && bs.every((b) => b.getBoundingClientRect().height >= 43.5)))
+  check('hidden member: the header counts one member not shown, without naming anyone', /15 members, 14 shown on the board/.test((await lbText(page)) ?? ''))
+  await click(page, 'Show me on the board')
   await waitFor(page, () => document.querySelector('table.lb-table td.lb-rank'))
   check('showing me again puts the ranked board back', fake.profile.visible === true)
 
@@ -937,5 +944,98 @@ export async function boardFocus() {
   for (let i = errors.length - 1; i >= errors0; i--) {
     if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 4(00|01|03|04|29)/.test(errors[i])) errors.splice(i, 1)
   }
+  await ctx.close()
+}
+
+/** Joining shows the learner by default; a member from before that rule sees a one-time "show me" card. */
+export async function boardVisibility() {
+  console.log('\n== Friends: visible by default, "Show me" choice before joining, one-time card for hidden members ==')
+  const ctx = await env.browser.createBrowserContext()
+  const errors0 = errors.length
+  const goFriends = async (p) => {
+    await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+    await tab(p, 'Friends')
+    await p.waitForSelector('section.lb #lb-step-h')
+  }
+
+  // ---- untick "Show me": the join is sent with visible:false and the learner stays hidden, without a nag card --------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'user' })
+    await goFriends(p)
+    await click(p, 'Turn on and join a group')
+    await waitText(p, /Find your group/)
+    await p.type('.lb-code', 'abcd2345')
+    await p.click('.lb-showme input')
+    check('unticking works: the box is now unticked', !(await p.$eval('.lb-showme input', (i) => i.checked)))
+    await click(p, 'Join group')
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    const join = f.calls.filter((c) => c.path === '/api/board/join').pop()
+    check('unticked join sends visible:false and the learner is hidden', join.body.visible === false && f.profile.visible === false, JSON.stringify(join.body))
+    const t = (await lbText(p)) ?? ''
+    check('they chose to hide, so there is no "can\'t see you yet" card, and the header counts them out', !/can't see you/.test(t) && /15 members, 14 shown on the board/.test(t), t)
+    await p.close()
+  }
+
+  // ---- existing hidden member: one-time card, Keep me hidden is remembered ---------------------------------------------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'user', hiddenMember: true })
+    await goFriends(p)
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    check('hidden member of a group: the board lists the other members', (await p.$$eval('table.lb-table tbody th[scope=row]', (r) => r.length)) === 10 && !/\(You\)/.test((await lbText(p)) ?? ''))
+    const t = (await lbText(p)) ?? ''
+    check('hidden member: calm one-time card with both choices', /Other members can't see you on the board yet\./.test(t) && /Show me on the board/.test(t) && /Keep me hidden/.test(t) && !/stay hidden|keeps you hidden/i.test(t), t)
+    await snap(p, 'hidden-card-light-390')
+    await click(p, 'Keep me hidden')
+    await wait(150)
+    check('Keep me hidden: card gone, nothing is changed on the server', !(await p.$('.lb-banner')) && f.profile.visible === false && !f.calls.some((c) => c.path === '/api/board/profile'))
+    await p.reload({ waitUntil: 'networkidle0' })
+    await goFriends(p)
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    check('after a reload the card does not come back on this device', !(await p.$('.lb-banner')))
+    await p.close()
+  }
+
+  // ---- existing hidden member: Show me is immediate -----------------------------------------------------------------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'user', hiddenMember: true })
+    await goFriends(p)
+    await p.waitForSelector('.lb-banner', { timeout: 6000 })
+    await click(p, 'Show me on the board')
+    await waitFor(p, () => document.querySelector('table.lb-table td.lb-rank') && !document.querySelector('.lb-banner'))
+    check('Show me on the board: the profile is visible at once and the board lists them with the others', f.profile.visible === true && (await p.$$eval('table.lb-table tbody th[scope=row]', (r) => r.length)) === 13 && /\(You\)/.test((await lbText(p)) ?? ''))
+    await p.close()
+  }
+
+  // ---- layout: the join form tick box and the card at 320/390, light/dark ---------------------------------------------
+  for (const w of [390, 320]) {
+    for (const scheme of ['light', 'dark']) {
+      const lctx = await env.browser.createBrowserContext()
+      const p = await newPage(lctx, { tag: TAG, width: w, scheme })
+      await open(p, { role: 'user' })
+      await goFriends(p)
+      await click(p, 'Turn on and join a group')
+      await waitText(p, /Find your group/)
+      await p.$eval('.lb-showme', (e) => e.scrollIntoView({ block: 'center' }))
+      check(`join form with the Show me box: no overflow, box row 44px (${w}px, ${scheme})`, await noOverflow(p) && await p.$eval('.lb-showme label', (e) => e.getBoundingClientRect().height >= 43.5 && e.getBoundingClientRect().right <= window.innerWidth))
+      await snap(p, `showme-join-${scheme}-${w}`)
+      await lctx.close()
+      const hctx = await env.browser.createBrowserContext()
+      const h = await newPage(hctx, { tag: TAG, width: w, scheme })
+      await open(h, { role: 'user', hiddenMember: true })
+      await goFriends(h)
+      await h.waitForSelector('.lb-banner', { timeout: 6000 })
+      check(`one-time card: no overflow, buttons 44px and inside the viewport (${w}px, ${scheme})`, await noOverflow(h) && await h.$$eval('.lb-banner button', (bs) => bs.length === 2 && bs.every((b) => { const r = b.getBoundingClientRect(); return r.height >= 43.5 && r.left >= 0 && r.right <= window.innerWidth })))
+      if (!(w === 390 && scheme === 'light')) await snap(h, `hidden-card-${scheme}-${w}`)
+      await hctx.close()
+    }
+  }
+
+  for (let i = errors.length - 1; i >= errors0; i--) {
+    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 4(00|01|03|04|29)/.test(errors[i])) errors.splice(i, 1)
+  }
+  check('visibility suite: no page errors', errors.length === errors0, errors.slice(errors0).join(' | '))
   await ctx.close()
 }

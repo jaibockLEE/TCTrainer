@@ -44,7 +44,7 @@ try {
     ['sentences', async () => (await import('./lib/sentences.mjs')).sentences()],
     ['landing', async () => (await import('./lib/landing.mjs')).landing()],
     ['account', async () => (await import('./lib/account.mjs')).account()],
-    ['board', async () => { const m = await import('./lib/board.mjs'); await m.board(); await m.boardFocus() }],
+    ['board', async () => { const m = await import('./lib/board.mjs'); await m.board(); await m.boardFocus(); await m.boardVisibility() }],
     ['invite', async () => (await import('./lib/invite.mjs')).invite()],
     ['mic', async () => (await import('./lib/mic.mjs')).mic()],
     ['dexie', async () => (await import('./lib/data.mjs')).dexie()],

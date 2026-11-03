@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { clearPendingInvite, usePendingInvite } from '../lib/invite'
 import { joinWithCode, type BoardFailure, type BoardState } from '../lib/leaderboard'
-import { failureCopy, showCode } from './leaderboardModel'
+import { failureCopy, rememberShowMeAnswer, showCode } from './leaderboardModel'
 import { ShowMeCheck } from './ShowMeCheck'
 import './leaderboard.css'
 
@@ -40,7 +40,7 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
     if (s.busy) return
     setErr('')
     const res = await joinWithCode(code, show)
-    if (res.ok) { clearPendingInvite(); say(`You joined ${res.data.name}.`); return }
+    if (res.ok) { if (!show) { try { rememberShowMeAnswer(localStorage) } catch { /* ignore */ } } clearPendingInvite(); say(`You joined ${res.data.name}.`); return }
     if (FINAL.includes(res.kind)) { clearPendingInvite(); setClosed(closedCopy(res.kind)) } else setErr(failureCopy(res.kind))
   }
   return (

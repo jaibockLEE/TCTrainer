@@ -178,7 +178,7 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
     if (!codeComplete(code) || s.busy) return
     setErr('')
     const res = await joinWithCode(code, show)
-    if (res.ok) { say(`You joined ${res.data.name}.`); setCode(''); setShow(true) } else setErr(failureCopy(res.kind))
+    if (res.ok) { if (!show) rememberShowMeAnswer(store()); say(`You joined ${res.data.name}.`); setCode(''); setShow(true) } else setErr(failureCopy(res.kind))
   }
   return (
     <form className="lb-card lb-form" onSubmit={submit}>
