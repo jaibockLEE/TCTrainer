@@ -1,4 +1,5 @@
 import { PAGE_SCHEMA, type LessonsPage, type SyncLesson } from '../pages'
+import { mergePrefs, prefsEmpty } from './prefs'
 import { canon, clone, cmpNum, cmpStr, isObj, maxNum, mergeExtras, mergeMaps, mergedSchema, num, type Obj } from './util'
 
 const KNOWN = new Set(['lessonId', 'completedAt', 'runs', 'bestAccuracy', 'lastAccuracy', 'xpTotal', 'runsToday', 'missed'])
@@ -43,5 +44,11 @@ export function mergeLesson(a: Obj, b: Obj): Obj {
 /** runs/bestAccuracy/xpTotal/completedAt max; lastAccuracy + missed from the later completedAt; runsToday from the later date or larger n. */
 export function mergeLessons(stored?: unknown, incoming?: unknown): LessonsPage {
   const s: Obj = isObj(stored) ? stored : {}, i: Obj = isObj(incoming) ? incoming : {}
-  return { schema: mergedSchema(s, i, PAGE_SCHEMA), lessons: mergeMaps(s.lessons, i.lessons, mergeLesson) as Record<string, SyncLesson> }
+  const out: LessonsPage = { schema: mergedSchema(s, i, PAGE_SCHEMA), lessons: mergeMaps(s.lessons, i.lessons, mergeLesson) as Record<string, SyncLesson> }
+  // Synced preferences (lesson ticks, a few settings) ride on this page; absent on both sides: the page is unchanged.
+  if (s.prefs !== undefined || i.prefs !== undefined) {
+    const prefs = mergePrefs(s.prefs, i.prefs)
+    if (!prefsEmpty(prefs)) out.prefs = prefs
+  }
+  return out
 }

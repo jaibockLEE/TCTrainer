@@ -10,6 +10,8 @@ export { mergeCards, mergeDays, mergeLessons, mergeMastery, mergeReviews }
 export { mergeCard, cardBeats } from './cards'
 export { mergeDay } from './days'
 export { mergeLesson } from './lessons'
+export { mergePrefs, normalisePrefs, prefsCanon, prefsEmpty, SYNCED_VALUE_KEYS, MAX_PREF_SEL, MAX_PREF_VALS } from './prefs'
+export type { SyncPrefs, SelEntry, ValEntry, PrefValue } from './prefs'
 export { mergeMasteryRow, PASS_DAYS_KEPT } from './mastery'
 
 /**

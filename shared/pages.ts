@@ -12,6 +12,7 @@
  *   of the page map equals it (validated).
  */
 import { SYNC_SCHEMA } from './constants'
+import type { SyncPrefs } from './merge/prefs'
 import type { PageKind } from './types'
 
 export const PAGE_SCHEMA = SYNC_SCHEMA
@@ -110,6 +111,8 @@ export interface SyncLesson {
 export interface LessonsPage {
   schema: number
   lessons: Record<string, SyncLesson>
+  /** Learner preferences that follow the account (lesson ticks + a small allowlist of settings); see shared/merge/prefs.ts. */
+  prefs?: SyncPrefs
 }
 
 export interface SyncWritingAttempt { m: number; d: string; mode: 'guided' | 'blind'; [extra: string]: unknown }
