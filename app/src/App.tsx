@@ -10,6 +10,7 @@ import { NotificationPrompt } from './components/NotificationPrompt'
 import { ProgressView } from './components/ProgressView'
 import { Review } from './components/Review'
 import { SettingsView } from './components/SettingsView'
+import { StreakChip } from './components/StreakChip'
 import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
 import { useActiveTimer } from './lib/activeTime'
@@ -102,8 +103,9 @@ function AppMain() {
       <AppStatus />
       <InviteNotice />
       <NotificationPrompt />
-      <header className="top">
+      <header className="top top-row">
         <h1><span className="brand-mark">TC</span> Trainer</h1>
+        {(view.name === 'home' || (view.name === 'friends' && !friends)) && <StreakChip key={homeKey} />}
       </header>
       <main>
         {(view.name === 'home' || (view.name === 'friends' && !friends)) && (

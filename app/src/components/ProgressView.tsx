@@ -1,33 +1,14 @@
 import { useState } from 'react'
 import { setWeeklyGoal, updateSettings, useSettings } from '../lib/settings'
-import { WEEKLY_PRESETS, goalFraction, levelFor, useLifetimeXp, useWeekly } from '../lib/xp'
-import { AnimatedBar } from './AnimatedBar'
+import { WEEKLY_PRESETS, useWeekly } from '../lib/xp'
 import {
   GOAL_MAX, GOAL_MIN, GOAL_STEP, barChartModel, chartSummary, compareLine, dateKey, formatXp, lineChartModel, paceLabel,
   parseCustomGoal, pointsAttr, presetFor, recapText, tableRows, weekLabel, weekName, type WeekLike,
 } from './progressModel'
 import { MasterySection } from './MasterySection'
-import { xpBarModel } from './xpView'
+import { XpBar } from './XpBar'
 import './xp.css'
 import './progress.css'
-
-/** Level, tier and lifetime XP: the same bar as the Home card. */
-function LevelSection({ xp }: { xp: number }) {
-  const m = xpBarModel(xp, levelFor(xp))
-  return (
-    <section className="panel pv-panel" aria-labelledby="pv-level">
-      <h3 id="pv-level" className="pv-h">Level</h3>
-      <div className="xp-row">
-        <strong className="xp-level">{m.heading}</strong>
-        <span className="xp-detail">{m.detail}</span>
-      </div>
-      <div className="xp-track" role="progressbar" aria-label="Progress to the next level" aria-valuemin={0} aria-valuemax={m.max} aria-valuenow={m.now} aria-valuetext={m.valueText}>
-        <AnimatedBar id="xp:level" value={m.fraction} className="xp-fill" />
-      </div>
-      <p className="pv-total">Lifetime XP <strong>{formatXp(xp)}</strong></p>
-    </section>
-  )
-}
 
 function Bests({ bests }: { bests: { bestDayXp: number; bestDayDate: string | Date | null; bestWeekXp: number; bestWeekStart: string | Date | null } }) {
   const day = bests.bestDayXp > 0 && bests.bestDayDate
@@ -113,9 +94,6 @@ function GoalSection({ goal, xp, suggestion, weekKey, met }: { goal: number | nu
           <p className="pv-goal-line" data-testid="pv-goal-line">
             {met ? 'Weekly goal met' : <>This week <strong>{formatXp(xp)}</strong> / {formatXp(goal)} XP</>}
           </p>
-          <div className="xp-track" role="progressbar" aria-label="Progress toward the weekly goal" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={Math.min(xp, goal)} aria-valuetext={`${formatXp(Math.min(xp, goal))} of ${formatXp(goal)} XP this week`}>
-            <AnimatedBar id="xp:week" value={goalFraction(xp, goal)} className="xp-fill" />
-          </div>
         </>
       )}
       <GoalPicker goal={goal} suggestion={suggestion} weekKey={weekKey} offer={goal === null} />
@@ -204,13 +182,11 @@ function History({ weeks, goal }: { weeks: WeekLike[]; goal: number | null }) {
 
 export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void }) {
   const { showXp, showWeekly, showMastery } = useSettings()
-  const lifetime = useLifetimeXp()
   const weekly = useWeekly()
 
   if (!showXp) {
     return (
-      <section className="progress-view" aria-labelledby="pv-title">
-        <h2 id="pv-title">Progress</h2>
+      <section className="progress-view" aria-label="Progress">
         <div className="panel pv-panel">
           <p className="note">XP and levels are hidden. You can show them again with “Show XP and levels” in Settings.</p>
           <button type="button" className="secondary" onClick={onOpenSettings}>Open Settings</button>
@@ -227,9 +203,8 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
   const showGoal = showWeekly && !!weekly
 
   return (
-    <section className="progress-view" aria-labelledby="pv-title">
-      <h2 id="pv-title">Progress</h2>
-      {lifetime === null ? <div className="panel xp-loading" aria-busy="true" /> : <LevelSection xp={lifetime} />}
+    <section className="progress-view" aria-label="Progress">
+      <XpBar showLifetime />
       {weekly && <Bests bests={weekly.bests} />}
       {showMastery && <MasterySection />}
       {showGoal && weekly && (

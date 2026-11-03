@@ -65,14 +65,6 @@
 .pv-recap { margin: 0 0 12px; overflow-wrap: anywhere; }
 
 /* Home weekly card */
-.weekly-card { padding: 10px 16px; margin-bottom: 12px; }
-.weekly-card.met { padding: 8px 16px; }
-.weekly-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
-.weekly-row strong, .weekly-title { overflow-wrap: anywhere; }
-.weekly-detail { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
-.weekly-actions { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 2px; }
-.weekly-prompt p { margin: 0; overflow-wrap: anywhere; }
-.weekly-prompt .weekly-detail { margin-top: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .pv-presets button, .pv-svg * { transition: none; animation: none; }

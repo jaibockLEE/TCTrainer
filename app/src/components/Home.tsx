@@ -11,12 +11,11 @@ import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
 import { booksOpenOnLoad, booksToAdd, isBookOpen, rememberToggle, sessionToggles } from '../lib/bookOpen'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { useLessonProgress } from '../lib/lesson/complete'
-import { DailyGoal } from './DailyGoal'
 import { GuidedPanel } from './GuidedPanel'
 import { MasteryBadge } from './MasteryBadge'
 import { lessonMasteryView } from './masteryView'
 import { OfflineChip } from './OfflineBooks'
-import { WeeklyCard } from './WeeklyCard'
+import { StudyCarousel } from './StudyCarousel'
 import { XpBar } from './XpBar'
 
 /** Stability (days) after which a word counts as mastered. */
@@ -109,12 +108,11 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
   }
 
   return (
-    <section className="home">
-      {/* The level and XP bar leads the page; then the daily goal and the primary action; the weekly goal sits below. */}
+    <section className="home" data-ready={progress ? 'true' : undefined}>
+      {/* One XP box (level ring and the week) leads the page; then this week's focus / where you left off, and the guided lessons. */}
       <XpBar onOpenProgress={onOpenProgress} />
-      <DailyGoal progress={progress} />
+      <StudyCarousel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} />
       <GuidedPanel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} />
-      <WeeklyCard onOpenProgress={onOpenProgress} />
       <div className="today panel">
         <h2>Study</h2>
         <ul className="exercise-list">
@@ -208,7 +206,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
                           {learned > mastered && <span className="bar learned" style={{ width: `${((learned - mastered) / ids.length) * 100}%` }} />}
                           {started > learned && <span className="bar started" style={{ width: `${((started - learned) / ids.length) * 100}%` }} />}
                         </span>
-                        {mv && mv.pct > 0 && <MasteryBadge variant="mini" pct={mv.pct} badge={mv.badge} />}
+                        {/* A fixed slot, so the bar is the same size whether or not a mastery percent shows. */}
+                        <span className="lesson-mastery-slot">{mv && mv.pct > 0 && <MasteryBadge variant="mini" pct={mv.pct} badge={mv.badge} />}</span>
                         <span className="lesson-count">{learned}/{ids.length}</span>
                       </button>
                       {guidedIds.has(key) && (

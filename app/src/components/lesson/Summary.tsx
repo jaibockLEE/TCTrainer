@@ -93,7 +93,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
       )}
       {summary.writing.done + summary.writing.skipped > 0 && (
         <p className="note gl-writing" data-testid="writing-summary">
-          Writing: {summary.writing.done} of {summary.writing.done + summary.writing.skipped} character{summary.writing.done + summary.writing.skipped === 1 ? '' : 's'} practised
+          Writing: {summary.writing.done} of {summary.writing.done + summary.writing.skipped} character{summary.writing.done + summary.writing.skipped === 1 ? '' : 's'} practiced
           {summary.writing.qualified > 0 ? ` (${summary.writing.qualified} qualified)` : ''}
         </p>
       )}

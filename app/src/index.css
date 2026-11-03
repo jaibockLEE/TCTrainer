@@ -112,12 +112,15 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .check { padding: 12px 4px; }
 .check input { width: 20px; height: 20px; accent-color: var(--accent); }
 .lesson-open {
-  flex: 1; display: flex; align-items: center; gap: 12px;
+  flex: 1; display: flex; align-items: center; gap: 8px;
   background: none; border: none; padding: 12px 0; text-align: left;
 }
 .lesson-name { width: 76px; flex-shrink: 0; font-weight: 600; }
-.lesson-count { width: 48px; text-align: right; color: var(--muted); font-size: 0.85rem; }
-.progress { flex: 1; height: 10px; border-radius: 5px; background: var(--surface-2); display: flex; gap: 2px; overflow: hidden; }
+.lesson-count { width: 48px; flex-shrink: 0; text-align: right; color: var(--muted); font-size: 0.85rem; }
+/* Fixed slots either side of the bar, so every row's bar has the same width whatever badges the row shows. */
+.lesson-mastery-slot { flex: 0 0 40px; width: 40px; display: flex; justify-content: flex-end; min-width: 0; }
+.lesson-mastery-slot .mastery-mini { min-width: 0; }
+.progress { flex: 1 1 0; min-width: 0; height: 10px; border-radius: 5px; background: var(--surface-2); display: flex; gap: 2px; overflow: hidden; }
 .bar { display: inline-block; height: 100%; }
 .bar.mastered { background: var(--mastered); }
 .bar.learned { background: var(--learned); }

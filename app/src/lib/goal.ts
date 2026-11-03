@@ -136,7 +136,8 @@ async function countedDays(): Promise<Set<string>> {
   return new Set((await db.days.toArray()).filter(dayCounts).map((d) => d.date))
 }
 
-async function streakNow(now: Date): Promise<Streak> {
+/** The streak as of `now` (for the counter in the header). */
+export async function streakNow(now: Date): Promise<Streak> {
   return streaks(await countedDays(), today(now))
 }
 

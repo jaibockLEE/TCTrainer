@@ -53,6 +53,68 @@ export function xpBarModel(xp: number, lv: LevelLike): XpBarModel {
   return { heading, detail, fraction, now: lv.into, max: lv.span, valueText: `${heading}, ${fresh ? 'no XP yet. ' : ''}${detail}` }
 }
 
+export interface RingModel {
+  /** The number inside the ring. */
+  level: number
+  fraction: number
+  now: number
+  max: number
+  /** "Level 13, 390 XP to level 14". */
+  valueText: string
+}
+
+/** The level ring: the number, how far round it is, and the sentence for assistive tech (never just the colour). */
+export function ringModel(xp: number, lv: LevelLike): RingModel {
+  const m = xpBarModel(xp, lv)
+  const name = lv.level < 1 ? 'Getting started' : `Level ${lv.level}`
+  return { level: lv.level, fraction: m.fraction, now: m.now, max: m.max, valueText: `${name}, ${m.valueText.slice(m.heading.length + 2)}` }
+}
+
+/** Accessible name of the header streak counter: "5 day streak", or a calm "No streak yet". */
+export function streakLabel(days: number, lit: boolean, freezes = 0): string {
+  const parts = [days > 0 ? `${days} day streak` : 'No streak yet', days > 0 && !lit ? "today's goal not done yet" : '', freezes > 0 ? `${freezes} streak freeze saved` : '']
+  return parts.filter(Boolean).join(', ')
+}
+
+export interface WeekBoxModel {
+  /** 'goal': heading toward a chosen goal; 'met': the goal is reached; 'open': no goal chosen. */
+  kind: 'goal' | 'met' | 'open'
+  label: string
+  /** The bar's width 0..1, or null when there is nothing to measure against. */
+  fraction: number | null
+  now: number
+  max: number
+  valueText: string
+  /** Small second line, calm: what a goal could be. Empty when not needed. */
+  hint: string
+}
+
+const xpText = (n: number) => Math.round(Number.isFinite(n) ? n : 0).toLocaleString('en-US')
+
+/** The weekly part of the XP box. `suggestion` is only a guide and is never applied for the learner. */
+export function weekBoxModel(xp: number, goal: number | null, suggestion: number | null): WeekBoxModel {
+  const week = Math.max(0, xp)
+  if (goal !== null && goal > 0) {
+    const shown = Math.min(week, goal)
+    const met = week >= goal
+    return {
+      kind: met ? 'met' : 'goal',
+      label: met ? 'Weekly goal met' : `This week ${xpText(week)} / ${xpText(goal)} XP`,
+      fraction: clamp01(week / goal), now: shown, max: goal,
+      valueText: met ? `Weekly goal met: ${xpText(week)} XP this week` : `${xpText(shown)} of ${xpText(goal)} XP this week`,
+      hint: '',
+    }
+  }
+  const sug = suggestion !== null && suggestion > 0 ? suggestion : null
+  return {
+    kind: 'open',
+    label: `This week ${xpText(week)} XP`,
+    fraction: sug ? clamp01(week / sug) : null, now: sug ? Math.min(week, sug) : week, max: sug ?? Math.max(1, week),
+    valueText: sug ? `${xpText(week)} XP this week, about ${xpText(sug)} suggested` : `${xpText(week)} XP this week, no weekly goal set`,
+    hint: sug ? `No goal set. About ${xpText(sug)} XP would suit you.` : 'No weekly goal set.',
+  }
+}
+
 export interface RunXpModel {
   gained: number
   leveledUp: boolean
@@ -69,7 +131,7 @@ export function runXpModel(startXp: number, endXp: number, from: LevelLike, to: 
 export function levelUpText(from: LevelLike, to: LevelLike): { title: string; body: string } {
   const title = levelTitle(to)
   const body = to.tier !== from.tier
-    ? `You are now a ${to.tier}. That is a new rank, earned by the words you have practised.`
+    ? `You are now a ${to.tier}. That is a new rank, earned by the words you have practiced.`
     : `You reached level ${to.level}. Nice work.`
   return { title, body }
 }

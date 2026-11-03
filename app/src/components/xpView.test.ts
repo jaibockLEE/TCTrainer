@@ -1,7 +1,33 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ENDOWED_FRACTION, claimLevelUpCard, countUpValue, levelUpText, runXpModel, resetLevelUpCard, startCountUp, xpBarModel, type LevelLike } from './xpView'
+import { ENDOWED_FRACTION, claimLevelUpCard, countUpValue, levelUpText, ringModel, runXpModel, resetLevelUpCard, startCountUp, streakLabel, weekBoxModel, xpBarModel, type LevelLike } from './xpView'
 
 const lv = (o: Partial<LevelLike> = {}): LevelLike => ({ level: 7, tier: 'Sprout', into: 30, span: 120, toNext: 90, atMax: false, ...o })
+
+describe('XP box models', () => {
+  it('the ring says the level and the XP to the next one, without the tier', () => {
+    const r = ringModel(1500, lv({ level: 13, toNext: 390 }))
+    expect(r.valueText).toBe('Level 13, 390 XP to level 14')
+    expect(r.level).toBe(13)
+    expect(ringModel(0, lv({ level: 0, tier: 'Seedling', into: 0, span: 100, toNext: 100 })).valueText).toMatch(/^Getting started, no XP yet/)
+  })
+  it('weekly part: toward a goal, met, and with no goal', () => {
+    const g = weekBoxModel(120, 500, 600)
+    expect([g.kind, g.label, g.now, g.max]).toEqual(['goal', 'This week 120 / 500 XP', 120, 500])
+    expect(g.fraction).toBeCloseTo(0.24)
+    const met = weekBoxModel(700, 500, null)
+    expect([met.kind, met.label, met.now, met.fraction]).toEqual(['met', 'Weekly goal met', 500, 1])
+    const open = weekBoxModel(120, null, 600)
+    expect(open.kind).toBe('open')
+    expect(open.fraction).toBeCloseTo(0.2)
+    expect(open.hint).toContain('600')
+    expect(weekBoxModel(0, null, null).fraction).toBeNull()
+  })
+  it('the streak label is a plain count, calm at zero', () => {
+    expect(streakLabel(5, true)).toBe('5 day streak')
+    expect(streakLabel(0, false)).toBe('No streak yet')
+    expect(streakLabel(3, false, 1)).toBe("3 day streak, today's goal not done yet, 1 streak freeze saved")
+  })
+})
 
 describe('xpBarModel', () => {
   it('shows level, tier and XP to the next level', () => {

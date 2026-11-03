@@ -748,7 +748,7 @@ export async function boardFocus() {
     await p.close()
   }
 
-  // ---- the learner: card, practise button, Focus ranking ------------------------------------------------------
+  // ---- the learner: card, practice button, Focus ranking ------------------------------------------------------
   {
     const p = await newPage(ctx, { tag: TAG })
     const f = await open(p, { role: 'user', focus: FOCUS })
@@ -758,7 +758,7 @@ export async function boardFocus() {
     check("focus card: \"This week's focus\" with both chapters as Book · Lesson", /This week's focus/.test(card) && /Book 2 · Lesson 3/.test(card) && /Book 2 · Lesson 4/.test(card), card)
     check('focus card: says what counts, in plain words, and nothing pressuring', /Focus ranks the XP you earn this week in the focus chapters only/.test(card) && !LOSS.test(card), card)
     const practise = await p.$$eval('.lb-practise', (bs) => bs.map((b) => ({ t: b.textContent, h: b.getBoundingClientRect().height, label: b.getAttribute('aria-label') })))
-    check('one "Practise this chapter" button per chapter, 44px tall, each named for its chapter', practise.length === 2 && practise.every((b) => b.t === 'Practise this chapter' && b.h >= 43.5) && /Book 2 lesson 3/.test(practise[0].label) && /Book 2 lesson 4/.test(practise[1].label), JSON.stringify(practise))
+    check('one "Practice this chapter" button per chapter, 44px tall, each named for its chapter', practise.length === 2 && practise.every((b) => b.t === 'Practice this chapter' && b.h >= 43.5) && /Book 2 lesson 3/.test(practise[0].label) && /Book 2 lesson 4/.test(practise[1].label), JSON.stringify(practise))
     check('the ranking control now has a third segment, Focus', JSON.stringify(await segLabels(p)) === '["Weekly XP","Steady learners","Focus"]', JSON.stringify(await segLabels(p)))
     check('no edit controls for a plain user (no Weekly focus tool on the board)', !(await p.$('.lb-focus-admin')) && !f.calls.some((c) => /\/focus$/.test(c.path)))
     await snap(p, 'focus-card-light-390')
@@ -808,16 +808,16 @@ export async function boardFocus() {
     await waitFor(p, () => !document.querySelector('.lb-focus') && document.querySelectorAll('.lb-controls .lb-seg button').length === 2)
     await waitFor(p, () => document.querySelector('.lb-seg button[aria-pressed=true]')?.textContent === 'Weekly XP')
     const after = (await lbText(p)) ?? ''
-    check('focus switched off: card and Focus button disappear, the board returns to Weekly XP, no error', !/Practise this chapter/.test(after) && !(await p.$('.lb [role=alert]')), after)
+    check('focus switched off: card and Focus button disappear, the board returns to Weekly XP, no error', !/Practice this chapter/.test(after) && !(await p.$('.lb [role=alert]')), after)
     f.groups[0].focus = { enabled: true, lessons: FOCUS }
 
-    // practise a chapter: the same guided-lesson launcher as the Study tab
+    // practice a chapter: the same guided-lesson launcher as the Study tab
     await p.evaluate(() => { const o = Date.now; Date.now = () => o() + 61_000 })
     await click(p, 'Refresh')
     await waitFor(p, () => document.querySelector('.lb-practise'))
-    await click(p, 'Practise this chapter: Book 2 lesson 3')
+    await click(p, 'Practice this chapter: Book 2 lesson 3')
     await p.waitForSelector('.guided-app', { timeout: 10000 })
-    check('"Practise this chapter" opens that guided lesson', await p.evaluate(() => !!document.querySelector('.guided-app')))
+    check('"Practice this chapter" opens that guided lesson', await p.evaluate(() => !!document.querySelector('.guided-app')))
     await p.close()
   }
 

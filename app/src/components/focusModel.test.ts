@@ -1,7 +1,33 @@
 import { describe, expect, it } from 'vitest'
 import type { BoardData, FocusSettings } from '../lib/leaderboard'
 import type { LessonIndexEntry } from '../lib/lesson/load'
-import { booksOf, canSaveFocus, draftFromSettings, entryFor, focusOn, focusSupportLine, lessonLabel, lessonLabelPlain, savedMessage, toggleChapter, upcomingNote } from './focusModel'
+import { booksOf, canSaveFocus, draftFromSettings, entryFor, focusLessonsOf, focusOn, focusSupportLine, isFocusHidden, lessonLabel, lessonLabelPlain, savedMessage, slideAt, slidesFor, toggleChapter, upcomingNote } from './focusModel'
+
+describe('Study tab carousel model', () => {
+  const g = (enabled: boolean, lessons: string[]) => ({ focus: { enabled, lessons } })
+  it('merges the focus of switched-on groups without repeats, in lesson order', () => {
+    expect(focusLessonsOf([g(true, ['2-4', '2-3']), g(false, ['9-9']), g(true, ['2-3', '1-1', 'bogus'])])).toEqual(['1-1', '2-3', '2-4'])
+    expect(focusLessonsOf(null)).toEqual([])
+    expect(focusLessonsOf([])).toEqual([])
+  })
+  it('shows the focus slide first unless hidden, and only the continue slide when there is no focus', () => {
+    expect(slidesFor({ focus: ['2-3'], focusHidden: false, hasContinue: true })).toEqual(['focus', 'continue'])
+    expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true })).toEqual(['continue'])
+    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true })).toEqual(['continue'])
+    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false })).toEqual([])
+  })
+  it('finds the slide a scroll position rests on', () => {
+    expect(slideAt(0, 300, 2)).toBe(0)
+    expect(slideAt(170, 300, 2)).toBe(1)
+    expect(slideAt(900, 300, 2)).toBe(1)
+    expect(slideAt(10, 0, 2)).toBe(0)
+  })
+  it('the hide is remembered for one week key only', () => {
+    expect(isFocusHidden('2026-10-26', '2026-10-26')).toBe(true)
+    expect(isFocusHidden('2026-10-26', '2026-11-02')).toBe(false)
+    expect(isFocusHidden(null, '2026-11-02')).toBe(false)
+  })
+})
 
 const NOW = Date.UTC(2026, 10, 1, 12) // Sunday 2026-11-01, week of 2026-10-26
 const entry = (book: number, lesson: number): LessonIndexEntry => ({
@@ -66,7 +92,7 @@ describe('calm copy', () => {
   })
   it('support lines are encouraging and never mention losing, falling or time left', () => {
     const lines = [focusSupportLine(board(0), NOW), focusSupportLine(board(55), NOW), focusSupportLine(board(55, '2026-10-19'), NOW), focusSupportLine(board(0, '2026-10-12'), NOW)]
-    expect(lines[0]).toBe('Practise a focus chapter and your focus XP starts here.')
+    expect(lines[0]).toBe('Practice a focus chapter and your focus XP starts here.')
     expect(lines[1]).toBe('This week you have earned 55 XP in the focus chapters.')
     expect(lines[2]).toBe('Last week you earned 55 XP in the focus chapters.')
     expect(lines[3]).toBe('In the week of 12 Oct you earned 0 XP in the focus chapters.')

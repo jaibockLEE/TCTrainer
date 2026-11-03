@@ -183,7 +183,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
         <Prompt focusRef={focusRef}>Write <span lang="zh-TW" className="wr-char">{whole}</span></Prompt>
         <p className="note" role="status">
           {navigator.onLine
-            ? <>No stroke-order data for <span lang="zh-TW">{cur}</span>, so it can't be practised here.</>
+            ? <>No stroke-order data for <span lang="zh-TW">{cur}</span>, so it can't be practiced here.</>
             : <>Stroke data for <span lang="zh-TW">{cur}</span> isn't saved on this device. Save this book for offline use in Settings.</>}
         </p>
         <button type="button" className="primary gl-continue wr-continue" onClick={() => onSkip(false)}>Continue</button>

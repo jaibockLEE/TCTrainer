@@ -1,4 +1,4 @@
-// The weekly focus: a card for learners (this week's chapters + "Practise this chapter") and the admin tool that sets them.
+// The weekly focus: a card for learners (this week's chapters + "Practice this chapter") and the admin tool that sets them.
 import { useEffect, useMemo, useState } from 'react'
 import { getFocusSettings, saveGroupFocus, type BoardGroup, type BoardState, type FocusSettings } from '../lib/leaderboard'
 import { loadLessonIndex, type LessonIndexEntry } from '../lib/lesson/load'
@@ -9,24 +9,40 @@ import {
 import { failureCopy } from './leaderboardModel'
 
 /** The guided-lesson index, loaded once (an empty list until then or when it cannot be fetched). */
-function useLessonIndex(): LessonIndexEntry[] {
+function useLessonIndex(given?: LessonIndexEntry[]): LessonIndexEntry[] {
   const [index, setIndex] = useState<LessonIndexEntry[]>([])
   useEffect(() => {
+    if (given) return
     let live = true
     void loadLessonIndex().then((rows) => { if (live) setIndex(rows) })
     return () => { live = false }
-  }, [])
-  return index
+  }, [given])
+  return given ?? index
+}
+
+interface FocusCardProps {
+  /** A group whose focus to show, or `lessons` directly (the Study tab merges the focus of all of the learner's groups). */
+  group?: BoardGroup
+  lessons?: string[]
+  /** The guided-lesson index when the caller already has it (saves a second load). */
+  index?: LessonIndexEntry[]
+  onGuided: (book: number, lesson: number) => void
+  /** Study tab slide: a compact card with a small "x" that hides it for the week. */
+  onDismiss?: () => void
 }
 
 /** "This week's focus": the chapters the group is working on, each with a way straight into its guided lesson. */
-export function FocusCard({ group, onGuided }: { group: BoardGroup; onGuided: (book: number, lesson: number) => void }) {
-  const index = useLessonIndex()
-  const lessons = group.focus.lessons
+export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, onDismiss }: FocusCardProps) {
+  const index = useLessonIndex(givenIndex)
+  const lessons = given ?? group?.focus.lessons ?? []
+  const slide = !!onDismiss
   return (
-    <section className="lb-card lb-focus" aria-labelledby="lb-focus-h">
-      <h4 id="lb-focus-h">This week's focus</h4>
-      <p className="note small">{lessons.length === 1 ? 'Your group is working on this chapter.' : 'Your group is working on these chapters.'} {FOCUS_EXPLAINER}</p>
+    <section className={slide ? 'focus-slide-card' : 'lb-card lb-focus'} aria-labelledby={slide ? 'home-focus-h' : 'lb-focus-h'}>
+      {slide ? <h3 id="home-focus-h" className="focus-slide-h">This week's focus</h3> : <h4 id="lb-focus-h">This week's focus</h4>}
+      {onDismiss && (
+        <button type="button" className="slide-x" onClick={onDismiss} aria-label="Hide this week's focus until next week"><span aria-hidden="true">×</span></button>
+      )}
+      <p className="note small">{lessons.length === 1 ? 'Your group is working on this chapter.' : 'Your group is working on these chapters.'}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
       <ul className="lb-focus-list">
         {lessons.map((id) => {
           const entry = entryFor(index, id)
@@ -39,8 +55,8 @@ export function FocusCard({ group, onGuided }: { group: BoardGroup; onGuided: (b
               {entry && (
                 <button
                   type="button" className="primary lb-practise" onClick={() => onGuided(entry.book, entry.lesson)}
-                  aria-label={`Practise this chapter: ${lessonLabelPlain(id)}`}
-                >Practise this chapter</button>
+                  aria-label={`Practice this chapter: ${lessonLabelPlain(id)}`}
+                >Practice this chapter</button>
               )}
             </li>
           )
@@ -88,7 +104,7 @@ export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup
   return (
     <div className="lb-focus-admin">
       <h5>Weekly focus</h5>
-      <p className="note small">Choose the chapters your group should practise. They appear on the Friends tab with a Focus ranking of XP earned in those chapters. Only XP earned after learners update the app counts.</p>
+      <p className="note small">Choose the chapters your group should practice. They appear on the Friends tab with a Focus ranking of XP earned in those chapters. Only XP earned after learners update the app counts.</p>
       {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       {!saved && !err && <p className="note">Loading...</p>}
       {saved && (
