@@ -63,7 +63,7 @@ async function fresh(page, settings) {
   await seed(page, rows, l43[12].id)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
-  await page.waitForSelector('.guided-continue', { timeout: 8000 }).catch(() => {})
+  await page.waitForSelector('.carousel-continue', { timeout: 8000 }).catch(() => {})
   await wait(600)
 }
 
@@ -105,7 +105,7 @@ export async function mastery() {
   const widths = new Set(bars.map((b) => b.w)), heights = new Set(bars.map((b) => b.h))
   check('lesson-row bars have the same width and height in every row, whatever badge the row shows', bars.length > 20 && widths.size === 1 && heights.size === 1 && [...widths][0] > 40 && bars.some((b) => b.mini) && bars.some((b) => !b.mini), JSON.stringify([...widths]) + JSON.stringify([...heights]) + ` rows=${bars.length}`)
   check('lesson-row bars are the same size with the "Guided ✓" label too', new Set(bars.filter((b) => /✓/.test(b.guided)).map((b) => b.w)).size <= 1)
-  const where = (await text(page, '.guided-next .where')) ?? ''
+  const where = (await text(page, '.continue-slide .continue-where')) ?? ''
   const suggest = (await text(page, '[data-testid="mastery-suggestion"]')) ?? ''
   const target = /Book (\d+) · Lesson (\d+)/.exec(where)
   check('Home shows one calm suggestion line for a started lesson that is not the Continue target',
@@ -113,7 +113,7 @@ export async function mastery() {
   check('the suggestion names the lowest-mastery candidate (not the Mastered lesson)', /Lesson 3 in Book 4 \(50% mastered\)/.test(suggest) || (target?.[1] === '4' && target?.[2] === '3' && /Lesson 1 in Book 1/.test(suggest)), suggest)
   check('no pressure or loss wording in the suggestion', !/overdue|lose|lost|behind|streak|hurry|expire|falling/i.test(suggest))
   const cover = await page.evaluate(() => {
-    const b = document.querySelector('.guided-continue')
+    const b = document.querySelector('.carousel-continue')
     if (!b) return null
     window.scrollTo(0, 0)
     const r = b.getBoundingClientRect()
@@ -123,6 +123,7 @@ export async function mastery() {
   })
   check('with the suggestion shown, Continue is above the tab bar and hit-testable at 390x844', !!cover && cover.hit && cover.bottom <= cover.tabsTop, JSON.stringify(cover))
   check('no horizontal overflow on Home at 390px', await noOverflow(page))
+  check('the suggestion lives in the continue slide of the strip (the Guided lessons panel is gone)', await page.evaluate(() => !!document.querySelector('.continue-slide [data-testid="mastery-suggestion"]') && !document.querySelector('.guided-panel')))
   await snap(page, 'home-light-390')
   // On a phone the suggestion can sit under the fixed tab bar until scrolled; a student scrolls it clear first.
   await page.$eval('[data-testid="mastery-suggestion"] button', (b) => b.scrollIntoView({ block: 'center' }))
@@ -198,10 +199,11 @@ export async function mastery() {
   await page.waitForSelector('.home[data-ready]', { timeout: 5000 })
   await wait(500)
   check('off: Home has no mini percents and no suggestion', !(await exists(page, '[data-mastery-mini]')) && !(await exists(page, '[data-testid="mastery-suggestion"]')))
-  check('off: Home still shows the Continue button', await exists(page, '.guided-continue'))
+  check('off: Home still shows the Continue button', await exists(page, '.carousel-continue'))
   await openLessonPage(page, 4, 3)
   check('off: the lesson page has no badge, no pips and no refresh chip', !(await exists(page, '[data-mastery-badge]')) && !(await exists(page, '.level-pips')) && !(await exists(page, '[data-refresh]')))
   await ctx.close()
+  await practiceSlide()
 
   // ---- layout: 390 and 320, light and dark -----------------------------------------------------
   for (const [w, h] of [[390, 844], [320, 640]]) {
@@ -222,6 +224,75 @@ export async function mastery() {
       check(`no horizontal overflow on Progress at ${w}px (${scheme})`, await noOverflow(p))
       await p.$eval('[data-section="mastery"]', (e) => e.scrollIntoView({ block: 'start' }))
       if (w !== 390 || scheme !== 'light') await snap(p, `progress-${scheme}-${w}`)
+      await c.close()
+    }
+  }
+}
+
+/** Writes finished guided lessons into the app's database: ids like "4-3". */
+async function seedLessons(page, ids) {
+  await page.evaluate((ids) => new Promise((res, rej) => {
+    const r = indexedDB.open('tctrainer')
+    r.onerror = () => rej(r.error)
+    r.onsuccess = () => {
+      const db = r.result
+      const tx = db.transaction('lessons', 'readwrite')
+      const st = tx.objectStore('lessons')
+      st.clear()
+      ids.forEach((lessonId, i) => st.put({ lessonId, completedAt: new Date(Date.now() - (i + 1) * 60000), runs: 1, bestAccuracy: 0.9, lastAccuracy: 0.9, xpTotal: 10, missed: {} }))
+      tx.oncomplete = () => { db.close(); res() }
+      tx.onerror = () => rej(tx.error)
+    }
+  }), ids)
+}
+
+/** The "Practice a previous lesson" slide: finished lessons only, lowest mastery first, with the same launcher as the list. */
+async function practiceSlide() {
+  console.log('\n== Mastery: Practice a previous lesson slide ==')
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'MP' })
+  await fresh(page, { dailyGoal: 40 })
+  const slides = () => page.evaluate(() => ({ n: document.querySelector('.carousel')?.getAttribute('data-slides'), kinds: [...document.querySelectorAll('.car-slide')].map((e) => e.getAttribute('data-slide')) }))
+  const reload = async () => { await page.reload({ waitUntil: 'networkidle0' }); await page.waitForSelector('.home[data-ready]', { timeout: 10000 }); await wait(600) }
+  const s0 = await slides()
+  check('no finished lesson: the strip has no practice slide', s0.n === '1' && !s0.kinds.includes('practice'), JSON.stringify(s0))
+  await seedLessons(page, ['4-4', '1-1', '4-3'])
+  await reload()
+  const s1 = await slides()
+  check('with finished lessons the strip has a practice slide after the continue slide', s1.kinds.join() === 'continue,practice' && s1.n === '2', JSON.stringify(s1))
+  const rows = () => page.$$eval('.practice-list li', (lis) => lis.map((li) => ({ id: li.getAttribute('data-lesson'), text: li.innerText.replace(/\s+/g, ' ').trim(), pct: li.querySelector('.practice-pct')?.textContent ?? null, btn: li.querySelector('button')?.textContent.replace(/\s+/g, ' ').trim() })))
+  const r1 = await rows()
+  check('rows are ordered lowest mastery first (1-1 about 5%, then 4-3 at 50%, then 4-4 at 100%)', r1.map((r) => r.id).join() === '1-1,4-3,4-4' && r1[1].pct === '50%' && r1[2].pct === '100%' && Number.parseInt(r1[0].pct) < 10, JSON.stringify(r1))
+  check('each row reads "Book N · Lesson M", with a title and a Practice button; no See all for three rows', r1.every((r) => /^Book \d+ · Lesson \d+ \S/.test(r.text) && /^Practice/.test(r.btn)) && !(await exists(page, '.practice-all')), JSON.stringify(r1))
+  await snap(page, 'practice-slide-light-390').catch(() => {})
+  await page.$eval('.practice-list li[data-lesson="4-3"] .practice-go', (b) => b.scrollIntoView({ block: 'center' }))
+  await page.$eval('.car-track', (t) => { t.style.scrollBehavior = 'auto'; t.scrollLeft = t.clientWidth })
+  await wait(300)
+  await page.click('.practice-list li[data-lesson="4-3"] .practice-go')
+  await page.waitForSelector('.guided-app', { timeout: 10000 }).catch(() => {})
+  check('Practice replays a finished lesson (same launcher as the Guided buttons)', await exists(page, '.guided-app'))
+  // mastery off: ordering stays, percents are hidden
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await setSettings(page, { dailyGoal: 40, showMastery: false })
+  await reload()
+  const r2 = await rows()
+  check('with Show mastery off the rows still list the lessons but show no percent, and the suggestion is gone', r2.length === 3 && r2.every((r) => r.pct === null) && !(await exists(page, '[data-testid="mastery-suggestion"]')), JSON.stringify(r2))
+  await ctx.close()
+  for (const [w, h] of [[390, 844], [320, 640]]) {
+    for (const scheme of ['light', 'dark']) {
+      const c = await env.browser.createBrowserContext()
+      const p = await newPage(c, { tag: `MP${w}${scheme}`, width: w, height: h, scheme })
+      await fresh(p, { dailyGoal: 40 })
+      await seedLessons(p, ['4-4', '1-1', '4-3'])
+      await p.reload({ waitUntil: 'networkidle0' })
+      await p.waitForSelector('.carousel[data-slides="2"]', { timeout: 10000 })
+      await p.$eval('.car-track', (t) => { t.style.scrollBehavior = 'auto'; t.scrollLeft = t.clientWidth })
+      await wait(400)
+      check(`practice slide at ${w}px (${scheme}): no overflow, rows inside the card, buttons 44px`, await p.evaluate(() => {
+        const c = document.querySelector('.practice-slide').getBoundingClientRect()
+        return document.documentElement.scrollWidth <= window.innerWidth && [...document.querySelectorAll('.practice-list li, .practice-go')].every((b) => { const r = b.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1 }) && [...document.querySelectorAll('.practice-go')].every((b) => b.getBoundingClientRect().height >= 43.5)
+      }))
+      await snap(p, `practice-${scheme}-${w}`)
       await c.close()
     }
   }

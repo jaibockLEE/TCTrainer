@@ -171,7 +171,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
           const allOn = keys.every((k) => settings.activeLessons.includes(k))
           const anyOn = keys.some((k) => settings.activeLessons.includes(k))
           return (
-            <details key={book} className="book" open={isBookOpen(book, openBooks, manualBooks)} onToggle={(e) => { const o = e.currentTarget.open; rememberToggle(book, o); setManualBooks((m) => (m[book] === o ? m : { ...m, [book]: o })) }}>
+            <details key={book} className="book" open={isBookOpen(book, openBooks, manualBooks)} onToggle={(e) => { const o = e.currentTarget.open; if (o === isBookOpen(book, openBooks, manualBooks)) return; rememberToggle(book, o); setManualBooks((m) => (m[book] === o ? m : { ...m, [book]: o })) }}>
               <summary>
                 <span className="book-name">Book {book}</span>
                 <span className="book-meta">{lessons.length} lessons</span>

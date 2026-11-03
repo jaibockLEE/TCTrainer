@@ -58,7 +58,7 @@ export async function xp() {
   await snap(page, 'home-fresh-light-390')
 
   // ---- nothing is covered by the tab bar when scrolled to the end ---------------------------
-  await page.waitForSelector('.guided-continue', { timeout: 5000 }).catch(() => {})
+  await page.waitForSelector('.carousel-continue', { timeout: 5000 }).catch(() => {})
   const endGap = await page.evaluate(() => {
     window.scrollTo(0, document.documentElement.scrollHeight)
     const last = document.querySelector('.home').lastElementChild.getBoundingClientRect()
@@ -71,9 +71,9 @@ export async function xp() {
   await gp.goto(env.base + '/')
   await gp.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ dailyGoal: 40 })))
   await home(gp)
-  await gp.waitForSelector('.guided-continue', { timeout: 5000 }).catch(() => {})
+  await gp.waitForSelector('.carousel-continue', { timeout: 5000 }).catch(() => {})
   const cover = await gp.evaluate(() => {
-    const b = document.querySelector('.guided-continue')
+    const b = document.querySelector('.carousel-continue')
     if (!b) return null
     window.scrollTo(0, 0)
     const r = b.getBoundingClientRect()

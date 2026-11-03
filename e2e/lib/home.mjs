@@ -4,19 +4,33 @@ import { ARTIFACTS, check, clickText, dbDump, env, errors, exists, newPage, text
 import { installFake } from './board.mjs'
 
 export async function homeGuided() {
-  console.log('\n== Home: Guided lessons panel and lesson time ==')
+  console.log('\n== Home: strip entry to guided lessons, review controls, lesson time ==')
   const ctx = await env.browser.createBrowserContext()
   const page = await newPage(ctx, { tag: 'HG' })
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   await page.waitForSelector('.home[data-ready]')
-  await page.waitForSelector('.guided-panel', { timeout: 5000 }).catch(() => {})
-  check('Home shows the Guided lessons panel', await exists(page, '.guided-panel'))
-  const label = await text(page, '.guided-panel')
-  check('panel names the lesson and has a progress hint', /Book \d+ · Lesson \d+/.test(label ?? '') && /of \d+ in Book \d+, \d+ completed overall/.test(label ?? ''), label ?? '')
-  check('panel has a Continue/Start button', await exists(page, '.guided-continue'))
+  await page.waitForSelector('.carousel-continue', { timeout: 5000 }).catch(() => {})
+  check('Home has no "Guided lessons" panel any more (no panel, no heading, no picker)', await page.evaluate(() => !document.querySelector('.guided-panel, .guided-picker, .guided-continue') && ![...document.querySelectorAll('.home h2, .home h3, .home summary')].some((h) => /Guided lessons|Choose another lesson/.test(h.textContent))))
+  const label = await text(page, '.continue-slide')
+  check('the continue slide names the lesson and has a progress hint', /Book \d+ · Lesson \d+/.test(label ?? '') && /of \d+ in Book \d+, \d+ completed overall/.test(label ?? ''), label ?? '')
+  check('the continue slide has a Continue/Start button', await exists(page, '.carousel-continue'))
   check('lesson list rows have a Guided button', await exists(page, '.lesson-guided'))
-  const practice = await page.evaluate(() => [...document.querySelectorAll('.today button.secondary')].map((b) => b.textContent ?? ''))
-  check('Study panel offers Review due words with a count (or Nothing due)', practice.some((t) => /^(Review due words \(\d+\)|Nothing due)$/.test(t.trim())), practice.join(' | '))
+  const practice = await page.evaluate(() => [...document.querySelectorAll('.review-panel button')].map((b) => b.textContent ?? ''))
+  check('the review controls offer Review due words with a count (or Nothing due) and Practice weak words', practice.some((t) => /^(Review due words \(\d+\)|Nothing due)$/.test(t.trim())) && practice.some((t) => /^Practice weak words/.test(t.trim())), practice.join(' | '))
+  const order = await page.evaluate(() => {
+    const home = document.querySelector('.home'); const kids = [...home.children]
+    const strip = document.querySelector('.carousel'); const rev = document.querySelector('.review-panel'); const ex = document.querySelector('.today')
+    const sr = strip.getBoundingClientRect(); const rr = rev.getBoundingClientRect(); const er = ex.getBoundingClientRect()
+    return {
+      sibs: kids.map((k) => (k.className.match(/xp-card|carousel|review-panel|today|panel/) ?? [''])[0]).slice(0, 4),
+      adjacent: strip.nextElementSibling === rev && rev.nextElementSibling === ex,
+      stacked: sr.bottom <= rr.top + 1 && rr.bottom <= er.top + 1,
+      inExercises: !!ex.querySelector('.practice-options, button.secondary.wide'),
+      btns: [...rev.querySelectorAll('button')].map((b) => Math.round(b.getBoundingClientRect().height)),
+      exName: ex.querySelector('h2')?.textContent,
+    }
+  })
+  check('Due words / Weak words controls sit right below the strip and above the Exercises section (not inside it)', order.adjacent && order.stacked && !order.inExercises && order.btns.length === 2 && order.btns.every((h) => h >= 43.5) && order.exName === 'Study', JSON.stringify(order))
   check('the level/XP bar is the first thing on Home, once', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1))
   check('no horizontal overflow at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
   check('Home has no "Today\'s goal" card (its completion messages live after lessons and exercises)', await page.evaluate(() => !document.querySelector('.daily-goal') && ![...document.querySelectorAll('.home h2, .home h3')].some((h) => /Today.s goal/.test(h.textContent))))
@@ -34,9 +48,9 @@ export async function homeGuided() {
   check('signed out, no focus: the strip holds only the continue slide, no dots or arrows, with a 44px button', carousel.slides === '1' && carousel.dots === 0 && carousel.kind === 'continue' && carousel.h >= 43.5, JSON.stringify(carousel))
 
   // On a phone the button can sit under the fixed tab bar until scrolled; a student scrolls it clear first.
-  await page.$eval('.guided-continue', (b) => b.scrollIntoView({ block: 'center' }))
+  await page.$eval('.carousel-continue', (b) => b.scrollIntoView({ block: 'center' }))
   await wait(200)
-  await page.click('.guided-continue')
+  await page.click('.carousel-continue')
   await page.waitForSelector('.guided-app', { timeout: 10000 })
   check('tapping Continue opens a guided lesson', await exists(page, '.guided-app'))
 
@@ -146,6 +160,43 @@ async function carouselChecks() {
   check('"Practice this chapter" opens that guided lesson (Book 2 Lesson 3) from the Study tab', await exists(q, '.guided-app'))
   await q.close()
 
+  // ---- focus + finished lessons: three slides, focus first, then continue, then practice --------------
+  const t = await newPage(ctx, { tag: 'HC6' })
+  await open(t, { role: 'user', focus: FOCUS, joined: true })
+  await t.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
+  await seedLessons(t, [['1-1', 600], ['1-2', 500], ['1-3', 400], ['1-4', 300], ['1-5', 200], ['1-6', 100]])
+  await t.reload({ waitUntil: 'networkidle0' })
+  await t.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
+  const three = await t.evaluate(() => ({
+    kinds: [...document.querySelectorAll('.car-slide')].map((e) => e.getAttribute('data-slide')),
+    dots: document.querySelectorAll('.car-dot').length,
+    rows: [...document.querySelectorAll('.practice-list li')].map((li) => ({ id: li.getAttribute('data-lesson'), go: li.querySelector('.practice-go')?.getBoundingClientRect().height, t: li.querySelector('.practice-go')?.textContent.replace(/\s+/g, ' ').trim(), pct: li.querySelector('.practice-pct')?.textContent })),
+    all: document.querySelector('.practice-all')?.textContent,
+  }))
+  check('focus + finished lessons: three slides in the order focus, continue, practice, with three dots', three.kinds.join() === 'focus,continue,practice' && three.dots === 3, JSON.stringify(three))
+  check('practice slide: at most 4 rows, each with a 44px Practice button and a mastery percent, plus "See all 6 finished lessons"', three.rows.length === 4 && three.rows.every((r) => r.go >= 43.5 && /^Practice/.test(r.t) && /^\d+%$/.test(r.pct)) && /See all 6/.test(three.all ?? ''), JSON.stringify(three))
+  await t.click('.car-arrow[aria-label="Next card"]')
+  await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(2)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
+  await t.click('.car-arrow[aria-label="Next card"]')
+  await t.waitForFunction(() => { const tr = document.querySelector('.car-track'); return document.querySelector('.car-dot:nth-child(3)')?.getAttribute('aria-current') === 'true' && Math.abs(tr.scrollLeft - 2 * tr.clientWidth) <= 2 }, { timeout: 4000 })
+  check('Next reaches the practice slide; the Next arrow is then disabled', await t.$eval('.car-arrow[aria-label="Next card"]', (b) => b.disabled))
+  await t.screenshot({ path: resolve(ARTIFACTS, 'home-carousel-practice-390.png') })
+  await t.focus('.car-track')
+  await t.keyboard.press('ArrowLeft')
+  await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(2)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
+  check('keyboard ArrowLeft from the practice slide goes back to the continue slide', await t.evaluate(() => document.querySelector('.car-dot:nth-child(2)').getAttribute('aria-current') === 'true'))
+  await t.click('.car-dot:nth-child(3)')
+  await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(3)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
+  await t.click('.practice-all')
+  await t.waitForFunction(() => { const r = document.querySelector('#home-lessons').getBoundingClientRect(); return r.top < 120 }, { timeout: 4000 }).catch(() => {})
+  check('"See all" brings the lesson list into view', await t.evaluate(() => document.querySelector('#home-lessons').getBoundingClientRect().top < 160))
+  await t.evaluate(() => window.scrollTo(0, 0))
+  await t.click('.practice-list li:first-child .practice-go')
+  await t.waitForSelector('.guided-app', { timeout: 10000 }).catch(() => {})
+  check('Practice on a finished lesson starts that guided lesson again', await exists(t, '.guided-app'))
+  await seedLessons(t, []) // the browser context is shared with the checks below
+  await t.close()
+
   // ---- no focus / flag off / signed out: nothing fetched or shown ------------------------------
   const n = await newPage(ctx, { tag: 'HC3' })
   const f3 = await open(n, { role: 'user', joined: true })
@@ -178,6 +229,19 @@ async function carouselChecks() {
     check(`320px (${scheme}): slides fit the track, buttons fit inside the card`, await w.evaluate(() => { const c = document.querySelector('.car-slide[data-slide="focus"]').getBoundingClientRect(); return [...document.querySelectorAll('.car-slide[data-slide="focus"] button')].every((b) => { const r = b.getBoundingClientRect(); return r.left >= c.left && r.right <= c.right + 1 }) }))
     check(`reduced motion (${scheme}): the strip does not animate its scrolling`, (await w.$eval('.car-track', (t) => getComputedStyle(t).scrollBehavior)) === 'auto')
     await w.screenshot({ path: resolve(ARTIFACTS, `home-carousel-${scheme}-320.png`) })
+    await w.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
+    await seedLessons(w, [['1-1', 600], ['1-2', 500], ['1-3', 400], ['1-4', 300], ['1-5', 200]])
+    await w.reload({ waitUntil: 'networkidle0' })
+    await w.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
+    await w.$eval('.car-track', (t) => { t.scrollLeft = 2 * t.clientWidth })
+    await wait(400)
+    check(`no horizontal overflow at 320px (${scheme}, practice slide)`, await w.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    check(`320px (${scheme}): practice rows and buttons fit inside the slide, no clipped text`, await w.evaluate(() => {
+      const c = document.querySelector('.car-slide[data-slide="practice"] section').getBoundingClientRect()
+      return [...document.querySelectorAll('.practice-list li, .practice-list button, .practice-all')].every((b) => { const r = b.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1 }) && [...document.querySelectorAll('.practice-text')].every((e) => e.scrollWidth <= e.clientWidth + 1)
+    }))
+    await w.screenshot({ path: resolve(ARTIFACTS, `home-carousel-practice-${scheme}-320.png`) })
+    await seedLessons(w, [])
     await w.close()
   }
   await ctx.close()
@@ -202,8 +266,8 @@ async function seedLessons(page, rows) {
 
 async function suggested(page) {
   await page.reload({ waitUntil: 'networkidle0' })
-  await page.waitForSelector('.guided-panel .where', { timeout: 8000 })
-  return text(page, '.guided-panel .where')
+  await page.waitForSelector('.continue-slide .continue-where', { timeout: 8000 })
+  return text(page, '.continue-slide .continue-where')
 }
 
 async function nextInSequence() {
@@ -214,8 +278,9 @@ async function nextInSequence() {
   await page.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ dailyGoal: 40, activeLessons: ['1-1', '1-2'] })))
   await page.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
   await seedLessons(page, [['1-1', 500], ['1-2', 400], ['2-1', 20], ['2-2', 10]])
-  check('B2L2 finished, only Book 1 ticked: Home suggests Book 2 Lesson 3', (await suggested(page)) === 'Book 2 · Lesson 3', await text(page, '.guided-panel'))
-  check('there is a "Choose another lesson" picker', /Choose another lesson/.test((await text(page, '.guided-picker summary')) ?? ''))
+  check('B2L2 finished, only Book 1 ticked: Home suggests Book 2 Lesson 3', (await suggested(page)) === 'Book 2 · Lesson 3', await text(page, '.continue-slide'))
+  const strip = await page.evaluate(() => ({ slides: document.querySelector('.carousel')?.getAttribute('data-slides'), kinds: [...document.querySelectorAll('.car-slide')].map((e) => e.getAttribute('data-slide')), dots: document.querySelectorAll('.car-dot').length, rows: [...document.querySelectorAll('.practice-list li')].map((li) => li.getAttribute('data-lesson')) }))
+  check('with finished lessons the strip has continue then practice slides (2 dots)', strip.slides === '2' && strip.kinds.join() === 'continue,practice' && strip.dots === 2 && strip.rows.length === 4, JSON.stringify(strip))
   await seedLessons(page, [['1-1', 500], ['1-2', 400], ['2-3', 20], ['2-4', 10]])
   check('latest completed is B2L4: suggests Book 2 Lesson 5 (not the ticked Book 1)', (await suggested(page)) === 'Book 2 · Lesson 5')
   await seedLessons(page, [['1-9', 20], ['1-10', 10]])
@@ -224,6 +289,7 @@ async function nextInSequence() {
   check('completed lessons are skipped: after B1L1 comes Book 1 Lesson 4', (await suggested(page)) === 'Book 1 · Lesson 4')
   await seedLessons(page, [])
   check('no history: first lesson of the first ticked book (Book 1 Lesson 1)', (await suggested(page)) === 'Book 1 · Lesson 1')
+  check('no finished lessons: no practice slide and no dots for it', await page.evaluate(() => document.querySelector('.carousel')?.getAttribute('data-slides') === '1' && !document.querySelector('[data-slide="practice"], .car-dot')))
   await ctx.close()
 }
 
@@ -247,10 +313,67 @@ async function expandedOnLoad() {
   await wait(300)
   const o2 = await open()
   check('manual toggles are kept after a selection change', o2[0] === true && o2[1] === false && o2[2] === true, JSON.stringify(o2))
-  await page.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: [] })))
+  check('the toggles were saved on this device', await page.evaluate(() => { try { const v = JSON.parse(localStorage.getItem('tct.booksOpen')); return v['1'] === true && v['2'] === false } catch { return false } }))
+  await page.evaluate(() => { localStorage.removeItem('tct.booksOpen'); localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: [] })) })
   await page.reload({ waitUntil: 'networkidle0' })
   await page.waitForSelector('details.book')
   const o3 = await open()
-  check('nothing ticked anywhere: only the first book is expanded', o3[0] === true && o3.slice(1).every((x) => !x), JSON.stringify(o3))
+  check('nothing ticked anywhere and nothing saved: only the first book is expanded', o3[0] === true && o3.slice(1).every((x) => !x), JSON.stringify(o3))
+  await ctx.close()
+  await booksPersist()
+}
+
+/** The learner's expanded/collapsed choices survive a reload and beat the default-ticked starter lesson and later ticks. */
+async function booksPersist() {
+  console.log('\n== Home: book menus remember open/closed across launches ==')
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'HP' })
+  const open = () => page.evaluate(() => [...document.querySelectorAll('details.book')].map((d) => d.open))
+  const reload = async () => { await page.reload({ waitUntil: 'networkidle0' }); await page.waitForSelector('details.book') }
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('details.book')
+  const ticked = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings') ?? '{}').activeLessons ?? null)
+  const o0 = await open()
+  check('first launch: Book 1 is open because it holds the default-ticked lesson 1-1, the rest are closed', o0[0] === true && o0.slice(1).every((x) => !x), JSON.stringify({ o0, ticked }))
+  // close Book 1 and open Book 3, then relaunch
+  await page.$eval('details.book:nth-of-type(1) summary', (s) => s.click())
+  await page.$eval('details.book:nth-of-type(3) summary', (s) => s.click())
+  await wait(200)
+  await reload()
+  const o1 = await open()
+  check('after a reload Book 1 stays closed (the default tick does not force it open) and Book 3 stays open', o1[0] === false && o1[2] === true && o1.filter(Boolean).length === 1, JSON.stringify(o1))
+  // a tick arriving later (as a sync would deliver) does not reopen the closed Book 1
+  await page.$eval('details.book:nth-of-type(1) .lesson-list input[type=checkbox]', (c) => c.click())
+  await wait(300)
+  await page.$eval('details.book:nth-of-type(1) .lesson-list li:nth-child(2) input[type=checkbox]', (c) => c.click())
+  await wait(300)
+  const o2 = await open()
+  check('ticking lessons in the closed Book 1 does not reopen it', o2[0] === false && o2[2] === true, JSON.stringify(o2))
+  await reload()
+  check('and still closed after another reload with those ticks', (await open())[0] === false)
+  // saved state is per book: a book with no saved state follows the tick rule (Book 4 ticked, never toggled)
+  await page.evaluate(() => { localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: ['1-1', '4-1'] })) })
+  await reload()
+  const o4 = await open()
+  check('a book without saved state falls back to the tick rule (Book 4 opens), saved Book 1 stays closed, saved Book 3 stays open', o4[0] === false && o4[2] === true && o4[3] === true && o4[1] === false, JSON.stringify(o4))
+  // malformed storage is ignored
+  await page.evaluate(() => { localStorage.setItem('tct.booksOpen', '{not json'); localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: ['2-1'] })) })
+  await reload()
+  const o5 = await open()
+  check('malformed saved state is ignored: the tick rule applies (only Book 2 open) and the page works', o5[1] === true && o5.filter(Boolean).length === 1, JSON.stringify(o5))
+  await page.$eval('details.book:nth-of-type(2) summary', (s) => s.click())
+  await wait(200)
+  await reload()
+  check('and a fresh toggle after bad storage is saved again', (await open())[1] === false && (await page.evaluate(() => localStorage.getItem('tct.booksOpen'))) === '{"2":false}')
+  // layout of the section, narrow and dark
+  for (const scheme of ['light', 'dark']) {
+    const w = await newPage(ctx, { tag: `HP320${scheme}`, width: 320, height: 640, scheme })
+    await w.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await w.waitForSelector('.home[data-ready]', { timeout: 10000 })
+    check(`no horizontal overflow at 320px (${scheme}, review controls under the strip)`, await w.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    check(`320px (${scheme}): review buttons fit inside their panel and are 44px tall`, await w.evaluate(() => { const c = document.querySelector('.review-panel').getBoundingClientRect(); return [...document.querySelectorAll('.review-panel button')].every((b) => { const r = b.getBoundingClientRect(); return r.left >= c.left && r.right <= c.right + 1 && r.height >= 43.5 }) }))
+    await w.screenshot({ path: resolve(ARTIFACTS, `home-review-${scheme}-320.png`) })
+    await w.close()
+  }
   await ctx.close()
 }

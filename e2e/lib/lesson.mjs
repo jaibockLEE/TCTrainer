@@ -300,6 +300,11 @@ await page.click('.guided-card .primary')
   check('early exit says the progress is saved', /resume any time/.test(partial), partial.slice(0, 220))
   await leaveSummary(page); await page.waitForSelector('.lesson-head'); await wait(300)
   check('lesson page now offers Resume with the step, and Start over', /^Resume · step [0-9]+ of [0-9]+$/.test(await text(page, '.guided-card .primary')) && (await text(page, '.guided-card .secondary')) === 'Start over', await text(page, '.guided-card'))
+  // The unfinished run is also reachable from the Home strip (the old Guided lessons panel is gone).
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.carousel-continue', { timeout: 10000 })
+  const home = await page.evaluate(() => ({ go: document.querySelector('.carousel-continue')?.textContent.replace(/\s+/g, ' ').trim(), restart: document.querySelector('.carousel-restart')?.getBoundingClientRect().height, h: document.querySelector('.carousel-continue')?.getBoundingClientRect().height }))
+  check('Home strip offers Resume (with the step) and Start over for the unfinished run, both 44px', /^Resume · step [0-9]+ of [0-9]+/.test(home.go ?? '') && home.restart >= 43.5 && home.h >= 43.5, JSON.stringify(home))
   await page.close()
 
   // ---- R5: "Say the answer" turned off -> silent -----------------------------------------
