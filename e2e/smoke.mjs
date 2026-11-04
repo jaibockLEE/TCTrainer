@@ -2,6 +2,7 @@
 //   node smoke.mjs                  default CI set: guided run + Dexie upgrade/backups + offline
 //   node smoke.mjs --only=lesson    guided run only; a comma list runs several: --only=xp,board   (also: home | landing | xp | progress | mastery | write | sentences | mic | account | board | invite | dexie | offline | coverage)
 //   node smoke.mjs --full           default set + play every lesson in lessons/index.json (slow; --book=N limits it)
+//   node smoke.mjs --only=realworker  opt-in, NOT in the default set: the real Worker + local D1 (`wrangler dev --local`) driven by several browser contexts (see README)
 // Env: E2E_PORT (default: any free port), E2E_LESSON (e.g. 4-5), E2E_CHROME (path to a Chrome/Chromium binary).
 // Exits non-zero when any check fails.
 import { DIST, check, env, errors, launchBrowser, loadIndex, pickTarget, results } from './lib/harness.mjs'
@@ -23,7 +24,8 @@ const only = flag('only') // one suite or a comma list (--only=a,b,c), run in th
 const onlySet = only ? new Set(only.split(',').map((x) => x.trim()).filter(Boolean)) : null
 const full = args.includes('--full')
 const book = Number(flag('book')) || undefined
-const want = (s) => (onlySet ? onlySet.has(s) : s !== 'coverage' || full)
+// Opt-in suites: coverage (only with --full) and realworker (only with --only=realworker; needs the wrangler dev binary).
+const want = (s) => (onlySet ? onlySet.has(s) : s === 'realworker' ? false : s !== 'coverage' || full)
 
 const started = Date.now()
 let server
@@ -50,6 +52,7 @@ try {
     ['mic', async () => (await import('./lib/mic.mjs')).mic()],
     ['dexie', async () => (await import('./lib/data.mjs')).dexie()],
     ['offline', async () => (await import('./lib/data.mjs')).offline()],
+    ['realworker', async () => (await import('./lib/twodevice.mjs')).realworker()],
     ['coverage', async () => (await import('./lib/lesson.mjs')).coverage({ book })],
   ]
   for (const [name, run] of suites) {
