@@ -55,7 +55,7 @@ const board = (xp: number, week = '2026-10-26'): BoardData => ({
 })
 
 describe('labels', () => {
-  it('names a chapter as Book and Lesson', () => {
+  it('names a lesson as Book and Lesson', () => {
     expect(lessonLabel('2-3')).toBe('Book 2 · Lesson 3')
     expect(lessonLabelPlain('2-3')).toBe('Book 2 lesson 3')
     expect(lessonLabel('weird')).toBe('weird')
@@ -80,7 +80,7 @@ describe('toggleChapter', () => {
 
 describe('canSaveFocus', () => {
   const saved = settings(true, ['2-3'])
-  it('needs 1 to 5 chapters when on, and something to change', () => {
+  it('needs 1 to 5 lessons when on, and something to change', () => {
     expect(canSaveFocus({ enabled: true, lessons: [], from: 'now' }, saved)).toBe(false)
     expect(canSaveFocus({ enabled: true, lessons: ['2-3', '2-4'], from: 'now' }, saved)).toBe(true)
     expect(canSaveFocus({ enabled: true, lessons: ['2-3'], from: 'now' }, saved)).toBe(false) // unchanged
@@ -96,8 +96,8 @@ describe('canSaveFocus', () => {
 
 describe('calm copy', () => {
   it('confirms a save without pressure', () => {
-    expect(savedMessage('Class 3B', { enabled: true, lessons: ['2-3'], from: 'now' }, NOW)).toBe('Focus saved. Class 3B will see this chapter this week.')
-    expect(savedMessage('Class 3B', { enabled: true, lessons: ['2-3', '2-4'], from: 'next' }, NOW)).toBe('Focus saved. Class 3B will see these 2 chapters from next week (2 Nov).')
+    expect(savedMessage('Class 3B', { enabled: true, lessons: ['2-3'], from: 'now' }, NOW)).toBe('Focus saved. Class 3B will see this lesson this week.')
+    expect(savedMessage('Class 3B', { enabled: true, lessons: ['2-3', '2-4'], from: 'next' }, NOW)).toBe('Focus saved. Class 3B will see these 2 lessons from next week (2 Nov).')
     expect(savedMessage('Class 3B', { enabled: false, lessons: [], from: 'now' }, NOW)).toMatch(/off for Class 3B/)
   })
   it('notes a saved change that has not started', () => {
@@ -107,10 +107,10 @@ describe('calm copy', () => {
   })
   it('support lines are encouraging and never mention losing, falling or time left', () => {
     const lines = [focusSupportLine(board(0), NOW), focusSupportLine(board(55), NOW), focusSupportLine(board(55, '2026-10-19'), NOW), focusSupportLine(board(0, '2026-10-12'), NOW)]
-    expect(lines[0]).toBe('Practice a focus chapter and your focus XP starts here.')
-    expect(lines[1]).toBe('This week you have earned 55 XP in the focus chapters.')
-    expect(lines[2]).toBe('Last week you earned 55 XP in the focus chapters.')
-    expect(lines[3]).toBe('In the week of 12 Oct you earned 0 XP in the focus chapters.')
+    expect(lines[0]).toBe('Practice a focus lesson and your focus XP starts here.')
+    expect(lines[1]).toBe('This week you have earned 55 XP in the focus lessons.')
+    expect(lines[2]).toBe('Last week you earned 55 XP in the focus lessons.')
+    expect(lines[3]).toBe('In the week of 12 Oct you earned 0 XP in the focus lessons.')
     for (const l of lines) expect(l).not.toMatch(/overtaken|lost|losing|streak|hurry|ends in|left to|behind|miss/i)
   })
   it('focusOn is true only for an enabled focus', () => {

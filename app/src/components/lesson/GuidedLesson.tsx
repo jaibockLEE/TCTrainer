@@ -15,6 +15,7 @@ import { finishCharacter, loadWriteCandidates, rateCompletedWords, writeXpPaidCh
 import { clearResumeIntent, getResumeIntent } from '../../lib/lesson/resume'
 import { syncNotifications } from '../../lib/notifications'
 import { recordLessonAnswer } from '../../lib/progress'
+import { verdictAnnouncement } from '../../lib/lesson/announce'
 import { getSettings, updateSettings } from '../../lib/settings'
 import { lessonToAutoTick, tickedLabel } from '../../lib/lesson/autoTick'
 import { loadLessonIndex } from '../../lib/lesson/load'
@@ -141,7 +142,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
   if (load.status === 'error') {
     return (
       <section className="gl-error" role="alert">
-        <h2>Couldn't open the lesson</h2>
+        <h1>Couldn't open the lesson</h1>
         <p>{load.message}</p>
         <div className="done-actions">
           <button type="button" className="primary" onClick={() => { setLoad({ status: 'loading' }); setAttempt((n) => n + 1) }}>Try again</button>
@@ -153,7 +154,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
   if (load.status === 'choose') {
     return (
       <section className="gl-resume" aria-labelledby="gl-resume-title">
-        <h2 id="gl-resume-title">Pick up where you left off?</h2>
+        <h1 id="gl-resume-title">Pick up where you left off?</h1>
         <p className="note">{load.title}</p>
         <div className="done-actions">
           <button type="button" className="primary" autoFocus onClick={() => { setLoad({ status: 'loading' }); setChoice('resume') }}>{resumeLabel(load.info)}</button>
@@ -258,10 +259,8 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       const rated = cur.type === 'vocab-choice' ? await rateVocabAttempt(cur, verdict.correct, meta.ms).catch(() => false) : false
       await recordLessonAnswer(kind, rated ? 0 : 1, xp, new Date(), lesson.id)
     }).catch(() => {})
-    if (!verdict.correct && s.heartsEnabled && s.hearts > 0) {
-      const left = s.hearts - 1
-      setAnnounce(`You lost a heart, ${left} left.`)
-    } else setAnnounce('')
+    // The feedback sheet is only read when navigated to: say the verdict, the right answer and any lost heart here.
+    setAnnounce(verdictAnnouncement(cur, verdict, !verdict.correct && s.heartsEnabled && s.hearts > 0 ? s.hearts - 1 : undefined))
   }, [repeatToday, lesson.id])
 
   // One finished character write of the word being written. The last one resolves the step: the results of its

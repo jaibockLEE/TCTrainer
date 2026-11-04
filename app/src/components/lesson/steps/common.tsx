@@ -47,7 +47,7 @@ import type { ClipPlayer } from '../../../lib/lesson/clips'
 import type { Verdict, StepResponse } from '../../../lib/lesson/grade'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import type { ClipRef, DialogueLine, LessonFile, Seg } from '../../../lib/lesson/types'
-import { useSettings } from '../../../lib/settings'
+import { getSettings, useSettings } from '../../../lib/settings'
 import { Reading } from '../../Reading'
 import { MarkedReading } from '../MarkedReading'
 import type { TileStatus } from '../../../lib/lesson/tiles'
@@ -115,6 +115,7 @@ export function useChoiceKeys(count: number, active: boolean, onPick: (i: number
     if (!active) return
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (!getSettings().digitShortcuts) return
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (!/^[1-9]$/.test(e.key)) return
       const i = Number(e.key) - 1

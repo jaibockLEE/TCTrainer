@@ -29,7 +29,7 @@ export function NotificationSettings() {
 
   return (
     <fieldset>
-      <legend>Reminders</legend>
+      <legend><h3 className="legend-h">Reminders</h3></legend>
       {availability === 'install-first' && (
         <p className="note">
           On iPhone and iPad, notifications work once the app is on your Home Screen: tap Share, then

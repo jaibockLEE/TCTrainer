@@ -43,6 +43,8 @@ export interface Settings {
   weeklyPromptDismissed: string | null
   /** Show mastery (learning evidence, not points): lesson percent, word levels, Progress section. Independent of showXp. */
   showMastery: boolean
+  /** Number keys (1, 2, 3...) answer questions and flashcards. On by default; off for speech-input and one-handed users (WCAG 2.1.4). */
+  digitShortcuts: boolean
   /** Let other apps' audio (music, podcasts) keep playing while this app makes sound. Follows the iPhone silent switch. */
   mixAudio: boolean
   /** Check spoken words with the browser's speech recognition. Off by default in an iPhone home-screen app, where it plays a system sound. */
@@ -78,6 +80,7 @@ const DEFAULTS: Settings = {
   weeklyPromptDismissed: null,
   showMastery: true,
   mixAudio: true,
+  digitShortcuts: true,
   voiceWordCheck: !isIosStandalone(),
 }
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { playWord } from '../../lib/audio'
 import { gradeFlashcard } from '../../lib/grading'
 import { useSettings } from '../../lib/settings'
@@ -32,11 +32,19 @@ export function Flashcard({ card, word, onGrade }: ExerciseProps) {
     if (autoplay && card.skill !== 'listening') playWord(word)
   }, [revealed, autoplay, card.skill, word, shownAt])
 
+  // The revealed answer is announced politely and focus moves onto it (the "Show answer" button it replaces is gone).
+  const cardEl = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (revealed) cardEl.current?.querySelector<HTMLElement>('.card-back')?.focus({ preventScroll: true })
+  }, [revealed])
+  const spoken = revealed ? `Answer: ${word.hanzi}, ${word.pinyin}, ${word.english}` : ''
+
   const answer = useCallback((knew: boolean) => onGrade(gradeFlashcard(knew, thinkMs)), [onGrade, thinkMs])
 
   return (
     <>
-      <div className="card" onClick={reveal} role="button" tabIndex={0} aria-label={revealed ? 'Card' : 'Show answer'}>
+      {/* Not a button: the card holds the answer (text and a Play button), so it must stay readable. "Show answer" below is the control; a tap on the card still reveals it for mouse and touch users. */}
+      <div className="card flip" ref={cardEl} onClick={reveal} role="group" aria-label="Flashcard">
         <p className="prompt">{PROMPTS[card.skill]}</p>
         <div className="card-front">
           {card.skill === 'recognition' && <div className="hanzi" lang="zh-TW">{word.hanzi}</div>}
@@ -45,6 +53,7 @@ export function Flashcard({ card, word, onGrade }: ExerciseProps) {
             <button className="play big-play" onClick={(e) => { e.stopPropagation(); playWord(word) }} aria-label="Play audio">▶</button>
           )}
         </div>
+        <p className="sr-only" role="status" aria-live="polite">{spoken}</p>
         {revealed ? <WordAnswer word={word} showHanzi={card.skill !== 'recognition'} /> : <p className="tap-hint">Tap to show the answer</p>}
       </div>
       {revealed

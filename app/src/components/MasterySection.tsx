@@ -14,7 +14,7 @@ export function MasterySection() {
 
   return (
     <section className="panel pv-panel" aria-labelledby="pv-mastery" data-section="mastery">
-      <h3 id="pv-mastery" className="pv-h">Mastery</h3>
+      <h2 id="pv-mastery" className="pv-h">Mastery</h2>
       <p className="note small mastery-explain">
         Each word climbs six levels as you practice it on different days: New, Seen, Recognised, Recalled, Written, Mastered.
         Levels never go down, so these numbers only ever grow.

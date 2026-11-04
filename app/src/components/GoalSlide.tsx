@@ -39,7 +39,7 @@ export function GoalSlide({ dailyGoal, onChangeGoal }: Props) {
   const date = today()
   return (
     <section className={`focus-slide-card goal-slide${status?.complete ? ' complete' : ''}`} aria-labelledby="home-goal-h" data-complete={status ? String(status.complete) : undefined}>
-      <h3 id="home-goal-h" className="focus-slide-h">Today's goal</h3>
+      <h2 id="home-goal-h" className="focus-slide-h">Today's goal</h2>
       {!status ? (
         <p className="note small">Loading…</p>
       ) : (

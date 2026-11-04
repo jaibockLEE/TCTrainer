@@ -80,6 +80,7 @@ export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, a
 
   return (
     <div className="guided">
+      <h1 className="sr-only">Guided lesson</h1>
       <header className="gl-top">
         <button type="button" className="ghost gl-exit" onClick={() => setOpen(true)} aria-label="Leave lesson">✕</button>
         <div className="gl-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>

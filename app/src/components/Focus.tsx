@@ -1,4 +1,4 @@
-// The weekly focus: a card for learners (this week's chapters + "Practice this chapter") and the admin tool that sets them.
+// The weekly focus: a card for learners (this week's lessons + "Practice this lesson") and the admin tool that sets them.
 import { useEffect, useMemo, useState } from 'react'
 import { getFocusSettings, saveGroupFocus, type BoardGroup, type BoardState, type FocusSettings } from '../lib/leaderboard'
 import { loadLessonIndex, type LessonIndexEntry } from '../lib/lesson/load'
@@ -31,14 +31,14 @@ interface FocusCardProps {
   slide?: boolean
 }
 
-/** "This week's focus": the chapters the group is working on, each with a way straight into its guided lesson. */
+/** "This week's focus": the lessons the group is working on, each with a way straight into its guided lesson. */
 export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, slide = false }: FocusCardProps) {
   const index = useLessonIndex(givenIndex)
   const lessons = given ?? group?.focus.lessons ?? []
   return (
     <section className={slide ? 'focus-slide-card' : 'lb-card lb-focus'} aria-labelledby={slide ? 'home-focus-h' : 'lb-focus-h'}>
-      {slide ? <h3 id="home-focus-h" className="focus-slide-h">This week's focus</h3> : <h4 id="lb-focus-h">This week's focus</h4>}
-      <p className="note small">{lessons.length === 1 ? 'Your group is working on this chapter.' : 'Your group is working on these chapters.'}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
+      {slide ? <h2 id="home-focus-h" className="focus-slide-h">This week's focus</h2> : <h3 id="lb-focus-h">This week's focus</h3>}
+      <p className="note small">{lessons.length === 1 ? 'Your group is working on this lesson.' : 'Your group is working on these lessons.'}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
       <ul className="lb-focus-list">
         {lessons.map((id) => {
           const entry = entryFor(index, id)
@@ -51,8 +51,8 @@ export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, 
               {entry && (
                 <button
                   type="button" className="primary lb-practise" onClick={() => onGuided(entry.book, entry.lesson)}
-                  aria-label={`Practice this chapter: ${lessonLabelPlain(id)}`}
-                >Practice this chapter</button>
+                  aria-label={`Practice this lesson: ${lessonLabelPlain(id)}`}
+                >Practice this lesson</button>
               )}
             </li>
           )
@@ -62,7 +62,7 @@ export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, 
   )
 }
 
-/** The admin's "Weekly focus" tool for one group: switch it on, pick up to five chapters, choose when it starts. */
+/** The admin's "Weekly focus" tool for one group: switch it on, pick up to five lessons, choose when it starts. */
 export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup; say: (m: string) => void }) {
   const index = useLessonIndex()
   const books = useMemo(() => booksOf(index), [index])
@@ -93,14 +93,14 @@ export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup
     if (res.ok) {
       setSaved(res.data); setDraft(draftFromSettings(res.data)); setErr(''); setLimit(false)
       say(savedMessage(group.name, draft, Date.now()))
-    } else setErr(res.kind === 'forbidden' ? "You can't change the focus of this group." : res.kind === 'bad_request' ? `Pick between 1 and ${MAX_FOCUS_LESSONS} chapters.` : failureCopy(res.kind))
+    } else setErr(res.kind === 'forbidden' ? "You can't change the focus of this group." : res.kind === 'bad_request' ? `Pick between 1 and ${MAX_FOCUS_LESSONS} lessons.` : failureCopy(res.kind))
   }
   const idp = `focus-${group.id.slice(0, 8)}`
 
   return (
     <div className="lb-focus-admin">
-      <h5>Weekly focus</h5>
-      <p className="note small">Choose the chapters your group should practice. Members see them on their Study page, with a Focus ranking in Friends of the XP earned in those chapters. Only XP earned after learners update the app counts.</p>
+      <h3 className="lb-weekly-h">Weekly focus</h3>
+      <p className="note small">Choose the lessons your group should practice. Members see them on their Study page, with a Focus ranking in Friends of the XP earned in those lessons. Only XP earned after learners update the app counts.</p>
       {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       {!saved && !err && <p className="note">Loading...</p>}
       {saved && (
@@ -112,11 +112,11 @@ export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup
           {draft.enabled && (
             <>
               <fieldset className="lb-focus-set">
-                <legend>Chapters ({draft.lessons.length} of {MAX_FOCUS_LESSONS})</legend>
+                <legend>Lessons ({draft.lessons.length} of {MAX_FOCUS_LESSONS})</legend>
                 {draft.lessons.length === 0
-                  ? <p className="note small">Pick at least one chapter.</p>
+                  ? <p className="note small">Pick at least one lesson.</p>
                   : (
-                    <ul className="lb-chips" aria-label="Chosen chapters">
+                    <ul className="lb-chips" aria-label="Chosen lessons">
                       {draft.lessons.map((id) => (
                         <li key={id}>
                           <span>{lessonLabel(id)}</span>
@@ -159,7 +159,7 @@ export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup
                 </label>
               ))}
             </div>
-            <p className="note small">The focus stays until you change it. Past weeks keep the chapters they had.</p>
+            <p className="note small">The focus stays until you change it. Past weeks keep the lessons they had.</p>
           </fieldset>
           {upcomingNote(saved) && <p className="note small">{upcomingNote(saved)}</p>}
           <div className="buttons">

@@ -12,10 +12,10 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'move', 'account', 'board', 'invite', 'help', 'mic', 'dexie', 'offline']
+export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'move', 'account', 'board', 'invite', 'help', 'mic', 'dexie', 'offline', 'a11y']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
-const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'move']
+const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'move', 'a11y']
 
 /** [glob, suites]. `**` crosses folders, `*` does not. Documented in CLAUDE.md. */
 export const RULES = [
@@ -72,6 +72,7 @@ export const RULES = [
   ['e2e/lib/invite.mjs', ['invite']],
   ['e2e/lib/help.mjs', ['help']],
   ['e2e/lib/mic.mjs', ['mic']],
+  ['e2e/lib/a11y.mjs', ['a11y']],
   ['e2e/lib/data.mjs', ['dexie', 'offline']],
   ['e2e/lib/realworker.mjs', ['realworker']],
   ['e2e/lib/twodevice.mjs', ['realworker']],

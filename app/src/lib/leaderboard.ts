@@ -15,7 +15,7 @@ export type BoardFailure =
 export type BoardResult<T> = { ok: true; data: T } | { ok: false; kind: BoardFailure }
 
 export type BoardView = 'xp' | 'steady' | 'focus'
-/** A group's weekly focus as members see it: the chapters (lesson ids like "2-3") only while it is switched on. */
+/** A group's weekly focus as members see it: the lessons (lesson ids like "2-3") only while it is switched on. */
 export interface GroupFocus { enabled: boolean; lessons: string[] }
 export interface BoardProfile {
   nickname: string
@@ -44,7 +44,7 @@ export interface BoardData {
   week: string
   view: BoardView
   generatedAt: number
-  /** Focus view only: the chapters in force for that week. */
+  /** Focus view only: the lessons in force for that week. */
   focus?: GroupFocus
   rows: BoardRow[]
   me: { key: string; nickname: string; avatar: string; xp: number; activeDays: number; rank?: number }

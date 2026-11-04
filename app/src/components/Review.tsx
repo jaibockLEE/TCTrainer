@@ -165,8 +165,8 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
         {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
         <header className="review-head">
           <button className="ghost" onClick={onDone} aria-label="End session">✕</button>
-          <span>{title}</span>
-          <span className="count" aria-label="cards remaining">{sentences.length}</span>
+          <h1 className="review-title">{title}</h1>
+          <span className="count">{sentences.length} left</span>
         </header>
         <div className="card-tags">
           <span className="skill skill-speaking">sentence</span>
@@ -186,7 +186,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     return (
       <section className="review-done">
         {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
-        <h2>All done</h2>
+        <h1>All done</h1>
         <p>{done + sentencesDone
           ? `You finished ${done ? `${done} card${done === 1 ? '' : 's'}` : ''}${done && sentencesDone ? ' and ' : ''}${sentencesDone ? `${sentencesDone} sentence${sentencesDone === 1 ? '' : 's'}` : ''}.`
           : 'Nothing to practice right now.'}</p>
@@ -213,8 +213,8 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
       {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
       <header className="review-head">
         <button className="ghost" onClick={onDone} aria-label="End session">✕</button>
-        <span>{title}</span>
-        <span className="count" aria-label="cards remaining">{queue.length + sentences.length}</span>
+        <h1 className="review-title">{title}</h1>
+        <span className="count">{queue.length + sentences.length} left</span>
       </header>
       <div className="card-tags">
         <span className={`skill skill-${card.skill}`}>{SKILL_LABEL[card.skill]}</span>

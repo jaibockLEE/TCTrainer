@@ -64,7 +64,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
   return (
     <section className="gl-summary" aria-labelledby="gl-sum-title">
       {completion && <Celebration completion={completion} onClose={onCloseCelebration} />}
-      <h2 id="gl-sum-title">{partial ? 'Lesson ended early' : 'Lesson complete!'}</h2>
+      <h1 id="gl-sum-title">{partial ? 'Lesson ended early' : 'Lesson complete!'}</h1>
       <p className="note">{title}{partial ? ' · This lesson is not marked complete yet. Your progress is saved — resume any time.' : ''}</p>
 
       <ul className={`gl-stats${showXp ? '' : ' two'}`}>
@@ -74,7 +74,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
       </ul>
 
       {showXp && <div className="panel">
-        <h3>XP</h3>
+        <h2>XP</h2>
         <dl className="gl-xp">
           <div><dt>Answers</dt><dd>{b.answers}</dd></div>
           {summary.writing.xp > 0 && <div><dt>Writing</dt><dd>+{summary.writing.xp}</dd></div>}
@@ -107,7 +107,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
 
       {moved && (
         <div className="panel" data-testid="mastery-moved">
-          <h3>{moved.heading}</h3>
+          <h2>{moved.heading}</h2>
           <ul className="gl-moved">
             {moved.items.map((it) => <li key={it.wordId}><span lang="zh-TW">{it.hanzi}</span> is now {it.text.split(' is now ')[1]}</li>)}
           </ul>
@@ -117,7 +117,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
 
       {missed.length > 0 && (
         <div className="panel">
-          <h3>Review these</h3>
+          <h2>Review these</h2>
           <ul className="gl-missed">
             {missed.map((w) => (
               <li key={w.id}>

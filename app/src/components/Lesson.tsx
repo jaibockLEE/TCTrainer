@@ -68,7 +68,7 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
   return (
     <section className="lesson">
       <header className="lesson-head">
-        <button className="ghost" onClick={onBack} aria-label="Back">←</button>
+        <button className="ghost back-btn" onClick={onBack}><span aria-hidden="true">←</span> Back</button>
         <h2>Book {l.book} · Lesson {lesson}</h2>
       </header>
       {showMastery && (
@@ -80,13 +80,13 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
         <div className="panel guided-card">
           <h3>Guided lesson</h3>
           <p className="guided-title"><span lang="zh-TW">{guided.title.zh}</span> · {guided.title.en}</p>
-          <div className="guided-meta">
-            <span>~{guided.steps} steps</span>
-            <span>{guided.hasAudio ? 'With audio' : 'Computer voice'}</span>
-            {progress && <span>Completed ✓</span>}
-            {progress && <span>Best {Math.round(progress.bestAccuracy * 100)}%</span>}
-            {progress && <span>{progress.runs} run{progress.runs === 1 ? '' : 's'}</span>}
-          </div>
+          <ul className="guided-meta">
+            <li>~{guided.steps} steps</li>
+            <li>{guided.hasAudio ? 'With audio' : 'Computer voice'}</li>
+            {progress && <li>Completed ✓</li>}
+            {progress && <li>Best {Math.round(progress.bestAccuracy * 100)}%</li>}
+            {progress && <li>{progress.runs} run{progress.runs === 1 ? '' : 's'}</li>}
+          </ul>
           {!navigator.onLine && <p className="note">Needs a connection (save Book {book} offline to use it anywhere).</p>}
           {resume ? (
             <div className="done-actions">
