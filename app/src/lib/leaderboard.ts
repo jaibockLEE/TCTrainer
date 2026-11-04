@@ -61,6 +61,8 @@ export interface FocusPatch { enabled: boolean; lessons: string[]; from: 'now' |
 export interface ProfilePatch { avatar?: string; nickname?: string | null }
 
 export const MIN_REFRESH_MS = 60_000
+/** Opening the Friends tab refetches when the data is older than this (background use keeps MIN_REFRESH_MS). */
+export const OPEN_REFRESH_MS = 10_000
 export const MAX_WEEKS_BACK = 8
 const API_TIMEOUT_MS = 15000
 const CACHE_KEY = 'tctrainer.board'
@@ -106,6 +108,8 @@ async function api<T>(method: string, path: string, body?: unknown): Promise<Boa
     if (body !== undefined) headers['Content-Type'] = 'application/json'
     const res = await fetch(path, {
       method, headers, credentials: 'same-origin', signal: ctl.signal,
+      // Never answer from the browser's HTTP cache: a board is only useful when it is current.
+      cache: 'no-store',
       body: body === undefined ? undefined : JSON.stringify(body),
     })
     let data: unknown = null
@@ -390,13 +394,14 @@ async function loadBoardData(now: number): Promise<BoardFailure | null> {
 }
 
 /**
- * Loads /me and the selected board. Skipped (returns false) when the last fetch was under a minute ago, unless
- * `force`, which only the learner's own changes use. Never throws.
+ * Loads /me and the selected board. Skipped (returns false) when the last fetch was under `minGap` (a minute by default)
+ * ago, unless `force`: the Refresh button and the learner's own changes use it. Never throws.
  */
-export function refreshBoard(opts: { force?: boolean; now?: number } = {}): Promise<boolean> {
+export function refreshBoard(opts: { force?: boolean; now?: number; minGap?: number } = {}): Promise<boolean> {
   const now = opts.now ?? Date.now()
+  const gap = opts.minGap ?? MIN_REFRESH_MS
   const key = state.sel.group ? boardKey(state.sel.group, state.sel.week, state.sel.view) : ''
-  const fresh = !refreshDue(lastFetch.me, now) && (!key || (lastFetch.key === key && !refreshDue(lastFetch.board, now)))
+  const fresh = !refreshDue(lastFetch.me, now, gap) && (!key || (lastFetch.key === key && !refreshDue(lastFetch.board, now, gap)))
   if (!opts.force && fresh && state.ready) return Promise.resolve(false)
   if (inflight) return opts.force ? inflight.then(() => refreshBoard(opts)) : inflight.then(() => false)
   setState({ loading: true })

@@ -3,7 +3,7 @@ import { resetAuthForTests } from './auth'
 import {
   boardKey, cacheBoard, cachedBoard, cachedMe, clearBoardCache, createNewGroup, deleteMyData, getBoardState, joinWithCode, leaveGroup,
   mapBoardFailure, pickGroup, refreshBoard, refreshDue, removeGroupMember, reportNickname, resetBoardForTests, revealInviteCode, rotateGroupCode, saveProfile,
-  select, setGroupMemberRole, clearMemberReport, listMembers, listManagedGroups, asManagedGroups, MIN_REFRESH_MS, type BoardData, type BoardMe,
+  select, setGroupMemberRole, clearMemberReport, listMembers, listManagedGroups, asManagedGroups, MIN_REFRESH_MS, OPEN_REFRESH_MS, type BoardData, type BoardMe,
 } from './leaderboard'
 
 class FakeStorage {
@@ -280,6 +280,47 @@ describe('refresh throttle', () => {
     expect(await refreshBoard({ now: 71_000 })).toBe(true)
     expect(fetchMock.mock.calls.length).toBe(n + 2)
     expect(await refreshBoard({ now: 72_000, force: true })).toBe(true)
+  })
+
+  it('force bypasses the throttle even right after a fetch, and every GET opts out of the HTTP cache', async () => {
+    route()
+    await refreshBoard({ now: 10_000 })
+    const n = callsTo('GET /api/board').length
+    expect(await refreshBoard({ now: 10_500, force: true })).toBe(true)
+    expect(callsTo('GET /api/board').length).toBe(n + 1)
+    expect(callsTo('GET /api/board/me').length).toBe(2)
+    for (const c of fetchMock.mock.calls) if (((c[1] as RequestInit).method ?? 'GET') === 'GET') expect((c[1] as RequestInit).cache).toBe('no-store')
+  })
+
+  it('opening uses a shorter gap: refetches data older than 10 s, skips fresher data, and the default stays one minute', async () => {
+    route()
+    await refreshBoard({ now: 100_000 })
+    const n = callsTo('GET /api/board').length
+    expect(await refreshBoard({ now: 105_000, minGap: OPEN_REFRESH_MS })).toBe(false)
+    expect(await refreshBoard({ now: 111_000, minGap: OPEN_REFRESH_MS })).toBe(true)
+    expect(callsTo('GET /api/board').length).toBe(n + 1)
+    expect(await refreshBoard({ now: 125_000 })).toBe(false) // background use (Home): still the minute
+  })
+
+  it('a forced refresh that fails offline keeps the cached board and reports the network error', async () => {
+    route()
+    await refreshBoard({ now: 5000 })
+    fetchMock.mockRejectedValue(new TypeError('offline'))
+    expect(await refreshBoard({ force: true, now: 5100 })).toBe(true)
+    const st = getBoardState()
+    expect(st.error).toBe('network')
+    expect(st.stale).toBe(true)
+    expect(st.board?.generatedAt).toBe(1000)
+    expect(st.loading).toBe(false)
+  })
+
+  it('joining forces an immediate refresh of /me and the board inside the throttle window', async () => {
+    route({ 'POST /api/board/join': () => reply(200, { group: { id: 'g1abcdefgh', name: 'Class 3B', role: 'member', memberCount: 4 } }) })
+    await refreshBoard({ now: Date.now() })
+    const n = callsTo('GET /api/board').length
+    await joinWithCode('ABCDEFGH')
+    expect(callsTo('GET /api/board').length).toBe(n + 1)
+    expect(callsTo('GET /api/board/me').length).toBe(2)
   })
 
   it('selecting another view or week fetches it', async () => {

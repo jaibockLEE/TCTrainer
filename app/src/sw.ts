@@ -204,6 +204,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
+  // Live API answers (the Friends board above all) are never served from, or stored in, this cache.
+  if (url.pathname.startsWith('/api/')) return
 
   event.respondWith((async () => {
     try {

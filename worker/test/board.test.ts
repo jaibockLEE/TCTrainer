@@ -370,13 +370,13 @@ describe('the board', () => {
   const board = (h: ReturnType<typeof harness>, u: Awaited<ReturnType<ReturnType<typeof harness>['user']>>, id: string, qs = '') =>
     h.call(u, 'GET', `/api/board?group=${id}${qs}`)
 
-  it('lists every member with a rank and never an id or email; the response is cacheable per user', async () => {
+  it('lists every member with a rank and never an id or email; the response is private and always revalidated', async () => {
     const { h, id, users } = await setup(3)
     const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
     await h.setScore(a, WEEK, 100, 2); await h.setScore(b, WEEK, 300, 3); await h.setScore(c, WEEK, 900, 5)
     const r = await board(h, a, id)
     expect(r.status).toBe(200)
-    expect(r.headers.get('Cache-Control')).toBe('private, max-age=60')
+    expect(r.headers.get('Cache-Control')).toBe('private, no-cache')
     expect(r.json.rows.map((x: { xp: number }) => x.xp)).toEqual([900, 300, 100])
     expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3])
     expect(r.json).toMatchObject({ group: { id, name: 'Class 1A', memberCount: 3 }, week: WEEK, view: 'xp', generatedAt: T0 })
@@ -1118,7 +1118,7 @@ describe('focus leaderboard (per-chapter weekly XP)', () => {
     for (const u of users) await h.setScore(u, WEEK, 5000, 5)
     const r = await focusBoard(h, a, id)
     expect(r.status).toBe(200)
-    expect(r.headers.get('Cache-Control')).toBe('private, max-age=60')
+    expect(r.headers.get('Cache-Control')).toBe('private, no-cache')
     expect(r.json).toMatchObject({ view: 'focus', week: WEEK, focus: { enabled: true, lessons: ['2-3', '2-4'] }, group: { id, memberCount: 4 } })
     expect(xps(r)).toEqual([400, 150, 150, 0])
     expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 2, 4])

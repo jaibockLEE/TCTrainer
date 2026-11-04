@@ -46,12 +46,10 @@ async function api(base, cookie, method, path, body, { csrf = true } = {}) {
 }
 
 /** One device: a fresh browser context and page against the Worker, recording the API traffic. */
-async function openDevice(base, name, { landing = 'skipped', url = '/', noHttpCache = false } = {}) {
+async function openDevice(base, name, { landing = 'skipped', url = '/' } = {}) {
   const ctx = await env.browser.createBrowserContext()
   const page = await newPage(ctx, { tag: `${TAG}-${name}` })
   await page.setBypassServiceWorker(true)
-  // Board answers carry `Cache-Control: private, max-age=60` (by design); a device that wants to see a newer board inside that minute switches the HTTP cache off.
-  if (noHttpCache) await page.setCacheEnabled(false)
   if (landing) await page.evaluateOnNewDocument((v) => { try { if (!sessionStorage.getItem('__seeded')) { localStorage.setItem('tctrainer.landing', v); sessionStorage.setItem('__seeded', '1') } } catch { /* ignore */ } }, landing)
   const dev = { name, ctx, page, base, net: [], devCode: null }
   page.on('response', (res) => {
@@ -115,12 +113,18 @@ async function syncNow(dev) {
   await until('a sync pass', async () => calls(dev, '/api/sync/pull').length > n0 && (await chip(page))?.state === 'idle', { timeout: 30_000 })
 }
 
-/** Reloads and opens Friends with no board cache: the app refreshes the board at most once a minute and shows the cached one first, so a later visit is simulated. */
-async function reopenFriends(page) {
-  await page.evaluate(() => localStorage.removeItem('tctrainer.board'))
+/**
+ * Reloads and opens Friends with the HTTP cache ON and the saved board left in localStorage: the app must fetch a fresh board on its own
+ * (the Worker says no-cache, the client says no-store, opening the tab refetches), then the row is read once that fetch has landed.
+ */
+async function reopenFriends(dev) {
+  const page = dev.page
+  const n0 = calls(dev, '/api/board', (n) => n.method === 'GET' && n.path === '/api/board').length
   await page.reload({ waitUntil: 'load' })
   await tab(page, 'Friends')
+  await until('a fresh board fetch after opening Friends', async () => calls(dev, '/api/board', (n) => n.method === 'GET' && n.path === '/api/board').length > n0, { timeout: 20_000 })
   await page.waitForSelector('table.lb-table tr.lb-me', { timeout: 20_000 })
+  await waitFn(page, () => { const b = [...document.querySelectorAll('.lb-foot button')].find((x) => /Refresh|Updating/.test(x.textContent ?? '')); return !!b && !b.disabled }, undefined, 15_000)
 }
 const meRow = (page) => page.$eval('table.lb-table tr.lb-me', (r) => r.innerText.replace(/\s+/g, ' '))
 
@@ -297,7 +301,7 @@ export async function realworker() {
     check('server: the invite endpoint reveals the same code the link carries', inv.json?.available === true && inv.json?.code === CODE, JSON.stringify(inv.json))
 
     // the friend: a brand-new device, opens the link signed out (landing + banner), has XP in the focus lesson in its own Dexie
-    const F = await dev('friend', { landing: null, url: `/#join=${CODE}`, noHttpCache: true })
+    const F = await dev('friend', { landing: null, url: `/#join=${CODE}` })
     await F.page.waitForSelector('main.landing', { timeout: 15_000 })
     check('friend: link opened signed out shows the invite banner, no group name, and removes the code from the address bar', /You've been invited to join a group/.test(await textOf(F.page, 'main.landing')) && !/Real Class/.test(await textOf(F.page, 'main.landing')) && !F.page.url().includes('join='), F.page.url())
     const day = utcToday()
@@ -319,10 +323,12 @@ export async function realworker() {
       const b = await api(base, fCookie, 'GET', `/api/board?group=${gid}`)
       return b.json?.me?.xp === 60 && b.json.me.rank === 1
     }, { timeout: 30_000 })
-    const board = (await api(base, fCookie, 'GET', `/api/board?group=${gid}`)).json
+    const boardRes = await api(base, fCookie, 'GET', `/api/board?group=${gid}`)
+    const board = boardRes.json
+    check('server: board answers are never cacheable without revalidation (Cache-Control private, no-cache)', /^private, no-(cache|store)$/.test(boardRes.headers.get('cache-control') ?? ''), boardRes.headers.get('cache-control') ?? '')
     check('server: weekly board has the friend (60 XP, rank 1, 1 active day) and the admin below with 0', board.me.rank === 1 && board.me.activeDays === 1 && board.rows.length === 2 && board.rows[1].xp === 0 && board.rows[0].isMe === true, JSON.stringify(board))
     check('server: the board never carries email addresses', !JSON.stringify(board).includes('@'), JSON.stringify(board))
-    await reopenFriends(F.page)
+    await reopenFriends(F)
     const row = await meRow(F.page)
     check('friend (Friends tab): own row (You) shows rank 1 and 60 XP', /^1\b/.test(row) && /\(You\)/.test(row) && /\b60\b/.test(row), row)
     check('friend: no Focus ranking before the admin sets one', !(await F.page.evaluate(() => [...document.querySelectorAll('.lb-seg button')].some((b) => b.textContent === 'Focus'))))
@@ -344,7 +350,7 @@ export async function realworker() {
     check('server: the friend sees the focus but cannot manage it; saving it as a member is refused', asMember.json?.focus?.enabled === true && asMember.json.canManage === false && (await api(base, fCookie, 'PUT', `/api/board/groups/${gid}/focus`, { enabled: true, lessons: ['1-1'], from: 'now' })).status === 403)
     const fb = (await api(base, fCookie, 'GET', `/api/board?group=${gid}&view=focus`)).json
     check('server: Focus board = XP in 2-3 only: friend 40 (rank 1), admin 0', fb.view === 'focus' && fb.me.xp === 40 && fb.me.rank === 1 && fb.rows.length === 2 && fb.rows[1].xp === 0, JSON.stringify(fb))
-    await reopenFriends(F.page)
+    await reopenFriends(F)
     await pressWhenReady(F.page, 'Focus', '.lb-seg button')
     await waitFn(F.page, () => document.querySelector('.lb-table caption')?.textContent.startsWith('Focus XP'), undefined, 15_000)
     const frow = await meRow(F.page)

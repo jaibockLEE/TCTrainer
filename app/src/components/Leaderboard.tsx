@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, listManagedGroups, listMembers, refreshBoard, removeGroupMember, reportNickname,
-  renameGroupMember, revealInviteCode, rotateGroupCode, saveProfile, select, setGroupMemberRole, useLeaderboard, refreshDue,
+  clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, getBoardState, listManagedGroups, listMembers, OPEN_REFRESH_MS, refreshBoard, removeGroupMember, reportNickname,
+  renameGroupMember, revealInviteCode, rotateGroupCode, saveProfile, select, setGroupMemberRole, useLeaderboard,
   type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type ManagedGroup, type Member,
 } from '../lib/leaderboard'
 import {
@@ -322,9 +322,11 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
   const board = s.board
   const offline = s.stale || (s.error === 'network' && !!board)
   const refresh = async () => {
-    if (!refreshDue(s.boardAt, Date.now())) { say(`Already up to date. You can refresh again in about a minute.`); return }
-    const did = await refreshBoard({ force: true })
-    say(did ? 'Updated.' : 'Already up to date.')
+    // Always a real fetch (not throttled, not from the HTTP cache). The result is announced in the aria-live notice.
+    say('Updating...')
+    await refreshBoard({ force: true })
+    const st = getBoardState()
+    say(st.error === 'network' ? 'Could not reach the server. Showing the last board saved on this device.' : st.error ? failureCopy(st.error) : 'Updated.')
   }
   const setView = (view: BoardView) => select({ view })
   const hasFocus = focusOn(group)
@@ -374,7 +376,7 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
           {offline && 'Offline. Showing the last board saved on this device. '}
           {board ? asOfText(board.generatedAt, now, offline) : ''}
         </p>
-        <button type="button" className="secondary" disabled={s.loading} onClick={refresh}>{s.loading ? 'Refreshing...' : 'Refresh'}</button>
+        <button type="button" className="secondary" disabled={s.loading} onClick={refresh}>{s.loading ? 'Updating...' : 'Refresh'}</button>
       </div>
       {s.error && board && s.error !== 'network' && <Problem>{failureCopy(s.error)}</Problem>}
       <p className="note small lb-honest">Scores come from each learner's own practice record. This is for friendly company, not a contest.</p>
@@ -656,10 +658,10 @@ export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) 
   const [notice, setNotice] = useState('')
   const [shown, setShown] = useState<{ code: string; title: string } | null>(null)
 
-  // Fetch when the tab opens and when the app comes back to the foreground. The store throttles to once a minute.
+  // Fetch when the tab opens and when the app comes back to the foreground. Opening refetches data older than ~10 s; Home's background use keeps the one-minute throttle.
   useEffect(() => {
-    void refreshBoard()
-    const onVisible = () => { if (document.visibilityState === 'visible') void refreshBoard() }
+    void refreshBoard({ minGap: OPEN_REFRESH_MS })
+    const onVisible = () => { if (document.visibilityState === 'visible') void refreshBoard({ minGap: OPEN_REFRESH_MS }) }
     document.addEventListener('visibilitychange', onVisible)
     window.addEventListener('focus', onVisible)
     return () => { document.removeEventListener('visibilitychange', onVisible); window.removeEventListener('focus', onVisible) }

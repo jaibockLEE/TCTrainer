@@ -602,7 +602,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
 
   // Focus view: the chapters in force for THAT week (history is kept). Nothing in force: an empty board, never an error.
   const focus = view === 'focus' ? effectiveFocus((await loadFocusRows(db, [a.id])).get(a.id) ?? [], week) : null
-  if (focus && !focus.enabled) return json(emptyFocusBoard(a, week, now), 200, { 'Cache-Control': 'private, max-age=60' })
+  if (focus && !focus.enabled) return json(emptyFocusBoard(a, week, now), 200, { 'Cache-Control': 'private, no-cache' })
   const [members, reported] = await Promise.all([loadMembers(db, a.id, week, focus?.lessons ?? []), reportedIn(db, a.id)])
   const seen = new Map<string, number>()
   const entries: Entry[] = []
@@ -671,7 +671,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
       rank: meEntry.rank,
     },
   }
-  return json(body, 200, { 'Cache-Control': 'private, max-age=60' })
+  return json(body, 200, { 'Cache-Control': 'private, no-cache' })
 }
 
 /** The focus view of a group with no focus in force that week: nothing to rank, nothing about anybody. */

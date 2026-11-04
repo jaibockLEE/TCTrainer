@@ -340,6 +340,8 @@ export async function board() {
   await click(page, 'Join group')
   await page.waitForSelector('table.lb-table', { timeout: 6000 })
   const join = fake.calls.filter((c) => c.path === '/api/board/join').pop()
+  const joinAt = fake.calls.lastIndexOf(join)
+  check('join triggers a forced refresh straight away (GET /api/board/me and GET /api/board after the POST)', fake.calls.slice(joinAt + 1).some((c) => c.path === '/api/board/me' && c.m === 'GET') && fake.calls.slice(joinAt + 1).some((c) => c.path === '/api/board' && c.m === 'GET'))
   check('right code sent normalised as ABCD2345 with X-TCT, and nothing else (no visibility option)', join.body.code === 'ABCD2345' && Object.keys(join.body).length === 1 && join.tct === '1', JSON.stringify(join.body))
   check('joined and shown: the board lists the other members', (await page.$$eval('table.lb-table tbody th[scope=row]', (r) => r.length)) >= 10)
   check('joined: focus moves to the board heading and the live region announces it', (await focusedId(page)) === 'lb-step-h' && /You joined Class 3B/.test(await page.$eval('.lb-notice[role=status][aria-live=polite]', (e) => e.textContent)))
@@ -398,15 +400,30 @@ export async function board() {
   const rep = fake.calls.find((c) => c.path === '/api/board/groups/grp-class3b-001/report')
   check('report sends POST {key} with X-TCT and thanks the reporter calmly', rep?.body.key === key('grp-class3b-001', 'Calm Panda') && rep.tct === '1', JSON.stringify(rep))
 
-  // refresh button respects the one-minute throttle
-  const before = fake.calls.filter((c) => c.path === '/api/board' && c.m === 'GET').length
+  // the Refresh button always forces a real fetch, even inside the one-minute throttle
+  const boardGets = () => fake.calls.filter((c) => c.path === '/api/board' && c.m === 'GET').length
+  const before = boardGets()
   await click(page, 'Refresh')
-  await waitText(page, /Already up to date/)
-  check('Refresh within a minute does not hit the server', fake.calls.filter((c) => c.path === '/api/board' && c.m === 'GET').length === before)
+  await waitText(page, /Updated\./)
+  check('Refresh within a minute still fetches (forced), never "Already up to date"', boardGets() > before && !/Already up to date/.test((await lbText(page)) ?? ''))
+  // opening Friends: a quick return (under ~10 s) does not refetch, a stale one (older than ~10 s) does
+  let n0 = boardGets()
+  await tab(page, 'Study')
+  await tab(page, 'Friends')
+  await page.waitForSelector('table.lb-table', { timeout: 6000 })
+  await wait(400)
+  check('re-opening Friends within 10 s does not refetch', boardGets() === n0, String(boardGets() - n0))
+  await tab(page, 'Study')
+  await page.evaluate(() => { const o = Date.now; Date.now = () => o() + 11_000 })
+  await tab(page, 'Friends')
+  await waitFor(page, () => !!document.querySelector('table.lb-table'))
+  await wait(600)
+  check('opening Friends with data older than 10 s refetches (inside the one-minute throttle)', boardGets() > n0, String(boardGets() - n0))
+  n0 = boardGets()
   await page.evaluate(() => { const o = Date.now; Date.now = () => o() + 61_000 })
   await click(page, 'Refresh')
   await waitText(page, /Updated\./)
-  check('after a minute Refresh fetches again', fake.calls.filter((c) => c.path === '/api/board' && c.m === 'GET').length > before)
+  check('after a minute Refresh fetches again', boardGets() > n0)
 
   // ---- settings: no privacy options any more ---------------------------------------------------------------------
   await click(page, 'Settings')
