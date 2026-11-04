@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'move', 'account', 'board', 'invite', 'mic', 'dexie', 'offline']
+export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'move', 'account', 'board', 'invite', 'help', 'mic', 'dexie', 'offline']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
 const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'move']
@@ -42,6 +42,11 @@ export const RULES = [
   ['app/src/components/Leaderboard*', ['board', 'invite', 'home']],
   ['app/src/components/Focus*', ['board', 'invite', 'home']],
   ['app/src/components/Invite*', ['board', 'invite', 'home']],
+  ['guides/**', []], // the guide generator is run by hand, never by CI
+  ['app/public/help/**', ['help']],
+  ['app/src/components/Help*', ['help', 'home']],
+  ['app/src/components/help.css', ['help']],
+  ['app/src/lib/helpGuides*', ['help']],
   ['app/src/components/MoveNotice*', ['move', 'home']],
   ['app/src/lib/moveNotice*', ['move', 'home']],
   ['app/src/lib/xp/**', ['xp', 'progress', 'home', 'lesson']],
@@ -65,6 +70,7 @@ export const RULES = [
   ['e2e/lib/account.mjs', ['account']],
   ['e2e/lib/board.mjs', ['board']],
   ['e2e/lib/invite.mjs', ['invite']],
+  ['e2e/lib/help.mjs', ['help']],
   ['e2e/lib/mic.mjs', ['mic']],
   ['e2e/lib/data.mjs', ['dexie', 'offline']],
   ['e2e/lib/realworker.mjs', ['realworker']],
