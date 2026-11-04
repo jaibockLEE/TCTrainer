@@ -87,7 +87,7 @@ export async function help() {
 
   // ---- offline: text stays, videos give way ---------------------------------------------------------------------
   await page.evaluate(() => document.querySelector('.help-back').click())
-  await page.waitForSelector('.home')
+  await page.waitForSelector('.settings') // Back returns to where Help was opened from: Settings
   await page.setOfflineMode(true)
   await page.evaluate(() => window.dispatchEvent(new Event('offline')))
   await openFromSettings(page)
