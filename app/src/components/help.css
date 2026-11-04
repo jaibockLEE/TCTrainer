@@ -1,0 +1,29 @@
+/* Help and guides. Big type, 44px targets, theme variables only (light and dark). */
+.help { min-width: 0; }
+.help h2 { margin-top: 4px; }
+.help p { font-size: 1.05rem; line-height: 1.45; }
+.help-back { min-height: 44px; margin-bottom: 8px; }
+.help-guide { margin-top: 16px; min-width: 0; }
+.help-guide h3 { font-size: 1.25rem; margin: 0 0 4px; overflow-wrap: anywhere; }
+.help-guide h4 { font-size: 1.05rem; margin: 14px 0 6px; }
+.help-meta { color: var(--muted); margin: 0 0 6px; font-size: 0.95rem !important; }
+.help-video { display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; max-height: 70vh; margin: 12px auto; background: #000; border-radius: 12px; }
+.help-steps { margin: 0; padding-left: 0; list-style: none; counter-reset: help-step; }
+.help-steps li { counter-increment: help-step; display: flex; flex-direction: column; gap: 2px; position: relative; padding: 8px 0 8px 44px; border-top: 1px solid var(--border); min-width: 0; }
+.help-steps li::before {
+  content: counter(help-step); position: absolute; left: 0; top: 8px; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-text); font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.help-step-text { font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
+.help-step-detail { color: var(--muted); font-size: 1rem; overflow-wrap: anywhere; }
+.help-pdf {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-top: 12px; border: 2px solid var(--accent); border-radius: 10px;
+  color: var(--accent); font-weight: 700; text-decoration: none; background: var(--surface);
+}
+.help-booklets ul { list-style: none; margin: 0; padding: 0; }
+.help-booklets li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 8px; }
+.help-booklets .help-pdf { margin-top: 0; }
+.help-link { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 1rem; }
+.top-row .help-link { margin-left: auto; }
+.help-settings { min-height: 44px; }
+@media (max-width: 340px) { .help-steps li { padding-left: 40px; } }

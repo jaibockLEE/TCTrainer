@@ -14,7 +14,7 @@ import { Reading } from './Reading'
 import { SETTINGS_FOCUS_KEY } from './settingsFocus'
 import './progress.css'
 
-export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void } = {}) {
+export function SettingsView({ onOpenProgress, onOpenHelp }: { onOpenProgress?: () => void; onOpenHelp?: () => void } = {}) {
   const s = useSettings()
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(chineseVoices())
   const [calibration, setCalibration] = useState(() => loadVoiceProfile()?.recordings ?? 0)
@@ -83,6 +83,8 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
   return (
     <section className="settings panel">
       <h2>Settings</h2>
+
+      {onOpenHelp && (<p><button type="button" className="secondary help-settings" onClick={onOpenHelp}>Help and guides</button></p>)}
 
       <fieldset>
         <legend>Pronunciation guide</legend>
