@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatDuration, loadHelpManifest, type HelpGuide, type HelpManifest } from '../lib/helpGuides'
+import { useAuth } from '../lib/auth'
+import { Onboarding } from './Onboarding'
 import './help.css'
 
 function useOnline(): boolean {
@@ -43,6 +45,9 @@ function Guide({ g, online }: { g: HelpGuide; online: boolean }) {
 export function HelpView({ onBack }: { onBack?: () => void }) {
   const [state, setState] = useState<{ manifest: HelpManifest; cached: boolean } | null | undefined>(undefined)
   const online = useOnline()
+  const auth = useAuth()
+  const [replay, setReplay] = useState(false)
+  const replayBtn = useRef<HTMLButtonElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { headingRef.current?.focus({ preventScroll: true }) }, [])
   useEffect(() => {
@@ -52,6 +57,7 @@ export function HelpView({ onBack }: { onBack?: () => void }) {
   }, [])
 
   return (
+    <>
     <section className="help panel" aria-labelledby="help-h">
       {onBack && <button type="button" className="secondary help-back" onClick={onBack}>‹ Back</button>}
       <h2 id="help-h" tabIndex={-1} ref={headingRef}>Help and guides</h2>
@@ -74,6 +80,9 @@ export function HelpView({ onBack }: { onBack?: () => void }) {
           {state.manifest.guides.map((g) => <Guide key={g.id} g={g} online={online} />)}
         </>
       )}
+      <button type="button" className="secondary help-replay" ref={replayBtn} onClick={() => setReplay(true)}>Replay the intro</button>
     </section>
+    {replay && <Onboarding mode="replay" accounts={auth.config.accounts} online={online} onExit={() => { setReplay(false); setTimeout(() => replayBtn.current?.focus(), 0) }} />}
+    </>
   )
 }
