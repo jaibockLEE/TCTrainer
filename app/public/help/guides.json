@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "site": "https://tctrainer.app",
+  "guides": [
+    {
+      "id": "install",
+      "title": "Install on your iPhone or Android",
+      "audience": "both",
+      "audienceLabel": "For learners and teachers",
+      "summary": "Put the TC Trainer icon on your home screen so it opens like any other app. Pictures are illustrations.",
+      "illustrative": true,
+      "pdf": "/help/pdf/install.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "iPhone: open Safari and go to tctrainer.app.",
+          "detail": "Use Safari, the blue compass icon. Other browsers on an iPhone cannot add the icon."
+        },
+        {
+          "n": 2,
+          "text": "iPhone: tap the Share button at the bottom of the screen.",
+          "detail": "It is a square with an arrow pointing up."
+        },
+        {
+          "n": 3,
+          "text": "iPhone: scroll the list and tap Add to Home Screen.",
+          "detail": "If you cannot see it, slide the list up with your finger."
+        },
+        {
+          "n": 4,
+          "text": "iPhone: tap Add, at the top right.",
+          "detail": "You can keep the name TC Trainer."
+        },
+        {
+          "n": 5,
+          "text": "iPhone: find the TC icon on your home screen and tap it.",
+          "detail": "From now on, open TC Trainer from this icon."
+        },
+        {
+          "n": 6,
+          "text": "Android: open Chrome and go to tctrainer.app. Tap the three dots at the top right.",
+          "detail": "On some phones the three dots are at the bottom."
+        },
+        {
+          "n": 7,
+          "text": "Android: tap Install app (or Add to Home screen).",
+          "detail": "The words depend on your phone. Either one puts the icon on your home screen."
+        },
+        {
+          "n": 8,
+          "text": "Android: tap Install."
+        },
+        {
+          "n": 9,
+          "text": "Android: tap the TC icon on your home screen to open the app.",
+          "detail": "It may take a moment to appear. Look on your last home screen page."
+        }
+      ]
+    },
+    {
+      "id": "first-lesson",
+      "title": "Your first lesson",
+      "audience": "learner",
+      "audienceLabel": "For learners",
+      "summary": "Listen, tap the answers, keep your hearts, and finish a lesson to earn XP.",
+      "illustrative": false,
+      "video": {
+        "src": "/help/first-lesson.mp4",
+        "captions": "/help/first-lesson.vtt",
+        "poster": "/help/first-lesson-poster.jpg",
+        "seconds": 64,
+        "bytes": 1914935
+      },
+      "pdf": "/help/pdf/first-lesson.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Open TC Trainer. Tap Start.",
+          "detail": "The Start button on the Study page begins the next guided lesson for you."
+        },
+        {
+          "n": 2,
+          "text": "This card says what you will learn. Tap Continue.",
+          "detail": "The five hearts at the top are your lives. You only lose one when you tap a wrong answer."
+        },
+        {
+          "n": 3,
+          "text": "Tap Play all to hear the conversation.",
+          "detail": "Listen first. The English is under each line. You do not need to understand every word yet."
+        },
+        {
+          "n": 4,
+          "text": "When Continue is dark red, tap it.",
+          "detail": "Continue stays grey until you have listened once."
+        },
+        {
+          "n": 5,
+          "text": "Tap each new word to hear it. Then tap Continue.",
+          "detail": "Say each word out loud after you hear it. Tap the turtle for a slow version."
+        },
+        {
+          "n": 6,
+          "text": "A question! Listen, then tap the meaning. This one is a wrong answer on purpose.",
+          "detail": "Tap the speaker to hear the word again. Pick the English meaning you think is right."
+        },
+        {
+          "n": 7,
+          "text": "A wrong answer costs one heart. The app shows the right answer. Tap Continue.",
+          "detail": "You lose one heart for a wrong answer. Do not worry: you can keep going, and the word comes back later."
+        },
+        {
+          "n": 8,
+          "text": "Next question. Tap the right answer.",
+          "detail": "A right answer turns the screen green and earns XP."
+        },
+        {
+          "n": 9,
+          "text": "Green means correct. Tap Continue."
+        },
+        {
+          "n": 10,
+          "text": "Keep going to the end. A lesson takes about 10 minutes.",
+          "detail": "You can stop at any time with the X at the top. The app remembers where you were."
+        },
+        {
+          "n": 11,
+          "text": "Well done! This shows your XP. Tap Done.",
+          "detail": "XP are points for practising. They fill your level bar on the Study page."
+        }
+      ]
+    },
+    {
+      "id": "daily-routine",
+      "title": "Daily routine: review due words, goal, streak",
+      "audience": "learner",
+      "audienceLabel": "For learners",
+      "summary": "A few minutes every day: review the words that are due, reach your goal and keep your streak.",
+      "illustrative": false,
+      "video": {
+        "src": "/help/daily-routine.mp4",
+        "captions": "/help/daily-routine.vtt",
+        "poster": "/help/daily-routine-poster.jpg",
+        "seconds": 66,
+        "bytes": 663254
+      },
+      "pdf": "/help/pdf/daily-routine.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "The flame is your streak: days in a row that you reached your goal.",
+          "detail": "It is at the top of the Study page. A short visit every day keeps it going."
+        },
+        {
+          "n": 2,
+          "text": "This shows your level and the XP you earned this week."
+        },
+        {
+          "n": 3,
+          "text": "Swipe the strip left to see more cards. You can also tap the arrow.",
+          "detail": "The strip has the lesson you were doing, your goal for today, and lessons to practise."
+        },
+        {
+          "n": 4,
+          "text": "Today’s goal has three parts. Finish all three to keep your streak.",
+          "detail": "The three parts: review the words that are due, do one speaking, writing or guided lesson, and answer your daily number of questions."
+        },
+        {
+          "n": 5,
+          "text": "Tap Review due words. These words are ready to be practised again.",
+          "detail": "The number in brackets is how many are waiting. When it says Nothing due, you are done for today."
+        },
+        {
+          "n": 6,
+          "text": "Think of the answer first. Then tap Show answer."
+        },
+        {
+          "n": 7,
+          "text": "Tap Knew it if you were right. Tap Not yet if you were not.",
+          "detail": "Be honest. The app will show the hard words again sooner."
+        },
+        {
+          "n": 8,
+          "text": "To stop for now, tap the X. Your answers are saved."
+        },
+        {
+          "n": 9,
+          "text": "Practice weak words is extra help for words you often get wrong."
+        }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "title": "Sign in to keep your progress on every device",
+      "audience": "both",
+      "audienceLabel": "For learners and teachers",
+      "summary": "Use your email to save your progress and open it on a second phone or computer.",
+      "illustrative": false,
+      "video": {
+        "src": "/help/sign-in.mp4",
+        "captions": "/help/sign-in.vtt",
+        "poster": "/help/sign-in-poster.jpg",
+        "seconds": 58,
+        "bytes": 870153
+      },
+      "pdf": "/help/pdf/sign-in.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Tap Settings.",
+          "detail": "An account is optional. The app works without one."
+        },
+        {
+          "n": 2,
+          "text": "Scroll down to Account. Tap the Email address box and type your email.",
+          "detail": "Use your own email. We only use it to send you a sign-in code."
+        },
+        {
+          "n": 3,
+          "text": "Tick the box: I am 13 or older.",
+          "detail": "Accounts are for people aged 13 and over."
+        },
+        {
+          "n": 4,
+          "text": "Tap Send code."
+        },
+        {
+          "n": 5,
+          "text": "Open your email. Find the 6 numbers. Type them here.",
+          "detail": "The email comes from TC Trainer. Look in your spam folder if you cannot see it. The code stops working after a short time. When all 6 numbers are in, you are signed in."
+        },
+        {
+          "n": 6,
+          "text": "You are signed in. Your progress now saves to your account."
+        },
+        {
+          "n": 7,
+          "text": "Sync now saves your progress and fetches progress from your other devices.",
+          "detail": "It also happens by itself when you have internet. You only need Sync now if you want it right away."
+        },
+        {
+          "n": 8,
+          "text": "On your second phone or computer: open TC Trainer, go to Settings, and sign in with the same email.",
+          "detail": "Your lessons, words and streak come across. Use the same email on every device."
+        }
+      ]
+    },
+    {
+      "id": "friends",
+      "title": "Friends and your class group",
+      "audience": "both",
+      "audienceLabel": "For learners and teachers",
+      "summary": "Join your class group with a code, pick a nickname and emoji, and see the weekly board and the Focus chapters.",
+      "illustrative": false,
+      "video": {
+        "src": "/help/friends.mp4",
+        "captions": "/help/friends.vtt",
+        "poster": "/help/friends-poster.jpg",
+        "seconds": 54,
+        "bytes": 715676
+      },
+      "pdf": "/help/pdf/friends.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Sign in first, then tap Friends.",
+          "detail": "The Friends tab only shows when you are signed in. See the guide on signing in."
+        },
+        {
+          "n": 2,
+          "text": "Type the 8-letter group code from your teacher.",
+          "detail": "Capitals and spaces do not matter. If your teacher sent an invite link, just tap the link instead."
+        },
+        {
+          "n": 3,
+          "text": "Choose a nickname. Never use your real name.",
+          "detail": "Other people in the group see your nickname and emoji, your weekly XP and your rank. They never see your email."
+        },
+        {
+          "n": 4,
+          "text": "Tap Change to pick your emoji."
+        },
+        {
+          "n": 5,
+          "text": "Tap Join group."
+        },
+        {
+          "n": 6,
+          "text": "This is the board. You are the row marked (You).",
+          "detail": "Weekly XP starts again every Monday. It is friendly company, not a contest."
+        },
+        {
+          "n": 7,
+          "text": "Tap Steady learners to see who practised on the most days."
+        },
+        {
+          "n": 8,
+          "text": "Tap Focus. It ranks XP from the chapters your teacher picked.",
+          "detail": "Your teacher chooses the Focus chapters each week. They also show on your Study page."
+        }
+      ]
+    },
+    {
+      "id": "teacher-group",
+      "title": "Teacher: create a group and manage it",
+      "audience": "teacher",
+      "audienceLabel": "For teachers and group admins",
+      "summary": "Create a group, share the invite link, set the weekly focus, and rename, promote or remove members.",
+      "illustrative": false,
+      "video": {
+        "src": "/help/teacher-group.mp4",
+        "captions": "/help/teacher-group.vtt",
+        "poster": "/help/teacher-group-poster.jpg",
+        "seconds": 75,
+        "bytes": 1139255
+      },
+      "pdf": "/help/pdf/teacher-group.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Sign in with your teacher account. Tap Friends.",
+          "detail": "Only group admins see Create a group. If you do not, ask the owner to make you an admin."
+        },
+        {
+          "n": 2,
+          "text": "Under Create a group, type a name such as Class 3B.",
+          "detail": "Learners see this name. Up to 30 letters, numbers or spaces."
+        },
+        {
+          "n": 3,
+          "text": "Tap Create group."
+        },
+        {
+          "n": 4,
+          "text": "Tap Share invite link and send it to your learners.",
+          "detail": "Learners tap the link, sign in, and join with one tap. Copy code gives the 8-letter code if someone cannot use the link."
+        },
+        {
+          "n": 5,
+          "text": "Tap Done. The invite is always in Admin tools later."
+        },
+        {
+          "n": 6,
+          "text": "Scroll to Admin tools. Tick Show a weekly focus to this group.",
+          "detail": "The weekly focus tells learners which chapters to practise this week."
+        },
+        {
+          "n": 7,
+          "text": "Tap the chapters to practise. Pick up to 5."
+        },
+        {
+          "n": 8,
+          "text": "Tap Save focus. Choose This week or Next week first if you like."
+        },
+        {
+          "n": 9,
+          "text": "Tap Show members to see everyone in the group."
+        },
+        {
+          "n": 10,
+          "text": "Tap a name to see what you can do: rename, make admin, or remove.",
+          "detail": "Rename a nickname that is not suitable. Remove someone who should not be in the group. Rotate code stops the old code and link from working."
+        },
+        {
+          "n": 11,
+          "text": "Tap Make admin to let another teacher help run this group.",
+          "detail": "An admin can share the invite link, set the weekly focus and manage members. You stay the owner. Tap Remove admin to undo it."
+        }
+      ]
+    },
+    {
+      "id": "speaking-writing",
+      "title": "Practice speaking and writing",
+      "audience": "learner",
+      "audienceLabel": "For learners",
+      "summary": "Say a word into the microphone, check your tones, and trace Chinese characters with your finger.",
+      "illustrative": false,
+      "video": {
+        "src": "/help/speaking-writing.mp4",
+        "captions": "/help/speaking-writing.vtt",
+        "poster": "/help/speaking-writing-poster.jpg",
+        "seconds": 58,
+        "bytes": 737997
+      },
+      "pdf": "/help/pdf/speaking-writing.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "On the Study page, tap Speaking."
+        },
+        {
+          "n": 2,
+          "text": "Say this word out loud. Tap Record.",
+          "detail": "The first time, your phone asks to use the microphone. Tap Allow. If you tapped Do not allow by mistake, open your phone Settings, find the browser or TC Trainer, and turn Microphone on."
+        },
+        {
+          "n": 3,
+          "text": "Speak now. It stops by itself when you finish.",
+          "detail": "Hold the phone close and speak clearly. You can also tap Stop."
+        },
+        {
+          "n": 4,
+          "text": "The app shows how you did. Tap Model to hear the right word, then tap Try again.",
+          "detail": "The app checks your tones (high, rising, dipping, falling). If it could not hear you, speak a little louder and closer to the microphone."
+        },
+        {
+          "n": 5,
+          "text": "Tap the X when you want to stop."
+        },
+        {
+          "n": 6,
+          "text": "For writing, tap Writing."
+        },
+        {
+          "n": 7,
+          "text": "Follow the grey guide. Draw each stroke with your finger, in order.",
+          "detail": "Tap Show me the strokes to watch how the character is written. The strokes go from top to bottom and from left to right."
+        },
+        {
+          "n": 8,
+          "text": "Tap Show me the strokes if you are stuck."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: sound, updates, new address, backup",
+      "audience": "both",
+      "audienceLabel": "For learners and teachers",
+      "summary": "No sound? How to update the app, the new address tctrainer.app, and how to back up and restore your progress.",
+      "illustrative": false,
+      "video": {
+        "src": "/help/troubleshooting.mp4",
+        "captions": "/help/troubleshooting.vtt",
+        "poster": "/help/troubleshooting-poster.jpg",
+        "seconds": 49,
+        "bytes": 621158
+      },
+      "pdf": "/help/pdf/troubleshooting.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "No sound on an iPhone? Look at the small switch on the left side.",
+          "detail": "If you can see orange, the phone is on silent. Flip the switch so the orange is hidden. Also press the volume-up button on the side."
+        },
+        {
+          "n": 2,
+          "text": "Still quiet? Open Settings in the app."
+        },
+        {
+          "n": 3,
+          "text": "Untick Let other apps’ audio keep playing.",
+          "detail": "With this ticked, an iPhone on silent keeps TC Trainer quiet too. Unticking it lets the app play sound even on silent."
+        },
+        {
+          "n": 4,
+          "text": "Also check that Sound effects is ticked."
+        },
+        {
+          "n": 5,
+          "text": "To get the newest version, close the app completely and open it again.",
+          "detail": "If you see Update now at the top of the screen, tap it. Your version number is at the bottom of Settings, under Your data."
+        },
+        {
+          "n": 6,
+          "text": "The app has a new address: tctrainer.app",
+          "detail": "If you used the old address (it ends in workers.dev), you will see a notice. Open tctrainer.app instead, and sign in again. Your account brings your progress back."
+        },
+        {
+          "n": 7,
+          "text": "No account? Back up first. In Settings, Your data, tap Download a backup.",
+          "detail": "The backup is a file with your progress and settings. Keep it safe, for example in your Files app or email it to yourself."
+        },
+        {
+          "n": 8,
+          "text": "On the new address, tap Restore from a backup and choose your file.",
+          "detail": "The app asks you to confirm. Tap Replace my progress. This replaces the progress on that phone."
+        }
+      ]
+    }
+  ],
+  "booklets": [
+    {
+      "id": "learner-guide",
+      "title": "Learner guide",
+      "summary": "All the learner guides in one printable booklet.",
+      "pdf": "/help/pdf/learner-guide.pdf"
+    },
+    {
+      "id": "teacher-guide",
+      "title": "Teacher guide",
+      "summary": "Everything a teacher or group admin needs, in one printable booklet.",
+      "pdf": "/help/pdf/teacher-guide.pdf"
+    }
+  ]
+}

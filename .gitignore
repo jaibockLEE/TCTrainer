@@ -21,3 +21,6 @@ sources/books/
 
 # Agent worktrees
 .claude/worktrees/
+
+# Guide generator intermediates
+guides/.work/

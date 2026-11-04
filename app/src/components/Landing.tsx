@@ -5,6 +5,7 @@ import {
   markLandingShown, readLandingChoice, readShownThisSession, shouldShowLanding, writeLandingChoice, type LandingChoice,
 } from '../lib/landing'
 import { clearPendingInvite, usePendingInvite } from '../lib/invite'
+import { requestHelp } from '../lib/helpGuides'
 import { SignIn } from './AccountPanel'
 import './account.css'
 import './landing.css'
@@ -36,6 +37,7 @@ function Landing({ onChoose, invited }: { onChoose: (c: LandingChoice) => void; 
       <div className="landing-skip">
         <button type="button" className="secondary" onClick={() => onChoose('skipped')}>Continue without an account</button>
         <p className="note small">You can sign in any time later in Settings, under Account.</p>
+        <button type="button" className="secondary landing-help" onClick={() => { requestHelp(); onChoose('skipped') }}>Help and guides</button>
       </div>
     </main>
   )

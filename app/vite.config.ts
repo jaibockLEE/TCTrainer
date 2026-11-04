@@ -49,6 +49,8 @@ export default defineConfig({
         // The app itself. Each book's audio and stroke data are downloaded
         // separately, only for the books a student chooses (public/books.json).
         globPatterns: ['**/*.{js,css,html,png,svg}', '*.json', 'audio/*.json', 'lessons/index.json'],
+        // Never precache the Help videos, captions, posters or PDFs (public/help/): they are big, optional and fetched on demand.
+        globIgnores: ['help/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // A classic script, which every browser accepts as a service worker.
         rollupFormat: 'iife',

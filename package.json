@@ -10,6 +10,7 @@
     "check": "node scripts/check.mjs",
     "check:run": "npm run typecheck && npm test && npm run check --prefix app",
     "gate": "node scripts/gate.mjs",
+    "guides": "node guides/generate.mjs",
     "prepare": "node scripts/setup-hooks.mjs"
   },
   "devDependencies": {

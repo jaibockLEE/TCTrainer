@@ -1,0 +1,62 @@
+export default {
+  id: 'teacher-group',
+  title: 'Teacher: create a group and manage it',
+  audience: 'teacher',
+  summary: 'Create a group, share the invite link, set the weekly focus, and rename, promote or remove members.',
+  fake: { leaderboard: true, signedIn: true, customNames: true, role: 'admin' },
+  steps: [
+    {
+      caption: 'Sign in with your teacher account. Tap Friends.',
+      detail: 'Only group admins see Create a group. If you do not, ask the owner to make you an admin.',
+      shot: 'tab', tap: { text: 'Friends', sel: 'nav.tabs button', exact: true },
+    },
+    {
+      caption: 'Under Create a group, type a name such as Class 3B.',
+      detail: 'Learners see this name. Up to 30 letters, numbers or spaces.',
+      shot: 'name', tap: 'section.lb input:not(.lb-code):not(#lb-join-nick)',
+      action: async (h) => { await h.page.keyboard.type('Class 3B', { delay: h.video ? 100 : 0 }); await h.hold(300) },
+    },
+    {
+      caption: 'Tap Create group.',
+      shot: 'create', tap: { text: 'Create group', sel: 'button', exact: true },
+    },
+    {
+      caption: 'Tap Share invite link and send it to your learners.',
+      detail: 'Learners tap the link, sign in, and join with one tap. Copy code gives the 8-letter code if someone cannot use the link.',
+      shot: 'invite', highlight: { text: 'Share invite link' },
+      before: (h) => h.waitText(/is ready/),
+    },
+    {
+      caption: 'Tap Done. The invite is always in Admin tools later.',
+      shot: 'done', tap: { text: 'Done', sel: 'button', exact: true },
+    },
+    {
+      caption: 'Scroll to Admin tools. Tick Show a weekly focus to this group.',
+      detail: 'The weekly focus tells learners which chapters to practise this week.',
+      shot: 'focus', tap: { text: 'Show a weekly focus to this group', sel: 'label' },
+    },
+    {
+      caption: 'Tap the chapters to practise. Pick up to 5.',
+      shot: 'chapters', tap: { text: 'Lesson 1', sel: 'label' },
+      action: async (h) => { await h.tap({ text: 'Lesson 2', sel: 'label' }) },
+    },
+    {
+      caption: 'Tap Save focus. Choose This week or Next week first if you like.',
+      shot: 'save', tap: { text: 'Save focus' },
+    },
+    {
+      caption: 'Tap Show members to see everyone in the group.',
+      shot: 'members', tap: { text: 'Show members' },
+    },
+    {
+      caption: 'Tap a name to see what you can do: rename, make admin, or remove.',
+      detail: 'Rename a nickname that is not suitable. Remove someone who should not be in the group. Rotate code stops the old code and link from working.',
+      shot: 'member', tap: { text: 'Calm Panda', sel: '.lb-m-row' },
+    },
+    {
+      caption: 'Tap Make admin to let another teacher help run this group.',
+      detail: 'An admin can share the invite link, set the weekly focus and manage members. You stay the owner. Tap Remove admin to undo it.',
+      shot: 'admin', tap: { text: 'Make admin', sel: 'button' },
+    },
+  ],
+}
