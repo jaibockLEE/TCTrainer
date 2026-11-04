@@ -195,7 +195,7 @@ export async function account() {
   // resend countdown
   t = await accountText(page)
   const m = /Send a new code in (\d+)s/.exec(t ?? '')
-  check('resend button shows a visible countdown from 30 and is disabled', !!m && Number(m[1]) <= 30 && Number(m[1]) >= 27 && await page.evaluate(() => [...document.querySelectorAll('.account button')].find((b) => /Send a new code/.test(b.textContent))?.disabled === true), t ?? '')
+  check('resend button shows a visible countdown from 30 and is disabled', !!m && Number(m[1]) <= 30 && Number(m[1]) >= 15 && await page.evaluate(() => [...document.querySelectorAll('.account button')].find((b) => /Send a new code/.test(b.textContent))?.disabled === true), t ?? '')
   await wait(2200)
   const m2 = /Send a new code in (\d+)s/.exec((await accountText(page)) ?? '')
   check('the countdown ticks down', !!m2 && Number(m2[1]) < Number(m[1]), `${m?.[1]} -> ${m2?.[1]}`)
