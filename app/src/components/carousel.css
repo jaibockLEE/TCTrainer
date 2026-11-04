@@ -53,3 +53,18 @@
   .car-track { scroll-behavior: auto; }
   .car-dot i { transition: none; }
 }
+
+/* Today's goal slide */
+.goal-slide { border-left-color: var(--good); padding-right: 16px; }
+.goal-summary { margin: 4px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.goal-met-check {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--good); color: #fff;
+  display: inline-grid; place-items: center; font-size: 0.8rem; font-weight: 700;
+}
+.goal-slide .goal-step-bar.overall { margin: 8px 0 2px; }
+.goal-steps-compact { margin: 8px 0 6px; gap: 8px; }
+.goal-steps-compact .goal-step-detail { overflow-wrap: anywhere; }
+.goal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.goal-actions button { flex: 1 1 auto; min-height: 44px; min-width: 0; }
+.goal-actions button[data-go='due'] { flex-basis: 100%; }
+.goal-change { min-height: 44px; margin-top: 2px; background: none; border: none; color: var(--learned); text-decoration: underline; font: inherit; align-self: flex-start; padding: 0 2px; }

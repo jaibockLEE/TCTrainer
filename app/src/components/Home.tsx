@@ -17,6 +17,7 @@ import { OfflineChip } from './OfflineBooks'
 import { StudyCarousel } from './StudyCarousel'
 import { XpBar } from './XpBar'
 import { prefersReducedMotion } from './xpView'
+import { SETTINGS_FOCUS_KEY } from './settingsFocus'
 import './home-guided.css'
 
 /** Stability (days) after which a word counts as mastered. */
@@ -31,9 +32,10 @@ interface Props {
   onOpenLesson: (book: number, lesson: number) => void
   onGuided: (book: number, lesson: number) => void
   onOpenProgress: () => void
+  onOpenSettings?: () => void
 }
 
-export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props) {
+export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSettings }: Props) {
   const settings = useSettings()
   const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
   const [weak, setWeak] = useState<StudyCard[]>([])
@@ -121,7 +123,9 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress }: Props)
     <section className="home" data-ready={progress ? 'true' : undefined}>
       {/* One XP box (level ring and the week) leads the page; then the strip (this week's focus, where you left off, lessons to practice), the due/weak words, the exercises and the book list. */}
       <XpBar onOpenProgress={onOpenProgress} />
-      <StudyCarousel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} onSeeAll={seeAllLessons} />
+      <StudyCarousel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} onSeeAll={seeAllLessons}
+        dueCount={dueCount} onReviewDue={startDue} onExercise={(id) => { const e = EXERCISES.find((x) => x.id === id); if (e) void start(e) }}
+        onChangeGoal={onOpenSettings && (() => { try { sessionStorage.setItem(SETTINGS_FOCUS_KEY, 'daily-goal') } catch { /* it just opens Settings at the top */ } onOpenSettings() })} />
       <section className="review-panel panel" aria-label="Due and weak words">
         <div className="practice-options">
           <button className="secondary wide" disabled={!dueCount} onClick={startDue}>

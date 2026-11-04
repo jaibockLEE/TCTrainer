@@ -11,12 +11,23 @@ import { AccountPanel } from './AccountPanel'
 import { NotificationSettings } from './NotificationSettings'
 import { OfflineBooksSettings } from './OfflineBooks'
 import { Reading } from './Reading'
+import { SETTINGS_FOCUS_KEY } from './settingsFocus'
 import './progress.css'
 
 export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void } = {}) {
   const s = useSettings()
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(chineseVoices())
   const [calibration, setCalibration] = useState(() => loadVoiceProfile()?.recordings ?? 0)
+
+  // "Change goal" on the Study strip lands here with the daily goal picker in view.
+  useEffect(() => {
+    let want: string | null = null
+    try { want = sessionStorage.getItem(SETTINGS_FOCUS_KEY); sessionStorage.removeItem(SETTINGS_FOCUS_KEY) } catch { /* ignore */ }
+    if (want !== 'daily-goal') return
+    const el = document.getElementById('settings-daily-goal')
+    el?.scrollIntoView({ block: 'center' })
+    el?.focus({ preventScroll: true })
+  }, [])
 
   useEffect(() => {
     if (!('speechSynthesis' in window)) return
@@ -152,7 +163,7 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
         )}
         <label className="row">
           Daily goal
-          <select value={s.dailyGoal ?? DEFAULT_GOAL} onChange={(e) => updateSettings({ dailyGoal: Number(e.target.value) })}>
+          <select id="settings-daily-goal" value={s.dailyGoal ?? DEFAULT_GOAL} onChange={(e) => updateSettings({ dailyGoal: Number(e.target.value) })}>
             {DAILY_GOALS.map((g) => <option key={g} value={g}>{g} answers a day</option>)}
           </select>
         </label>

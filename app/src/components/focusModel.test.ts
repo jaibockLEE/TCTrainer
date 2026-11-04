@@ -11,15 +11,21 @@ describe('Study tab carousel model', () => {
     expect(focusLessonsOf([])).toEqual([])
   })
   it('shows the focus slide first unless hidden, and only the continue slide when there is no focus', () => {
-    expect(slidesFor({ focus: ['2-3'], focusHidden: false, hasContinue: true })).toEqual(['focus', 'continue'])
-    expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true })).toEqual(['continue'])
-    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true })).toEqual(['continue'])
-    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false })).toEqual([])
+    expect(slidesFor({ focus: ['2-3'], focusHidden: false, hasContinue: true })).toEqual(['focus', 'continue', 'goal'])
+    expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true })).toEqual(['continue', 'goal'])
+    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true })).toEqual(['continue', 'goal'])
+    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false })).toEqual(['goal'])
   })
   it('puts the practice slide last, and only when a lesson is finished', () => {
-    expect(slidesFor({ focus: ['2-3'], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'practice'])
-    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['continue', 'practice'])
-    expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true, hasPractice: false })).toEqual(['continue'])
+    expect(slidesFor({ focus: ['2-3'], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'goal', 'practice'])
+    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['continue', 'goal', 'practice'])
+    expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true, hasPractice: false })).toEqual(['continue', 'goal'])
+  })
+  it('always has the goal slide, between continue and practice, whatever else is missing', () => {
+    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false, hasPractice: false })).toEqual(['goal'])
+    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false, hasPractice: true })).toEqual(['goal', 'practice'])
+    expect(slidesFor({ focus: ['1-1'], focusHidden: false, hasContinue: false })).toEqual(['focus', 'goal'])
+    expect(slidesFor({ focus: ['1-1'], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'goal', 'practice'])
   })
   it('orders finished lessons by lowest mastery, caps the rows and counts them all', () => {
     const e = (book: number, lesson: number) => ({ id: `${book}-${lesson}`, book, lesson, title: { zh: '', pinyin: '', en: '' } }) as LessonIndexEntry
