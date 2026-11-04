@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { AVATARS, AVATAR_NAMES } from '@shared'
 import type { BoardMe, BoardRow } from '../lib/leaderboard'
 import {
-  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, joinNotice, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
+  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, avatarKeyTarget, joinAvatar, suggestPair, joinNickname, joinNotice, nicknameProblem, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
   rankText, roleLabel, screenFor, segmentRows, showCode, showFriendsTab, weekChoices, weekHeadline,
 } from './leaderboardModel'
 
@@ -146,6 +147,62 @@ describe('group admin tools', () => {
     expect(memberActions(m('admin'))).toEqual(['remove-admin', 'remove'])
     expect(memberActions(m('member', false, true))).toEqual(['clear-report', 'make-admin', 'remove'])
     expect(memberActions(m('admin', true))).toEqual(['remove-admin'])
+  })
+  it('rename is offered (to other people only) when custom names are on', () => {
+    expect(memberActions(m('member'), true)).toEqual(['rename', 'make-admin', 'remove'])
+    expect(memberActions(m('member', false, true), true)).toEqual(['clear-report', 'rename', 'make-admin', 'remove'])
+    expect(memberActions(m('owner'), true)).toEqual(['rename'])
+    expect(memberActions(m('owner', true), true)).toEqual([])
+    expect(memberActions(m('admin', true), true)).toEqual(['remove-admin'])
+  })
+  it('nickname problems: length, characters, word checker; calm text; clean names pass', () => {
+    expect(nicknameProblem('Mei Mei')).toBe('')
+    expect(nicknameProblem('小明')).toBe('')
+    expect(nicknameProblem('')).toMatch(/at least 2/)
+    expect(nicknameProblem('a'.repeat(21))).toMatch(/20 characters or fewer/)
+    expect(nicknameProblem('hi!')).toMatch(/letters, numbers and spaces/)
+    expect(nicknameProblem('f u c k')).toBe('Please pick a different name.')
+  })
+  it('joinNickname sends only a changed, allowed name', () => {
+    const me = (customNamesAllowed: boolean, nickname = 'Quick Panda', customNickname = false) =>
+      ({ profile: { nickname, defaultNickname: 'Quick Panda', customNickname, avatar: '🐼', customNamesAllowed } }) as unknown as BoardMe
+    expect(joinNickname(me(true), null)).toBeUndefined()
+    expect(joinNickname(me(true), 'Quick Panda')).toBeUndefined()
+    expect(joinNickname(me(true), '  Lucky   Ann ')).toBe('Lucky Ann')
+    expect(joinNickname(me(false), 'Lucky Ann')).toBeUndefined()
+    expect(joinNickname(me(true), '   ')).toBeUndefined()
+    expect(joinNickname(null, 'Lucky Ann')).toBeUndefined()
+  })
+  it('emoji picker keys: arrows wrap, Home/End jump, other keys are left alone', () => {
+    expect(avatarKeyTarget('ArrowRight', 0, 24)).toBe(1)
+    expect(avatarKeyTarget('ArrowDown', 23, 24)).toBe(0)
+    expect(avatarKeyTarget('ArrowLeft', 0, 24)).toBe(23)
+    expect(avatarKeyTarget('ArrowUp', 5, 24)).toBe(4)
+    expect(avatarKeyTarget('Home', 9, 24)).toBe(0)
+    expect(avatarKeyTarget('End', 9, 24)).toBe(23)
+    expect(avatarKeyTarget('a', 9, 24)).toBeNull()
+    expect(avatarKeyTarget('ArrowRight', 0, 0)).toBeNull()
+  })
+  it('joinAvatar sends only an offered emoji that changed', () => {
+    const me = { profile: { avatar: AVATARS[2] } } as unknown as BoardMe
+    expect(joinAvatar(me, null)).toBeUndefined()
+    expect(joinAvatar(me, AVATARS[2]!)).toBeUndefined()
+    expect(joinAvatar(me, AVATARS[3]!)).toBe(AVATARS[3])
+    expect(joinAvatar(me, '💩')).toBeUndefined()
+    expect(joinAvatar(null, AVATARS[3]!)).toBeUndefined()
+  })
+  it('suggestPair gives a valid, different nickname and emoji; every emoji has a spoken name', () => {
+    const cur = { nickname: 'Quick Panda', avatar: AVATARS[0]! }
+    for (const r of [() => 0, () => 0.999, Math.random]) {
+      const p = suggestPair(cur, r)
+      expect(nicknameProblem(p.nickname)).toBe('')
+      expect(AVATARS).toContain(p.avatar)
+    }
+    let n = 0
+    const seq = () => [0, 0, 0, 0.5][n++ % 4]! // first try repeats the current pair, the second differs
+    expect(suggestPair(cur, seq)).not.toEqual(cur)
+    expect(AVATAR_NAMES.length).toBe(AVATARS.length)
+    expect(new Set(AVATAR_NAMES).size).toBe(AVATARS.length)
   })
   it('role labels and group picking', () => {
     expect([roleLabel('owner'), roleLabel('admin'), roleLabel('member')]).toEqual(['Owner', 'Admin', 'Member'])

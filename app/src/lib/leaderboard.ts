@@ -209,8 +209,9 @@ export const createGroup = (name: string) =>
     const g = isObj(d) ? asGroup(d.group) : null
     return g && isObj(d) && typeof d.code === 'string' ? { group: g, code: d.code } : null
   })
-export const joinGroup = (code: string) =>
-  parsed(api('POST', '/api/board/join', { code }), (d) => (isObj(d) ? asGroup(d.group) : null))
+/** `nickname`: the name the learner chose at join (the server validates it and applies it with the join, or refuses both). */
+export const joinGroup = (code: string, nickname?: string, avatar?: string) =>
+  parsed(api('POST', '/api/board/join', { code, ...(nickname ? { nickname } : {}), ...(avatar ? { avatar } : {}) }), (d) => (isObj(d) ? asGroup(d.group) : null))
 export const leaveGroupApi = (id: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/leave`)
 export const rotateCode = (id: string) =>
   parsed(api('POST', `/api/board/groups/${enc(id)}/rotate-code`), (d) => (isObj(d) && typeof d.code === 'string' ? d.code : null))
@@ -241,6 +242,9 @@ export const removeMember = (id: string, key: string) => api<{ ok: true }>('DELE
 /** Makes a member an admin of this group, or takes it away. The owner cannot be changed. */
 export const setMemberRole = (id: string, key: string, role: 'admin' | 'member') =>
   api<{ ok: true; role: string }>('POST', `/api/board/groups/${enc(id)}/members/${enc(key)}/role`, { role })
+/** Group admins: sets a member's nickname (the member can change it again themselves). */
+export const renameMember = (id: string, key: string, nickname: string) =>
+  api<{ ok: true; nickname: string }>('PUT', `/api/board/groups/${enc(id)}/members/${enc(key)}/nickname`, { nickname })
 export const clearReport = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/members/${enc(key)}/clear-report`)
 export const reportMember = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/report`, { key })
 export const deleteMyBoardData = () => api<{ ok: true }>('DELETE', '/api/board/me')
@@ -433,8 +437,8 @@ async function mutate<T>(run: () => Promise<BoardResult<T>>, after?: (data: T) =
 export const saveProfile = (patch: ProfilePatch) => mutate(() => putProfile(patch))
 export const createNewGroup = (name: string) =>
   mutate(() => createGroup(name), (d) => setState({ sel: { ...state.sel, group: d.group.id } }))
-export const joinWithCode = (code: string) =>
-  mutate(() => joinGroup(code), (g) => setState({ sel: { ...state.sel, group: g.id } }))
+export const joinWithCode = (code: string, nickname?: string, avatar?: string) =>
+  mutate(() => joinGroup(code, nickname, avatar), (g) => setState({ sel: { ...state.sel, group: g.id } }))
 export const leaveGroup = (id: string) => mutate(() => leaveGroupApi(id), () => { if (state.sel.group === id) setState({ sel: { ...state.sel, group: null }, board: null }) })
 /** Saves a group's focus (admins only), then refreshes /me so members' cards follow. */
 export const saveGroupFocus = (id: string, patch: FocusPatch) => mutate(() => putFocusSettings(id, patch))
@@ -442,7 +446,8 @@ export const rotateGroupCode = (id: string) => mutate(() => rotateCode(id))
 export const reportNickname = (id: string, key: string) => mutate(() => reportMember(id, key))
 export const removeGroupMember = (id: string, key: string) => mutate(() => removeMember(id, key))
 export const setGroupMemberRole = (id: string, key: string, role: 'admin' | 'member') => mutate(() => setMemberRole(id, key, role))
-export const clearMemberReport = (id: string, key: string) => mutate(() => clearReport(id, key))
+export const renameGroupMember = (id: string, key: string, nickname: string) => mutate(() => renameMember(id, key, nickname))
+export const clearMemberReport =(id: string, key: string) => mutate(() => clearReport(id, key))
 export const deleteMyData = () =>
   mutate(() => deleteMyBoardData(), () => { clearBoardCache(); setState({ board: null, boardAt: null, sel: { group: null, week: null, view: 'xp' } }) })
 

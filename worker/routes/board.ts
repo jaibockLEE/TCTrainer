@@ -23,6 +23,8 @@ export const MAX_GROUPS = 5
 export const TOP_N = 10
 /** Join attempts per user per hour. */
 export const JOIN_TRIES_PER_HOUR = 10
+/** Admin renames per user per hour. */
+export const RENAME_PER_HOUR = 30
 /** How many weeks back a board can be viewed. */
 export const MAX_WEEKS_BACK = 8
 /** Unambiguous uppercase alphabet (no 0/O, 1/I/L). */
@@ -337,6 +339,19 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
   const tries = await hit(db, `board-join:${s.userId}:${hourStart}`, hourStart)
   if (tries > JOIN_TRIES_PER_HOUR) return errorResponse('rate_limited', 'Too many tries. Please wait a while and try again')
   const body = await readJson(request)
+  // Optional nickname/avatar chosen at join: validated up front so an invalid one makes the whole join fail (nothing is written).
+  let joinNick: string | null = null
+  let joinAvatar: string | null = null
+  if (body && body.nickname !== undefined && body.nickname !== null && body.nickname !== '') {
+    if (!customNamesAllowed(env)) return errorResponse('bad_request', 'Custom names are not enabled')
+    const v = validateName(body.nickname)
+    if (!v.ok) return errorResponse('bad_request', 'That name cannot be used')
+    joinNick = v.value
+  }
+  if (body && body.avatar !== undefined && body.avatar !== null) {
+    if (!isAvatar(body.avatar)) return errorResponse('bad_request', 'Pick one of the offered avatars')
+    joinAvatar = body.avatar
+  }
   const raw = typeof body?.code === 'string' ? body.code.toUpperCase().replace(/[\s-]/g, '') : ''
   const valid = raw.length === CODE_LENGTH_GROUP && [...raw].every((c) => CODE_ALPHABET.includes(c))
   const g = valid
@@ -358,7 +373,10 @@ async function joinGroup({ request, env, db }: RouteContext): Promise<Response> 
     .bind(g.id, s.userId, now, g.id, MEMBER_CAP)
     .run()
   if (ins.changes === 0) return errorResponse('conflict', 'This group is full')
-  await db.prepare('UPDATE profiles SET opted_in = 1, updated = ? WHERE user_id = ?').bind(now, s.userId).run()
+  await db
+    .prepare('UPDATE profiles SET opted_in = 1, custom_nick = COALESCE(?, custom_nick), emoji = COALESCE(?, emoji), updated = ? WHERE user_id = ?')
+    .bind(joinNick, joinAvatar, now, s.userId)
+    .run()
   await recomputeWeeklyScores(db, s.userId, now)
   return json({ group: groupJson({ id: g.id, name: g.name, role: 'member' }, await memberCount(db, g.id)) })
 }
@@ -477,6 +495,33 @@ async function setMemberRole({ request, env, db }: RouteContext, groupId: string
   await db.prepare('UPDATE memberships SET role = ? WHERE group_id = ? AND user_id = ?').bind(want, a.id, target).run()
   await logEvent('board-group-role', 200, s.userId)
   return json({ ok: true, role: want })
+}
+
+/**
+ * PUT /api/board/groups/:id/members/:key/nickname {nickname}. A group admin (mayManage; the super admin anywhere) sets a
+ * member's nickname (profiles.custom_nick, so it shows everywhere). Same validator as the profile route (length,
+ * characters, blocklist, staff impersonation). No lock: the member can change it again themselves. Never returns ids/emails.
+ */
+async function setMemberNickname({ request, env, db }: RouteContext, groupId: string, key: string): Promise<Response> {
+  const now = nowMs(env)
+  const s = await requireSession(request, env, db, now)
+  if (isResponse(s)) return s
+  const a = await manageGroup(env, db, groupId, s.userId)
+  if (a instanceof Response) return a
+  const hourStart = Math.floor(now / HOUR) * HOUR
+  if ((await hit(db, `board-rename:${s.userId}:${hourStart}`, hourStart)) > RENAME_PER_HOUR) {
+    return errorResponse('rate_limited', 'Too many renames. Please wait a while and try again')
+  }
+  const target = await memberByKey(db, a.id, key)
+  if (!target) return errorResponse('not_found')
+  if (!customNamesAllowed(env)) return errorResponse('bad_request', 'Custom names are not enabled')
+  const body = await readJson(request)
+  const v = validateName(body?.nickname)
+  if (!v.ok) return errorResponse('bad_request', 'That name cannot be used')
+  await ensureProfile(db, target, now)
+  await db.prepare('UPDATE profiles SET custom_nick = ?, updated = ? WHERE user_id = ?').bind(v.value, now, target).run()
+  await logEvent('board-member-rename', 200, s.userId)
+  return json({ ok: true, nickname: v.value })
 }
 
 async function clearReport({ request, env, db }: RouteContext, groupId: string, key: string): Promise<Response> {
@@ -720,11 +765,12 @@ export const boardRoutes: RouteHandler = async (c) => {
     if (action === 'members' && m === 'GET') return listMembers(c, id)
     return null
   }
-  const mem = /^\/api\/board\/groups\/([^/]+)\/members\/([^/]+)(\/clear-report|\/role)?$/.exec(path)
+  const mem = /^\/api\/board\/groups\/([^/]+)\/members\/([^/]+)(\/clear-report|\/role|\/nickname)?$/.exec(path)
   if (mem) {
     const [, id, key, clear] = mem as unknown as [string, string, string, string | undefined]
     if (clear === '/clear-report' && m === 'POST') return clearReport(c, id, key)
     if (clear === '/role' && m === 'POST') return setMemberRole(c, id, key)
+    if (clear === '/nickname' && m === 'PUT') return setMemberNickname(c, id, key)
     if (!clear && m === 'DELETE') return removeMember(c, id, key)
   }
   return null

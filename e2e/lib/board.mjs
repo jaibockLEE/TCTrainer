@@ -38,7 +38,7 @@ const LESSON_ID = /^[1-9]\d?-[1-9]\d?$/
 /** One fake backend per page. `s` is its mutable state (read it in checks).
  *  focus: lesson ids the class group (joinable by code ABCD2345) has as its weekly focus; ownClass: the signed-in user owns that group;
  *  groupAdmin: they are a group admin of it (a plain user with a per-group role); joined: they are already a member of it. */
-export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, groupAdmin = false, joined = false } = {}) {
+export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, groupAdmin = false, joined = false, rejectAvatar = null } = {}) {
   const s = {
     leaderboard, signedIn, customNames, role, admins: [{ email: 'teacher@example.com', signedUp: true, since: 1 }], offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
     profile: { custom: null, avatar: '🦦', nick: 'Brave Otter' },
@@ -61,6 +61,8 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
   const classGroup = joinClass()
   if (joined) s.groups.push(classGroup)
   const meKey = (g) => key(g.id, 'me')
+  // Stand-in for the server's validator + blocklist + staff-impersonation check.
+  const nameOk = (v) => typeof v === 'string' && /^[\p{L}\p{N}][\p{L}\p{M}\p{N} ]{1,19}$/u.test(v.normalize('NFKC').replace(/\s+/g, ' ').trim()) && !/fuck|admin|teacher/i.test(v)
   const nickOf = () => s.profile.custom ?? s.profile.nick
   // Group admins: the super admin manages everything; otherwise only an owner or group admin of THAT group (independent of the global role).
   const canManage = (g) => s.role === 'super' || g.myRole === 'owner' || g.myRole === 'admin'
@@ -174,7 +176,14 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
       const code = String(body.code ?? '')
       const g = [classGroup, ...s.groups].find((x) => x.code === code)
       if (!g) return reply(req, 400, { error: 'bad_code', message: 'That code did not work' })
-      if (!s.groups.includes(g)) s.groups.push(g) // members are always shown to their group
+      // A nickname chosen at join is validated first; an invalid one fails the whole join (nothing is joined or renamed).
+      let chosen = null
+      if (body.nickname !== undefined && body.nickname !== '') {
+        if (!s.customNames || !nameOk(body.nickname)) return reply(req, 400, { error: 'bad_request', message: 'That name cannot be used' })
+        chosen = String(body.nickname).normalize('NFKC').replace(/\s+/g, ' ').trim()
+      }
+      if (body.avatar !== undefined && (typeof body.avatar !== 'string' || body.avatar === rejectAvatar)) return reply(req, 400, { error: 'bad_request', message: 'Pick one of the offered avatars' })
+      if (!s.groups.includes(g)) { s.groups.push(g); if (chosen) s.profile.custom = chosen; if (body.avatar) s.profile.avatar = body.avatar } // members are always shown to their group
       return reply(req, 200, { group: groupJson(g) })
     }
     const foc = /^\/api\/board\/groups\/([^/]+)\/focus$/.exec(p)
@@ -207,12 +216,18 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
       if (act[2] === 'invite') return reply(req, 200, g.noEnc ? { available: false } : { available: true, code: g.code })
       return reply(req, 200, { members: [{ key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, role: g.myRole ?? 'member', reported: false, isMe: true }, ...g.members.map((x) => ({ key: x.key, nickname: x.nick, avatar: x.avatar, role: x.role, reported: x.reported, isMe: false }))] })
     }
-    const mem = /^\/api\/board\/groups\/([^/]+)\/members\/([^/]+)(\/clear-report|\/role)?$/.exec(p)
+    const mem = /^\/api\/board\/groups\/([^/]+)\/members\/([^/]+)(\/clear-report|\/role|\/nickname)?$/.exec(p)
     if (mem) {
       const g = s.groups.find((x) => x.id === mem[1])
       if (g && !canManage(g)) return reply(req, 403, { error: 'forbidden', message: 'Only group admins can manage this group' })
       const t = g?.members.find((x) => x.key === mem[2])
       if (!g || !t) return reply(req, 404, { error: 'not_found' })
+      if (mem[3] === '/nickname') {
+        if (m !== 'PUT') return reply(req, 404, { error: 'not_found' })
+        if (!s.customNames || !nameOk(body.nickname)) return reply(req, 400, { error: 'bad_request', message: 'That name cannot be used' })
+        t.nick = String(body.nickname).normalize('NFKC').replace(/\s+/g, ' ').trim()
+        return reply(req, 200, { ok: true, nickname: t.nick })
+      }
       if (mem[3] === '/role') {
         if (body.role !== 'admin' && body.role !== 'member') return reply(req, 400, { error: 'bad_request' })
         if (t.role === 'owner') return reply(req, 409, { error: 'conflict', message: 'The group owner is always an admin' })
@@ -925,6 +940,118 @@ export async function boardGroupAdmins() {
     check('group admin can make another member of that group an admin', f.calls.some((c) => c.path.endsWith('/role') && c.body.role === 'admin'))
     check('group admin cannot change the owner: the owner row has no actions', !(await p.$$eval('.lb-m-row', (bs) => bs.some((b) => /Owner/.test(b.textContent)))))
     await p.close()
+  }
+
+  // ---- a group admin renames a member (custom names on) -------------------------------------------------------------------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'user', groupAdmin: true, joined: true, customNames: true })
+    await goFriends(p)
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    await waitText(p, /Admin tools/)
+    await click(p, 'Show members')
+    await waitText(p, /Calm Panda/)
+    await memberRow(p, 'Calm Panda')
+    check('rename: the expanded row offers Rename (44px) before Make admin', await p.$$eval('.lb-m-panel button', (bs) => bs[0].textContent === 'Rename' && bs.every((b) => b.getBoundingClientRect().height >= 43.5)))
+    await click(p, 'Rename', '.lb-m-panel button')
+    await p.waitForSelector('.lb-rename input')
+    const open1 = await p.evaluate(() => {
+      const i = document.querySelector('.lb-rename input'); const l = document.querySelector(`label[for="${i.id}"]`)
+      const r = document.querySelector('.lb-m-panel button[aria-expanded]')
+      return { value: i.value, focused: document.activeElement === i, label: l?.textContent, described: !!document.getElementById(i.getAttribute('aria-describedby')), h: i.getBoundingClientRect().height, expanded: r?.getAttribute('aria-expanded'), btns: [...document.querySelectorAll('.lb-rename button')].map((b) => [b.textContent, b.getBoundingClientRect().height >= 43.5]) }
+    })
+    check('rename: input prefilled with the current nickname, focused, labelled with the emoji, described, 44px', open1.value === 'Calm Panda' && open1.focused && /New nickname/.test(open1.label) && /🐼|🦊|\p{Extended_Pictographic}/u.test(open1.label) && open1.described && open1.h >= 43.5 && open1.expanded === 'true', JSON.stringify(open1))
+    check('rename: Save and Cancel, both 44px', JSON.stringify(open1.btns) === JSON.stringify([['Save', true], ['Cancel', true]]), JSON.stringify(open1.btns))
+    await click(p, 'Cancel', '.lb-rename button')
+    check('rename Cancel: form gone, nothing sent, focus back on Rename', !(await p.$('.lb-rename')) && !f.calls.some((c) => c.path.endsWith('/nickname')) && (await focusedId(p)).startsWith('lb-mact-rename-'))
+    await click(p, 'Rename', '.lb-m-panel button')
+    await p.waitForSelector('.lb-rename input')
+    await p.$eval('.lb-rename input', (i) => { i.focus(); i.select() })
+    await p.type('.lb-rename input', 'f u c k')
+    check('rename: a blocked name shows calm live text, aria-invalid, Save disabled', await p.evaluate(() => { const i = document.querySelector('.lb-rename input'); return i.getAttribute('aria-invalid') === 'true' && /different name/.test(document.getElementById(i.getAttribute('aria-describedby')).textContent) && document.querySelector('.lb-rename button[type=submit]').disabled }))
+    await p.$eval('.lb-rename input', (i) => { i.focus(); i.select() })
+    await p.type('.lb-rename input', 'Admin Ben')
+    await click(p, 'Save', '.lb-rename button')
+    await waitText(p, /nickname cannot be used/)
+    check('rename: a server refusal keeps the form and the text, says so calmly, focus in the input', (await p.evaluate(() => document.activeElement === document.querySelector('.lb-rename input') && document.querySelector('.lb-rename input').value === 'Admin Ben')) && !!(await p.$('.lb-rename .lb-error')))
+    await p.$eval('.lb-rename input', (i) => { i.focus(); i.select() })
+    await p.type('.lb-rename input', '  Blue   Heron ')
+    await click(p, 'Save', '.lb-rename button')
+    await waitFor(p, () => /Blue Heron/.test(document.querySelector('.lb-members-list')?.innerText ?? ''))
+    const put = f.calls.filter((c) => c.path.endsWith(`/members/${key(f.groups[0].id, 'Calm Panda')}/nickname`)).pop()
+    check('rename Save: PUT {nickname:"Blue Heron"} (cleaned) with X-TCT; the list shows it, the old name is gone', put?.m === 'PUT' && put.body.nickname === 'Blue Heron' && put.tct === '1' && !/Calm Panda/.test(await p.$eval('.lb-members-list', (e) => e.innerText)), JSON.stringify(put))
+    check('rename Save: form closes, row collapses and focus is back on the row; the change is announced', !(await p.$('.lb-rename')) && (await focusedId(p)).startsWith('lb-mrow-') && /Calm Panda is now called Blue Heron/.test(await p.$eval('.lb-notice[role=status]', (e) => e.textContent).catch(() => '')))
+    await p.close()
+  }
+  {
+    // custom names off: no Rename anywhere
+    const p = await newPage(ctx, { tag: TAG })
+    await open(p, { role: 'user', groupAdmin: true, joined: true })
+    await goFriends(p)
+    await waitText(p, /Admin tools/)
+    await click(p, 'Show members')
+    await waitText(p, /Calm Panda/)
+    await memberRow(p, 'Calm Panda')
+    check('custom names off: the member panel has no Rename', !(await p.$$eval('.lb-m-panel button', (bs) => bs.some((b) => b.textContent === 'Rename'))))
+    await p.close()
+  }
+  for (const w of [390, 320]) {
+    for (const scheme of ['light', 'dark']) {
+      const lctx = await env.browser.createBrowserContext()
+      const p = await newPage(lctx, { tag: TAG, width: w, scheme })
+      await open(p, { role: 'user', groupAdmin: true, joined: true, customNames: true })
+      await goFriends(p)
+      await waitText(p, /Admin tools/)
+      await click(p, 'Show members')
+      await waitText(p, /Calm Panda/)
+      await memberRow(p, 'Calm Panda')
+      await click(p, 'Rename', '.lb-m-panel button')
+      await p.waitForSelector('.lb-rename input')
+      await p.type('.lb-rename input', ' with extra words to trigger the problem text')
+      await wait(200)
+      check(`rename form (with problem text) fits, 44px controls, inside the viewport (${w}px, ${scheme})`, await noOverflow(p) && await p.$$eval('.lb-rename input, .lb-rename button', (els) => els.every((e) => { const r = e.getBoundingClientRect(); return r.height >= 43.5 && r.left >= 0 && r.right <= window.innerWidth + 0.5 })))
+      await snap(p, `admin-rename-${scheme}-${w}`)
+      await lctx.close()
+    }
+  }
+
+  // ---- "Join with a code" with custom names on: choose the nickname from the start ------------------------------------------
+  for (const w of [390, 320]) {
+    for (const scheme of ['light', 'dark']) {
+      const lctx = await env.browser.createBrowserContext()
+      const p = await newPage(lctx, { tag: TAG, width: w, scheme })
+      const f = await open(p, { role: 'user', customNames: true })
+      await goFriends(p)
+      await waitText(p, /Find your group/)
+      const st = await p.evaluate(() => {
+        const i = document.querySelector('#lb-join-nick'); const l = document.querySelector('label[for="lb-join-nick"]')
+        return { value: i?.value, label: l?.textContent, h: i?.getBoundingClientRect().height, notice: document.querySelector('.lb-join-notice')?.textContent.trim() }
+      })
+      check(`join form (${w}px, ${scheme}): "Your nickname" with the emoji, prefilled with the suggestion, 44px, notice kept`, st.value === 'Brave Otter' && /Your nickname/.test(st.label) && /🦦/.test(st.label) && st.h >= 43.5 && st.notice === NOTICE_JOIN, JSON.stringify(st))
+      await p.type('.lb-code', 'abcd2345')
+      await p.$eval('#lb-join-nick', (i) => { i.focus(); i.select() })
+      await p.type('#lb-join-nick', 'a')
+      check(`join form (${w}px, ${scheme}): an invalid nickname disables Join group and says why`, await p.evaluate(() => [...document.querySelectorAll('.lb button')].find((b) => b.textContent.startsWith('Join group')).disabled && /at least 2/.test(document.getElementById('lb-join-nick-help').textContent)))
+      await p.click('.lb-form .lb-avatar-toggle')
+      await p.waitForSelector('.lb-form [role=radiogroup]')
+      check(`join form (${w}px, ${scheme}): no overflow, controls inside the viewport (emoji grid open)`, await noOverflow(p) && await p.$$eval('.lb-form input, .lb-form button', (els) => els.every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 0.5 && r.height >= 43.5 })))
+      await snap(p, `join-nick-${scheme}-${w}`)
+      if (w === 390 && scheme === 'light') {
+        await p.$eval('#lb-join-nick', (i) => { i.focus(); i.select() })
+        await p.type('#lb-join-nick', 'Admin Joe')
+        await click(p, 'Join group')
+        await waitText(p, /nickname cannot be used/)
+        check('join form: a nickname the server refuses means nothing is joined; the code and text stay', f.groups.length === 0 && (await p.$eval('#lb-join-nick', (i) => i.value)) === 'Admin Joe' && (await p.$eval('.lb-code', (i) => i.value)) === 'ABCD 2345')
+        await p.$eval('#lb-join-nick', (i) => { i.focus(); i.select() })
+        await p.type('#lb-join-nick', 'Lucky Ann')
+        await p.click('.lb-form [role=radio][aria-label=tiger]')
+        await click(p, 'Join group')
+        await p.waitForSelector('table.lb-table', { timeout: 6000 })
+        const join = f.calls.filter((c) => c.path === '/api/board/join').pop()
+        check('join form: sends the code and the chosen nickname with X-TCT, and the profile has it', join.body.code === 'ABCD2345' && join.body.nickname === 'Lucky Ann' && join.body.avatar === '🐯' && join.tct === '1' && f.profile.custom === 'Lucky Ann', JSON.stringify(join.body))
+      }
+      await lctx.close()
+    }
   }
 
   // ---- a plain member sees no admin tools ----------------------------------------------------------------------------

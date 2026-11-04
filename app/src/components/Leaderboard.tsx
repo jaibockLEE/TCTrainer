@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, listManagedGroups, listMembers, refreshBoard, removeGroupMember, reportNickname,
-  revealInviteCode, rotateGroupCode, saveProfile, select, setGroupMemberRole, useLeaderboard, refreshDue,
+  renameGroupMember, revealInviteCode, rotateGroupCode, saveProfile, select, setGroupMemberRole, useLeaderboard, refreshDue,
   type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type ManagedGroup, type Member,
 } from '../lib/leaderboard'
 import {
-  CODE_LENGTH, asOfText, canAddGroup, canAdmin, cleanName, codeComplete, daysText, failureCopy, joinNotice, memberActions, membersLine, nameProblem,
+  CODE_LENGTH, asOfText, canAddGroup, canAdmin, cleanName, codeComplete, daysText, failureCopy, joinAvatar, joinNickname, joinNotice, memberActions, membersLine, nameProblem, nicknameProblem,
   normaliseCode, pickManaged, rankText, roleLabel, screenFor, segmentRows, showCode, weekHeadline,
   type MemberAction,
 } from './leaderboardModel'
@@ -13,6 +13,8 @@ import { FocusAdmin } from './Focus'
 import { FOCUS_EXPLAINER, focusOn } from './focusModel'
 import { inviteLink } from '../lib/invite'
 import { InviteCard } from './InviteCard'
+import { JoinIdentity } from './JoinIdentity'
+import { NicknameField } from './NicknameField'
 import './leaderboard.css'
 
 function Problem({ children }: { children: string }) {
@@ -149,13 +151,29 @@ const draftInvalid = (me: BoardMe, d: ProfileDraft) => me.profile.customNamesAll
 function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
   const [code, setCode] = useState('')
   const [err, setErr] = useState<string>('')
+  // null = untouched: the field shows (and keeps) the learner's current nickname.
+  const [draft, setDraft] = useState<string | null>(null)
+  const [avDraft, setAvDraft] = useState<string | null>(null)
   const btn = useRef<HTMLButtonElement>(null)
+  const nickRef = useRef<HTMLInputElement>(null)
+  const p = s.me?.profile
+  const choose = !!p?.customNamesAllowed
+  const nick = draft ?? p?.nickname ?? ''
+  const avatar = avDraft ?? p?.avatar ?? ''
+  const problem = choose ? nicknameProblem(nick) : ''
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!codeComplete(code) || s.busy) return
+    if (!codeComplete(code) || s.busy || problem) return
     setErr('')
-    const res = await joinWithCode(code)
-    if (res.ok) { say(`You joined ${res.data.name}.`); setCode('') } else setErr(failureCopy(res.kind))
+    const sent = joinNickname(s.me, draft)
+    const sentAv = joinAvatar(s.me, avDraft)
+    const res = await joinWithCode(code, sent, sentAv)
+    if (res.ok) { say(`You joined ${res.data.name}.`); setCode(''); setDraft(null); setAvDraft(null) }
+    else if (res.kind === 'bad_request' && (sent || sentAv)) {
+      setErr(sent ? 'That nickname cannot be used. Please try another one.' : 'That emoji cannot be used. Please pick another one.')
+      if (sent) nickRef.current?.focus()
+    }
+    else setErr(failureCopy(res.kind))
   }
   return (
     <form className="lb-card lb-form" onSubmit={submit}>
@@ -174,10 +192,11 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
         />
       </label>
       <p id="lb-join-help" className="note small">Ask your teacher or group admin for the code. Capitals and spaces do not matter.</p>
-      <p className="lb-join-notice">{joinNotice(s.me?.profile.nickname, s.me?.profile.avatar)}</p>
+      {p && <JoinIdentity id="lb-join" profile={p} nick={nick} avatar={avatar} nickRef={nickRef} onNick={(v) => { setDraft(v); setErr('') }} onAvatar={(a) => { setAvDraft(a); setErr('') }} />}
+      <p className="lb-join-notice">{joinNotice((choose ? cleanName(nick) : '') || p?.nickname, avatar)}</p>
       <Problem>{err}</Problem>
       <div className="buttons">
-        <button ref={btn} type="submit" className="primary" disabled={!codeComplete(code) || s.busy}>{s.busy ? 'Joining...' : 'Join group'}</button>
+        <button ref={btn} type="submit" className="primary" disabled={!codeComplete(code) || s.busy || !!problem}>{s.busy ? 'Joining...' : 'Join group'}</button>
       </div>
     </form>
   )
@@ -373,6 +392,12 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
   // One member row is expanded at a time; `removing` is the inline confirm for that row.
   const [open, setOpen] = useState<string | null>(null)
   const [removing, setRemoving] = useState<string | null>(null)
+  // The inline rename form for one row: its key, the text being typed and a problem the server reported.
+  const [renaming, setRenaming] = useState<string | null>(null)
+  const [renameText, setRenameText] = useState('')
+  const [renameErr, setRenameErr] = useState('')
+  const renameRef = useRef<HTMLInputElement>(null)
+  const canRename = !!s.me?.profile.customNamesAllowed
   const listRef = useRef<HTMLUListElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   // Opening a row moves focus to its first action.
@@ -381,7 +406,23 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
     const res = await listMembers(group.id)
     if (res.ok) { setMembers(res.data); setErr('') } else setErr(failureCopy(res.kind))
   }
-  const collapse = (m: Member) => { setOpen(null); setRemoving(null); focusSoon(document.getElementById(`lb-mrow-${m.key}`)) }
+  const collapse = (m: Member) => { setOpen(null); setRemoving(null); setRenaming(null); focusSoon(document.getElementById(`lb-mrow-${m.key}`)) }
+  const startRename = (m: Member) => { setRemoving(null); setRenameErr(''); setRenameText(m.nickname); setRenaming(m.key) }
+  useEffect(() => { if (renaming) { renameRef.current?.focus(); renameRef.current?.select() } }, [renaming])
+  const cancelRename = (m: Member) => { setRenaming(null); setRenameErr(''); focusSoon(document.getElementById(`lb-mact-rename-${m.key}`)) }
+  const saveRename = async (m: Member) => {
+    if (s.busy || nicknameProblem(renameText)) return
+    setRenameErr('')
+    const res = await renameGroupMember(group.id, m.key, cleanName(renameText))
+    if (res.ok) {
+      say(`${m.nickname} is now called ${res.data.nickname}.`)
+      await load()
+      collapse(m)
+    } else {
+      setRenameErr(res.kind === 'bad_request' ? 'That nickname cannot be used. Please try another one.' : failureCopy(res.kind))
+      renameRef.current?.focus()
+    }
+  }
   const run = async (m: Member, action: MemberAction) => {
     if (action === 'remove') {
       const res = await removeGroupMember(group.id, m.key)
@@ -406,7 +447,7 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
     if (res.data.code) { setErr(''); setNoLink(false); onCode(res.data.code, group.name, `Invite link for ${group.name}`) } else setNoLink(true)
   }
   const label = (a: MemberAction, m: Member) =>
-    a === 'remove' ? 'Remove from group' : a === 'make-admin' ? 'Make admin' : a === 'remove-admin' ? 'Remove admin' : `Report cleared for ${m.nickname}`
+    a === 'remove' ? 'Remove from group' : a === 'rename' ? 'Rename' : a === 'make-admin' ? 'Make admin' : a === 'remove-admin' ? 'Remove admin' : `Report cleared for ${m.nickname}`
   return (
     <div className="lb-owner">
       <p className="note">{group.memberCount} of {memberCap} places used.</p>
@@ -422,7 +463,7 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
       {members && (
         <ul className="lb-members-list" ref={listRef} tabIndex={-1} aria-label={`Members of ${group.name}`}>
           {members.map((m) => {
-            const actions = memberActions(m)
+            const actions = memberActions(m, canRename)
             const tags = (
               <>
                 <span aria-hidden="true">{m.avatar}</span> <strong>{m.nickname}</strong>
@@ -437,7 +478,7 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
               <li key={m.key}>
                 <button
                   type="button" id={`lb-mrow-${m.key}`} className="lb-m-row" aria-expanded={isOpen} aria-controls={`lb-mpanel-${m.key}`}
-                  onClick={() => { setRemoving(null); setOpen(isOpen ? null : m.key) }}
+                  onClick={() => { setRemoving(null); setRenaming(null); setOpen(isOpen ? null : m.key) }}
                 >
                   <span className="lb-m-name">{tags}</span>
                   <span className="lb-m-caret" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
@@ -446,9 +487,27 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
                   <div className="lb-m-panel" id={`lb-mpanel-${m.key}`} role="group" aria-label={`Manage ${m.nickname}`} ref={panelRef}>
                     <div className="buttons">
                       {actions.map((a) => (
-                        <button key={a} type="button" className={a === 'remove' ? 'danger' : 'secondary'} disabled={s.busy} onClick={() => (a === 'remove' ? setRemoving(m.key) : void run(m, a))}>{label(a, m)}</button>
+                        <button
+                          key={a} type="button" id={`lb-mact-${a}-${m.key}`} className={a === 'remove' ? 'danger' : 'secondary'} disabled={s.busy}
+                          aria-expanded={a === 'rename' ? renaming === m.key : undefined}
+                          onClick={() => (a === 'remove' ? (setRenaming(null), setRemoving(m.key)) : a === 'rename' ? startRename(m) : void run(m, a))}
+                        >{label(a, m)}</button>
                       ))}
                     </div>
+                    {renaming === m.key && (
+                      <form className="lb-rename" aria-label={`Rename ${m.nickname}`} onSubmit={(e) => { e.preventDefault(); void saveRename(m) }}>
+                        <NicknameField
+                          id={`lb-rename-${m.key}`} label="New nickname" emoji={m.avatar} value={renameText} inputRef={renameRef}
+                          onChange={(v) => { setRenameText(v); setRenameErr('') }}
+                          help="Everyone in their groups will see this. They can change it again themselves."
+                        />
+                        <Problem>{renameErr}</Problem>
+                        <div className="buttons">
+                          <button type="submit" className="primary" disabled={s.busy || !!nicknameProblem(renameText)}>Save</button>
+                          <button type="button" className="secondary" onClick={() => cancelRename(m)}>Cancel</button>
+                        </div>
+                      </form>
+                    )}
                     {removing === m.key && <Confirm text={`Remove ${m.nickname} from ${group.name}?`} yes="Remove" danger busy={s.busy} onYes={() => void run(m, 'remove')} onNo={() => setRemoving(null)} />}
                   </div>
                 )}
