@@ -16,6 +16,10 @@ describe('goal slide model', () => {
     const rows = goalStepRows(status(0, 0), 10)
     expect(rows[0]).toMatchObject({ done: true, detail: 'Nothing due today' })
   })
+  it('a day marked complete shows every part done, whatever the counts now say', () => {
+    const met = { ...status(2, 0), complete: true }
+    expect(goalStepRows(met, 10).every((r) => r.done)).toBe(true)
+  })
   it('counts parts done, and says Goal met only when the day is complete', () => {
     expect(goalSummary(status(0, 0)).title).toBe('1 of 3 parts done')
     expect(goalSummary(status(2, 0)).title).toBe('0 of 3 parts done')

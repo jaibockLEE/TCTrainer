@@ -24,9 +24,13 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
     let want: string | null = null
     try { want = sessionStorage.getItem(SETTINGS_FOCUS_KEY); sessionStorage.removeItem(SETTINGS_FOCUS_KEY) } catch { /* ignore */ }
     if (want !== 'daily-goal') return
-    const el = document.getElementById('settings-daily-goal')
-    el?.scrollIntoView({ block: 'center' })
-    el?.focus({ preventScroll: true })
+    // After App's own scroll-to-top for the new view.
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById('settings-daily-goal')
+      el?.scrollIntoView({ block: 'center' })
+      el?.focus({ preventScroll: true })
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {

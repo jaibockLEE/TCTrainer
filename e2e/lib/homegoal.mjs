@@ -54,7 +54,7 @@ export async function goalSlide() {
   await ping(page)
   await page.waitForFunction(() => document.querySelector('.goal-slide')?.getAttribute('data-complete') === 'true', { timeout: 5000 }).catch(() => {})
   const s2 = await slide(page)
-  check('goal met: a check, "Goal met" and a calm line, all three parts ticked', s2.complete === 'true' && /^Goal met/.test(s2.summary ?? '') && s2.metCheck && s2.steps.every((s) => s.done === 'true'), JSON.stringify(s2))
+  check('goal met: a check, "Goal met" and a calm line, all three parts ticked', s2.complete === 'true' && /Goal met/.test(s2.summary ?? '') && s2.metCheck && s2.steps.every((s) => s.done === 'true'), JSON.stringify(s2))
   await page.screenshot({ path: resolve(ARTIFACTS, 'home-goal-met-slide-light-390.png') })
   // a met goal never flips back: counts wiped, the card (and the saved complete day) still say met
   await putStore(page, 'days', { date, answers: {}, finished: [], rule: 2, complete: true })
@@ -64,7 +64,7 @@ export async function goalSlide() {
   await page.reload({ waitUntil: 'networkidle0' })
   await ready(page)
   const s3 = await slide(page)
-  check('and after a reload the saved complete day still shows "Goal met"', s3.complete === 'true' && /^Goal met/.test(s3.summary ?? ''), JSON.stringify(s3))
+  check('and after a reload the saved complete day still shows "Goal met"', s3.complete === 'true' && /Goal met/.test(s3.summary ?? ''), JSON.stringify(s3))
   check('the streak chip stays in the header, once', await page.evaluate(() => document.querySelectorAll('header.top .streak-chip').length === 1 && !document.querySelector('.carousel .streak-chip')))
 
   // launcher

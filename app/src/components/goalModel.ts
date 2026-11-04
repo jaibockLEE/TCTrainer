@@ -8,7 +8,7 @@ const s = (n: number) => (n === 1 ? '' : 's')
 /** The three parts of the goal, in order, with short state lines. */
 export function goalStepRows(status: GoalStatus, speakWriteAnswers: number): GoalStepRow[] {
   const { reviews, recall, answers } = status
-  return [
+  const rows: GoalStepRow[] = [
     {
       id: 'reviews', label: 'Review due words', done: reviews.ok,
       detail: reviews.ok ? (reviews.done ? `Done, ${reviews.done} reviewed` : 'Nothing due today') : `${reviews.left} review${s(reviews.left)} due${reviews.done ? `, ${reviews.done} done` : ''}`,
@@ -22,6 +22,8 @@ export function goalStepRows(status: GoalStatus, speakWriteAnswers: number): Goa
       detail: `${answers.count} of ${answers.goal} answers today`,
     },
   ]
+  // A day marked complete stays complete, so every part reads as done with it (later due cards or changed counts never undo it).
+  return status.complete ? rows.map((r) => (r.done ? r : { ...r, done: true, detail: 'Done' })) : rows
 }
 
 /** The headline: "1 of 3 parts done", or "Goal met" once the day is complete. Never mentions losing or time left. */
