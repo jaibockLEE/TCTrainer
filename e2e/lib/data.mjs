@@ -2,7 +2,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { DIST, ROOT, check, clickText, dbDump, env, errors, exists, newPage, openLessonPage, playRun, shot, text, wait } from './harness.mjs'
+import { DIST, ROOT, check, clickText, dbDump, env, errors, exists, guidedUp, nap, newPage, openLessonPage, playRun, shot, text, wait } from './harness.mjs'
 import { startServer } from './server.mjs'
 
 // ------------------------------------------------------------------------------------
@@ -37,8 +37,9 @@ export async function dexie() {
     req.onsuccess = () => { req.result.close(); res() }
     req.onerror = () => rej(req.error)
   }))
-  await page.goto(BASE + '/', { waitUntil: 'networkidle0' })
-  await wait(800)
+  await page.goto(BASE + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
+  if (page.__fast) await page.waitForSelector('.home[data-ready]', { timeout: 15000 }) // (the upgrade has run by the time Home renders)
+  await nap(page, 200, 800)
   let d = await dbDump(page)
   check('v2 DB opens in new build: upgraded to the current schema (IDB version 70, Dexie v7)', d.version === 70, `version=${d.version}`)
   check('v2->v3: lessons table exists', d.stores.includes('lessons'), d.stores.join(','))
@@ -46,7 +47,7 @@ export async function dexie() {
   check('Home renders after upgrade', await exists(page, '.home[data-ready]'))
 
   // ---- format 1 backup (fixtures/old-backup.json) -----------------------------------------
-  const goSettings = async () => { await clickText(page, 'Settings', 'nav.tabs button'); await page.waitForSelector('.settings'); await wait(300) }
+  const goSettings = async () => { await clickText(page, 'Settings', 'nav.tabs button'); await page.waitForSelector('.settings'); await nap(page, 100, 300) }
   const upload = async (path) => { await (await page.$('input[type=file]')).uploadFile(path) }
   await goSettings()
   check('Settings restore text mentions guided-lesson progress', /guided-lesson progress/.test(await text(page, '.settings')))
@@ -55,7 +56,7 @@ export async function dexie() {
   const rc1 = await text(page, '.restore-confirm')
   check('format-1 backup: confirm dialog shown (no lessons line)', rc1 && /1 cards, 36 answers/.test(rc1) && !/guided lesson/.test(rc1.replace(/guided-lesson progress/, '')), rc1)
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), clickText(page, 'Replace my progress')])
-  await wait(800)
+  await nap(page, 300, 800)
   d = await dbDump(page)
   check('format-1 restore: cards/reviews restored, lessons cleared, days rebuilt', d.cards.some((c) => c.id === 'b1-1-1:pinyin') && d.reviews.length === 36 && d.lessons.length === 0 && d.days.length > 0, `cards=${d.cards.length} reviews=${d.reviews.length} lessons=${d.lessons.length} days=${d.days.length}`)
 
@@ -74,7 +75,7 @@ export async function dexie() {
   const missedKey = `b${T.id}-1`
   await page.evaluate(() => { const o = URL.createObjectURL; URL.createObjectURL = (b) => { window.__blob = b; return o.call(URL, b) } })
   await goSettings()
-  await clickText(page, 'Download a backup'); await wait(800)
+  await clickText(page, 'Download a backup'); await nap(page, 300, 800)
   const exported = await page.evaluate(() => window.__blob?.text())
   const b3 = JSON.parse(exported)
   check('export is the current backup format (5) with lessons + day xp', b3.format === 5 && b3.lessons?.length === 1 && b3.days.some((x) => x.xp === 123), `format=${b3.format} lessons=${b3.lessons?.length}`)
@@ -92,13 +93,14 @@ export async function dexie() {
   const rc3 = await text(page, '.restore-confirm')
   check('format-3 confirm text mentions guided lesson count', /1 guided lesson completed/.test(rc3), rc3)
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), clickText(page, 'Replace my progress')])
-  await wait(800)
+  await nap(page, 300, 800)
   d = await dbDump(page)
   const lr = d.lessons[0]
   check('format-3 round trip: lesson row restored (dates revived)', d.lessons.length === 1 && lr.runs === 2 && lr.xpTotal === 300 && lr.completedAt.startsWith('2026-10-28') && lr.missed[missedKey] === 1, JSON.stringify(lr))
   check('format-3 round trip: days.xp and answers.lesson restored', d.days.some((x) => x.date === '2026-10-28' && x.xp === 123 && x.answers.lesson === 31))
   // the restored row feeds the UI
-  await page.goto(BASE + '/', { waitUntil: 'networkidle0' })
+  await page.goto(BASE + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
+  await page.waitForSelector('details.book')
   await page.evaluate((book, lesson) => {
     const b = [...document.querySelectorAll('details.book')].find((x) => x.querySelector('.book-name')?.textContent.trim() === `Book ${book}`); b.open = true
     ;[...b.querySelectorAll('.lesson-open')].find((x) => x.querySelector('.lesson-name').textContent.trim() === `Lesson ${lesson}`).click()
@@ -111,7 +113,7 @@ export async function dexie() {
   await upload(f2)
   await page.waitForSelector('.restore-confirm')
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), clickText(page, 'Replace my progress')])
-  await wait(800)
+  await nap(page, 300, 800)
   d = await dbDump(page)
   check('format-2 backup restores (lessons cleared, days intact)', d.lessons.length === 0 && d.days.some((x) => x.xp === 123), `lessons=${d.lessons.length}`)
   await goSettings()
@@ -133,10 +135,11 @@ export async function offline() {
   const bookName = `Book ${T.book}`
   const openPage = (p) => openLessonPage(p, T.book, T.lesson, BASE)
   const swReady = async (page) => {
-    await page.goto(BASE + '/', { waitUntil: 'networkidle0' })
+    await page.goto(BASE + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
     await page.evaluate(() => navigator.serviceWorker.ready)
-    await page.reload({ waitUntil: 'networkidle0' })
-    await wait(500)
+    await page.reload({ waitUntil: page.__fast ? 'load' : 'networkidle0' })
+    if (page.__fast) await page.waitForFunction(() => !!navigator.serviceWorker.controller, { timeout: 5000 }).catch(() => {})
+    else await wait(500)
     return page.evaluate(() => !!navigator.serviceWorker.controller)
   }
   const idRe = T.id.replace(/[-.]/g, '\\$&')
@@ -180,7 +183,7 @@ export async function offline() {
     }, bookName, sel)
     await chip('click')
     let done = false
-    for (let i = 0; i < 300 && !done; i++) { await wait(500); done = await chip('.offline-chip.done') }
+    for (let i = 0; i < 750 && !done; i++) { await nap(page, 200, 500); done = await chip('.offline-chip.done') }
     check(`${bookName} offline download completes`, done)
     const lessonRe = `\\/lessons\\/${T.book}-\\d+\\.json$`, mp3Re = `\\/lessons\\/audio\\/${T.book}-\\d+-text\\.mp3$`
     const cached = await page.evaluate(async (lessonRe, mp3Re) => {
@@ -199,8 +202,8 @@ export async function offline() {
     await openPage(page)
     check('offline + saved: guided card present', await exists(page, '.guided-card'))
     await page.click('.guided-card .primary')
-    await page.waitForSelector('.guided', { timeout: 10000 })
-    await wait(800)
+    await guidedUp(page)
+    await nap(page, 100, 800)
     check('offline + saved: lesson loads (no error screen)', !(await exists(page, '.gl-error')))
     const net = []
     page.on('response', (r) => net.push({ url: r.url(), status: r.status(), sw: r.fromServiceWorker() }))
@@ -209,8 +212,10 @@ export async function offline() {
       prefix: 'offline', overflow: false,
       dialogue: async (p) => {
         await p.evaluate(() => document.querySelectorAll('.gl-line')[1].querySelector('.gl-line-actions button').click())
-        await wait(1500)
-        hits = await p.evaluate(() => [...window.__media].filter((m) => m.src.includes('lessons/audio') && m.currentTime > 0 && m.error === null).length)
+        const heard = () => p.evaluate(() => [...window.__media].filter((m) => m.src.includes('lessons/audio') && m.currentTime > 0 && m.error === null).length)
+        if (p.__fast) await p.waitForFunction(() => [...window.__media].some((m) => m.src.includes('lessons/audio') && m.currentTime > 0 && m.error === null), { timeout: 1500 }).catch(() => {})
+        else await wait(1500)
+        hits = await heard()
       },
       decide: () => 'correct',
     })

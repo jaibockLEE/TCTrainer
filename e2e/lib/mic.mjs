@@ -8,7 +8,7 @@
 //
 // This proves the resource handling in Chrome. It cannot prove anything about iOS Safari itself.
 import puppeteer from 'puppeteer'
-import { check, clickText, env, errors, exists, newPage, openLessonPage, playRun, wait } from './harness.mjs'
+import { check, clickText, env, errors, exists, guidedUp, nap, newPage, openLessonPage, playRun, wait } from './harness.mjs'
 
 const ATTEMPTS = 10
 
@@ -70,10 +70,10 @@ async function runAttempts(page, { record, stop, review, again, tag }) {
     if (i === 0) await page.$eval(record, (b) => b.click())
     else await again()
     await page.waitForSelector(stop, { timeout: 8000 })
-    await wait(900)
+    await nap(page, 450, 900)
     await page.$eval(stop, (b) => b.click())
     await page.waitForSelector(review, { timeout: 15000 })
-    await wait(500)
+    await nap(page, 150, 500)
     history.push(await snapshot(page))
   }
   const last = history.at(-1)
@@ -104,7 +104,7 @@ export async function mic() {
     await page.evaluateOnNewDocument(instrument)
     await openLessonPage(page, env.target.book, env.target.lesson)
     await page.click('.guided-card .primary')
-    await page.waitForSelector('.guided'); await wait(500)
+    await guidedUp(page)
     let result = null
     try {
       await playRun(page, {
@@ -120,7 +120,9 @@ export async function mic() {
           })
           // Leave the screen: the stream is released shortly after (a following speaking step would reuse it).
           await p.$eval('.sl-skip', (b) => b.click())
-          await wait(7500)
+          // the app releases the stream after an idle spell (about 7 s): deep waits it out, fast stops as soon as it is released
+          if (p.__fast) await p.waitForFunction(() => window.__mic.streams.flatMap((s) => s.getAudioTracks()).every((t) => t.readyState !== 'live'), { timeout: 12000, polling: 200 }).catch(() => {})
+          else await wait(7500)
           const afterLeave = await snapshot(p)
           result = { history, afterLeave }
           throw new Error('SPEAK_DONE')
@@ -132,7 +134,7 @@ export async function mic() {
 
     // The page going away closes the contexts and releases the microphone.
     await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
-    await wait(300)
+    await nap(page, 100, 300)
     const afterHide = await snapshot(page)
     check('pagehide closes every AudioContext and leaves no live track', afterHide.liveContexts === 0 && afterHide.liveTracks === 0, JSON.stringify(afterHide))
     await page.close()
@@ -141,9 +143,9 @@ export async function mic() {
     const ctx2 = await browser.createBrowserContext()
     page = await newPage(ctx2, { tag: 'MIC2' })
     await page.evaluateOnNewDocument(instrument)
-    await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await page.goto(env.base + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
     await page.waitForSelector('.exercise-list')
-    await wait(800)
+    await nap(page, 200, 800)
     await page.evaluate(() => [...document.querySelectorAll('button.exercise')].find((b) => b.textContent.includes('Speaking')).click())
     await page.waitForSelector('button.record[aria-label="Start recording"]', { timeout: 15000 })
     await runAttempts(page, {
@@ -157,7 +159,7 @@ export async function mic() {
     await page.evaluate(() => { window.__mic.trackAudio = true })
     for (let i = 0; i < ATTEMPTS; i++) {
       await page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('You')).click())
-      await wait(120)
+      await nap(page, 40, 120)
     }
     const audioNew = await page.evaluate(() => { window.__mic.trackAudio = false; return window.__mic.audioNew })
     check(`Speaking exercise: ${ATTEMPTS} 'You' playbacks create at most one Audio element`, audioNew <= 1, `created=${audioNew}`)
@@ -171,7 +173,7 @@ export async function mic() {
 
     // Two forced failures (permission denied) in a row: the denied message, then the Reset button; Reset recovers.
     await page.evaluate(() => { window.dispatchEvent(new Event('pagehide')); window.__mic.failWith = 'NotAllowedError' })
-    await wait(200)
+    await nap(page, 60, 200)
     const clickText2 = (t) => page.evaluate((t) => [...document.querySelectorAll('button')].find((x) => x.textContent.includes(t)).click(), t)
     await clickText2('Try again')
     await page.waitForSelector('button.record[aria-label="Start recording"]', { timeout: 8000 })
@@ -185,7 +187,7 @@ export async function mic() {
     await page.evaluate(() => { window.__mic.failWith = null })
     await page.$eval('button.reset-mic', (b) => b.click())
     await page.waitForSelector('button.record.recording', { timeout: 8000 })
-    await wait(900)
+    await nap(page, 450, 900)
     await page.$eval('button.record.recording', (b) => b.click())
     await page.waitForSelector('.compare', { timeout: 15000 })
     check('Speaking exercise: Reset microphone recovers and a recording completes', !(await exists(page, 'button.reset-mic')))
@@ -195,7 +197,7 @@ export async function mic() {
       Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' })
       document.dispatchEvent(new Event('visibilitychange'))
     })
-    await wait(300)
+    await nap(page, 100, 300)
     const hidden = await snapshot(page)
     check('Speaking exercise: a hidden page releases the microphone', hidden.liveTracks === 0, JSON.stringify(hidden))
     check('Speaking exercise: the setting-off word check shows no recogniser errors', !(await exists(page, '.sp-line')))

@@ -1,7 +1,7 @@
 // XP UI: the Home level bar, the Summary level meter and level-up card, the "Show XP and levels" setting,
 // 320px overflow and the Guided panel's Continue button not sitting under the tab bar.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, clickText, dbDump, env, exists, leaveSummary, newPage, openLessonPage, playRun, text, wait } from './harness.mjs'
+import { ARTIFACTS, check, clickText, dbDump, env, exists, guidedUp, leaveSummary, nap, newPage, openLessonPage, playRun, text, wait } from './harness.mjs'
 
 const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `xp-${name}.png`) })
 
@@ -25,10 +25,10 @@ async function seedXp(page, xp) {
 }
 
 const home = async (page) => {
-  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.goto(env.base + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
   await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
   await page.waitForSelector('.xp-card:not(.xp-loading)', { timeout: 10000 }).catch(() => {})
-  await wait(500)
+  await wait(page.__reduced ? 0 : 500) // the ring's fill animation (real motion) needs its half second
 }
 const ringInfo = (page) => page.$eval('.xp-card .xp-ring', (e) => ({
   now: e.getAttribute('aria-valuenow'), min: e.getAttribute('aria-valuemin'), max: e.getAttribute('aria-valuemax'), label: e.getAttribute('aria-valuetext'), role: e.getAttribute('role'),
@@ -41,7 +41,7 @@ export async function xp() {
   const T = env.target
   console.log('\n== XP: level bar, Summary, setting, layout ==')
   const ctx = await env.browser.createBrowserContext()
-  let page = await newPage(ctx, { tag: 'XP' })
+  let page = await newPage(ctx, { tag: 'XP', reduceMotion: false }) // real motion: this page sees the level-up count-up and the day-complete celebration as a person does
 
   // ---- a brand-new account -------------------------------------------------------------
   await home(page)
@@ -68,7 +68,7 @@ export async function xp() {
 
   // ---- Continue is not under the tab bar on the first screen at 390x844 (goal already chosen) ----
   const gp = await newPage(ctx, { tag: 'XPgp' })
-  await gp.goto(env.base + '/')
+  await gp.goto(env.base + '/', { waitUntil: 'load' })
   await gp.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ dailyGoal: 40 })))
   await home(gp)
   await gp.waitForSelector('.carousel-continue', { timeout: 5000 }).catch(() => {})
@@ -117,8 +117,7 @@ export async function xp() {
   const before = (beforeDump.days ?? []).reduce((n, d) => n + (d.xp ?? 0), 0)
   await openLessonPage(page, T.book, T.lesson)
   await page.click('.guided-card .primary')
-  await page.waitForSelector('.guided', { timeout: 10000 })
-  await wait(500)
+  await guidedUp(page)
   let speak = 0
   await playRun(page, {
     prefix: 'xp', overflow: false, netWords: [],
@@ -129,7 +128,7 @@ export async function xp() {
   check('Summary shows the level meter as a progressbar', await exists(page, '.gl-summary .xp-run [role="progressbar"]'))
   await page.waitForSelector('.levelup-card', { timeout: 6000 }).catch(() => {})
   // A first run completes the day: the celebration covers the Summary until it is closed.
-  if (await exists(page, '.celebration-continue')) { await page.click('.celebration-continue'); await wait(400) }
+  if (await exists(page, '.celebration-continue')) { await page.click('.celebration-continue'); await nap(page, 100, 400) }
   const card = await text(page, '.levelup-card')
   check('a new account levels up in its first run: dismissible card, in an aria-live region, with level and tier', /Level up!/.test(card ?? '') && /(Level \d+|Getting started) · /.test(card ?? '') && (await exists(page, '.xp-live[aria-live="polite"] .levelup-card')), card ?? '')
   check('level-up is not full screen or a dialog', !(await exists(page, '.levelup-card[role="dialog"]')) && (await page.$eval('.levelup-card', (e) => e.getBoundingClientRect().height < innerHeight / 2)))
@@ -153,22 +152,21 @@ export async function xp() {
   await page.evaluate(() => [...document.querySelectorAll('label')].find((l) => /Show XP and levels/.test(l.textContent)).querySelector('input').click())
   await clickText(page, 'Study', '.tabs button')
   await page.waitForSelector('.home[data-ready]')
-  await wait(300)
+  await nap(page, 100, 300)
   check('with the setting off, the XP card is gone from Home', !(await exists(page, '.xp-card')))
   await ctx.close()
 
   // Summary with XP hidden: its own page so the setting is set before the run.
   const ctx2 = await env.browser.createBrowserContext()
   const p2 = await newPage(ctx2, { tag: 'XPoff' })
-  await p2.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await p2.goto(env.base + '/', { waitUntil: p2.__fast ? 'load' : 'networkidle0' })
   await p2.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ showXp: false })))
   await openLessonPage(p2, T.book, T.lesson)
   await p2.click('.guided-card .primary')
-  await p2.waitForSelector('.guided', { timeout: 10000 })
-  await wait(500)
+  await guidedUp(p2)
   let sp = 0
   await playRun(p2, { prefix: 'xpoff', overflow: false, netWords: [], decide: (step) => (step.type === 'speak-line' ? ['selfreport-yes', 'skip'][sp++ % 2] : 'correct') })
-  await wait(2500)
+  await nap(p2, 800, 2500) // a negative check (no XP anywhere): give the XP panel and level-up card time to show up if they were going to
   const sum = await text(p2, '.gl-summary')
   check('with the setting off, the Summary has no XP, level or level-up', !!sum && !/XP|Level up|Level \d/.test(sum) && !(await exists(p2, '.xp-run')) && !(await exists(p2, '.levelup-card')), (sum ?? '').slice(0, 300))
   await ctx2.close()
