@@ -1,17 +1,17 @@
 /* Study tab: the focus / continue card strip. Colours come from the theme variables. */
-.carousel { margin-bottom: 12px; min-width: 0; }
+.carousel { margin-bottom: 16px; min-width: 0; }
 .car-track {
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
   scroll-behavior: smooth; border-radius: var(--radius);
 }
 .car-track::-webkit-scrollbar { display: none; }
-.car-slide { flex: 0 0 100%; box-sizing: border-box; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding-right: 8px; }
-.car-slide:last-child { padding-right: 0; }
+/* Each slide is exactly the column width (no padding, no gap), so its card has the same edges as every other card on Home and scrollTo(i * clientWidth) lands on it. All slides stretch to the tallest one, so swiping never changes the strip's height. */
+.car-slide { flex: 0 0 100%; box-sizing: border-box; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .car-slide > section { height: 100%; box-sizing: border-box; }
 
 .focus-slide-card {
   position: relative; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--learned);
-  border-radius: var(--radius); padding: 14px 52px 14px 16px; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+  border-radius: var(--radius); padding: 14px 16px; min-width: 0; display: flex; flex-direction: column; gap: 2px;
 }
 .focus-slide-h { font-size: 1rem; margin: 0; }
 .focus-slide-card .note { margin: 4px 0; }
@@ -20,10 +20,6 @@
 .focus-slide-card .lb-focus-list li:first-child { border-top: none; padding-top: 0; }
 .focus-slide-card .lb-focus-name { overflow-wrap: anywhere; }
 .focus-slide-card .lb-practise, .focus-slide-card .carousel-continue { width: 100%; min-height: 44px; }
-.slide-x {
-  position: absolute; top: 0; right: 0; width: 44px; height: 44px; background: none; border: none; border-radius: 0 var(--radius) 0 0;
-  color: var(--muted); font-size: 1.5rem; line-height: 1; display: flex; align-items: center; justify-content: center;
-}
 .continue-where { margin: 6px 0 0; overflow-wrap: anywhere; }
 .continue-title { overflow-wrap: anywhere; margin-top: 0; }
 .continue-slide .carousel-continue { margin-top: 8px; }
@@ -55,7 +51,7 @@
 }
 
 /* Today's goal slide */
-.goal-slide { border-left-color: var(--good); padding-right: 16px; }
+.goal-slide { border-left-color: var(--good); }
 .goal-summary { margin: 4px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
 .goal-met-check {
   flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--good); color: #fff;
@@ -64,7 +60,4 @@
 .goal-slide .goal-step-bar.overall { margin: 8px 0 2px; }
 .goal-steps-compact { margin: 8px 0 6px; gap: 8px; }
 .goal-steps-compact .goal-step-detail { overflow-wrap: anywhere; }
-.goal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.goal-actions button { flex: 1 1 auto; min-height: 44px; min-width: 0; }
-.goal-actions button[data-go='due'] { flex-basis: 100%; }
 .goal-change { min-height: 44px; margin-top: 2px; background: none; border: none; color: var(--learned); text-decoration: underline; font: inherit; align-self: flex-start; padding: 0 2px; }

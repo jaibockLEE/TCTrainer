@@ -1,5 +1,5 @@
 /* XP: the Home level card, the Summary level meter and the level-up card. Colours come from the theme variables. */
-.xp-card { padding: 12px 16px; margin-bottom: 12px; min-height: 96px; }
+.xp-card { padding: 12px 16px; margin-bottom: 16px; min-height: 96px; }
 .xp-loading { min-height: 96px; }
 .xp-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
 .xp-level { font-size: 1rem; overflow-wrap: anywhere; }
