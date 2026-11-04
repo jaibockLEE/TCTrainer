@@ -127,22 +127,22 @@ export async function invite() {
       return !!d && i.getAttribute('aria-invalid') === 'false' && i.getBoundingClientRect().height >= 43.5 && !document.querySelector('.lb-invite button.primary').disabled
     }, f))
     check('card: still says plainly that members see nickname, emoji, weekly XP and rank; email never shown', (await page.$eval('.lb-invite .lb-join-notice', (e) => e.textContent.trim())) === NOTICE)
-    await page.click(f, { clickCount: 3 })
+    await page.$eval(f, (i) => { i.focus(); i.select() })
     await page.type(f, 'f u c k')
     check('a blocked name: calm problem text, aria-invalid, Join disabled', await page.evaluate((f) => {
       const i = document.querySelector(f)
       return i.getAttribute('aria-invalid') === 'true' && /different name/.test(document.getElementById(i.getAttribute('aria-describedby')).textContent) && document.querySelector('.lb-invite button.primary').disabled
     }, f))
-    await page.click(f, { clickCount: 3 })
+    await page.$eval(f, (i) => { i.focus(); i.select() })
     await page.type(f, 'x')
     check('too short: the length message, Join disabled', await page.evaluate((f) => /at least 2/.test(document.getElementById(document.querySelector(f).getAttribute('aria-describedby')).textContent) && document.querySelector('.lb-invite button.primary').disabled, f))
     // the server's own check (staff-like words) refuses it: the join does not happen and the invite is kept
-    await page.click(f, { clickCount: 3 })
+    await page.$eval(f, (i) => { i.focus(); i.select() })
     await page.type(f, 'Admin Joe')
     await press(page, 'Join this group', '.lb-invite button')
     await page.waitForFunction(() => /nickname cannot be used/.test(document.querySelector('.lb-invite')?.innerText ?? ''), { timeout: 8000 })
     check('server refuses the nickname: nothing joined, the invite is kept, the field keeps focus and its text', fake.groups.length === 0 && (await stored(page)) !== null && (await page.evaluate((f) => document.activeElement === document.querySelector(f) && document.querySelector(f).value === 'Admin Joe', f)))
-    await page.click(f, { clickCount: 3 })
+    await page.$eval(f, (i) => { i.focus(); i.select() })
     await page.type(f, 'Mei  Mei')
     check('notice follows the chosen nickname', /\(Mei Mei 🦦\)/.test(await text('.lb-invite .lb-join-notice')(page)))
     await press(page, 'Join this group', '.lb-invite button')
