@@ -61,15 +61,18 @@ export async function launchBrowser() {
 /**
  * fast (default: on unless E2E_DEEP): condition waits and short pauses in playRun/openLessonPage/leaveSummary.
  * reduceMotion (default: same as fast): emulate prefers-reduced-motion (no sheet slide, confetti or count-up animations).
+ * intro (default: false): true leaves the first-launch intro (tctrainer.intro) unseeded so a brand-new visitor sees it (landing.mjs, intro.mjs). Every other suite gets it seeded as seen, or a blank browser would open on the intro.
  * fastTimers (default: same as fast): shorten two of the app's fixed timers (the 10 s "dialogue Continue unlocks anyway" and the 650 ms pause after a written rep). Pass reduceMotion:false / fastTimers:false for a page whose job is to see the real thing.
  */
-export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '', fast = !DEEP, reduceMotion = fast, fastTimers = fast } = {}) {
+export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '', fast = !DEEP, reduceMotion = fast, fastTimers = fast, intro = false } = {}) {
   const page = await ctx.newPage()
   page.__fast = fast
   page.__reduced = reduceMotion
   page.__scheme = scheme
   await page.setViewport({ width, height, isMobile: true })
   await setScheme(page, scheme)
+  // A blank browser would open on the first-launch intro; every suite but landing/intro starts as someone who has seen it.
+  if (!intro) await page.evaluateOnNewDocument(() => { try { if (!localStorage.getItem('tctrainer.intro')) localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   if (process.env.E2E_TRACE) { page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0,200))); page.on('error', (e) => console.log('PAGE ERROR(crash)', e.message)); page.on('framenavigated', (f) => { if (f === page.mainFrame()) console.log('NAV', f.url()) }); env.browser.on('disconnected', () => console.log('BROWSER DISCONNECTED')) }
   page.on('pageerror', (e) => errors.push(`${tag} pageerror: ${e.message}`))
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${tag} console: ${m.text()}`) })

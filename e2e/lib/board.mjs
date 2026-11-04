@@ -280,7 +280,7 @@ async function open(page, opts) {
   await page.setBypassServiceWorker(true)
   await page.setRequestInterception(true)
   // These tests are about Friends/Settings, not the first-launch screen (see landing.mjs).
-  await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped') } catch { /* ignore */ } })
+  await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   const s = installFake(page, opts)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   return s

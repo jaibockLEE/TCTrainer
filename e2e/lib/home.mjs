@@ -84,7 +84,7 @@ async function carouselChecks() {
   const open = async (p, opts) => {
     await p.setBypassServiceWorker(true)
     await p.setRequestInterception(true)
-    await p.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped') } catch { /* ignore */ } })
+    await p.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
     const f = installFake(p, opts)
     await p.goto(env.base + '/', { waitUntil: 'networkidle0' })
     await p.waitForSelector('.home[data-ready]', { timeout: 10000 })
