@@ -5,6 +5,7 @@ import { hasStudyData, isExistingUser, readIntroDone, shouldShowIntro, writeIntr
 import { markLandingShown, readLandingChoice, readShownThisSession, writeLandingChoice, type LandingChoice } from '../lib/landing'
 import { clearPendingInvite, usePendingInvite } from '../lib/invite'
 import { requestHelp } from '../lib/helpGuides'
+import { requestTeachersPage } from '../lib/teacher'
 import { Onboarding } from './Onboarding'
 import './landing.css'
 
@@ -66,10 +67,11 @@ export function LandingGate({ children }: { children: ReactNode }) {
   }, [show, invite])
 
   // Skipping sign-in also drops the invite (the link in the message still works later); signing in keeps it for the join card.
-  const choose = (c: LandingChoice, then?: 'help') => {
+  const choose = (c: LandingChoice, then?: 'help' | 'teachers') => {
     dismissed.current = true
     if (c === 'skipped') clearPendingInvite()
     if (then === 'help') requestHelp()
+    if (then === 'teachers') requestTeachersPage()
     writeLandingChoice(c)
     writeIntroDone()
     setChoice(c); setIntroDone(true); setTick((n) => n + 1)

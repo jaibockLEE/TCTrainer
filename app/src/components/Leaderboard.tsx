@@ -15,6 +15,7 @@ import { TEACHER, WEEKLY } from '../lib/labels'
 import { checklistState, friendsViewFor, hasOtherMembers, markHidden, markShared, readHidden, readShared, showChecklist } from './teacherModel'
 import { inviteLink } from '../lib/invite'
 import { InviteCard } from './InviteCard'
+import { TeacherAccessCard } from './TeacherAccessCard'
 import { JoinIdentity } from './JoinIdentity'
 import { NicknameField } from './NicknameField'
 import './leaderboard.css'
@@ -760,7 +761,7 @@ function useNow(version: unknown): number {
 type Mode = 'main' | 'settings' | 'add' | 'join'
 
 /** `onGuided` is accepted for the app shell but unused here: the weekly-lessons card now lives on Home. */
-export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) => void } = {}) {
+export function Leaderboard(props: { onGuided?: (book: number, lesson: number) => void; onOpenTeachers?: () => void } = {}) {
   const s = useLeaderboard()
   const [mode, setMode] = useState<Mode>('main')
   const [notice, setNotice] = useState('')
@@ -799,6 +800,7 @@ export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) 
   const onCode = (code: string, name: string, title?: string, groupId?: string) => setShown({ code, title: title ?? `New code for ${name}`, groupId })
   const onShared = () => { if (shown?.groupId) setSharedIds(markShared(shown.groupId)) }
   const openSettings = () => { setNotice(''); setMode('settings') }
+  const onTeacherApproved = useCallback(() => { void refreshBoard({ force: true }) }, [])
 
   let body: ReactNode
   if (shown) {
@@ -837,6 +839,7 @@ export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) 
       {!shown && <InviteCard s={s} say={say} />}
       {body}
       {manage}
+      {me && mode === 'main' && !shown && <TeacherAccessCard canCreateGroups={me.canCreateGroups} onApproved={onTeacherApproved} onOpenInfo={props.onOpenTeachers} />}
     </section>
   )
 }

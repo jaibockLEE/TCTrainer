@@ -1,0 +1,58 @@
+/* Teacher access: the signed-out "For teachers" page, the Friends "Are you a teacher?" card and the owner's request list.
+   App tokens only (light and dark), 44px targets, long words wrap. */
+.teachers { min-width: 0; }
+.teachers h2 { font-size: 1.5rem; margin: 4px 0 8px; overflow-wrap: anywhere; }
+.teachers h2:focus-visible, .ta-card h2:focus-visible, .ta-status:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.teachers h3 { font-size: 1.1rem; margin: 16px 0 6px; }
+.teachers p { font-size: 1.05rem; line-height: 1.45; overflow-wrap: anywhere; }
+.teachers .note { font-size: 0.95rem; }
+.teachers button, .teachers .help-pdf { min-height: 44px; }
+.teachers-back { margin-bottom: 8px; }
+.teachers-can { margin: 0; padding-left: 20px; }
+.teachers-can li { margin: 4px 0; }
+.teachers-steps { list-style: none; margin: 0; padding: 0; }
+.teachers-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); min-width: 0; }
+.teachers-steps li:first-child { border-top: none; }
+.teachers-steps .n {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-text);
+  font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.teachers-steps b { display: block; font-size: 1.05rem; }
+.teachers-steps small { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+.teachers-steps > li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.teachers-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.teachers-links .help-pdf { margin-top: 0; }
+.teachers-signin { margin-top: 12px; }
+
+/* The Friends card (below everything else, quiet). */
+.ta-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 12px; margin: 16px 0 12px; min-width: 0; }
+.ta-card h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.ta-card p { margin: 8px 0; overflow-wrap: anywhere; }
+.ta-card button, .ta-card textarea { min-height: 44px; }
+.ta-card .buttons { margin-top: 8px; flex-wrap: wrap; }
+.ta-who { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; background: var(--surface-2); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
+.ta-field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; margin: 8px 0; }
+.ta-field textarea {
+  font: inherit; font-weight: 400; padding: 8px 12px; border-radius: 10px; width: 100%; box-sizing: border-box; resize: vertical;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text); min-height: 88px;
+}
+.ta-field .note { font-weight: 400; margin: 0; }
+.ta-status:empty { display: none; }
+.ta-quote { border-left: 3px solid var(--border); padding-left: 10px; color: var(--muted); }
+.ta-error { color: var(--again); font-weight: 600; }
+.ta-link { display: inline-flex; align-items: center; min-height: 44px; background: none; border: none; padding: 0 4px; color: var(--accent); text-decoration: underline; font-weight: 600; }
+
+/* The owner's list inside Admins. */
+.acct-requests { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 12px; min-width: 0; }
+.acct-requests h4 { margin: 0 0 4px; }
+.acct-requests ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.acct-requests li { border-top: 1px solid var(--border); padding: 10px 0; min-width: 0; }
+.acct-requests li:first-child { border-top: none; }
+.req-who { overflow-wrap: anywhere; }
+.req-who strong { display: block; }
+.req-email { overflow-wrap: anywhere; }
+.req-note { margin: 4px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.req-when { color: var(--muted); font-size: 0.85rem; }
+.acct-requests .buttons { margin-top: 8px; flex-wrap: wrap; }
+.acct-requests button { min-height: 44px; min-width: 44px; }
+.req-count { font-weight: 600; }

@@ -27,3 +27,4 @@
 .top-row .help-link { margin-left: auto; }
 .help-settings { min-height: 44px; }
 @media (max-width: 340px) { .help-steps li { padding-left: 40px; } }
+.help-teachers { min-height: 44px; margin: 0 8px 8px 0; }

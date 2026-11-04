@@ -58,6 +58,83 @@ export const TEACHER = {
   steps: ['Create a group', 'Share the invite link', "Choose this week's lessons"],
 } as const
 
+/**
+ * Teacher access (UI redesign plan, section 4.2a/b): the signed-out "For teachers" page, the Friends "Are you a teacher?" card
+ * and the owner's request list. All AI-written wording, to be proofread by the owner.
+ */
+export const TEACHER_ACCESS = {
+  // The "For teachers" page.
+  pageTitle: 'For teachers',
+  pageLead: 'Run a class group: see who practised this week and choose the lessons you want everyone to do.',
+  canDoHeading: 'What you can do',
+  canDo: [
+    'Create a class group.',
+    'Share an invite link. Students join with one tap.',
+    "Choose this week's lessons for the group.",
+  ],
+  stepsHeading: 'How to get started',
+  steps: [
+    { title: 'Sign in', detail: 'Use your email. We send you a code.' },
+    { title: 'Ask for teacher access', detail: 'The owner turns on class tools for your email.' },
+    { title: 'Create a group and share the link', detail: 'Students join with one tap. They do not need your email.' },
+  ],
+  privacy: 'Students see only a nickname, emoji and weekly points. Never their email.',
+  signInButton: 'Sign in as a teacher',
+  signedInLead: 'You are signed in. The next step is on the Friends tab.',
+  openFriends: 'Go to Friends',
+  noFriends: 'The Friends tab is not available right now. Try again later.',
+  accountsOff: 'Teacher groups need an account, and accounts are not switched on right now.',
+  alreadyTeacher: 'You already have teacher access. Your groups are on the Friends tab.',
+  guideLink: 'Teacher guide (PDF)',
+  helpLink: 'Help and guides',
+  back: 'Back',
+  // Links into the page.
+  introLink: 'Teaching a class? Find out how to create a group',
+  helpRow: 'Teaching a class? How to create a group',
+  friendsLink: 'How teacher access works',
+  // The Friends card.
+  cardHeading: 'Are you a teacher?',
+  cardIntro: 'Class tools are switched on by the TC Trainer owner, for your email address.',
+  signedInAs: (email: string) => `Signed in as ${email}`,
+  ask: 'Ask for teacher access',
+  noteLabel: 'A note for the owner (optional)',
+  noteHint: 'For example, your school and class. Up to 300 characters.',
+  noteCount: (n: number) => `${n} of 300 characters`,
+  send: 'Send request',
+  cancel: 'Cancel',
+  sending: 'Sending...',
+  sent: 'Your request was sent.',
+  pending: 'Your request was sent. The owner will look at it soon. When it is approved, this tab changes by itself.',
+  pendingNote: 'Your note:',
+  checkAgain: 'Check again',
+  stillWaiting: 'Still waiting for the owner.',
+  declinedShort: 'The request was not approved.',
+  approvedShort: 'Teacher access is on.',
+  declined: 'The owner has not switched on class tools for this account. If you think this is a mistake, you can ask again.',
+  askAgain: 'Ask again',
+  approved: 'Teacher access is on. Your group tools are ready.',
+  showTools: 'Show my group tools',
+  noteBad: 'Please use letters, numbers and simple punctuation in the note, and keep it under 300 characters.',
+  rate: 'You have asked a few times today. Please try again tomorrow.',
+  failed: 'Something went wrong. Please try again.',
+  network: "Couldn't reach the server. Check your connection and try again.",
+  // The owner's list (Settings > Account > Admins).
+  listHeading: 'Teacher requests',
+  listCount: (n: number) => (n === 0 ? 'No requests waiting' : n === 1 ? '1 request waiting' : `${n} requests waiting`),
+  listEmpty: 'No one is waiting. New requests show up here.',
+  listLoading: 'Loading requests...',
+  listNote: 'People who asked for teacher access. Approving makes them an admin, so they can create groups. You see their full email and note; nobody else does.',
+  approve: 'Approve',
+  decline: 'Decline',
+  noNote: 'No note.',
+  approvedMsg: (who: string) => `${who} is now an admin.`,
+  declinedMsg: (who: string) => `Declined the request from ${who}.`,
+  listFailed: "Couldn't load the requests. Please try again.",
+  actionFailed: "Couldn't save that. Please try again.",
+  alreadyDecided: 'That request was already handled. The list is updated.',
+  adminsFull: 'You have reached the most admins you can have.',
+} as const
+
 /** The five skill drills. `Exercise` ids in lib/exercises.ts stay `pinyin | meaning | speaking | writing | flashcards`. */
 export const SKILL_DRILLS = {
   pinyin: 'Pinyin',

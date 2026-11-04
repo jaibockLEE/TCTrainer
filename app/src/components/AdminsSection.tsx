@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { addAdmin, adminFailureCopy, listAdmins, removeAdmin, type AdminEntry } from '../lib/admins'
 import { isEmail } from './accountModel'
+import { TeacherRequests } from './TeacherRequests'
 
 /** Owner only (the Account panel shows it when the server says the role is "super"). */
 export function AdminsSection({ say }: { say: (s: string) => void }) {
@@ -48,6 +49,7 @@ export function AdminsSection({ say }: { say: (s: string) => void }) {
     <div className="acct-admins">
       <h4>Admins</h4>
       <p className="note">Admins can create Friends groups. Everyone else joins with a code. An invite to an address that has not signed up yet works the first time that address signs in.</p>
+      <TeacherRequests say={say} onApproved={() => { void load() }} />
       {err && <p className="acct-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       <form className="acct-admin-form" onSubmit={add}>
         <label className="acct-field">
