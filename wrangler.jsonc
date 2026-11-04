@@ -10,8 +10,29 @@
   "assets": {
     "directory": "./app/dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    // Every request runs the Worker first (not only /api/*) so www and the old host can be redirected (worker/moveRedirect.ts);
+    // anything not redirected and not an API call falls straight through to ASSETS.fetch.
+    "run_worker_first": true
   },
+  // Two hosts. Custom Domains create the DNS records and certificates themselves. workers_dev stays on so
+  // https://tctrainer.jaibock.workers.dev keeps serving until MOVE_REDIRECT_AFTER (see vars).
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "tctrainer.app", "custom_domain": true },
+    { "pattern": "www.tctrainer.app", "custom_domain": true }
+  ],
+  // SITE_URL / host / origin audit (every use; keep this list true when adding one):
+  //  - SITE_URL (canonical https://tctrainer.app): worker/push.ts VAPID "sub" contact and worker/retentionJob.ts inactivity-email link.
+  //    Both are per deployment, not per request, so they name the canonical host. Push subscriptions belong to the origin that made
+  //    them: old-host subscribers keep getting reminders until the redirect, then must turn reminders on again on the new host.
+  //  - worker/http.ts csrfCheck: compares Origin with new URL(request.url).origin, i.e. whichever host served the request, so both
+  //    hosts pass during the window with no allow-list. www never reaches it (redirected first).
+  //  - Session cookie (worker/auth/session.ts): host-only (no Domain), Path=/api, SameSite=Strict: signing in on one host is
+  //    invisible to the other, so users sign in again on the new host.
+  //  - app: invite links use window.location.origin (links made on the old host keep working: they redirect and the #join fragment
+  //    survives); sw.ts uses registration.scope for notification URLs; manifest start_url "." and scope are relative; fetches are
+  //    relative. No sitemap/robots. The only hard-coded hosts in app code are in app/src/lib/moveNotice.ts (mirror of OLD_HOST,
+  //    SITE_URL and MOVE_REDIRECT_AFTER below: keep them in sync).
   // One SQLite-backed Durable Object stores the notification subscriptions
   // (available on the free plan; created automatically on deploy).
   "durable_objects": {
@@ -27,7 +48,9 @@
     { "binding": "DB", "database_name": "tctrainer", "database_id": "df981a1e-62e6-4a8f-8a2b-1fad9e41db8b", "migrations_dir": "worker/migrations" }
   ],
   "vars": {
-    "SITE_URL": "https://tctrainer.jaibock.workers.dev",
+    "SITE_URL": "https://tctrainer.app",
+    "OLD_HOST": "tctrainer.jaibock.workers.dev",
+    "MOVE_REDIRECT_AFTER": "2027-01-04",
     "SUPER_ADMIN_EMAIL": "jaibock@hotmail.com",
     "FEATURE_ACCOUNTS": "1",
     "FEATURE_LEADERBOARD": "1",

@@ -9,6 +9,7 @@ import { withPendingCookie } from './auth/session'
 import { getDb } from './db'
 import type { Env } from './env'
 import { csrfCheck, errorResponse, json } from './http'
+import { moveNow, moveResponse } from './moveRedirect'
 import { handlePush, runScheduled } from './push'
 import { accountRoutes } from './routes/account'
 import { adminRoutes } from './routes/admin'
@@ -39,6 +40,8 @@ export function describeFailure(e: unknown): string {
 }
 
 export async function handleRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const moved = moveResponse(request, env, moveNow(env))
+  if (moved) return moved
   const path = new URL(request.url).pathname
   if (path.startsWith('/api/push/')) return handlePush(request, env, path)
 
