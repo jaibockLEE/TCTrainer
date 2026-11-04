@@ -88,6 +88,8 @@ const ticked = async (page) => (await settingsOf(page)).activeLessons ?? []
 async function signIn(dev, email, { root = '.account' } = {}) {
   const { page } = dev
   dev.devCode = null
+  // The sign-in form only renders once the app has fetched /api/config; on a loaded machine that can take a while.
+  await page.waitForSelector(`${root} input[type=email]`, { timeout: 20_000 })
   await typeInto(page, `${root} input[type=email]`, email)
   await page.click(`${root} .acct-check input`)
   await page.evaluate((root) => { const f = document.querySelector(`${root} form`); f.querySelector('button[type=submit]').click() }, root)
