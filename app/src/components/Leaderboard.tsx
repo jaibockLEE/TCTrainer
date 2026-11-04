@@ -344,7 +344,7 @@ function BoardScreen({ s, me, now, say, openSettings, teacher = false }: { s: Bo
     <>
       <div className="lb-top">
         {teacher
-          ? <h3 className="lb-board-h">Leaderboard</h3>
+          ? <h3 className="lb-board-h">{group.name} leaderboard</h3>
           : <h2 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h2>}
         <button type="button" className="secondary lb-gear" onClick={openSettings}>Friends settings</button>
       </div>
