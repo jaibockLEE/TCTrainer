@@ -2,7 +2,7 @@ export default {
   id: 'teacher-group',
   title: 'Teacher: create a group and manage it',
   audience: 'teacher',
-  summary: 'Create a group, share the invite link, set the weekly focus, and rename, promote or remove members.',
+  summary: 'Create a group, share the invite link, set this week's lessons, and rename, promote or remove members.',
   fake: { leaderboard: true, signedIn: true, customNames: true, role: 'admin' },
   steps: [
     {
@@ -31,18 +31,18 @@ export default {
       shot: 'done', tap: { text: 'Done', sel: 'button', exact: true },
     },
     {
-      caption: 'Scroll to Admin tools. Tick Show a weekly focus to this group.',
-      detail: 'The weekly focus tells learners which chapters to practise this week.',
-      shot: 'focus', tap: { text: 'Show a weekly focus to this group', sel: 'label' },
+      caption: 'Tap Manage group, or scroll to Admin tools. Tick Show weekly lessons to this group.',
+      detail: 'This week's lessons tell learners which lessons to practise this week.',
+      shot: 'focus', tap: { text: 'Show weekly lessons to this group', sel: 'label' },
     },
     {
-      caption: 'Tap the chapters to practise. Pick up to 5.',
+      caption: 'Tap the lessons to practise. Pick up to 5.',
       shot: 'chapters', tap: { text: 'Lesson 1', sel: 'label' },
       action: async (h) => { await h.tap({ text: 'Lesson 2', sel: 'label' }) },
     },
     {
-      caption: 'Tap Save focus. Choose This week or Next week first if you like.',
-      shot: 'save', tap: { text: 'Save focus' },
+      caption: 'Tap Save lessons. Choose This week or Next week first if you like.',
+      shot: 'save', tap: { text: 'Save lessons' },
     },
     {
       caption: 'Tap Show members to see everyone in the group.',
@@ -55,7 +55,7 @@ export default {
     },
     {
       caption: 'Tap Make admin to let another teacher help run this group.',
-      detail: 'An admin can share the invite link, set the weekly focus and manage members. You stay the owner. Tap Remove admin to undo it.',
+      detail: 'An admin can share the invite link, set this week's lessons and manage members. You stay the owner. Tap Remove admin to undo it.',
       shot: 'admin', tap: { text: 'Make admin', sel: 'button' },
     },
   ],

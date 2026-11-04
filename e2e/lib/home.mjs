@@ -97,7 +97,7 @@ async function carouselChecks() {
   await p.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
   await p.waitForFunction(() => /The Braised Fish Is Very Delicious/.test(document.querySelector('.car-slide')?.textContent ?? ''), { timeout: 8000 }).catch(() => {})
   const first = await p.$eval('.car-slide[data-slide="focus"]', (e) => e.innerText.replace(/\s+/g, ' '))
-  check('slide 1 is "This week\'s focus" with both lessons as Book · Lesson', /This week's focus/.test(first) && /Book 2 · Lesson 3/.test(first) && /Book 2 · Lesson 4/.test(first), first)
+  check('slide 1 is "This week\'s lessons" with both lessons as Book · Lesson', /This week's lessons/.test(first) && /Book 2 · Lesson 3/.test(first) && /Book 2 · Lesson 4/.test(first), first)
   check('the carousel sits right under the XP box', await p.evaluate(() => document.querySelector('.xp-card')?.nextElementSibling?.classList.contains('carousel')))
   check('only one fetch of /api/board/me, and only because the learner is signed in with Friends on', f.calls.filter((c) => c.path === '/api/board/me').length === 1)
   const ui = await p.evaluate(() => ({

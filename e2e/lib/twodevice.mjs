@@ -5,7 +5,7 @@
 //   A signs in (new account), seeds progress, ticks lessons, syncs        -> server holds it
 //   B (fresh device) signs in with the same email and receives A's data   -> Dexie + Home show it
 //   B changes things (tick/untick, a real guided run); A pulls            -> both devices converge
-//   admin creates a group + invite link; a friend joins from the link; admin sets a weekly focus; Friends shows rank, XP and Focus ranking
+//   admin creates a group + invite link; a friend joins from the link; admin sets this week's lessons; Friends shows rank, XP and Focus ranking
 //   B revokes A's session (A's 401 handling), A signs in again, signs out; rate limits are not hammered
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, env, errors, newPage, openLessonPage, guidedUp, playRun, leaveSummary, readStore, wait } from './harness.mjs'
@@ -335,7 +335,7 @@ export async function realworker() {
     check('friend (Friends tab): own row (You) shows rank 1 and 60 XP', /^1\b/.test(row) && /\(You\)/.test(row) && /\b60\b/.test(row), row)
     check('friend: no Focus ranking before the admin sets one', !(await F.page.evaluate(() => [...document.querySelectorAll('.lb-seg button')].some((b) => b.textContent === 'Focus'))))
 
-    // weekly focus, set by the admin in the app
+    // weekly lessons, set by the admin in the app
     await OWNER.page.waitForSelector('.lb-focus-admin', { timeout: 20_000 })
     await until('the focus tool to load', () => OWNER.page.$('.lb-focus-admin input[type=checkbox]'))
     await OWNER.page.evaluate(() => document.querySelector('.lb-focus-admin .lb-check input').click())
@@ -345,9 +345,9 @@ export async function realworker() {
       const li = [...document.querySelectorAll('.lb-pick li')].find((l) => /^Lesson 3\b/.test(l.querySelector('label span')?.textContent.trim() ?? ''))
       li.querySelector('input').click()
     })
-    await pressWhenReady(OWNER.page, 'Save focus', '.lb-focus-admin button')
+    await pressWhenReady(OWNER.page, 'Save lessons', '.lb-focus-admin button')
     const focus = await until('the saved focus', async () => { const r = await api(base, ownerCookie, 'GET', `/api/board/groups/${gid}/focus`); return r.json?.focus?.enabled ? r : null })
-    check('server: the admin\'s weekly focus is saved (lesson 2-3 only)', JSON.stringify(focus.json.focus.lessons) === JSON.stringify([FOCUS_LESSON]) && focus.json.canManage === true, JSON.stringify(focus.json))
+    check('server: the admin\'s weekly lessons are saved (lesson 2-3 only)', JSON.stringify(focus.json.focus.lessons) === JSON.stringify([FOCUS_LESSON]) && focus.json.canManage === true, JSON.stringify(focus.json))
     const asMember = await api(base, fCookie, 'GET', `/api/board/groups/${gid}/focus`)
     check('server: the friend sees the focus but cannot manage it; saving it as a member is refused', asMember.json?.focus?.enabled === true && asMember.json.canManage === false && (await api(base, fCookie, 'PUT', `/api/board/groups/${gid}/focus`, { enabled: true, lessons: ['1-1'], from: 'now' })).status === 403)
     const fb = (await api(base, fCookie, 'GET', `/api/board?group=${gid}&view=focus`)).json

@@ -47,6 +47,7 @@ const RETIRED: { name: string; re: RegExp }[] = [
   { name: 'Practice all N words', re: /\bpractice all\b/i },
   { name: 'tricky card/word', re: /\btricky (cards?|words?)\b/i },
   { name: 'chapter', re: /\bchapters?\b/i },
+  { name: 'weekly focus / save focus', re: /\bweek(ly|'s) focus\b|\bsave focus\b|\bfocus saved\b/i },
 ]
 
 /** Literal text (in a shown position) that is allowed to contain a retired word, with the reason. */

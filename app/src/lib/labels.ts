@@ -12,9 +12,11 @@
 //   Study           The name of the main tab (kept; it is not also used as a section heading).
 //   Group           A set of friends or a class on the leaderboard; a teacher creates it and shares a code.
 //   Friends         The leaderboard tab (shown when signed in and the server has it on).
+//   This week's lessons  The lessons a group works on this week (teacher sets them, learners see them on Study). Never "weekly focus".
+//                   The Friends ranking that counts only those lessons is still called "Focus" (the plan does not rename it).
 //
 // Retired words (kept out of visible text by labels.test.ts): Guided (as the learner-facing lesson mode),
-// Quiz, Exercise(s), Practice more, Review due words, Practice all N words.
+// Quiz, Exercise(s), Practice more, Review due words, Practice all N words, Weekly focus (now "weekly lessons").
 
 export const TABS = {
   study: 'Study',
@@ -32,6 +34,28 @@ export const TERMS = {
   practiceBySkill: 'Practice by skill',
   caughtUp: 'Caught up',
   group: 'Group',
+} as const
+
+/** The weekly lessons a teacher chooses for a group (UI redesign plan, section 4: "This week's lessons", not "weekly focus"). */
+export const WEEKLY = {
+  thisWeeksLessons: "This week's lessons",
+  tool: 'Weekly lessons',
+  save: 'Save lessons',
+  saved: 'Lessons saved.',
+  showToGroup: 'Show weekly lessons to this group',
+} as const
+
+/** The teacher's "Your groups" view on the Friends tab (UI redesign plan, section 4.2c). */
+export const TEACHER = {
+  heading: 'Your groups',
+  createGroup: 'Create a group',
+  shareInvite: 'Share invite link',
+  manageGroup: 'Manage group',
+  chooseLessons: 'Choose lessons',
+  hideChecklist: 'Hide this',
+  joinWithCode: 'Join with a code',
+  joinDifferent: 'Join a different group with a code',
+  steps: ['Create a group', 'Share the invite link', "Choose this week's lessons"],
 } as const
 
 /** The five skill drills. `Exercise` ids in lib/exercises.ts stay `pinyin | meaning | speaking | writing | flashcards`. */
