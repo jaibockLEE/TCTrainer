@@ -43,14 +43,15 @@ export function TeacherRequests({ say, onApproved }: { say: (s: string) => void;
       // The row that held focus is gone: hand focus to the heading so it is not lost.
       setTimeout(() => headRef.current?.focus(), 0)
     } else {
+      // The list is reloaded first (it clears any old message), then the reason is shown.
+      if (res.kind === 'not_found') await load()
       setErr(decideFailureCopy(res.kind))
-      if (res.kind === 'not_found' || res.kind === 'conflict') await load()
     }
   }
 
   const count = list === null ? '' : T.listCount(list.length)
   return (
-    <div className="acct-requests" aria-labelledby="req-h">
+    <section className="acct-requests" aria-labelledby="req-h">
       <h4 id="req-h" tabIndex={-1} ref={headRef}>{T.listHeading}{count && <> <span className="req-count">({count})</span></>}</h4>
       <p className="note">{T.listNote}</p>
       <p className="note" role="status" aria-live="polite">{msg}</p>
@@ -73,6 +74,6 @@ export function TeacherRequests({ say, onApproved }: { say: (s: string) => void;
           ))}
         </ul>
       )}
-    </div>
+    </section>
   )
 }

@@ -81,7 +81,7 @@ export function HelpView({ onBack, onOpenTeachers }: { onBack?: () => void; onOp
           {state.manifest.guides.map((g) => <Guide key={g.id} g={g} online={online} />)}
         </>
       )}
-      {onOpenTeachers && auth.config.accounts && <button type="button" className="secondary help-replay help-teachers" onClick={onOpenTeachers}>{TEACHER_ACCESS.helpRow}</button>}
+      {onOpenTeachers && auth.config.accounts && <button type="button" className="secondary help-teachers" onClick={onOpenTeachers}>{TEACHER_ACCESS.helpRow}</button>}
       <button type="button" className="secondary help-replay" ref={replayBtn} onClick={() => setReplay(true)}>Replay the intro</button>
     </section>
     {replay && <Onboarding mode="replay" accounts={auth.config.accounts} online={online} onExit={() => { setReplay(false); setTimeout(() => replayBtn.current?.focus(), 0) }} />}

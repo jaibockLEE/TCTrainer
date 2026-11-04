@@ -49,6 +49,9 @@ export function TeacherAccessCard({ canCreateGroups, onApproved, onOpenInfo }: {
   }, [state, onApproved])
 
   useEffect(() => { if (form) noteRef.current?.focus() }, [form])
+  // After a request is sent, focus goes to the status line (once the text is in it), so a screen reader hears the result.
+  const focusStatus = useRef(false)
+  useEffect(() => { if (said && focusStatus.current) { focusStatus.current = false; statusRef.current?.focus() } }, [said])
 
   if (state === 'hidden') return null
 
@@ -59,8 +62,8 @@ export function TeacherAccessCard({ canCreateGroups, onApproved, onOpenInfo }: {
     const res = await sendRequest(note)
     setBusy(false)
     if (res.ok) {
+      focusStatus.current = true
       setMine(res.data); setForm(false); setNote(''); setSaid(T.sent)
-      setTimeout(() => statusRef.current?.focus(), 0)
     } else setErr(askFailureCopy(res.kind))
   }
   const check = async () => {

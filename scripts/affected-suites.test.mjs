@@ -7,19 +7,27 @@ describe('affected-suites mapper', () => {
     expect(suitesFor([])).toEqual([])
   })
   it('worker and shared run the account-backed suites', () => {
-    expect(suitesFor(['worker/index.ts'])).toEqual(['account', 'board', 'invite', 'realworker'])
-    expect(suitesFor(['shared/types.ts', 'worker/migrations/0001.sql'])).toEqual(['account', 'board', 'invite', 'realworker'])
+    expect(suitesFor(['worker/index.ts'])).toEqual(['account', 'board', 'invite', 'teacher', 'realworker'])
+    expect(suitesFor(['shared/types.ts', 'worker/migrations/0001.sql'])).toEqual(['account', 'board', 'invite', 'teacher', 'realworker'])
   })
   it('realworker is opt-in: never part of ALL_SUITES, mapped from worker/shared and its own files', () => {
     expect(ALL_SUITES).not.toContain('realworker')
     expect(suitesFor(['e2e/lib/twodevice.mjs', 'e2e/lib/realworker.mjs'])).toEqual(['realworker'])
   })
   it('maps leaderboard / focus / invite components', () => {
-    expect(suitesFor(['app/src/components/LeaderboardPanel.tsx'])).toEqual(['home', 'board', 'invite'])
+    expect(suitesFor(['app/src/components/LeaderboardPanel.tsx'])).toEqual(['home', 'board', 'invite', 'teacher'])
   })
   it('maps the first-launch intro to its suites', () => {
-    expect(suitesFor(['app/src/components/Onboarding.tsx'])).toEqual(['home', 'landing', 'intro', 'invite', 'help'])
+    expect(suitesFor(['app/src/components/Onboarding.tsx'])).toEqual(['home', 'landing', 'intro', 'invite', 'teacher', 'help'])
     expect(suitesFor(['app/src/lib/intro.ts', 'e2e/lib/intro.mjs'])).toEqual(['landing', 'intro', 'invite'])
+  })
+  it('maps teacher access (components, client lib, fake server, suite) to the teacher suite and its neighbours', () => {
+    expect(suitesFor(['app/src/components/TeachersView.tsx'])).toEqual(['account', 'board', 'teacher'])
+    expect(suitesFor(['app/src/lib/teacher.ts'])).toEqual(['board', 'teacher'])
+    expect(suitesFor(['e2e/lib/teacher.mjs'])).toEqual(['teacher'])
+    expect(suitesFor(['e2e/lib/board.mjs'])).toEqual(['intro', 'board', 'invite', 'teacher'])
+    expect(suitesFor(['worker/routes/teacher.ts'])).toContain('teacher')
+    expect(suitesFor(['worker/test/teacher.test.ts'])).toEqual([])
   })
   it('maps xp, write and lesson content', () => {
     expect(suitesFor(['app/src/lib/xp/levels.ts'])).toEqual(['lesson', 'home', 'xp', 'progress'])
@@ -42,7 +50,7 @@ describe('affected-suites mapper', () => {
     expect(suitesFor(['docs/x.md', 'totally/new/place.bin'])).toEqual(ALL_SUITES)
   })
   it('normalises Windows separators and unions the results', () => {
-    expect(suitesFor(['worker\\index.ts', 'app\\src\\components\\exercises\\WriteX.tsx'])).toEqual(['write', 'account', 'board', 'invite', 'realworker'])
+    expect(suitesFor(['worker\\index.ts', 'app\\src\\components\\exercises\\WriteX.tsx'])).toEqual(['write', 'account', 'board', 'invite', 'teacher', 'realworker'])
   })
   it('glob semantics: * stays inside a folder, ** crosses folders', () => {
     expect(classify(['app/src/components/exercises/Write/deep.tsx'])[0].rule).toMatch(/no rule/)

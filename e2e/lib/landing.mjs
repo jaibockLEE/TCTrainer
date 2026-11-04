@@ -56,7 +56,7 @@ export async function landing() {
     check('choice: has an h1 and the heading has focus on mount', await page.evaluate(() => document.querySelectorAll('main.landing h1').length === 1 && document.activeElement === document.querySelector('main.landing h1')))
     check('choice: app tabs are not shown behind it', !(await page.$('nav.tabs')))
     const buttons = await page.$$eval('main.landing button', (bs) => bs.map((b) => b.textContent.trim()))
-    check('choice: "Continue without an account" first, then "Sign in with email" and "Help and guides"', buttons.join('|') === 'Continue without an account|Sign in with email|Help and guides', buttons.join('|'))
+    check('choice: "Continue without an account" first, then "Sign in with email", "Help and guides" and the teacher link', buttons.join('|') === 'Continue without an account|Sign in with email|Help and guides|Teaching a class? Find out how to create a group', buttons.join('|'))
     check('choice: "Continue without an account" is the primary button, sign-in the secondary', await page.evaluate(() => {
       const bs = [...document.querySelectorAll('main.landing button')]
       return bs[0].classList.contains('primary') && bs[1].classList.contains('secondary') && !bs[1].classList.contains('primary')
