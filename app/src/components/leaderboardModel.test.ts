@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { AVATARS, AVATAR_NAMES } from '@shared'
 import type { BoardMe, BoardRow } from '../lib/leaderboard'
 import {
-  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, joinNickname, joinNotice, nicknameProblem, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
+  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, avatarKeyTarget, joinAvatar, suggestPair, joinNickname, joinNotice, nicknameProblem, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
   rankText, roleLabel, screenFor, segmentRows, showCode, showFriendsTab, weekChoices, weekHeadline,
 } from './leaderboardModel'
 
@@ -171,6 +172,37 @@ describe('group admin tools', () => {
     expect(joinNickname(me(false), 'Lucky Ann')).toBeUndefined()
     expect(joinNickname(me(true), '   ')).toBeUndefined()
     expect(joinNickname(null, 'Lucky Ann')).toBeUndefined()
+  })
+  it('emoji picker keys: arrows wrap, Home/End jump, other keys are left alone', () => {
+    expect(avatarKeyTarget('ArrowRight', 0, 24)).toBe(1)
+    expect(avatarKeyTarget('ArrowDown', 23, 24)).toBe(0)
+    expect(avatarKeyTarget('ArrowLeft', 0, 24)).toBe(23)
+    expect(avatarKeyTarget('ArrowUp', 5, 24)).toBe(4)
+    expect(avatarKeyTarget('Home', 9, 24)).toBe(0)
+    expect(avatarKeyTarget('End', 9, 24)).toBe(23)
+    expect(avatarKeyTarget('a', 9, 24)).toBeNull()
+    expect(avatarKeyTarget('ArrowRight', 0, 0)).toBeNull()
+  })
+  it('joinAvatar sends only an offered emoji that changed', () => {
+    const me = { profile: { avatar: AVATARS[2] } } as unknown as BoardMe
+    expect(joinAvatar(me, null)).toBeUndefined()
+    expect(joinAvatar(me, AVATARS[2]!)).toBeUndefined()
+    expect(joinAvatar(me, AVATARS[3]!)).toBe(AVATARS[3])
+    expect(joinAvatar(me, '💩')).toBeUndefined()
+    expect(joinAvatar(null, AVATARS[3]!)).toBeUndefined()
+  })
+  it('suggestPair gives a valid, different nickname and emoji; every emoji has a spoken name', () => {
+    const cur = { nickname: 'Quick Panda', avatar: AVATARS[0]! }
+    for (const r of [() => 0, () => 0.999, Math.random]) {
+      const p = suggestPair(cur, r)
+      expect(nicknameProblem(p.nickname)).toBe('')
+      expect(AVATARS).toContain(p.avatar)
+    }
+    let n = 0
+    const seq = () => [0, 0, 0, 0.5][n++ % 4]! // first try repeats the current pair, the second differs
+    expect(suggestPair(cur, seq)).not.toEqual(cur)
+    expect(AVATAR_NAMES.length).toBe(AVATARS.length)
+    expect(new Set(AVATAR_NAMES).size).toBe(AVATARS.length)
   })
   it('role labels and group picking', () => {
     expect([roleLabel('owner'), roleLabel('admin'), roleLabel('member')]).toEqual(['Owner', 'Admin', 'Member'])

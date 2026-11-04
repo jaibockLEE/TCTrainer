@@ -1,5 +1,5 @@
 // Pure logic behind the Friends screen (no React, no network), so it can be unit-tested.
-import { isProfane } from '@shared'
+import { ADJECTIVES, ANIMALS, AVATARS, isProfane } from '@shared'
 import type { BoardData, BoardFailure, BoardMe, BoardRow, BoardView } from '../lib/leaderboard'
 
 export const CODE_LENGTH = 8
@@ -46,6 +46,38 @@ export function nameProblem(s: string, max: number): string {
   // The same word checker the Worker uses (authoritative there); it also catches staff-like words on the server.
   if (isProfane(v)) return 'Please pick a different name.'
   return ''
+}
+
+/** What to send as the avatar when joining: only an offered emoji that differs from the current one. */
+export function joinAvatar(me: BoardMe | null, draft: string | null): string | undefined {
+  if (!me || draft === null || draft === me.profile.avatar || !AVATARS.includes(draft)) return undefined
+  return draft
+}
+
+/**
+ * Roving-tabindex keyboard model of the emoji radio group: arrows move (and select) the next/previous option and wrap,
+ * Home/End jump to the ends. Returns the new index, or null for keys it does not handle.
+ */
+export function avatarKeyTarget(key: string, index: number, count: number): number | null {
+  if (count <= 0) return null
+  switch (key) {
+    case 'ArrowRight': case 'ArrowDown': return (index + 1) % count
+    case 'ArrowLeft': case 'ArrowUp': return (index - 1 + count) % count
+    case 'Home': return 0
+    case 'End': return count - 1
+    default: return null
+  }
+}
+
+/** A new made-up nickname and emoji, different from the current pair. `rand` is injectable for tests. */
+export function suggestPair(current: { nickname: string; avatar: string }, rand: () => number = Math.random): { nickname: string; avatar: string } {
+  const pick = <T,>(l: readonly T[]): T => l[Math.min(l.length - 1, Math.floor(rand() * l.length))]!
+  for (let i = 0; i < 20; i++) {
+    const nickname = `${pick(ADJECTIVES)} ${pick(ANIMALS)}`
+    const avatar = pick(AVATARS)
+    if (nickname !== current.nickname || avatar !== current.avatar) return { nickname, avatar }
+  }
+  return { nickname: current.nickname, avatar: current.avatar }
 }
 
 /** Nicknames: 2 to 20 characters (the server's rule). */

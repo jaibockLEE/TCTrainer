@@ -38,7 +38,7 @@ const LESSON_ID = /^[1-9]\d?-[1-9]\d?$/
 /** One fake backend per page. `s` is its mutable state (read it in checks).
  *  focus: lesson ids the class group (joinable by code ABCD2345) has as its weekly focus; ownClass: the signed-in user owns that group;
  *  groupAdmin: they are a group admin of it (a plain user with a per-group role); joined: they are already a member of it. */
-export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, groupAdmin = false, joined = false } = {}) {
+export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, groupAdmin = false, joined = false, rejectAvatar = null } = {}) {
   const s = {
     leaderboard, signedIn, customNames, role, admins: [{ email: 'teacher@example.com', signedUp: true, since: 1 }], offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
     profile: { custom: null, avatar: '🦦', nick: 'Brave Otter' },
@@ -182,7 +182,8 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
         if (!s.customNames || !nameOk(body.nickname)) return reply(req, 400, { error: 'bad_request', message: 'That name cannot be used' })
         chosen = String(body.nickname).normalize('NFKC').replace(/\s+/g, ' ').trim()
       }
-      if (!s.groups.includes(g)) { s.groups.push(g); if (chosen) s.profile.custom = chosen } // members are always shown to their group
+      if (body.avatar !== undefined && (typeof body.avatar !== 'string' || body.avatar === rejectAvatar)) return reply(req, 400, { error: 'bad_request', message: 'Pick one of the offered avatars' })
+      if (!s.groups.includes(g)) { s.groups.push(g); if (chosen) s.profile.custom = chosen; if (body.avatar) s.profile.avatar = body.avatar } // members are always shown to their group
       return reply(req, 200, { group: groupJson(g) })
     }
     const foc = /^\/api\/board\/groups\/([^/]+)\/focus$/.exec(p)
@@ -1031,7 +1032,9 @@ export async function boardGroupAdmins() {
       await p.$eval('#lb-join-nick', (i) => { i.focus(); i.select() })
       await p.type('#lb-join-nick', 'a')
       check(`join form (${w}px, ${scheme}): an invalid nickname disables Join group and says why`, await p.evaluate(() => [...document.querySelectorAll('.lb button')].find((b) => b.textContent.startsWith('Join group')).disabled && /at least 2/.test(document.getElementById('lb-join-nick-help').textContent)))
-      check(`join form (${w}px, ${scheme}): no overflow, controls inside the viewport`, await noOverflow(p) && await p.$$eval('.lb-form input, .lb-form button', (els) => els.every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 0.5 && r.height >= 43.5 })))
+      await p.click('.lb-form .lb-avatar-toggle')
+      await p.waitForSelector('.lb-form [role=radiogroup]')
+      check(`join form (${w}px, ${scheme}): no overflow, controls inside the viewport (emoji grid open)`, await noOverflow(p) && await p.$$eval('.lb-form input, .lb-form button', (els) => els.every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 0.5 && r.height >= 43.5 })))
       await snap(p, `join-nick-${scheme}-${w}`)
       if (w === 390 && scheme === 'light') {
         await p.$eval('#lb-join-nick', (i) => { i.focus(); i.select() })
@@ -1041,10 +1044,11 @@ export async function boardGroupAdmins() {
         check('join form: a nickname the server refuses means nothing is joined; the code and text stay', f.groups.length === 0 && (await p.$eval('#lb-join-nick', (i) => i.value)) === 'Admin Joe' && (await p.$eval('.lb-code', (i) => i.value)) === 'ABCD 2345')
         await p.$eval('#lb-join-nick', (i) => { i.focus(); i.select() })
         await p.type('#lb-join-nick', 'Lucky Ann')
+        await p.click('.lb-form [role=radio][aria-label=tiger]')
         await click(p, 'Join group')
         await p.waitForSelector('table.lb-table', { timeout: 6000 })
         const join = f.calls.filter((c) => c.path === '/api/board/join').pop()
-        check('join form: sends the code and the chosen nickname with X-TCT, and the profile has it', join.body.code === 'ABCD2345' && join.body.nickname === 'Lucky Ann' && join.tct === '1' && f.profile.custom === 'Lucky Ann', JSON.stringify(join.body))
+        check('join form: sends the code and the chosen nickname with X-TCT, and the profile has it', join.body.code === 'ABCD2345' && join.body.nickname === 'Lucky Ann' && join.body.avatar === '🐯' && join.tct === '1' && f.profile.custom === 'Lucky Ann', JSON.stringify(join.body))
       }
       await lctx.close()
     }

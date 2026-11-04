@@ -210,8 +210,8 @@ export const createGroup = (name: string) =>
     return g && isObj(d) && typeof d.code === 'string' ? { group: g, code: d.code } : null
   })
 /** `nickname`: the name the learner chose at join (the server validates it and applies it with the join, or refuses both). */
-export const joinGroup = (code: string, nickname?: string) =>
-  parsed(api('POST', '/api/board/join', nickname ? { code, nickname } : { code }), (d) => (isObj(d) ? asGroup(d.group) : null))
+export const joinGroup = (code: string, nickname?: string, avatar?: string) =>
+  parsed(api('POST', '/api/board/join', { code, ...(nickname ? { nickname } : {}), ...(avatar ? { avatar } : {}) }), (d) => (isObj(d) ? asGroup(d.group) : null))
 export const leaveGroupApi = (id: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/leave`)
 export const rotateCode = (id: string) =>
   parsed(api('POST', `/api/board/groups/${enc(id)}/rotate-code`), (d) => (isObj(d) && typeof d.code === 'string' ? d.code : null))
@@ -437,8 +437,8 @@ async function mutate<T>(run: () => Promise<BoardResult<T>>, after?: (data: T) =
 export const saveProfile = (patch: ProfilePatch) => mutate(() => putProfile(patch))
 export const createNewGroup = (name: string) =>
   mutate(() => createGroup(name), (d) => setState({ sel: { ...state.sel, group: d.group.id } }))
-export const joinWithCode = (code: string, nickname?: string) =>
-  mutate(() => joinGroup(code, nickname), (g) => setState({ sel: { ...state.sel, group: g.id } }))
+export const joinWithCode = (code: string, nickname?: string, avatar?: string) =>
+  mutate(() => joinGroup(code, nickname, avatar), (g) => setState({ sel: { ...state.sel, group: g.id } }))
 export const leaveGroup = (id: string) => mutate(() => leaveGroupApi(id), () => { if (state.sel.group === id) setState({ sel: { ...state.sel, group: null }, board: null }) })
 /** Saves a group's focus (admins only), then refreshes /me so members' cards follow. */
 export const saveGroupFocus = (id: string, patch: FocusPatch) => mutate(() => putFocusSettings(id, patch))

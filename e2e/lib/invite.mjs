@@ -163,6 +163,71 @@ export async function invite() {
     await page.browserContext().close()
   }
 
+  // ---- the emoji picker next to the nickname ------------------------------------------------------------------------------
+  {
+    const { page, fake } = await open(ctx, `#join=${CODE}`, { customNames: true })
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    check('emoji picker: collapsed at first, showing the current emoji on a 44px button (aria-expanded=false)', await page.evaluate(() => {
+      const b = document.querySelector('.lb-invite .lb-avatar-toggle')
+      return !!b && b.getAttribute('aria-expanded') === 'false' && /🦦/.test(b.textContent) && /otter/.test(b.textContent) && b.getBoundingClientRect().height >= 43.5 && !document.querySelector('.lb-invite [role=radiogroup]')
+    }))
+    await page.click('.lb-invite .lb-avatar-toggle')
+    await page.waitForSelector('.lb-invite [role=radiogroup]')
+    check('emoji picker: opens a radiogroup of 24 named 44px options with the current one checked and tabbable', await page.evaluate(() => {
+      const g = document.querySelector('.lb-invite [role=radiogroup]'); const rs = [...g.querySelectorAll('[role=radio]')]
+      const on = rs.filter((r) => r.getAttribute('aria-checked') === 'true')
+      return rs.length === 24 && g.getAttribute('aria-label') && rs.every((r) => r.getAttribute('aria-label') && r.getBoundingClientRect().height >= 43.5 && r.getBoundingClientRect().width >= 43.5) && on.length === 1 && on[0].getAttribute('aria-label') === 'otter' && rs.filter((r) => r.tabIndex === 0).length === 1 && document.querySelector('.lb-invite .lb-avatar-toggle').getAttribute('aria-expanded') === 'true'
+    }))
+    await page.focus('.lb-invite [role=radio][aria-checked=true]')
+    await page.keyboard.press('ArrowRight')
+    await wait(100)
+    check('emoji picker: ArrowRight selects and focuses the next option', await page.evaluate(() => document.activeElement?.getAttribute('aria-label') === 'rabbit' && document.activeElement.getAttribute('aria-checked') === 'true'))
+    await page.keyboard.press('End')
+    await wait(100)
+    check('emoji picker: End goes to the last option', await page.evaluate(() => document.activeElement?.getAttribute('aria-label') === 'bee'))
+    await page.click('.lb-invite [role=radio][aria-label=tiger]')
+    check('emoji picker: choosing shows in the toggle, the field label and the notice', await page.evaluate(() => /🐯/.test(document.querySelector('.lb-avatar-toggle').textContent) && /🐯/.test(document.querySelector('label[for=lb-invite-nick]').textContent) && /Brave Otter 🐯/.test(document.querySelector('.lb-join-notice').textContent)))
+    await page.keyboard.press('Escape')
+    check('emoji picker: Escape closes it and focus returns to the toggle', await page.evaluate(() => !document.querySelector('.lb-invite [role=radiogroup]') && document.activeElement === document.querySelector('.lb-avatar-toggle')))
+    await page.click('.lb-invite .lb-shuffle button')
+    check('New suggestion: a new valid nickname and emoji pair, shown in the notice', await page.evaluate(() => {
+      const v = document.querySelector('#lb-invite-nick').value; const a = document.querySelector('.lb-avatar-current').textContent
+      return v.length >= 4 && document.querySelector('#lb-invite-nick').getAttribute('aria-invalid') === 'false' && document.querySelector('.lb-join-notice').textContent.includes(`${v} ${a}`)
+    }))
+    await page.click('.lb-invite .lb-avatar-toggle')
+    await page.click('.lb-invite [role=radio][aria-label=tiger]')
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
+    const j = fake.calls.filter((x) => x.path === '/api/board/join').pop()
+    check('join body carries the chosen avatar (and the shuffled nickname); the profile has it', j.body.avatar === '🐯' && typeof j.body.nickname === 'string' && fake.profile.avatar === '🐯', JSON.stringify(j.body))
+    await page.browserContext().close()
+  }
+  {
+    // a server-rejected emoji leaves the invite intact
+    const { page, fake } = await open(ctx, `#join=${CODE}`, { customNames: true, rejectAvatar: '🐯' })
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    await page.click('.lb-invite .lb-avatar-toggle')
+    await page.click('.lb-invite [role=radio][aria-label=tiger]')
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /emoji cannot be used/.test(document.querySelector('.lb-invite')?.innerText ?? ''), { timeout: 8000 })
+    check('server refuses the emoji: nothing joined, the invite and the picker stay', fake.groups.length === 0 && (await stored(page)) !== null && !!(await page.$('.lb-invite [role=radiogroup]')))
+    await page.click('.lb-invite [role=radio][aria-label=panda]')
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
+    check('after picking another emoji the join works', fake.profile.avatar === '🐼')
+    await page.browserContext().close()
+  }
+  {
+    // custom names off: the picker is still offered, and an unchanged emoji sends no avatar
+    const { page, fake } = await open(ctx, `#join=${CODE}`, {})
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    check('custom names off: no nickname field, but the emoji picker and New suggestion are there', !(await page.$('#lb-invite-nick')) && !!(await page.$('.lb-invite .lb-avatar-toggle')) && !!(await page.$('.lb-invite .lb-shuffle button')))
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
+    check('untouched emoji: join sends only the code', Object.keys(fake.calls.find((x) => x.path === '/api/board/join').body).join() === 'code')
+    await page.browserContext().close()
+  }
+
   // ---- wrong / rotated code: friendly message, invite forgotten ----------------------------------------------------
   {
     const { page, fake } = await open(ctx, '#join=ZZZZ2222', {})
@@ -204,6 +269,7 @@ export async function invite() {
     const c = await open(ctx, `#join=${CODE}`, { customNames: true }, { width, height: 700, scheme })
     await c.page.waitForSelector('#lb-invite-nick', { timeout: 10000 })
     await c.page.type('#lb-invite-nick', ' with a rather long extra bit') // overflow check with problem text showing
+    await c.page.click('.lb-invite .lb-avatar-toggle') // the expanded emoji grid must fit too
     await wait(250)
     check(`${width}px ${scheme}: card with the nickname field fits, controls 44px, inside the viewport`, await fits(c.page) && await sizesOk(c.page, '.lb-invite button, .lb-invite input') && await c.page.$$eval('.lb-invite button, .lb-invite input', (bs) => bs.every((x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth })))
     await c.page.screenshot({ path: resolve(ARTIFACTS, `invite-card-nick-${scheme}-${width}.png`), fullPage: true }).catch(() => {})

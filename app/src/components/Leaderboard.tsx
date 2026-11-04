@@ -5,7 +5,7 @@ import {
   type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type ManagedGroup, type Member,
 } from '../lib/leaderboard'
 import {
-  CODE_LENGTH, asOfText, canAddGroup, canAdmin, cleanName, codeComplete, daysText, failureCopy, joinNickname, joinNotice, memberActions, membersLine, nameProblem, nicknameProblem,
+  CODE_LENGTH, asOfText, canAddGroup, canAdmin, cleanName, codeComplete, daysText, failureCopy, joinAvatar, joinNickname, joinNotice, memberActions, membersLine, nameProblem, nicknameProblem,
   normaliseCode, pickManaged, rankText, roleLabel, screenFor, segmentRows, showCode, weekHeadline,
   type MemberAction,
 } from './leaderboardModel'
@@ -13,6 +13,7 @@ import { FocusAdmin } from './Focus'
 import { FOCUS_EXPLAINER, focusOn } from './focusModel'
 import { inviteLink } from '../lib/invite'
 import { InviteCard } from './InviteCard'
+import { JoinIdentity } from './JoinIdentity'
 import { NicknameField } from './NicknameField'
 import './leaderboard.css'
 
@@ -152,20 +153,26 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
   const [err, setErr] = useState<string>('')
   // null = untouched: the field shows (and keeps) the learner's current nickname.
   const [draft, setDraft] = useState<string | null>(null)
+  const [avDraft, setAvDraft] = useState<string | null>(null)
   const btn = useRef<HTMLButtonElement>(null)
   const nickRef = useRef<HTMLInputElement>(null)
   const p = s.me?.profile
   const choose = !!p?.customNamesAllowed
   const nick = draft ?? p?.nickname ?? ''
+  const avatar = avDraft ?? p?.avatar ?? ''
   const problem = choose ? nicknameProblem(nick) : ''
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!codeComplete(code) || s.busy || problem) return
     setErr('')
     const sent = joinNickname(s.me, draft)
-    const res = await joinWithCode(code, sent)
-    if (res.ok) { say(`You joined ${res.data.name}.`); setCode(''); setDraft(null) }
-    else if (res.kind === 'bad_request' && sent) { setErr('That nickname cannot be used. Please try another one.'); nickRef.current?.focus() }
+    const sentAv = joinAvatar(s.me, avDraft)
+    const res = await joinWithCode(code, sent, sentAv)
+    if (res.ok) { say(`You joined ${res.data.name}.`); setCode(''); setDraft(null); setAvDraft(null) }
+    else if (res.kind === 'bad_request' && (sent || sentAv)) {
+      setErr(sent ? 'That nickname cannot be used. Please try another one.' : 'That emoji cannot be used. Please pick another one.')
+      if (sent) nickRef.current?.focus()
+    }
     else setErr(failureCopy(res.kind))
   }
   return (
@@ -185,14 +192,8 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
         />
       </label>
       <p id="lb-join-help" className="note small">Ask your teacher or group admin for the code. Capitals and spaces do not matter.</p>
-      {choose && (
-        <NicknameField
-          id="lb-join-nick" label="Your nickname" emoji={p?.avatar} value={nick} inputRef={nickRef}
-          onChange={(v) => { setDraft(v); setErr('') }}
-          help="Never use your real name. Change it if you like; you can change it later in Settings."
-        />
-      )}
-      <p className="lb-join-notice">{joinNotice((choose ? cleanName(nick) : '') || p?.nickname, p?.avatar)}</p>
+      {p && <JoinIdentity id="lb-join" profile={p} nick={nick} avatar={avatar} nickRef={nickRef} onNick={(v) => { setDraft(v); setErr('') }} onAvatar={(a) => { setAvDraft(a); setErr('') }} />}
+      <p className="lb-join-notice">{joinNotice((choose ? cleanName(nick) : '') || p?.nickname, avatar)}</p>
       <Problem>{err}</Problem>
       <div className="buttons">
         <button ref={btn} type="submit" className="primary" disabled={!codeComplete(code) || s.busy || !!problem}>{s.busy ? 'Joining...' : 'Join group'}</button>
