@@ -2,7 +2,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { DIST, ROOT, check, clickText, dbDump, env, errors, exists, guidedUp, nap, newPage, openLessonPage, playRun, shot, text, wait } from './harness.mjs'
+import { DIST, ROOT, check, clickText, dbDump, env, errors, exists, guidedUp, nap, newPage, openLessonPage, openSettings, playRun, shot, text, wait } from './harness.mjs'
 import { startServer } from './server.mjs'
 
 // ------------------------------------------------------------------------------------
