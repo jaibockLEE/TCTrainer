@@ -249,7 +249,7 @@
       "title": "Friends and your class group",
       "audience": "both",
       "audienceLabel": "For learners and teachers",
-      "summary": "Join your class group with a code, pick a nickname and emoji, and see the weekly board and the Focus chapters.",
+      "summary": "Join your class group with a code, pick a nickname and emoji, and see the weekly board and the Focus ranking.",
       "illustrative": false,
       "video": {
         "src": "/help/friends.mp4",
@@ -294,8 +294,8 @@
         },
         {
           "n": 8,
-          "text": "Tap Focus. It ranks XP from the chapters your teacher picked.",
-          "detail": "Your teacher chooses the Focus chapters each week. They also show on your Study page."
+          "text": "Tap Focus. It ranks XP from the lessons your teacher picked.",
+          "detail": "Your teacher chooses this week's lessons. They also show on your Study page."
         }
       ]
     },
@@ -304,7 +304,7 @@
       "title": "Teacher: create a group and manage it",
       "audience": "teacher",
       "audienceLabel": "For teachers and group admins",
-      "summary": "Create a group, share the invite link, set the weekly focus, and rename, promote or remove members.",
+      "summary": "Create a group, share the invite link, set this week's lessons, and rename, promote or remove members.",
       "illustrative": false,
       "video": {
         "src": "/help/teacher-group.mp4",
@@ -340,16 +340,16 @@
         },
         {
           "n": 6,
-          "text": "Scroll to Admin tools. Tick Show a weekly focus to this group.",
-          "detail": "The weekly focus tells learners which chapters to practise this week."
+          "text": "Tap Manage group, or scroll to Admin tools. Tick Show weekly lessons to this group.",
+          "detail": "This week's lessons tell learners which lessons to practise this week."
         },
         {
           "n": 7,
-          "text": "Tap the chapters to practise. Pick up to 5."
+          "text": "Tap the lessons to practise. Pick up to 5."
         },
         {
           "n": 8,
-          "text": "Tap Save focus. Choose This week or Next week first if you like."
+          "text": "Tap Save lessons. Choose This week or Next week first if you like."
         },
         {
           "n": 9,
@@ -363,7 +363,7 @@
         {
           "n": 11,
           "text": "Tap Make admin to let another teacher help run this group.",
-          "detail": "An admin can share the invite link, set the weekly focus and manage members. You stay the owner. Tap Remove admin to undo it."
+          "detail": "An admin can share the invite link, set this week's lessons and manage members. You stay the owner. Tap Remove admin to undo it."
         }
       ]
     },

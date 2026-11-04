@@ -2,7 +2,7 @@ export default {
   id: 'friends',
   title: 'Friends and your class group',
   audience: 'both',
-  summary: 'Join your class group with a code, pick a nickname and emoji, and see the weekly board and the Focus chapters.',
+  summary: 'Join your class group with a code, pick a nickname and emoji, and see the weekly board and the Focus ranking.',
   fake: { leaderboard: true, signedIn: true, customNames: true, role: 'user', focus: ['1-1', '1-2'] },
   steps: [
     {
@@ -42,8 +42,8 @@ export default {
       shot: 'steady', tap: { text: 'Steady learners' },
     },
     {
-      caption: 'Tap Focus. It ranks XP from the chapters your teacher picked.',
-      detail: 'Your teacher chooses the Focus chapters each week. They also show on your Study page.',
+      caption: 'Tap Focus. It ranks XP from the lessons your teacher picked.',
+      detail: 'Your teacher chooses this week's lessons. They also show on your Study page.',
       shot: 'focus', tap: { text: 'Focus', sel: 'section.lb button', exact: true },
     },
   ],

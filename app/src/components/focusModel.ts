@@ -1,7 +1,8 @@
-// Pure logic behind the Focus card (learners) and the Weekly focus tool (admins). No React, no network.
+// Pure logic behind the Focus card (learners) and the Weekly lessons tool (admins). No React, no network.
 import { MAX_FOCUS_LESSONS, compareLessonIds, parseLessonId } from '@shared/focus'
 import type { BoardData, FocusSettings } from '../lib/leaderboard'
 import type { LessonIndexEntry } from '../lib/lesson/load'
+import { WEEKLY } from '../lib/labels'
 import { addDays, currentWeekUtc, isCurrentWeek, shortDate, xpText } from './leaderboardModel'
 
 export { MAX_FOCUS_LESSONS }
@@ -52,10 +53,10 @@ export function canSaveFocus(draft: FocusDraft, saved: FocusSettings | null): bo
 
 /** The calm line shown after a save. */
 export function savedMessage(group: string, draft: FocusDraft, now: number): string {
-  if (!draft.enabled) return `Weekly focus is off for ${group}. Past weeks keep their focus.`
+  if (!draft.enabled) return `Weekly lessons are off for ${group}. Past weeks keep their lessons.`
   const n = draft.lessons.length
   const when = draft.from === 'next' ? `from next week (${shortDate(addDays(currentWeekUtc(now), 7))})` : 'this week'
-  return `Focus saved. ${group} will see ${n === 1 ? 'this lesson' : `these ${n} lessons`} ${when}.`
+  return `${WEEKLY.saved} ${group} will see ${n === 1 ? 'this lesson' : `these ${n} lessons`} ${when}.`
 }
 
 /** A note about a change that is saved but not started yet. */
@@ -63,8 +64,8 @@ export function upcomingNote(s: FocusSettings | null): string {
   const u = s?.upcoming
   if (!u) return ''
   const when = shortDate(u.from)
-  if (!u.enabled) return `Saved: the focus switches off on ${when}.`
-  return `Saved: from ${when} the focus is ${u.lessons.map(lessonLabel).join(', ')}.`
+  if (!u.enabled) return `Saved: the weekly lessons switch off on ${when}.`
+  return `Saved: from ${when} the weekly lessons are ${u.lessons.map(lessonLabel).join(', ')}.`
 }
 
 /** The supportive line above a focus table. Never mentions losing, falling or time left. */

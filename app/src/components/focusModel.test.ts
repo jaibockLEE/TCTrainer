@@ -96,14 +96,14 @@ describe('canSaveFocus', () => {
 
 describe('calm copy', () => {
   it('confirms a save without pressure', () => {
-    expect(savedMessage('Class 3B', { enabled: true, lessons: ['2-3'], from: 'now' }, NOW)).toBe('Focus saved. Class 3B will see this lesson this week.')
-    expect(savedMessage('Class 3B', { enabled: true, lessons: ['2-3', '2-4'], from: 'next' }, NOW)).toBe('Focus saved. Class 3B will see these 2 lessons from next week (2 Nov).')
+    expect(savedMessage('Class 3B', { enabled: true, lessons: ['2-3'], from: 'now' }, NOW)).toBe('Lessons saved. Class 3B will see this lesson this week.')
+    expect(savedMessage('Class 3B', { enabled: true, lessons: ['2-3', '2-4'], from: 'next' }, NOW)).toBe('Lessons saved. Class 3B will see these 2 lessons from next week (2 Nov).')
     expect(savedMessage('Class 3B', { enabled: false, lessons: [], from: 'now' }, NOW)).toMatch(/off for Class 3B/)
   })
   it('notes a saved change that has not started', () => {
     expect(upcomingNote(settings(true, ['2-3']))).toBe('')
-    expect(upcomingNote(settings(true, ['2-3'], { upcoming: { enabled: true, lessons: ['3-1'], from: '2026-11-02' } }))).toBe('Saved: from 2 Nov the focus is Book 3 · Lesson 1.')
-    expect(upcomingNote(settings(true, ['2-3'], { upcoming: { enabled: false, lessons: [], from: '2026-11-02' } }))).toBe('Saved: the focus switches off on 2 Nov.')
+    expect(upcomingNote(settings(true, ['2-3'], { upcoming: { enabled: true, lessons: ['3-1'], from: '2026-11-02' } }))).toBe('Saved: from 2 Nov the weekly lessons are Book 3 · Lesson 1.')
+    expect(upcomingNote(settings(true, ['2-3'], { upcoming: { enabled: false, lessons: [], from: '2026-11-02' } }))).toBe('Saved: the weekly lessons switch off on 2 Nov.')
   })
   it('support lines are encouraging and never mention losing, falling or time left', () => {
     const lines = [focusSupportLine(board(0), NOW), focusSupportLine(board(55), NOW), focusSupportLine(board(55, '2026-10-19'), NOW), focusSupportLine(board(0, '2026-10-12'), NOW)]

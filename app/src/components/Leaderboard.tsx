@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, getBoardState, listManagedGroups, listMembers, OPEN_REFRESH_MS, refreshBoard, removeGroupMember, reportNickname,
   renameGroupMember, revealInviteCode, rotateGroupCode, saveProfile, select, setGroupMemberRole, useLeaderboard,
@@ -10,7 +10,9 @@ import {
   type MemberAction,
 } from './leaderboardModel'
 import { FocusAdmin } from './Focus'
-import { FOCUS_EXPLAINER, focusOn } from './focusModel'
+import { FOCUS_EXPLAINER, focusOn, lessonLabel } from './focusModel'
+import { TEACHER, WEEKLY } from '../lib/labels'
+import { checklistState, friendsViewFor, hasOtherMembers, markHidden, markShared, readHidden, readShared, showChecklist } from './teacherModel'
 import { inviteLink } from '../lib/invite'
 import { InviteCard } from './InviteCard'
 import { JoinIdentity } from './JoinIdentity'
@@ -31,7 +33,7 @@ const focusSoon = (el: HTMLElement | null) => { setTimeout(() => el?.focus(), 0)
  * A group's join code (new group, rotated code, or revealed again) as an invite link to share, plus the plain code.
  * The link is built from where the app is served, so it follows the site to a new address.
  */
-function CodePanel({ title, code, onDone }: { title: string; code: string; onDone: () => void }) {
+function CodePanel({ title, code, onDone, onShared }: { title: string; code: string; onDone: () => void; onShared?: () => void }) {
   const headRef = useRef<HTMLHeadingElement>(null)
   const codeRef = useRef<HTMLInputElement>(null)
   const linkRef = useRef<HTMLInputElement>(null)
@@ -41,24 +43,26 @@ function CodePanel({ title, code, onDone }: { title: string; code: string; onDon
   useEffect(() => { headRef.current?.focus() }, [])
 
   /** Clipboard first; else select the text and try the old way; else ask the person to copy the selected text. */
-  const copyText = async (text: string, el: HTMLInputElement | null, done: string) => {
+  const copyText = async (text: string, el: HTMLInputElement | null, done: string, isLink = false) => {
     try {
       await navigator.clipboard.writeText(text)
       setMsg(done)
+      if (isLink) onShared?.()
       return
     } catch { /* fall through to the manual way */ }
     if (el) {
       el.focus(); el.select()
-      try { if (document.execCommand('copy')) { setMsg(done); return } } catch { /* ignore */ }
+      try { if (document.execCommand('copy')) { setMsg(done); if (isLink) onShared?.(); return } } catch { /* ignore */ }
     }
     setMsg('Select the text above and copy it.')
   }
   const share = async () => {
     try {
       await navigator.share({ title: 'Join my TC Trainer group', text: 'Join my group on TC Trainer:', url: link })
+      onShared?.()
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return // the person closed the share sheet
-      await copyText(link, linkRef.current, 'Copied the invite link.')
+      await copyText(link, linkRef.current, 'Copied the invite link.', true)
     }
   }
   return (
@@ -78,7 +82,7 @@ function CodePanel({ title, code, onDone }: { title: string; code: string; onDon
       {msg && <p className="note lb-copied" aria-hidden="true">{msg}</p>}
       <div className="buttons">
         {canShare && <button type="button" className="primary" onClick={share}>Share invite link</button>}
-        <button type="button" className={canShare ? 'secondary' : 'primary'} onClick={() => copyText(link, linkRef.current, 'Copied the invite link.')}>Copy invite link</button>
+        <button type="button" className={canShare ? 'secondary' : 'primary'} onClick={() => copyText(link, linkRef.current, 'Copied the invite link.', true)}>Copy invite link</button>
         <button type="button" className="secondary" onClick={() => copyText(code, codeRef.current, 'Copied the code.')}>Copy code</button>
         <button type="button" className="secondary" onClick={onDone}>Done</button>
       </div>
@@ -148,7 +152,7 @@ const draftInvalid = (me: BoardMe, d: ProfileDraft) => me.profile.customNamesAll
 
 // ---- join or create -----------------------------------------------------------------------------
 
-function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
+function JoinForm({ s, say, headId }: { s: BoardState; say: (m: string) => void; headId?: string }) {
   const [code, setCode] = useState('')
   const [err, setErr] = useState<string>('')
   // null = untouched: the field shows (and keeps) the learner's current nickname.
@@ -177,7 +181,7 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
   }
   return (
     <form className="lb-card lb-form" onSubmit={submit}>
-      <h2>Join with a code</h2>
+      <h2 id={headId} tabIndex={headId ? -1 : undefined}>{TEACHER.joinWithCode}</h2>
       <label className="lb-field">
         <span>Group code ({CODE_LENGTH} characters)</span>
         <input
@@ -202,7 +206,7 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
   )
 }
 
-function CreateForm({ s, onCreated }: { s: BoardState; onCreated: (code: string, name: string) => void }) {
+function CreateForm({ s, onCreated, inline = false }: { s: BoardState; onCreated: (code: string, name: string, id: string) => void; inline?: boolean }) {
   const [name, setName] = useState('')
   const [err, setErr] = useState('')
   const problem = name.trim() ? nameProblem(name, 30) : ''
@@ -211,11 +215,11 @@ function CreateForm({ s, onCreated }: { s: BoardState; onCreated: (code: string,
     if (s.busy || !name.trim() || problem) return
     setErr('')
     const res = await createNewGroup(cleanName(name))
-    if (res.ok) { onCreated(res.data.code, res.data.group.name); setName('') } else setErr(res.kind === 'forbidden' ? 'Only group admins can create groups. Ask your teacher for a code and join with it.' : failureCopy(res.kind))
+    if (res.ok) { onCreated(res.data.code, res.data.group.name, res.data.group.id); setName('') } else setErr(res.kind === 'forbidden' ? 'Only group admins can create groups. Ask your teacher for a code and join with it.' : failureCopy(res.kind))
   }
   return (
-    <form className="lb-card lb-form" onSubmit={submit}>
-      <h2>Create a group</h2>
+    <form className={inline ? 'lb-form lb-form-inline' : 'lb-card lb-form'} onSubmit={submit}>
+      {!inline && <h2>{TEACHER.createGroup}</h2>}
       <label className="lb-field">
         <span>Group name</span>
         <input value={name} onChange={(e) => { setName(e.target.value); setErr('') }} maxLength={60} autoComplete="off" aria-invalid={!!problem} aria-describedby="lb-create-help" />
@@ -229,7 +233,7 @@ function CreateForm({ s, onCreated }: { s: BoardState; onCreated: (code: string,
   )
 }
 
-function GroupsEntry({ s, me, say, onCreated, onBack }: { s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string) => void; onBack?: () => void }) {
+function GroupsEntry({ s, me, say, onCreated, onBack }: { s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string, id: string) => void; onBack?: () => void }) {
   return (
     <>
       <h2 id="lb-step-h" tabIndex={-1}>{onBack ? 'Add another group' : 'Find your group'}</h2>
@@ -317,7 +321,7 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
 /** tbody children must be rows; a keyed wrapper for two sibling rows. */
 function FragmentRow({ children }: { children: ReactNode }) { return <>{children}</> }
 
-function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: BoardMe; now: number; say: (m: string) => void; openSettings: () => void }) {
+function BoardScreen({ s, me, now, say, openSettings, teacher = false }: { s: BoardState; me: BoardMe; now: number; say: (m: string) => void; openSettings: () => void; teacher?: boolean }) {
   const group = me.groups.find((g) => g.id === s.sel.group) ?? me.groups[0]!
   const board = s.board
   const offline = s.stale || (s.error === 'network' && !!board)
@@ -339,7 +343,9 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
   return (
     <>
       <div className="lb-top">
-        <h2 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h2>
+        {teacher
+          ? <h3 className="lb-board-h">{group.name} leaderboard</h3>
+          : <h2 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h2>}
         <button type="button" className="secondary lb-gear" onClick={openSettings}>Friends settings</button>
       </div>
       {me.groups.length > 1 && (
@@ -386,7 +392,7 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
 
 // ---- settings -----------------------------------------------------------------------------------
 
-function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardState; group: BoardGroup; memberCap: number; onCode: (code: string, name: string, title?: string) => void; say: (m: string) => void; onChanged?: () => void }) {
+function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardState; group: BoardGroup; memberCap: number; onCode: (code: string, name: string, title?: string, groupId?: string) => void; say: (m: string) => void; onChanged?: () => void }) {
   const [members, setMembers] = useState<Member[] | null>(null)
   const [err, setErr] = useState('')
   const [rotate, setRotate] = useState(false)
@@ -441,12 +447,12 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
   const doRotate = async () => {
     const res = await rotateGroupCode(group.id)
     setRotate(false)
-    if (res.ok) onCode(res.data, group.name); else setErr(failureCopy(res.kind))
+    if (res.ok) onCode(res.data, group.name, undefined, group.id); else setErr(failureCopy(res.kind))
   }
   const showInvite = async () => {
     const res = await revealInviteCode(group.id)
     if (!res.ok) { setErr(failureCopy(res.kind)); return }
-    if (res.data.code) { setErr(''); setNoLink(false); onCode(res.data.code, group.name, `Invite link for ${group.name}`) } else setNoLink(true)
+    if (res.data.code) { setErr(''); setNoLink(false); onCode(res.data.code, group.name, `Invite link for ${group.name}`, group.id) } else setNoLink(true)
   }
   const label = (a: MemberAction, m: Member) =>
     a === 'remove' ? 'Remove from group' : a === 'rename' ? 'Rename' : a === 'make-admin' ? 'Make admin' : a === 'remove-admin' ? 'Remove admin' : `Report cleared for ${m.nickname}`
@@ -456,7 +462,7 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
       <Problem>{err}</Problem>
       {noLink && <p className="note" role="status">This group was made before invite links existed. Rotate the code once to get a link you can share.</p>}
       <div className="buttons">
-        <button type="button" className="secondary" onClick={showInvite}>Share invite link</button>
+        <button type="button" className="secondary" onClick={showInvite}>{TEACHER.shareInvite}</button>
         <button type="button" className="secondary" onClick={load}>{members ? 'Reload members' : 'Show members'}</button>
         <button type="button" className="secondary" onClick={() => setRotate(true)}>Rotate code</button>
       </div>
@@ -522,35 +528,42 @@ function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardS
   )
 }
 
-/**
- * Admin tools on the Friends tab for every group the person administers (group admins, owners, the super admin for all).
- * One group is shown at a time, picked from a dropdown when there is more than one. Creating a group is only offered
- * to people with the global admin role.
- */
-function ManageGroups({ s, me, say, onCreated, onCode, showCreate }: {
-  s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string) => void; onCode: (code: string, name: string, title?: string) => void; showCreate: boolean
-}) {
+/** The groups the person can manage (the super admin: all of them), loaded when `enabled` and again whenever `refreshKey` changes. */
+function useManagedGroups(enabled: boolean, refreshKey: string) {
   const [groups, setGroups] = useState<ManagedGroup[] | null>(null)
   const [err, setErr] = useState('')
-  const [picked, setPicked] = useState<string | null>(null)
-  const load = async () => {
+  const reload = useCallback(async () => {
     const res = await listManagedGroups()
     if (res.ok) { setGroups(res.data); setErr('') } else setErr(failureCopy(res.kind))
-  }
-  const joined = (s.me?.groups ?? []).map((g) => `${g.id}:${g.role}`).join(',')
+  }, [])
   useEffect(() => {
+    if (!enabled) return
     let live = true
     void listManagedGroups().then((res) => {
       if (!live) return
-      if (res.ok) setGroups(res.data); else setErr(failureCopy(res.kind))
+      if (res.ok) { setGroups(res.data); setErr('') } else setErr(failureCopy(res.kind))
     })
     return () => { live = false }
-  }, [joined])
+  }, [enabled, refreshKey])
+  return { groups, err, reload }
+}
+type Managed = ReturnType<typeof useManagedGroups>
+
+/**
+ * Admin tools on the Friends tab for every group the person administers (group admins, owners, the super admin for all).
+ * One group is shown at a time, picked from a dropdown when there is more than one. Creating a group is only offered
+ * to people with the global admin role. "Manage group" on a group card moves focus to this card's heading.
+ */
+function ManageGroups({ s, me, say, onCreated, onCode, showCreate, managed, picked, setPicked }: {
+  s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string, id: string) => void; onCode: (code: string, name: string, title?: string, groupId?: string) => void
+  showCreate: boolean; managed: Managed; picked: string | null; setPicked: (id: string) => void
+}) {
+  const { groups, err, reload: load } = managed
   const cur = groups ? pickManaged(groups, picked) : null
   const asGroup: BoardGroup | null = cur && { id: cur.id, name: cur.name, role: cur.mine ? 'owner' : 'admin', memberCount: cur.memberCount, canManage: true, focus: { enabled: false, lessons: [] } }
   return (
     <section className="lb-card lb-manage" aria-labelledby="lb-manage-h">
-      <h2 id="lb-manage-h">Admin tools</h2>
+      <h2 id="lb-manage-h" tabIndex={-1}>Admin tools</h2>
       {me.role === 'super' && <p className="note">You can see and manage every group, including ones you are not in.</p>}
       <Problem>{err}</Problem>
       {groups === null && !err && <p className="note">Loading groups...</p>}
@@ -567,6 +580,101 @@ function ManageGroups({ s, me, say, onCreated, onCode, showCreate }: {
       {asGroup && <OwnerTools key={asGroup.id} s={s} group={asGroup} memberCap={me.limits.memberCap} onCode={onCode} say={say} onChanged={load} />}
       {showCreate && <CreateForm s={s} onCreated={onCreated} />}
     </section>
+  )
+}
+
+// ---- the teacher's "Your groups" view -----------------------------------------------------------------
+
+/** Moves focus to an element and scrolls it into view (after React has drawn it). */
+const goTo = (id: string) => setTimeout(() => {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.focus()
+  el.scrollIntoView({ block: 'start' })
+}, 60)
+
+interface TeacherCard { id: string; name: string; memberCount: number; lessons: string[] }
+
+/**
+ * The Friends tab for someone who may create groups: a set-up checklist (until done or hidden), a card per group with
+ * Share invite link and Manage group, the board, and joining with a code as a quiet extra. The admin tools stay below.
+ */
+function TeacherView({ s, me, now, say, managed, sharedIds, setPicked, onCreated, onCode, onJoin, openSettings }: {
+  s: BoardState; me: BoardMe; now: number; say: (m: string) => void; managed: Managed; sharedIds: string[]; setPicked: (id: string) => void
+  onCreated: (code: string, name: string, id: string) => void; onCode: (code: string, name: string, title?: string, groupId?: string) => void
+  onJoin: () => void; openSettings: () => void
+}) {
+  const [hidden, setHidden] = useState(() => readHidden())
+  const [err, setErr] = useState('')
+  const [noLink, setNoLink] = useState(false)
+  const headRef = useRef<HTMLHeadingElement>(null)
+  const { groups } = managed
+  // "Your" groups: the ones they own or administer as a member. The super admin also manages every other group, but those only appear in Admin tools.
+  const joined = new Map(me.groups.map((g) => [g.id, g]))
+  const cards: TeacherCard[] = (groups ?? []).filter((g) => g.mine || joined.get(g.id)?.canManage).map((g) => {
+    const f = joined.get(g.id)?.focus
+    return { id: g.id, name: g.name, memberCount: g.memberCount, lessons: f?.enabled ? f.lessons : [] }
+  })
+  const first = cards[0] ?? null
+  const state = checklistState({
+    groupName: first?.name ?? null,
+    shared: !!first && (sharedIds.includes(first.id) || hasOtherMembers(first.memberCount)),
+    lessonsSet: cards.some((c) => c.lessons.length > 0),
+  })
+  const checklist = groups !== null && showChecklist(state, hidden)
+
+  const share = async (g: TeacherCard) => {
+    const res = await revealInviteCode(g.id)
+    if (!res.ok) { setErr(failureCopy(res.kind)); return }
+    if (res.data.code) { setErr(''); setNoLink(false); onCode(res.data.code, g.name, `Invite link for ${g.name}`, g.id) } else setNoLink(true)
+  }
+  const manage = (g: TeacherCard) => { setPicked(g.id); goTo('lb-manage-h') }
+  const chooseLessons = (g: TeacherCard) => { setPicked(g.id); goTo(`lb-weekly-h-${g.id}`) }
+  const hide = () => { markHidden(); setHidden(true); focusSoon(headRef.current) }
+
+  return (
+    <>
+      <h2 id="lb-step-h" tabIndex={-1} ref={headRef}>{TEACHER.heading}</h2>
+      {groups === null && !managed.err && <p className="note">Loading your groups...</p>}
+      {managed.err && <Problem>{managed.err}</Problem>}
+      {checklist && (
+        <>
+          <p className="note lb-chk-progress" role="status" aria-live="polite">Teacher tools are on for you. {state.progress}.</p>
+          <ol className="lb-chk" aria-label="Set-up steps">
+            {state.steps.map((step, n) => (
+              <li key={step.id} className={`lb-chk-item${step.done ? ' lb-chk-done' : ''}${step.current ? ' lb-chk-now' : ''}`} aria-current={step.current ? 'step' : undefined}>
+                <span className="lb-chk-n" aria-hidden="true">{step.done ? '✓' : n + 1}</span>
+                <div className="lb-chk-body">
+                  <h3>{step.title}</h3>
+                  <p className="note small">{step.status}</p>
+                  {step.id === 'create' && !step.done && <CreateForm s={s} onCreated={onCreated} inline />}
+                  {step.id === 'share' && first && <div className="buttons"><button type="button" className={step.current ? 'primary' : 'secondary'} onClick={() => void share(first)}>{TEACHER.shareInvite}</button></div>}
+                  {step.id === 'lessons' && first && <div className="buttons"><button type="button" className="secondary" onClick={() => chooseLessons(first)}>{TEACHER.chooseLessons}</button></div>}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="buttons"><button type="button" className="lb-linkbtn" onClick={hide}>{TEACHER.hideChecklist}</button></div>
+        </>
+      )}
+      <Problem>{err}</Problem>
+      {noLink && <p className="note" role="status">This group was made before invite links existed. Rotate the code once in Admin tools to get a link you can share.</p>}
+      {cards.map((g) => (
+        <section key={g.id} className="lb-card lb-group-card" aria-labelledby={`lb-gc-${g.id}`}>
+          <h3 id={`lb-gc-${g.id}`}>{g.name}</h3>
+          <p className="note lb-gc-line">{membersLine(g.memberCount)}</p>
+          <div className="lb-gc-btns">
+            <button type="button" className="primary" onClick={() => void share(g)}>{TEACHER.shareInvite}</button>
+            <button type="button" className="secondary" onClick={() => manage(g)}>{TEACHER.manageGroup}</button>
+          </div>
+          <p className="note small lb-gc-lessons">{g.lessons.length > 0 ? `${WEEKLY.thisWeeksLessons}: ${g.lessons.map(lessonLabel).join(', ')}` : `${WEEKLY.thisWeeksLessons}: none chosen yet.`}</p>
+        </section>
+      ))}
+      {me.groups.length > 0 && <BoardScreen s={s} me={me} now={now} say={say} openSettings={openSettings} teacher />}
+      <div className="lb-card lb-join-more">
+        <button type="button" className="lb-linkbtn" onClick={onJoin}>{cards.length === 0 ? TEACHER.joinDifferent : TEACHER.joinWithCode}</button>
+      </div>
+    </>
   )
 }
 
@@ -649,14 +757,16 @@ function useNow(version: unknown): number {
   return now
 }
 
-type Mode = 'main' | 'settings' | 'add'
+type Mode = 'main' | 'settings' | 'add' | 'join'
 
-/** `onGuided` is accepted for the app shell but unused here: the weekly-focus card now lives on Home. */
+/** `onGuided` is accepted for the app shell but unused here: the weekly-lessons card now lives on Home. */
 export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) => void } = {}) {
   const s = useLeaderboard()
   const [mode, setMode] = useState<Mode>('main')
   const [notice, setNotice] = useState('')
-  const [shown, setShown] = useState<{ code: string; title: string } | null>(null)
+  const [shown, setShown] = useState<{ code: string; title: string; groupId?: string } | null>(null)
+  const [picked, setPicked] = useState<string | null>(null)
+  const [sharedIds, setSharedIds] = useState<string[]>(() => readShared())
 
   // Fetch when the tab opens and when the app comes back to the foreground. Opening refetches data older than ~10 s; Home's background use keeps the one-minute throttle.
   useEffect(() => {
@@ -669,7 +779,8 @@ export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) 
 
   const me = s.me
   const screen = screenFor(me, s.ready)
-  const effective = shown ? 'code' : mode === 'main' ? screen : mode
+  const teacher = friendsViewFor(me) === 'teacher'
+  const effective = shown ? 'code' : mode === 'main' ? (teacher ? 'teacher' : screen) : mode
   // After a step change (turned on, joined, created, opened settings) move focus to that step's heading.
   const first = useRef(true)
   useEffect(() => {
@@ -677,14 +788,21 @@ export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) 
     if (effective !== 'code') focusSoon(document.getElementById('lb-step-h'))
   }, [effective])
 
+  // Group admins, owners and the super admin always get the group tools, even before they have joined anything.
+  const showTools = !!me && mode === 'main' && !shown && canAdmin(me)
+  const joinedKey = (me?.groups ?? []).map((g) => `${g.id}:${g.role}`).join(',')
+  const managed = useManagedGroups(showTools, joinedKey)
+
   const say = (m: string) => setNotice(m)
   const now = useNow(`${s.boardAt}|${s.error}|${s.loading}`)
-  const onCreated = (code: string, name: string) => { setShown({ code, title: `${name} is ready` }); setMode('main') }
-  const onCode = (code: string, name: string, title?: string) => setShown({ code, title: title ?? `New code for ${name}` })
+  const onCreated = (code: string, name: string, id: string) => { void managed.reload(); setPicked(id); setShown({ code, title: `${name} is ready`, groupId: id }); setMode('main') }
+  const onCode = (code: string, name: string, title?: string, groupId?: string) => setShown({ code, title: title ?? `New code for ${name}`, groupId })
+  const onShared = () => { if (shown?.groupId) setSharedIds(markShared(shown.groupId)) }
+  const openSettings = () => { setNotice(''); setMode('settings') }
 
   let body: ReactNode
   if (shown) {
-    body = <CodePanel title={shown.title} code={shown.code} onDone={() => { setShown(null); setNotice('Done. You can show the invite link again from Admin tools.'); setMode('main') }} />
+    body = <CodePanel title={shown.title} code={shown.code} onShared={onShared} onDone={() => { setShown(null); setNotice('Done. You can show the invite link again from Admin tools.'); setMode('main') }} />
   } else if (!me) {
     body = screen === 'loading'
       ? <p className="note">Loading Friends...</p>
@@ -693,14 +811,24 @@ export function Leaderboard(_props: { onGuided?: (book: number, lesson: number) 
     body = <Settings s={s} me={me} say={say} onBack={() => setMode('main')} onAdd={() => { setNotice(''); setMode('add') }} />
   } else if (mode === 'add') {
     body = <GroupsEntry s={s} me={me} say={(m) => { say(m); setMode('main') }} onCreated={onCreated} onBack={() => setMode('settings')} />
+  } else if (mode === 'join') {
+    body = (
+      <>
+        <JoinForm s={s} say={(m) => { say(m); setMode('main') }} headId="lb-step-h" />
+        <div className="buttons"><button type="button" className="secondary" onClick={() => setMode('main')}>Back</button></div>
+      </>
+    )
+  } else if (teacher) {
+    body = <TeacherView s={s} me={me} now={now} say={say} managed={managed} sharedIds={sharedIds} setPicked={setPicked} onCreated={onCreated} onCode={onCode} onJoin={() => { setNotice(''); setMode('join') }} openSettings={openSettings} />
   } else if (screen === 'groups') {
     body = <GroupsEntry s={s} me={me} say={say} onCreated={onCreated} />
   } else {
-    body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={() => { setNotice(''); setMode('settings') }} />
+    body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={openSettings} />
   }
-  // Group admins, owners and the super admin always get the group tools, even before they have joined anything.
-  const manage = me && mode === 'main' && !shown && canAdmin(me)
-    ? <ManageGroups s={s} me={me} say={say} onCreated={onCreated} onCode={onCode} showCreate={screen !== 'groups' && me.canCreateGroups} />
+  // In the teacher view the tools appear once there is a group (before that, creating one is step 1 of the checklist).
+  const ownsAny = (managed.groups ?? []).some((g) => g.mine || me?.groups.some((x) => x.id === g.id && x.canManage))
+  const manage = me && showTools && (!teacher || (managed.groups?.length ?? 0) > 0 || !!managed.err)
+    ? <ManageGroups s={s} me={me} say={say} onCreated={onCreated} onCode={onCode} showCreate={me.canCreateGroups && (teacher ? ownsAny : screen !== 'groups')} managed={managed} picked={picked} setPicked={setPicked} />
     : null
 
   return (

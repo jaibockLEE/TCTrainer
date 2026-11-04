@@ -1,4 +1,4 @@
-// The weekly focus: a card for learners (this week's lessons + "Practice this lesson") and the admin tool that sets them.
+// The weekly lessons (internally "focus"): a card for learners (this week's lessons + "Practice this lesson") and the admin tool that sets them.
 import { useEffect, useMemo, useState } from 'react'
 import { getFocusSettings, saveGroupFocus, type BoardGroup, type BoardState, type FocusSettings } from '../lib/leaderboard'
 import { loadLessonIndex, type LessonIndexEntry } from '../lib/lesson/load'
@@ -7,6 +7,7 @@ import {
   upcomingNote, type FocusDraft,
 } from './focusModel'
 import { failureCopy } from './leaderboardModel'
+import { WEEKLY } from '../lib/labels'
 
 /** The guided-lesson index, loaded once (an empty list until then or when it cannot be fetched). */
 function useLessonIndex(given?: LessonIndexEntry[]): LessonIndexEntry[] {
@@ -31,13 +32,13 @@ interface FocusCardProps {
   slide?: boolean
 }
 
-/** "This week's focus": the lessons the group is working on, each with a way straight into its guided lesson. */
+/** "This week's lessons": the lessons the group is working on, each with a way straight into its guided lesson. */
 export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, slide = false }: FocusCardProps) {
   const index = useLessonIndex(givenIndex)
   const lessons = given ?? group?.focus.lessons ?? []
   return (
     <section className={slide ? 'focus-slide-card' : 'lb-card lb-focus'} aria-labelledby={slide ? 'home-focus-h' : 'lb-focus-h'}>
-      {slide ? <h2 id="home-focus-h" className="focus-slide-h">This week's focus</h2> : <h3 id="lb-focus-h">This week's focus</h3>}
+      {slide ? <h2 id="home-focus-h" className="focus-slide-h">{WEEKLY.thisWeeksLessons}</h2> : <h3 id="lb-focus-h">{WEEKLY.thisWeeksLessons}</h3>}
       <p className="note small">{lessons.length === 1 ? 'Your group is working on this lesson.' : 'Your group is working on these lessons.'}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
       <ul className="lb-focus-list">
         {lessons.map((id) => {
@@ -62,7 +63,7 @@ export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, 
   )
 }
 
-/** The admin's "Weekly focus" tool for one group: switch it on, pick up to five lessons, choose when it starts. */
+/** The admin's "Weekly lessons" tool for one group: switch it on, pick up to five lessons, choose when it starts. */
 export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup; say: (m: string) => void }) {
   const index = useLessonIndex()
   const books = useMemo(() => booksOf(index), [index])
@@ -93,13 +94,13 @@ export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup
     if (res.ok) {
       setSaved(res.data); setDraft(draftFromSettings(res.data)); setErr(''); setLimit(false)
       say(savedMessage(group.name, draft, Date.now()))
-    } else setErr(res.kind === 'forbidden' ? "You can't change the focus of this group." : res.kind === 'bad_request' ? `Pick between 1 and ${MAX_FOCUS_LESSONS} lessons.` : failureCopy(res.kind))
+    } else setErr(res.kind === 'forbidden' ? "You can't change the weekly lessons of this group." : res.kind === 'bad_request' ? `Pick between 1 and ${MAX_FOCUS_LESSONS} lessons.` : failureCopy(res.kind))
   }
   const idp = `focus-${group.id.slice(0, 8)}`
 
   return (
     <div className="lb-focus-admin">
-      <h3 className="lb-weekly-h">Weekly focus</h3>
+      <h3 className="lb-weekly-h" id={`lb-weekly-h-${group.id}`} tabIndex={-1}>{WEEKLY.tool}</h3>
       <p className="note small">Choose the lessons your group should practice. Members see them on their Study page, with a Focus ranking in Friends of the XP earned in those lessons. Only XP earned after learners update the app counts.</p>
       {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       {!saved && !err && <p className="note">Loading...</p>}
@@ -107,7 +108,7 @@ export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup
         <>
           <label className="lb-check">
             <input type="checkbox" checked={draft.enabled} disabled={s.busy} onChange={(e) => { setDraft({ ...draft, enabled: e.target.checked }); setLimit(false) }} />
-            <span>Show a weekly focus to this group</span>
+            <span>{WEEKLY.showToGroup}</span>
           </label>
           {draft.enabled && (
             <>
@@ -159,11 +160,11 @@ export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup
                 </label>
               ))}
             </div>
-            <p className="note small">The focus stays until you change it. Past weeks keep the lessons they had.</p>
+            <p className="note small">The lessons stay until you change them. Past weeks keep the lessons they had.</p>
           </fieldset>
           {upcomingNote(saved) && <p className="note small">{upcomingNote(saved)}</p>}
           <div className="buttons">
-            <button type="button" className="primary" disabled={s.busy || !canSaveFocus(draft, saved)} onClick={save}>{s.busy ? 'Saving...' : 'Save focus'}</button>
+            <button type="button" className="primary" disabled={s.busy || !canSaveFocus(draft, saved)} onClick={save}>{s.busy ? 'Saving...' : WEEKLY.save}</button>
           </div>
         </>
       )}
