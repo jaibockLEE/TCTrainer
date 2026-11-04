@@ -2,6 +2,7 @@
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, clickText, dbDump, env, errors, exists, newPage, text, wait } from './harness.mjs'
 import { installFake } from './board.mjs'
+import { goalSlide } from './homegoal.mjs'
 
 export async function homeGuided() {
   console.log('\n== Home: strip entry to guided lessons, review controls, lesson time ==')
@@ -33,7 +34,7 @@ export async function homeGuided() {
   check('Due words / Weak words controls sit right below the strip and above the Exercises section (not inside it)', order.adjacent && order.stacked && !order.inExercises && order.btns.length === 2 && order.btns.every((h) => h >= 43.5) && order.exName === 'Study', JSON.stringify(order))
   check('the level/XP bar is the first thing on Home, once', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1))
   check('no horizontal overflow at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
-  check('Home has no "Today\'s goal" card (its completion messages live after lessons and exercises)', await page.evaluate(() => !document.querySelector('.daily-goal') && ![...document.querySelectorAll('.home h2, .home h3')].some((h) => /Today.s goal/.test(h.textContent))))
+  check('Today\'s goal is a slide in the strip (not a separate card on Home): one "Today\'s goal" heading, inside the carousel', await page.evaluate(() => !document.querySelector('.daily-goal') && [...document.querySelectorAll('.home h2, .home h3')].filter((h) => /Today.s goal/.test(h.textContent)).every((h) => !!h.closest('.carousel [data-slide="goal"]')) && document.querySelectorAll('.car-slide[data-slide="goal"] h3').length === 1))
   check('the level is a number in a ring (progressbar) in the one XP box, with the weekly bar to its right', await page.evaluate(() => {
     const ring = document.querySelector('.xp-card .xp-ring'); const w = document.querySelector('.xp-card .xp-week [role="progressbar"]')
     return !!ring && ring.getAttribute('role') === 'progressbar' && /^\d+$/.test(ring.textContent.trim()) && !!ring.getAttribute('aria-valuetext') && !!w && w.getBoundingClientRect().left >= ring.getBoundingClientRect().right - 1
@@ -44,8 +45,8 @@ export async function homeGuided() {
     return { label: s?.getAttribute('aria-label') ?? null, sameRow: !!r && r.top < h1.bottom && r.bottom > h1.top && r.left >= h1.right, h: Math.round(r?.height ?? 0), onlyOne: document.querySelectorAll('.streak-chip').length === 1 }
   })
   check('the streak counter sits in the header row beside the "TC Trainer" brand, with an accessible label', head.sameRow && head.onlyOne && /^(\d+ day streak.*|No streak yet)$/.test(head.label ?? ''), JSON.stringify(head))
-  const carousel = await page.evaluate(() => ({ slides: document.querySelector('.carousel')?.getAttribute('data-slides'), dots: document.querySelectorAll('.car-dot').length, kind: document.querySelector('.car-slide')?.getAttribute('data-slide'), h: document.querySelector('.carousel-continue')?.getBoundingClientRect().height }))
-  check('signed out, no focus: the strip holds only the continue slide, no dots or arrows, with a 44px button', carousel.slides === '1' && carousel.dots === 0 && carousel.kind === 'continue' && carousel.h >= 43.5, JSON.stringify(carousel))
+  const carousel = await page.evaluate(() => ({ slides: document.querySelector('.carousel')?.getAttribute('data-slides'), dots: document.querySelectorAll('.car-dot').length, kind: document.querySelector('.car-slide')?.getAttribute('data-slide'), kinds: [...document.querySelectorAll('.car-slide')].map((e) => e.getAttribute('data-slide')).join(), h: document.querySelector('.carousel-continue')?.getBoundingClientRect().height }))
+  check('signed out, no focus, nothing finished: the strip holds the continue slide then the goal slide (2 dots), with a 44px button', carousel.slides === '2' && carousel.dots === 2 && carousel.kind === 'continue' && carousel.kinds === 'continue,goal' && carousel.h >= 43.5, JSON.stringify(carousel))
 
   // On a phone the button can sit under the fixed tab bar until scrolled; a student scrolls it clear first.
   await page.$eval('.carousel-continue', (b) => b.scrollIntoView({ block: 'center' }))
@@ -69,6 +70,7 @@ export async function homeGuided() {
   await expandedOnLoad()
   await nextInSequence()
   await carouselChecks()
+  await goalSlide()
 }
 
 /** The focus / continue strip against the fake board server: swipe, arrows, dots, dismiss for the week, offline, flags, 320px. */
@@ -90,7 +92,7 @@ async function carouselChecks() {
   // ---- with a focus: two slides, focus first ------------------------------------------------
   const p = await newPage(ctx, { tag: 'HC' })
   const f = await open(p, { role: 'user', focus: FOCUS, joined: true })
-  await p.waitForSelector('.carousel[data-slides="2"]', { timeout: 10000 })
+  await p.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
   await p.waitForFunction(() => /The Braised Fish Is Very Delicious/.test(document.querySelector('.car-slide')?.textContent ?? ''), { timeout: 8000 }).catch(() => {})
   const first = await p.$eval('.car-slide[data-slide="focus"]', (e) => e.innerText.replace(/\s+/g, ' '))
   check('slide 1 is "This week\'s focus" with both chapters as Book · Lesson', /This week's focus/.test(first) && /Book 2 · Lesson 3/.test(first) && /Book 2 · Lesson 4/.test(first), first)
@@ -102,7 +104,7 @@ async function carouselChecks() {
     x: document.querySelector('.slide-x')?.getBoundingClientRect().height, region: document.querySelector('.carousel')?.getAttribute('aria-roledescription'),
     practice: [...document.querySelectorAll('.car-slide[data-slide="focus"] .lb-practise')].map((b) => ({ t: b.textContent, h: b.getBoundingClientRect().height, l: b.getAttribute('aria-label') })),
   }))
-  check('two dots (the first current) and prev/next arrows (prev disabled), all at least 44px tall', ui.dots.length === 2 && ui.dots[0].cur === 'true' && ui.dots[1].cur === null && ui.arrows.length === 2 && ui.arrows[0].dis && !ui.arrows[1].dis && [...ui.dots, ...ui.arrows].every((b) => b.h >= 43.5) && ui.arrows.every((a) => a.w >= 43.5), JSON.stringify(ui))
+  check('three dots (focus, continue, goal; the first current) and prev/next arrows (prev disabled), all at least 44px tall', ui.dots.length === 3 && ui.dots[0].cur === 'true' && ui.dots[1].cur === null && ui.dots[2].cur === null && ui.arrows.length === 2 && ui.arrows[0].dis && !ui.arrows[1].dis && [...ui.dots, ...ui.arrows].every((b) => b.h >= 43.5) && ui.arrows.every((a) => a.w >= 43.5), JSON.stringify(ui))
   check('the carousel is announced as a carousel and the "x" is 44px tall', ui.region === 'carousel' && ui.x >= 43.5)
   check('one "Practice this chapter" button per chapter, 44px tall, each named for its chapter', ui.practice.length === 2 && ui.practice.every((b) => b.t === 'Practice this chapter' && b.h >= 43.5) && /Book 2 lesson 3/.test(ui.practice[0].l), JSON.stringify(ui.practice))
   await p.screenshot({ path: resolve(ARTIFACTS, 'home-carousel-focus-390.png') })
@@ -132,27 +134,27 @@ async function carouselChecks() {
   // ---- Practice this chapter opens that lesson; the x hides the focus for the week -----------
   const q = await newPage(ctx, { tag: 'HC2' })
   const f2 = await open(q, { role: 'user', focus: FOCUS, joined: true })
-  await q.waitForSelector('.carousel[data-slides="2"]', { timeout: 10000 })
+  await q.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
   await q.waitForSelector('.car-slide[data-slide="focus"] .lb-practise', { timeout: 8000 })
   await q.click('.slide-x')
   await wait(400)
   const afterX = await q.evaluate(() => ({ slides: document.querySelector('.carousel')?.getAttribute('data-slides'), dots: document.querySelectorAll('.car-dot, .car-arrow').length, kind: document.querySelector('.car-slide')?.getAttribute('data-slide'), key: localStorage.getItem('tct.focusHidden'), focus: !!document.querySelector('[data-slide="focus"]') }))
-  check('the small x hides the focus slide: only the continue slide is left, no dots, the week is remembered', afterX.slides === '1' && afterX.dots === 0 && afterX.kind === 'continue' && !afterX.focus && /^\d{4}-\d{2}-\d{2}$/.test(afterX.key ?? ''), JSON.stringify(afterX))
+  check('the small x hides the focus slide: continue and goal are left (2 dots, 2 arrows), the week is remembered', afterX.slides === '2' && afterX.dots === 4 && afterX.kind === 'continue' && !afterX.focus && /^\d{4}-\d{2}-\d{2}$/.test(afterX.key ?? ''), JSON.stringify(afterX))
   await q.reload({ waitUntil: 'networkidle0' })
   await q.waitForSelector('.home[data-ready]', { timeout: 10000 })
   await wait(800)
-  check('after a reload the focus is still hidden this week', (await slides(q)) === '1' && !(await exists(q, '[data-slide="focus"]')))
+  check('after a reload the focus is still hidden this week', (await slides(q)) === '2' && !(await exists(q, '[data-slide="focus"]')))
   await q.evaluate(() => localStorage.setItem('tct.focusHidden', '2000-01-03'))
   await q.reload({ waitUntil: 'networkidle0' })
-  await q.waitForSelector('.carousel[data-slides="2"]', { timeout: 10000 }).catch(() => {})
-  check('a hide from another week does not apply: the focus is back', (await slides(q)) === '2')
+  await q.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 }).catch(() => {})
+  check('a hide from another week does not apply: the focus is back', (await slides(q)) === '3')
   // offline: the last /me answer is cached, so the focus slide still shows
   const before = errors.length
   f2.offline = true
   await q.reload({ waitUntil: 'networkidle0' })
   await q.waitForSelector('.home[data-ready]', { timeout: 10000 })
   await wait(800)
-  check('offline: the focus slide still shows from the cached answer, and Home still renders', (await slides(q)) === '2')
+  check('offline: the focus slide still shows from the cached answer, and Home still renders', (await slides(q)) === '3')
   errors.length = before // the failed fetches above are the point of the test
   await q.evaluate(() => { document.querySelector('.car-slide[data-slide="focus"] .lb-practise')?.scrollIntoView({ block: 'center' }) })
   await q.click('.car-slide[data-slide="focus"] .lb-practise').catch(() => {})
@@ -166,27 +168,30 @@ async function carouselChecks() {
   await t.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
   await seedLessons(t, [['1-1', 600], ['1-2', 500], ['1-3', 400], ['1-4', 300], ['1-5', 200], ['1-6', 100]])
   await t.reload({ waitUntil: 'networkidle0' })
-  await t.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
+  await t.waitForSelector('.carousel[data-slides="4"]', { timeout: 10000 })
   const three = await t.evaluate(() => ({
     kinds: [...document.querySelectorAll('.car-slide')].map((e) => e.getAttribute('data-slide')),
     dots: document.querySelectorAll('.car-dot').length,
     rows: [...document.querySelectorAll('.practice-list li')].map((li) => ({ id: li.getAttribute('data-lesson'), go: li.querySelector('.practice-go')?.getBoundingClientRect().height, t: li.querySelector('.practice-go')?.textContent.replace(/\s+/g, ' ').trim(), pct: li.querySelector('.practice-pct')?.textContent })),
     all: document.querySelector('.practice-all')?.textContent,
   }))
-  check('focus + finished lessons: three slides in the order focus, continue, practice, with three dots', three.kinds.join() === 'focus,continue,practice' && three.dots === 3, JSON.stringify(three))
+  check('focus + finished lessons: four slides in the order focus, continue, goal, practice, with four dots', three.kinds.join() === 'focus,continue,goal,practice' && three.dots === 4, JSON.stringify(three))
   check('practice slide: at most 4 rows, each with a 44px Practice button and a mastery percent, plus "See all 6 finished lessons"', three.rows.length === 4 && three.rows.every((r) => r.go >= 43.5 && /^Practice/.test(r.t) && /^\d+%$/.test(r.pct)) && /See all 6/.test(three.all ?? ''), JSON.stringify(three))
   await t.click('.car-arrow[aria-label="Next card"]')
   await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(2)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
   await t.click('.car-arrow[aria-label="Next card"]')
-  await t.waitForFunction(() => { const tr = document.querySelector('.car-track'); return document.querySelector('.car-dot:nth-child(3)')?.getAttribute('aria-current') === 'true' && Math.abs(tr.scrollLeft - 2 * tr.clientWidth) <= 2 }, { timeout: 4000 })
+  await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(3)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
+  check('the third slide is Today\'s goal', await t.$eval('.car-track', (tr) => Math.abs(tr.scrollLeft - 2 * tr.clientWidth) <= 2) && /Today's goal/.test((await text(t, '.car-slide[data-slide="goal"]')) ?? ''))
+  await t.click('.car-arrow[aria-label="Next card"]')
+  await t.waitForFunction(() => { const tr = document.querySelector('.car-track'); return document.querySelector('.car-dot:nth-child(4)')?.getAttribute('aria-current') === 'true' && Math.abs(tr.scrollLeft - 3 * tr.clientWidth) <= 2 }, { timeout: 4000 })
   check('Next reaches the practice slide; the Next arrow is then disabled', await t.$eval('.car-arrow[aria-label="Next card"]', (b) => b.disabled))
   await t.screenshot({ path: resolve(ARTIFACTS, 'home-carousel-practice-390.png') })
   await t.focus('.car-track')
   await t.keyboard.press('ArrowLeft')
-  await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(2)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
-  check('keyboard ArrowLeft from the practice slide goes back to the continue slide', await t.evaluate(() => document.querySelector('.car-dot:nth-child(2)').getAttribute('aria-current') === 'true'))
-  await t.click('.car-dot:nth-child(3)')
   await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(3)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
+  check('keyboard ArrowLeft from the practice slide goes back to the goal slide', await t.evaluate(() => document.querySelector('.car-dot:nth-child(3)').getAttribute('aria-current') === 'true'))
+  await t.click('.car-dot:nth-child(4)')
+  await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(4)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
   await t.click('.practice-all')
   await t.waitForFunction(() => { const r = document.querySelector('#home-lessons').getBoundingClientRect(); return r.top < 120 }, { timeout: 4000 }).catch(() => {})
   check('"See all" brings the lesson list into view', await t.evaluate(() => document.querySelector('#home-lessons').getBoundingClientRect().top < 160))
@@ -201,19 +206,19 @@ async function carouselChecks() {
   const n = await newPage(ctx, { tag: 'HC3' })
   const f3 = await open(n, { role: 'user', joined: true })
   await wait(600)
-  check('a group without a focus: only the continue slide, no dots', (await slides(n)) === '1' && !(await exists(n, '.car-dot')))
+  check('a group without a focus: continue and goal slides only (2 dots)', (await slides(n)) === '2' && (await n.$$('.car-dot')).length === 2 && !(await exists(n, '[data-slide="focus"]')))
   await n.close()
   const o = await newPage(ctx, { tag: 'HC4' })
   const f4 = await open(o, { role: 'user', focus: FOCUS, joined: true, leaderboard: false })
   await wait(600)
-  check('Friends off on the server: no board request at all and no focus slide', !f4.calls.some((c) => c.path.startsWith('/api/board')) && (await slides(o)) === '1')
+  check('Friends off on the server: no board request at all and no focus slide', !f4.calls.some((c) => c.path.startsWith('/api/board')) && (await slides(o)) === '2' && !(await exists(o, '[data-slide="focus"]')))
   await o.close()
   const g = await newPage(ctx, { tag: 'HC5' })
   const before5 = errors.length
   const f5 = await open(g, { role: 'user', focus: FOCUS, joined: true, signedIn: false })
   await wait(600)
   errors.length = before5 // the browser logs the signed-out 401 of /api/account/me; that is the expected answer here
-  check('signed out: no board request and no focus slide', !f5.calls.some((c) => c.path.startsWith('/api/board')) && (await slides(g)) === '1')
+  check('signed out: no board request and no focus slide', !f5.calls.some((c) => c.path.startsWith('/api/board')) && (await slides(g)) === '2' && !(await exists(g, '[data-slide="focus"]')))
   await g.close()
   void f3
 
@@ -222,7 +227,7 @@ async function carouselChecks() {
     const w = await newPage(ctx, { tag: `HC320${scheme}`, width: 320, height: 640, scheme })
     await w.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }, { name: 'prefers-reduced-motion', value: 'reduce' }])
     await open(w, { role: 'user', focus: FOCUS, joined: true })
-    await w.waitForSelector('.carousel[data-slides="2"]', { timeout: 10000 })
+    await w.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
     await w.waitForSelector('.car-slide[data-slide="focus"] .lb-practise', { timeout: 8000 })
     await wait(500)
     check(`no horizontal overflow at 320px (${scheme}, focus carousel)`, await w.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
@@ -232,8 +237,8 @@ async function carouselChecks() {
     await w.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
     await seedLessons(w, [['1-1', 600], ['1-2', 500], ['1-3', 400], ['1-4', 300], ['1-5', 200]])
     await w.reload({ waitUntil: 'networkidle0' })
-    await w.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
-    await w.$eval('.car-track', (t) => { t.scrollLeft = 2 * t.clientWidth })
+    await w.waitForSelector('.carousel[data-slides="4"]', { timeout: 10000 })
+    await w.$eval('.car-track', (t) => { t.scrollLeft = 3 * t.clientWidth })
     await wait(400)
     check(`no horizontal overflow at 320px (${scheme}, practice slide)`, await w.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
     check(`320px (${scheme}): practice rows and buttons fit inside the slide, no clipped text`, await w.evaluate(() => {
@@ -280,7 +285,7 @@ async function nextInSequence() {
   await seedLessons(page, [['1-1', 500], ['1-2', 400], ['2-1', 20], ['2-2', 10]])
   check('B2L2 finished, only Book 1 ticked: Home suggests Book 2 Lesson 3', (await suggested(page)) === 'Book 2 · Lesson 3', await text(page, '.continue-slide'))
   const strip = await page.evaluate(() => ({ slides: document.querySelector('.carousel')?.getAttribute('data-slides'), kinds: [...document.querySelectorAll('.car-slide')].map((e) => e.getAttribute('data-slide')), dots: document.querySelectorAll('.car-dot').length, rows: [...document.querySelectorAll('.practice-list li')].map((li) => li.getAttribute('data-lesson')) }))
-  check('with finished lessons the strip has continue then practice slides (2 dots)', strip.slides === '2' && strip.kinds.join() === 'continue,practice' && strip.dots === 2 && strip.rows.length === 4, JSON.stringify(strip))
+  check('with finished lessons the strip has continue, goal, then practice slides (3 dots)', strip.slides === '3' && strip.kinds.join() === 'continue,goal,practice' && strip.dots === 3 && strip.rows.length === 4, JSON.stringify(strip))
   await seedLessons(page, [['1-1', 500], ['1-2', 400], ['2-3', 20], ['2-4', 10]])
   check('latest completed is B2L4: suggests Book 2 Lesson 5 (not the ticked Book 1)', (await suggested(page)) === 'Book 2 · Lesson 5')
   await seedLessons(page, [['1-9', 20], ['1-10', 10]])
@@ -289,7 +294,7 @@ async function nextInSequence() {
   check('completed lessons are skipped: after B1L1 comes Book 1 Lesson 4', (await suggested(page)) === 'Book 1 · Lesson 4')
   await seedLessons(page, [])
   check('no history: first lesson of the first ticked book (Book 1 Lesson 1)', (await suggested(page)) === 'Book 1 · Lesson 1')
-  check('no finished lessons: no practice slide and no dots for it', await page.evaluate(() => document.querySelector('.carousel')?.getAttribute('data-slides') === '1' && !document.querySelector('[data-slide="practice"], .car-dot')))
+  check('no finished lessons: no practice slide (continue and goal only, 2 dots)', await page.evaluate(() => document.querySelector('.carousel')?.getAttribute('data-slides') === '2' && !document.querySelector('[data-slide="practice"]') && document.querySelectorAll('.car-dot').length === 2))
   await ctx.close()
 }
 
