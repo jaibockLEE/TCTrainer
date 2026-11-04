@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { BoardData, FocusSettings } from '../lib/leaderboard'
 import type { LessonIndexEntry } from '../lib/lesson/load'
-import { booksOf, canSaveFocus, draftFromSettings, entryFor, focusLessonsOf, focusOn, focusSupportLine, isFocusHidden, lessonLabel, lessonLabelPlain, savedMessage, slideAt, practiceRows, slidesFor, toggleChapter, upcomingNote } from './focusModel'
+import { booksOf, canSaveFocus, draftFromSettings, entryFor, focusLessonsOf, focusOn, focusSupportLine, lessonLabel, lessonLabelPlain, savedMessage, slideAt, practiceRows, slidesFor, toggleChapter, upcomingNote } from './focusModel'
 
 describe('Study tab carousel model', () => {
   const g = (enabled: boolean, lessons: string[]) => ({ focus: { enabled, lessons } })
@@ -10,22 +10,21 @@ describe('Study tab carousel model', () => {
     expect(focusLessonsOf(null)).toEqual([])
     expect(focusLessonsOf([])).toEqual([])
   })
-  it('shows the focus slide first unless hidden, and only the continue slide when there is no focus', () => {
-    expect(slidesFor({ focus: ['2-3'], focusHidden: false, hasContinue: true })).toEqual(['focus', 'continue', 'goal'])
-    expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true })).toEqual(['continue', 'goal'])
-    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true })).toEqual(['continue', 'goal'])
-    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false })).toEqual(['goal'])
+  it('shows the focus slide first when there is one, and only the continue slide when there is no focus', () => {
+    expect(slidesFor({ focus: ['2-3'], hasContinue: true })).toEqual(['focus', 'continue', 'goal'])
+    expect(slidesFor({ focus: [], hasContinue: true })).toEqual(['continue', 'goal'])
+    expect(slidesFor({ focus: [], hasContinue: false })).toEqual(['goal'])
   })
   it('puts the practice slide last, and only when a lesson is finished', () => {
-    expect(slidesFor({ focus: ['2-3'], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'goal', 'practice'])
-    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['continue', 'goal', 'practice'])
-    expect(slidesFor({ focus: ['2-3'], focusHidden: true, hasContinue: true, hasPractice: false })).toEqual(['continue', 'goal'])
+    expect(slidesFor({ focus: ['2-3'], hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'goal', 'practice'])
+    expect(slidesFor({ focus: [], hasContinue: true, hasPractice: true })).toEqual(['continue', 'goal', 'practice'])
+    expect(slidesFor({ focus: ['2-3'], hasContinue: true, hasPractice: false })).toEqual(['focus', 'continue', 'goal'])
   })
   it('always has the goal slide, between continue and practice, whatever else is missing', () => {
-    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false, hasPractice: false })).toEqual(['goal'])
-    expect(slidesFor({ focus: [], focusHidden: false, hasContinue: false, hasPractice: true })).toEqual(['goal', 'practice'])
-    expect(slidesFor({ focus: ['1-1'], focusHidden: false, hasContinue: false })).toEqual(['focus', 'goal'])
-    expect(slidesFor({ focus: ['1-1'], focusHidden: false, hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'goal', 'practice'])
+    expect(slidesFor({ focus: [], hasContinue: false, hasPractice: false })).toEqual(['goal'])
+    expect(slidesFor({ focus: [], hasContinue: false, hasPractice: true })).toEqual(['goal', 'practice'])
+    expect(slidesFor({ focus: ['1-1'], hasContinue: false })).toEqual(['focus', 'goal'])
+    expect(slidesFor({ focus: ['1-1'], hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'goal', 'practice'])
   })
   it('orders finished lessons by lowest mastery, caps the rows and counts them all', () => {
     const e = (book: number, lesson: number) => ({ id: `${book}-${lesson}`, book, lesson, title: { zh: '', pinyin: '', en: '' } }) as LessonIndexEntry
@@ -42,11 +41,6 @@ describe('Study tab carousel model', () => {
     expect(slideAt(170, 300, 2)).toBe(1)
     expect(slideAt(900, 300, 2)).toBe(1)
     expect(slideAt(10, 0, 2)).toBe(0)
-  })
-  it('the hide is remembered for one week key only', () => {
-    expect(isFocusHidden('2026-10-26', '2026-10-26')).toBe(true)
-    expect(isFocusHidden('2026-10-26', '2026-11-02')).toBe(false)
-    expect(isFocusHidden(null, '2026-11-02')).toBe(false)
   })
 })
 

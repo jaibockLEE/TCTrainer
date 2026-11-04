@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { ARTIFACTS, check, clickText, dbDump, env, errors, exists, newPage, text, wait } from './harness.mjs'
 import { installFake } from './board.mjs'
 import { goalSlide } from './homegoal.mjs'
+import { homeLayout } from './homelayout.mjs'
 
 export async function homeGuided() {
   console.log('\n== Home: strip entry to guided lessons, review controls, lesson time ==')
@@ -71,9 +72,10 @@ export async function homeGuided() {
   await nextInSequence()
   await carouselChecks()
   await goalSlide()
+  await homeLayout()
 }
 
-/** The focus / continue strip against the fake board server: swipe, arrows, dots, dismiss for the week, offline, flags, 320px. */
+/** The focus / continue strip against the fake board server: swipe, arrows, dots, no dismiss control, offline, flags, 320px. */
 async function carouselChecks() {
   console.log('\n== Home: this week\'s focus and continue carousel ==')
   const ctx = await env.browser.createBrowserContext()
@@ -101,11 +103,11 @@ async function carouselChecks() {
   const ui = await p.evaluate(() => ({
     dots: [...document.querySelectorAll('.car-dot')].map((d) => ({ cur: d.getAttribute('aria-current'), w: d.getBoundingClientRect().width, h: d.getBoundingClientRect().height })),
     arrows: [...document.querySelectorAll('.car-arrow')].map((a) => ({ label: a.getAttribute('aria-label'), dis: a.disabled, w: a.getBoundingClientRect().width, h: a.getBoundingClientRect().height })),
-    x: document.querySelector('.slide-x')?.getBoundingClientRect().height, region: document.querySelector('.carousel')?.getAttribute('aria-roledescription'),
+    noX: !document.querySelector('.slide-x, [aria-label*="Hide this week"]'), region: document.querySelector('.carousel')?.getAttribute('aria-roledescription'),
     practice: [...document.querySelectorAll('.car-slide[data-slide="focus"] .lb-practise')].map((b) => ({ t: b.textContent, h: b.getBoundingClientRect().height, l: b.getAttribute('aria-label') })),
   }))
   check('three dots (focus, continue, goal; the first current) and prev/next arrows (prev disabled), all at least 44px tall', ui.dots.length === 3 && ui.dots[0].cur === 'true' && ui.dots[1].cur === null && ui.dots[2].cur === null && ui.arrows.length === 2 && ui.arrows[0].dis && !ui.arrows[1].dis && [...ui.dots, ...ui.arrows].every((b) => b.h >= 43.5) && ui.arrows.every((a) => a.w >= 43.5), JSON.stringify(ui))
-  check('the carousel is announced as a carousel and the "x" is 44px tall', ui.region === 'carousel' && ui.x >= 43.5)
+  check('the carousel is announced as a carousel and the focus slide has no dismiss (x) control', ui.region === 'carousel' && ui.noX)
   check('one "Practice this chapter" button per chapter, 44px tall, each named for its chapter', ui.practice.length === 2 && ui.practice.every((b) => b.t === 'Practice this chapter' && b.h >= 43.5) && /Book 2 lesson 3/.test(ui.practice[0].l), JSON.stringify(ui.practice))
   await p.screenshot({ path: resolve(ARTIFACTS, 'home-carousel-focus-390.png') })
   // next arrow moves to the continue slide, the dot follows
@@ -131,23 +133,16 @@ async function carouselChecks() {
   check('Start/Continue on slide 2 opens the guided lesson', await exists(p, '.guided-app'))
   await p.close()
 
-  // ---- Practice this chapter opens that lesson; the x hides the focus for the week -----------
+  // ---- Practice this chapter opens that lesson; the focus cannot be hidden -----------
   const q = await newPage(ctx, { tag: 'HC2' })
   const f2 = await open(q, { role: 'user', focus: FOCUS, joined: true })
   await q.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
   await q.waitForSelector('.car-slide[data-slide="focus"] .lb-practise', { timeout: 8000 })
-  await q.click('.slide-x')
-  await wait(400)
-  const afterX = await q.evaluate(() => ({ slides: document.querySelector('.carousel')?.getAttribute('data-slides'), dots: document.querySelectorAll('.car-dot, .car-arrow').length, kind: document.querySelector('.car-slide')?.getAttribute('data-slide'), key: localStorage.getItem('tct.focusHidden'), focus: !!document.querySelector('[data-slide="focus"]') }))
-  check('the small x hides the focus slide: continue and goal are left (2 dots, 2 arrows), the week is remembered', afterX.slides === '2' && afterX.dots === 4 && afterX.kind === 'continue' && !afterX.focus && /^\d{4}-\d{2}-\d{2}$/.test(afterX.key ?? ''), JSON.stringify(afterX))
-  await q.reload({ waitUntil: 'networkidle0' })
-  await q.waitForSelector('.home[data-ready]', { timeout: 10000 })
-  await wait(800)
-  check('after a reload the focus is still hidden this week', (await slides(q)) === '2' && !(await exists(q, '[data-slide="focus"]')))
-  await q.evaluate(() => localStorage.setItem('tct.focusHidden', '2000-01-03'))
+  check('the focus slide shows without any dismiss control, and nothing about hiding is stored', await q.evaluate(() => !document.querySelector('.slide-x') && !localStorage.getItem('tct.focusHidden')))
+  await q.evaluate(() => localStorage.setItem('tct.focusHidden', '2000-01-03')) // a leftover key from the old dismiss feature must change nothing
   await q.reload({ waitUntil: 'networkidle0' })
   await q.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 }).catch(() => {})
-  check('a hide from another week does not apply: the focus is back', (await slides(q)) === '3')
+  check('after a reload the focus slide is still there (3 slides): it is not hideable', (await slides(q)) === '3' && (await exists(q, '[data-slide="focus"]')))
   // offline: the last /me answer is cached, so the focus slide still shows
   const before = errors.length
   f2.offline = true

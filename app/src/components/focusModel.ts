@@ -98,10 +98,10 @@ export function focusLessonsOf(groups: readonly { focus: { enabled: boolean; les
 
 export type SlideId = 'focus' | 'continue' | 'goal' | 'practice'
 
-/** Which slides the carousel shows, in order: the focus (unless hidden for this week), "pick up where you left off", then "practice a previous lesson" (only when a lesson is finished). */
-export function slidesFor(o: { focus: readonly string[]; focusHidden: boolean; hasContinue: boolean; hasPractice?: boolean }): SlideId[] {
+/** Which slides the carousel shows, in order: the focus (when there is one), "pick up where you left off", then "practice a previous lesson" (only when a lesson is finished). */
+export function slidesFor(o: { focus: readonly string[]; hasContinue: boolean; hasPractice?: boolean }): SlideId[] {
   const out: SlideId[] = []
-  if (o.focus.length > 0 && !o.focusHidden) out.push('focus')
+  if (o.focus.length > 0) out.push('focus')
   if (o.hasContinue) out.push('continue')
   out.push('goal')
   if (o.hasPractice) out.push('practice')
@@ -129,8 +129,3 @@ export function slideAt(scrollLeft: number, slideWidth: number, count: number): 
   if (!(slideWidth > 0) || count < 1) return 0
   return Math.min(count - 1, Math.max(0, Math.round(scrollLeft / slideWidth)))
 }
-
-/** localStorage key remembering which week the learner hid the focus slide for. */
-export const FOCUS_HIDDEN_KEY = 'tct.focusHidden'
-
-export const isFocusHidden = (stored: string | null | undefined, weekKey: string): boolean => !!stored && stored === weekKey

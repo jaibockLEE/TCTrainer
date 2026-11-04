@@ -8,12 +8,11 @@ import { discardRun, resumeLabel, setResumeIntent, useSavedRuns } from '../lib/l
 import { useMastery } from '../lib/mastery'
 import { useSettings } from '../lib/settings'
 import { lessonKey } from '../lib/vocab'
-import type { Exercise } from '../lib/exercises'
 import { FocusCard } from './Focus'
 import { GoalSlide } from './GoalSlide'
-import { FOCUS_HIDDEN_KEY, focusLessonsOf, isFocusHidden, practiceRows, slideAt, slidesFor, type SlideId } from './focusModel'
+import { focusLessonsOf, practiceRows, slideAt, slidesFor, type SlideId } from './focusModel'
 import { chooseSuggestion, formatPct, lessonMasteryView } from './masteryView'
-import { currentWeekUtc, showFriendsTab } from './leaderboardModel'
+import { showFriendsTab } from './leaderboardModel'
 import { prefersReducedMotion } from './xpView'
 import './carousel.css'
 import './mastery.css'
@@ -26,21 +25,14 @@ interface Props {
   onGuided: (book: number, lesson: number) => void
   /** "See all" on the practice slide: bring the book list into view. */
   onSeeAll?: () => void
-  /** The goal slide's launchers (the same ones the Due button and the exercise list use). */
-  dueCount: number
-  onReviewDue: () => void
-  onExercise: (id: Exercise) => void
   onChangeGoal?: () => void
 }
-
-const readHidden = (): string | null => { try { return localStorage.getItem(FOCUS_HIDDEN_KEY) } catch { return null } }
-const writeHidden = (week: string) => { try { localStorage.setItem(FOCUS_HIDDEN_KEY, week) } catch { /* private mode: it just comes back next visit */ } }
 
 /**
  * The weekly focus of the learner's groups. Only fetched when the Friends feature is on and the learner is signed in;
  * the last answer is read from the cache first, so it shows offline and never holds up the page.
  */
-function useWeeklyFocus(): { lessons: string[]; week: string } {
+function useWeeklyFocus(): string[] {
   const auth = useAuth()
   const on = showFriendsTab(auth.config.leaderboard, auth.status)
   const lb = useLeaderboard()
@@ -49,18 +41,16 @@ function useWeeklyFocus(): { lessons: string[]; week: string } {
     if (!on) return
     void refreshBoard().catch(() => {})
   }, [on])
-  const [thisWeek] = useState(() => currentWeekUtc(Date.now()))
   const me = on ? lb.me ?? cached : null
-  return { lessons: focusLessonsOf(me?.groups), week: me?.week.start ?? thisWeek }
+  return focusLessonsOf(me?.groups)
 }
 
 /**
  * Study tab, under the XP box: a swipeable strip of cards. This week's focus (when one of the learner's groups has one),
  * then "pick up where you left off", then today's goal, then "practice a previous lesson" (once a lesson is finished). Plain CSS scroll-snap, so it also works with keys, the arrows and the dots.
  */
-export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, dueCount, onReviewDue, onExercise, onChangeGoal }: Props) {
+export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onChangeGoal }: Props) {
   const focus = useWeeklyFocus()
-  const [hiddenWeek, setHiddenWeek] = useState(readHidden)
   const runs = useSavedRuns()
   const next = useMemo(() => nextGuided(index, progress, active, runs), [index, progress, active, runs])
   const mastery = useMastery()
@@ -70,7 +60,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, due
     () => practiceRows(index, (e) => progress.has(lessonKey(e.book, e.lesson)), (e) => lessonMasteryView(e.book, e.lesson, mastery).pct),
     [index, progress, mastery],
   )
-  const slides: SlideId[] = slidesFor({ focus: focus.lessons, focusHidden: isFocusHidden(hiddenWeek, focus.week), hasContinue: !!next, hasPractice: practice.total > 0 })
+  const slides: SlideId[] = slidesFor({ focus, hasContinue: !!next, hasPractice: practice.total > 0 })
   const track = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
   const goal = useRef<number | null>(null)
@@ -89,7 +79,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, due
     goalTimer.current = window.setTimeout(() => { goal.current = null }, 800)
   }, [count])
 
-  // Hiding the focus slide leaves one slide: start from the beginning.
+  // When the set of slides changes (the focus arrives, a lesson is finished), start from the beginning.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setAt(0)
@@ -118,12 +108,9 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, due
         {slides.map((s, i) => (
           <div key={s} className="car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} data-slide={s}>
             {s === 'focus' ? (
-              <FocusCard
-                lessons={focus.lessons} index={index} onGuided={onGuided}
-                onDismiss={() => { writeHidden(focus.week); setHiddenWeek(focus.week) }}
-              />
+              <FocusCard slide lessons={focus} index={index} onGuided={onGuided} />
             ) : s === 'goal' ? (
-              <GoalSlide dueCount={dueCount} dailyGoal={dailyGoal} onReviewDue={onReviewDue} onExercise={onExercise} onChangeGoal={onChangeGoal} />
+              <GoalSlide dailyGoal={dailyGoal} onChangeGoal={onChangeGoal} />
             ) : s === 'practice' ? (
               <section className="focus-slide-card practice-slide" aria-labelledby="home-practice-h">
                 <h3 id="home-practice-h" className="focus-slide-h">Practice a previous lesson</h3>

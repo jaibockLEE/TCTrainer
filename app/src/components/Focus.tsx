@@ -27,21 +27,17 @@ interface FocusCardProps {
   /** The guided-lesson index when the caller already has it (saves a second load). */
   index?: LessonIndexEntry[]
   onGuided: (book: number, lesson: number) => void
-  /** Study tab slide: a compact card with a small "x" that hides it for the week. */
-  onDismiss?: () => void
+  /** Study tab slide: the compact card of the swipe strip (instead of the Friends tab's card). */
+  slide?: boolean
 }
 
 /** "This week's focus": the chapters the group is working on, each with a way straight into its guided lesson. */
-export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, onDismiss }: FocusCardProps) {
+export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, slide = false }: FocusCardProps) {
   const index = useLessonIndex(givenIndex)
   const lessons = given ?? group?.focus.lessons ?? []
-  const slide = !!onDismiss
   return (
     <section className={slide ? 'focus-slide-card' : 'lb-card lb-focus'} aria-labelledby={slide ? 'home-focus-h' : 'lb-focus-h'}>
       {slide ? <h3 id="home-focus-h" className="focus-slide-h">This week's focus</h3> : <h4 id="lb-focus-h">This week's focus</h4>}
-      {onDismiss && (
-        <button type="button" className="slide-x" onClick={onDismiss} aria-label="Hide this week's focus until next week"><span aria-hidden="true">×</span></button>
-      )}
       <p className="note small">{lessons.length === 1 ? 'Your group is working on this chapter.' : 'Your group is working on these chapters.'}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
       <ul className="lb-focus-list">
         {lessons.map((id) => {
