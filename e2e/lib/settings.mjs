@@ -247,7 +247,7 @@ export async function settings() {
     const { page } = await boot(ctx)
     await openSettings(page, 'Help and about')
     const rows = await page.$$eval('.settings-page .settings-row-title', (t) => t.map((x) => x.textContent))
-    check('Help and about: "Help and guides" is the first row, then "Replay the intro"', JSON.stringify(rows) === JSON.stringify(['Help and guides', 'Replay the intro']), JSON.stringify(rows))
+    check('Help and about: "Help and guides" is the first row, then "For teachers" (accounts on), then "Replay the intro"', JSON.stringify(rows) === JSON.stringify(['Help and guides', 'For teachers', 'Replay the intro']), JSON.stringify(rows))
     check('Help and about: shows the version', /Version \S+/.test(await pageText(page)))
     await page.evaluate(() => [...document.querySelectorAll('.settings-row')].find((r) => /Replay the intro/.test(r.textContent)).click())
     await page.waitForSelector('[role=dialog][data-screen="step-1"]', { timeout: 5000 })

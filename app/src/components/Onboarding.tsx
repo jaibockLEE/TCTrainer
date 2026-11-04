@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { BackupError, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
 import { introStepCount } from '../lib/intro'
+import { TEACHER_ACCESS } from '../lib/labels'
 import type { LandingChoice } from '../lib/landing'
 import { SignIn } from './AccountPanel'
 import './account.css'
@@ -28,7 +29,7 @@ export interface OnboardingProps {
   /** A group invite is waiting: start on the short invite screen. */
   invited?: boolean
   /** The learner chose: 'skipped' = continue without an account, 'signed-in' = signed in on a screen here. */
-  onChoose?: (c: LandingChoice, then?: 'help') => void
+  onChoose?: (c: LandingChoice, then?: 'help' | 'teachers') => void
   /** A backup was restored (the app reloads afterwards). */
   onRestored?: () => void
   /** Replay only: leave the intro. */
@@ -57,7 +58,7 @@ export function Onboarding({ mode, accounts, online, invited = false, onChoose, 
   const canSignIn = accounts && online
   const total = introStepCount(accounts)
 
-  const choose = (c: LandingChoice, then?: 'help') => onChoose?.(c, then)
+  const choose = (c: LandingChoice, then?: 'help' | 'teachers') => onChoose?.(c, then)
   const toChoice = () => setScreen({ k: 'choice' })
   const afterSteps = () => {
     if (replay) onExit?.()
@@ -156,6 +157,7 @@ export function Onboarding({ mode, accounts, online, invited = false, onChoose, 
           <button type="button" className="primary ob-big" onClick={() => choose('skipped')}>{canSignIn ? 'Continue without an account' : 'Start'}</button>
           {canSignIn && <button type="button" className="secondary ob-big" onClick={() => setScreen({ k: 'signin', back: screen })}>Sign in with email</button>}
           <button type="button" className="ob-link landing-help" onClick={() => choose('skipped', 'help')}>Help and guides</button>
+          {accounts && <button type="button" className="ob-link landing-help landing-teachers" onClick={() => choose('skipped', 'teachers')}>{TEACHER_ACCESS.introLink}</button>}
         </div>
         {canSignIn && <p className="ob-center">Accounts are for ages 13 and up.</p>}
       </>

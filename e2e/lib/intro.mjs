@@ -105,9 +105,9 @@ export async function intro() {
     await click(page, 'Skip'); await waitScreen(page, 'choice')
     check('Skip on step 2 jumps to the choice screen (not into the app)', !(await page.$('nav.tabs')) && /How do you want to start\?/.test(await bodyText(page)))
     check('choice: heading has focus', await focusIsHeading(page))
-    check('choice: Continue without an account is the primary button, Sign in with email the secondary, Help and guides kept', await page.evaluate(() => {
+    check('choice: Continue without an account is the primary button, Sign in with email the secondary, Help and guides and the teacher link kept', await page.evaluate(() => {
       const bs = [...document.querySelectorAll('main.landing button')]
-      return bs.map((b) => b.textContent.trim()).join('|') === 'Continue without an account|Sign in with email|Help and guides' && bs[0].classList.contains('primary') && bs[1].classList.contains('secondary')
+      return bs.map((b) => b.textContent.trim()).join('|') === 'Continue without an account|Sign in with email|Help and guides|Teaching a class? Find out how to create a group' && bs[0].classList.contains('primary') && bs[1].classList.contains('secondary')
     }))
     check('choice: 56px primary and secondary, all targets 44px+', (await targetsOk(page)).length === 0 && await page.evaluate(() => [...document.querySelectorAll('main.landing .ob-big')].every((b) => b.getBoundingClientRect().height >= 55.5)))
     check('choice: still nothing remembered while undecided', (await store(page, INTRO)) === null && (await store(page, LANDING)) === null)

@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'account', 'board', 'invite', 'help', 'settings', 'mic', 'dexie', 'offline', 'a11y']
+export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'account', 'board', 'invite', 'teacher', 'help', 'settings', 'mic', 'dexie', 'offline', 'a11y']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
 const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'intro', 'move', 'a11y']
@@ -35,20 +35,26 @@ export const RULES = [
   ['worker/**/*.test.*', []],
   ['shared/**/*.test.*', []],
   // Worker / shared contract: the account-backed suites.
-  ['worker/**', ['account', 'board', 'invite', 'realworker']],
-  ['shared/**', ['account', 'board', 'invite', 'realworker']],
-  ['wrangler*.jsonc', ['account', 'board', 'invite', 'realworker']],
+  ['worker/**', ['account', 'board', 'invite', 'teacher', 'realworker']],
+  ['shared/**', ['account', 'board', 'invite', 'teacher', 'realworker']],
+  ['wrangler*.jsonc', ['account', 'board', 'invite', 'teacher', 'realworker']],
   // App features.
-  ['app/src/components/Leaderboard*', ['board', 'invite', 'home']],
+  ['app/src/components/Leaderboard*', ['board', 'invite', 'teacher', 'home']],
+  ['app/src/components/Teacher*', ['teacher', 'board', 'account']],
+  ['app/src/components/teachers.css', ['teacher', 'board', 'a11y']],
+  ['app/src/components/AdminsSection*', ['teacher', 'board', 'account']],
+  ['app/src/lib/teacher*', ['teacher', 'board']],
+  ['app/src/lib/admins*', ['teacher', 'board', 'account']],
+  ['app/src/lib/labels*', ['teacher', 'board', 'home', 'help', 'intro', 'a11y']],
   ['app/src/components/Focus*', ['board', 'invite', 'home']],
   ['app/src/components/Invite*', ['board', 'invite', 'home']],
   ['guides/**', []], // the guide generator is run by hand, never by CI
   ['app/public/help/**', ['help']],
-  ['app/src/components/Onboarding*', ['intro', 'landing', 'invite', 'help', 'home']],
-  ['app/src/components/Landing*', ['intro', 'landing', 'invite', 'home']],
+  ['app/src/components/Onboarding*', ['intro', 'landing', 'invite', 'help', 'home', 'teacher']],
+  ['app/src/components/Landing*', ['intro', 'landing', 'invite', 'home', 'teacher']],
   ['app/src/lib/intro*', ['intro', 'landing', 'invite']],
   ['app/src/lib/landing*', ['intro', 'landing', 'invite']],
-  ['app/src/components/Help*', ['help', 'home', 'intro']],
+  ['app/src/components/Help*', ['help', 'home', 'intro', 'teacher']],
   // Settings pages hold controls many suites drive (goal, mastery, XP, writing, backup, account, board admins).
   ['app/src/components/Settings*', ['settings', 'account', 'board', 'help', 'a11y', 'progress', 'mastery', 'xp', 'write', 'home', 'dexie', 'offline', 'landing']],
   ['app/src/components/settings.css', ['settings', 'help', 'intro', 'progress', 'home', 'a11y']],
@@ -81,8 +87,9 @@ export const RULES = [
   ['e2e/lib/intro.mjs', ['intro']],
   ['e2e/lib/move.mjs', ['move']],
   ['e2e/lib/account.mjs', ['account']],
-  ['e2e/lib/board.mjs', ['board']],
+  ['e2e/lib/board.mjs', ['board', 'teacher', 'intro', 'invite']],
   ['e2e/lib/invite.mjs', ['invite']],
+  ['e2e/lib/teacher.mjs', ['teacher']],
   ['e2e/lib/help.mjs', ['help']],
   ['e2e/lib/settings.mjs', ['settings']],
   ['e2e/lib/mic.mjs', ['mic']],

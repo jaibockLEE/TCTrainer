@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatDuration, loadHelpManifest, type HelpGuide, type HelpManifest } from '../lib/helpGuides'
 import { ReplayIntro, useOnline } from './ReplayIntro'
+import { useAuth } from '../lib/auth'
+import { TEACHER_ACCESS } from '../lib/labels'
 import './help.css'
 
 function Guide({ g, online }: { g: HelpGuide; online: boolean }) {
@@ -31,9 +33,10 @@ function Guide({ g, online }: { g: HelpGuide; online: boolean }) {
 }
 
 /** Help and guides: videos with captions, the same steps as text, and PDFs to print. The list comes from public/help/guides.json (written by `npm run guides`). */
-export function HelpView({ onBack }: { onBack?: () => void }) {
+export function HelpView({ onBack, onOpenTeachers }: { onBack?: () => void; onOpenTeachers?: () => void }) {
   const [state, setState] = useState<{ manifest: HelpManifest; cached: boolean } | null | undefined>(undefined)
   const online = useOnline()
+  const auth = useAuth()
   const headingRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { headingRef.current?.focus({ preventScroll: true }) }, [])
   useEffect(() => {
@@ -66,6 +69,7 @@ export function HelpView({ onBack }: { onBack?: () => void }) {
           {state.manifest.guides.map((g) => <Guide key={g.id} g={g} online={online} />)}
         </>
       )}
+      {onOpenTeachers && auth.config.accounts && <button type="button" className="secondary help-teachers" onClick={onOpenTeachers}>{TEACHER_ACCESS.helpRow}</button>}
       <ReplayIntro className="secondary help-replay" />
     </section>
     </>

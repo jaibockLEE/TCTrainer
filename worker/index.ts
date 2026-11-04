@@ -18,6 +18,7 @@ import { runRetention, RETENTION_CRON } from './retentionJob'
 import './board/register'
 import { boardRoutes } from './routes/board'
 import { syncRoutes } from './routes/sync'
+import { teacherRoutes } from './routes/teacher'
 import type { RouteHandler } from './routes/types'
 
 export { PushStore } from './push'
@@ -28,8 +29,8 @@ export const accountsEnabled = (env: Env) => env.FEATURE_ACCOUNTS === '1' && has
 /** The leaderboard needs accounts, so it is off whenever accounts are. */
 export const leaderboardEnabled = (env: Env) => accountsEnabled(env) && env.FEATURE_LEADERBOARD === '1'
 
-const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes, adminRoutes]
-const isAccountPath = (p: string) => /^\/api\/(auth|sync|account|admin)(\/|$)/.test(p)
+const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes, adminRoutes, teacherRoutes]
+const isAccountPath = (p: string) => /^\/api\/(auth|sync|account|admin|teacher)(\/|$)/.test(p)
 const isBoardPath = (p: string) => p === '/api/board' || p.startsWith('/api/board/')
 
 /** "Error: D1_ERROR: no such column: last_active" style text for the log: a name and a short message, never an address. */

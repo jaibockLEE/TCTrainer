@@ -39,12 +39,15 @@ const LESSON_ID = /^[1-9]\d?-[1-9]\d?$/
 /** One fake backend per page. `s` is its mutable state (read it in checks).
  *  focus: lesson ids the class group (joinable by code ABCD2345) has as its weekly lessons (focus); ownClass: the signed-in user owns that group;
  *  groupAdmin: they are a group admin of it (a plain user with a per-group role); joined: they are already a member of it;
- *  newGroupEmpty: a group they create has nobody in it but them (as on the real server). */
-export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, groupAdmin = false, joined = false, rejectAvatar = null, newGroupEmpty = false } = {}) {
+ *  newGroupEmpty: a group they create has nobody in it but them (as on the real server).
+ *  request: the signed-in user's own teacher-access request ('none' | 'pending' | 'declined' | 'approved'); requests: the pending requests the owner sees
+ *  ({id,email,nickname,note,created}). s.teacherDown = true makes the teacher endpoints answer 503 (migration 0008 not applied). */
+export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, groupAdmin = false, joined = false, rejectAvatar = null, newGroupEmpty = false, request = 'none', requests = [] } = {}) {
   const s = {
     leaderboard, signedIn, customNames, role, admins: [{ email: 'teacher@example.com', signedUp: true, since: 1 }], offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
     profile: { custom: null, avatar: '🦦', nick: 'Brave Otter' },
     me: { xp: 70, days: 2, lastXp: 55, lastDays: 4, fx: 25, lastFx: 10 },
+    teacher: { status: request, note: request === 'none' ? '' : 'I teach Class 3B', created: 1_700_000_000_000 }, requests: requests.map((r) => ({ ...r })), decisions: [], teacherDown: false, requestRate: false,
     groups: [], // {id, name, code, members:[{key,nick,avatar,role,reported,xp,days,lastXp,lastDays,me}]}
   }
   const reply = (req, status, body) => req.respond({ status, contentType: 'application/json', headers: { 'Cache-Control': 'no-store' }, body: JSON.stringify(body) })
@@ -103,6 +106,9 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
     }
   }
 
+  /** Test hook: the owner decides on this user's request elsewhere. */
+  s.decideMe = (what) => { s.teacher = { ...s.teacher, status: what }; s.requests = s.requests.filter((x) => x.id !== 'me-1'); if (what === 'approved') s.role = 'admin' }
+
   page.on('request', (req) => {
     const url = new URL(req.url())
     if (!url.pathname.startsWith('/api/')) return req.continue()
@@ -133,6 +139,34 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
       // The owner also sees a group somebody else made and that they are not in.
       const others = s.role === 'super' ? [{ id: 'g-someone-else', name: 'Class 9Z', memberCount: 7, created: 0, mine: false }] : []
       return reply(req, 200, { role: s.role, groups: [...mine, ...others] })
+    }
+    // Teacher access requests (worker/routes/teacher.ts): the person asks, the owner approves or declines. Approving the signed-in person makes them an admin.
+    if (p === '/api/teacher/request' || p.startsWith('/api/admin/teacher-requests')) {
+      if (s.teacherDown) return reply(req, 503, { error: 'unavailable' })
+      if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
+      if (m !== 'GET' && h['x-tct'] !== '1') return reply(req, 403, { error: 'forbidden' })
+      if (p === '/api/teacher/request') {
+        if (s.role !== 'user') return reply(req, 200, { status: 'approved' })
+        if (m === 'GET') return reply(req, 200, s.teacher.status === 'none' ? { status: 'none' } : { ...s.teacher })
+        if (typeof body.note === 'string' && Array.from(body.note).length > 300) return reply(req, 400, { error: 'bad_request', message: 'Keep the note to 300 characters' })
+        if (s.teacher.status === 'pending') return reply(req, 200, { ...s.teacher })
+        if (s.requestRate) return reply(req, 429, { error: 'rate_limited', message: 'Too many requests today. Please try again tomorrow' })
+        s.teacher = { status: 'pending', note: typeof body.note === 'string' ? body.note : '', created: Date.now() }
+        s.requests.push({ id: 'me-1', email: 'teacher@school.example', nickname: nickOf(), note: s.teacher.note, created: s.teacher.created })
+        return reply(req, 201, { ...s.teacher })
+      }
+      if (s.role !== 'super') return reply(req, 403, { error: 'forbidden', message: 'Only the owner can change who is an admin' })
+      if (p === '/api/admin/teacher-requests' && m === 'GET') return reply(req, 200, { requests: s.requests })
+      const d = /^\/api\/admin\/teacher-requests\/([^/]+)\/(approve|decline)$/.exec(p)
+      if (d && m === 'POST') {
+        const r = s.requests.find((x) => x.id === d[1])
+        if (!r) return reply(req, 404, { error: 'not_found' })
+        s.requests = s.requests.filter((x) => x !== r)
+        s.decisions.push({ id: r.id, what: d[2] })
+        if (d[2] === 'approve') s.admins.push({ email: r.email, signedUp: true, since: Date.now() })
+        return reply(req, 200, { ok: true, status: d[2] === 'approve' ? 'approved' : 'declined' })
+      }
+      return reply(req, 404, { error: 'not_found' })
     }
     if (p === '/api/admin/admins') {
       if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
@@ -255,6 +289,12 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
 // 'Settings' means Settings > Account here (the Admins section lives there).
 const tab = (page, label) => (label === 'Settings' ? openSettings(page, 'Account') : page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label))
 const click = async (page, label, sel = '.lb button') => {
+  // A button that is still appearing (a row expanding, a panel loading) is waited for, up to 8 s: slow runners need it.
+  const find = (label, sel) => {
+    const b = [...document.querySelectorAll(sel)].find((e) => e.textContent.trim() === label || e.getAttribute('aria-label') === label)
+    return !!b && !b.disabled
+  }
+  await page.waitForFunction(find, { timeout: 8000 }, label, sel).catch(() => {})
   const ok = await page.evaluate((label, sel) => {
     const b = [...document.querySelectorAll(sel)].find((e) => e.textContent.trim() === label || e.getAttribute('aria-label') === label)
     if (!b || b.disabled) return false

@@ -31,6 +31,9 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   test passed; it needs repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and skips with a notice without them.
   Cloudflare Workers Builds (deploys on push without tests) must be disconnected once that works. CI never applies D1
   migrations: run `npx wrangler d1 migrations apply tctrainer --remote` by hand when `worker/migrations/` changes.
+  **Migration `0008_teacher_requests.sql` (teacher access requests) must be applied manually BEFORE deploying** the code that
+  uses it: without it `/api/teacher/request` and `/api/admin/teacher-requests` answer 503 (the rest of the app is unaffected;
+  the Friends "Are you a teacher?" card simply stays hidden).
 - Commit author is already configured (`Jaibock Lee <jaibock@hotmail.com>`; remote account `jaibockLEE`).
 
 ## Conventions and gotchas

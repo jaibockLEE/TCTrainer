@@ -311,7 +311,7 @@ export function DataPage() {
   )
 }
 
-export function HelpPage({ onOpenHelp }: { onOpenHelp?: () => void }) {
+export function HelpPage({ onOpenHelp, onOpenTeachers, accountsOn }: { onOpenHelp?: () => void; onOpenTeachers?: () => void; accountsOn?: boolean }) {
   return (
     <>
       <ul className="settings-rows settings-actions">
@@ -319,6 +319,14 @@ export function HelpPage({ onOpenHelp }: { onOpenHelp?: () => void }) {
           <li>
             <button type="button" className="settings-row" onClick={onOpenHelp}>
               <span className="settings-row-text"><span className="settings-row-title">Help and guides</span><span className="settings-row-sub">Short videos and step-by-step guides</span></span>
+              <span className="settings-chev" aria-hidden="true">›</span>
+            </button>
+          </li>
+        )}
+        {onOpenTeachers && accountsOn && (
+          <li>
+            <button type="button" className="settings-row" onClick={onOpenTeachers}>
+              <span className="settings-row-text"><span className="settings-row-title">For teachers</span><span className="settings-row-sub">How to create a class group and get teacher access</span></span>
               <span className="settings-chev" aria-hidden="true">›</span>
             </button>
           </li>

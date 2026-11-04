@@ -14,6 +14,7 @@ import { Review } from './components/Review'
 import { SettingsView } from './components/SettingsView'
 import { StreakChip } from './components/StreakChip'
 import { useSettingsHistory } from './components/useSettingsHistory'
+import { TeachersView } from './components/TeachersView'
 import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
 import { TABS, type SettingsPage } from './lib/labels'
@@ -24,6 +25,7 @@ import { usePendingInvite } from './lib/invite'
 import { syncNotifications } from './lib/notifications'
 import { recordLessonTime } from './lib/progress'
 import { takeHelpRequest } from './lib/helpGuides'
+import { takeTeachersRequest } from './lib/teacher'
 import { useSyncBoot } from './lib/syncBoot'
 
 const GuidedLesson = lazy(() => import('./components/lesson/GuidedLesson'))
@@ -42,6 +44,7 @@ type View =
   | { name: 'settings'; page?: SettingsPage }
   | { name: 'friends' }
   | { name: 'help'; back: View }
+  | { name: 'teachers'; back: View }
 
 /**
  * Counts active time in the guided-lesson view toward today's goal: saves it
@@ -62,7 +65,7 @@ export default function App() {
 }
 
 function AppMain() {
-  const [view, setView] = useState<View>(() => (takeHelpRequest() ? { name: 'help', back: { name: 'home' } } : { name: 'home' }))
+  const [view, setView] = useState<View>(() => (takeHelpRequest() ? { name: 'help', back: { name: 'home' } } : takeTeachersRequest() ? { name: 'teachers', back: { name: 'home' } } : { name: 'home' }))
   // Remounting Home after a session refreshes its counts.
   const [homeKey, setHomeKey] = useState(0)
   // The Friends tab exists only when the server has the leaderboard on and the learner is signed in.
@@ -85,7 +88,7 @@ function AppMain() {
   useSyncBoot()
 
   // The Study tab covers the home screen and everything opened from it (a lesson page); Friends only when that tab exists.
-  const studyActive = view.name !== 'settings' && view.name !== 'help' && view.name !== 'progress' && !(view.name === 'friends' && friends)
+  const studyActive = view.name !== 'settings' && view.name !== 'help' && view.name !== 'teachers' && view.name !== 'progress' && !(view.name === 'friends' && friends)
   const start = (title: string, cards: StudyCard[], options: SessionOptions = {}) =>
     setView((back) => ({ name: 'review', title, cards, options, back }))
 
@@ -129,15 +132,16 @@ function AppMain() {
           <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onBack={() => setView({ name: 'home' })} />
         )}
         {view.name === 'progress' && <ProgressView onOpenSettings={() => setView({ name: 'settings' })} />}
-        {view.name === 'friends' && friends && <Leaderboard onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />}
-        {view.name === 'settings' && <SettingsView page={view.page} onPage={(page) => setView({ name: 'settings', page })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} />}
-        {view.name === 'help' && <HelpView onBack={() => setView(view.back)} />}
+        {view.name === 'friends' && friends && <Leaderboard onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
+        {view.name === 'settings' && <SettingsView page={view.page} onPage={(page) => setView({ name: 'settings', page })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
+        {view.name === 'help' && <HelpView onBack={() => setView(view.back)} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
+        {view.name === 'teachers' && <TeachersView onBack={() => setView(view.back)} onOpenFriends={() => setView({ name: 'friends' })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} />}
       </main>
       <nav className="tabs" aria-label="Main">
         <button className={studyActive ? 'active' : ''} aria-current={studyActive ? 'page' : undefined} onClick={() => setView({ name: 'home' })}>{TABS.study}</button>
         <button className={view.name === 'progress' ? 'active' : ''} aria-current={view.name === 'progress' ? 'page' : undefined} onClick={() => setView({ name: 'progress' })}>{TABS.progress}</button>
         {friends && <button className={view.name === 'friends' ? 'active' : ''} aria-current={view.name === 'friends' ? 'page' : undefined} onClick={() => setView({ name: 'friends' })}>{TABS.friends}</button>}
-        <button className={view.name === 'settings' || view.name === 'help' ? 'active' : ''} aria-current={view.name === 'settings' || view.name === 'help' ? 'page' : undefined} onClick={() => setView({ name: 'settings' })}>{TABS.settings}</button>
+        <button className={view.name === 'settings' || view.name === 'help' || view.name === 'teachers' ? 'active' : ''} aria-current={view.name === 'settings' || view.name === 'help' || view.name === 'teachers' ? 'page' : undefined} onClick={() => setView({ name: 'settings' })}>{TABS.settings}</button>
       </nav>
     </div>
   )

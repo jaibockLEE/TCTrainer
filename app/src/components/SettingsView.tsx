@@ -13,10 +13,11 @@ interface Props {
   page?: SettingsPage
   onPage: (page: SettingsPage | undefined) => void
   onOpenHelp?: () => void
+  onOpenTeachers?: () => void
 }
 
 /** Settings: a list of seven groups with a live summary each; a row opens one short page. */
-export function SettingsView({ page, onPage, onOpenHelp }: Props) {
+export function SettingsView({ page, onPage, onOpenHelp, onOpenTeachers }: Props) {
   const s = useSettings()
   const auth = useAuth()
   const pendingFocus = useRef<string | null>(null)
@@ -92,7 +93,7 @@ export function SettingsView({ page, onPage, onOpenHelp }: Props) {
         {page === 'sound' && <SoundPage />}
         {page === 'display' && <DisplayPage />}
         {page === 'data' && <DataPage />}
-        {page === 'help' && <HelpPage onOpenHelp={onOpenHelp} />}
+        {page === 'help' && <HelpPage onOpenHelp={onOpenHelp} onOpenTeachers={onOpenTeachers} accountsOn={auth.config.accounts} />}
       </SettingsPageShell>
     </div>
   )
