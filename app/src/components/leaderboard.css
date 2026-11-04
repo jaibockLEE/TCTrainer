@@ -166,3 +166,27 @@
 .lb-seg-opt span { padding: 8px 6px; text-align: center; width: 100%; box-sizing: border-box; }
 .lb-seg-opt[data-on] { background: var(--surface); color: var(--text); box-shadow: inset 0 -3px 0 var(--learned); }
 .lb-seg-opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* Teacher "Your groups" view: a set-up checklist (an ordered list; status in words, the tick is a drawn mark plus the word "Done"), group cards, quiet join link. */
+.lb-chk-progress { margin: 4px 0 8px; }
+.lb-chk { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lb-chk-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); min-width: 0; }
+.lb-chk-item.lb-chk-now { border: 3px solid var(--accent); padding: 10px; }
+.lb-chk-n {
+  width: 28px; height: 28px; flex: none; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; font-weight: 700; font-size: 0.9rem;
+}
+.lb-chk-done .lb-chk-n { background: var(--mastered); border-color: var(--mastered); color: var(--surface); }
+.lb-chk-body { flex: 1; min-width: 0; }
+.lb-chk-body h3 { margin: 0; }
+.lb-chk-body .note { margin: 2px 0 6px; }
+.lb-chk-body .lb-form-inline { margin: 8px 0 0; }
+.lb-chk-body .buttons button { flex: 1 1 140px; }
+.lb-linkbtn { background: none; border: none; color: var(--learned); text-decoration: underline; min-height: 44px; padding: 8px 4px; font: inherit; cursor: pointer; text-align: left; }
+.lb-group-card h3 { margin-bottom: 2px; }
+.lb-gc-line { margin: 2px 0 10px; }
+.lb-gc-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lb-gc-btns button { min-width: 0; }
+.lb-gc-lessons { margin: 10px 0 0; }
+.lb-board-h { font-size: 1rem; margin: 0; }
+.lb-join-more { padding: 4px 8px; }
+@media (max-width: 340px) { .lb-gc-btns { grid-template-columns: 1fr; } }
