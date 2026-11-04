@@ -245,8 +245,8 @@ export async function intro() {
     await click(page, 'Restore this backup')
     await page.waitForSelector('nav.tabs', { timeout: 15000 })
     check('welcome back: restoring opens the app (reloaded) without the intro, remembered as seen', !(await page.$('main.landing')) && !!(await store(page, INTRO)))
-    const cards = await page.evaluate(() => new Promise((res) => { const r = indexedDB.open('tctrainer'); r.onsuccess = () => { const q = r.result.transaction('cards').objectStore('cards').count(); q.onsuccess = () => { r.result.close(); res(q.result) } } }))
-    check('welcome back: the restored card is on the device', cards === 1, String(cards))
+    const cards = await page.evaluate(() => new Promise((res) => { const r = indexedDB.open('tctrainer'); r.onsuccess = () => { const q = r.result.transaction('cards').objectStore('cards').get('w1:recognition'); q.onsuccess = () => { r.result.close(); res(q.result ? 1 : 0) } } }))
+    check('welcome back: the restored card (w1:recognition) is on the device', cards === 1, String(cards))
     check('welcome back: no account call was made', !fake.calls.some((c) => c.path === '/api/auth/verify'))
     await ctx.close()
   }
