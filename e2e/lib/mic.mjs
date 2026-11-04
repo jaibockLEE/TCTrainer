@@ -8,7 +8,7 @@
 //
 // This proves the resource handling in Chrome. It cannot prove anything about iOS Safari itself.
 import puppeteer from 'puppeteer'
-import { check, clickText, env, errors, exists, guidedUp, nap, newPage, openLessonPage, playRun, wait } from './harness.mjs'
+import { check, clickText, env, errors, exists, guidedUp, nap, newPage, openLessonPage, playRun, seedReturning, wait } from './harness.mjs'
 
 const ATTEMPTS = 10
 
@@ -144,6 +144,8 @@ export async function mic() {
     page = await newPage(ctx2, { tag: 'MIC2' })
     await page.evaluateOnNewDocument(instrument)
     await page.goto(env.base + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
+    await page.waitForSelector('.home[data-ready]')
+    await seedReturning(page) // a first-time user does not see the skill drills yet
     await page.waitForSelector('.exercise-list')
     await nap(page, 200, 800)
     await page.evaluate(() => [...document.querySelectorAll('button.exercise')].find((b) => b.textContent.includes('Speaking')).click())

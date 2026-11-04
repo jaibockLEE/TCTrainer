@@ -1,6 +1,6 @@
 // Home screen entry to guided lessons, and guided-lesson time counting toward the day.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, clickText, dbDump, env, errors, exists, newPage, text, wait } from './harness.mjs'
+import { ARTIFACTS, check, clickText, dbDump, env, errors, exists, newPage, seedReturning, text, wait } from './harness.mjs'
 import { installFake } from './board.mjs'
 import { goalSlide } from './homegoal.mjs'
 import { homeLayout } from './homelayout.mjs'
@@ -17,6 +17,22 @@ export async function homeGuided() {
   check('the continue slide names the lesson and has a progress hint', /Book \d+ · Lesson \d+/.test(label ?? '') && /of \d+ in Book \d+, \d+ completed overall/.test(label ?? ''), label ?? '')
   check('the continue slide has a Continue/Start button', await exists(page, '.carousel-continue'))
   check('lesson list rows have a Start / Do again button', await exists(page, '.lesson-guided'))
+  // A brand-new user (no finished lesson, no reviewed card) sees only the Start-lesson action and the lesson list: no empty gaps, no hidden-but-focusable leftovers.
+  const fresh = await page.evaluate(() => {
+    const home = document.querySelector('.home')
+    const kids = [...home.children].filter((k) => k.getBoundingClientRect().height > 0)
+    const gaps = kids.slice(1).map((k, i) => Math.round(k.getBoundingClientRect().top - kids[i].getBoundingClientRect().bottom))
+    return {
+      kids: kids.map((k) => (String(k.className).match(/xp-card|carousel|review-panel|today/) ?? ['panel'])[0]),
+      h2: [...home.querySelectorAll('h2')].filter((h) => !h.closest('.carousel')).map((h) => h.textContent),
+      start: document.querySelector('.carousel-continue')?.textContent?.trim(),
+      noReview: !document.querySelector('.review-panel, .today, .exercise, .exercise-list, #home-review-h, #home-practice-h'),
+      gaps,
+    }
+  })
+  check('brand-new user: only the XP box, the strip and the lesson list (no Review, no Practice by skill), headed Lessons', JSON.stringify(fresh.kids) === '["xp-card","carousel","panel"]' && fresh.noReview && fresh.h2.join('|') === 'Lessons' && /^(Start|Continue)/.test(fresh.start ?? ''), JSON.stringify(fresh))
+  check('brand-new user: no empty gap between the cards (same spacing everywhere)', fresh.gaps.length === 2 && fresh.gaps.every((g) => g >= 0 && g <= 24), JSON.stringify(fresh.gaps))
+  await seedReturning(page)
   const practice = await page.evaluate(() => [...document.querySelectorAll('.review-panel button')].map((b) => b.textContent ?? ''))
   check('the review controls offer Review N due words (or Nothing due) and Practice weak words', practice.some((t) => /^(Review \d+ due words?|Nothing due)$/.test(t.trim())) && practice.some((t) => /^Practice weak words/.test(t.trim())), practice.join(' | '))
   const order = await page.evaluate(() => {
@@ -24,6 +40,9 @@ export async function homeGuided() {
     const strip = document.querySelector('.carousel'); const rev = document.querySelector('.review-panel'); const ex = document.querySelector('.today')
     const sr = strip.getBoundingClientRect(); const rr = rev.getBoundingClientRect(); const er = ex.getBoundingClientRect()
     return {
+      groups: kids.map((k) => (k.className.match(/xp-card|carousel|review-panel|today|panel/) ?? [''])[0]).join(','),
+      heads: [...home.querySelectorAll('h2')].filter((h) => !h.closest('.carousel')).map((h) => h.textContent).join('|'),
+      labelled: [...home.querySelectorAll('.review-panel, .today')].every((g) => g.getAttribute('aria-labelledby') && document.getElementById(g.getAttribute('aria-labelledby'))?.textContent),
       sibs: kids.map((k) => (k.className.match(/xp-card|carousel|review-panel|today|panel/) ?? [''])[0]).slice(0, 4),
       adjacent: strip.nextElementSibling === rev && rev.nextElementSibling === ex,
       stacked: sr.bottom <= rr.top + 1 && rr.bottom <= er.top + 1,
@@ -33,6 +52,7 @@ export async function homeGuided() {
     }
   })
   check('Due words / Weak words controls sit right below the strip and above the Exercises section (not inside it)', order.adjacent && order.stacked && !order.inExercises && order.btns.length === 2 && order.btns.every((h) => h >= 43.5) && order.exName === 'Practice by skill', JSON.stringify(order))
+  check('returning user: XP box, strip, Review, Practice by skill, Lessons in that order, one h2 each, groups named by their headings', order.groups === 'xp-card,carousel,review-panel,today,panel' && order.heads === 'Review|Practice by skill|Lessons' && order.labelled, JSON.stringify(order))
   check('the level/XP bar is the first thing on Home, once', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1))
   check('no horizontal overflow at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
   check('Today\'s goal is a slide in the strip (not a separate card on Home): one "Today\'s goal" heading, inside the carousel', await page.evaluate(() => !document.querySelector('.daily-goal') && [...document.querySelectorAll('.home h2, .home h3')].filter((h) => /Today.s goal/.test(h.textContent)).every((h) => !!h.closest('.carousel [data-slide="goal"]')) && document.querySelectorAll('.car-slide[data-slide="goal"] h2').length === 1))
@@ -380,6 +400,7 @@ async function booksPersist() {
     const w = await newPage(ctx, { tag: `HP320${scheme}`, width: 320, height: 640, scheme })
     await w.goto(env.base + '/', { waitUntil: 'networkidle0' })
     await w.waitForSelector('.home[data-ready]', { timeout: 10000 })
+    await seedReturning(w)
     check(`no horizontal overflow at 320px (${scheme}, review controls under the strip)`, await w.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
     check(`320px (${scheme}): review buttons fit inside their panel and are 44px tall`, await w.evaluate(() => { const c = document.querySelector('.review-panel').getBoundingClientRect(); return [...document.querySelectorAll('.review-panel button')].every((b) => { const r = b.getBoundingClientRect(); return r.left >= c.left && r.right <= c.right + 1 && r.height >= 43.5 }) }))
     await w.screenshot({ path: resolve(ARTIFACTS, `home-review-${scheme}-320.png`) })

@@ -1,10 +1,10 @@
 // Home layout: every top-level card in the Study column shares one left/right edge (and so one width and centre), at phone and desktop widths, light and dark.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, env, newPage } from './harness.mjs'
+import { ARTIFACTS, check, env, newPage, seedReturning } from './harness.mjs'
 
 /** Edges of each top-level block of .home, plus the strip's slides and the page-level overflow. */
 export const measureHome = (page) => page.evaluate(() => {
-  const r = (e) => { const b = e.getBoundingClientRect(); return { left: +b.left.toFixed(2), right: +b.right.toFixed(2), width: +b.width.toFixed(2), h: Math.round(b.height) } }
+  const r = (e) => { const b = e.getBoundingClientRect(); return { top: +b.top.toFixed(2), bottom: +b.bottom.toFixed(2), left: +b.left.toFixed(2), right: +b.right.toFixed(2), width: +b.width.toFixed(2), h: Math.round(b.height) } }
   const home = document.querySelector('.home')
   const name = (e) => (e.className && String(e.className).split(/\s+/)[0]) || e.tagName.toLowerCase()
   const cards = [...home.children].filter((e) => e.getBoundingClientRect().height > 0).map((e) => ({ name: name(e), ...r(e) }))
@@ -34,12 +34,19 @@ export async function homeLayout({ widths = WIDTHS } = {}) {
       await p.waitForSelector('.home[data-ready]', { timeout: 10000 })
       await p.waitForSelector('.car-slide[data-slide="goal"] [data-step]', { timeout: 8000 }).catch(() => {})
       await p.waitForSelector('#home-lessons', { timeout: 5000 })
+      // A brand-new user: XP box, strip and lessons only, in one column with no gap larger than the others.
+      const f = await measureHome(p)
+      check(`Home at ${w}px (${scheme}), first-time: only xp box, strip and lessons, sharing identical edges, no sideways scroll`, f.cards.map((c) => c.name).join() === 'xp-card,carousel,panel' && sameEdges(f) && f.scrollW <= f.vw, JSON.stringify(f.cards.map((c) => [c.name, c.left, c.right])))
+      check(`Home at ${w}px (${scheme}), first-time: stacked cards leave no empty gap`, f.cards.slice(1).every((c, i) => c.top - f.cards[i].bottom >= 0 && c.top - f.cards[i].bottom <= 24), JSON.stringify(f.cards.map((c) => [c.name, c.top, c.bottom])))
+      await seedReturning(p)
+      await p.waitForSelector('#home-lessons', { timeout: 5000 })
       const m = await measureHome(p)
       if (process.env.E2E_SHOTS) await p.screenshot({ path: resolve(ARTIFACTS, `home-layout-${scheme}-${w}.png`), fullPage: true })
       if (process.env.E2E_VERBOSE) console.log('M ' + JSON.stringify(m))
       const slidesOk = m.slides.every((s, i) => Math.abs(s.left - (m.track.left + i * m.track.width)) <= 0.5 && Math.abs(s.width - m.track.width) <= 0.5 && Math.abs(s.card.left - s.left) <= 0.5 && Math.abs(s.card.right - s.right) <= 0.5)
-      check(`Home at ${w}px (${scheme}): xp box, strip, due/weak, exercises and lessons share identical left/right edges`, m.cards.length >= 5 && sameEdges(m), JSON.stringify(m.cards.map((c) => [c.name, c.left, c.right])))
+      check(`Home at ${w}px (${scheme}), returning: xp box, strip, review, practice by skill and lessons share identical left/right edges`, m.cards.map((c) => c.name).join() === 'xp-card,carousel,review-panel,today,panel' && sameEdges(m), JSON.stringify(m.cards.map((c) => [c.name, c.left, c.right])))
       check(`Home at ${w}px (${scheme}): the strip's slides are exactly the track width, nothing peeks, and the page does not overflow sideways`, slidesOk && m.scrollW <= m.vw, JSON.stringify({ track: m.track, slides: m.slides.map((s) => [s.kind, s.left, s.width, s.card.width]), scrollW: m.scrollW }))
+      check(`Home at ${w}px (${scheme}), returning: no empty gap between cards`, m.cards.slice(1).every((c, i) => c.top - m.cards[i].bottom >= 0 && c.top - m.cards[i].bottom <= 24), JSON.stringify(m.cards.map((c) => [c.name, c.top, c.bottom])))
       await p.close()
     }
   }

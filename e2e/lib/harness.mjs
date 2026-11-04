@@ -181,6 +181,17 @@ export const putStore = (page, store, row) => page.evaluate((store, row) => new 
   }
 }), store, row)
 
+/**
+ * Makes the learner "returning" for the Study screen (a first-time user sees only Start lesson and the lesson list): stores one
+ * finished-lesson record for a lesson that is not in the book list, so the strip and the lesson rows are unchanged, then reloads Home.
+ * The page must already have loaded the app once (so the database exists).
+ */
+export async function seedReturning(page) {
+  await putStore(page, 'lessons', { lessonId: '99-99', completedAt: new Date(Date.now() - 86400000), runs: 1, bestAccuracy: 0.9, lastAccuracy: 0.9, xpTotal: 0, missed: {} })
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+}
+
 export async function dbDump(page) {
   return page.evaluate(() => new Promise((res, rej) => {
     const r = indexedDB.open('tctrainer')

@@ -4,7 +4,7 @@
 // marks and a verdict render, the day's 'speaking' answers rise by one, the line history is stored, the setting
 // turns sentences off, layout at 390 and 320 in light and dark, and no console errors.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, clickText, dbDump, env, exists, newPage, text, wait } from './harness.mjs'
+import { ARTIFACTS, check, clickText, dbDump, env, exists, newPage, seedReturning, text, wait } from './harness.mjs'
 import { installFakeSpeech } from './lesson.mjs'
 import { checkFits } from './overflow.mjs'
 
@@ -28,6 +28,8 @@ async function open(ctx, { width = 390, scheme = 'light', settings = {}, tag }) 
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   await page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), { activeLessons: [env.target.id], autoplay: false, ...settings })
   await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]')
+  await seedReturning(page) // a first-time user does not see the skill drills yet
   await page.waitForSelector('.exercise-list')
   await page.waitForFunction(() => [...document.querySelectorAll('.exercise')].every((b) => !b.disabled), { timeout: 15000 })
   await clickText(page, 'Speaking', '.exercise')

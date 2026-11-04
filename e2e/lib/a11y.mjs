@@ -5,7 +5,7 @@
 //   A11 touch targets   A13 card count   A14 verdict announced   L05 spacing / plain label   200% text, 320 and 390, light and dark
 import { resolve } from 'node:path'
 import { writeFileSync } from 'node:fs'
-import { ARTIFACTS, ROOT, check, clickText, env, exists, guidedUp, nap, newPage, openLessonPage, playRun, text, wait } from './harness.mjs'
+import { ARTIFACTS, ROOT, check, clickText, env, exists, guidedUp, nap, newPage, openLessonPage, playRun, seedReturning, text, wait } from './harness.mjs'
 import { checkFits } from './overflow.mjs'
 
 // ---- in-page helpers (serialised into the page: they must not use anything from this module) ----------------------------
@@ -96,9 +96,11 @@ const setSettings = (page, s) => page.evaluate((s) => localStorage.setItem('tctr
 const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
 const axText = (node) => (node ? [node.name, node.value, ...(node.children ?? []).map(axText)].filter(Boolean).join(' ') : '')
 
-async function home(page) {
+/** Home; `returning` first records a finished lesson so Review and Practice by skill show (a first-time user sees neither). */
+async function home(page, returning = true) {
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+  if (returning) await seedReturning(page)
   await page.waitForSelector('.carousel', { timeout: 8000 }).catch(() => {})
   await page.waitForSelector('.book-offline .offline-chip', { timeout: 6000 }).catch(() => {})
 }
