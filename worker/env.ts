@@ -6,6 +6,10 @@ export interface Env {
   PUSH: DurableObjectNamespace<PushStore>
   /** The site's address, used as the VAPID contact. */
   SITE_URL: string
+  /** The old host (e.g. tctrainer.jaibock.workers.dev) that keeps serving until MOVE_REDIRECT_AFTER, then redirects to SITE_URL. */
+  OLD_HOST?: string
+  /** ISO date (UTC, e.g. 2027-01-04) from which OLD_HOST redirects. Missing or invalid = never redirect. */
+  MOVE_REDIRECT_AFTER?: string
   /** Local testing only: an extra push endpoint origin to accept (e.g. http://127.0.0.1:9911). */
   PUSH_TEST_ORIGIN?: string
 

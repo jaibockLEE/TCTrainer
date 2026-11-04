@@ -158,3 +158,28 @@ describe('shared contracts', () => {
     expect(req.pages).toEqual([])
   })
 })
+
+describe('two hosts (move to the new domain)', () => {
+  const moveEnv = (now: number) => makeEnv({ SITE_URL: 'https://tctrainer.app', OLD_HOST: 'tctrainer.jaibock.workers.dev', MOVE_REDIRECT_AFTER: '2027-01-04', TEST_NOW: () => now })
+  const BEFORE = Date.UTC(2027, 0, 3)
+  const AFTER = Date.UTC(2027, 0, 4)
+
+  it('redirects www and, once the date is reached, the old host', async () => {
+    const www = await call(new Request('https://www.tctrainer.app/x?y=1'), moveEnv(BEFORE))
+    expect([www.status, www.headers.get('Location')]).toEqual([301, 'https://tctrainer.app/x?y=1'])
+    const old = new Request('https://tctrainer.jaibock.workers.dev/')
+    expect((await call(old, moveEnv(BEFORE))).status).toBe(200)
+    expect((await call(old, moveEnv(AFTER))).status).toBe(301)
+    expect((await call(new Request('https://tctrainer.jaibock.workers.dev/api/config'), moveEnv(AFTER))).status).toBe(410)
+    expect((await call(new Request('https://tctrainer.app/api/config'), moveEnv(AFTER))).status).toBe(200)
+  })
+
+  it('csrfCheck accepts the origin of whichever host served the request (new host and old host)', () => {
+    for (const host of ['tctrainer.app', 'tctrainer.jaibock.workers.dev']) {
+      const ok = new Request(`https://${host}/api/sync/push`, { method: 'POST', headers: { Origin: `https://${host}`, [CSRF_HEADER]: CSRF_HEADER_VALUE } })
+      expect(csrfCheck(ok)).toBeNull()
+    }
+    const cross = new Request('https://tctrainer.app/api/sync/push', { method: 'POST', headers: { Origin: 'https://tctrainer.jaibock.workers.dev', [CSRF_HEADER]: CSRF_HEADER_VALUE } })
+    expect(csrfCheck(cross)?.status).toBe(403)
+  })
+})

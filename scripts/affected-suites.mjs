@@ -12,8 +12,8 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'account', 'board', 'invite', 'mic', 'dexie', 'offline']
-const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing']
+export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'move', 'account', 'board', 'invite', 'mic', 'dexie', 'offline']
+const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'move']
 
 /** [glob, suites]. `**` crosses folders, `*` does not. Documented in CLAUDE.md. */
 export const RULES = [
@@ -40,6 +40,8 @@ export const RULES = [
   ['app/src/components/Leaderboard*', ['board', 'invite', 'home']],
   ['app/src/components/Focus*', ['board', 'invite', 'home']],
   ['app/src/components/Invite*', ['board', 'invite', 'home']],
+  ['app/src/components/MoveNotice*', ['move', 'home']],
+  ['app/src/lib/moveNotice*', ['move', 'home']],
   ['app/src/lib/xp/**', ['xp', 'progress', 'home', 'lesson']],
   ['app/src/components/exercises/Write*', ['write']],
   ['app/public/lessons/**', ['lesson', 'home']],
@@ -57,6 +59,7 @@ export const RULES = [
   ['e2e/lib/write.mjs', ['write']],
   ['e2e/lib/sentences.mjs', ['sentences']],
   ['e2e/lib/landing.mjs', ['landing']],
+  ['e2e/lib/move.mjs', ['move']],
   ['e2e/lib/account.mjs', ['account']],
   ['e2e/lib/board.mjs', ['board']],
   ['e2e/lib/invite.mjs', ['invite']],

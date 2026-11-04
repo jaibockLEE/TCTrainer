@@ -19,7 +19,7 @@ describe('affected-suites mapper', () => {
     expect(suitesFor(['app/public/lessons/4-5.json'])).toEqual(['lesson', 'home'])
   })
   it('css maps to the styled screens; unit tests map to nothing', () => {
-    expect(suitesFor(['app/src/styles/home.css'])).toEqual(['home', 'xp', 'progress', 'mastery', 'sentences', 'landing'])
+    expect(suitesFor(['app/src/styles/home.css'])).toEqual(['home', 'xp', 'progress', 'mastery', 'sentences', 'landing', 'move'])
     expect(suitesFor(['app/src/lib/xp/levels.test.ts'])).toEqual([])
   })
   it('e2e lib edits run the suite they implement; shared plumbing runs all', () => {

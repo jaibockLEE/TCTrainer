@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { chineseVoices, speakText } from '../lib/audio'
-import { BackupError, backupFileName, createBackup, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
+import { BackupError, downloadBackup, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
 import { useAuth } from '../lib/auth'
 import { clearProgress, resetCloud, resetPlan, type ResetChoice } from '../lib/sync'
 import { DAILY_GOALS, DEFAULT_GOAL, REVIEW_CAP } from '../lib/goal'
@@ -25,14 +25,7 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
     return () => speechSynthesis.removeEventListener('voiceschanged', update)
   }, [])
 
-  const exportData = async () => {
-    const blob = new Blob([JSON.stringify(await createBackup())], { type: 'application/json' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = backupFileName()
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-  }
+  const exportData = downloadBackup
 
   const [restore, setRestore] = useState<{ backup: Backup; summary: BackupSummary } | { error: string } | null>(null)
   const chooseBackup = async (file: File | undefined) => {

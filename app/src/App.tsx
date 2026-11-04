@@ -6,6 +6,7 @@ import { LandingGate } from './components/Landing'
 import { Leaderboard } from './components/Leaderboard'
 import { showFriendsTab } from './components/leaderboardModel'
 import { Lesson } from './components/Lesson'
+import { MoveNotice } from './components/MoveNotice'
 import { NotificationPrompt } from './components/NotificationPrompt'
 import { ProgressView } from './components/ProgressView'
 import { Review } from './components/Review'
@@ -101,6 +102,7 @@ function AppMain() {
   return (
     <div className="app">
       <AppStatus />
+      <MoveNotice />
       <InviteNotice />
       <NotificationPrompt />
       <header className="top top-row">

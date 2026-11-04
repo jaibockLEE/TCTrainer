@@ -92,7 +92,7 @@ jobs:
         # Every suite of e2e/smoke.mjs's default set must appear exactly once (scripts/ci-matrix.test.mjs enforces it).
         include:
           - { name: lesson, suites: 'lesson' }                                     # ~11m
-          - { name: write, suites: 'write,landing' }                               # ~9.5m
+          - { name: write, suites: 'write,landing,move' }                           # ~9.5m
           - { name: xp-home, suites: 'xp,home,sentences' }                         # ~5m
           - { name: mic-data, suites: 'mic,dexie,offline,invite' }                 # ~5.5m
           - { name: board-account, suites: 'board,account,progress,mastery' }      # ~5m

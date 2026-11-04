@@ -45,3 +45,24 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   lessons are AI-written drafts, not proofread. Don't describe them as reviewed.
 - Don't add heavy dependencies to the root or `app/` `package.json` (Cloudflare installs the root;
   Chromium/puppeteer lives only in `e2e/`).
+
+## Two hosts (move to tctrainer.app)
+
+- Canonical address: **https://tctrainer.app** (`www.tctrainer.app` 301s to it). Both are Workers **Custom Domains** declared in
+  `wrangler.jsonc` `routes`; the zone must be on the same Cloudflare account. `SITE_URL` is the canonical origin.
+- The old **https://tctrainer.jaibock.workers.dev** (`workers_dev: true`, var `OLD_HOST`) serves normally, with a dismissible
+  in-app notice (`app/src/lib/moveNotice.ts`, `components/MoveNotice.tsx`), until **`MOVE_REDIRECT_AFTER` = 2027-01-04** (UTC).
+  From that day GET/HEAD there 301 to tctrainer.app (path + query; `#join=` fragments survive) and `/api/*` answers 410 JSON
+  `{error:'moved'}`. Logic: `worker/moveRedirect.ts` (pure, unit-tested); a missing/invalid date never redirects.
+  `run_worker_first` is `true` so the Worker sees every request (needed for the redirects).
+- The three constants exist twice and must be kept in sync: `wrangler.jsonc` vars and `app/src/lib/moveNotice.ts`.
+- Cookies are host-only, so users sign in again on the new host (accounts restore progress); local-only progress moves with
+  Settings -> Download a backup / Restore a backup. The audit of every SITE_URL/host/origin use is the comment block in `wrangler.jsonc`.
+- After the date: remove the banner/constants if wanted; the redirect keeps working without code changes.
+- **Deploy token**: the first deploy with `routes` makes Wrangler create the DNS records and certificates. If the Actions
+  `CLOUDFLARE_API_TOKEN` lacks rights the deploy fails with an auth error on the route/custom domain. Needed token permissions:
+  Account -> Workers Scripts: Edit (already), Zone -> Workers Routes: Edit and Zone -> DNS: Edit, with Zone Resources including
+  `tctrainer.app` (Zone -> Zone: Read helps Wrangler find the zone). Edit the token in the Cloudflare dashboard (My Profile ->
+  API Tokens), no secret change needed. Fallback: add the two Custom Domains by hand under Workers & Pages -> tctrainer ->
+  Settings -> Domains & Routes -> Add -> Custom domain, then redeploy. An existing A/AAAA/CNAME record for `tctrainer.app` or
+  `www` in the zone blocks the Custom Domain: delete it first.
