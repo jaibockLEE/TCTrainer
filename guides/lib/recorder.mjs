@@ -20,7 +20,7 @@ export async function startRecording(page, dir, { quality = 82 } = {}) {
   cdp.on('Page.screencastFrame', (f) => {
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {})
     const raw = f.metadata.timestamp
-    if (paused) { lastTs = raw; return }
+    if (paused) return
     if (justResumed) { skew += raw - lastTs - 0.05; justResumed = false }
     lastTs = raw
     const file = `f${String(++n).padStart(6, '0')}.jpg`

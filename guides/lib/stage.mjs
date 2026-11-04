@@ -45,6 +45,10 @@ export async function openStage(browser, o) {
       if (!landing) localStorage.setItem('tctrainer.landing', 'skipped')
       if (settings) localStorage.setItem('tctrainer.settings', JSON.stringify(settings))
     } catch { /* ignore */ }
+    // The invite link is built from the page's own address (a local test port): show the real one instead.
+    setInterval(() => {
+      for (const i of document.querySelectorAll('input.lb-link')) if (i.value.startsWith(location.origin)) i.value = i.value.replace(location.origin, 'https://tctrainer.app')
+    }, 50)
     // Calm, deterministic visuals: no flashing caret, no smooth-scroll surprises.
     document.addEventListener('DOMContentLoaded', () => {
       const st = document.createElement('style'); st.textContent = '*{caret-color:transparent} .app-status.done{display:none !important} html{scroll-behavior:auto !important}'; document.head.append(st)

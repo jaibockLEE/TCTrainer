@@ -57,7 +57,7 @@ export const MOCKS = {
   'ios-sheet': ios(`${appPage}<div class="dim"></div><div class="sheet"><h4>tctrainer.app</h4>
     <div class="row"><span>Copy</span><span>⧉</span></div><div class="row"><span>Add to Bookmarks</span><span>📖</span></div>
     <div class="row tap" style="margin:18px 0"><span><b>Add to Home Screen</b></span><span>⊞</span></div><div class="row"><span>Find on Page</span><span>🔍</span></div></div>`),
-  'ios-add': ios(`${appPage}<div class="dim"></div><div class="dialog"><div class="hd"><span class="l">Cancel</span><span>Add to Home Screen</span><span class="r tap below">Add</span></div>
+  'ios-add': ios(`${appPage}<div class="dim"></div><div class="dialog"><div class="hd"><span class="l">Cancel</span><span>Add to Home Screen</span><span class="r tap below right">Add</span></div>
     <div class="app"><div class="ico">TC</div><div><b>TC Trainer</b><br><span style="color:#666">tctrainer.app</span></div></div></div>`),
   'ios-home': ios(homeScreen(true)),
   'and-open': ios(`<div class="ch-bar"><div class="ch-url">🔒 tctrainer.app</div><div class="ch-dots tap left">⋮</div></div><div style="position:absolute;top:60px;left:0;right:0;bottom:0">${appPage}</div>`),
@@ -77,7 +77,7 @@ export async function renderMock(browser, sb) {
     if (!st.shot) continue
     const body = MOCKS[st.mock] ?? st.mock
     if (!body) throw new Error(`${sb.id}: unknown mock "${st.mock}"`)
-    await page.setContent(`<!doctype html><meta charset=utf-8><style>${CSS}</style><body><div class="ribbon">ILLUSTRATION · YOUR PHONE MAY LOOK A LITTLE DIFFERENT</div>${body}</body>`)
+    await page.setContent(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>${CSS}</style><body><div class="ribbon">ILLUSTRATION · YOUR PHONE MAY LOOK A LITTLE DIFFERENT</div>${body}</body>`)
     await page.screenshot({ path: resolve(SHOTS, `${sb.id}-${st.shot}.jpg`), type: 'jpeg', quality: 88 })
   }
   await page.close()

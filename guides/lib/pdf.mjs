@@ -1,8 +1,9 @@
 // PDFs: one per guide plus the Learner and Teacher booklets. Plain HTML + print CSS rendered by headless Chrome (page.pdf with
 // tagged:true, so the PDF has a structure tree for screen readers, selectable text, a document title and image alt text).
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
-import { OUT_PDF, SHOTS, SITE } from './env.mjs'
+import { OUT_PDF, SHOTS, SITE, WORK, findFfmpeg } from './env.mjs'
 import { AUDIENCE_LABEL, COMBINED } from './manifest.mjs'
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -25,7 +26,6 @@ h2{font-size:24pt;line-height:1.15;margin:0 0 3mm;color:#8f1d17;break-after:avoi
 .det{font-size:15pt;margin:0}
 .pic{flex:none;width:52mm}
 .pic img{display:block;width:52mm;border:1.2mm solid #111;border-radius:5mm}
-.pic.wide{width:52mm}
 .cover{break-after:page;padding-top:20mm}
 .cover .brand{font-size:20pt;font-weight:800;margin-bottom:14mm}
 .cover .brand b{color:#8f1d17}
@@ -33,10 +33,18 @@ h2{font-size:24pt;line-height:1.15;margin:0 0 3mm;color:#8f1d17;break-after:avoi
 .url{font-weight:700}
 `
 
+/** Printing at about 240 dpi needs far fewer pixels than the 2x phone screenshot: scale to 480 px wide (keeps the PDFs small). */
+function forPrint(file) {
+  const dir = resolve(WORK, 'pdfimg'); mkdirSync(dir, { recursive: true })
+  const out = resolve(dir, file.split(/[\/]/).pop())
+  const r = spawnSync(findFfmpeg(), ['-y', '-loglevel', 'error', '-i', file, '-vf', 'scale=480:-2:flags=lanczos', '-q:v', '5', out])
+  return r.status === 0 ? out : file
+}
+
 function stepHtml(id, s, i) {
   const file = s.shot ? resolve(SHOTS, `${id}-${s.shot}.jpg`) : null
   const img = file && existsSync(file)
-    ? `<div class="pic"><img alt="${esc('Screenshot for step ' + (i + 1) + ': ' + s.caption)}" src="data:image/jpeg;base64,${readFileSync(file).toString('base64')}"></div>` : ''
+    ? `<div class="pic"><img alt="${esc('Screenshot for step ' + (i + 1) + ': ' + s.caption)}" src="data:image/jpeg;base64,${readFileSync(forPrint(file)).toString('base64')}"></div>` : ''
   return `<section class="step"><div class="num" aria-hidden="true">${i + 1}</div><div class="txt"><p class="cap"><span class="sr">Step ${i + 1}. </span>${esc(s.caption)}</p>${s.detail ? `<p class="det">${esc(s.detail)}</p>` : ''}</div>${img}</section>`
 }
 
@@ -77,5 +85,5 @@ export async function buildPdfs(browser, boards, manifest) {
     const html = doc(`${c.title} - TC Trainer`, cover(c.title, c.summary) + toc + sel.map((b) => guideHtml(b)).join(''))
     await pdf(browser, html, resolve(OUT_PDF, `${c.id}.pdf`), c.title)
   }
-  void manifest; void writeFileSync
+  void manifest
 }

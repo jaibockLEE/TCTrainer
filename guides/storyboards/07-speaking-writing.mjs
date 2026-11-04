@@ -25,8 +25,8 @@ export default {
       action: (h) => h.hold(1200),
     },
     {
-      caption: 'The app checks your tones. Tap Model to hear the right sound, then Try again.',
-      detail: 'The four tones are high, rising, dipping and falling. If it could not hear you, speak a little louder and closer.',
+      caption: 'The app shows how you did. Tap Model to hear the right word, then tap Try again.',
+      detail: 'The app checks your tones (high, rising, dipping, falling). If it could not hear you, speak a little louder and closer to the microphone.',
       shot: 'result', highlight: { text: 'Model' },
       before: (h) => h.waitText(/Try again/, 20000),
     },

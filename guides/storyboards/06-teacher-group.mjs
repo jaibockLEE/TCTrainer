@@ -49,9 +49,14 @@ export default {
       shot: 'members', tap: { text: 'Show members' },
     },
     {
-      caption: 'Tap a name to rename them, make them an admin, or remove them.',
-      detail: 'Use this if a nickname is not suitable. Another admin can help you run the group. Rotate code stops the old code and link from working.',
+      caption: 'Tap a name to see what you can do: rename, make admin, or remove.',
+      detail: 'Rename a nickname that is not suitable. Remove someone who should not be in the group. Rotate code stops the old code and link from working.',
       shot: 'member', tap: { text: 'Calm Panda', sel: '.lb-m-row' },
+    },
+    {
+      caption: 'Tap Make admin to let another teacher help run this group.',
+      detail: 'An admin can share the invite link, set the weekly focus and manage members. You stay the owner. Tap Remove admin to undo it.',
+      shot: 'admin', tap: { text: 'Make admin', sel: 'button' },
     },
   ],
 }
