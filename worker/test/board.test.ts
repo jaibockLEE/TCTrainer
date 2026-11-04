@@ -842,6 +842,113 @@ describe('group admins: per-group roles, independent of the global admin grant',
   })
 })
 
+describe('admin rename and nickname at join (custom names on)', () => {
+  type H = ReturnType<typeof harness>
+  type U = Awaited<ReturnType<H['user']>>
+  const rename = (h: H, by: U, id: string, key: string, nickname: unknown) => h.call(by, 'PUT', `/api/board/groups/${id}/members/${key}/nickname`, { nickname })
+  const keyOf = async (h: H, mgr: U, id: string, target: U) => {
+    const list = (await h.call(mgr, 'GET', `/api/board/groups/${id}/members`)).json.members as { key: string; nickname: string }[]
+    return list.find((m) => m.nickname === generateNickname(target.id))!.key
+  }
+  async function world() {
+    const h = harness({ ALLOW_CUSTOM_NAMES: '1' })
+    const [root, own, mem, other, stranger] = [await h.user('root'), await h.user('own'), await h.user('mem'), await h.user('other'), await h.user('stranger')]
+    const g = await groupOf(h, own)
+    await h.call(mem, 'POST', '/api/board/join', { code: g.code })
+    await h.call(other, 'POST', '/api/board/join', { code: g.code })
+    return { h, root, own, mem, other, stranger, ...g }
+  }
+
+  it('permission matrix: owner, group admin and super rename; member, stranger and foreign group admin cannot', async () => {
+    const { h, root, own, mem, other, stranger, id } = await world()
+    const key = await keyOf(h, own, id, mem)
+    expect((await rename(h, mem, id, key, 'Sneaky')).status).toBe(403)
+    expect((await rename(h, stranger, id, key, 'Sneaky')).status).toBe(403)
+    // an admin of ANOTHER group has no rights here
+    await groupOf(h, stranger, 'Other class')
+    expect((await rename(h, stranger, id, key, 'Sneaky')).status).toBe(403)
+    expect((await h.raw('PUT', `/api/board/groups/${id}/members/${key}/nickname`, { nickname: 'Anon' })).status).toBe(401)
+    const r = await rename(h, own, id, key, 'Mei Mei')
+    expect(r.status).toBe(200)
+    expect(r.json).toEqual({ ok: true, nickname: 'Mei Mei' })
+    // shows everywhere (profile + board), and the member can change it back themselves (no lock)
+    expect((await h.call(mem, 'GET', '/api/board/me')).json.profile).toMatchObject({ nickname: 'Mei Mei', customNickname: true })
+    expect((await h.call(mem, 'PUT', '/api/board/profile', { nickname: 'My Own' })).json.profile.nickname).toBe('My Own')
+    // a group admin made by the owner, and the super admin, can rename too
+    await h.call(own, 'POST', `/api/board/groups/${id}/members/${await keyOf(h, own, id, other)}/role`, { role: 'admin' })
+    const k2 = (await h.call(own, 'GET', `/api/board/groups/${id}/members`)).json.members.find((m: { nickname: string }) => m.nickname === 'My Own').key
+    expect((await rename(h, other, id, k2, 'Blue Fox')).status).toBe(200)
+    expect((await rename(h, root, id, k2, 'Red Fox')).status).toBe(200)
+    const board = (await h.call(own, 'GET', `/api/board?group=${id}`)).json
+    expect(board.rows.map((x: { nickname: string }) => x.nickname)).toContain('Red Fox')
+    expect(JSON.stringify(board)).not.toContain('example.test')
+  })
+
+  it('404 for an unknown or non-member key, 404 for an unknown group', async () => {
+    const { h, own, stranger, id } = await world()
+    expect((await rename(h, own, id, 'abcdef0123456789', 'Fine Name')).status).toBe(404)
+    expect((await rename(h, own, id, 'zz', 'Fine Name')).status).toBe(404)
+    // a real member of a different group is not a member of this one
+    const g2 = await groupOf(h, stranger, 'Other class')
+    const strangerKey = (await h.call(stranger, 'GET', `/api/board/groups/${g2.id}/members`)).json.members[0].key
+    expect((await rename(h, own, id, strangerKey, 'Fine Name')).status).toBe(404)
+    expect((await rename(h, own, 'nonexistent1', 'abcdef0123456789', 'Fine Name')).status).toBe(404)
+  })
+
+  it('rejects profanity, staff impersonation and bad shapes; nothing changes', async () => {
+    const { h, own, mem, id } = await world()
+    const key = await keyOf(h, own, id, mem)
+    for (const bad of ['f u c k', 'Admin', 'Teacher Li', 'x', 'a'.repeat(21), '<b>hi</b>', '', null, undefined, 5]) {
+      expect((await rename(h, own, id, key, bad)).status).toBe(400)
+    }
+    expect((await h.call(mem, 'GET', '/api/board/me')).json.profile.customNickname).toBe(false)
+  })
+
+  it('is refused when custom names are off, and rate limited', async () => {
+    const off = harness()
+    const [o, m] = [await off.user('own'), await off.user('mem')]
+    const g = await groupOf(off, o)
+    await off.call(m, 'POST', '/api/board/join', { code: g.code })
+    expect((await rename(off, o, g.id, await keyOf(off, o, g.id, m), 'Fine Name')).status).toBe(400)
+    const { h, own, mem, id } = await world()
+    const key = await keyOf(h, own, id, mem)
+    let last = 200
+    for (let i = 0; i < 31; i++) last = (await rename(h, own, id, key, 'Name ' + String.fromCharCode(97 + (i % 26)))).status
+    expect(last).toBe(429)
+  })
+
+  it('join with a nickname sets it atomically; an invalid one fails the whole join', async () => {
+    const { h, own, id, code } = await world()
+    const ann = await h.user('ann')
+    const bad = await h.call(ann, 'POST', '/api/board/join', { code, nickname: 'f u c k' })
+    expect(bad.status).toBe(400)
+    expect(await h.count('SELECT COUNT(*) AS n FROM memberships WHERE group_id = ? AND user_id = ?', id, ann.id)).toBe(0)
+    expect((await h.call(ann, 'POST', '/api/board/join', { code, nickname: 'Admin' })).status).toBe(400)
+    expect((await h.call(ann, 'POST', '/api/board/join', { code, avatar: 'x' })).status).toBe(400)
+    expect(await h.count('SELECT COUNT(*) AS n FROM memberships WHERE group_id = ? AND user_id = ?', id, ann.id)).toBe(0)
+    const ok = await h.call(ann, 'POST', '/api/board/join', { code, nickname: ' Lucky  Ann ', avatar: AVATARS[3] })
+    expect(ok.status).toBe(200)
+    expect((await h.call(ann, 'GET', '/api/board/me')).json.profile).toMatchObject({ nickname: 'Lucky Ann', customNickname: true, avatar: AVATARS[3] })
+    expect((await h.call(own, 'GET', `/api/board?group=${id}`)).json.rows.map((r: { nickname: string }) => r.nickname)).toContain('Lucky Ann')
+    // omitting nickname keeps an existing custom one
+    const bob = await h.user('bob')
+    await h.call(bob, 'PUT', '/api/board/profile', { nickname: 'Keep Me' })
+    await h.call(bob, 'POST', '/api/board/join', { code })
+    expect((await h.call(bob, 'GET', '/api/board/me')).json.profile.nickname).toBe('Keep Me')
+  })
+
+  it('join ignores nickname when already a member, and refuses it when custom names are off', async () => {
+    const off = harness()
+    const [o, m] = [await off.user('own'), await off.user('mem')]
+    const g = await groupOf(off, o)
+    expect((await off.call(m, 'POST', '/api/board/join', { code: g.code, nickname: 'Fine Name' })).status).toBe(400)
+    expect((await off.call(m, 'POST', '/api/board/join', { code: g.code })).status).toBe(200)
+    const { h, mem, code } = await world()
+    expect((await h.call(mem, 'POST', '/api/board/join', { code, nickname: 'Changed Late' })).status).toBe(200)
+    expect((await h.call(mem, 'GET', '/api/board/me')).json.profile.customNickname).toBe(false)
+  })
+})
+
 describe('GET /api/admin/groups: the groups a caller may manage', () => {
   const names = (r: { json: { groups: { name: string }[] } }) => r.json.groups.map((g) => g.name).sort()
 
