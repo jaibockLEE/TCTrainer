@@ -15,7 +15,7 @@ function Bests({ bests }: { bests: { bestDayXp: number; bestDayDate: string | Da
   const week = bests.bestWeekXp > 0 && bests.bestWeekStart
   return (
     <section className="panel pv-panel" aria-labelledby="pv-bests">
-      <h3 id="pv-bests" className="pv-h">Personal bests</h3>
+      <h2 id="pv-bests" className="pv-h">Personal bests</h2>
       <dl className="pv-bests">
         <div>
           <dt>Best day</dt>
@@ -86,7 +86,7 @@ function GoalPicker({ goal, suggestion, weekKey, offer }: { goal: number | null;
 function GoalSection({ goal, xp, suggestion, weekKey, met }: { goal: number | null; xp: number; suggestion: number | null; weekKey: string; met: boolean }) {
   return (
     <section className="panel pv-panel" aria-labelledby="pv-goal">
-      <h3 id="pv-goal" className="pv-h">Weekly goal</h3>
+      <h2 id="pv-goal" className="pv-h">Weekly goal</h2>
       {goal === null ? (
         <p className="note small">Pick an amount of XP to aim for each week. It is only a guide, and you can change or turn it off any time.</p>
       ) : (
@@ -107,7 +107,7 @@ function Compare({ totals, thisWeek, expectedByNow, state, dayIndex }: { totals:
   const xp = thisWeek?.xp ?? 0
   return (
     <section className="panel pv-panel" aria-labelledby="pv-compare">
-      <h3 id="pv-compare" className="pv-h">This week and your usual week</h3>
+      <h2 id="pv-compare" className="pv-h">This week and your usual week</h2>
       <p className="pv-compare-line">{compareLine(xp, expectedByNow)}</p>
       <p className="pv-pace"><span className="pv-pace-label" data-pace={state}>{paceLabel(state)}</span></p>
       <figure className="pv-figure">
@@ -140,7 +140,7 @@ function History({ weeks, goal }: { weeks: WeekLike[]; goal: number | null }) {
   const summary = chartSummary(weeks, goal)
   return (
     <section className="panel pv-panel" aria-labelledby="pv-history">
-      <h3 id="pv-history" className="pv-h">Last {weeks.length} weeks</h3>
+      <h2 id="pv-history" className="pv-h">Last {weeks.length} weeks</h2>
       <figure className="pv-figure">
         <svg viewBox={`0 0 ${b.width} ${b.height}`} className="pv-svg" role="img" aria-label={summary} data-chart="weeks" data-weeks={weeks.length}>
           {m.ticks.map((t) => (
@@ -212,7 +212,7 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
       )}
       {!showWeekly && (
         <div className="panel pv-panel">
-          <h3 className="pv-h">Weekly goal</h3>
+          <h2 className="pv-h">Weekly goal</h2>
           <p className="note">The weekly goal is hidden. Turn on “Show weekly goal” in Settings to use it.</p>
           <button type="button" className="secondary" onClick={onOpenSettings}>Open Settings</button>
         </div>

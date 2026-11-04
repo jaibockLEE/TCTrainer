@@ -67,7 +67,7 @@ export function GoalRecap({ progress }: { progress: DailyProgress }) {
   const left = [status.reviews.ok, status.recall.ok, status.answers.ok].filter((ok) => !ok).length
   return (
     <div className={`panel goal-recap${status.complete ? ' complete' : ''}`}>
-      <h3>Today's goal</h3>
+      <h2>Today's goal</h2>
       <AnimatedBar id={`${today()}:overall`} value={overallFraction(status)} className="overall" />
       <GoalSteps status={status} />
       <p className="goal-message" role="status">

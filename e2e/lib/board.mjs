@@ -316,7 +316,7 @@ export async function board() {
   await tab(page, 'Friends')
   await page.waitForSelector('section.lb #lb-step-h', { timeout: 6000 })
   let t = await lbText(page)
-  check('no "Friends" page heading: the section is labelled, and starts straight at its own step', !(await page.$('section.lb h2')) && (await page.$eval('section.lb', (e) => e.getAttribute('aria-label'))) === 'Friends' && !/^Friends\b/.test(t ?? ''), t ?? '')
+  check('no "Friends" page heading: the section is labelled, and starts straight at its own step', !(await page.$$eval('section.lb h2', (hs) => hs.some((h) => h.textContent.trim() === 'Friends'))) && (await page.$eval('section.lb', (e) => e.getAttribute('aria-label'))) === 'Friends' && !/^Friends\b/.test(t ?? ''), t ?? '')
   check('first visit: straight to "Find your group" (no opt-in step, no tick box, no hide/show wording)', /Find your group/.test(t ?? '') && /Join with a code/.test(t ?? '') && !(await page.$('.lb input[type=checkbox]')) && !/Turn on|Show me|Keep me hidden|Hide my rank|stay hidden|Compare your weekly/i.test(t ?? ''), t ?? '')
   check('first visit: nothing is fetched about other people', !fake.calls.some((c) => c.path === '/api/board' && c.m === 'GET'))
   await snap(page, 'groups-light-390')
@@ -426,7 +426,7 @@ export async function board() {
   check('after a minute Refresh fetches again', boardGets() > n0)
 
   // ---- settings: no privacy options any more ---------------------------------------------------------------------
-  await click(page, 'Settings')
+  await click(page, 'Friends settings')
   await waitText(page, /Friends settings/)
   check('settings: focus moves to the settings heading', (await focusedId(page)) === 'lb-step-h')
   t = await lbText(page)
@@ -443,7 +443,7 @@ export async function board() {
   await page.waitForSelector('table.lb-table', { timeout: 6000 })
 
   // ---- create a group: the code is shown once -------------------------------------------------------------------
-  await click(page, 'Settings')
+  await click(page, 'Friends settings')
   await waitText(page, /Friends settings/)
   await click(page, 'Join or create another group')
   await waitText(page, /Add another group/)
@@ -546,9 +546,9 @@ export async function board() {
   check('group without a stored copy: calm "rotate once" message, no panel', !(await page.$('.lb-code-panel')))
 
   // leave
-  await click(page, 'Settings')
+  await click(page, 'Friends settings')
   await waitText(page, /Friends settings/)
-  await click(page, 'Leave Study Club')
+  await click(page, 'Leave group, Study Club')
   check('leave asks first and says progress is not affected', /Leave Study Club\? You can join again with a code\. Your progress is not affected\./.test((await lbText(page)) ?? ''))
   await click(page, 'Leave group', '.lb-confirm button')
   await waitText(page, /You left Study Club/)
@@ -568,7 +568,7 @@ export async function board() {
   fake.offline = false
 
   // ---- delete my leaderboard data -------------------------------------------------------------------------------
-  await click(page, 'Settings')
+  await click(page, 'Friends settings')
   await waitText(page, /Friends settings/)
   await click(page, 'Delete my leaderboard data')
   t = await lbText(page)
@@ -605,7 +605,7 @@ export async function board() {
       check(`board table fits its box without clipping (${w}px, ${scheme})`, await p.evaluate(() => { const w = document.querySelector('.lb-table-wrap'); return w.scrollWidth <= w.clientWidth + 1 }))
       check(`every control on the board is at least 44px (${w}px, ${scheme})`, await p.$$eval('.lb button, .lb select, .lb input:not([type=radio]):not([type=checkbox])', (els) => els.filter((e) => e.offsetParent).every((e) => e.getBoundingClientRect().height >= 43.5)))
       await snap(p, `board-${scheme}-${w}`)
-      await click(p, 'Settings')
+      await click(p, 'Friends settings')
       await waitText(p, /Friends settings/)
       check(`no horizontal overflow, settings (${w}px, ${scheme})`, await noOverflow(p))
       check(`settings with custom names allowed shows the nickname field (${w}px, ${scheme})`, !!(await p.$('.lb-profile input:not([type=radio])')))
@@ -633,7 +633,7 @@ export async function board() {
       await p.type('.lb-code', 'abcd2345')
       await click(p, 'Join group')
       await p.waitForSelector('table.lb-table')
-      await click(p, 'Settings')
+      await click(p, 'Friends settings')
       await waitText(p, /Friends settings/)
       t = await lbText(p)
       check(`plain user (${w}px): settings offer "Join another group", never "create"`, /Join another group/.test(t ?? '') && !/create/i.test(t ?? ''))
@@ -777,7 +777,7 @@ export async function boardFocus() {
     const p = await newPage(ctx, { tag: TAG })
     const f = await open(p, { role: 'user', focus: FOCUS })
     await joinClass(p)
-    check('the weekly-focus card is not on the Friends tab any more (it lives on Home)', !(await p.$('.lb-focus')) && !/This week's focus|Practise this chapter|Practice this chapter/.test((await lbText(p)) ?? ''))
+    check('the weekly-focus card is not on the Friends tab any more (it lives on Home)', !(await p.$('.lb-focus')) && !/This week's focus|Practise this lesson|Practice this lesson/.test((await lbText(p)) ?? ''))
     check('the ranking control has a third segment, Focus', JSON.stringify(await segLabels(p)) === '["Weekly XP","Steady learners","Focus"]', JSON.stringify(await segLabels(p)))
     check('no edit controls for a plain user (no Weekly focus tool on the board)', !(await p.$('.lb-focus-admin')) && !f.calls.some((c) => /\/focus$/.test(c.path)))
 
@@ -791,12 +791,12 @@ export async function boardFocus() {
     check('focus ranking: ties share a rank (1, 1, 3, 4, 4, ...), and You are at 7 with 25 XP', JSON.stringify(rows.map((r) => r.rank)) === '["1","1","3","4","4","6","7","8","9","9"]' && /\(You\)/.test(rows[6].name) && rows[6].xp === '25', JSON.stringify(rows.map((r) => [r.rank, r.name, r.xp])))
     check('focus ranking: rows show focus XP (90, 90, 60 ...), not the weekly XP', rows[0].xp === '90' && rows[2].xp === '60' && rows.every((r) => r.cells === 4), JSON.stringify(rows.slice(0, 3)))
     const t = (await lbText(p)) ?? ''
-    check('focus view: just the explainer and the rows, no "you have earned" or rank sentence, no pressure wording', /Focus ranks the XP you earn this week in the focus chapters only/.test(t) && !/you have earned|You are number/.test(t) && !LOSS.test(t), t)
+    check('focus view: just the explainer and the rows, no "you have earned" or rank sentence, no pressure wording', /Focus ranks the XP you earn this week in the focus lessons only/.test(t) && !/you have earned|You are number/.test(t) && !LOSS.test(t), t)
     check('focus view: the Focus segment is the pressed one', await p.$eval('.lb-seg button[aria-pressed=true]', (b) => b.textContent === 'Focus'))
     check('focus view: no week is ever requested', !f.calls.some((c) => c.path === '/api/board' && c.query.week))
     await snap(p, 'focus-board-light-390')
 
-    await click(p, 'Settings')
+    await click(p, 'Friends settings')
     await waitText(p, /Friends settings/)
     check('a plain user has no Weekly focus tool in settings', !(await p.$('.lb-focus-admin')) && !/Weekly focus/.test((await lbText(p)) ?? ''))
     await click(p, 'Back to board')
@@ -825,32 +825,32 @@ export async function boardFocus() {
     check('admin tools: nothing is sent until Save (only a GET of the current setting)', f.calls.filter((c) => /\/focus$/.test(c.path)).every((c) => c.m === 'GET'))
     await p.evaluate(() => document.querySelector('.lb-focus-admin > .lb-check input').click())
     await p.waitForSelector('.lb-pick')
-    check('switching on asks for at least one chapter and keeps Save disabled', /Pick at least one chapter/.test(await p.$eval('.lb-focus-admin', (e) => e.innerText)) && (await p.$eval('.lb-focus-admin .buttons .primary', (b) => b.disabled)))
+    check('switching on asks for at least one lesson and keeps Save disabled', /Pick at least one lesson/.test(await p.$eval('.lb-focus-admin', (e) => e.innerText)) && (await p.$eval('.lb-focus-admin .buttons .primary', (b) => b.disabled)))
     await p.select('.lb-focus-admin .lb-select select', '2')
     check('book picker lists the lessons of the book with their titles', (await p.$$eval('.lb-pick li', (l) => l.length)) === 10 && /Braised Fish/.test(await p.$eval('.lb-pick', (e) => e.innerText)))
     check('a clickable lesson row is at least 44px tall', await p.$$eval('.lb-pick .lb-check', (ls) => ls.every((l) => l.getBoundingClientRect().height >= 43.5)))
     await clickLesson(p, 3); await clickLesson(p, 4)
-    check('chosen chapters show as chips: Book 2 · Lesson 3 and Lesson 4', JSON.stringify(await chipsText(p)) === JSON.stringify(['Book 2 · Lesson 3', 'Book 2 · Lesson 4']), JSON.stringify(await chipsText(p)))
+    check('chosen lessons show as chips: Book 2 · Lesson 3 and Lesson 4', JSON.stringify(await chipsText(p)) === JSON.stringify(['Book 2 · Lesson 3', 'Book 2 · Lesson 4']), JSON.stringify(await chipsText(p)))
     check('chip remove buttons are 44px and named', await p.$$eval('.lb-chip-x', (bs) => bs.length === 2 && bs.every((b) => { const r = b.getBoundingClientRect(); return r.width >= 43.5 && r.height >= 43.5 && /^Remove Book 2 lesson [34]$/.test(b.getAttribute('aria-label')) })))
     await snap(p, 'focus-admin-light-390')
     await click(p, 'Save focus')
-    await waitText(p, /Focus saved\. Class 3B will see these 2 chapters this week\./)
+    await waitText(p, /Focus saved\. Class 3B will see these 2 lessons this week\./)
     const put = f.calls.find((c) => /\/focus$/.test(c.path) && c.m === 'PUT')
     check('Save sends PUT {enabled, lessons, from:"now"} with X-TCT', put?.tct === '1' && put.body.enabled === true && JSON.stringify(put.body.lessons) === JSON.stringify(FOCUS) && put.body.from === 'now', JSON.stringify(put))
     check('the confirmation is calm and the live region carries it', /Focus saved/.test(await p.$eval('.lb-notice[role=status]', (e) => e.textContent)) && !LOSS.test(await p.$eval('.lb-notice', (e) => e.textContent)))
     check('Save is disabled again once nothing differs from what is saved', await p.$eval('.lb-focus-admin .buttons .primary', (b) => b.disabled))
 
-    // the limit: at most five chapters
+    // the limit: at most five lessons
     await p.select('.lb-focus-admin .lb-select select', '1')
     await clickLesson(p, 1); await clickLesson(p, 2); await clickLesson(p, 3)
-    check('five chapters chosen', (await chipsText(p)).length === 5, JSON.stringify(await chipsText(p)))
+    check('five lessons chosen', (await chipsText(p)).length === 5, JSON.stringify(await chipsText(p)))
     await clickLesson(p, 4)
     await waitText(p, /That is the most you can pick \(5\)/)
-    check('a sixth chapter is refused with a calm message and nothing changes', (await chipsText(p)).length === 5 && !(await p.$eval('.lb-pick li:nth-child(4) input', (i) => i.checked)))
+    check('a sixth lesson is refused with a calm message and nothing changes', (await chipsText(p)).length === 5 && !(await p.$eval('.lb-pick li:nth-child(4) input', (i) => i.checked)))
     await snap(p, 'focus-admin-limit-light-390')
     // go back to the saved two
     for (const n of [1, 2, 3]) await clickLesson(p, n)
-    check('removing chapters frees places again', JSON.stringify(await chipsText(p)) === JSON.stringify(['Book 2 · Lesson 3', 'Book 2 · Lesson 4']))
+    check('removing lessons frees places again', JSON.stringify(await chipsText(p)) === JSON.stringify(['Book 2 · Lesson 3', 'Book 2 · Lesson 4']))
 
     // the board now has the Focus segment
     await waitFor(p, () => document.querySelectorAll('.lb-controls .lb-seg button').length === 3)
@@ -875,7 +875,7 @@ export async function boardFocus() {
     await joinClass(p)
     await waitText(p, /Admin tools/)
     await p.waitForSelector('.lb-focus-admin .lb-pick')
-    check('an existing focus is loaded into the tool: switched on with its chapters', (await chipsText(p)).length === 2)
+    check('an existing focus is loaded into the tool: switched on with its lessons', (await chipsText(p)).length === 2)
     f.groups[0].myRole = 'member' // admin rights removed behind the client's back
     await p.evaluate(() => [...document.querySelectorAll('.lb-chip-x')][1].click())
     await click(p, 'Save focus')

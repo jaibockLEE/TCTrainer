@@ -7,17 +7,15 @@ function statusText(b: BookStatus): string {
   return 'Online only'
 }
 
-/** Compact control for a book's header in the lesson list. */
+/** Compact control on its own row under a book's header in the lesson list (not inside the <summary>: a button there is a nested interactive control). */
 export function OfflineChip({ book }: { book: number }) {
   const { books } = useBooks()
   const b = books.find((x) => x.book === book)
   if (!b) return null
-  // Inside <summary>: don't let the button open or close the book.
-  const act = (e: React.MouseEvent, fn: () => void) => { e.preventDefault(); e.stopPropagation(); fn() }
 
   if (b.progress !== undefined) {
     return (
-      <span className="offline-chip busy" aria-label={`Saving Book ${book}: ${Math.floor(b.progress * 100)}%`}>
+      <span className="offline-chip busy" role="img" aria-label={`Saving Book ${book}: ${Math.floor(b.progress * 100)}%`}>
         <span className="chip-bar"><span style={{ width: `${b.progress * 100}%` }} /></span>
         {Math.floor(b.progress * 100)}%
       </span>
@@ -25,8 +23,8 @@ export function OfflineChip({ book }: { book: number }) {
   }
   if (b.have === b.total) return <span className="offline-chip done" title="Audio and stroke data saved on this device">✓ Offline</span>
   return (
-    <button className="offline-chip" onClick={(e) => act(e, () => saveBook(book))} title="Save this book's audio and stroke data for offline use">
-      ⬇ {b.saved && b.have > 0 ? 'Finish saving' : 'Save offline'} <small>{formatBytes(b.bytes)}</small>
+    <button type="button" className="offline-chip" onClick={() => saveBook(book)} aria-label={`${b.saved && b.have > 0 ? 'Finish saving' : 'Save offline'}, Book ${book}, ${formatBytes(b.bytes)}`} title="Save this book's audio and stroke data for offline use">
+      <span aria-hidden="true">⬇</span> {b.saved && b.have > 0 ? 'Finish saving' : 'Save offline'} <small>{formatBytes(b.bytes)}</small>
     </button>
   )
 }

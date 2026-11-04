@@ -115,8 +115,9 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, due
           if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(at - 1) }
         }}
       >
+        {/* Slides that are not showing are inert: out of the tab order and the accessibility tree (arrows, dots and the arrow keys move between them). */}
         {slides.map((s, i) => (
-          <div key={s} className="car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} data-slide={s}>
+          <div key={s} className="car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} data-slide={s} inert={count > 1 && i !== at}>
             {s === 'focus' ? (
               <FocusCard
                 lessons={focus.lessons} index={index} onGuided={onGuided}
@@ -126,7 +127,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, due
               <GoalSlide dueCount={dueCount} dailyGoal={dailyGoal} onReviewDue={onReviewDue} onExercise={onExercise} onChangeGoal={onChangeGoal} />
             ) : s === 'practice' ? (
               <section className="focus-slide-card practice-slide" aria-labelledby="home-practice-h">
-                <h3 id="home-practice-h" className="focus-slide-h">Practice a previous lesson</h3>
+                <h2 id="home-practice-h" className="focus-slide-h">Practice a previous lesson</h2>
                 <ul className="practice-list">
                   {practice.rows.map(({ entry: e, pct }) => (
                     <li key={e.id} data-lesson={e.id}>
@@ -147,7 +148,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, due
               </section>
             ) : entry && next && (
               <section className="focus-slide-card continue-slide" aria-labelledby="home-continue-h">
-                <h3 id="home-continue-h" className="focus-slide-h">{next.resume || next.completed > 0 ? 'Pick up where you left off' : 'Start here'}</h3>
+                <h2 id="home-continue-h" className="focus-slide-h">{next.resume || next.completed > 0 ? 'Pick up where you left off' : 'Start here'}</h2>
                 <p className="continue-where"><strong>Book {entry.book} · Lesson {entry.lesson}</strong></p>
                 <p className="note small continue-title"><span lang="zh-TW">{entry.title.zh}</span> · {entry.title.en}</p>
                 <p className="note small continue-hint">

@@ -63,7 +63,7 @@ function CodePanel({ title, code, onDone }: { title: string; code: string; onDon
   }
   return (
     <div className="lb-code-panel" role="group" aria-labelledby="lb-code-h">
-      <h3 id="lb-code-h" tabIndex={-1} ref={headRef}>{title}</h3>
+      <h2 id="lb-code-h" tabIndex={-1} ref={headRef}>{title}</h2>
       <p>Send this invite link to the people you want in your group. They tap it, sign in, and join with one tap.</p>
       <label className="lb-field">
         <span>Invite link</span>
@@ -177,7 +177,7 @@ function JoinForm({ s, say }: { s: BoardState; say: (m: string) => void }) {
   }
   return (
     <form className="lb-card lb-form" onSubmit={submit}>
-      <h3>Join with a code</h3>
+      <h2>Join with a code</h2>
       <label className="lb-field">
         <span>Group code ({CODE_LENGTH} characters)</span>
         <input
@@ -215,7 +215,7 @@ function CreateForm({ s, onCreated }: { s: BoardState; onCreated: (code: string,
   }
   return (
     <form className="lb-card lb-form" onSubmit={submit}>
-      <h3>Create a group</h3>
+      <h2>Create a group</h2>
       <label className="lb-field">
         <span>Group name</span>
         <input value={name} onChange={(e) => { setName(e.target.value); setErr('') }} maxLength={60} autoComplete="off" aria-invalid={!!problem} aria-describedby="lb-create-help" />
@@ -232,7 +232,7 @@ function CreateForm({ s, onCreated }: { s: BoardState; onCreated: (code: string,
 function GroupsEntry({ s, me, say, onCreated, onBack }: { s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string) => void; onBack?: () => void }) {
   return (
     <>
-      <h3 id="lb-step-h" tabIndex={-1}>{onBack ? 'Add another group' : 'Find your group'}</h3>
+      <h2 id="lb-step-h" tabIndex={-1}>{onBack ? 'Add another group' : 'Find your group'}</h2>
       {!onBack && <p>{me.canCreateGroups ? 'Join a group with a code, or start one and share its code.' : 'Ask your teacher or group admin for a code, then join with it below.'}</p>}
       <JoinForm s={s} say={say} />
       {me.canCreateGroups && <CreateForm s={s} onCreated={onCreated} />}
@@ -339,8 +339,8 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
   return (
     <>
       <div className="lb-top">
-        <h3 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h3>
-        <button type="button" className="secondary lb-gear" onClick={openSettings}>Settings</button>
+        <h2 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h2>
+        <button type="button" className="secondary lb-gear" onClick={openSettings}>Friends settings</button>
       </div>
       {me.groups.length > 1 && (
         <label className="lb-field lb-select">
@@ -550,7 +550,7 @@ function ManageGroups({ s, me, say, onCreated, onCode, showCreate }: {
   const asGroup: BoardGroup | null = cur && { id: cur.id, name: cur.name, role: cur.mine ? 'owner' : 'admin', memberCount: cur.memberCount, canManage: true, focus: { enabled: false, lessons: [] } }
   return (
     <section className="lb-card lb-manage" aria-labelledby="lb-manage-h">
-      <h3 id="lb-manage-h">Admin tools</h3>
+      <h2 id="lb-manage-h">Admin tools</h2>
       {me.role === 'super' && <p className="note">You can see and manage every group, including ones you are not in.</p>}
       <Problem>{err}</Problem>
       {groups === null && !err && <p className="note">Loading groups...</p>}
@@ -596,24 +596,24 @@ function Settings({ s, me, say, onBack, onAdd }: {
   return (
     <div className="lb-settings">
       <div className="lb-top">
-        <h3 id="lb-step-h" tabIndex={-1}>Friends settings</h3>
+        <h2 id="lb-step-h" tabIndex={-1}>Friends settings</h2>
         <button type="button" className="secondary lb-gear" onClick={onBack}>Back to board</button>
       </div>
       <Problem>{err}</Problem>
 
       <div className="lb-card">
-        <h4>Nickname and emoji</h4>
+        <h3>Nickname and emoji</h3>
         <ProfileFields me={me} draft={draft} onChange={setDraft} idPrefix="set" />
         <div className="buttons"><button type="button" className="primary" disabled={s.busy || unchanged || draftInvalid(me, draft)} onClick={save}>Save</button></div>
       </div>
 
       <div className="lb-card">
-        <h4>Your groups</h4>
+        <h3>Your groups</h3>
         {me.groups.map((g) => (
           <div key={g.id} className="lb-group">
             <p><strong>{g.name}</strong> <span className="lb-tag">{roleLabel(g.role)}</span></p>
             <div className="buttons">
-              <button type="button" className="secondary" onClick={() => setLeaving(g.id)} aria-label={`Leave ${g.name}`}>Leave group</button>
+              <button type="button" className="secondary" onClick={() => setLeaving(g.id)} aria-label={`Leave group, ${g.name}`}>Leave group</button>
             </div>
             {leaving === g.id && <Confirm text={`Leave ${g.name}? You can join again with a code. Your progress is not affected.`} yes="Leave group" danger busy={s.busy} onYes={() => leave(g)} onNo={() => setLeaving(null)} />}
           </div>
@@ -622,7 +622,7 @@ function Settings({ s, me, say, onBack, onAdd }: {
       </div>
 
       <div className="lb-card">
-        <h4>Delete my leaderboard data</h4>
+        <h3>Delete my leaderboard data</h3>
         <p>This removes your nickname, emoji and weekly scores and takes you out of every group. Your progress and sync are not affected.</p>
         {deleting
           ? <Confirm text="Delete my leaderboard data for good? You can join a group again later." yes="Delete my leaderboard data" danger busy={s.busy} onYes={wipe} onNo={() => setDeleting(false)} />

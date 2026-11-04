@@ -31,10 +31,10 @@ export async function homeGuided() {
       exName: ex.querySelector('h2')?.textContent,
     }
   })
-  check('Due words / Weak words controls sit right below the strip and above the Exercises section (not inside it)', order.adjacent && order.stacked && !order.inExercises && order.btns.length === 2 && order.btns.every((h) => h >= 43.5) && order.exName === 'Study', JSON.stringify(order))
+  check('Due words / Weak words controls sit right below the strip and above the Exercises section (not inside it)', order.adjacent && order.stacked && !order.inExercises && order.btns.length === 2 && order.btns.every((h) => h >= 43.5) && order.exName === 'Practice', JSON.stringify(order))
   check('the level/XP bar is the first thing on Home, once', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1))
   check('no horizontal overflow at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
-  check('Today\'s goal is a slide in the strip (not a separate card on Home): one "Today\'s goal" heading, inside the carousel', await page.evaluate(() => !document.querySelector('.daily-goal') && [...document.querySelectorAll('.home h2, .home h3')].filter((h) => /Today.s goal/.test(h.textContent)).every((h) => !!h.closest('.carousel [data-slide="goal"]')) && document.querySelectorAll('.car-slide[data-slide="goal"] h3').length === 1))
+  check('Today\'s goal is a slide in the strip (not a separate card on Home): one "Today\'s goal" heading, inside the carousel', await page.evaluate(() => !document.querySelector('.daily-goal') && [...document.querySelectorAll('.home h2, .home h3')].filter((h) => /Today.s goal/.test(h.textContent)).every((h) => !!h.closest('.carousel [data-slide="goal"]')) && document.querySelectorAll('.car-slide[data-slide="goal"] h2').length === 1))
   check('the level is a number in a ring (progressbar) in the one XP box, with the weekly bar to its right', await page.evaluate(() => {
     const ring = document.querySelector('.xp-card .xp-ring'); const w = document.querySelector('.xp-card .xp-week [role="progressbar"]')
     return !!ring && ring.getAttribute('role') === 'progressbar' && /^\d+$/.test(ring.textContent.trim()) && !!ring.getAttribute('aria-valuetext') && !!w && w.getBoundingClientRect().left >= ring.getBoundingClientRect().right - 1
@@ -95,7 +95,7 @@ async function carouselChecks() {
   await p.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
   await p.waitForFunction(() => /The Braised Fish Is Very Delicious/.test(document.querySelector('.car-slide')?.textContent ?? ''), { timeout: 8000 }).catch(() => {})
   const first = await p.$eval('.car-slide[data-slide="focus"]', (e) => e.innerText.replace(/\s+/g, ' '))
-  check('slide 1 is "This week\'s focus" with both chapters as Book · Lesson', /This week's focus/.test(first) && /Book 2 · Lesson 3/.test(first) && /Book 2 · Lesson 4/.test(first), first)
+  check('slide 1 is "This week\'s focus" with both lessons as Book · Lesson', /This week's focus/.test(first) && /Book 2 · Lesson 3/.test(first) && /Book 2 · Lesson 4/.test(first), first)
   check('the carousel sits right under the XP box', await p.evaluate(() => document.querySelector('.xp-card')?.nextElementSibling?.classList.contains('carousel')))
   check('only one fetch of /api/board/me, and only because the learner is signed in with Friends on', f.calls.filter((c) => c.path === '/api/board/me').length === 1)
   const ui = await p.evaluate(() => ({
@@ -106,7 +106,7 @@ async function carouselChecks() {
   }))
   check('three dots (focus, continue, goal; the first current) and prev/next arrows (prev disabled), all at least 44px tall', ui.dots.length === 3 && ui.dots[0].cur === 'true' && ui.dots[1].cur === null && ui.dots[2].cur === null && ui.arrows.length === 2 && ui.arrows[0].dis && !ui.arrows[1].dis && [...ui.dots, ...ui.arrows].every((b) => b.h >= 43.5) && ui.arrows.every((a) => a.w >= 43.5), JSON.stringify(ui))
   check('the carousel is announced as a carousel and the "x" is 44px tall', ui.region === 'carousel' && ui.x >= 43.5)
-  check('one "Practice this chapter" button per chapter, 44px tall, each named for its chapter', ui.practice.length === 2 && ui.practice.every((b) => b.t === 'Practice this chapter' && b.h >= 43.5) && /Book 2 lesson 3/.test(ui.practice[0].l), JSON.stringify(ui.practice))
+  check('one "Practice this lesson" button per lesson, 44px tall, each named for its lesson', ui.practice.length === 2 && ui.practice.every((b) => b.t === 'Practice this lesson' && b.h >= 43.5) && /Book 2 lesson 3/.test(ui.practice[0].l), JSON.stringify(ui.practice))
   await p.screenshot({ path: resolve(ARTIFACTS, 'home-carousel-focus-390.png') })
   // next arrow moves to the continue slide, the dot follows
   await p.click('.car-arrow[aria-label="Next card"]')
@@ -131,7 +131,7 @@ async function carouselChecks() {
   check('Start/Continue on slide 2 opens the guided lesson', await exists(p, '.guided-app'))
   await p.close()
 
-  // ---- Practice this chapter opens that lesson; the x hides the focus for the week -----------
+  // ---- Practice this lesson opens that lesson; the x hides the focus for the week -----------
   const q = await newPage(ctx, { tag: 'HC2' })
   const f2 = await open(q, { role: 'user', focus: FOCUS, joined: true })
   await q.waitForSelector('.carousel[data-slides="3"]', { timeout: 10000 })
@@ -159,7 +159,7 @@ async function carouselChecks() {
   await q.evaluate(() => { document.querySelector('.car-slide[data-slide="focus"] .lb-practise')?.scrollIntoView({ block: 'center' }) })
   await q.click('.car-slide[data-slide="focus"] .lb-practise').catch(() => {})
   await q.waitForSelector('.guided-app', { timeout: 10000 }).catch(() => {})
-  check('"Practice this chapter" opens that guided lesson (Book 2 Lesson 3) from the Study tab', await exists(q, '.guided-app'))
+  check('"Practice this lesson" opens that guided lesson (Book 2 Lesson 3) from the Study tab', await exists(q, '.guided-app'))
   await q.close()
 
   // ---- focus + finished lessons: three slides, focus first, then continue, then practice --------------

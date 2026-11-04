@@ -63,7 +63,7 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
   }
   return (
     <div className="lb-card lb-invite" role="group" aria-labelledby="lb-invite-h">
-      <h3 id="lb-invite-h" tabIndex={-1} ref={headRef}>You've been invited to join a group</h3>
+      <h2 id="lb-invite-h" tabIndex={-1} ref={headRef}>You've been invited to join a group</h2>
       <p>Invite code: <span className="lb-invite-code">{showCode(code)}</span></p>
       {p && <JoinIdentity id="lb-invite" profile={p} nick={nick} avatar={avatar} nickRef={nickRef} onNick={(v) => { setDraft(v); setErr('') }} onAvatar={(a) => { setAvDraft(a); setErr('') }} />}
       <p className="lb-join-notice">{joinNotice(shownNick, avatar)}</p>

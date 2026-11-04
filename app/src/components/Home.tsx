@@ -138,7 +138,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
         {leeches > 0 && <p className="note">{leeches} tricky card{leeches === 1 ? ' is' : 's are'} in your weak words.</p>}
       </section>
       <div className="today panel">
-        <h2>Study</h2>
+        <h2>Practice</h2>
         <ul className="exercise-list">
           {EXERCISES.map((e) => {
             const s = summaries[e.id]
@@ -179,8 +179,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
               <summary>
                 <span className="book-name">Book {book}</span>
                 <span className="book-meta">{lessons.length} lessons</span>
-                <OfflineChip book={book} />
               </summary>
+              <div className="book-offline"><OfflineChip book={book} /></div>
               <label className="radio select-all">
                 <input
                   type="checkbox"

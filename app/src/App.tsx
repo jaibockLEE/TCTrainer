@@ -75,6 +75,8 @@ function AppMain() {
   // Optional account: start/stop the sync engine with the session (does nothing when accounts are off).
   useSyncBoot()
 
+  // The Study tab covers the home screen and everything opened from it (a lesson page); Friends only when that tab exists.
+  const studyActive = view.name !== 'settings' && view.name !== 'progress' && !(view.name === 'friends' && friends)
   const start = (title: string, cards: StudyCard[], options: SessionOptions = {}) =>
     setView((back) => ({ name: 'review', title, cards, options, back }))
 
@@ -120,11 +122,11 @@ function AppMain() {
         {view.name === 'friends' && friends && <Leaderboard onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />}
         {view.name === 'settings' && <SettingsView onOpenProgress={() => setView({ name: 'progress' })} />}
       </main>
-      <nav className="tabs">
-        <button className={view.name !== 'settings' && view.name !== 'progress' && !(view.name === 'friends' && friends) ? 'active' : ''} onClick={() => setView({ name: 'home' })}>Study</button>
+      <nav className="tabs" aria-label="Main">
+        <button className={studyActive ? 'active' : ''} aria-current={studyActive ? 'page' : undefined} onClick={() => setView({ name: 'home' })}>Study</button>
         <button className={view.name === 'progress' ? 'active' : ''} aria-current={view.name === 'progress' ? 'page' : undefined} onClick={() => setView({ name: 'progress' })}>Progress</button>
         {friends && <button className={view.name === 'friends' ? 'active' : ''} aria-current={view.name === 'friends' ? 'page' : undefined} onClick={() => setView({ name: 'friends' })}>Friends</button>}
-        <button className={view.name === 'settings' ? 'active' : ''} onClick={() => setView({ name: 'settings' })}>Settings</button>
+        <button className={view.name === 'settings' ? 'active' : ''} aria-current={view.name === 'settings' ? 'page' : undefined} onClick={() => setView({ name: 'settings' })}>Settings</button>
       </nav>
     </div>
   )

@@ -17,6 +17,7 @@
 .mastery-badge.is-mastered .mb-fill { stroke: var(--mastered); }
 .mb-text { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; }
 .mb-text strong { font-size: 1rem; }
+.mb-plain { flex-basis: 100%; color: var(--muted); font-size: 0.8rem; }
 .mb-mastered, .mastery-mini.is-mastered { display: inline-flex; align-items: center; gap: 4px; color: var(--mastered); font-weight: 700; font-size: 0.85rem; }
 .mb-icon { flex-shrink: 0; vertical-align: -2px; }
 

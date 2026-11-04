@@ -93,7 +93,7 @@ jobs:
         include:
           - { name: lesson, suites: 'lesson' }                                     # ~11m
           - { name: write, suites: 'write,landing,move' }                           # ~9.5m
-          - { name: xp-home, suites: 'xp,home,sentences' }                         # ~5m
+          - { name: xp-home, suites: 'xp,home,sentences,a11y' }                  # ~7m
           - { name: mic-data, suites: 'mic,dexie,offline,invite' }                 # ~5.5m
           - { name: board-account, suites: 'board,account,progress,mastery' }      # ~5m
     steps:

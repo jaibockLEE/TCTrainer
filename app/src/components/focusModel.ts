@@ -30,7 +30,7 @@ export function booksOf(index: readonly LessonIndexEntry[]): BookGroup[] {
 }
 
 export interface ToggleResult { lessons: string[]; /** True when the pick was refused because the limit is reached. */ refused: boolean }
-/** Adds or removes a chapter. Adding past the limit is refused (nothing changes). Result stays in book/lesson order. */
+/** Adds or removes a lesson. Adding past the limit is refused (nothing changes). Result stays in book/lesson order. */
 export function toggleChapter(selected: readonly string[], id: string, max = MAX_FOCUS_LESSONS): ToggleResult {
   if (selected.includes(id)) return { lessons: selected.filter((x) => x !== id), refused: false }
   if (selected.length >= max) return { lessons: [...selected], refused: true }
@@ -42,7 +42,7 @@ export interface FocusDraft { enabled: boolean; lessons: string[]; from: 'now' |
 /** The draft an admin starts from: what is saved now, starting this week. */
 export const draftFromSettings = (s: FocusSettings): FocusDraft => ({ enabled: s.focus.enabled, lessons: [...s.focus.lessons], from: 'now' })
 
-/** Whether Save makes sense: a switched-on focus needs 1 to 5 chapters, and an untouched draft needs no saving. */
+/** Whether Save makes sense: a switched-on focus needs 1 to 5 lessons, and an untouched draft needs no saving. */
 export function canSaveFocus(draft: FocusDraft, saved: FocusSettings | null): boolean {
   if (draft.enabled && (draft.lessons.length < 1 || draft.lessons.length > MAX_FOCUS_LESSONS)) return false
   if (!saved) return false
@@ -55,7 +55,7 @@ export function savedMessage(group: string, draft: FocusDraft, now: number): str
   if (!draft.enabled) return `Weekly focus is off for ${group}. Past weeks keep their focus.`
   const n = draft.lessons.length
   const when = draft.from === 'next' ? `from next week (${shortDate(addDays(currentWeekUtc(now), 7))})` : 'this week'
-  return `Focus saved. ${group} will see ${n === 1 ? 'this chapter' : `these ${n} chapters`} ${when}.`
+  return `Focus saved. ${group} will see ${n === 1 ? 'this lesson' : `these ${n} lessons`} ${when}.`
 }
 
 /** A note about a change that is saved but not started yet. */
@@ -72,21 +72,21 @@ export function focusSupportLine(board: BoardData, now: number): string {
   const xp = board.me.xp
   if (!isCurrentWeek(board.week, now)) {
     const label = board.week === addDays(currentWeekUtc(now), -7) ? 'Last week' : `In the week of ${shortDate(board.week)}`
-    return `${label} you earned ${xpText(xp)} in the focus chapters.`
+    return `${label} you earned ${xpText(xp)} in the focus lessons.`
   }
-  if (xp === 0) return 'Practice a focus chapter and your focus XP starts here.'
-  return `This week you have earned ${xpText(xp)} in the focus chapters.`
+  if (xp === 0) return 'Practice a focus lesson and your focus XP starts here.'
+  return `This week you have earned ${xpText(xp)} in the focus lessons.`
 }
 
 /** What the focus board counts, said once, plainly. */
-export const FOCUS_EXPLAINER = 'Focus ranks the XP you earn this week in the focus chapters only. Reviews of words from those chapters count too.'
+export const FOCUS_EXPLAINER = 'Focus ranks the XP you earn this week in the focus lessons only. Reviews of words from those lessons count too.'
 
 /** True when the focus view should be on offer for a group. */
 export const focusOn = (g: { focus?: { enabled: boolean } } | undefined): boolean => g?.focus?.enabled === true
 
 // ---- the Study tab carousel ---------------------------------------------------------------------------
 
-/** The chapters to practice this week across all of a learner's groups: switched-on groups only, no repeats, in book/lesson order. */
+/** The lessons to practice this week across all of a learner's groups: switched-on groups only, no repeats, in book/lesson order. */
 export function focusLessonsOf(groups: readonly { focus: { enabled: boolean; lessons: string[] } }[] | null | undefined): string[] {
   const seen = new Set<string>()
   for (const g of groups ?? []) {

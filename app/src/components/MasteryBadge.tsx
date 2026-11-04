@@ -37,6 +37,7 @@ export function MasteryBadge({ pct, badge = null, variant = 'card' }: { pct: num
       </svg>
       <span className="mb-text" aria-hidden="true">
         <strong>{masteryText(pct)}</strong>
+        <small className="mb-plain">How well you know this lesson</small>
         {mastered && <span className="mb-mastered"><CheckIcon /> Mastered</span>}
       </span>
     </div>

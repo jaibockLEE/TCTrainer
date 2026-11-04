@@ -119,7 +119,8 @@
 
 /* summary */
 .gl-summary { padding-top: 4vh; }
-.gl-summary h2 { font-size: 1.5rem; text-align: center; }
+.gl-summary h1 { font-size: 1.5rem; text-align: center; }
+.gl-summary h2 { font-size: 1.17rem; margin: 1em 0; }
 .gl-summary > .note { text-align: center; }
 .gl-stats { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
 .gl-stats strong { display: block; font-size: 1.8rem; }
@@ -137,8 +138,8 @@
 /* entry card on the lesson page */
 .guided-card { display: flex; flex-direction: column; gap: 6px; border-color: var(--accent); }
 .guided-card h3 { margin: 0; }
-.guided-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; }
-.guided-meta span { background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
+.guided-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; list-style: none; margin: 0; padding: 0; }
+.guided-meta li { background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
 .guided-card .primary { min-height: 48px; margin-top: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
