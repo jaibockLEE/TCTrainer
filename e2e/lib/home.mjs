@@ -16,9 +16,9 @@ export async function homeGuided() {
   const label = await text(page, '.continue-slide')
   check('the continue slide names the lesson and has a progress hint', /Book \d+ · Lesson \d+/.test(label ?? '') && /of \d+ in Book \d+, \d+ completed overall/.test(label ?? ''), label ?? '')
   check('the continue slide has a Continue/Start button', await exists(page, '.carousel-continue'))
-  check('lesson list rows have a Guided button', await exists(page, '.lesson-guided'))
+  check('lesson list rows have a Start / Do again button', await exists(page, '.lesson-guided'))
   const practice = await page.evaluate(() => [...document.querySelectorAll('.review-panel button')].map((b) => b.textContent ?? ''))
-  check('the review controls offer Review due words with a count (or Nothing due) and Practice weak words', practice.some((t) => /^(Review due words \(\d+\)|Nothing due)$/.test(t.trim())) && practice.some((t) => /^Practice weak words/.test(t.trim())), practice.join(' | '))
+  check('the review controls offer Review N due words (or Nothing due) and Practice weak words', practice.some((t) => /^(Review \d+ due words?|Nothing due)$/.test(t.trim())) && practice.some((t) => /^Practice weak words/.test(t.trim())), practice.join(' | '))
   const order = await page.evaluate(() => {
     const home = document.querySelector('.home'); const kids = [...home.children]
     const strip = document.querySelector('.carousel'); const rev = document.querySelector('.review-panel'); const ex = document.querySelector('.today')
@@ -32,7 +32,7 @@ export async function homeGuided() {
       exName: ex.querySelector('h2')?.textContent,
     }
   })
-  check('Due words / Weak words controls sit right below the strip and above the Exercises section (not inside it)', order.adjacent && order.stacked && !order.inExercises && order.btns.length === 2 && order.btns.every((h) => h >= 43.5) && order.exName === 'Practice', JSON.stringify(order))
+  check('Due words / Weak words controls sit right below the strip and above the Exercises section (not inside it)', order.adjacent && order.stacked && !order.inExercises && order.btns.length === 2 && order.btns.every((h) => h >= 43.5) && order.exName === 'Practice by skill', JSON.stringify(order))
   check('the level/XP bar is the first thing on Home, once', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1))
   check('no horizontal overflow at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
   check('Today\'s goal is a slide in the strip (not a separate card on Home): one "Today\'s goal" heading, inside the carousel', await page.evaluate(() => !document.querySelector('.daily-goal') && [...document.querySelectorAll('.home h2, .home h3')].filter((h) => /Today.s goal/.test(h.textContent)).every((h) => !!h.closest('.carousel [data-slide="goal"]')) && document.querySelectorAll('.car-slide[data-slide="goal"] h2').length === 1))

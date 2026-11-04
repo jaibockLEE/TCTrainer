@@ -10,7 +10,7 @@ export default {
   steps: [
     {
       caption: 'Open TC Trainer. Tap Start.',
-      detail: 'The Start button on the Study page begins the next guided lesson for you.',
+      detail: 'The Start button on the Study page begins the next lesson for you.',
       shot: 'start', tap: { text: 'Start', exact: true },
     },
     {

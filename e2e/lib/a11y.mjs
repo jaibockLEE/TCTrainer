@@ -134,7 +134,7 @@ async function screens({ width, height, scheme, zoom = false }) {
     const nr = n.getBoundingClientRect()
     return { clippedName: n.scrollWidth > n.clientWidth + 1, overlap: nr.right > c.left + 1 && nr.left < c.right, guidedOut: !!g && (g.right > l.right + 1 || g.left < l.left) }
   }))
-  check(`Study (${label}): lesson rows keep name, count and Guided button apart (no overlap, nothing outside the row)`, rows.length > 0 && rows.every((r) => !r.clippedName && !r.overlap && !r.guidedOut), JSON.stringify(rows.find((r) => r.clippedName || r.overlap || r.guidedOut)))
+  check(`Study (${label}): lesson rows keep name, count and Start button apart (no overlap, nothing outside the row)`, rows.length > 0 && rows.every((r) => !r.clippedName && !r.overlap && !r.guidedOut), JSON.stringify(rows.find((r) => r.clippedName || r.overlap || r.guidedOut)))
   if (!zoom) {
     const t44 = await page.evaluate(() => {
       const bad = []
@@ -307,7 +307,7 @@ async function guided() {
   await page.click('.guided-card .primary')
   await guidedUp(page)
   const ho = await page.evaluate(headingOutline)
-  check('Guided lesson: one h1 ("Guided lesson", visually hidden), step headings are h2', ho.h1 === 1 && ho.titles[0] === 'Guided lesson' && ho.jumps.length === 0, JSON.stringify(ho))
+  check('Lesson: one h1 ("Lesson", visually hidden), step headings are h2', ho.h1 === 1 && ho.titles[0] === 'Lesson' && ho.jumps.length === 0, JSON.stringify(ho))
   const said = []
   let missed = false
   await playRun(page, {

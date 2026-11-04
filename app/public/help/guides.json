@@ -76,7 +76,7 @@
         {
           "n": 1,
           "text": "Open TC Trainer. Tap Start.",
-          "detail": "The Start button on the Study page begins the next guided lesson for you."
+          "detail": "The Start button on the Study page begins the next lesson for you."
         },
         {
           "n": 2,
@@ -162,11 +162,11 @@
         {
           "n": 4,
           "text": "Today’s goal has three parts. Finish all three to keep your streak.",
-          "detail": "The three parts: review the words that are due, do one speaking, writing or guided lesson, and answer your daily number of questions."
+          "detail": "The three parts: review the words that are due, do one speaking, writing or lesson, and answer your daily number of questions."
         },
         {
           "n": 5,
-          "text": "Tap Review due words. These words are ready to be practised again.",
+          "text": "Tap the Review button (it shows how many words are due). These words are ready to be practised again.",
           "detail": "The number in brackets is how many are waiting. When it says Nothing due, you are done for today."
         },
         {

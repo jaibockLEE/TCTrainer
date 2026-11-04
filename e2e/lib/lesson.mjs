@@ -154,7 +154,7 @@ export async function guidedRun() {
   check('Book 1 Lesson 1: guided card present', await exists(page, '.guided-card'))
   await openLessonPage(page, T.book, T.lesson)
   check(`${label}: guided card present`, await exists(page, '.guided-card'), await text(page, '.guided-card'))
-  check('guided card shows Start button', (await text(page, '.guided-card .primary')) === 'Start guided lesson')
+  check('guided card shows Start button', (await text(page, '.guided-card .primary')) === 'Start lesson')
   await shot(page, 'light-lesson-page')
   const lessonJson = loadLessonJson(T.id)
   const netWords = netAll
@@ -211,7 +211,7 @@ export async function guidedRun() {
   const xpAfterR1 = day?.xp ?? 0
   await leaveSummary(page)
   await page.waitForSelector('.lesson-head'); await nap(page, 100, 500)
-  check('back on lesson page with "Completed" badge', /Completed/.test(await text(page, '.guided-card')) && (await text(page, '.guided-card .primary')) === 'Practice again', await text(page, '.guided-card'))
+  check('back on lesson page with "Completed" badge', /Completed/.test(await text(page, '.guided-card')) && (await text(page, '.guided-card .primary')) === 'Do again', await text(page, '.guided-card'))
 
   // ---- R2: lose all hearts -------------------------------------------------------------
   console.log('\n== R2: hearts, restart, continue without hearts ==')
@@ -229,7 +229,7 @@ export async function guidedRun() {
       log.ooh.push(msg)
       await shot(p, `light-out-of-hearts-${oohSeen}`)
       if (oohSeen === 1) {
-        await clickText(p, 'Restart exercises'); await nap(p, 100, 300)
+        await clickText(p, 'Restart questions'); await nap(p, 100, 300)
         log.afterRestart = { hearts: await heartsNow(p), step: (await readStep(p))?.id, progress: await p.$eval('.gl-bar', (e) => e.getAttribute('aria-valuenow')) }
       } else {
         await clickText(p, 'Continue without hearts'); await nap(p, 100, 300)
@@ -239,7 +239,7 @@ export async function guidedRun() {
   })
   check('hearts hit 0 -> Out of hearts (1st)', (logB.ooh?.length ?? 0) >= 1 && /Out of hearts/.test(logB.ooh[0]), logB.ooh?.[0])
   console.log('R2 types:', logB.types.join(','))
-  check('Restart exercises refills hearts to 5', logB.afterRestart?.hearts === 5, JSON.stringify(logB.afterRestart))
+  check('Restart questions refills hearts to 5', logB.afterRestart?.hearts === 5, JSON.stringify(logB.afterRestart))
   check('lost all hearts again -> Out of hearts (2nd)', (logB.ooh?.length ?? 0) === 2)
   check('Continue without hearts hides hearts and run proceeds', logB.afterNoHearts && !logB.afterNoHearts.heartsShown && await exists(page, '.gl-summary'), JSON.stringify(logB.afterNoHearts))
   const sum2 = await text(page, '.gl-summary')

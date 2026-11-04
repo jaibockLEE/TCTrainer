@@ -24,14 +24,14 @@ export default {
     },
     {
       caption: 'Today’s goal has three parts. Finish all three to keep your streak.',
-      detail: 'The three parts: review the words that are due, do one speaking, writing or guided lesson, and answer your daily number of questions.',
+      detail: 'The three parts: review the words that are due, do one speaking, writing or lesson, and answer your daily number of questions.',
       shot: 'goal', highlight: '.car-slide[data-slide="goal"]',
       before: (h) => h.page.evaluate(() => document.querySelector('.car-slide[data-slide="goal"]')?.scrollIntoView({ block: 'nearest', inline: 'center' })),
     },
     {
-      caption: 'Tap Review due words. These words are ready to be practised again.',
+      caption: 'Tap the Review button (it shows how many words are due). These words are ready to be practised again.',
       detail: 'The number in brackets is how many are waiting. When it says Nothing due, you are done for today.',
-      shot: 'due', tap: { text: 'Review due words (12)', sel: '.review-panel button' },
+      shot: 'due', tap: { text: 'Review 12 due words', sel: '.review-panel button' },
     },
     {
       caption: 'Think of the answer first. Then tap Show answer.',
@@ -54,7 +54,7 @@ export default {
     },
     {
       caption: 'Practice weak words is extra help for words you often get wrong.',
-      shot: 'weak', highlight: { text: 'Practice weak words', sel: '.review-panel button' },
+      shot: 'weak', highlight: { text: 'weak words', sel: '.review-panel button' },
       before: (h) => h.scrollTop(),
     },
   ],

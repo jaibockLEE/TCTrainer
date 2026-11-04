@@ -104,7 +104,7 @@ export async function mastery() {
   })
   const widths = new Set(bars.map((b) => b.w)), heights = new Set(bars.map((b) => b.h))
   check('lesson-row bars have the same width and height in every row, whatever badge the row shows', bars.length > 20 && widths.size === 1 && heights.size === 1 && [...widths][0] > 40 && bars.some((b) => b.mini) && bars.some((b) => !b.mini), JSON.stringify([...widths]) + JSON.stringify([...heights]) + ` rows=${bars.length}`)
-  check('lesson-row bars are the same size with the "Guided ✓" label too', new Set(bars.filter((b) => /✓/.test(b.guided)).map((b) => b.w)).size <= 1)
+  check('lesson-row bars are the same size with the "Do again" label too', new Set(bars.filter((b) => /Do again/.test(b.guided)).map((b) => b.w)).size <= 1)
   const where = (await text(page, '.continue-slide .continue-where')) ?? ''
   const suggest = (await text(page, '[data-testid="mastery-suggestion"]')) ?? ''
   const target = /Book (\d+) · Lesson (\d+)/.exec(where)

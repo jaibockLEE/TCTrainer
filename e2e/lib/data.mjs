@@ -50,11 +50,11 @@ export async function dexie() {
   const goSettings = async () => { await clickText(page, 'Settings', 'nav.tabs button'); await page.waitForSelector('.settings'); await nap(page, 100, 300) }
   const upload = async (path) => { await (await page.$('input[type=file]')).uploadFile(path) }
   await goSettings()
-  check('Settings restore text mentions guided-lesson progress', /guided-lesson progress/.test(await text(page, '.settings')))
+  check('Settings restore text mentions lesson progress', /lesson progress/.test(await text(page, '.settings')))
   await upload(resolve(ROOT, 'fixtures/old-backup.json'))
   await page.waitForSelector('.restore-confirm, .error-text')
   const rc1 = await text(page, '.restore-confirm')
-  check('format-1 backup: confirm dialog shown (no lessons line)', rc1 && /1 cards, 36 answers/.test(rc1) && !/guided lesson/.test(rc1.replace(/guided-lesson progress/, '')), rc1)
+  check('format-1 backup: confirm dialog shown (no lessons line)', rc1 && /1 cards, 36 answers/.test(rc1) && !/lesson/.test(rc1.replace(/lesson progress/, '')), rc1)
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), clickText(page, 'Replace my progress')])
   await nap(page, 300, 800)
   d = await dbDump(page)
@@ -91,7 +91,7 @@ export async function dexie() {
   await upload(f3)
   await page.waitForSelector('.restore-confirm')
   const rc3 = await text(page, '.restore-confirm')
-  check('format-3 confirm text mentions guided lesson count', /1 guided lesson completed/.test(rc3), rc3)
+  check('format-3 confirm text mentions lesson count', /1 lesson completed/.test(rc3), rc3)
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), clickText(page, 'Replace my progress')])
   await nap(page, 300, 800)
   d = await dbDump(page)
