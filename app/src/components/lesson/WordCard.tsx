@@ -37,7 +37,7 @@ export function WordCard({ word, lesson, player, heard, onHear, compact = false 
   return (
     <div className="gl-word" data-heard={heard ? 'true' : undefined}>
       <div className="gl-word-top">
-        <button type="button" className="gl-word-tap gl-hear" onClick={() => hear(false)} aria-label={`Hear ${word.hanzi}: ${word.english}`}>
+        <button type="button" className="gl-word-tap gl-hear" onClick={() => hear(false)} aria-label={`${word.hanzi} ${word.pinyin} ${word.english}. Tap to hear`}>
           <Hanzi text={word.hanzi} className="gl-hanzi-lg" />
           <Reading pinyin={word.pinyin} />
           <span className="gl-english"><Mixed text={word.english} /></span>

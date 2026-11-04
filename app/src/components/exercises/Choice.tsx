@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { playWord } from '../../lib/audio'
 import { displayPinyin, meaningOptions, pinyinOptions } from '../../lib/distractors'
 import { gradeChoice } from '../../lib/grading'
+import { getSettings } from '../../lib/settings'
 import { Reading } from '../Reading'
 import { NextButton, WordAnswer, type ExerciseProps } from './common'
 
@@ -25,6 +26,7 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
   useEffect(() => {
     if (picked !== null) return
     const onKey = (e: KeyboardEvent) => {
+      if (!getSettings().digitShortcuts || e.ctrlKey || e.metaKey || e.altKey) return
       const i = Number(e.key) - 1
       if (i >= 0 && i < options.length) pick(options[i])
     }

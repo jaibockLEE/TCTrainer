@@ -3,6 +3,7 @@ import type { Grade } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
 import type { StudyCard } from '../../lib/db'
 import { describeInterval } from '../../lib/grading'
+import { getSettings } from '../../lib/settings'
 import { nextReviewIn } from '../../lib/srs'
 import type { Word } from '../../lib/vocab'
 import { Reading } from '../Reading'
@@ -53,6 +54,7 @@ export function AnswerButtons({ question, no, yes, onAnswer }: {
 }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (!getSettings().digitShortcuts || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === '1') onAnswer(false)
       else if (e.key === '2') onAnswer(true)
     }
@@ -91,7 +93,7 @@ export function ContinueButton({ onClick, label = 'Continue', disabled = false }
 /** The full word: characters, pronunciation, meaning and a play button. */
 export function WordAnswer({ word, showHanzi = true, showPlay = true }: { word: Word; showHanzi?: boolean; showPlay?: boolean }) {
   return (
-    <div className="card-back">
+    <div className="card-back" tabIndex={-1} role="group" aria-label="Answer">
       {showHanzi && <div className="hanzi" lang="zh-TW">{word.hanzi}</div>}
       <Reading pinyin={word.pinyin} className="big" />
       <div className="english">{word.english}</div>

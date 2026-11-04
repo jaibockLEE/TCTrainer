@@ -1,0 +1,22 @@
+// What a screen reader hears when a guided-lesson answer is graded (A14). The feedback sheet is a plain group that
+// is read only when the user navigates to it, so the same facts go through the polite live region as well.
+import type { Verdict } from './grade.ts'
+import type { ExerciseStep } from './steps.ts'
+
+/**
+ * "Correct." / "Not quite. The answer is X." plus the near-miss and wrong-pairing notes and the hearts left.
+ * Returns '' when there is nothing to say yet (a speaking answer that still needs the student's own verdict).
+ */
+export function verdictAnnouncement(step: ExerciseStep, verdict: Verdict, heartsLeftAfterMiss?: number): string {
+  if (verdict.needsSelfReport) return ''
+  if (verdict.correct) return 'Correct.'
+  const parts = ['Not quite.']
+  if (step.type === 'match-pairs') {
+    if (verdict.mistakes) parts.push(`${verdict.mistakes} wrong pairing${verdict.mistakes === 1 ? '' : 's'}.`)
+  } else if (verdict.expected) {
+    parts.push(`The answer is ${verdict.expected}.`)
+  }
+  if (verdict.nearMiss) parts.push('Right words, wrong order.')
+  if (heartsLeftAfterMiss !== undefined) parts.push(`You lost a heart, ${heartsLeftAfterMiss} left.`)
+  return parts.join(' ')
+}
