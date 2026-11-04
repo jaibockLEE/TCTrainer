@@ -55,6 +55,10 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [assisted, setAssisted] = useState(false)
+  /** Key of the write whose quiz is running (cur|step|rep). The buttons and data-armed only go live once it matches: the first
+   *  rep opens with a demo, and the render right after the stroke data loads must not look ready before the writer exists. */
+  const [armed, setArmed] = useState('')
+  const key = `${cur}|${step.id}|${rep}`
   const latest = useRef({ onRep, rep })
   useEffect(() => { latest.current = { onRep, rep } })
 
@@ -82,7 +86,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
     /** done: strokes finished; base/seg: mistakes of earlier quiz segments / of the running one. */
     const p = { done: 0, base: 0, seg: 0, assisted: false, closed: false }
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setAssisted(false); setBusy(false); setStatus('')
+    setAssisted(false); setBusy(false); setArmed(''); setStatus('')
     const size = writerSize(el)
     const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
     const leniency = coarse || size <= SMALL_BOX ? 1.2 : 1
@@ -92,7 +96,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
     const complete = (mistakes: number) => {
       if (!live || p.closed) return
       p.closed = true
-      setBusy(true)
+      setBusy(true); setArmed('')
       setStatus(`All ${count} strokes done.`)
       timer = setTimeout(() => { if (live) latest.current.onRep(mistakes, p.assisted) }, REP_PAUSE_MS)
     }
@@ -100,6 +104,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       p.done = from
       p.seg = 0
       if (from >= count) { complete(p.base); return }
+      setArmed(`${cur}|${step.id}|${r}`)
       w.quiz({
         leniency,
         showHintAfterMisses: hintAfter(r),
@@ -125,7 +130,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       showMe: () => {
         if (p.closed) return
         p.assisted = true; p.base += p.seg; p.seg = 0; p.done = 0
-        setAssisted(true); setBusy(true); setStatus('Showing the stroke order.')
+        setAssisted(true); setBusy(true); setArmed(''); setStatus('Showing the stroke order.')
         w.cancelQuiz()
         w.animateCharacter({ onComplete: afterDemo })
       },
@@ -133,7 +138,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
         if (p.closed) return
         const k = p.done
         p.assisted = true; p.base += p.seg; p.seg = 0
-        setAssisted(true); setBusy(true)
+        setAssisted(true); setBusy(true); setArmed('')
         w.cancelQuiz()
         w.animateStroke(k, {
           onComplete: () => {
@@ -191,7 +196,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
     )
   }
 
-  const off = busy || finished || strokes === null
+  const off = busy || finished || strokes === null || armed !== key
   return (
     <div className="st wr">
       <Prompt focusRef={focusRef}>
@@ -232,6 +237,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
         data-ci={at}
         data-char={cur}
         data-assisted={assisted ? 'true' : 'false'}
+        data-armed={armed === key && !busy && !finished ? 'true' : 'false'}
       />
       <p className="note small wr-status" role="status" aria-live="polite">{status}</p>
 

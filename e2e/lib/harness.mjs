@@ -74,6 +74,8 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
   page.on('pageerror', (e) => errors.push(`${tag} pageerror: ${e.message}`))
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${tag} console: ${m.text()}`) })
   page.on('requestfailed', (r) => { if (!/favicon|aborted/i.test(r.failure()?.errorText ?? '')) errors.push(`${tag} requestfailed: ${r.url()} ${r.failure()?.errorText}`) })
+  // E2E_CPU=4 (any factor >= 1): throttle the page's CPU like a slow CI runner, to flush out races between the test and the app.
+  if (Number(process.env.E2E_CPU) > 1) await (await page.createCDPSession()).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.E2E_CPU) })
   // E2E_WIDEFONT=1: stress layouts with a much wider font + letter-spacing (CI's Linux fonts are wider than Windows ones).
   if (process.env.E2E_WIDEFONT) {
     await page.evaluateOnNewDocument(() => {

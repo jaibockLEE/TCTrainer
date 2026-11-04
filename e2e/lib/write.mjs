@@ -106,11 +106,18 @@ const repOf = async (page) => {
   const m = /rep (\d) of (\d)/.exec(t)
   return m ? Number(m[1]) : /done/.test(t) ? 99 : 0
 }
-/** The controls are enabled: the opening demo / "Show me" animation has ended. */
+/** The controls are enabled and the quiz is running (data-armed): the opening demo / "Show me" animation has ended. Strokes drawn before that are ignored. */
 const interactive = (page) => page.waitForFunction(() => {
   const b = [...document.querySelectorAll('.wr-actions button')].find((x) => x.textContent === 'Show me')
-  return !!b && !b.disabled
+  return !!b && !b.disabled && document.querySelector('.write-box')?.dataset.armed === 'true'
 }, { timeout: 20000 })
+/** The write box shows rep `rep`, character `ci` (0-based). On timeout the error says what the page showed instead. */
+const at = async (p, rep, ci) => {
+  try { await p.waitForFunction((r, c) => { const e = document.querySelector('.write-box'); return !!e && e.dataset.rep === String(r) && e.dataset.ci === String(c) }, { timeout: 15000 }, rep, ci) } catch (e) {
+    const seen = await p.evaluate(() => { const e = document.querySelector('.write-box'); return JSON.stringify({ rep: e?.dataset.rep, ci: e?.dataset.ci, armed: e?.dataset.armed, status: document.querySelector('.wr-status')?.textContent, box: e?.getBoundingClientRect().toJSON() }) }).catch(() => 'page gone')
+    throw new Error(`waiting for write box rep ${rep}, character ${ci}: ${e.message}; the page showed ${seen}`)
+  }
+}
 /** The writer's outline layer is drawn: Hanzi Writer keeps it in an svg group of visible, filled paths. */
 const outlineShown = (page) => page.evaluate(() => {
   const svg = document.querySelector('.write-box svg')
@@ -500,7 +507,6 @@ export async function write() {
   await fresh(page, { lesson: WORD_LESSON, targets: WORD_TARGETS })
   await startLesson(page, WORD_LESSON)
   const obsH = { stage: 'first', resumed: null }
-  const at = (p, rep, ci) => p.waitForFunction((r, c) => { const e = document.querySelector('.write-box'); return !!e && e.dataset.rep === String(r) && e.dataset.ci === String(c) }, { timeout: 15000 }, rep, ci)
   const playH = (prefix) => playRun(page, {
     prefix, overflow: true, dialogueDone: false, decide,
     onWrite: async (p, step, log) => {
@@ -565,6 +571,7 @@ export async function write() {
     await fresh(page, { lesson: WORD_LESSON, targets: WORD_TARGETS })
     await startLesson(page, WORD_LESSON)
     const o = {}
+    let ranI = true
     try {
       await playRun(page, {
         prefix: `write-i-${name}`, overflow: true, dialogueDone: false, decide,
@@ -582,8 +589,9 @@ export async function write() {
           throw new Error('STOP-I')
         },
       })
-    } catch (e) { if (!String(e.message).includes('STOP-I')) check(`suite I ${name} ran`, false, e?.stack?.split('\n').slice(0, 6).join(' | ')) }
-    check(`I: no horizontal overflow on either character's screen at ${name}`, !!o.ov1 && o.ov1.sw <= o.ov1.iw && o.ov2.sw <= o.ov2.iw && (o.log?.overflow?.length ?? 0) === 0, JSON.stringify([o.ov1, o.ov2]))
+    } catch (e) { if (!String(e.message).includes('STOP-I')) { ranI = false; check(`suite I ${name} ran`, false, e?.stack?.split('\n').slice(0, 6).join(' | ')) } }
+    // (a failed run is already reported above; do not read measurements that were never taken)
+    if (ranI) check(`I: no horizontal overflow on either character's screen at ${name}`, !!o.ov1 && !!o.ov2 && o.ov1.sw <= o.ov1.iw && o.ov2.sw <= o.ov2.iw && (o.log?.overflow?.length ?? 0) === 0, JSON.stringify([o.ov1, o.ov2]))
     await page.close()
     await ctx.close()
   }
