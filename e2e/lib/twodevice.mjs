@@ -6,6 +6,7 @@
 //   B (fresh device) signs in with the same email and receives A's data   -> Dexie + Home show it
 //   B changes things (tick/untick, a real guided run); A pulls            -> both devices converge
 //   admin creates a group + invite link; a friend joins from the link; admin sets this week's lessons; Friends shows rank, XP and Focus ranking
+//   a learner asks for teacher access in the app, the owner approves it in Settings > Account > Admins, the learner becomes an admin and creates a group
 //   B revokes A's session (A's 401 handling), A signs in again, signs out; rate limits are not hammered
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, env, errors, newPage, openLessonPage, guidedUp, playRun, leaveSummary, readStore, wait } from './harness.mjs'
@@ -16,6 +17,7 @@ const stamp = Date.now().toString(36)
 const ADMIN = `owner-${stamp}@example.com` // the SUPER_ADMIN_EMAIL of this Worker
 const USER = `learner-${stamp}@example.com`
 const FRIEND = `friend-${stamp}@example.com`
+const TEACHER = `teacher-${stamp}@example.com`
 const utcToday = () => new Date().toISOString().slice(0, 10)
 const FOCUS_LESSON = '2-3'
 
@@ -357,6 +359,51 @@ export async function realworker() {
     await waitFn(F.page, () => document.querySelector('.lb-table caption')?.textContent.startsWith('Focus XP'), undefined, 15_000)
     const frow = await meRow(F.page)
     check('friend (Friends tab, Focus ranking): rank 1 with 40 XP (not the 60 of the week)', /^1\b/.test(frow) && /\b40\b/.test(frow) && !/\b60\b/.test(frow), frow)
+
+    // ---- (f) teacher access: ask in the app, the owner approves in the UI, the learner becomes an admin and creates a group -------------------------------
+    const TD = await dev('teacher')
+    await accountUp(TD)
+    await signIn(TD, TEACHER)
+    await waitFn(TD.page, () => /Signed in as/.test(document.querySelector('section.account')?.innerText ?? ''))
+    await chipIdle(TD.page)
+    const tCookie = await cookieOf(TD)
+    check('teacher access: a new learner is a plain user and the server refuses to create a group for them', (await api(base, tCookie, 'GET', '/api/account/me')).json?.role === 'user' && (await api(base, tCookie, 'POST', '/api/board/groups', { name: 'Sneaky' })).status === 403)
+    check('teacher access: nothing is waiting for the owner yet', (await api(base, ownerCookie, 'GET', '/api/admin/teacher-requests')).json?.requests?.length === 0)
+    await tab(TD.page, 'Friends')
+    await TD.page.waitForSelector('section.ta-card', { timeout: 20_000 })
+    check('teacher access: the learner sees Find your group first and the "Are you a teacher?" card last', /Find your group/.test(await textOf(TD.page, 'section.lb')) && await TD.page.evaluate(() => document.querySelector('section.lb').lastElementChild === document.querySelector('.ta-card')))
+    await pressWhenReady(TD.page, 'Ask for teacher access', '.ta-card button')
+    await TD.page.waitForSelector('.ta-card textarea', { timeout: 10_000 })
+    await TD.page.type('.ta-card textarea', 'I teach Year 5 Mandarin')
+    await pressWhenReady(TD.page, 'Send request', '.ta-card button')
+    await TD.page.waitForSelector('.ta-card[data-state="pending"]', { timeout: 15_000 })
+    const mine = await api(base, tCookie, 'GET', '/api/teacher/request')
+    check('teacher access: the real Worker holds a pending request with the note', mine.json?.status === 'pending' && mine.json.note === 'I teach Year 5 Mandarin', JSON.stringify(mine.json))
+    const queue = await api(base, ownerCookie, 'GET', '/api/admin/teacher-requests')
+    check('teacher access: the owner (and only the owner) sees the full email, a nickname and the note', queue.json?.requests?.length === 1 && queue.json.requests[0].email === TEACHER && !!queue.json.requests[0].nickname && queue.json.requests[0].note === 'I teach Year 5 Mandarin' && (await api(base, tCookie, 'GET', '/api/admin/teacher-requests')).status === 403 && (await api(base, fCookie, 'GET', '/api/admin/teacher-requests')).status === 403, JSON.stringify(queue.json))
+    // the owner, in the app
+    await tab(OWNER.page, 'Settings')
+    await OWNER.page.waitForSelector('.acct-requests', { timeout: 20_000 })
+    await waitFn(OWNER.page, (email) => (document.querySelector('.acct-requests')?.innerText ?? '').includes(email), TEACHER, 15_000)
+    check('teacher access (owner UI): the request is listed with the email and note, and the heading counts it', /1 request waiting/.test(await textOf(OWNER.page, '.acct-requests h4')) && /I teach Year 5 Mandarin/.test(await textOf(OWNER.page, '.acct-requests')))
+    await pressWhenReady(OWNER.page, `Approve, ${queue.json.requests[0].nickname}, ${TEACHER}`, '.acct-requests button')
+    await waitFn(OWNER.page, () => /is now an admin/.test(document.querySelector('.acct-requests [role=status]')?.innerText ?? ''), undefined, 15_000)
+    check('teacher access (owner UI): approving announces it and the list is empty', /No one is waiting/.test(await textOf(OWNER.page, '.acct-requests')))
+    const after = await api(base, tCookie, 'GET', '/api/teacher/request')
+    const meT = await api(base, tCookie, 'GET', '/api/board/me')
+    check('server: the learner is now approved and can create groups (admin_grants holds the email)', after.json?.status === 'approved' && meT.json?.canCreateGroups === true && meT.json?.role === 'admin', JSON.stringify([after.json, meT.json?.role]))
+    check('server: approving again changes nothing (idempotent)', (await api(base, ownerCookie, 'POST', `/api/admin/teacher-requests/${queue.json.requests[0].id}/approve`)).status === 200 && (await api(base, ownerCookie, 'GET', '/api/admin/admins')).json?.admins?.filter((a) => a.email === TEACHER).length === 1)
+    // the learner's app switches to the teacher view when it comes back to the foreground, then creates a group
+    await TD.page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await waitFn(TD.page, () => /Your groups/.test(document.querySelector('#lb-step-h')?.textContent ?? '') && !document.querySelector('.ta-card'), undefined, 20_000)
+    check('teacher access: the learner Friends tab switched to "Your groups" and the card is gone', true)
+    await TD.page.waitForSelector('.lb-chk-item form.lb-form input', { timeout: 15_000 })
+    await TD.page.focus('.lb-chk-item form.lb-form input')
+    await TD.page.keyboard.type('Teacher Class')
+    await pressWhenReady(TD.page, 'Create group', 'form.lb-form button')
+    await TD.page.waitForSelector('.lb-code-panel .lb-link', { timeout: 15_000 })
+    const tGroups = await api(base, tCookie, 'GET', '/api/admin/groups')
+    check('teacher access: the new admin created a group through the app', tGroups.status === 200 && tGroups.json?.groups?.some((g) => g.name === 'Teacher Class' && g.mine === true), JSON.stringify(tGroups.json))
 
     // ---- (e) revoke, 401 handling, sign out, API negatives --------------------------------------------------------------------
     await accountUp(B)
