@@ -27,7 +27,7 @@
   min-width: 48px; min-height: 48px; border-radius: 50%; border: 2px solid var(--border);
   background: var(--surface-2); font-size: 1.3rem; display: grid; place-items: center;
 }
-.st-play-lg { min-width: 88px; min-height: 88px; font-size: 2.2rem; background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.st-play-lg { min-width: 88px; min-height: 88px; font-size: 2.2rem; background: var(--accent-bg); border-color: var(--accent-bg); color: var(--accent-text); }
 .st-busy { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
 .st-hint { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .st-hint-btn { min-height: 44px; }

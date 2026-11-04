@@ -6,22 +6,23 @@
   --muted: #6b665d;
   --border: #ddd7cb;
   --accent: #b3261e;
+  --accent-bg: #b3261e; /* button fill: --accent-text on it is >= 4.5:1 (--accent itself is for text and focus rings) */
   --accent-text: #ffffff;
   --tone-1: #c62828;
-  --tone-2: #c77700;
-  --tone-3: #2e7d32;
+  --tone-2: #945700;
+  --tone-3: #2a7430;
   --tone-4: #1e5bbf;
-  --tone-5: #7a7468;
+  --tone-5: #6e695f;
   --again: #c62828;
-  --hard: #b26a00;
-  --good: #2e7d32;
+  --hard: #945700;
+  --good: #2a7430;
   --easy: #1e5bbf;
   /* Lesson progress: green (mastered), blue (learned), yellow (learning). Dark green vs
      bright yellow keeps them apart for colorblind readers (validated, ΔE ≥ 24). Each
      segment is ≥ 3:1 against the bar track (WCAG 1.4.11); yellow gets that from its
      gold outline. */
   --mastered: #006b2d;
-  --learned: #2a78d6;
+  --learned: #1d68bf;
   --started: #f5c518;
   --started-edge: #8f6f00;
   --chart-learner: #b3261e;
@@ -40,7 +41,8 @@
     --text: #ece8e1;
     --muted: #a39d92;
     --border: #3a3732;
-    --accent: #e5564d;
+    --accent: #ec675e;
+    --accent-bg: #c9362d;
     --tone-1: #ff6b6b;
     --tone-2: #ffb347;
     --tone-3: #6fcf73;
@@ -96,7 +98,7 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
   border: 1px solid transparent;
   font-weight: 600;
 }
-.primary { background: var(--accent); color: var(--accent-text); }
+.primary { background: var(--accent-bg); color: var(--accent-text); }
 .secondary { background: var(--surface-2); border-color: var(--border); }
 .danger { background: transparent; border-color: var(--again); color: var(--again); }
 .ghost { background: none; border: none; font-size: 1.3rem; padding: 8px; }
@@ -264,7 +266,7 @@ legend { font-weight: 600; padding: 0 0 8px; }
 }
 .exercise-icon {
   flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center;
-  background: var(--accent); color: var(--accent-text); font-size: 1.4rem;
+  background: var(--accent-bg); color: var(--accent-text); font-size: 1.4rem;
 }
 .exercise-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .exercise-text small { color: var(--muted); }
@@ -300,7 +302,7 @@ legend { font-weight: 600; padding: 0 0 8px; }
   border: 2px solid var(--again); background: var(--surface); color: var(--again); font-weight: 700; font-size: 1.1rem;
 }
 .record-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--again); }
-.record.recording { background: var(--again); color: var(--accent-text); }
+.record.recording { background: var(--accent-bg); color: var(--accent-text); }
 .record.recording .record-dot { background: var(--accent-text); border-radius: 3px; animation: pulse 1s infinite; }
 @keyframes pulse { 50% { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { .record.recording .record-dot { animation: none; } }
