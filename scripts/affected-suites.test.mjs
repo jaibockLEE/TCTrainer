@@ -21,6 +21,12 @@ describe('affected-suites mapper', () => {
     expect(suitesFor(['app/src/components/Onboarding.tsx'])).toEqual(['home', 'landing', 'intro', 'invite', 'help'])
     expect(suitesFor(['app/src/lib/intro.ts', 'e2e/lib/intro.mjs'])).toEqual(['landing', 'intro', 'invite'])
   })
+  it('maps the Settings pages to the suites that drive their controls, and the settings suite to itself', () => {
+    const s = suitesFor(['app/src/components/SettingsPages.tsx'])
+    for (const n of ['settings', 'account', 'a11y', 'progress', 'mastery', 'xp', 'write', 'dexie']) expect(s).toContain(n)
+    expect(suitesFor(['e2e/lib/settings.mjs'])).toEqual(['settings'])
+    expect(suitesFor(['app/src/lib/settingsSummaries.ts'])).toEqual(['settings'])
+  })
   it('maps xp, write and lesson content', () => {
     expect(suitesFor(['app/src/lib/xp/levels.ts'])).toEqual(['lesson', 'home', 'xp', 'progress'])
     expect(suitesFor(['app/src/components/exercises/WriteExercise.tsx'])).toEqual(['write'])

@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'account', 'board', 'invite', 'help', 'mic', 'dexie', 'offline', 'a11y']
+export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'account', 'board', 'invite', 'help', 'settings', 'mic', 'dexie', 'offline', 'a11y']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
 const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'intro', 'move', 'a11y']
