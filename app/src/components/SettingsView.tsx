@@ -136,7 +136,7 @@ export function SettingsView({ onOpenProgress, onOpenHelp }: { onOpenProgress?: 
         </label>
         <label className="radio">
           <input type="checkbox" checked={s.lessonHearts} onChange={(e) => updateSettings({ lessonHearts: e.target.checked })} />
-          Hearts in guided lessons
+          Hearts in lessons
         </label>
         <label className="radio">
           <input type="checkbox" checked={s.soundEffects} onChange={(e) => updateSettings({ soundEffects: e.target.checked })} />
@@ -164,7 +164,7 @@ export function SettingsView({ onOpenProgress, onOpenHelp }: { onOpenProgress?: 
         </label>
         <label className="radio">
           <input type="checkbox" checked={s.writeInLessons} onChange={(e) => updateSettings({ writeInLessons: e.target.checked })} />
-          Writing practice in guided lessons
+          Writing practice in lessons
         </label>
         <label className="radio">
           <input type="checkbox" checked={s.showXp} onChange={(e) => updateSettings({ showXp: e.target.checked })} />
@@ -189,7 +189,7 @@ export function SettingsView({ onOpenProgress, onOpenHelp }: { onOpenProgress?: 
         </label>
         <p className="note small">
           A day is complete, and counts toward your streak, when you've done the reviews that are due
-          (or {REVIEW_CAP} of them), a Speaking or Writing exercise, and your daily number of answers.
+          (or {REVIEW_CAP} of them), Speaking or Writing practice, and your daily number of answers.
         </p>
       </fieldset>
 
@@ -252,7 +252,7 @@ export function SettingsView({ onOpenProgress, onOpenHelp }: { onOpenProgress?: 
       <fieldset>
         <legend><h3 className="legend-h">Your data</h3></legend>
         <p className="note small">Version {__BUILD_ID__}</p>
-        <p className="note">A backup file holds your progress, answer history, streak, guided-lesson progress and settings. Restore it on this or another device.</p>
+        <p className="note">A backup file holds your progress, answer history, streak, lesson progress and settings. Restore it on this or another device.</p>
         <div className="buttons">
           <button className="secondary" onClick={exportData}>Download a backup</button>
           <label className="secondary file-button">
@@ -284,10 +284,10 @@ export function SettingsView({ onOpenProgress, onOpenHelp }: { onOpenProgress?: 
               {restore.summary.exportedAt ? <>Saved {restore.summary.exportedAt.toLocaleString()}. </> : null}
               {restore.summary.cards.toLocaleString()} cards, {restore.summary.answers.toLocaleString()} answers,
               {' '}{restore.summary.days.toLocaleString()} practice day{restore.summary.days === 1 ? '' : 's'}
-              {restore.summary.lessons > 0 ? <>, {restore.summary.lessons.toLocaleString()} guided lesson{restore.summary.lessons === 1 ? '' : 's'} completed</> : null}.
+              {restore.summary.lessons > 0 ? <>, {restore.summary.lessons.toLocaleString()} lesson{restore.summary.lessons === 1 ? '' : 's'} completed</> : null}.
             </p>
             {restore.summary.rebuiltDays && <p className="note small">This older backup has no streak history; it will be rebuilt from the answers.</p>}
-            <p className="note"><strong>This replaces all progress on this device, including guided-lesson progress.</strong></p>
+            <p className="note"><strong>This replaces all progress on this device, including lesson progress.</strong></p>
             {signedIn && <p className="note">Your account will be updated with the restored data (nothing in the cloud is deleted).</p>}
             <div className="buttons">
               <button className="danger" onClick={confirmRestore}>Replace my progress</button>

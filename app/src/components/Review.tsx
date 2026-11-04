@@ -219,7 +219,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
       <div className="card-tags">
         <span className={`skill skill-${card.skill}`}>{SKILL_LABEL[card.skill]}</span>
         <span>Book {word.book} · Lesson {word.lesson}</span>
-        {card.lapses >= LEECH_LAPSES && <span className="leech" title="You've missed this word many times">tricky word</span>}
+        {card.lapses >= LEECH_LAPSES && <span className="leech" title="You've missed this word many times">weak word</span>}
       </div>
       {/* Keyed by card and attempt so each showing starts fresh. */}
       <Exercise key={`${card.id}-${card.reps}-${+card.due}`} card={card} word={word} onGrade={grade} />

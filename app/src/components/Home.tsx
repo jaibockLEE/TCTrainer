@@ -18,6 +18,7 @@ import { StudyCarousel } from './StudyCarousel'
 import { XpBar } from './XpBar'
 import { prefersReducedMotion } from './xpView'
 import { SETTINGS_FOCUS_KEY } from './settingsFocus'
+import { dueLabel, lessonRowLabel, lessonRowName, TERMS, weakLabel } from '../lib/labels'
 import './home-guided.css'
 
 /** Stability (days) after which a word counts as mastered. */
@@ -128,16 +129,16 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
       <section className="review-panel panel" aria-label="Due and weak words">
         <div className="practice-options">
           <button className="secondary wide" disabled={!dueCount} onClick={startDue}>
-            {dueCount ? `Review due words (${dueCount})` : 'Nothing due'}
+            {dueLabel(dueCount)}
           </button>
-          <button className="secondary wide" disabled={!weak.length} onClick={() => onStart('Weak words', weak)}>
-            Practice weak words{weak.length ? ` (${weak.length})` : ''}
+          <button className="secondary wide" disabled={!weak.length} onClick={() => onStart(TERMS.weakWords, weak)}>
+            {weakLabel(weak.length)}
           </button>
         </div>
-        {leeches > 0 && <p className="note">{leeches} tricky card{leeches === 1 ? ' is' : 's are'} in your weak words.</p>}
+        {leeches > 0 && <p className="note">{leeches} card{leeches === 1 ? ' is' : 's are'} in your weak words that you keep missing.</p>}
       </section>
       <div className="today panel">
-        <h2>Practice</h2>
+        <h2>{TERMS.practiceBySkill}</h2>
         <ul className="exercise-list">
           {EXERCISES.map((e) => {
             const s = summaries[e.id]
@@ -156,7 +157,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
                         {s.reviews > 0 && <span className="due">{s.reviews} due</span>}
                         {s.fresh > 0 && <span className="new">{s.fresh} new</span>}
                       </>
-                    ) : <span className="caught-up">Practice more</span>}
+                    ) : <span className="caught-up">{TERMS.caughtUp}</span>}
                   </span>
                 </button>
               </li>
@@ -225,8 +226,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
                         <span className="lesson-count">{learned}/{ids.length}</span>
                       </button>
                       {guidedIds.has(key) && (
-                        <button className="secondary lesson-guided" onClick={() => onGuided(l.book, l.lesson)} aria-label={`Guided lesson, Book ${l.book} lesson ${l.lesson}`}>
-                          Guided{lessonProgress.has(key) ? ' ✓' : ''}
+                        <button className="secondary lesson-guided" onClick={() => onGuided(l.book, l.lesson)} aria-label={lessonRowName(lessonRowLabel(lessonProgress.has(key)), l.book, l.lesson)}>
+                          {lessonRowLabel(lessonProgress.has(key))}
                         </button>
                       )}
                     </li>

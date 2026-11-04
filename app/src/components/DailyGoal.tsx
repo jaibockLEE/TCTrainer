@@ -37,7 +37,7 @@ export function GoalSteps({ status }: { status: GoalStatus }) {
       <Step
         id={`${date}:reviews`}
         done={reviews.ok}
-        label="Review due words"
+        label="Review your due words"
         doneText={reviews.done ? `Done (${reviews.done} reviewed)` : 'Nothing due today'}
         detail={`${reviews.left} review${s(reviews.left)} due${reviews.done ? ` (${reviews.done} done)` : ''}`}
         progress={fraction.reviews}
@@ -45,9 +45,9 @@ export function GoalSteps({ status }: { status: GoalStatus }) {
       <Step
         id={`${date}:recall`}
         done={recall.ok}
-        label="Speak, write or guided lesson"
-        doneText={recall.lessonRuns > 0 ? 'Done (guided lesson finished)' : recall.lessonMs >= LESSON_RECALL_MINUTES * 60_000 ? `Done (${LESSON_RECALL_MINUTES} min of guided lessons)` : 'Done'}
-        detail={`${Math.round(recall.speakWrite * GOAL_ANSWERS)} of ${GOAL_ANSWERS} answers in Speaking or Writing. Or finish a guided lesson, or do ${LESSON_RECALL_MINUTES} min of one (Guided lessons: ${lessonMinutesText(recall.lessonMs)} today).`}
+        label="Speak, write or do a lesson"
+        doneText={recall.lessonRuns > 0 ? 'Done (lesson finished)' : recall.lessonMs >= LESSON_RECALL_MINUTES * 60_000 ? `Done (${LESSON_RECALL_MINUTES} min of lessons)` : 'Done'}
+        detail={`${Math.round(recall.speakWrite * GOAL_ANSWERS)} of ${GOAL_ANSWERS} answers in Speaking or Writing. Or finish a lesson, or do ${LESSON_RECALL_MINUTES} min of one (Lessons: ${lessonMinutesText(recall.lessonMs)} today).`}
         progress={fraction.recall}
       />
       <Step

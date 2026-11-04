@@ -8,6 +8,7 @@ import { useLessonProgress } from '../lib/lesson/complete'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { discardRun, resumeLabel, setResumeIntent, usable, useSavedRuns } from '../lib/lesson/resume'
 import { needsRefresh, useMastery } from '../lib/mastery'
+import { BUTTONS, HEADINGS } from '../lib/labels'
 import { useSettings } from '../lib/settings'
 import { lessonPractice } from '../lib/srs'
 import { findLesson, lessonKey } from '../lib/vocab'
@@ -78,7 +79,7 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
       )}
       {guided && (
         <div className="panel guided-card">
-          <h3>Guided lesson</h3>
+          <h3>{HEADINGS.lessonCard}</h3>
           <p className="guided-title"><span lang="zh-TW">{guided.title.zh}</span> · {guided.title.en}</p>
           <ul className="guided-meta">
             <li>~{guided.steps} steps</li>
@@ -101,12 +102,12 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
               >Start over</button>
             </div>
           ) : (
-            <button className="primary" onClick={() => onGuided(book, lesson)}>{progress ? 'Practice again' : 'Start guided lesson'}</button>
+            <button className="primary" onClick={() => onGuided(book, lesson)}>{progress ? BUTTONS.doAgain : BUTTONS.startLesson}</button>
           )}
         </div>
       )}
       <div className="panel lesson-practice">
-        <h3>Practice all {l.words.length} words</h3>
+        <h3>{HEADINGS.practiceTheseWords}</h3>
         <div className="lesson-exercises">
           {EXERCISES.map((e) => (
             <button key={e.id} className="lesson-exercise" onClick={() => practice(e.id, e.name)}>

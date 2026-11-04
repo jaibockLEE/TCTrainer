@@ -20,10 +20,10 @@ export function OutOfHearts({ onRestart, onContinue, onLeave }: {
       <div className="gl-out-icon" aria-hidden="true">💔</div>
       <h2 id="gl-out-title">Out of hearts</h2>
       <p id="gl-out-desc" className="note">
-        Start the exercises again with all your hearts, or keep going without hearts (no bonus XP).
+        Start the questions again with all your hearts, or keep going without hearts (no bonus XP).
       </p>
       <div className="gl-out-actions">
-        <button ref={first} type="button" className="primary" onClick={onRestart}>Restart exercises</button>
+        <button ref={first} type="button" className="primary" onClick={onRestart}>Restart questions</button>
         <button type="button" className="secondary" onClick={onContinue}>Continue without hearts</button>
         <button type="button" className="ghost gl-leave" onClick={onLeave}>Leave lesson</button>
       </div>

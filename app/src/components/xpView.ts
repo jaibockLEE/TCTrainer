@@ -47,7 +47,7 @@ export function xpBarModel(xp: number, lv: LevelLike): XpBarModel {
   }
   const fresh = xp <= 0
   const detail = fresh
-    ? `Your first level is ${lv.span} XP: one guided lesson gets you there`
+    ? `Your first level is ${lv.span} XP: one lesson gets you there`
     : `${lv.toNext} XP to level ${lv.level + 1}`
   const fraction = fresh ? ENDOWED_FRACTION : levelFraction(lv)
   return { heading, detail, fraction, now: lv.into, max: lv.span, valueText: `${heading}, ${fresh ? 'no XP yet. ' : ''}${detail}` }

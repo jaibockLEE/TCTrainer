@@ -7,6 +7,7 @@ import { getSettings } from '../../lib/settings'
 import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
 import type { Verdict } from '../../lib/lesson/grade'
+import { HEADINGS } from '../../lib/labels'
 import type { ExerciseStep } from '../../lib/lesson/steps'
 import type { LessonFile } from '../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../lib/vocab'
@@ -80,7 +81,7 @@ export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, a
 
   return (
     <div className="guided">
-      <h1 className="sr-only">Guided lesson</h1>
+      <h1 className="sr-only">{HEADINGS.lessonPageH1}</h1>
       <header className="gl-top">
         <button type="button" className="ghost gl-exit" onClick={() => setOpen(true)} aria-label="Leave lesson">✕</button>
         <div className="gl-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>

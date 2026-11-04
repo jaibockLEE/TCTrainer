@@ -70,7 +70,7 @@ export function Celebration({ completion, onClose }: { completion: Completion; o
         <ul className="celebration-stats">
           <li><strong>{stats.answers}</strong><span>answers</span></li>
           <li><strong>{Math.round(stats.accuracy * 100)}%</strong><span>right</span></li>
-          <li><strong>{stats.minutes}</strong><span>minute{stats.minutes === 1 ? '' : 's'}{stats.lessonMinutes > 0 ? ` (${stats.lessonMinutes} guided)` : ''}</span></li>
+          <li><strong>{stats.minutes}</strong><span>minute{stats.minutes === 1 ? '' : 's'}{stats.lessonMinutes > 0 ? ` (${stats.lessonMinutes} in lessons)` : ''}</span></li>
         </ul>
         {earnedFreeze && (
           <p className="celebration-freeze"><span aria-hidden="true">❄</span> You earned a streak freeze. It covers one missed day.</p>

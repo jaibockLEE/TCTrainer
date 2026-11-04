@@ -10,12 +10,12 @@ export function goalStepRows(status: GoalStatus, speakWriteAnswers: number): Goa
   const { reviews, recall, answers } = status
   const rows: GoalStepRow[] = [
     {
-      id: 'reviews', label: 'Review due words', done: reviews.ok,
+      id: 'reviews', label: 'Review your due words', done: reviews.ok,
       detail: reviews.ok ? (reviews.done ? `Done, ${reviews.done} reviewed` : 'Nothing due today') : `${reviews.left} review${s(reviews.left)} due${reviews.done ? `, ${reviews.done} done` : ''}`,
     },
     {
-      id: 'recall', label: 'Speak, write or guided lesson', done: recall.ok,
-      detail: recall.ok ? 'Done' : `${Math.round(recall.speakWrite * speakWriteAnswers)} of ${speakWriteAnswers} answers in Speaking or Writing, or a guided lesson (${LESSON_RECALL_MINUTES} min)`,
+      id: 'recall', label: 'Speak, write or do a lesson', done: recall.ok,
+      detail: recall.ok ? 'Done' : `${Math.round(recall.speakWrite * speakWriteAnswers)} of ${speakWriteAnswers} answers in Speaking or Writing, or a lesson (${LESSON_RECALL_MINUTES} min)`,
     },
     {
       id: 'answers', label: `${answers.goal} answers`, done: answers.ok,

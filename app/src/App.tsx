@@ -15,6 +15,7 @@ import { SettingsView } from './components/SettingsView'
 import { StreakChip } from './components/StreakChip'
 import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
+import { TABS } from './lib/labels'
 import { useActiveTimer } from './lib/activeTime'
 import { useAuth } from './lib/auth'
 import { checkDayComplete } from './lib/goal'
@@ -128,10 +129,10 @@ function AppMain() {
         {view.name === 'help' && <HelpView onBack={() => setView(view.back)} />}
       </main>
       <nav className="tabs" aria-label="Main">
-        <button className={studyActive ? 'active' : ''} aria-current={studyActive ? 'page' : undefined} onClick={() => setView({ name: 'home' })}>Study</button>
-        <button className={view.name === 'progress' ? 'active' : ''} aria-current={view.name === 'progress' ? 'page' : undefined} onClick={() => setView({ name: 'progress' })}>Progress</button>
-        {friends && <button className={view.name === 'friends' ? 'active' : ''} aria-current={view.name === 'friends' ? 'page' : undefined} onClick={() => setView({ name: 'friends' })}>Friends</button>}
-        <button className={view.name === 'settings' || view.name === 'help' ? 'active' : ''} aria-current={view.name === 'settings' || view.name === 'help' ? 'page' : undefined} onClick={() => setView({ name: 'settings' })}>Settings</button>
+        <button className={studyActive ? 'active' : ''} aria-current={studyActive ? 'page' : undefined} onClick={() => setView({ name: 'home' })}>{TABS.study}</button>
+        <button className={view.name === 'progress' ? 'active' : ''} aria-current={view.name === 'progress' ? 'page' : undefined} onClick={() => setView({ name: 'progress' })}>{TABS.progress}</button>
+        {friends && <button className={view.name === 'friends' ? 'active' : ''} aria-current={view.name === 'friends' ? 'page' : undefined} onClick={() => setView({ name: 'friends' })}>{TABS.friends}</button>}
+        <button className={view.name === 'settings' || view.name === 'help' ? 'active' : ''} aria-current={view.name === 'settings' || view.name === 'help' ? 'page' : undefined} onClick={() => setView({ name: 'settings' })}>{TABS.settings}</button>
       </nav>
     </div>
   )

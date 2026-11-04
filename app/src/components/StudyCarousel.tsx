@@ -3,6 +3,7 @@ import { useAuth } from '../lib/auth'
 import type { LessonProgress } from '../lib/db'
 import { cachedMe, refreshBoard, useLeaderboard, type BoardMe } from '../lib/leaderboard'
 import type { LessonIndexEntry } from '../lib/lesson/load'
+import { BUTTONS } from '../lib/labels'
 import { nextGuided } from '../lib/lesson/next'
 import { discardRun, resumeLabel, setResumeIntent, useSavedRuns } from '../lib/lesson/resume'
 import { useMastery } from '../lib/mastery'
@@ -124,7 +125,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                       </span>
                       {showMastery && <span className="practice-pct" aria-label={`Mastery ${Math.round(pct)} percent`}>{formatPct(pct)}</span>}
                       <button type="button" className="secondary practice-go" onClick={() => onGuided(e.book, e.lesson)}>
-                        Practice<span className="guided-sr"> guided lesson: Book {e.book} lesson {e.lesson}, {e.title.en}</span>
+                        Practice<span className="guided-sr"> lesson: Book {e.book} lesson {e.lesson}, {e.title.en}</span>
                       </button>
                     </li>
                   ))}
@@ -139,7 +140,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                 <p className="continue-where"><strong>Book {entry.book} · Lesson {entry.lesson}</strong></p>
                 <p className="note small continue-title"><span lang="zh-TW">{entry.title.zh}</span> · {entry.title.en}</p>
                 <p className="note small continue-hint">
-                  {next.allDone ? 'All guided lessons completed. Practice the one you know least. ' : ''}
+                  {next.allDone ? 'All lessons completed. Practice the one you know least. ' : ''}
                   Lesson {next.position} of {next.inBook} in Book {entry.book}, {next.completed} completed overall
                 </p>
                 <button
@@ -149,8 +150,8 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                     onGuided(entry.book, entry.lesson)
                   }}
                 >
-                  {next.resume ? resumeLabel(next.resume) : next.allDone ? 'Practice again' : next.completed > 0 ? 'Continue' : 'Start'}
-                  <span className="guided-sr"> guided lesson: Book {entry.book} lesson {entry.lesson}, {entry.title.en}</span>
+                  {next.resume ? resumeLabel(next.resume) : next.allDone ? BUTTONS.doAgain : next.completed > 0 ? 'Continue' : 'Start'}
+                  <span className="guided-sr"> lesson: Book {entry.book} lesson {entry.lesson}, {entry.title.en}</span>
                 </button>
                 {next.resume && (
                   <button
@@ -161,7 +162,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                       onGuided(entry.book, entry.lesson)
                     }}
                   >
-                    Start over<span className="guided-sr"> guided lesson: Book {entry.book} lesson {entry.lesson}</span>
+                    Start over<span className="guided-sr"> lesson: Book {entry.book} lesson {entry.lesson}</span>
                   </button>
                 )}
                 {suggestion && (
