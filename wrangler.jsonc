@@ -1,7 +1,7 @@
 // Cloudflare Workers deployment. CI (.github/workflows/ci.yml) runs `npx wrangler deploy` on the pre-built, tested app/dist; legacy Workers Builds ran `npm run build` (see
 // package.json) and then `npx wrangler deploy` from the repository root.
-// The built PWA (app/dist/) is served as static assets; only /api/* runs the
-// Worker (worker/index.ts), which handles opt-in reminder notifications.
+// The built PWA (app/dist/) is served as static assets through the Worker (worker/index.ts), which redirects www and (later)
+// the old host, and handles /api/* (reminders, accounts).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tctrainer",

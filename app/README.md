@@ -316,6 +316,8 @@ which need the Worker.
 Students open the link and use **Share → Add to Home Screen** (iPhone) or
 **Install app** (Android/Chrome). Every push to the main branch redeploys.
 
+**Two hosts.** The canonical address is https://tctrainer.app (www redirects to it); the old tctrainer.jaibock.workers.dev keeps working with an in-app notice until 4 January 2027, then redirects. See "Two hosts" in the repository `CLAUDE.md` for the config, the redirect rules and the Cloudflare token permissions the deploy needs for Custom Domains.
+
 ### Reminder server
 
 Notifications need a small server, which runs on the same free Cloudflare
