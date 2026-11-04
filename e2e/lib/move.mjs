@@ -75,6 +75,90 @@ export async function move() {
     await ctx.close()
   }
 
+  // ---- signed in with healthy sync: the compact one-liner ----------------------------------------------------
+  const T = Date.UTC(2026, 10, 5)
+  const DAY = 86_400_000
+  const healthy = { hostname: OLD, now: T, authStatus: 'signed-in', syncState: 'idle' }
+  const text = (page) => page.$eval('section.move-notice', (e) => e.innerText.replace(/\s+/g, ' ').trim())
+  {
+    const ctx = await env.browser.createBrowserContext()
+    const page = await launch(ctx, healthy)
+    await page.waitForSelector('section.move-notice', { timeout: 8000 })
+    const txt = await text(page)
+    check('signed in + healthy sync: compact one-liner with the exact wording', txt.startsWith('TC Trainer is moving to tctrainer.app on 4 January 2027. Sign in there with the same email and your progress follows you.'), txt)
+    check('compact: no Export button, no "More", no full-notice advice', !/Export my data|Remind me later|More|Restore a backup/.test(txt) && !(await page.$('details.move-more')), txt)
+    const link = await page.$eval('a.move-btn', (a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), text: a.textContent }))
+    check('compact: "Open tctrainer.app" is a same-tab link to the new host', link.href === 'https://tctrainer.app/' && !link.target && link.text === 'Open tctrainer.app', JSON.stringify(link))
+    check('compact: link and dismiss button are at least 44px tall', await page.$$eval('.move-compact .move-btn', (els) => els.length === 2 && els.every((e) => e.getBoundingClientRect().height >= 44 && e.getBoundingClientRect().width >= 44)))
+    check('compact: the app is usable under it (tabs present)', !!(await page.$('nav.tabs')))
+    // dismissal is remembered for 7 days in localStorage (this variant only)
+    await page.evaluate(() => [...document.querySelectorAll('.move-compact button')].find((b) => b.textContent === 'Dismiss').click())
+    check('compact: Dismiss hides it', !(await banner(page)))
+    check('compact: dismissal is stored in localStorage with the time', (await page.evaluate(() => localStorage.getItem('tctrainer.moveNotice.compactDismissedAt'))) === String(T))
+    await page.reload({ waitUntil: 'networkidle0' })
+    check('compact: still hidden after a reload', !(await banner(page)))
+    const later = async (days, hook = healthy) => {
+      const p = await launch(ctx, { ...hook, now: T + days * DAY })
+      await p.waitForSelector('nav.tabs', { timeout: 8000 }).catch(() => {})
+      await new Promise((r) => setTimeout(r, 300))
+      return p
+    }
+    check('compact: still hidden 6 days later (new session, same browser)', !(await banner(await later(6))))
+    check('compact: back after 7 days', await banner(await later(7)))
+    // the 7-day memory is for the compact variant only: a learner whose sync is unhealthy still sees the full notice
+    const unhealthyLater = await later(1, { ...healthy, syncState: 'error' })
+    await unhealthyLater.waitForSelector('section.move-notice', { timeout: 8000 }).catch(() => {})
+    check('compact dismissal does not hide the full notice (sync unhealthy)', (await banner(unhealthyLater)) && !(await unhealthyLater.$('.move-compact')))
+    await ctx.close()
+  }
+  {
+    const ctx = await env.browser.createBrowserContext()
+    const page = await launch(ctx, { ...healthy, now: Date.UTC(2027, 0, 5) })
+    await page.waitForSelector('section.move-notice', { timeout: 8000 })
+    const txt = await text(page)
+    check('compact after the date: "has moved" wording', /^TC Trainer has moved to tctrainer\.app\. Sign in there with the same email/.test(txt) && !/is moving|4 January/.test(txt), txt)
+    await ctx.close()
+  }
+
+  // ---- everyone else keeps the full notice -------------------------------------------------------------------
+  for (const [label, hook] of [
+    ['signed in, sync error', { authStatus: 'signed-in', syncState: 'error' }],
+    ['signed in, sync offline', { authStatus: 'signed-in', syncState: 'offline' }],
+    ['signed in, sync not started (off)', { authStatus: 'signed-in', syncState: 'off' }],
+    ['signed in, update needed', { authStatus: 'signed-in', syncState: 'update-needed' }],
+    ['signed in, signed-out-needed', { authStatus: 'signed-in', syncState: 'signed-out-needed' }],
+    ['signed out', { authStatus: 'signed-out', syncState: 'idle' }],
+    ['session expired', { authStatus: 'expired', syncState: 'idle' }],
+  ]) {
+    const ctx = await env.browser.createBrowserContext()
+    const page = await launch(ctx, { hostname: OLD, now: T, ...hook })
+    await page.waitForSelector('section.move-notice', { timeout: 8000 })
+    const txt = await text(page)
+    check(`${label}: full notice with Export my data and session-only dismissal`, /Export my data/.test(txt) && /Remind me later/.test(txt) && !(await page.$('.move-compact')), txt)
+    await ctx.close()
+  }
+  {
+    // real stores (no auth/sync in the hook): a fresh browser is signed out, so the full notice shows
+    const ctx = await env.browser.createBrowserContext()
+    const page = await launch(ctx, { hostname: OLD, now: T })
+    await page.waitForSelector('section.move-notice', { timeout: 8000 })
+    check('no override: real (signed-out) state shows the full notice', !(await page.$('.move-compact')) && /Export my data/.test(await text(page)))
+    await ctx.close()
+  }
+
+  // ---- compact layout: 320 and 390, light and dark -----------------------------------------------------------
+  for (const width of [320, 390]) {
+    for (const scheme of ['light', 'dark']) {
+      const ctx = await env.browser.createBrowserContext()
+      const page = await launch(ctx, healthy, { width, scheme })
+      await page.waitForSelector('section.move-compact', { timeout: 8000 })
+      check(`compact ${width}px ${scheme}: no horizontal overflow`, await fits(page))
+      check(`compact ${width}px ${scheme}: stays inside the viewport and both targets are 44px`, await page.$eval('section.move-notice', (e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth && [...e.querySelectorAll('.move-btn')].every((b) => b.getBoundingClientRect().height >= 44) }))
+      await page.screenshot({ path: resolve(ARTIFACTS, `move-compact-${scheme}-${width}.png`) }).catch(() => {})
+      await ctx.close()
+    }
+  }
+
   // ---- layout: 320 and 390, light and dark -----------------------------------------------------------------
   for (const width of [320, 390]) {
     for (const scheme of ['light', 'dark']) {

@@ -1,13 +1,38 @@
 import { useState } from 'react'
 import { downloadBackup } from '../lib/backup'
-import { isDismissed, moveContext, moveHeadline, NEW_HOST, NEW_URL, rememberDismissed, shouldShowMoveNotice } from '../lib/moveNotice'
+import { useAuth, useSyncStatus } from '../lib/auth'
+import {
+  compactText, isDismissed, moveContext, moveHeadline, NEW_HOST, NEW_URL, readCompactDismissedAt, rememberCompactDismissed, rememberDismissed,
+  shouldShowMoveNotice, variantFor,
+} from '../lib/moveNotice'
 
-/** A calm heads-up on the old address only (lib/moveNotice.ts decides). Dismissal lasts this session; it returns next launch. */
+/**
+ * A calm heads-up on the old address only (lib/moveNotice.ts decides). Signed-in learners whose sync is healthy get a compact
+ * one-liner (dismissal remembered for 7 days); everyone else gets the full notice (dismissal lasts this session).
+ */
 export function MoveNotice() {
   const [dismissed, setDismissed] = useState(isDismissed)
+  const [compactAt, setCompactAt] = useState(readCompactDismissedAt)
   const [saved, setSaved] = useState<'idle' | 'busy' | 'done' | 'failed'>('idle')
-  const { hostname, now } = moveContext()
-  if (!shouldShowMoveNotice({ hostname, dismissed })) return null
+  const auth = useAuth()
+  const sync = useSyncStatus()
+  const ctx = moveContext()
+  const { hostname, now } = ctx
+  const variant = variantFor({ authStatus: ctx.authStatus ?? auth.status, syncState: ctx.syncState ?? sync.state })
+  if (!shouldShowMoveNotice({ hostname, dismissed, variant, compactDismissedAt: compactAt, now })) return null
+
+  if (variant === 'compact') {
+    return (
+      <section className="move-notice move-compact" role="region" aria-label="TC Trainer is moving">
+        <p className="move-line">{compactText(now)}</p>
+        <div className="move-actions">
+          <a className="primary move-btn" href={NEW_URL + '/'}>Open {NEW_HOST}</a>
+          <button className="secondary move-btn" aria-label="Dismiss for 7 days" onClick={() => { rememberCompactDismissed(now); setCompactAt(now) }}>Dismiss</button>
+        </div>
+      </section>
+    )
+  }
+
   const { title, when } = moveHeadline(now)
 
   const exportMine = async () => {

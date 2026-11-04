@@ -1,6 +1,8 @@
 // The move from the old workers.dev address to tctrainer.app: the one place the two hosts and the cut-off date live in app code.
 // Keep in sync with wrangler.jsonc (SITE_URL, OLD_HOST, MOVE_REDIRECT_AFTER). The Worker (worker/moveRedirect.ts) does the real
 // redirect on that date; this module only decides whether to show the heads-up banner (components/MoveNotice.tsx).
+import type { AuthStatus } from './auth'
+import type { SyncState } from './sync/status'
 
 export const NEW_HOST = 'tctrainer.app'
 export const OLD_HOST = 'tctrainer.jaibock.workers.dev'
@@ -8,6 +10,8 @@ export const OLD_HOST = 'tctrainer.jaibock.workers.dev'
 export const MOVE_REDIRECT_AFTER = '2027-01-04'
 export const NEW_URL = `https://${NEW_HOST}`
 export const DISMISS_KEY = 'tctrainer.moveNotice.dismissed'
+export const COMPACT_DISMISS_KEY = 'tctrainer.moveNotice.compactDismissedAt'
+export const COMPACT_DISMISS_MS = 7 * 86_400_000
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -26,15 +30,42 @@ export function moveDatePassed(now: number, iso: string = MOVE_REDIRECT_AFTER): 
 
 const normalize = (h: string) => h.toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '')
 
-export interface MoveNoticeInput {
-  hostname: string
-  /** The learner dismissed it in this session. */
-  dismissed: boolean
+export type MoveVariant = 'full' | 'compact'
+
+/**
+ * "Healthy" = the account is syncing as it should: the engine is idle (everything sent) or mid-pass. Everything else, including
+ * 'off' (not started yet), 'offline' and 'paused' (can't tell whether the data reached the server), 'error', 'update-needed',
+ * 'signed-out-needed' and an unknown state, is NOT healthy, so that learner sees the full notice with Export my data.
+ */
+export function syncHealthy(state: SyncState | undefined | null): boolean {
+  return state === 'idle' || state === 'syncing'
 }
 
-/** Only on the old host, and only until dismissed. Never on tctrainer.app, localhost or the e2e server. */
-export function shouldShowMoveNotice({ hostname, dismissed }: MoveNoticeInput): boolean {
-  return !dismissed && normalize(hostname) === OLD_HOST
+/** Compact only when signed in AND sync is healthy; every other case keeps the full notice. */
+export function variantFor({ authStatus, syncState }: { authStatus: AuthStatus | undefined | null; syncState: SyncState | undefined | null }): MoveVariant {
+  return authStatus === 'signed-in' && syncHealthy(syncState) ? 'compact' : 'full'
+}
+
+/** True while a remembered compact dismissal (a timestamp, ms) is under 7 days old. A timestamp in the future never hides it. */
+export function compactDismissActive(at: number | null, now: number): boolean {
+  return at !== null && Number.isFinite(at) && now >= at && now - at < COMPACT_DISMISS_MS
+}
+
+export interface MoveNoticeInput {
+  hostname: string
+  /** The learner dismissed the FULL notice in this session. */
+  dismissed: boolean
+  /** Which variant would show (default 'full'). */
+  variant?: MoveVariant
+  /** When the compact variant was last dismissed (ms), from localStorage; only read for the compact variant. */
+  compactDismissedAt?: number | null
+  now?: number
+}
+
+/** Only on the old host. Full: until dismissed this session. Compact: until dismissed, for 7 days. Never on tctrainer.app, localhost or the e2e server. */
+export function shouldShowMoveNotice({ hostname, dismissed, variant = 'full', compactDismissedAt = null, now = Date.now() }: MoveNoticeInput): boolean {
+  if (normalize(hostname) !== OLD_HOST) return false
+  return variant === 'compact' ? !compactDismissActive(compactDismissedAt, now) : !dismissed
 }
 
 /** The sentence about the date, switching wording once it has passed. */
@@ -44,15 +75,24 @@ export function moveHeadline(now: number): { title: string; when: string } {
     : { title: 'TC Trainer has a new home: tctrainer.app.', when: `This address will stop working on ${formatMoveDate()}.` }
 }
 
+/** The compact one-liner; "has moved" once the date has passed. */
+export function compactText(now: number): string {
+  const tail = 'Sign in there with the same email and your progress follows you.'
+  return moveDatePassed(now)
+    ? `TC Trainer has moved to ${NEW_HOST}. ${tail}`
+    : `TC Trainer is moving to ${NEW_HOST} on ${formatMoveDate()}. ${tail}`
+}
+
 /**
  * Test hook: e2e pages (served from localhost) set window.__TCT_MOVE_TEST__ before the app loads to pretend to be on the old
- * host / at a given time. It is only ever read, can only be set by script already running in the page, and the only thing it
- * can do is show this banner; it cannot change a redirect, a request or any stored data.
+ * host / at a given time / signed in with a given sync state (the real stores are read when these are not given). It is only
+ * ever read, can only be set by script already running in the page, and the only thing it can do is choose which version of
+ * this banner shows; it cannot change a redirect, a request, the real sign-in or sync, or any stored data.
  */
-interface MoveTestHook { hostname?: string; now?: number }
-export function moveContext(): { hostname: string; now: number } {
+interface MoveTestHook { hostname?: string; now?: number; authStatus?: AuthStatus; syncState?: SyncState }
+export function moveContext(): { hostname: string; now: number; authStatus?: AuthStatus; syncState?: SyncState } {
   const hook = (window as unknown as { __TCT_MOVE_TEST__?: MoveTestHook }).__TCT_MOVE_TEST__
-  return { hostname: hook?.hostname ?? window.location.hostname, now: hook?.now ?? Date.now() }
+  return { hostname: hook?.hostname ?? window.location.hostname, now: hook?.now ?? Date.now(), authStatus: hook?.authStatus, syncState: hook?.syncState }
 }
 
 let memoryDismissed = false
@@ -62,4 +102,15 @@ export function isDismissed(): boolean {
 export function rememberDismissed(): void {
   memoryDismissed = true
   try { sessionStorage.setItem(DISMISS_KEY, '1') } catch { /* storage blocked: this page load only */ }
+}
+
+export function readCompactDismissedAt(): number | null {
+  try {
+    const raw = localStorage.getItem(COMPACT_DISMISS_KEY)
+    const n = raw === null ? NaN : Number(raw)
+    return Number.isFinite(n) ? n : null
+  } catch { return null }
+}
+export function rememberCompactDismissed(now: number): void {
+  try { localStorage.setItem(COMPACT_DISMISS_KEY, String(now)) } catch { /* storage blocked: hidden until this page is reloaded */ }
 }

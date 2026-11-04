@@ -550,3 +550,5 @@ legend { font-weight: 600; padding: 0 0 8px; }
 .move-status { min-height: 1em; margin: 8px 0 0; color: var(--muted); }
 .move-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
 .move-more p { margin: 0 0 4px; }
+.move-compact .move-line { margin: 0 0 8px; }
+.move-compact .move-btn { flex: 1 1 120px; }
