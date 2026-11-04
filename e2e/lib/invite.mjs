@@ -113,6 +113,56 @@ export async function invite() {
     await page.browserContext().close()
   }
 
+  // ---- custom names on: choose the nickname from the start ---------------------------------------------------------------
+  {
+    const { page, fake } = await open(ctx, `#join=${CODE}`, { customNames: true })
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    const f = '#lb-invite-nick'
+    check('nickname field: labelled "Your nickname" with the emoji, prefilled with the suggestion, editable', await page.evaluate((f) => {
+      const i = document.querySelector(f); const l = document.querySelector(`label[for="${f.slice(1)}"]`)
+      return !!i && i.value === 'Brave Otter' && !i.readOnly && !i.disabled && /Your nickname/.test(l?.textContent ?? '') && /🦦/.test(l?.textContent ?? '')
+    }, f))
+    check('nickname field: described by its help text, valid at first, 44px, join allowed', await page.evaluate((f) => {
+      const i = document.querySelector(f); const d = document.getElementById(i.getAttribute('aria-describedby'))
+      return !!d && i.getAttribute('aria-invalid') === 'false' && i.getBoundingClientRect().height >= 43.5 && !document.querySelector('.lb-invite button.primary').disabled
+    }, f))
+    check('card: still says plainly that members see nickname, emoji, weekly XP and rank; email never shown', (await page.$eval('.lb-invite .lb-join-notice', (e) => e.textContent.trim())) === NOTICE)
+    await page.click(f, { clickCount: 3 })
+    await page.type(f, 'f u c k')
+    check('a blocked name: calm problem text, aria-invalid, Join disabled', await page.evaluate((f) => {
+      const i = document.querySelector(f)
+      return i.getAttribute('aria-invalid') === 'true' && /different name/.test(document.getElementById(i.getAttribute('aria-describedby')).textContent) && document.querySelector('.lb-invite button.primary').disabled
+    }, f))
+    await page.click(f, { clickCount: 3 })
+    await page.type(f, 'x')
+    check('too short: the length message, Join disabled', await page.evaluate((f) => /at least 2/.test(document.getElementById(document.querySelector(f).getAttribute('aria-describedby')).textContent) && document.querySelector('.lb-invite button.primary').disabled, f))
+    // the server's own check (staff-like words) refuses it: the join does not happen and the invite is kept
+    await page.click(f, { clickCount: 3 })
+    await page.type(f, 'Admin Joe')
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /nickname cannot be used/.test(document.querySelector('.lb-invite')?.innerText ?? ''), { timeout: 8000 })
+    check('server refuses the nickname: nothing joined, the invite is kept, the field keeps focus and its text', fake.groups.length === 0 && (await stored(page)) !== null && (await page.evaluate((f) => document.activeElement === document.querySelector(f) && document.querySelector(f).value === 'Admin Joe', f)))
+    await page.click(f, { clickCount: 3 })
+    await page.type(f, 'Mei  Mei')
+    check('notice follows the chosen nickname', /\(Mei Mei 🦦\)/.test(await text('.lb-invite .lb-join-notice')(page)))
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
+    const posts = fake.calls.filter((x) => x.path === '/api/board/join')
+    const last = posts[posts.length - 1]
+    check('join POST carries the cleaned nickname with the code and X-TCT; the profile now has it', last.body.nickname === 'Mei Mei' && last.body.code === CODE && last.tct === '1' && fake.profile.custom === 'Mei Mei', JSON.stringify(last))
+    check('joined: the card and the stored invite are gone', !(await page.$('.lb-invite')) && (await stored(page)) === null)
+    await page.browserContext().close()
+  }
+  {
+    // keeping the suggestion untouched sends no nickname at all
+    const { page, fake } = await open(ctx, `#join=${CODE}`, { customNames: true })
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    await press(page, 'Join this group', '.lb-invite button')
+    await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
+    check('untouched suggestion: join sends just the code', Object.keys(fake.calls.find((x) => x.path === '/api/board/join').body).join() === 'code' && fake.profile.custom === null)
+    await page.browserContext().close()
+  }
+
   // ---- wrong / rotated code: friendly message, invite forgotten ----------------------------------------------------
   {
     const { page, fake } = await open(ctx, '#join=ZZZZ2222', {})
@@ -151,6 +201,13 @@ export async function invite() {
     check(`${width}px ${scheme}: join card fits, buttons 44px, inside the viewport`, await fits(b.page) && await sizesOk(b.page, '.lb-invite button') && await b.page.$$eval('.lb-invite button', (bs) => bs.every((x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth })))
     await b.page.screenshot({ path: resolve(ARTIFACTS, `invite-card-${scheme}-${width}.png`), fullPage: true }).catch(() => {})
     await b.page.browserContext().close()
+    const c = await open(ctx, `#join=${CODE}`, { customNames: true }, { width, height: 700, scheme })
+    await c.page.waitForSelector('#lb-invite-nick', { timeout: 10000 })
+    await c.page.type('#lb-invite-nick', ' with a rather long extra bit') // overflow check with problem text showing
+    await wait(250)
+    check(`${width}px ${scheme}: card with the nickname field fits, controls 44px, inside the viewport`, await fits(c.page) && await sizesOk(c.page, '.lb-invite button, .lb-invite input') && await c.page.$$eval('.lb-invite button, .lb-invite input', (bs) => bs.every((x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth })))
+    await c.page.screenshot({ path: resolve(ARTIFACTS, `invite-card-nick-${scheme}-${width}.png`), fullPage: true }).catch(() => {})
+    await c.page.browserContext().close()
   }
 
   // Chrome logs every 4xx response as a console error; the fake's expected 400/401/404 answers are not app errors.
