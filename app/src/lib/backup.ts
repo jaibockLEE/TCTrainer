@@ -59,6 +59,16 @@ export function backupFileName(now = new Date()): string {
   return `tctrainer-progress-${now.toISOString().slice(0, 10)}.json`
 }
 
+/** Saves a backup file of everything on this device (Settings -> Download a backup, and the move notice). */
+export async function downloadBackup(): Promise<void> {
+  const blob = new Blob([JSON.stringify(await createBackup())], { type: 'application/json' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = backupFileName()
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+
 const toDate = (v: unknown): Date | null => {
   if (v === null || v === undefined) return null
   const d = new Date(v as string)

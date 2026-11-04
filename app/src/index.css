@@ -538,3 +538,15 @@ legend { font-weight: 600; padding: 0 0 8px; }
 .modal { width: 100%; max-width: 400px; text-align: center; }
 .modal h2 { margin: 4px 0 8px; }
 .modal-icon { font-size: 2.4rem; }
+
+/* Move notice (old address only; components/MoveNotice.tsx) */
+.move-notice {
+  margin: 8px 0; padding: 12px; border-radius: 12px; border: 1px solid var(--accent);
+  background: var(--surface); font-size: 0.9rem; overflow-wrap: anywhere;
+}
+.move-notice p { margin: 0 0 8px; }
+.move-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.move-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; flex: 1 1 130px; }
+.move-status { min-height: 1em; margin: 8px 0 0; color: var(--muted); }
+.move-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.move-more p { margin: 0 0 4px; }
