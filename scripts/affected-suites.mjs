@@ -12,10 +12,10 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'move', 'account', 'board', 'invite', 'help', 'mic', 'dexie', 'offline', 'a11y']
+export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'account', 'board', 'invite', 'help', 'mic', 'dexie', 'offline', 'a11y']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
-const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'move', 'a11y']
+const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'intro', 'move', 'a11y']
 
 /** [glob, suites]. `**` crosses folders, `*` does not. Documented in CLAUDE.md. */
 export const RULES = [
@@ -44,7 +44,11 @@ export const RULES = [
   ['app/src/components/Invite*', ['board', 'invite', 'home']],
   ['guides/**', []], // the guide generator is run by hand, never by CI
   ['app/public/help/**', ['help']],
-  ['app/src/components/Help*', ['help', 'home']],
+  ['app/src/components/Onboarding*', ['intro', 'landing', 'invite', 'help', 'home']],
+  ['app/src/components/Landing*', ['intro', 'landing', 'invite', 'home']],
+  ['app/src/lib/intro*', ['intro', 'landing', 'invite']],
+  ['app/src/lib/landing*', ['intro', 'landing', 'invite']],
+  ['app/src/components/Help*', ['help', 'home', 'intro']],
   ['app/src/components/help.css', ['help']],
   ['app/src/lib/helpGuides*', ['help']],
   ['app/src/components/MoveNotice*', ['move', 'home']],
@@ -66,6 +70,7 @@ export const RULES = [
   ['e2e/lib/write.mjs', ['write']],
   ['e2e/lib/sentences.mjs', ['sentences']],
   ['e2e/lib/landing.mjs', ['landing']],
+  ['e2e/lib/intro.mjs', ['intro']],
   ['e2e/lib/move.mjs', ['move']],
   ['e2e/lib/account.mjs', ['account']],
   ['e2e/lib/board.mjs', ['board']],

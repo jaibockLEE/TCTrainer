@@ -15,7 +15,7 @@ async function open(_unused, hash, fakeOpts = {}, pageOpts = {}, { landing = 'sk
   const page = await newPage(ctx, { tag: TAG, ...pageOpts })
   await page.setBypassServiceWorker(true)
   await page.setRequestInterception(true)
-  if (landing) await page.evaluateOnNewDocument((v) => { try { if (!sessionStorage.getItem('__seeded')) { localStorage.setItem('tctrainer.landing', v); sessionStorage.setItem('__seeded', '1') } } catch { /* ignore */ } }, landing)
+  if (landing) await page.evaluateOnNewDocument((v) => { try { if (!sessionStorage.getItem('__seeded')) { localStorage.setItem('tctrainer.landing', v); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}'); sessionStorage.setItem('__seeded', '1') } } catch { /* ignore */ } }, landing)
   const fake = installFake(page, fakeOpts)
   await page.goto(env.base + '/' + hash, { waitUntil: 'networkidle0' })
   return { page, fake }

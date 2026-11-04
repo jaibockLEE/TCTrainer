@@ -24,7 +24,7 @@ export async function help() {
   await page.setRequestInterception(true)
   // Accounts are off here (no /api): the welcome screen never shows, and these checks are about Help only.
   page.on('request', (req) => { if (new URL(req.url()).pathname === '/api/config') req.respond({ status: 200, contentType: 'application/json', body: '{"accounts":false,"leaderboard":false}' }); else if (new URL(req.url()).pathname.startsWith('/api/')) req.respond({ status: 404, contentType: 'application/json', body: '{}' }); else req.continue() })
-  await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped') } catch { /* ignore */ } })
+  await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
 
   check('the manifest has guides, each with steps and a PDF', m.guides.length >= 1 && m.guides.every((g) => g.steps.length > 0 && g.pdf.startsWith('/help/pdf/')), String(m.guides.length))

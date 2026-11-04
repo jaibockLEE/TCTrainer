@@ -1,80 +1,80 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '../lib/auth'
 import { listRuns } from '../lib/lesson/resume'
-import {
-  markLandingShown, readLandingChoice, readShownThisSession, shouldShowLanding, writeLandingChoice, type LandingChoice,
-} from '../lib/landing'
+import { hasStudyData, isExistingUser, readIntroDone, shouldShowIntro, writeIntroDone } from '../lib/intro'
+import { markLandingShown, readLandingChoice, readShownThisSession, writeLandingChoice, type LandingChoice } from '../lib/landing'
 import { clearPendingInvite, usePendingInvite } from '../lib/invite'
 import { requestHelp } from '../lib/helpGuides'
-import { SignIn } from './AccountPanel'
-import './account.css'
+import { Onboarding } from './Onboarding'
 import './landing.css'
 
-/** The welcome screen. Sign-in is the Settings > Account form itself (SignIn), not a copy of it. */
-function Landing({ onChoose, invited }: { onChoose: (c: LandingChoice) => void; invited: boolean }) {
-  const headingRef = useRef<HTMLHeadingElement>(null)
-  useEffect(() => { headingRef.current?.focus() }, [])
-  return (
-    <main className="landing" aria-labelledby="landing-h">
-      <h1 id="landing-h" tabIndex={-1} ref={headingRef}><span className="brand-mark">TC</span> Welcome to TC Trainer</h1>
-      {/* Deliberately generic: the group's name is not revealed before the learner has signed in. */}
-      {invited && (
-        <div className="landing-invite" role="status">
-          <p><strong>You've been invited to join a group.</strong></p>
-          <p>Sign in or make a free account below, then you can join with one tap.</p>
-        </div>
-      )}
-      <p>Learn Traditional Chinese at your own pace. The app works fully without an account.</p>
-      <p>If you make a free account you get:</p>
-      <ul>
-        <li>Your progress saved and available on all your devices.</li>
-        <li>An optional friends leaderboard.</li>
-      </ul>
-      <p className="note small">Accounts are for ages 13 and up; we will ask you to confirm that when you sign in. We only use your email to send you a sign-in code.</p>
-      <div className="account landing-signin">
-        <SignIn onDone={() => onChoose('signed-in')} />
-      </div>
-      <div className="landing-skip">
-        <button type="button" className="secondary" onClick={() => onChoose('skipped')}>Continue without an account</button>
-        <p className="note small">You can sign in any time later in Settings, under Account.</p>
-        <button type="button" className="secondary landing-help" onClick={() => { requestHelp(); onChoose('skipped') }}>Help and guides</button>
-      </div>
-    </main>
-  )
+function useOnline(): boolean {
+  const [on, setOn] = useState(() => typeof navigator === 'undefined' || navigator.onLine !== false)
+  useEffect(() => {
+    const up = () => setOn(true), down = () => setOn(false)
+    addEventListener('online', up); addEventListener('offline', down)
+    return () => { removeEventListener('online', up); removeEventListener('offline', down) }
+  }, [])
+  return on
 }
 
-/** Shows the landing screen once for a new learner, then the app. Everything else passes straight through. */
+/**
+ * Shows the first-launch intro once for a new learner (or the short invite screen for a signed-out visitor with an invite
+ * link), then the app. Everything else passes straight through. What counts as "new" is lib/intro.ts (shouldShowIntro).
+ */
 export function LandingGate({ children }: { children: ReactNode }) {
   const auth = useAuth()
   const [choice, setChoice] = useState<LandingChoice | null>(() => readLandingChoice())
-  // undefined = still checking for a saved run; only looked up while the screen could still show.
-  const [savedRun, setSavedRun] = useState<boolean | undefined>(choice === null ? undefined : false)
+  const [introDone, setIntroDone] = useState(() => readIntroDone())
+  // undefined = still checking; only looked up while the intro could still show.
+  const needLookups = choice === null && !introDone
+  const [savedRun, setSavedRun] = useState<boolean | undefined>(needLookups ? undefined : false)
+  const [progress, setProgress] = useState<boolean | undefined>(needLookups ? undefined : false)
+  const [, setTick] = useState(0)
   const dismissed = useRef(false)
   const invite = usePendingInvite() !== null
+  const online = useOnline()
 
   useEffect(() => {
-    if (choice !== null) return
+    if (!needLookups) return
     let live = true
     listRuns().then((m) => { if (live) setSavedRun(m.size > 0) }, () => { if (live) setSavedRun(false) })
+    hasStudyData().then((has) => { if (live) setProgress(has) })
     return () => { live = false }
-  }, [choice])
+  }, [needLookups])
 
   const signedIn = auth.status === 'signed-in' || auth.status === 'expired'
-  const resolved = auth.status !== 'loading' && savedRun !== undefined
-  const show = (choice === null || invite) && !dismissed.current && shouldShowLanding({
-    accountsEnabled: auth.config.accounts, authResolved: resolved, signedIn, choice, invite,
-    online: typeof navigator === 'undefined' || navigator.onLine !== false, hasSavedRun: savedRun === true,
-    shownThisSession: readShownThisSession(),
+  const resolved = auth.status !== 'loading' && savedRun !== undefined && progress !== undefined
+  const show = (needLookups || invite) && !dismissed.current && shouldShowIntro({
+    accountsEnabled: auth.config.accounts, authResolved: resolved, signedIn, landingChoice: choice, introDone, invite, online,
+    hasSavedRun: savedRun === true, hasProgress: progress === true, shownThisSession: readShownThisSession(),
   })
 
+  // An existing user (any local progress, a saved run, signed in) is never new: remember it quietly so this is not looked up again.
+  useEffect(() => {
+    if (!resolved || introDone) return
+    if (isExistingUser({ signedIn, landingChoice: choice, hasSavedRun: savedRun === true, hasProgress: progress === true })) { writeIntroDone(); setIntroDone(true) }
+  }, [resolved, introDone, signedIn, choice, savedRun, progress])
   // Signed in (here or earlier): remember it so this never shows again.
   useEffect(() => {
     if (choice === null && auth.status === 'signed-in') { writeLandingChoice('signed-in'); setChoice('signed-in') }
   }, [auth.status, choice])
-  useEffect(() => { if (show) markLandingShown() }, [show])
+  useEffect(() => {
+    if (!show) return
+    markLandingShown()
+    if (invite) writeIntroDone() // any invite visit counts as having seen the intro
+  }, [show, invite])
 
   // Skipping sign-in also drops the invite (the link in the message still works later); signing in keeps it for the join card.
-  const choose = (c: LandingChoice) => { dismissed.current = true; if (c === 'skipped') clearPendingInvite(); writeLandingChoice(c); setChoice(c) }
+  const choose = (c: LandingChoice, then?: 'help') => {
+    dismissed.current = true
+    if (c === 'skipped') clearPendingInvite()
+    if (then === 'help') requestHelp()
+    writeLandingChoice(c)
+    writeIntroDone()
+    setChoice(c); setIntroDone(true); setTick((n) => n + 1)
+  }
+  const restored = () => { writeIntroDone(); location.reload() }
 
   // Hand focus to the app's main region when the screen goes away.
   const wasShown = useRef(false)
@@ -87,8 +87,8 @@ export function LandingGate({ children }: { children: ReactNode }) {
     }
   }, [show])
 
-  if (show) return <Landing onChoose={choose} invited={invite} />
-  // A new learner waits for the config answer (a few seconds at most) rather than seeing the app flash and be replaced.
-  if (choice === null && !resolved) return <p className="note landing-wait" role="status">Loading…</p>
+  if (show) return <Onboarding mode="first" accounts={auth.config.accounts} online={online} invited={invite} onChoose={choose} onRestored={restored} />
+  // A new learner waits for the answers (a few seconds at most) rather than seeing the app flash and be replaced.
+  if (needLookups && !resolved) return <p className="note landing-wait" role="status">Loading…</p>
   return <>{children}</>
 }

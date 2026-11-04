@@ -17,13 +17,17 @@ describe('affected-suites mapper', () => {
   it('maps leaderboard / focus / invite components', () => {
     expect(suitesFor(['app/src/components/LeaderboardPanel.tsx'])).toEqual(['home', 'board', 'invite'])
   })
+  it('maps the first-launch intro to its suites', () => {
+    expect(suitesFor(['app/src/components/Onboarding.tsx'])).toEqual(['home', 'landing', 'intro', 'invite', 'help'])
+    expect(suitesFor(['app/src/lib/intro.ts', 'e2e/lib/intro.mjs'])).toEqual(['landing', 'intro', 'invite'])
+  })
   it('maps xp, write and lesson content', () => {
     expect(suitesFor(['app/src/lib/xp/levels.ts'])).toEqual(['lesson', 'home', 'xp', 'progress'])
     expect(suitesFor(['app/src/components/exercises/WriteExercise.tsx'])).toEqual(['write'])
     expect(suitesFor(['app/public/lessons/4-5.json'])).toEqual(['lesson', 'home'])
   })
   it('css maps to the styled screens; unit tests map to nothing', () => {
-    expect(suitesFor(['app/src/styles/home.css'])).toEqual(['home', 'xp', 'progress', 'mastery', 'sentences', 'landing', 'move', 'a11y'])
+    expect(suitesFor(['app/src/styles/home.css'])).toEqual(['home', 'xp', 'progress', 'mastery', 'sentences', 'landing', 'intro', 'move', 'a11y'])
     expect(suitesFor(['app/src/lib/xp/levels.test.ts'])).toEqual([])
   })
   it('e2e lib edits run the suite they implement; shared plumbing runs all', () => {
