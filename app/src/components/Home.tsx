@@ -18,7 +18,8 @@ import { StudyCarousel } from './StudyCarousel'
 import { XpBar } from './XpBar'
 import { prefersReducedMotion } from './xpView'
 import { SETTINGS_FOCUS_KEY } from './settingsFocus'
-import { dueLabel, lessonRowLabel, lessonRowName, TERMS, weakLabel } from '../lib/labels'
+import { dueLabel, HEADINGS, HELP, lessonRowLabel, lessonRowName, TERMS, weakLabel } from '../lib/labels'
+import { studySections, studyStage, type StudyStage } from './studyModel'
 import './home-guided.css'
 
 /** Stability (days) after which a word counts as mastered. */
@@ -44,6 +45,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
   const [dueCount, setDueCount] = useState(0)
   const [cards, setCards] = useState<StudyCard[]>([])
   const [progress, setProgress] = useState<DailyProgress | null>(null)
+  /** 'new' or 'returning', from real data; null until it has loaded (the optional groups are not drawn before that, so nothing flashes in or out). */
+  const [stage, setStage] = useState<StudyStage | null>(null)
   /** Lessons with a guided version; empty until loaded, or when offline and not cached. */
   const [guidedIndex, setGuidedIndex] = useState<LessonIndexEntry[]>([])
   const lessonProgress = useLessonProgress()
@@ -64,8 +67,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
     let canceled = false
     ;(async () => {
       const entries = await Promise.all(EXERCISES.map(async (e) => [e.id, await exerciseSummary(e.id)] as const))
-      const [w, all, p, due] = await Promise.all([weakCards(), db.cards.toArray(), dailyProgress(), dueAll(new Date(), Infinity)])
-      if (!canceled) { setSummaries(Object.fromEntries(entries)); setWeak(w); setDueCount(due.length); setCards(all); setProgress(p) }
+      const [w, all, p, due, finishedLessons] = await Promise.all([weakCards(), db.cards.toArray(), dailyProgress(), dueAll(new Date(), Infinity), db.lessons.count()])
+      if (!canceled) { setStage(studyStage({ finishedLessons, reviewedCards: all.filter((c) => c.reps > 0).length })); setSummaries(Object.fromEntries(entries)); setWeak(w); setDueCount(due.length); setCards(all); setProgress(p) }
     })()
     return () => { canceled = true }
   }, [settings.newPerDay, settings.activeLessons, settings.dailyGoal])
@@ -77,6 +80,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
     stability.set(c.wordId, Math.max(stability.get(c.wordId) ?? 0, c.stability))
     if (c.state === State.Review) learnedWords.add(c.wordId)
   }
+  const sections = stage ? studySections(stage) : { review: false, practiceBySkill: false }
   const leeches = weak.filter((c) => c.lapses >= LEECH_LAPSES).length
 
   /** Today's planned cards, or extra practice once those are done. Always more on request. */
@@ -126,7 +130,9 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
       <XpBar onOpenProgress={onOpenProgress} />
       <StudyCarousel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} onSeeAll={seeAllLessons}
         onChangeGoal={onOpenSettings && (() => { try { sessionStorage.setItem(SETTINGS_FOCUS_KEY, 'daily-goal') } catch { /* it just opens Settings at the top */ } onOpenSettings() })} />
-      <section className="review-panel panel" aria-label="Due and weak words">
+      {sections.review && <section className="review-panel panel" aria-labelledby="home-review-h">
+        <h2 id="home-review-h">{HEADINGS.review}</h2>
+        <p className="note help">{HELP.review}</p>
         <div className="practice-options">
           <button className="secondary wide" disabled={!dueCount} onClick={startDue}>
             {dueLabel(dueCount)}
@@ -136,9 +142,9 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
           </button>
         </div>
         {leeches > 0 && <p className="note">{leeches} card{leeches === 1 ? ' is' : 's are'} in your weak words that you keep missing.</p>}
-      </section>
-      <div className="today panel">
-        <h2>{TERMS.practiceBySkill}</h2>
+      </section>}
+      {sections.practiceBySkill && <div className="today panel" role="group" aria-labelledby="home-practice-h">
+        <h2 id="home-practice-h">{HEADINGS.practiceBySkill}</h2>
         <ul className="exercise-list">
           {EXERCISES.map((e) => {
             const s = summaries[e.id]
@@ -164,11 +170,16 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
             )
           })}
         </ul>
-      </div>
+      </div>}
 
       <div className="panel" ref={lessonsPanel} id="home-lessons" tabIndex={-1}>
-        <h2>Lessons</h2>
-        <p className="note">Tick the lessons you want new words from. Tap a lesson to see its words.</p>
+        <h2>{HEADINGS.lessons}</h2>
+        <p className="note">{HELP.lessons}</p>
+        <div className="legend">
+          <span><i className="bar mastered" /> mastered</span>
+          <span><i className="bar learned" /> learned</span>
+          <span><i className="bar started" /> learning</span>
+        </div>
         {BOOKS.map((book) => {
           const lessons = LESSONS.filter((l) => l.book === book)
           const keys = lessons.map((l) => lessonKey(l.book, l.lesson))
@@ -237,11 +248,6 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
             </details>
           )
         })}
-        <div className="legend">
-          <span><i className="bar mastered" /> mastered</span>
-          <span><i className="bar learned" /> learned</span>
-          <span><i className="bar started" /> learning</span>
-        </div>
       </div>
     </section>
   )

@@ -57,7 +57,9 @@ export const BUTTONS = {
 export const HEADINGS = {
   lessonCard: 'Lesson',
   lessonPageH1: 'Lesson',
+  review: TERMS.review,
   practiceBySkill: TERMS.practiceBySkill,
+  lessons: TERMS.lessons,
   practicePrevious: 'Practice a previous lesson',
   practiceTheseWords: 'Practice these words',
 } as const
@@ -79,3 +81,9 @@ export const lessonRowName = (visible: string, book: number, lesson: number): st
 
 /** "1 lesson" / "5 lessons". */
 export const lessonCount = (n: number): string => `${n} ${plural(n, 'lesson')}`
+
+/** One-sentence helper text under the group headings on the Study screen. */
+export const HELP = {
+  review: 'Due words are scheduled for today. Weak words are the ones you often miss.',
+  lessons: 'Words from ticked lessons are used in Review and Practice. Tap a lesson to see its words.',
+} as const

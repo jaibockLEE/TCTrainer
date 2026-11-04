@@ -4,3 +4,5 @@
 .review-panel .practice-options { margin-top: 0; }
 .review-panel .practice-options button { min-height: 44px; }
 .review-panel .note { margin-bottom: 0; }
+.review-panel .note.help { margin: 0 0 10px; }
+.review-panel h2 { margin-bottom: 4px; }
