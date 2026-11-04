@@ -35,6 +35,9 @@ jobs:
         env:
           E2E_DEEP: "1"
         run: npm run smoke:full --prefix e2e
+      - name: Real Worker + local D1 (opt-in suite realworker, needs the wrangler dev binary from the root npm ci)
+        run: node smoke.mjs --only=realworker
+        working-directory: e2e
       - uses: actions/upload-artifact@v7
         if: always()
         with:

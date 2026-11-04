@@ -13,6 +13,8 @@ import { pathToFileURL } from 'node:url'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
 export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'move', 'account', 'board', 'invite', 'mic', 'dexie', 'offline']
+/** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under  (~75 s). */
+export const OPT_SUITES = ['realworker']
 const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'move']
 
 /** [glob, suites]. `**` crosses folders, `*` does not. Documented in CLAUDE.md. */
@@ -33,9 +35,9 @@ export const RULES = [
   ['worker/**/*.test.*', []],
   ['shared/**/*.test.*', []],
   // Worker / shared contract: the account-backed suites.
-  ['worker/**', ['account', 'board', 'invite']],
-  ['shared/**', ['account', 'board', 'invite']],
-  ['wrangler*.jsonc', ['account', 'board', 'invite']],
+  ['worker/**', ['account', 'board', 'invite', 'realworker']],
+  ['shared/**', ['account', 'board', 'invite', 'realworker']],
+  ['wrangler*.jsonc', ['account', 'board', 'invite', 'realworker']],
   // App features.
   ['app/src/components/Leaderboard*', ['board', 'invite', 'home']],
   ['app/src/components/Focus*', ['board', 'invite', 'home']],
@@ -65,6 +67,8 @@ export const RULES = [
   ['e2e/lib/invite.mjs', ['invite']],
   ['e2e/lib/mic.mjs', ['mic']],
   ['e2e/lib/data.mjs', ['dexie', 'offline']],
+  ['e2e/lib/realworker.mjs', ['realworker']],
+  ['e2e/lib/twodevice.mjs', ['realworker']],
   // Anything else (harness.mjs, server.mjs, smoke.mjs, fixtures, lockfiles, other app/src/**, package.json, ...) falls through to ALL.
 ]
 
@@ -95,7 +99,7 @@ export function classify(files) {
 /** Suites to run for a list of changed files, in canonical (smoke.mjs) order. */
 export function suitesFor(files) {
   const set = new Set(classify(files).flatMap((c) => c.suites))
-  return ALL_SUITES.filter((s) => set.has(s))
+  return [...ALL_SUITES, ...OPT_SUITES].filter((s) => set.has(s))
 }
 
 const git = (args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).split(/\r?\n/).filter(Boolean)

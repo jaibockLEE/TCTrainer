@@ -7,8 +7,12 @@ describe('affected-suites mapper', () => {
     expect(suitesFor([])).toEqual([])
   })
   it('worker and shared run the account-backed suites', () => {
-    expect(suitesFor(['worker/index.ts'])).toEqual(['account', 'board', 'invite'])
-    expect(suitesFor(['shared/types.ts', 'worker/migrations/0001.sql'])).toEqual(['account', 'board', 'invite'])
+    expect(suitesFor(['worker/index.ts'])).toEqual(['account', 'board', 'invite', 'realworker'])
+    expect(suitesFor(['shared/types.ts', 'worker/migrations/0001.sql'])).toEqual(['account', 'board', 'invite', 'realworker'])
+  })
+  it('realworker is opt-in: never part of ALL_SUITES, mapped from worker/shared and its own files', () => {
+    expect(ALL_SUITES).not.toContain('realworker')
+    expect(suitesFor(['e2e/lib/twodevice.mjs', 'e2e/lib/realworker.mjs'])).toEqual(['realworker'])
   })
   it('maps leaderboard / focus / invite components', () => {
     expect(suitesFor(['app/src/components/LeaderboardPanel.tsx'])).toEqual(['home', 'board', 'invite'])
@@ -34,7 +38,7 @@ describe('affected-suites mapper', () => {
     expect(suitesFor(['docs/x.md', 'totally/new/place.bin'])).toEqual(ALL_SUITES)
   })
   it('normalises Windows separators and unions the results', () => {
-    expect(suitesFor(['worker\\index.ts', 'app\\src\\components\\exercises\\WriteX.tsx'])).toEqual(['write', 'account', 'board', 'invite'])
+    expect(suitesFor(['worker\\index.ts', 'app\\src\\components\\exercises\\WriteX.tsx'])).toEqual(['write', 'account', 'board', 'invite', 'realworker'])
   })
   it('glob semantics: * stays inside a folder, ** crosses folders', () => {
     expect(classify(['app/src/components/exercises/Write/deep.tsx'])[0].rule).toMatch(/no rule/)
