@@ -1,18 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatDuration, loadHelpManifest, type HelpGuide, type HelpManifest } from '../lib/helpGuides'
-import { useAuth } from '../lib/auth'
-import { Onboarding } from './Onboarding'
+import { ReplayIntro, useOnline } from './ReplayIntro'
 import './help.css'
-
-function useOnline(): boolean {
-  const [on, setOn] = useState(() => typeof navigator === 'undefined' || navigator.onLine !== false)
-  useEffect(() => {
-    const up = () => setOn(true), down = () => setOn(false)
-    addEventListener('online', up); addEventListener('offline', down)
-    return () => { removeEventListener('online', up); removeEventListener('offline', down) }
-  }, [])
-  return on
-}
 
 function Guide({ g, online }: { g: HelpGuide; online: boolean }) {
   const dur = g.video ? formatDuration(g.video.seconds) : ''
@@ -45,9 +34,6 @@ function Guide({ g, online }: { g: HelpGuide; online: boolean }) {
 export function HelpView({ onBack }: { onBack?: () => void }) {
   const [state, setState] = useState<{ manifest: HelpManifest; cached: boolean } | null | undefined>(undefined)
   const online = useOnline()
-  const auth = useAuth()
-  const [replay, setReplay] = useState(false)
-  const replayBtn = useRef<HTMLButtonElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { headingRef.current?.focus({ preventScroll: true }) }, [])
   useEffect(() => {
@@ -80,9 +66,8 @@ export function HelpView({ onBack }: { onBack?: () => void }) {
           {state.manifest.guides.map((g) => <Guide key={g.id} g={g} online={online} />)}
         </>
       )}
-      <button type="button" className="secondary help-replay" ref={replayBtn} onClick={() => setReplay(true)}>Replay the intro</button>
+      <ReplayIntro className="secondary help-replay" />
     </section>
-    {replay && <Onboarding mode="replay" accounts={auth.config.accounts} online={online} onExit={() => { setReplay(false); setTimeout(() => replayBtn.current?.focus(), 0) }} />}
     </>
   )
 }

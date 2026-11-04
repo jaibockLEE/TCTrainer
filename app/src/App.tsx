@@ -13,9 +13,10 @@ import { ProgressView } from './components/ProgressView'
 import { Review } from './components/Review'
 import { SettingsView } from './components/SettingsView'
 import { StreakChip } from './components/StreakChip'
+import { useSettingsHistory } from './components/useSettingsHistory'
 import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
-import { TABS } from './lib/labels'
+import { TABS, type SettingsPage } from './lib/labels'
 import { useActiveTimer } from './lib/activeTime'
 import { useAuth } from './lib/auth'
 import { checkDayComplete } from './lib/goal'
@@ -38,7 +39,7 @@ type View =
   | { name: 'review'; title: string; cards: StudyCard[]; options: SessionOptions; back: View }
   | { name: 'guided'; book: number; lesson: number; back: View }
   | { name: 'progress' }
-  | { name: 'settings' }
+  | { name: 'settings'; page?: SettingsPage }
   | { name: 'friends' }
   | { name: 'help'; back: View }
 
@@ -71,6 +72,10 @@ function AppMain() {
   // A pending group invite opens the Friends tab, where the "Join this group" card is.
   const invite = usePendingInvite()
   useEffect(() => { if (invite && friends) setView({ name: 'friends' }) }, [invite, friends])
+
+  // A Settings page (or Help opened from one) holds one history entry: the phone's Back button returns to the Settings list.
+  const settingsOpen = (view.name === 'settings' && !!view.page) || (view.name === 'help' && view.back.name === 'settings' && !!view.back.page)
+  useSettingsHistory(settingsOpen, () => setView({ name: 'settings' }))
 
   // Each screen opens at the top rather than where the last one was scrolled to.
   useEffect(() => { window.scrollTo(0, 0) }, [view])
@@ -125,7 +130,7 @@ function AppMain() {
         )}
         {view.name === 'progress' && <ProgressView onOpenSettings={() => setView({ name: 'settings' })} />}
         {view.name === 'friends' && friends && <Leaderboard onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />}
-        {view.name === 'settings' && <SettingsView onOpenProgress={() => setView({ name: 'progress' })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} />}
+        {view.name === 'settings' && <SettingsView page={view.page} onPage={(page) => setView({ name: 'settings', page })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} />}
         {view.name === 'help' && <HelpView onBack={() => setView(view.back)} />}
       </main>
       <nav className="tabs" aria-label="Main">

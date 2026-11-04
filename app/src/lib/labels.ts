@@ -111,3 +111,18 @@ export const HELP = {
   review: 'Due words are scheduled for today. Weak words are the ones you often miss.',
   lessons: 'Words from ticked lessons are used in Review and Practice. Tap a lesson to see its words.',
 } as const
+
+/** The seven Settings pages (UI redesign plan, section 2.2): ids are stable (deep links, history state), titles are what people read. */
+export const SETTINGS_PAGES = [
+  { id: 'account', title: 'Account' },
+  { id: 'goals', title: 'Daily goal and reminders' },
+  { id: 'lessons', title: 'Lessons and books' },
+  { id: 'sound', title: 'Sound and speech' },
+  { id: 'display', title: 'Display' },
+  { id: 'data', title: 'Your data' },
+  { id: 'help', title: 'Help and about' },
+] as const
+
+export type SettingsPage = (typeof SETTINGS_PAGES)[number]['id']
+
+export const settingsTitle = (page: SettingsPage): string => SETTINGS_PAGES.find((p) => p.id === page)!.title

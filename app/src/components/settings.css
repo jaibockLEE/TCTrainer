@@ -1,0 +1,15 @@
+/* Settings list and pages. Theme variables only (light and dark); 44px+ targets; wraps at 320px and 200% text. */
+.settings-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.settings-rows li { min-width: 0; }
+.settings-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; text-align: left;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 12px; font: inherit;
+}
+.settings-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.settings-row-title { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.settings-row-sub { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.settings-chev { color: var(--muted); font-size: 1.6rem; line-height: 1; flex: none; }
+.settings-back { min-height: 44px; margin-bottom: 8px; }
+.settings-page h2 { margin-top: 4px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.settings-actions { margin-bottom: 8px; }
+.settings-danger legend { color: var(--again); }

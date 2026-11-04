@@ -36,7 +36,7 @@ export function AccountPanel() {
   const expired = auth.status === 'expired'
   return (
     <section className="account" aria-labelledby="account-h" data-status={auth.status}>
-      <h3 id="account-h" tabIndex={-1} ref={headingRef}>Account</h3>
+      <h3 id="account-h" tabIndex={-1} ref={headingRef}>{signedIn ? 'Your account' : 'Sign in'}</h3>
       <p className="note acct-notice" role="status" aria-live="polite">{notice}</p>
       {auth.status === 'loading' && <p className="note">Checking your account...</p>}
       {expired && !wantSignIn && (

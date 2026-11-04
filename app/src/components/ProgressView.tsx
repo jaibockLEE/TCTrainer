@@ -1,11 +1,11 @@
-import { useState } from 'react'
-import { setWeeklyGoal, updateSettings, useSettings } from '../lib/settings'
-import { WEEKLY_PRESETS, useWeekly } from '../lib/xp'
+import { useSettings } from '../lib/settings'
+import { useWeekly } from '../lib/xp'
 import {
-  GOAL_MAX, GOAL_MIN, GOAL_STEP, barChartModel, chartSummary, compareLine, dateKey, formatXp, lineChartModel, paceLabel,
-  parseCustomGoal, pointsAttr, presetFor, recapText, tableRows, weekLabel, weekName, type WeekLike,
+  barChartModel, chartSummary, compareLine, dateKey, formatXp, lineChartModel, paceLabel,
+  pointsAttr, recapText, tableRows, weekLabel, weekName, type WeekLike,
 } from './progressModel'
 import { MasterySection } from './MasterySection'
+import { SETTINGS_FOCUS_KEY } from './settingsFocus'
 import { XpBar } from './XpBar'
 import './xp.css'
 import './progress.css'
@@ -30,73 +30,18 @@ function Bests({ bests }: { bests: { bestDayXp: number; bestDayDate: string | Da
   )
 }
 
-/** Goal chooser: the three presets, a custom amount, and "Turn off". */
-function GoalPicker({ goal, suggestion, weekKey, offer }: { goal: number | null; suggestion: number | null; weekKey: string; offer: boolean }) {
-  const [custom, setCustom] = useState(false)
-  const [text, setText] = useState(goal ? String(goal) : '')
-  const chosen = presetFor(goal, WEEKLY_PRESETS)
-  const parsed = parseCustomGoal(text)
-  const suggestedPreset = suggestion === null ? null : presetFor(suggestion, WEEKLY_PRESETS)
-  const showCustomOn = custom || (goal !== null && chosen === null)
-  return (
-    <div className="pv-goal-picker">
-      <div className="pv-presets" role="group" aria-label="Weekly goal">
-        {WEEKLY_PRESETS.map((p) => {
-          const on = goal === p.xp
-          const sug = !on && suggestedPreset === p.id && goal === null
-          return (
-            <button
-              key={p.id} type="button" className={`pv-preset${on ? ' on' : ''}${sug ? ' suggested' : ''}`}
-              aria-pressed={on} data-preset={p.id}
-              onClick={() => { setCustom(false); setWeeklyGoal(p.xp) }}
-            >
-              <span className="pv-preset-name">{p.name}</span>
-              <span className="pv-preset-xp">{formatXp(p.xp)}</span>
-              {on && <span className="pv-tag">Chosen</span>}
-              {sug && <span className="pv-tag">Suggested</span>}
-            </button>
-          )
-        })}
-        <button type="button" className={`pv-preset${showCustomOn ? ' on' : ''}`} aria-pressed={showCustomOn} data-preset="custom" onClick={() => setCustom(true)}>
-          <span className="pv-preset-name">Custom</span>
-          <span className="pv-preset-xp">{chosen === null && goal !== null ? formatXp(goal) : '…'}</span>
-        </button>
-      </div>
-      {suggestion !== null && suggestedPreset === null && goal === null && (
-        <p className="note small">Based on your recent weeks, about {formatXp(suggestion)} XP would suit you. <button type="button" className="pv-link" onClick={() => setWeeklyGoal(suggestion)}>Use {formatXp(suggestion)}</button></p>
-      )}
-      {showCustomOn && (
-        <form className="pv-custom" noValidate onSubmit={(e) => { e.preventDefault(); if (parsed !== null) setWeeklyGoal(parsed) }}>
-          <label>
-            Weekly XP ({formatXp(GOAL_MIN)} to {formatXp(GOAL_MAX)})
-            <input type="number" inputMode="numeric" min={GOAL_MIN} max={GOAL_MAX} step={GOAL_STEP} value={text} onChange={(e) => setText(e.target.value)} />
-          </label>
-          <button type="submit" className="secondary" disabled={parsed === null}>Set goal</button>
-          {parsed !== null && String(parsed) !== text.trim() && <span className="note small">Will be set to {formatXp(parsed)} XP</span>}
-        </form>
-      )}
-      <div className="pv-goal-actions">
-        {goal !== null && <button type="button" className="pv-link" onClick={() => { setCustom(false); setText(''); setWeeklyGoal(null) }}>Turn off</button>}
-        {goal === null && offer && <button type="button" className="pv-link" onClick={() => updateSettings({ weeklyPromptDismissed: weekKey })}>Not now</button>}
-      </div>
-    </div>
-  )
-}
-
-function GoalSection({ goal, xp, suggestion, weekKey, met }: { goal: number | null; xp: number; suggestion: number | null; weekKey: string; met: boolean }) {
+function GoalSection({ goal, xp, met, onChange }: { goal: number | null; xp: number; met: boolean; onChange: () => void }) {
   return (
     <section className="panel pv-panel" aria-labelledby="pv-goal">
       <h2 id="pv-goal" className="pv-h">Weekly goal</h2>
       {goal === null ? (
         <p className="note small">Pick an amount of XP to aim for each week. It is only a guide, and you can change or turn it off any time.</p>
       ) : (
-        <>
-          <p className="pv-goal-line" data-testid="pv-goal-line">
-            {met ? 'Weekly goal met' : <>This week <strong>{formatXp(xp)}</strong> / {formatXp(goal)} XP</>}
-          </p>
-        </>
+        <p className="pv-goal-line" data-testid="pv-goal-line">
+          {met ? 'Weekly goal met' : <>This week <strong>{formatXp(xp)}</strong> / {formatXp(goal)} XP</>}
+        </p>
       )}
-      <GoalPicker goal={goal} suggestion={suggestion} weekKey={weekKey} offer={goal === null} />
+      <p className="note small"><button type="button" className="pv-link pv-goal-change" onClick={onChange}>{goal === null ? 'Set a weekly goal' : 'Change your goal'}</button></p>
     </section>
   )
 }
@@ -183,6 +128,8 @@ function History({ weeks, goal }: { weeks: WeekLike[]; goal: number | null }) {
 export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void }) {
   const { showXp, showWeekly, showMastery } = useSettings()
   const weekly = useWeekly()
+  // The weekly goal control lives in Settings > Daily goal and reminders; this opens it there.
+  const changeGoal = () => { try { sessionStorage.setItem(SETTINGS_FOCUS_KEY, 'weekly-goal') } catch { /* it just opens Settings */ } onOpenSettings() }
 
   if (!showXp) {
     return (
@@ -198,7 +145,6 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
 
   const totals: WeekLike[] = weekly?.totals ?? []
   const thisWeek = totals.find((w) => w.isCurrent)
-  const weekKey = thisWeek ? dateKey(thisWeek.start) : ''
   const goal = weekly?.goal ?? null
   const showGoal = showWeekly && !!weekly
 
@@ -208,7 +154,7 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
       {weekly && <Bests bests={weekly.bests} />}
       {showMastery && <MasterySection />}
       {showGoal && weekly && (
-        <GoalSection goal={goal} xp={thisWeek?.xp ?? 0} suggestion={weekly.suggestion} weekKey={weekKey} met={weekly.met} />
+        <GoalSection goal={goal} xp={thisWeek?.xp ?? 0} met={weekly.met} onChange={changeGoal} />
       )}
       {!showWeekly && (
         <div className="panel pv-panel">
