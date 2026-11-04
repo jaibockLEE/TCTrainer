@@ -40,7 +40,7 @@ export async function homeGuided() {
     const strip = document.querySelector('.carousel'); const rev = document.querySelector('.review-panel'); const ex = document.querySelector('.today')
     const sr = strip.getBoundingClientRect(); const rr = rev.getBoundingClientRect(); const er = ex.getBoundingClientRect()
     return {
-      groups: kids.map((k) => (k.className.match(/xp-card|carousel|review-panel|today|panel/) ?? [''])[0]).join(','),
+      groups: kids.map((k) => (k.className.match(/xp-card|carousel|review-panel|today/) ?? ['panel'])[0]).join(','),
       heads: [...home.querySelectorAll('h2')].filter((h) => !h.closest('.carousel')).map((h) => h.textContent).join('|'),
       labelled: [...home.querySelectorAll('.review-panel, .today')].every((g) => g.getAttribute('aria-labelledby') && document.getElementById(g.getAttribute('aria-labelledby'))?.textContent),
       sibs: kids.map((k) => (k.className.match(/xp-card|carousel|review-panel|today|panel/) ?? [''])[0]).slice(0, 4),

@@ -6,7 +6,7 @@ import { ARTIFACTS, check, env, newPage, seedReturning } from './harness.mjs'
 export const measureHome = (page) => page.evaluate(() => {
   const r = (e) => { const b = e.getBoundingClientRect(); return { top: +b.top.toFixed(2), bottom: +b.bottom.toFixed(2), left: +b.left.toFixed(2), right: +b.right.toFixed(2), width: +b.width.toFixed(2), h: Math.round(b.height) } }
   const home = document.querySelector('.home')
-  const name = (e) => (e.className && String(e.className).split(/\s+/)[0]) || e.tagName.toLowerCase()
+  const name = (e) => String(e.className).split(/\s+/).find((c) => ['xp-card', 'carousel', 'review-panel', 'today'].includes(c)) || String(e.className).split(/\s+/)[0] || e.tagName.toLowerCase()
   const cards = [...home.children].filter((e) => e.getBoundingClientRect().height > 0).map((e) => ({ name: name(e), ...r(e) }))
   const track = document.querySelector('.car-track')
   const slides = [...document.querySelectorAll('.car-slide')].map((e) => ({ kind: e.getAttribute('data-slide'), ...r(e), card: r(e.firstElementChild) }))
@@ -25,9 +25,9 @@ export function sameEdges(m) {
 
 export async function homeLayout({ widths = WIDTHS } = {}) {
   console.log('\n== Home: every card shares one column (identical left/right edges) ==')
-  const ctx = await env.browser.createBrowserContext()
   for (const scheme of ['light', 'dark']) {
     for (const w of widths) {
+      const ctx = await env.browser.createBrowserContext() // fresh storage each time: the first-time view is measured before the learner is seeded
       const p = await newPage(ctx, { tag: `HL${w}${scheme}`, width: w, height: w > 1000 ? 900 : 800, scheme })
       await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }, { name: 'prefers-reduced-motion', value: 'reduce' }])
       await p.goto(env.base + '/', { waitUntil: 'networkidle0' })
@@ -48,7 +48,7 @@ export async function homeLayout({ widths = WIDTHS } = {}) {
       check(`Home at ${w}px (${scheme}): the strip's slides are exactly the track width, nothing peeks, and the page does not overflow sideways`, slidesOk && m.scrollW <= m.vw, JSON.stringify({ track: m.track, slides: m.slides.map((s) => [s.kind, s.left, s.width, s.card.width]), scrollW: m.scrollW }))
       check(`Home at ${w}px (${scheme}), returning: no empty gap between cards`, m.cards.slice(1).every((c, i) => c.top - m.cards[i].bottom >= 0 && c.top - m.cards[i].bottom <= 24), JSON.stringify(m.cards.map((c) => [c.name, c.top, c.bottom])))
       await p.close()
+      await ctx.close()
     }
   }
-  await ctx.close()
 }
