@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { BoardMe, BoardRow } from '../lib/leaderboard'
 import {
-  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, joinNotice, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
+  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, joinNickname, joinNotice, nicknameProblem, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
   rankText, roleLabel, screenFor, segmentRows, showCode, showFriendsTab, weekChoices, weekHeadline,
 } from './leaderboardModel'
 
@@ -146,6 +146,31 @@ describe('group admin tools', () => {
     expect(memberActions(m('admin'))).toEqual(['remove-admin', 'remove'])
     expect(memberActions(m('member', false, true))).toEqual(['clear-report', 'make-admin', 'remove'])
     expect(memberActions(m('admin', true))).toEqual(['remove-admin'])
+  })
+  it('rename is offered (to other people only) when custom names are on', () => {
+    expect(memberActions(m('member'), true)).toEqual(['rename', 'make-admin', 'remove'])
+    expect(memberActions(m('member', false, true), true)).toEqual(['clear-report', 'rename', 'make-admin', 'remove'])
+    expect(memberActions(m('owner'), true)).toEqual(['rename'])
+    expect(memberActions(m('owner', true), true)).toEqual([])
+    expect(memberActions(m('admin', true), true)).toEqual(['remove-admin'])
+  })
+  it('nickname problems: length, characters, word checker; calm text; clean names pass', () => {
+    expect(nicknameProblem('Mei Mei')).toBe('')
+    expect(nicknameProblem('小明')).toBe('')
+    expect(nicknameProblem('')).toMatch(/at least 2/)
+    expect(nicknameProblem('a'.repeat(21))).toMatch(/20 characters or fewer/)
+    expect(nicknameProblem('hi!')).toMatch(/letters, numbers and spaces/)
+    expect(nicknameProblem('f u c k')).toBe('Please pick a different name.')
+  })
+  it('joinNickname sends only a changed, allowed name', () => {
+    const me = (customNamesAllowed: boolean, nickname = 'Quick Panda', customNickname = false) =>
+      ({ profile: { nickname, defaultNickname: 'Quick Panda', customNickname, avatar: '🐼', customNamesAllowed } }) as unknown as BoardMe
+    expect(joinNickname(me(true), null)).toBeUndefined()
+    expect(joinNickname(me(true), 'Quick Panda')).toBeUndefined()
+    expect(joinNickname(me(true), '  Lucky   Ann ')).toBe('Lucky Ann')
+    expect(joinNickname(me(false), 'Lucky Ann')).toBeUndefined()
+    expect(joinNickname(me(true), '   ')).toBeUndefined()
+    expect(joinNickname(null, 'Lucky Ann')).toBeUndefined()
   })
   it('role labels and group picking', () => {
     expect([roleLabel('owner'), roleLabel('admin'), roleLabel('member')]).toEqual(['Owner', 'Admin', 'Member'])

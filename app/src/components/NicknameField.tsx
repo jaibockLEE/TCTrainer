@@ -1,0 +1,32 @@
+import type { Ref } from 'react'
+import { NICKNAME_MAX, nicknameProblem } from './leaderboardModel'
+import './leaderboard.css'
+
+/**
+ * A nickname text field with live, calm validation (the same checker the profile form uses). The problem text is
+ * shown as soon as the text is wrong and is tied to the input with aria-describedby; the input is aria-invalid.
+ */
+export function NicknameField({ id, label, value, onChange, emoji, help, inputRef }: {
+  id: string
+  label: string
+  value: string
+  onChange: (v: string) => void
+  /** Shown beside the label so the learner sees the name together with their emoji. */
+  emoji?: string
+  help?: string
+  inputRef?: Ref<HTMLInputElement>
+}) {
+  const problem = nicknameProblem(value)
+  return (
+    <div className="lb-field">
+      <label htmlFor={id}>{label}{emoji ? <> <span aria-hidden="true">{emoji}</span></> : null}</label>
+      <input
+        id={id} ref={inputRef} value={value} onChange={(e) => onChange(e.target.value)} maxLength={40} autoComplete="off" spellCheck={false}
+        aria-invalid={!!problem} aria-describedby={`${id}-help`} data-testid={id}
+      />
+      <span id={`${id}-help`} className={problem ? 'note small lb-nick-problem' : 'note small'}>
+        {problem || help || `2 to ${NICKNAME_MAX} letters or numbers.`}
+      </span>
+    </div>
+  )
+}

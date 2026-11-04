@@ -1,4 +1,5 @@
 // Pure logic behind the Friends screen (no React, no network), so it can be unit-tested.
+import { isProfane } from '@shared'
 import type { BoardData, BoardFailure, BoardMe, BoardRow, BoardView } from '../lib/leaderboard'
 
 export const CODE_LENGTH = 8
@@ -42,7 +43,24 @@ export function nameProblem(s: string, max: number): string {
   if (n < 2) return 'Use at least 2 characters.'
   if (n > max) return `Use ${max} characters or fewer.`
   if (!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ]*$/u.test(v)) return 'Use letters, numbers and spaces only.'
+  // The same word checker the Worker uses (authoritative there); it also catches staff-like words on the server.
+  if (isProfane(v)) return 'Please pick a different name.'
   return ''
+}
+
+/** Nicknames: 2 to 20 characters (the server's rule). */
+export const NICKNAME_MAX = 20
+export const nicknameProblem = (s: string): string => nameProblem(s, NICKNAME_MAX)
+
+/**
+ * What to send as the nickname when joining: nothing when custom names are off or the learner kept the made-up one
+ * (so it stays "made up for you"), else the cleaned text.
+ */
+export function joinNickname(me: BoardMe | null, draft: string | null): string | undefined {
+  if (!me?.profile.customNamesAllowed || draft === null) return undefined
+  const v = cleanName(draft)
+  if (!v || v === me.profile.nickname) return undefined
+  return v
 }
 
 // ---- weeks --------------------------------------------------------------------------------------
@@ -163,15 +181,17 @@ export const membersLine = (memberCount: number): string => `${memberCount} ${me
 
 // ---- group admin tools -----------------------------------------------------------------------------
 
-export type MemberAction = 'clear-report' | 'make-admin' | 'remove-admin' | 'remove'
+export type MemberAction = 'clear-report' | 'rename' | 'make-admin' | 'remove-admin' | 'remove'
 /**
- * What an admin may do to a member from the expanded row. The owner is always an admin (no actions); nobody removes
- * themselves here (they use Leave group); an admin can step down from their own row.
+ * What an admin may do to a member from the expanded row. The owner is always an admin (no role actions, but can be
+ * renamed); nobody removes themselves here (they use Leave group); an admin can step down from their own row.
+ * `canRename`: custom names are on; nobody renames themselves here (they use their own profile).
  */
-export function memberActions(m: { role: 'owner' | 'admin' | 'member'; isMe: boolean; reported: boolean }): MemberAction[] {
-  if (m.role === 'owner') return []
+export function memberActions(m: { role: 'owner' | 'admin' | 'member'; isMe: boolean; reported: boolean }, canRename = false): MemberAction[] {
   const out: MemberAction[] = []
+  if (m.role === 'owner') return canRename && !m.isMe ? ['rename'] : out
   if (m.reported && !m.isMe) out.push('clear-report')
+  if (canRename && !m.isMe) out.push('rename')
   out.push(m.role === 'admin' ? 'remove-admin' : 'make-admin')
   if (!m.isMe) out.push('remove')
   return out

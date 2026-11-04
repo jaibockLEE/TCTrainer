@@ -122,6 +122,10 @@
 .lb-m-panel { margin: 4px 0 4px 8px; padding: 4px 8px 8px; border-left: 3px solid var(--border); min-width: 0; }
 .lb-m-panel .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .lb-join-notice { font-weight: 600; }
+.lb-rename { margin: 8px 0 0; min-width: 0; }
+.lb-rename .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.lb-nick-problem { color: var(--again); font-weight: 600; }
+.lb-field label { overflow-wrap: anywhere; }
 
 /* Weekly focus: the learner's card, the Focus segment, and the admin tool. Tokens only (light and dark); 44px targets. */
 .lb-seg button { white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }

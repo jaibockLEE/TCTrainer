@@ -89,6 +89,21 @@ describe('API calls', () => {
     expect(getBoardState().sel.group).toBe('g1abcdefgh') // /me (the fake still lists only g1) decides what exists
   })
 
+  it('sends the chosen nickname with the join (only when there is one) and renames a member by key', async () => {
+    route({ 'POST /api/board/join': () => reply(200, { group: { id: 'g1abcdefgh', name: 'Class 3B', role: 'member', memberCount: 4 } }) })
+    await joinWithCode('ABCDEFGH')
+    await joinWithCode('ABCDEFGH', 'Lucky Ann')
+    const bodies = callsTo('POST /api/board/join').map((c) => JSON.parse((c[1] as RequestInit).body as string))
+    expect(bodies).toEqual([{ code: 'ABCDEFGH' }, { code: 'ABCDEFGH', nickname: 'Lucky Ann' }])
+    const key = 'b'.repeat(16)
+    route({ [`PUT /api/board/groups/g1abcdefgh/members/${key}/nickname`]: () => reply(200, { ok: true, nickname: 'Mei Mei' }) })
+    const { renameGroupMember } = await import('./leaderboard')
+    const res = await renameGroupMember('g1abcdefgh', key, 'Mei Mei')
+    expect(res.ok && res.data.nickname).toBe('Mei Mei')
+    const c = callsTo(`PUT /api/board/groups/g1abcdefgh/members/${key}/nickname`)[0]![1] as RequestInit
+    expect(JSON.parse(c.body as string)).toEqual({ nickname: 'Mei Mei' })
+  })
+
   it('joins with a code and reports each failure kind', async () => {
     route({ 'POST /api/board/join': () => reply(200, { group: { id: 'g1abcdefgh', name: 'Class 3B', role: 'member', memberCount: 4 } }) })
     expect((await joinWithCode('ABCDEFGH')).ok).toBe(true)

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { clearPendingInvite, usePendingInvite } from '../lib/invite'
 import { joinWithCode, type BoardFailure, type BoardState } from '../lib/leaderboard'
-import { failureCopy, joinNotice, showCode } from './leaderboardModel'
+import { cleanName, failureCopy, joinNickname, joinNotice, nicknameProblem, showCode } from './leaderboardModel'
+import { NicknameField } from './NicknameField'
 import './leaderboard.css'
 
 /** Failures that mean this link cannot work, so it is forgotten (a network or rate problem keeps it for another try). */
@@ -21,6 +22,9 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
   const code = usePendingInvite()
   const [err, setErr] = useState('')
   const [closed, setClosed] = useState('')
+  // null = the learner has not touched the field: it shows (and keeps) their current nickname.
+  const [draft, setDraft] = useState<string | null>(null)
+  const nickRef = useRef<HTMLInputElement>(null)
   const headRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (code) headRef.current?.focus() }, [code])
 
@@ -34,21 +38,37 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
   }
   if (!code) return null
 
+  const p = s.me?.profile
+  const choose = !!p?.customNamesAllowed
+  const nick = draft ?? p?.nickname ?? ''
+  const problem = choose ? nicknameProblem(nick) : ''
+  const shownNick = choose ? cleanName(nick) || p?.nickname : p?.nickname
+
   const join = async () => {
-    if (s.busy) return
+    if (s.busy || problem) return
     setErr('')
-    const res = await joinWithCode(code)
+    const sent = joinNickname(s.me, draft)
+    const res = await joinWithCode(code, sent)
     if (res.ok) { clearPendingInvite(); say(`You joined ${res.data.name}.`); return }
+    // A refused nickname must not throw the invite away: the link is fine, the name needs another try.
+    if (res.kind === 'bad_request' && sent) { setErr('That nickname cannot be used. Please try another one.'); nickRef.current?.focus(); return }
     if (FINAL.includes(res.kind)) { clearPendingInvite(); setClosed(closedCopy(res.kind)) } else setErr(failureCopy(res.kind))
   }
   return (
     <div className="lb-card lb-invite" role="group" aria-labelledby="lb-invite-h">
       <h3 id="lb-invite-h" tabIndex={-1} ref={headRef}>You've been invited to join a group</h3>
       <p>Invite code: <span className="lb-invite-code">{showCode(code)}</span></p>
-      <p className="lb-join-notice">{joinNotice(s.me?.profile.nickname, s.me?.profile.avatar)}</p>
+      {choose && (
+        <NicknameField
+          id="lb-invite-nick" label="Your nickname" emoji={p?.avatar} value={nick} inputRef={nickRef}
+          onChange={(v) => { setDraft(v); setErr('') }}
+          help="Never use your real name. Change it if you like; you can change it later in Settings."
+        />
+      )}
+      <p className="lb-join-notice">{joinNotice(shownNick, p?.avatar)}</p>
       {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       <div className="buttons">
-        <button type="button" className="primary" disabled={s.busy} onClick={join}>{s.busy ? 'Joining...' : 'Join this group'}</button>
+        <button type="button" className="primary" disabled={s.busy || !!problem} onClick={join}>{s.busy ? 'Joining...' : 'Join this group'}</button>
         <button type="button" className="secondary" disabled={s.busy} onClick={() => { clearPendingInvite(); setErr('') }}>Not now</button>
       </div>
       <p className="note small">Signed in on the app already? Open Settings → Account to sign in there too.</p>
