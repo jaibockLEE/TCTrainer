@@ -96,13 +96,14 @@ export function focusLessonsOf(groups: readonly { focus: { enabled: boolean; les
   return [...seen].sort(compareLessonIds).slice(0, MAX_FOCUS_LESSONS)
 }
 
-export type SlideId = 'focus' | 'continue' | 'practice'
+export type SlideId = 'focus' | 'continue' | 'goal' | 'practice'
 
 /** Which slides the carousel shows, in order: the focus (unless hidden for this week), "pick up where you left off", then "practice a previous lesson" (only when a lesson is finished). */
 export function slidesFor(o: { focus: readonly string[]; focusHidden: boolean; hasContinue: boolean; hasPractice?: boolean }): SlideId[] {
   const out: SlideId[] = []
   if (o.focus.length > 0 && !o.focusHidden) out.push('focus')
   if (o.hasContinue) out.push('continue')
+  out.push('goal')
   if (o.hasPractice) out.push('practice')
   return out
 }

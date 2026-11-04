@@ -8,7 +8,9 @@ import { discardRun, resumeLabel, setResumeIntent, useSavedRuns } from '../lib/l
 import { useMastery } from '../lib/mastery'
 import { useSettings } from '../lib/settings'
 import { lessonKey } from '../lib/vocab'
+import type { Exercise } from '../lib/exercises'
 import { FocusCard } from './Focus'
+import { GoalSlide } from './GoalSlide'
 import { FOCUS_HIDDEN_KEY, focusLessonsOf, isFocusHidden, practiceRows, slideAt, slidesFor, type SlideId } from './focusModel'
 import { chooseSuggestion, formatPct, lessonMasteryView } from './masteryView'
 import { currentWeekUtc, showFriendsTab } from './leaderboardModel'
@@ -24,6 +26,11 @@ interface Props {
   onGuided: (book: number, lesson: number) => void
   /** "See all" on the practice slide: bring the book list into view. */
   onSeeAll?: () => void
+  /** The goal slide's launchers (the same ones the Due button and the exercise list use). */
+  dueCount: number
+  onReviewDue: () => void
+  onExercise: (id: Exercise) => void
+  onChangeGoal?: () => void
 }
 
 const readHidden = (): string | null => { try { return localStorage.getItem(FOCUS_HIDDEN_KEY) } catch { return null } }
@@ -49,15 +56,15 @@ function useWeeklyFocus(): { lessons: string[]; week: string } {
 
 /**
  * Study tab, under the XP box: a swipeable strip of cards. This week's focus (when one of the learner's groups has one),
- * then "pick up where you left off", then "practice a previous lesson" (once a lesson is finished). Plain CSS scroll-snap, so it also works with keys, the arrows and the dots.
+ * then "pick up where you left off", then today's goal, then "practice a previous lesson" (once a lesson is finished). Plain CSS scroll-snap, so it also works with keys, the arrows and the dots.
  */
-export function StudyCarousel({ index, progress, active, onGuided, onSeeAll }: Props) {
+export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, dueCount, onReviewDue, onExercise, onChangeGoal }: Props) {
   const focus = useWeeklyFocus()
   const [hiddenWeek, setHiddenWeek] = useState(readHidden)
   const runs = useSavedRuns()
   const next = useMemo(() => nextGuided(index, progress, active, runs), [index, progress, active, runs])
   const mastery = useMastery()
-  const { showMastery } = useSettings()
+  const { showMastery, dailyGoal } = useSettings()
   const suggestion = useMemo(() => (showMastery && next ? chooseSuggestion(index, mastery, next.entry) : null), [showMastery, index, mastery, next])
   const practice = useMemo(
     () => practiceRows(index, (e) => progress.has(lessonKey(e.book, e.lesson)), (e) => lessonMasteryView(e.book, e.lesson, mastery).pct),
@@ -94,7 +101,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll }: P
   const offline = typeof navigator !== 'undefined' && !navigator.onLine
 
   return (
-    <section className="carousel" aria-roledescription="carousel" aria-label="This week, where you left off, and lessons to practice" data-slides={count}>
+    <section className="carousel" aria-roledescription="carousel" aria-label="This week, where you left off, today's goal, and lessons to practice" data-slides={count}>
       <div
         className="car-track" ref={track} tabIndex={count > 1 ? 0 : undefined}
         onScroll={(e) => {
@@ -115,6 +122,8 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll }: P
                 lessons={focus.lessons} index={index} onGuided={onGuided}
                 onDismiss={() => { writeHidden(focus.week); setHiddenWeek(focus.week) }}
               />
+            ) : s === 'goal' ? (
+              <GoalSlide dueCount={dueCount} dailyGoal={dailyGoal} onReviewDue={onReviewDue} onExercise={onExercise} onChangeGoal={onChangeGoal} />
             ) : s === 'practice' ? (
               <section className="focus-slide-card practice-slide" aria-labelledby="home-practice-h">
                 <h3 id="home-practice-h" className="focus-slide-h">Practice a previous lesson</h3>
