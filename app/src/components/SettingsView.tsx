@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { chineseVoices, speakText } from '../lib/audio'
 import { BackupError, downloadBackup, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
 import { useAuth } from '../lib/auth'
@@ -12,6 +12,7 @@ import { NotificationSettings } from './NotificationSettings'
 import { OfflineBooksSettings } from './OfflineBooks'
 import { Reading } from './Reading'
 import { SETTINGS_FOCUS_KEY } from './settingsFocus'
+import { prefersReducedMotion } from './xpView'
 import './progress.css'
 
 export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void } = {}) {
@@ -58,6 +59,22 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
   const auth = useAuth()
   const signedIn = auth.config.accounts && auth.status === 'signed-in'
   const [askReset, setAskReset] = useState(false)
+  const resetBtn = useRef<HTMLButtonElement>(null)
+  const restoreInput = useRef<HTMLInputElement>(null)
+  const resetHead = useRef<HTMLHeadingElement>(null)
+  const restoreHead = useRef<HTMLHeadingElement>(null)
+  const restoreErr = useRef<HTMLParagraphElement>(null)
+
+  // These confirmations open at the very bottom of a long page: bring them into view and move focus to their heading
+  // (so a screen reader announces the dialog), instead of leaving the user looking at a page where nothing seems to happen.
+  const restoreOpen = !!restore && 'backup' in restore
+  const restoreFailed = !!restore && 'error' in restore
+  useEffect(() => {
+    const el = askReset ? resetHead.current : restoreOpen ? restoreHead.current : restoreFailed ? restoreErr.current : null
+    if (!el) return
+    el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    if (el !== restoreErr.current) el.focus({ preventScroll: true }) // the error is a role="alert": announced, no focus needed
+  }, [askReset, restoreOpen, restoreFailed, restore])
   const [resetError, setResetError] = useState('')
   const finishReset = async (choice?: ResetChoice) => {
     const plan = resetPlan(signedIn, choice)
@@ -85,7 +102,7 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
       <h2>Settings</h2>
 
       <fieldset>
-        <legend>Pronunciation guide</legend>
+        <legend><h3 className="legend-h">Pronunciation guide</h3></legend>
         {(['pinyin', 'zhuyin', 'both'] as ReadingMode[]).map((r) => (
           <label key={r} className="radio">
             <input type="radio" name="reading" checked={s.reading === r} onChange={() => updateSettings({ reading: r })} />
@@ -103,7 +120,7 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
       </fieldset>
 
       <fieldset>
-        <legend>Daily study</legend>
+        <legend><h3 className="legend-h">Daily study</h3></legend>
         <label className="row">
           New words per day
           <input
@@ -131,6 +148,10 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
           Music or a podcast keeps going while this app makes sound. On an iPhone this audio then follows the
           silent switch: with the switch on silent, this app is quiet too. Turn this off to play even when the phone is on silent.
         </p>
+        <label className="radio">
+          <input type="checkbox" checked={s.digitShortcuts} onChange={(e) => updateSettings({ digitShortcuts: e.target.checked })} />
+          Number keys answer questions (1, 2, 3…)
+        </label>
         <label className="radio">
           <input type="checkbox" checked={s.speakCorrect} onChange={(e) => updateSettings({ speakCorrect: e.target.checked })} />
           Say the answer after a correct answer
@@ -173,7 +194,7 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
       <NotificationSettings />
 
       <fieldset>
-        <legend>Voice</legend>
+        <legend><h3 className="legend-h">Voice</h3></legend>
         {voices.length ? (
           <label className="row">
             <select value={s.voiceURI ?? ''} onChange={(e) => updateSettings({ voiceURI: e.target.value || null })}>
@@ -188,7 +209,7 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
       </fieldset>
 
       <fieldset>
-        <legend>Tone checking (Speaking)</legend>
+        <legend><h3 className="legend-h">Tone checking (Speaking)</h3></legend>
         {([
           ['relaxed', 'Relaxed', 'Accepts tones that are close'],
           ['normal', 'Normal', 'Recommended'],
@@ -220,43 +241,43 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
       </fieldset>
 
       <fieldset>
-        <legend>Offline books</legend>
+        <legend><h3 className="legend-h">Offline books</h3></legend>
         <OfflineBooksSettings />
       </fieldset>
 
       <AccountPanel />
 
       <fieldset>
-        <legend>Your data</legend>
+        <legend><h3 className="legend-h">Your data</h3></legend>
         <p className="note small">Version {__BUILD_ID__}</p>
         <p className="note">A backup file holds your progress, answer history, streak, guided-lesson progress and settings. Restore it on this or another device.</p>
         <div className="buttons">
           <button className="secondary" onClick={exportData}>Download a backup</button>
           <label className="secondary file-button">
             Restore from a backup
-            <input type="file" accept=".json,application/json" onChange={(e) => { chooseBackup(e.target.files?.[0]); e.target.value = '' }} />
+            <input ref={restoreInput} type="file" accept=".json,application/json" onChange={(e) => { chooseBackup(e.target.files?.[0]); e.target.value = '' }} />
           </label>
-          <button className="danger" onClick={resetProgress}>Reset progress</button>
+          <button className="danger" ref={resetBtn} onClick={resetProgress}>Reset progress</button>
         </div>
         {askReset && (
-          <div className="restore-confirm" role="dialog" aria-label="Reset progress">
-            <strong>Reset your progress?</strong>
+          <div className="restore-confirm" role="dialog" aria-labelledby="reset-h">
+            <h3 id="reset-h" tabIndex={-1} ref={resetHead}>Reset your progress?</h3>
             <p>This erases the progress on this device. It cannot be undone. Also erase the cloud copy?</p>
             <p className="note small">If you keep the cloud copy, it will sync back to this device on the next sync, unless you sign out first.</p>
             {resetError && <p className="note error-text" role="alert">{resetError}</p>}
             <div className="buttons">
               <button className="danger" onClick={() => finishReset('cloud-too')}>Erase this device and the cloud copy</button>
               <button className="danger" onClick={() => finishReset('this-device-only')}>Erase this device only</button>
-              <button className="secondary" onClick={() => setAskReset(false)}>Cancel</button>
+              <button className="secondary" onClick={() => { setAskReset(false); resetBtn.current?.focus() }}>Cancel</button>
             </div>
           </div>
         )}
         {restore && 'error' in restore && (
-          <p className="note error-text" role="alert">{restore.error}</p>
+          <p className="note error-text" role="alert" ref={restoreErr}>{restore.error}</p>
         )}
         {restore && 'backup' in restore && (
-          <div className="restore-confirm" role="dialog" aria-label="Restore backup">
-            <strong>Restore this backup?</strong>
+          <div className="restore-confirm" role="dialog" aria-labelledby="restore-h">
+            <h3 id="restore-h" tabIndex={-1} ref={restoreHead}>Restore this backup?</h3>
             <p>
               {restore.summary.exportedAt ? <>Saved {restore.summary.exportedAt.toLocaleString()}. </> : null}
               {restore.summary.cards.toLocaleString()} cards, {restore.summary.answers.toLocaleString()} answers,
@@ -269,7 +290,7 @@ export function SettingsView({ onOpenProgress }: { onOpenProgress?: () => void }
             <div className="buttons">
               <button className="danger" onClick={confirmRestore}>Replace my progress</button>
               <button className="secondary" onClick={exportData}>Back up this device first</button>
-              <button className="secondary" onClick={() => setRestore(null)}>Cancel</button>
+              <button className="secondary" onClick={() => { setRestore(null); restoreInput.current?.focus() }}>Cancel</button>
             </div>
           </div>
         )}
