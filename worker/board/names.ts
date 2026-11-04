@@ -89,4 +89,23 @@ export function validateName(raw: unknown, opts: NameOptions = {}): NameResult {
 /** Group names: letters, digits and spaces, up to 30 characters, blocklist applied, staff words allowed ("Teacher Li's class"). */
 export const validateGroupName = (raw: unknown): NameResult => validateName(raw, { max: 30, guardImpersonation: false })
 
+/** Longest note a would-be teacher can send with a request (code points). */
+export const MAX_NOTE = 300
+export type NoteResult = { ok: true; value: string } | { ok: false; reason: 'length' | 'characters' | 'blocked' }
+
+/**
+ * Validates the optional note on a teacher-access request: NFKC-normalised, whitespace collapsed, at most 300 code
+ * points of letters, digits, marks, spaces and plain punctuation (no control characters, no angle brackets), and not on
+ * the blocklist. An empty note is fine (value ''). The note is only ever shown as text, to the owner.
+ */
+export function validateNote(raw: unknown): NoteResult {
+  if (raw === undefined || raw === null) return { ok: true, value: '' }
+  if (typeof raw !== 'string' || raw.length > 4 * MAX_NOTE) return { ok: false, reason: 'length' }
+  const value = raw.normalize('NFKC').replace(/\s+/gu, ' ').trim()
+  if (Array.from(value).length > MAX_NOTE) return { ok: false, reason: 'length' }
+  if (!/^[\p{L}\p{M}\p{N} .,;:!?'"()\-’“”/&@%+#*_]*$/u.test(value)) return { ok: false, reason: 'characters' }
+  if (value && isBlocked(value)) return { ok: false, reason: 'blocked' }
+  return { ok: true, value }
+}
+
 export const customNamesAllowed = (env: { ALLOW_CUSTOM_NAMES?: string }) => env.ALLOW_CUSTOM_NAMES === '1'

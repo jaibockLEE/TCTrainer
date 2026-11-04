@@ -14,7 +14,7 @@ export const MAX_ADMINS = 100
 const NOT_ALLOWED = 'Only the owner can change who is an admin'
 
 /** A signed-in super admin, or an error response (401 when signed out, 403 for everyone else). */
-async function requireSuper({ request, env, db }: RouteContext, now: number): Promise<{ email: string } | Response> {
+export async function requireSuper({ request, env, db }: RouteContext, now: number): Promise<{ email: string } | Response> {
   const s = await requireSession(request, env, db, now)
   if (isResponse(s)) return s
   if ((await roleOfUser(env, db, s.userId)) !== 'super') return errorResponse('forbidden', NOT_ALLOWED)
