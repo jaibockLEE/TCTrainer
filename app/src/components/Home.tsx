@@ -124,7 +124,6 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
       {/* One XP box (level ring and the week) leads the page; then the strip (this week's focus, where you left off, lessons to practice), the due/weak words, the exercises and the book list. */}
       <XpBar onOpenProgress={onOpenProgress} />
       <StudyCarousel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} onSeeAll={seeAllLessons}
-        dueCount={dueCount} onReviewDue={startDue} onExercise={(id) => { const e = EXERCISES.find((x) => x.id === id); if (e) void start(e) }}
         onChangeGoal={onOpenSettings && (() => { try { sessionStorage.setItem(SETTINGS_FOCUS_KEY, 'daily-goal') } catch { /* it just opens Settings at the top */ } onOpenSettings() })} />
       <section className="review-panel panel" aria-label="Due and weak words">
         <div className="practice-options">

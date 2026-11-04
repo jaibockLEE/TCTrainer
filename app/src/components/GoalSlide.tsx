@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { today } from '../lib/db'
-import type { Exercise } from '../lib/exercises'
 import { dailyProgress, overallFraction, type DailyProgress } from '../lib/goal'
 import { GOAL_ANSWERS } from '../lib/progress'
 import { XP_CHANGED_EVENT } from '../lib/xp/events'
@@ -8,20 +7,15 @@ import { AnimatedBar } from './AnimatedBar'
 import { goalStepRows, goalSummary } from './goalModel'
 
 interface Props {
-  /** Reviews due right now (the same number the Due words button shows). */
-  dueCount: number
   dailyGoal: number | null | undefined
-  onReviewDue: () => void
-  onExercise: (id: Exercise) => void
   onChangeGoal?: () => void
 }
 
 /**
- * The "Today's goal" card in the Study strip: the three parts of the daily goal with their state, the buttons that jump
- * to the activity, and a calm "Goal met" once the day is complete. It refreshes whenever XP changes (every answer and the
+ * The "Today's goal" card in the Study strip: the three parts of the daily goal with their state, and a calm "Goal met" once the day is complete. It refreshes whenever XP changes (every answer and the
  * goal cheer fire that event), and a day seen complete stays shown as complete.
  */
-export function GoalSlide({ dueCount, dailyGoal, onReviewDue, onExercise, onChangeGoal }: Props) {
+export function GoalSlide({ dailyGoal, onChangeGoal }: Props) {
   const [progress, setProgress] = useState<DailyProgress | null>(null)
   const sawComplete = useRef<string | null>(null)
   useEffect(() => {
@@ -66,13 +60,6 @@ export function GoalSlide({ dueCount, dailyGoal, onReviewDue, onExercise, onChan
               </li>
             ))}
           </ul>
-          <div className="goal-actions">
-            <button type="button" className="secondary" disabled={!dueCount} onClick={onReviewDue} data-go="due">
-              {dueCount ? `Review due words (${dueCount})` : 'Nothing due'}
-            </button>
-            <button type="button" className="secondary" onClick={() => onExercise('speaking')} data-go="speaking">Speaking</button>
-            <button type="button" className="secondary" onClick={() => onExercise('writing')} data-go="writing">Writing</button>
-          </div>
           {onChangeGoal && <button type="button" className="goal-change" onClick={onChangeGoal}>Change goal</button>}
         </>
       )}

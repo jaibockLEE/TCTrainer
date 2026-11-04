@@ -1,4 +1,4 @@
-// "Today's goal" as a slide of the Home strip: content, launchers, live update, a met goal that stays met, Settings link, layout.
+// "Today's goal" as a slide of the Home strip: content (no launcher buttons), live update, a met goal that stays met, Settings link, layout.
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, env, newPage, putStore, wait } from './harness.mjs'
 
@@ -35,12 +35,13 @@ export async function goalSlide() {
     const e = document.querySelector('.car-slide[data-slide="goal"]')
     const c = e.querySelector('.goal-slide').getBoundingClientRect()
     return {
-      go: [...e.querySelectorAll('.goal-actions button')].map((b) => ({ t: b.textContent.trim(), h: Math.round(b.getBoundingClientRect().height), inside: b.getBoundingClientRect().left >= c.left && b.getBoundingClientRect().right <= c.right + 1 })),
+      buttons: [...e.querySelectorAll('button')].map((b) => b.textContent.trim()),
+      actions: !!e.querySelector('.goal-actions, [data-go]'),
       change: Math.round(e.querySelector('.goal-change')?.getBoundingClientRect().height ?? 0),
       list: e.querySelector('.goal-steps')?.getAttribute('aria-label'),
     }
   })
-  check('goal slide launchers: Review due words (or Nothing due), Speaking and Writing, all 44px; "Change goal" 44px; the list is labelled', ui.go.length === 3 && /^(Review due words \(\d+\)|Nothing due)$/.test(ui.go[0].t) && ui.go[1].t === 'Speaking' && ui.go[2].t === 'Writing' && ui.go.every((b) => b.h >= 43.5 && b.inside) && ui.change >= 43.5 && !!ui.list, JSON.stringify(ui))
+  check('goal slide has no action buttons (Due/Weak sit below the strip); its only button is "Change goal", 44px; the list is labelled', !ui.actions && ui.buttons.join() === 'Change goal' && ui.change >= 43.5 && !!ui.list, JSON.stringify(ui))
   await page.screenshot({ path: resolve(ARTIFACTS, 'home-goal-slide-light-390.png') })
 
   // live: the event every answer fires refreshes the slide; no reload
@@ -67,11 +68,6 @@ export async function goalSlide() {
   check('and after a reload the saved complete day still shows "Goal met"', s3.complete === 'true' && /Goal met/.test(s3.summary ?? ''), JSON.stringify(s3))
   check('the streak chip stays in the header, once', await page.evaluate(() => document.querySelectorAll('header.top .streak-chip').length === 1 && !document.querySelector('.carousel .streak-chip')))
 
-  // launcher
-  await goTo(page, 1)
-  await page.click('.goal-actions [data-go="speaking"]')
-  await page.waitForFunction(() => !document.querySelector('.carousel'), { timeout: 10000 }).catch(() => {})
-  check('Speaking on the goal slide starts the Speaking exercise (Home is left for the session)', await page.evaluate(() => !document.querySelector('.carousel') && /Speaking/.test(document.body.innerText)))
   await page.close()
 
   // Change goal opens Settings at the daily goal picker
@@ -103,7 +99,7 @@ export async function goalSlide() {
           const c = document.querySelector('.goal-slide').getBoundingClientRect()
           const inside = [...document.querySelectorAll('.goal-slide li, .goal-slide button, .goal-slide .goal-summary')].every((e) => { const r = e.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1 })
           const noClip = [...document.querySelectorAll('.goal-step-text, .goal-summary')].every((e) => e.scrollWidth <= e.clientWidth + 1)
-          return document.documentElement.scrollWidth <= window.innerWidth && inside && noClip && [...document.querySelectorAll('.goal-actions button, .goal-change')].every((b) => b.getBoundingClientRect().height >= 43.5)
+          return document.documentElement.scrollWidth <= window.innerWidth && inside && noClip && [...document.querySelectorAll('.goal-change')].every((b) => b.getBoundingClientRect().height >= 43.5)
         }))
         check(`goal slide at ${label}: with reduced motion the strip does not animate its scrolling and the bar does not transition`, (await p.$eval('.car-track', (t) => getComputedStyle(t).scrollBehavior)) === 'auto' && (await p.$eval('.goal-slide .goal-step-bar span', (s) => getComputedStyle(s).transitionDuration)) === '0s')
         if (!met) await p.screenshot({ path: resolve(ARTIFACTS, `home-goal-slide-${scheme}-${w}.png`) })
