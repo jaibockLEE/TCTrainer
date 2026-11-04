@@ -46,10 +46,12 @@ async function api(base, cookie, method, path, body, { csrf = true } = {}) {
 }
 
 /** One device: a fresh browser context and page against the Worker, recording the API traffic. */
-async function openDevice(base, name, { landing = 'skipped', url = '/' } = {}) {
+async function openDevice(base, name, { landing = 'skipped', url = '/', noHttpCache = false } = {}) {
   const ctx = await env.browser.createBrowserContext()
   const page = await newPage(ctx, { tag: `${TAG}-${name}` })
   await page.setBypassServiceWorker(true)
+  // Board answers carry `Cache-Control: private, max-age=60` (by design); a device that wants to see a newer board inside that minute switches the HTTP cache off.
+  if (noHttpCache) await page.setCacheEnabled(false)
   if (landing) await page.evaluateOnNewDocument((v) => { try { if (!sessionStorage.getItem('__seeded')) { localStorage.setItem('tctrainer.landing', v); sessionStorage.setItem('__seeded', '1') } } catch { /* ignore */ } }, landing)
   const dev = { name, ctx, page, base, net: [], devCode: null }
   page.on('response', (res) => {
@@ -295,7 +297,7 @@ export async function realworker() {
     check('server: the invite endpoint reveals the same code the link carries', inv.json?.available === true && inv.json?.code === CODE, JSON.stringify(inv.json))
 
     // the friend: a brand-new device, opens the link signed out (landing + banner), has XP in the focus lesson in its own Dexie
-    const F = await dev('friend', { landing: null, url: `/#join=${CODE}` })
+    const F = await dev('friend', { landing: null, url: `/#join=${CODE}`, noHttpCache: true })
     await F.page.waitForSelector('main.landing', { timeout: 15_000 })
     check('friend: link opened signed out shows the invite banner, no group name, and removes the code from the address bar', /You've been invited to join a group/.test(await textOf(F.page, 'main.landing')) && !/Real Class/.test(await textOf(F.page, 'main.landing')) && !F.page.url().includes('join='), F.page.url())
     const day = utcToday()
