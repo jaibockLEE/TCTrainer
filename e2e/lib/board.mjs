@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, env, errors, newPage, wait } from './harness.mjs'
+import { headingOutline } from './a11y.mjs'
 
 const TAG = 'LB'
 const AVATARS = ['🦦', '🐼', '🦊', '🐯', '🦉', '🐙', '🦄', '🐢', '🦋', '🐬', '🦁', '🐸', '🐧', '🦒', '🐨', '🦔', '🐝', '🦜', '🐳', '🦀', '🐞', '🦥', '🐘', '🦩']
@@ -318,6 +319,8 @@ export async function board() {
   let t = await lbText(page)
   check('no "Friends" page heading: the section is labelled, and starts straight at its own step', !(await page.$$eval('section.lb h2', (hs) => hs.some((h) => h.textContent.trim() === 'Friends'))) && (await page.$eval('section.lb', (e) => e.getAttribute('aria-label'))) === 'Friends' && !/^Friends\b/.test(t ?? ''), t ?? '')
   check('first visit: straight to "Find your group" (no opt-in step, no tick box, no hide/show wording)', /Find your group/.test(t ?? '') && /Join with a code/.test(t ?? '') && !(await page.$('.lb input[type=checkbox]')) && !/Turn on|Show me|Keep me hidden|Hide my rank|stay hidden|Compare your weekly/i.test(t ?? ''), t ?? '')
+  const hoFirst = await page.evaluate(headingOutline)
+  check('Friends: one h1, heading levels in order (A10)', hoFirst.h1 === 1 && hoFirst.jumps.length === 0, JSON.stringify(hoFirst))
   check('first visit: nothing is fetched about other people', !fake.calls.some((c) => c.path === '/api/board' && c.m === 'GET'))
   await snap(page, 'groups-light-390')
 
@@ -429,6 +432,8 @@ export async function board() {
   await click(page, 'Friends settings')
   await waitText(page, /Friends settings/)
   check('settings: focus moves to the settings heading', (await focusedId(page)) === 'lb-step-h')
+  const hoSettings = await page.evaluate(headingOutline)
+  check('Friends settings: one h1, heading levels in order (h2 Friends settings, h3 sections)', hoSettings.h1 === 1 && hoSettings.jumps.length === 0 && hoSettings.levels.includes(3), JSON.stringify(hoSettings))
   t = await lbText(page)
   check('settings: nickname and emoji / leave / delete are there; no Privacy, Show me, Hide my rank', /Nickname and emoji/.test(t ?? '') && /Leave group/.test(t ?? '') && /Delete my leaderboard data/.test(t ?? '') && !/Privacy|Show me|Hide my rank|hidden from your group/i.test(t ?? '') && !(await page.$('.lb input[type=checkbox]')), t ?? '')
   check('settings: 24 emoji in a radio group, the current one selected', (await page.$$eval('.lb-emoji input', (is) => is.length)) === 24 && (await page.$eval('.lb-emoji input:checked', (i) => i.value)) === '🦦')

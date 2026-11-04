@@ -129,6 +129,12 @@ async function screens({ width, height, scheme, zoom = false }) {
   check(`Study (${label}): all ${c.scanned} text colours pass AA contrast`, c.bad.length === 0, JSON.stringify(c.bad.slice(0, 6)))
   const small = await page.evaluate(smallTargets, 24, 'body')
   check(`Study (${label}): no control smaller than 24px (WCAG 2.5.8)`, small.length === 0, small.slice(0, 6).join(' | '))
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.lesson-list li')].slice(0, 6).map((li) => {
+    const l = li.getBoundingClientRect(); const n = li.querySelector('.lesson-name'); const c = li.querySelector('.lesson-count').getBoundingClientRect(); const g = li.querySelector('.lesson-guided')?.getBoundingClientRect()
+    const nr = n.getBoundingClientRect()
+    return { clippedName: n.scrollWidth > n.clientWidth + 1, overlap: nr.right > c.left + 1 && nr.left < c.right, guidedOut: !!g && (g.right > l.right + 1 || g.left < l.left) }
+  }))
+  check(`Study (${label}): lesson rows keep name, count and Guided button apart (no overlap, nothing outside the row)`, rows.length > 0 && rows.every((r) => !r.clippedName && !r.overlap && !r.guidedOut), JSON.stringify(rows.find((r) => r.clippedName || r.overlap || r.guidedOut)))
   if (!zoom) {
     const t44 = await page.evaluate(() => {
       const bad = []

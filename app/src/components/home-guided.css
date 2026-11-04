@@ -1,5 +1,5 @@
 /* Home: the per-row Guided button in the lesson list, and the due/weak words controls under the swipe strip. */
-.lesson-guided { flex: 0 0 76px; width: 76px; box-sizing: border-box; white-space: nowrap; min-height: 44px; padding: 4px 6px; font-size: 0.85rem; border-radius: 8px; }
+.lesson-guided { flex: 0 0 auto; margin-left: auto; min-width: 76px; box-sizing: border-box; white-space: nowrap; min-height: 44px; padding: 4px 6px; font-size: 0.85rem; border-radius: 8px; }
 .lesson-list li .lesson-open { min-width: 0; }
 .review-panel .practice-options { margin-top: 0; }
 .review-panel .practice-options button { min-height: 44px; }
