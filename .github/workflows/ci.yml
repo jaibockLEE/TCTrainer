@@ -94,7 +94,7 @@ jobs:
           - { name: lesson, suites: 'lesson' }                                     # ~11m
           - { name: write, suites: 'write,landing,intro,move' }                     # ~10m
           - { name: xp-home, suites: 'xp,home,sentences,a11y' }                  # ~7m
-          - { name: mic-data, suites: 'mic,dexie,offline,invite' }                 # ~5.5m
+          - { name: mic-data, suites: 'mic,dexie,offline,invite,settings' }                 # ~5.5m
           - { name: board-account, suites: 'board,account,progress,mastery,help' }      # ~5.5m
     steps:
       - uses: actions/checkout@v7

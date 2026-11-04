@@ -36,6 +36,7 @@ export function SettingsView({ page, onPage, onOpenHelp }: Props) {
   // After the page (or the list) is on screen: focus the wanted control, or the row we came back from.
   useEffect(() => {
     const id = pendingFocus.current
+    if (id && !page) return // the hand-off opens a page first; focus the control once it is there
     const row = !page && lastOpened.current ? lastOpened.current : null
     if (page) lastOpened.current = page
     if (!id && !row) return

@@ -1,7 +1,7 @@
 // XP UI: the Home level bar, the Summary level meter and level-up card, the "Show XP and levels" setting,
 // 320px overflow and the Guided panel's Continue button not sitting under the tab bar.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, clickText, dbDump, env, exists, guidedUp, leaveSummary, nap, newPage, openLessonPage, playRun, text, wait } from './harness.mjs'
+import { ARTIFACTS, check, clickText, dbDump, env, exists, guidedUp, leaveSummary, nap, newPage, openLessonPage, openSettings, playRun, text, wait } from './harness.mjs'
 
 const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `xp-${name}.png`) })
 
@@ -145,7 +145,7 @@ export async function xp() {
   await snap(page, 'home-after-run-light-390')
 
   // ---- the setting hides all XP UI ---------------------------------------------------------
-  await clickText(page, 'Settings', '.tabs button')
+  await openSettings(page, 'Display')
   await page.waitForFunction(() => [...document.querySelectorAll('label')].some((l) => /Show XP and levels/.test(l.textContent)), { timeout: 5000 })
   const on = await page.evaluate(() => [...document.querySelectorAll('label')].find((l) => /Show XP and levels/.test(l.textContent)).querySelector('input').checked)
   check('"Show XP and levels" is on by default', on)

@@ -1,7 +1,7 @@
 // Progress screen and weekly goal: 8-week chart + table, level bar, goal presets, Home weekly card,
 // "Turn off", the Show weekly goal setting, 320px/390px layout and light/dark screenshots.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, env, exists, newPage, text, wait } from './harness.mjs'
+import { ARTIFACTS, check, env, exists, newPage, openSettings, text, wait } from './harness.mjs'
 
 const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `progress-${name}.png`), fullPage: true })
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
@@ -107,10 +107,6 @@ export async function progress() {
   const med = done.length % 2 ? done[done.length >> 1] : (done[done.length / 2 - 1] + done[done.length / 2]) / 2
   const sugg = done.length ? Math.min(3000, Math.max(300, Math.round(med / 50) * 50)) : 500
   const wantsHighlight = [500, 900, 1400].includes(sugg)
-  const hasHighlight = await exists(page, '.pv-preset.suggested')
-  const hasLine = /would suit you/.test(view)
-  check('with no goal, all three presets show and the suggestion is shown (highlighted preset or "would suit you" line)',
-    (await page.$$eval('.pv-preset[data-preset]', (b) => b.length)) === 4 && (wantsHighlight ? hasHighlight : hasLine && !hasHighlight), `suggestion ${sugg}, highlight ${hasHighlight}, line ${hasLine}, presets ${await page.$$eval('.pv-preset[data-preset]', (b) => b.map((x) => x.dataset.preset).join(','))}`)
   check('past-self chart is drawn with a usual-week line', (await exists(page, '[data-chart="compare"] .pv-line.usual')) && /by this day you usually have/.test(view), view.slice(0, 400))
   check('pace label is one of the neutral labels', /Warming up|On pace|Beating your usual/.test(view))
   // The seeded days sit 8+ days back, so on a Monday (browser-local, weeks start Monday) last week has no XP and no recap is right.
@@ -121,11 +117,24 @@ export async function progress() {
   await snap(page, 'screen-light-390')
 
   // ---- choose a preset: Progress and Home show it ----------------------------------------
+  // ---- the weekly goal picker lives in Settings > Daily goal and reminders; Progress links to it ----------
+  check('Progress has no preset picker, only a "Set a weekly goal" link', !(await exists(page, '.pv-presets')) && /Set a weekly goal/.test((await text(page, '.pv-goal-change')) ?? ''))
+  await page.click('.pv-goal-change')
+  await page.waitForSelector('#settings-weekly-goal', { timeout: 5000 })
+  await wait(300)
+  check('"Set a weekly goal" opens Settings > Daily goal and reminders with the weekly goal in view', await page.evaluate(() => document.querySelector('#settings-page-h')?.textContent === 'Daily goal and reminders' && document.activeElement?.id === 'settings-weekly-goal'))
+  await page.waitForSelector('.pv-preset[data-preset]', { timeout: 5000 })
+  const view2 = (await text(page, '.settings')) ?? ''
+  const hasHighlight = await exists(page, '.pv-preset.suggested')
+  const hasLine = /would suit you/.test(view2)
+  check('with no goal, all three presets show and the suggestion is shown (highlighted preset or "would suit you" line)',
+    (await page.$$eval('.pv-preset[data-preset]', (b) => b.length)) === 4 && (wantsHighlight ? hasHighlight : hasLine && !hasHighlight), `suggestion ${sugg}, highlight ${hasHighlight}, line ${hasLine}, presets ${await page.$$eval('.pv-preset[data-preset]', (b) => b.map((x) => x.dataset.preset).join(','))}`)
   await page.click('.pv-preset[data-preset="gentle"]')
   await wait(300)
+  check('chosen preset is pressed', (await page.$eval('.pv-preset[data-preset="gentle"]', (b) => b.getAttribute('aria-pressed'))) === 'true')
+  await openProgress(page)
   const goalLine = await text(page, '[data-testid="pv-goal-line"]')
   check('Gentle sets a 500 XP goal', /This week 300 \/ 500 XP/.test(goalLine ?? ''), goalLine ?? '')
-  check('chosen preset is pressed', (await page.$eval('.pv-preset[data-preset="gentle"]', (b) => b.getAttribute('aria-pressed'))) === 'true')
   check('goal line now drawn on the chart', await exists(page, '[data-chart="weeks"] .pv-goal-rule'))
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tctrainer.settings')).weeklyXpGoal)
   check('goal is saved in settings', stored === 500, String(stored))
@@ -136,8 +145,8 @@ export async function progress() {
   check('the XP box leads Home and holds both the ring and the weekly bar (one copy)', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1 && !!document.querySelector('.xp-card .xp-ring') && !document.querySelector('.weekly-card')))
   check('weekly part has a progressbar with a spoken value', /300 of 500 XP this week/.test((await page.$eval('.xp-week [role="progressbar"]', (e) => e.getAttribute('aria-valuetext')).catch(() => '')) ?? ''))
   await snap(page, 'home-weekly-light-390')
-  await tab(page, 'Progress')
-  await page.waitForSelector('.progress-view', { timeout: 3000 }).catch(() => {})
+  await openSettings(page, 'Daily goal and reminders')
+  await page.waitForSelector('.pv-preset[data-preset]', { timeout: 5000 })
 
   // ---- custom goal, then Turn off -----------------------------------------------------------
   await page.click('.pv-preset[data-preset="custom"]')
@@ -158,7 +167,7 @@ export async function progress() {
   // ---- "Set a goal" on Home opens Progress ---------------------------------------------------
   await clickIn(page, '.xp-card button', 'Set a goal')
   await page.waitForSelector('.progress-view', { timeout: 3000 }).catch(() => {})
-  check('"Set a goal" in the XP box opens the Progress tab', await exists(page, '.progress-view') && await exists(page, '.pv-presets'))
+  check('"Set a goal" in the XP box opens the Progress tab', await exists(page, '.progress-view') && await exists(page, '.pv-goal-change'))
   await goHome(page)
 
   // ---- goal met: one calm line ---------------------------------------------------
@@ -170,7 +179,7 @@ export async function progress() {
   check('Progress also says "Weekly goal met"', /Weekly goal met/.test((await text(page, '[data-testid="pv-goal-line"]')) ?? ''))
 
   // ---- Show weekly goal setting --------------------------------------------------------------
-  await tab(page, 'Settings')
+  await openSettings(page, 'Display')
   await page.waitForFunction(() => [...document.querySelectorAll('label')].some((l) => /Show weekly goal/.test(l.textContent)), { timeout: 5000 })
   const wk = () => page.evaluateHandle(() => [...document.querySelectorAll('label')].find((l) => /Show weekly goal/.test(l.textContent)).querySelector('input'))
   check('"Show weekly goal" is on by default', await (await wk()).evaluate((i) => i.checked))

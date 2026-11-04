@@ -2,7 +2,7 @@
 // so no Worker or email is needed. Covers sign-in (new + existing), wrong code, the age step, resend countdown, sign out,
 // device list, account deletion, the expired-session banner, accounts-off hiding the section, 320px layout, screenshots.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, env, errors, newPage, wait } from './harness.mjs'
+import { ARTIFACTS, check, env, errors, newPage, openSettings, wait } from './harness.mjs'
 
 const TAG = 'AC'
 const GOOD = '123456'
@@ -98,7 +98,8 @@ export function installFake(page, { accounts = true, store = null } = {}) {
   return s
 }
 
-const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
+// 'Settings' means the Account page here (every check in this suite is about it).
+const tab = (page, label) => (label === 'Settings' ? openSettings(page, 'Account') : page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label))
 const click = async (page, label, sel = '.account button') => {
   const ok = await page.evaluate((label, sel) => {
     const b = [...document.querySelectorAll(sel)].find((e) => e.textContent.trim() === label || e.getAttribute('aria-label') === label)
@@ -119,7 +120,7 @@ async function open(page, fake) {
   await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   const s = installFake(page, fake)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
-  await tab(page, 'Settings')
+  if (fake && fake.accounts === false) await openSettings(page); else await tab(page, 'Settings')
   await page.waitForSelector('.settings', { timeout: 8000 })
   return s
 }
@@ -154,7 +155,7 @@ export async function account() {
     await page.setRequestInterception(true)
     page.on('request', (r) => (new URL(r.url()).pathname === '/api/config' ? r.respond({ status: 404, body: 'nope' }) : r.continue()))
     await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
-    await tab(page, 'Settings')
+    await openSettings(page)
     await page.waitForSelector('.settings')
     check('/api/config failing (404): treated as OFF, section hidden', !(await page.$('section.account')))
     await page.close()

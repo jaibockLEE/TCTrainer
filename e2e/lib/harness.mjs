@@ -140,6 +140,25 @@ export async function clickText(page, t, sel = 'button') {
   }
   throw new Error('no element with text ' + t)
 }
+/**
+ * Opens Settings from the tab bar and, with a group, that group's page ('Account', 'Daily goal and reminders', 'Lessons and books',
+ * 'Sound and speech', 'Display', 'Your data', 'Help and about'). Without a group it ends on the list. Safe from anywhere, including from
+ * inside a Settings page (the tab returns to the list first).
+ */
+export async function openSettings(page, group) {
+  await page.evaluate(() => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === 'Settings')?.click() })
+  await page.waitForSelector('.settings-home', { timeout: 8000 })
+  if (!group) return
+  await page.waitForFunction((g) => [...document.querySelectorAll('.settings-row-title')].some((t) => t.textContent === g), { timeout: 8000 }, group)
+  await page.evaluate((g) => { [...document.querySelectorAll('.settings-row')].find((r) => r.querySelector('.settings-row-title')?.textContent === g)?.click() }, group)
+  await page.waitForFunction((g) => document.querySelector('#settings-page-h')?.textContent === g, { timeout: 8000 }, group)
+}
+/** The Back to Settings button on a Settings page; waits for the list. */
+export async function settingsBack(page) {
+  await page.evaluate(() => { document.querySelector('.settings-back')?.click() })
+  await page.waitForSelector('.settings-home', { timeout: 8000 })
+}
+
 /** Leaves the Summary: closes the day-complete celebration if it is up, then taps Done. */
 export async function leaveSummary(page) {
   if (page.__fast) {

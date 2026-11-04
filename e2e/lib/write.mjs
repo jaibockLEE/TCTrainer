@@ -6,7 +6,7 @@
 // (written from memory on two days), so the planner picks exactly those.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { APP, ARTIFACTS, DEEP, PUBLIC, check, clickText, env, errors, exists, guidedUp, leaveSummary, nap, newPage, openLessonPage, overflow, playRun, putStore, readStore, text, wait } from './harness.mjs'
+import { APP, ARTIFACTS, DEEP, PUBLIC, check, clickText, env, errors, exists, guidedUp, leaveSummary, nap, newPage, openLessonPage, openSettings, overflow, playRun, putStore, readStore, text, wait } from './harness.mjs'
 
 const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
 const CJK = /[㐀-鿿]/
@@ -601,11 +601,11 @@ export async function write() {
   ctx = await env.browser.createBrowserContext()
   page = await newPage(ctx, { tag: 'WF', width: 390, height: 844 })
   await fresh(page, { seed: false })
-  await page.evaluate(() => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === 'Settings')?.click() })
+  await openSettings(page, 'Lessons and books')
   await page.waitForFunction(() => [...document.querySelectorAll('label.radio')].some((l) => /Writing practice in lessons/.test(l.textContent)), { timeout: 5000 })
   const labels = await page.$$eval('label.radio', (ls) => ls.map((l) => l.textContent.trim()))
   // Other toggles (e.g. speaking sentences) may sit between them, so only the order matters.
-  check('F: the toggle is listed after "Say the answer after a correct answer"', labels.indexOf('Writing practice in lessons') > labels.indexOf('Say the answer after a correct answer') && labels.indexOf('Say the answer after a correct answer') >= 0, JSON.stringify(labels))
+  check('F: the toggle is on Settings > Lessons and books, after "Hearts in lessons"', labels.indexOf('Writing practice in lessons') > labels.indexOf('Hearts in lessons') && labels.indexOf('Hearts in lessons') >= 0, JSON.stringify(labels))
   const handle = await page.evaluateHandle(() => [...document.querySelectorAll('label.radio')].find((l) => /Writing practice in lessons/.test(l.textContent)).querySelector('input'))
   check('F: it is a checkbox and on by default', await handle.evaluate((i) => i.type === 'checkbox' && i.checked))
   await handle.evaluate((i) => i.click())

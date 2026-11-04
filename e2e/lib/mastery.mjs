@@ -3,7 +3,7 @@
 // Seeds the app's own IndexedDB (`mastery` and `cards`), then reloads.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { APP, ARTIFACTS, check, env, exists, newPage, openLessonPage, text, wait } from './harness.mjs'
+import { APP, ARTIFACTS, check, env, exists, newPage, openLessonPage, openSettings, text, wait } from './harness.mjs'
 
 const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
 const study = (book, lesson) => WORDS.filter((w) => w.book === book && w.lesson === lesson && !w.repeatOf)
@@ -181,7 +181,7 @@ export async function mastery() {
   check('with XP hidden, Progress still shows the Mastery section', await exists(page, '[data-section="mastery"]'))
 
   // ---- the Show mastery setting --------------------------------------------------------------------
-  await tab(page, 'Settings')
+  await openSettings(page, 'Display')
   await page.waitForFunction(() => [...document.querySelectorAll('label')].some((l) => /Show mastery/.test(l.textContent)), { timeout: 5000 })
   const box = () => page.evaluateHandle(() => [...document.querySelectorAll('label')].find((l) => /Show mastery/.test(l.textContent)).querySelector('input'))
   check('"Show mastery" is a checkbox and is on by default', await (await box()).evaluate((i) => i.type === 'checkbox' && i.checked))

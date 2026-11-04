@@ -4,7 +4,7 @@
 // still shows, ending in a plain "Start"), 320/390 light/dark fit, 44px targets, keyboard focus order.
 // The other suites never see it: newPage() seeds tctrainer.intro unless a suite passes { intro: true }.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, env, errors, newPage, wait } from './harness.mjs'
+import { ARTIFACTS, check, env, errors, newPage, openSettings, wait } from './harness.mjs'
 import { installFake } from './account.mjs'
 
 const TAG = 'LD'
@@ -83,7 +83,7 @@ export async function landing() {
     await page.waitForSelector('nav.tabs', { timeout: 8000 })
     check('after continue and reload: landing does not come back', !(await landingShown(page)))
     // Settings still offers sign-in.
-    await page.evaluate(() => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === 'Settings')?.click() })
+    await openSettings(page, 'Account')
     await page.waitForSelector('section.account', { timeout: 8000 })
     check('after skip: sign-in is still available in Settings > Account', !!(await page.$('section.account input[type=email]')))
     await ctx.close()

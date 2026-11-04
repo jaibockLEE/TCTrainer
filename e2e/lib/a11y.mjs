@@ -5,7 +5,7 @@
 //   A11 touch targets   A13 card count   A14 verdict announced   L05 spacing / plain label   200% text, 320 and 390, light and dark
 import { resolve } from 'node:path'
 import { writeFileSync } from 'node:fs'
-import { ARTIFACTS, ROOT, check, clickText, env, exists, guidedUp, nap, newPage, openLessonPage, playRun, seedReturning, text, wait } from './harness.mjs'
+import { ARTIFACTS, ROOT, check, clickText, env, exists, guidedUp, nap, newPage, openLessonPage, openSettings, playRun, seedReturning, text, wait } from './harness.mjs'
 import { checkFits } from './overflow.mjs'
 
 // ---- in-page helpers (serialised into the page: they must not use anything from this module) ----------------------------
@@ -194,21 +194,33 @@ async function screens({ width, height, scheme, zoom = false }) {
   check(`Progress (${label}): heading levels in order, current tab marked`, hp.h1 === 1 && hp.jumps.length === 0 && (await page.$eval('nav.tabs [aria-current="page"]', (b) => b.textContent)) === 'Progress', JSON.stringify(hp))
   c = await page.evaluate(scanContrast)
   check(`Progress (${label}): all ${c.scanned} text colours pass AA contrast`, c.bad.length === 0, JSON.stringify(c.bad.slice(0, 6)))
-  await tab(page, 'Settings')
-  await page.waitForSelector('.settings', { timeout: 6000 })
+  // Settings: the list, then each group's page (one h1, h2 = the group, h3 = its sections).
+  await openSettings(page)
   await nap(page, 100, 300)
   const hs = await page.evaluate(headingOutline)
-  check(`Settings (${label}): h1, h2 Settings, then each section is an h3 (heading navigation works)`, hs.h1 === 1 && hs.jumps.length === 0 && hs.titles.includes('Settings') && hs.levels.filter((l) => l === 3).length >= 6, JSON.stringify(hs))
-  check(`Settings (${label}): the current tab is Settings`, (await page.$eval('nav.tabs [aria-current="page"]', (b) => b.textContent)) === 'Settings')
-  c = await page.evaluate(scanContrast)
-  check(`Settings (${label}): all ${c.scanned} text colours pass AA contrast`, c.bad.length === 0, JSON.stringify(c.bad.slice(0, 6)))
-  const s3 = await page.evaluate(smallTargets, 24, '.settings')
-  check(`Settings (${label}): no control smaller than 24px`, s3.length === 0, s3.slice(0, 6).join(' | '))
-  if (!zoom) {
-    const s4 = await page.evaluate(smallTargets, 44, '.settings')
-    check(`Settings (${label}): checkbox / radio rows, selects, inputs and buttons are 44px targets`, s4.length === 0, s4.slice(0, 6).join(' | '))
+  check(`Settings list (${label}): h1, then h2 Settings, no skipped levels`, hs.h1 === 1 && hs.jumps.length === 0 && hs.titles.includes('Settings'), JSON.stringify(hs))
+  check(`Settings list (${label}): the current tab is Settings`, (await page.$eval('nav.tabs [aria-current="page"]', (b) => b.textContent)) === 'Settings')
+  const groups = await page.$$eval('.settings-row-title', (t) => t.map((x) => x.textContent))
+  for (const g of ['list', ...groups]) {
+    if (g !== 'list') await openSettings(page, g)
+    await nap(page, 100, 300)
+    const tag = g === 'list' ? 'Settings list' : `Settings > ${g}`
+    if (g !== 'list') {
+      const h = await page.evaluate(headingOutline)
+      check(`${tag} (${label}): one h1, h2 is the group name, no skipped levels`, h.h1 === 1 && h.jumps.length === 0 && h.titles.includes(g), JSON.stringify(h))
+      check(`${tag} (${label}): the current tab is still Settings`, (await page.$eval('nav.tabs [aria-current="page"]', (b) => b.textContent)) === 'Settings')
+      check(`${tag} (${label}): focus is on the page heading`, await page.evaluate(() => document.activeElement?.id === 'settings-page-h'))
+    }
+    c = await page.evaluate(scanContrast)
+    check(`${tag} (${label}): all ${c.scanned} text colours pass AA contrast`, c.bad.length === 0, JSON.stringify(c.bad.slice(0, 6)))
+    const s3 = await page.evaluate(smallTargets, 24, '.settings')
+    check(`${tag} (${label}): no control smaller than 24px`, s3.length === 0, s3.slice(0, 6).join(' | '))
+    if (!zoom) {
+      const s4 = await page.evaluate(smallTargets, 44, '.settings')
+      check(`${tag} (${label}): checkbox / radio rows, selects, inputs and buttons are 44px targets`, s4.length === 0, s4.slice(0, 6).join(' | '))
+    }
+    await checkFits(check, `${tag} (${label}): no sideways scroll`, page)
   }
-  await checkFits(check, `Settings (${label}): no sideways scroll`, page)
   await ctx.close()
 }
 
@@ -275,10 +287,10 @@ async function restoreDialog() {
   const ctx = await env.browser.createBrowserContext()
   const page = await newPage(ctx, { tag: 'A11YRESTORE', height: 700 })
   await home(page)
-  await tab(page, 'Settings')
-  await page.waitForSelector('.settings')
+  await openSettings(page, 'Lessons and books')
   const toggle = await page.evaluate(() => [...document.querySelectorAll('.settings label.radio')].find((l) => /Number keys answer/.test(l.textContent))?.querySelector('input')?.checked)
   check('Settings: "Number keys answer questions" exists and is on by default', toggle === true, String(toggle))
+  await openSettings(page, 'Your data')
   await (await page.$('input[type=file]')).uploadFile(resolve(ROOT, 'fixtures/old-backup.json'))
   await page.waitForSelector('.restore-confirm', { timeout: 5000 })
   await wait(700) // smooth scroll

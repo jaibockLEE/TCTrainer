@@ -3,14 +3,14 @@
 // layout holds at 320/390 in light and dark. Offline the text stays and the videos give way to a note.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { ARTIFACTS, DIST, check, env, errors, newPage, setScheme, wait } from './harness.mjs'
+import { ARTIFACTS, DIST, check, env, errors, newPage, openSettings, setScheme, wait } from './harness.mjs'
 
 const manifest = () => JSON.parse(readFileSync(resolve(DIST, 'help/guides.json'), 'utf8'))
 const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
 const openFromSettings = async (page) => {
-  await tab(page, 'Settings')
-  await page.waitForFunction(() => [...document.querySelectorAll('.settings button')].some((b) => b.textContent.trim() === 'Help and guides'), { timeout: 5000 })
-  await page.evaluate(() => [...document.querySelectorAll('.settings button')].find((b) => b.textContent.trim() === 'Help and guides').click())
+  await openSettings(page, 'Help and about')
+  await page.waitForFunction(() => [...document.querySelectorAll('.settings .settings-row-title')].some((b) => b.textContent.trim() === 'Help and guides'), { timeout: 5000 })
+  await page.evaluate(() => [...document.querySelectorAll('.settings .settings-row')].find((b) => b.querySelector('.settings-row-title')?.textContent.trim() === 'Help and guides').click())
   await page.waitForSelector('section.help .help-guide', { timeout: 8000 })
 }
 
@@ -87,7 +87,7 @@ export async function help() {
 
   // ---- offline: text stays, videos give way ---------------------------------------------------------------------
   await page.evaluate(() => document.querySelector('.help-back').click())
-  await page.waitForSelector('.settings') // Back returns to where Help was opened from: Settings
+  await page.waitForSelector('.settings-page-help') // Back returns to where Help was opened from: Settings > Help and about
   await page.setOfflineMode(true)
   await page.evaluate(() => window.dispatchEvent(new Event('offline')))
   await openFromSettings(page)

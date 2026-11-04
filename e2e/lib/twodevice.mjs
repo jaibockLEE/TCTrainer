@@ -8,7 +8,7 @@
 //   admin creates a group + invite link; a friend joins from the link; admin sets this week's lessons; Friends shows rank, XP and Focus ranking
 //   B revokes A's session (A's 401 handling), A signs in again, signs out; rate limits are not hammered
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, env, errors, newPage, openLessonPage, guidedUp, playRun, leaveSummary, readStore, wait } from './harness.mjs'
+import { ARTIFACTS, check, env, errors, newPage, openLessonPage, guidedUp, playRun, leaveSummary, readStore, openSettings, wait } from './harness.mjs'
 import { startRealWorker } from './realworker.mjs'
 
 const TAG = 'RW'
@@ -99,7 +99,7 @@ async function signIn(dev, email, { root = '.account' } = {}) {
   await page.type(`${root} input.acct-code`, code)
 }
 const accountUp = async (dev) => {
-  await tab(dev.page, 'Settings')
+  await openSettings(dev.page, 'Account')
   await dev.page.waitForSelector('section.account', { timeout: 10_000 })
 }
 const chip = (page) => page.$eval('.acct-chip', (e) => ({ state: e.dataset.state, text: e.innerText.replace(/\s+/g, ' ').trim() })).catch(() => null)

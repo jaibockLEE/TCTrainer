@@ -5,7 +5,7 @@
 // flag off / signed out hide the tab, layout, screenshots.
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, env, errors, newPage, wait } from './harness.mjs'
+import { ARTIFACTS, check, env, errors, newPage, openSettings, wait } from './harness.mjs'
 import { headingOutline } from './a11y.mjs'
 
 const TAG = 'LB'
@@ -252,7 +252,8 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
   return s
 }
 
-const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
+// 'Settings' means Settings > Account here (the Admins section lives there).
+const tab = (page, label) => (label === 'Settings' ? openSettings(page, 'Account') : page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label))
 const click = async (page, label, sel = '.lb button') => {
   const ok = await page.evaluate((label, sel) => {
     const b = [...document.querySelectorAll(sel)].find((e) => e.textContent.trim() === label || e.getAttribute('aria-label') === label)

@@ -47,7 +47,7 @@ export async function dexie() {
   check('Home renders after upgrade', await exists(page, '.home[data-ready]'))
 
   // ---- format 1 backup (fixtures/old-backup.json) -----------------------------------------
-  const goSettings = async () => { await clickText(page, 'Settings', 'nav.tabs button'); await page.waitForSelector('.settings'); await nap(page, 100, 300) }
+  const goSettings = async () => { await openSettings(page, 'Your data'); await nap(page, 100, 300) }
   const upload = async (path) => { await (await page.$('input[type=file]')).uploadFile(path) }
   await goSettings()
   check('Settings restore text mentions lesson progress', /lesson progress/.test(await text(page, '.settings')))
