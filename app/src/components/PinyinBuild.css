@@ -39,12 +39,13 @@
 /* Five across when they fit (44px each), otherwise wrapping in order 1-5. */
 .pb-tones { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; max-width: 26rem; width: 100%; justify-self: center; }
 .pb-tone {
+  position: relative;
   display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 44px; min-height: 52px; padding: 2px 0;
   border-radius: 10px; line-height: 1.1; border: 2px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
 }
 .pb-tone:disabled { cursor: default; opacity: 0.7; }
-.pb-n { font-size: 1.15rem; font-weight: 700; }
-.pb-glyph { font-size: 1rem; font-weight: 700; }
+.pb-n { position: absolute; top: 3px; left: 6px; font-size: 0.65rem; font-weight: 600; line-height: 1; opacity: 0.85; }
+.pb-shape { display: block; }
 /* Tone colours only with "Color syllables by tone"; the number and glyph carry the tone either way. */
 .pb.toned .pb-tone.tone-1 { color: var(--tone-1); }
 .pb.toned .pb-tone.tone-2 { color: var(--tone-2); }

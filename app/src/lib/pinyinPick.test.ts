@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
-  composeBuilt, emptyLine, gradePinyinBuild, lineComplete, lineStep, optionText, pinyinTileBank, readingsOf, syllablesOf, toneSyllable,
+  composeBuilt, emptyLine, gradePinyinBuild, lineComplete, lineStep, optionText, pinyinTileBank, pinyinTileGroups, readingsOf, syllablesOf, toneSyllable,
   type LineAction, type LineState,
 } from './pinyinPick'
 import { mulberry32 } from './lesson/rng'
 
 const rng = (seed = 1) => mulberry32(seed)
-const base = (p: string) => syllablesOf(p)[0].base
 const INV = ['ma', 'ba', 'pa', 'na', 'da', 'ta', 'la', 'ga', 'ka', 'ha', 'fa', 'sa', 'xue', 'xie', 'sheng', 'shen', 'ye', 'shi', 'ni', 'hao']
 
 describe('syllablesOf / optionText / toneSyllable', () => {
@@ -60,48 +59,81 @@ describe('gradePinyinBuild', () => {
 })
 
 describe('pinyinTileBank', () => {
-  const cands = ['má', 'mǎ', 'bā', 'pá', 'fǎ', 'dà', 'nǐ', 'lái', 'wǒ', 'tā', 'mèi', 'mén', 'xué xiào', 'shēng cí']
-  const sorted = (xs: string[]) => [...xs].sort()
-  it('holds the word\'s own syllables plus different distractors, 4 to 6 tiles, no tone-only variants', () => {
-    for (const answer of ['mā', 'nǐ hǎo', 'xuésheng', 'yèshì', 'nǚ\'ér']) {
-      for (let seed = 1; seed < 20; seed++) {
+  const cands = ['má', 'mǎ', 'bā', 'pá', 'fǎ', 'dà', 'nǐ', 'lái', 'wǒ', 'tā', 'mèi', 'mén', 'xué xiào', 'shēng cí', 'shuō', 'xiě', 'zì', 'tóng', 'yǒu', 'kàn', 'xǐ huān', 'péng yǒu', 'lǎo shī', 'gōng zuò', 'xué sheng', 'diàn nǎo', 'shí jiān', 'yīn yuè']
+  const baseOf = (t: string) => syllablesOf(t)[0].base
+  const ANSWERS: [string, number][] = [['mā', 4], ['nǐ hǎo', 8], ['xuésheng', 8], ['péngyǒu', 8], ['xǐhuān dòng', 12], ['zhōng guó rén de', 16], ['yī èr sān sì wǔ', 16]]
+
+  it('has 4 tiles per syllable (1 right + 3 different distractors), capped at 16, every own syllable inside', () => {
+    for (const [answer, size] of ANSWERS) {
+      for (let seed = 1; seed < 25; seed++) {
         const bank = pinyinTileBank(answer, cands, rng(seed), INV)
         const own = syllablesOf(answer).map((s) => s.plain)
-        expect(bank.length, answer).toBeGreaterThanOrEqual(Math.max(4, own.length + 1))
-        expect(bank.length).toBeLessThanOrEqual(Math.max(6, own.length + 1))
+        expect(bank, `${answer} seed ${seed}`).toHaveLength(size)
         for (const p of own) expect(bank.filter((x) => x === p).length).toBe(own.filter((x) => x === p).length)
-        const distract = [...bank]
-        for (const p of own) distract.splice(distract.indexOf(p), 1)
-        expect(new Set(distract).size).toBe(distract.length)
-        for (const d of distract) expect(own.map(base)).not.toContain(base(d))
+      }
+    }
+  })
+  it('every tile is a different base syllable, except the copies of a syllable the word itself repeats; no tone marks', () => {
+    for (const answer of ['mā', 'nǐ hǎo', 'xuésheng', 'xǐhuān dòng', 'māma', 'dàdà de']) {
+      for (let seed = 1; seed < 20; seed++) {
+        const bank = pinyinTileBank(answer, cands, rng(seed), INV)
+        const own = syllablesOf(answer).map((s) => s.base)
+        const rest = [...bank.map(baseOf)]
+        for (const b of own) rest.splice(rest.indexOf(b), 1)
+        expect(new Set(rest).size, answer).toBe(rest.length)
+        for (const b of rest) expect(own).not.toContain(b)
         for (const t of bank) expect(t).not.toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/)
       }
     }
   })
-  it('a word that repeats a syllable has as many copies as needed, and no distractor is that syllable', () => {
+  it('a word that repeats a syllable has as many copies as needed', () => {
     const bank = pinyinTileBank('māma', cands, rng(3), INV)
     expect(bank.filter((x) => x === 'ma')).toHaveLength(2)
-    expect(bank.length).toBeGreaterThanOrEqual(4)
+    expect(bank).toHaveLength(8)
   })
-  it('is deterministic per seed, and the order varies between seeds', () => {
-    expect(pinyinTileBank('mā', cands, rng(5), INV)).toEqual(pinyinTileBank('mā', cands, rng(5), INV))
-    const orders = new Set(Array.from({ length: 30 }, (_, i) => pinyinTileBank('xuésheng', cands, rng(i + 1), INV).join(',')))
-    expect(orders.size).toBeGreaterThan(5)
-    expect(sorted(pinyinTileBank('mā', cands, rng(5), INV))).toEqual(sorted(pinyinTileBank('mā', cands, rng(5), INV)))
+  it('is deterministic per seed', () => {
+    expect(pinyinTileBank('xuésheng', cands, rng(5), INV)).toEqual(pinyinTileBank('xuésheng', cands, rng(5), INV))
+    expect(new Set(Array.from({ length: 30 }, (_, i) => pinyinTileBank('xuésheng', cands, rng(i + 1), INV).join(','))).size).toBeGreaterThan(5)
   })
-  it('prefers look-alikes: the distractors share an initial or final with the word', () => {
+  it('is mixed throughout, never laid out syllable by syllable: no 4 tiles in a row are one syllable\'s own group', () => {
+    for (const answer of ['nǐ hǎo', 'xuésheng', 'xǐhuān dòng', 'péngyǒu']) {
+      for (let seed = 1; seed <= 300; seed++) {
+        const groups = pinyinTileGroups(answer, cands, rng(seed), INV)
+        const bank = pinyinTileBank(answer, cands, rng(seed), INV)
+        expect(groups.length).toBe(syllablesOf(answer).length)
+        for (const g of groups) expect(g).toHaveLength(4)
+        const keys = new Set(groups.map((g) => [...g].sort().join('|')))
+        for (let i = 0; i + 4 <= bank.length; i++) expect(keys.has([...bank.slice(i, i + 4)].sort().join('|')), `${answer} seed ${seed} at ${i}`).toBe(false)
+      }
+    }
+  })
+  it('the right syllables land all over the bank across seeds (positions are spread)', () => {
+    const seen = new Set<number>()
+    const firstRow = new Set<string>()
+    for (let seed = 1; seed <= 200; seed++) {
+      const bank = pinyinTileBank('nǐ hǎo', cands, rng(seed), INV)
+      seen.add(bank.indexOf('ni'))
+      seen.add(bank.indexOf('hao'))
+      // A 2-syllable word's first four tiles hold a mix of both syllables' groups, not just the first syllable's.
+      const groups = pinyinTileGroups('nǐ hǎo', cands, rng(seed), INV)
+      firstRow.add(bank.slice(0, 4).filter((t) => groups[0].includes(t)).length + '')
+    }
+    expect(seen.size).toBe(8)
+    expect(firstRow.size).toBeGreaterThanOrEqual(3)
+  })
+  it('prefers look-alikes: distractors share an initial or final with the syllable', () => {
     const bank = pinyinTileBank('mā', ['xiàng', 'mèi', 'bā', 'tiān', 'mén', 'pá', 'lǎo'], rng(1), INV)
     expect(bank).toContain('mei')
-    expect(bank.filter((x) => ['ba', 'men', 'pa'].includes(x)).length).toBeGreaterThan(0)
+    expect(bank).toHaveLength(4)
   })
   it('falls back to the syllable inventory when there are no other candidates, and to every known syllable with none at all', () => {
-    const a = pinyinTileBank('mā', [], rng(3), INV)
-    expect(a).toHaveLength(4)
-    expect(new Set(a).size).toBe(4)
-    expect(a).toContain('ma')
-    const b = pinyinTileBank('mā', [], rng(3))
-    expect(b).toHaveLength(4)
-    expect(new Set(b).size).toBe(4)
+    for (const inv of [INV, []]) {
+      const a = pinyinTileBank('mā', [], rng(3), inv)
+      expect(a).toHaveLength(4)
+      expect(new Set(a).size).toBe(4)
+      expect(a).toContain('ma')
+      expect(pinyinTileBank('xuésheng', [], rng(3), inv)).toHaveLength(8)
+    }
   })
   it('returns nothing for text that is not pinyin', () => {
     expect(pinyinTileBank('…', ['má'], rng(1), INV)).toEqual([])

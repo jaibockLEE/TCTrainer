@@ -168,7 +168,7 @@ describe('buildPlan: metadata-only lesson', () => {
           expect(holdsAnswer(s)).toBe(true)
           if (s.pick !== 'tiles') expect(new Set(s.options.map((o) => o.toLowerCase())).size).toBe(s.options.length)
           expect(s.options.length).toBeGreaterThanOrEqual(2)
-          expect(s.options.length).toBeLessThanOrEqual(s.pick === 'tiles' ? 8 : 4)
+          expect(s.options.length).toBeLessThanOrEqual(s.pick === 'tiles' ? 16 : 4)
           expect(introduced.has(s.wordId)).toBe(true)
         }
       }
