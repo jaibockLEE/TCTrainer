@@ -36,18 +36,21 @@ describe('retone', () => {
 })
 
 describe('distractors', () => {
-  it('gives four distinct options (toneless pinyin, the answer sound among them) for every word', async () => {
-    const { optionText } = await import('./pinyinPick')
-    const { pinyinPickOptionsFor, meaningOptions, displayPinyin } = await import('./distractors')
+  it('gives a tile bank with the own syllables of the word and distinct distractors for every word', async () => {
+    const { syllablesOf } = await import('./pinyinPick')
+    const { pinyinTilesFor, meaningOptions, displayPinyin } = await import('./distractors')
     const { STUDY_WORDS } = await import('./vocab')
     for (const w of STUDY_WORDS) {
-      const p = pinyinPickOptionsFor(w)
-      expect(new Set(p).size, w.hanzi).toBe(4)
-      expect(p).toContain(optionText(displayPinyin(w).split('/')[0]))
+      const own = syllablesOf(displayPinyin(w).split('/')[0])
+      if (!own.length) continue
+      const tiles = pinyinTilesFor(w)
+      for (const s of own) expect(tiles.filter((t) => t === s.plain).length, w.hanzi).toBe(own.filter((x) => x.plain === s.plain).length)
+      const rest = [...tiles]
+      for (const s of own) rest.splice(rest.indexOf(s.plain), 1)
+      expect(new Set(rest).size, w.hanzi).toBe(rest.length)
       const m = meaningOptions(w)
       expect(new Set(m).size, w.hanzi).toBe(4)
       expect(m).toContain(w.english)
     }
-    // Sweeps every study word (about 1,600) and takes ~5 s on a busy machine, so the default limit is too tight.
   }, 30_000)
 })

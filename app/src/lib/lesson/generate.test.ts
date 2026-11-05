@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { WORDS } from '../vocab'
 import type { Word } from '../vocab'
 import mini from './__fixtures__/mini.json'
-import { optionText } from '../pinyinPick'
+import { syllablesOf } from '../pinyinPick'
 import { buildPlan, reshuffle, type PlanContext } from './generate'
 import { gradeStep } from './grade'
 import { hashSeed, mulberry32 } from './rng'
@@ -19,8 +19,10 @@ const types = (p: PlanStep[]) => p.map((s) => s.type)
 const TEACH = ['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue']
 /** The exercises that count against maxExercises: a new word's drill steps (and write-word steps) do not, see drills(). */
 const exercises = (p: PlanStep[]) => p.filter((s): s is ExerciseStep => !TEACH.includes(s.type) && !(s.type === 'vocab-choice' && s.drill))
-/** The option that is the answer: itself, or for tone-button steps its toneless sound. */
-const ownOption = (s: Extract<ExerciseStep, { type: 'vocab-choice' }>) => (s.pick === 'tone' ? optionText(s.answer.split('/')[0]) : s.answer)
+/** Whether the options hold the answer: once, or for tile steps every syllable of it (a repeated one as often as it occurs). */
+const holdsAnswer = (s: Extract<ExerciseStep, { type: 'vocab-choice' }>) => (s.pick === 'tiles'
+  ? syllablesOf(s.answer.split('/')[0]).every((y) => s.options.filter((o) => o === y.plain).length === syllablesOf(s.answer.split('/')[0]).filter((z) => z.plain === y.plain).length)
+  : s.options.filter((o) => o === s.answer).length === 1)
 const metaOnly = (): LessonFile => ({ ...base, intro: [], dialogues: [], grammar: [], steps: undefined, audio: undefined, generate: undefined })
 
 const seg = (h: string, p = h, wordId?: string): Seg => ({ h, p, ...(wordId ? { wordId } : {}) })
@@ -163,10 +165,10 @@ describe('buildPlan: metadata-only lesson', () => {
       for (const s of plan) {
         if (s.type === 'intro-vocab') s.wordIds.forEach((id) => introduced.add(id))
         if (s.type === 'vocab-choice') {
-          expect(s.options.filter((o) => o === ownOption(s))).toHaveLength(1)
-          expect(new Set(s.options.map((o) => o.toLowerCase())).size).toBe(s.options.length)
+          expect(holdsAnswer(s)).toBe(true)
+          if (s.pick !== 'tiles') expect(new Set(s.options.map((o) => o.toLowerCase())).size).toBe(s.options.length)
           expect(s.options.length).toBeGreaterThanOrEqual(2)
-          expect(s.options.length).toBeLessThanOrEqual(4)
+          expect(s.options.length).toBeLessThanOrEqual(s.pick === 'tiles' ? 8 : 4)
           expect(introduced.has(s.wordId)).toBe(true)
         }
       }
@@ -206,7 +208,7 @@ describe('buildPlan: tiny and odd vocab lists', () => {
     const plan = buildPlan(lesson7(), ctx(1, { words }))
     const q = plan.filter((s) => s.type === 'vocab-choice')
     expect(q.length).toBeGreaterThan(0)
-    for (const s of q) if (s.type === 'vocab-choice') expect(s.options).toContain(ownOption(s))
+    for (const s of q) if (s.type === 'vocab-choice') expect(holdsAnswer(s)).toBe(true)
     expect(plan.some((s) => s.type === 'match-pairs')).toBe(false)
   })
 
@@ -231,7 +233,7 @@ describe('buildPlan: tiny and odd vocab lists', () => {
       for (const s of buildPlan(lesson7(), ctx(seed, { words })))
         if (s.type === 'vocab-choice' && s.mode.endsWith('pinyin')) {
           expect(new Set(s.options.map((o) => o.toLowerCase())).size).toBe(s.options.length)
-          expect(s.options.filter((o) => o === ownOption(s))).toHaveLength(1)
+          expect(holdsAnswer(s)).toBe(true)
         }
     }
   })

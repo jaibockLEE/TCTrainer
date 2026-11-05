@@ -276,11 +276,9 @@ async function choose(page, idx) {
   await btns[idx].click()
 }
 
-// ---- pinyin answers: pick the sound, then its tone (components/PinyinPick) ----------------------
-/** Toneless text of an option, as the app writes it ("nǐ hǎo" -> "ni hao"). */
-export const tonelessOf = (p) => p.split('/')[0].trim().normalize('NFD').replace(/[̀́̄̌]/g, '').normalize('NFC').toLowerCase().replace(/[\s']+/g, ' ')
-/** Index of the option that is the answer's sound (the app writes options with syllables split by a space; the answer may not). */
-export const ownOption = (step) => step.options.findIndex((o) => o.replace(/ /g, '') === tonelessOf(step.answer).replace(/ /g, ''))
+// ---- pinyin answers: build the line from syllable tiles and tones (components/PinyinBuild) --------
+/** Toneless text of a pinyin string, spaces and apostrophes removed ("yèshì" -> "yeshi"). */
+export const tonelessOf = (p) => p.split('/')[0].trim().normalize('NFD').replace(/[̀́̄̌]/g, '').normalize('NFC').toLowerCase().replace(/[\s']+/g, '')
 /** The tone (1-5) of each of n syllables of a toned pinyin string. */
 export function tonesOf(p, n) {
   const first = p.split('/')[0].trim()
@@ -290,37 +288,59 @@ export function tonesOf(p, n) {
   const marks = [...first.normalize('NFD')].map((c) => ({ '̄': 1, '́': 2, '̌': 3, '̀': 4 })[c]).filter(Boolean)
   return Array.from({ length: n }, (_, i) => marks[i] ?? 5)
 }
-/** Taps option `option`, then one tone per syllable (and Check for a word of several syllables). */
-export async function tonePick(page, option, tones) {
-  const opts = await page.$$('.pp-opt')
-  await opts[option].evaluate((e) => e.scrollIntoView({ block: 'center' }))
-  await opts[option].click()
-  await page.waitForFunction((n) => document.querySelectorAll('.pp-row').length === n, { timeout: 3000 }, tones.length)
-  for (let r = 0; r < tones.length; r++) {
-    const b = await page.$(`.pp-row[data-pp-row="${r}"] button[data-tone="${tones[r]}"]`)
+/** The answer's syllables, found by cutting its toneless text into tiles of the bank (a repeated tile may be used as often as it occurs). */
+export function answerSyllables(step) {
+  const target = tonelessOf(step.answer)
+  const walk = (rest, left) => {
+    if (!rest) return []
+    for (const t of new Set(left)) {
+      if (!rest.startsWith(t)) continue
+      const next = [...left]; next.splice(next.indexOf(t), 1)
+      const tail = walk(rest.slice(t.length), next)
+      if (tail) return [t, ...tail]
+    }
+    return null
+  }
+  return walk(target, step.options) ?? []
+}
+/** Builds the line: for each [syllable, tone] tap the tile, then the tone; then press Check answer (unless `check` is false). */
+export async function buildPick(page, parts, { check = true } = {}) {
+  for (const [syl, tone] of parts) {
+    const tiles = await page.$$(`.pb-tile:not(:disabled)`)
+    let tile = null
+    for (const t of tiles) if ((await t.evaluate((e) => e.getAttribute('aria-label'))) === `syllable ${syl}`) { tile = t; break }
+    if (!tile) throw new Error(`no free tile "${syl}"`)
+    await tile.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await tile.click()
+    const b = await page.$(`.pb-tone[data-tone="${tone}"]`)
     await b.evaluate((e) => e.scrollIntoView({ block: 'center' }))
     await b.click()
   }
-  if (tones.length > 1) { const c = await page.$('.pp-check'); await c.evaluate((e) => e.scrollIntoView({ block: 'center' })); await c.click() }
-}
-/** how: 'correct', 'wrong' (a different sound) or 'wrong-tone' (the right sound, a different tone). */
-async function actPinyin(page, step, how) {
-  const own = ownOption(step)
-  if (own < 0) throw new Error(`answer sound not in options for ${step.id}`)
-  const right = tonesOf(step.answer, step.options[own].split(' ').length)
-  if (how === 'wrong') {
-    const other = (own + 1) % step.options.length
-    return tonePick(page, other, Array(step.options[other].split(' ').length).fill(1))
+  if (check) {
+    const c = await page.$('[data-pb-check]')
+    await c.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await c.click()
   }
-  if (how === 'wrong-tone') return tonePick(page, own, right.map((t, i) => (i === 0 ? (t % 5) + 1 : t)))
-  return tonePick(page, own, right)
+}
+/** how: 'correct', 'wrong' (a different sound in the first slot) or 'wrong-tone' (right sounds, the first tone changed). */
+async function actPinyin(page, step, how) {
+  const syls = answerSyllables(step)
+  if (!syls.length) throw new Error(`cannot split the answer into tiles for ${step.id}`)
+  const tones = tonesOf(step.answer, syls.length)
+  const parts = syls.map((s, i) => [s, tones[i]])
+  if (how === 'wrong') {
+    const spare = [...step.options]
+    for (const s of syls) spare.splice(spare.indexOf(s), 1)
+    parts[0] = [spare[0], 1]
+  } else if (how === 'wrong-tone') parts[0] = [parts[0][0], (parts[0][1] % 5) + 1]
+  return buildPick(page, parts)
 }
 
 /** Answer (or deliberately miss) one exercise step. */
 async function act(page, step, how) {
   const t = step.type
   const wrongOf = (i, n) => (i + 1) % n
-  if (t === 'vocab-choice' && step.pick === 'tone') return actPinyin(page, step, how)
+  if (t === 'vocab-choice' && step.pick === 'tiles') return actPinyin(page, step, how)
   if (t === 'vocab-choice' || t === 'cloze' || t === 'translate-choice' || t === 'comprehension' || t === 'listen-pick') {
     const n = step.options.length
     const ai = t === 'vocab-choice' || t === 'translate-choice' ? step.options.indexOf(step.answer)

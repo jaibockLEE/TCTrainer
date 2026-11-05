@@ -1,10 +1,10 @@
 // Helpers for storyboards that go through a guided lesson. They reuse the e2e harness (readStep reads the current exercise from
 // the React fiber, playRun plays a whole lesson), so they track whatever the real app does.
-import { ownOption, playRun, readStep } from '../../e2e/lib/harness.mjs'
+import { playRun, readStep } from '../../e2e/lib/harness.mjs'
 import { sleep } from './stage.mjs'
 
 /** True when the lesson is on an exercise question (not a teaching card). */
-export const onQuestion = (page) => page.evaluate(() => !!document.querySelector('.gl-step .st-choices .choice, .gl-step .pp-opt'))
+export const onQuestion = (page) => page.evaluate(() => !!document.querySelector('.gl-step .st-choices .choice, .gl-step .pb-tile'))
 
 /** Taps Continue through teaching cards (silently, no caption) until the first multiple-choice question is up. */
 export async function reachQuestion(h) {
@@ -34,8 +34,8 @@ export async function choice(h, how) {
   if (!step?.options) throw new Error('current step has no options: ' + step?.type)
   const t = step.type
   const n = step.options.length
-  // Pinyin answers (tone buttons): the tap is on the sound; the storyboards that use this only show the question.
-  if (step.pick === 'tone') return { text: '', sel: '.gl-step .pp-opt', nth: how === 'wrong' ? (ownOption(step) + 1) % n : ownOption(step) }
+  // Pinyin answers (syllable tiles): the tap is on a tile; the storyboards that use this only show the question.
+  if (step.pick === 'tiles') return { text: '', sel: '.gl-step .pb-tile', nth: 0 }
   const ai = t === 'vocab-choice' || t === 'translate-choice' ? step.options.indexOf(step.answer)
     : t === 'cloze' ? step.options.indexOf(step.segs[step.blank].h) : step.answerIndex
   const idx = how === 'wrong' ? (ai + 1) % n : ai

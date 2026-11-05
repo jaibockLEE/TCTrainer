@@ -192,7 +192,7 @@ export async function guidedRun() {
     seq.forEach((e, k) => {
       if (e.teach !== 'vocab') return
       const next = seq.slice(k + 1, k + 1 + 2 * e.words)
-      const ok = next.length === 2 * e.words && next.every((x, j) => x.drill && (j % 2 === 0 ? x.mode === 'audio-meaning' : x.mode === 'hanzi-pinyin' && x.pick === 'tone') && (j % 2 === 0 || x.id.split(':')[1] === next[j - 1].id.split(':')[1]))
+      const ok = next.length === 2 * e.words && next.every((x, j) => x.drill && (j % 2 === 0 ? x.mode === 'audio-meaning' : x.mode === 'hanzi-pinyin' && x.pick === 'tiles') && (j % 2 === 0 || x.id.split(':')[1] === next[j - 1].id.split(':')[1]))
       if (!ok) bad.push(next.map((x) => x.id ?? x.teach).join(','))
       if (firstMatch < 0 || k < firstMatch) { wordsBeforeMatch += e.words; drillsBeforeMatch += next.filter((x) => x.drill).length }
     })

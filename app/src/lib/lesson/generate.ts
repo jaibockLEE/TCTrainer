@@ -8,10 +8,10 @@ import { displayPinyin } from '../distractors.ts'
 import { wordWeight } from '../mastery.ts'
 import type { Word } from '../vocab.ts'
 import {
-  buildBank, clozeOptions, hanziLength, hanziOptions, hanziText, lineDistractors, meaningChoices, pinyinPickChoices,
+  buildBank, clozeOptions, hanziLength, hanziOptions, hanziText, lineDistractors, meaningChoices, pinyinTileChoices,
   type DistractCtx,
 } from './distract.ts'
-import { optionText } from '../pinyinPick.ts'
+import { MAX_LINE_SYLLABLES, syllablesOf } from '../pinyinPick.ts'
 import { shuffle, type Rng } from './rng.ts'
 import type { ExerciseStep, PlanStep, VocabMode } from './steps.ts'
 import { WRITE_REPS } from './writeScore.ts'
@@ -136,15 +136,19 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   function vocabChoice(w: Word, mode: VocabMode, drill = false): Ex<'vocab-choice'> | null {
     const kind = mode.endsWith('meaning') ? 'meaning' : mode.endsWith('pinyin') ? 'pinyin' : 'hanzi'
     const answer = kind === 'meaning' ? w.english : kind === 'pinyin' ? displayPinyin(w) : hanziText(w)
-    const options = kind === 'meaning' ? meaningChoices(dc, w) : kind === 'pinyin' ? pinyinPickChoices(dc, w) : hanziOptions(dc, w)
-    // Pinyin answers: the options are toneless and the learner taps a tone, so the answer's option is its sound.
-    const own = kind === 'pinyin' ? optionText(answer.split('/')[0]) : answer
-    if (!answer || !own || options.length < 2 || options.filter((o) => o === own).length !== 1) return null
+    const options = kind === 'meaning' ? meaningChoices(dc, w) : kind === 'pinyin' ? pinyinTileChoices(dc, w) : hanziOptions(dc, w)
+    if (!answer) return null
+    if (kind === 'pinyin') {
+      // Built from tiles: the bank must hold every syllable of the word (a repeated one as often as it occurs). A word of
+      // more than MAX_LINE_SYLLABLES syllables (the answer line would not fit a phone) or without pinyin gets no such question.
+      const need = syllablesOf(answer.split('/')[0]).map((x) => x.plain)
+      if (!need.length || need.length > MAX_LINE_SYLLABLES || need.some((p) => options.filter((o) => o === p).length < need.filter((q) => q === p).length)) return null
+    } else if (options.length < 2 || options.filter((o) => o === answer).length !== 1) return null
     // Heard hanzi: another option that sounds the same would make two answers.
     if (mode === 'audio-hanzi' && dc.pool.some((x) => x.id !== w.id && options.includes(hanziText(x)) && lc(displayPinyin(x)) === lc(displayPinyin(w)))) return null
     return {
       id: uid(`vocab-choice:${w.id}:${drill ? 'drill-' : ''}${mode}`), type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: w.id, mode, options, answer,
-      ...(kind === 'pinyin' ? { pick: 'tone' as const } : {}), ...(drill ? { drill: true as const } : {}),
+      ...(kind === 'pinyin' ? { pick: 'tiles' as const } : {}), ...(drill ? { drill: true as const } : {}),
     }
   }
 

@@ -1,9 +1,9 @@
 // Wrong answers for generated lesson steps. Same ideas as lib/distractors.ts,
 // but every choice comes from an injected rng and word pool, so a seed always
 // yields the same plan (distractors.ts uses Math.random and the global word list).
-// Exports: DistractCtx, hanziText, hanziLength, neighbours, pinyinPickChoices,
+// Exports: DistractCtx, hanziText, hanziLength, neighbours, pinyinTileChoices,
 // meaningChoices, hanziOptions, clozeOptions, lineDistractors, buildBank.
-import { pinyinPickOptions, syllablesOf } from '../pinyinPick.ts'
+import { pinyinTileBank, syllablesOf } from '../pinyinPick.ts'
 import { displayPinyin } from '../distractors.ts'
 import { writtenForm, type Word } from '../vocab.ts'
 import type { Dialogue, DialogueLine, LessonFile, Seg } from './types.ts'
@@ -45,13 +45,12 @@ function syllableInventory(pool: readonly Word[]): string[] {
 }
 
 /**
- * Up to four TONELESS pinyin options for "tap the tone on the right pinyin" (lib/pinyinPick.ts): the answer's
- * sound plus different pinyin from nearby lessons (same syllable count and look-alikes first), then the syllable
- * inventory. Never two options with the same base syllables, never a tone-only variant of the answer. Shuffled.
+ * The bank of toneless syllable tiles for building a pinyin answer (lib/pinyinPick.ts): the word's own syllables plus
+ * look-alike distractors from nearby lessons, then the syllable inventory; all different base syllables. Shuffled.
  */
-export function pinyinPickChoices(dc: DistractCtx, w: Word): string[] {
+export function pinyinTileChoices(dc: DistractCtx, w: Word): string[] {
   const others = neighbours(dc, w, (x) => x.id === w.id || x.hanzi === w.hanzi).slice(0, 60).map(displayPinyin)
-  return pinyinPickOptions(displayPinyin(w), others, dc.rng, syllableInventory(dc.pool))
+  return pinyinTileBank(displayPinyin(w), others, dc.rng, syllableInventory(dc.pool))
 }
 
 /** Up to four English options: the answer and other words' meanings, mostly from nearby lessons. Shuffled. */

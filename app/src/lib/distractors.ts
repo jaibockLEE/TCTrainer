@@ -1,5 +1,5 @@
 // Wrong answers for the multiple-choice exercises.
-import { pinyinPickOptions, syllablesOf } from './pinyinPick'
+import { pinyinTileBank, syllablesOf } from './pinyinPick'
 import { STUDY_WORDS, type Word } from './vocab'
 
 function shuffle<T>(items: T[]): T[] {
@@ -33,12 +33,11 @@ function neighbors(w: Word): Word[] {
 
 let inventory: string[] | null = null
 /**
- * Four toneless pinyin options for "tap the tone on the right pinyin" (lib/pinyinPick.ts): the answer's sound and
- * three DIFFERENT pinyin (never a tone-only variant of it). Shuffled.
+ * The bank of toneless syllable tiles for building the pinyin answer (lib/pinyinPick.ts): the word's own syllables and different look-alikes. Shuffled.
  */
-export function pinyinPickOptionsFor(w: Word): string[] {
+export function pinyinTilesFor(w: Word): string[] {
   inventory ??= [...new Set(STUDY_WORDS.flatMap((x) => syllablesOf(displayPinyin(x).split('/')[0]).map((s) => s.base)))].sort()
-  return pinyinPickOptions(displayPinyin(w), neighbors(w).slice(0, 60).map(displayPinyin), Math.random, inventory)
+  return pinyinTileBank(displayPinyin(w), neighbors(w).slice(0, 60).map(displayPinyin), Math.random, inventory)
 }
 
 /** Four English options: the answer and meanings of other words, mostly from nearby lessons. */

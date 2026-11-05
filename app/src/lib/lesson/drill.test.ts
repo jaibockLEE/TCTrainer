@@ -11,6 +11,7 @@ import type { ExerciseStep, PlanStep } from './steps'
 import type { LessonFile } from './types'
 import { XP_CORRECT, XP_DRILL, XP_RETRY, xpFor } from './xp'
 import { verdictAnnouncement } from './announce'
+import { syllablesOf } from '../pinyinPick'
 
 type VC = Extract<ExerciseStep, { type: 'vocab-choice' }>
 const base = mini as unknown as LessonFile
@@ -38,7 +39,7 @@ describe('new words are drilled one by one, before the match', () => {
     for (const s of d) {
       expect(s.phase).toBe('vocab')
       expect(s.attempt).toBe(0)
-      if (s.mode === 'hanzi-pinyin') expect(s.pick).toBe('tone')
+      if (s.mode === 'hanzi-pinyin') expect(s.pick).toBe('tiles')
       else expect(s.mode).toBe('audio-meaning')
     }
     expect(d.filter((s) => s.mode === 'hanzi-pinyin')).toHaveLength(d.filter((s) => s.mode === 'audio-meaning').length)
@@ -134,32 +135,33 @@ describe('new words are drilled one by one, before the match', () => {
 })
 
 describe('pinyin steps use tone buttons', () => {
-  it('every generated pinyin-answer step has toneless, different-sounding options and its answer among them', () => {
+  it('every generated pinyin-answer step is built from toneless tiles that hold every syllable of its answer', () => {
     for (let seed = 1; seed <= 6; seed++) {
       for (const s of buildPlan(metaOnly(), ctx(seed, { maxExercises: 999 }))) {
         if (s.type !== 'vocab-choice' || !s.mode.endsWith('pinyin')) continue
-        expect(s.pick).toBe('tone')
+        expect(s.pick).toBe('tiles')
         for (const o of s.options) expect(o).not.toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/)
-        expect(new Set(s.options).size).toBe(s.options.length)
-        expect(s.options.length).toBeGreaterThanOrEqual(2)
+        for (const y of syllablesOf(s.answer)) expect(s.options.filter((o) => o === y.plain).length).toBeGreaterThanOrEqual(syllablesOf(s.answer).filter((z) => z.plain === y.plain).length)
+        expect(s.options.length).toBeGreaterThanOrEqual(4)
       }
     }
   })
 
-  it('grades right only when the option and the tone are right, with the reason when wrong', () => {
-    const step: VC = { id: 'vc', type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: 'w', mode: 'hanzi-pinyin', options: ['ba', 'ma', 'pa', 'da'], answer: 'mā', pick: 'tone' }
-    expect(gradeStep(step, { option: 1, tones: [1] })).toEqual({ correct: true, expected: 'mā' })
-    expect(gradeStep(step, { option: 1, tones: [2] })).toEqual({ correct: false, expected: 'mā', pinyinFault: 'tone' })
-    expect(gradeStep(step, { option: 0, tones: [1] })).toEqual({ correct: false, expected: 'mā', pinyinFault: 'sound' })
-    expect(gradeStep(step, { option: 9, tones: [1] }).correct).toBe(false)
-    expect(gradeStep(step, { picked: 'mā' }).correct).toBe(false)
+  it('grades right only when every slot has the right sound and tone, with the reason and per-slot result when wrong', () => {
+    const step: VC = { id: 'vc', type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: 'w', mode: 'hanzi-pinyin', options: ['ye', 'shi', 'xie', 'li'], answer: 'yèshì', pick: 'tiles' }
+    const ok = [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 4 }]
+    expect(gradeStep(step, { built: ok })).toEqual({ correct: true, expected: 'yèshì', pinyinSlots: ['right', 'right'] })
+    expect(gradeStep(step, { built: [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 2 }] })).toEqual({ correct: false, expected: 'yèshì', pinyinSlots: ['right', 'tone'], pinyinFault: 'tone' })
+    expect(gradeStep(step, { built: [{ s: 'ye', tone: 4 }, { s: 'xie', tone: 4 }] })).toEqual({ correct: false, expected: 'yèshì', pinyinSlots: ['right', 'sound'], pinyinFault: 'sound' })
+    expect(gradeStep(step, { built: [{ s: 'ye', tone: 4 }] }).correct).toBe(false)
+    expect(gradeStep(step, { picked: 'yèshì' }).correct).toBe(false)
   })
 
   it('says what was off, calmly, in the announcement', () => {
-    const step: VC = { id: 'vc', type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: 'w', mode: 'hanzi-pinyin', options: ['ba', 'ma'], answer: 'mā', pick: 'tone' }
-    expect(verdictAnnouncement(step, gradeStep(step, { option: 1, tones: [3] }))).toBe('Not quite. Right sound, wrong tone. The answer is mā.')
-    expect(verdictAnnouncement(step, gradeStep(step, { option: 0, tones: [1] }))).toBe('Not quite. Different sound. The answer is mā.')
-    expect(verdictAnnouncement(step, gradeStep(step, { option: 1, tones: [1] }))).toBe('Correct.')
+    const step: VC = { id: 'vc', type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: 'w', mode: 'hanzi-pinyin', options: ['ba', 'ma', 'pa', 'da'], answer: 'mā', pick: 'tiles' }
+    expect(verdictAnnouncement(step, gradeStep(step, { built: [{ s: 'ma', tone: 3 }] }))).toBe('Not quite. Right sound, wrong tone. The answer is mā.')
+    expect(verdictAnnouncement(step, gradeStep(step, { built: [{ s: 'ba', tone: 1 }] }))).toBe('Not quite. Different sound. The answer is mā.')
+    expect(verdictAnnouncement(step, gradeStep(step, { built: [{ s: 'ma', tone: 1 }] }))).toBe('Correct.')
   })
 })
 
@@ -169,7 +171,7 @@ describe('saved plans from before this change still work', () => {
   it('a step without pick still grades by the picked option', () => {
     expect(gradeStep(legacy, { picked: 'má' }).correct).toBe(true)
     expect(gradeStep(legacy, { picked: 'mā' })).toEqual({ correct: false, expected: 'má' })
-    expect(gradeStep(legacy, { option: 1, tones: [2] }).correct).toBe(false)
+    expect(gradeStep(legacy, { built: [{ s: 'ma', tone: 2 }] }).correct).toBe(false)
   })
 
   it('a saved run with such steps parses, restores and continues', () => {

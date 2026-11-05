@@ -4,7 +4,7 @@
 // normalizeZh, gradeStep, gradeMatchPairs, gradeWordOrder, gradeSpeakLine.
 import { Rating } from 'ts-fsrs'
 import { gradeSpeaking, type SpeakResult } from '../grading.ts'
-import { gradePinyinPick, type PickFault } from '../pinyinPick.ts'
+import { gradePinyinBuild, type Built, type PickFault, type SlotState } from '../pinyinPick.ts'
 import { speechVerdict } from '../speechMatch.ts'
 import { PASS_SCORE, isPartial } from '../speech/score.ts'
 import type { ExerciseStep } from './steps.ts'
@@ -17,6 +17,8 @@ export interface Verdict {
   nearMiss?: boolean
   /** vocab-choice with tone buttons: why a wrong answer was wrong (right sound with the wrong tone, or a different sound). */
   pinyinFault?: PickFault
+  /** The same, per slot of the answer line: right, right sound with the wrong tone, or a wrong sound. */
+  pinyinSlots?: SlotState[]
   /** match-pairs: wrong pairings made. */
   mistakes?: number
   /** speak-line: nothing could be measured, so the student must say how it went. */
@@ -42,7 +44,7 @@ export interface SpeakResponse extends SpeakResult {
 export type StepResponse =
   | { picked: string }                         // vocab-choice, translate-choice, cloze
   | { index: number }                          // listen-pick, comprehension
-  | { option: number; tones: readonly number[] } // vocab-choice with pick: 'tone': the option tapped and the tone chosen per syllable
+  | { built: readonly Built[] }                // vocab-choice with pick: 'tiles': the syllables placed on the answer line, with their tones
   | { placed: readonly { h: string }[] }       // word-order, in the order placed
   | { mistakes: number; matched: number }      // match-pairs
   | SpeakResponse                              // speak-line
@@ -104,10 +106,10 @@ const has = <K extends string>(r: StepResponse, k: K): r is Extract<StepResponse
 export function gradeStep(step: ExerciseStep, r: StepResponse): Verdict {
   switch (step.type) {
     case 'vocab-choice':
-      if (step.pick === 'tone') {
-        if (!has(r, 'option') || !has(r, 'tones') || typeof step.options[r.option] !== 'string') return { correct: false, expected: step.answer }
-        const g = gradePinyinPick(step.answer, step.options[r.option], r.tones)
-        return { correct: g.correct, expected: step.answer, ...(g.fault ? { pinyinFault: g.fault } : {}) }
+      if (step.pick === 'tiles') {
+        if (!has(r, 'built') || !Array.isArray(r.built)) return { correct: false, expected: step.answer }
+        const p = gradePinyinBuild(step.answer, r.built)
+        return { correct: p.correct, expected: step.answer, pinyinSlots: p.slots, ...(p.fault ? { pinyinFault: p.fault } : {}) }
       }
       return { correct: has(r, 'picked') && r.picked === step.answer, expected: step.answer }
     case 'translate-choice':
