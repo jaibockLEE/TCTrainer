@@ -8,7 +8,7 @@ export default {
   steps: [
     {
       caption: 'Sign in with your teacher account. Tap Friends.',
-      detail: 'Only teachers see Your groups and Create a group. If you do not, tap Ask for teacher access on the Friends tab. The owner turns on class tools for your email.',
+      detail: 'Only teachers see Create a group and Admin tools. If you do not, tap Ask for teacher access on the Friends tab. The owner turns on class tools for your email.',
       shot: 'tab', tap: { text: 'Friends', sel: 'nav.tabs button', exact: true },
     },
     {
@@ -32,9 +32,15 @@ export default {
       shot: 'done', tap: { text: 'Done', sel: 'button', exact: true },
     },
     {
-      caption: 'Tap Manage group, or scroll to Admin tools. Tick Show weekly lessons to this group.',
+      caption: 'Tap Admin tools under the board.',
+      detail: 'Admin tools has Members, Weekly lessons, and Invite link and code, each on its own page.',
+      shot: 'tools', tap: '[data-admin-row="admin-tools"]',
+    },
+    {
+      caption: 'Tap Weekly lessons, then tick Show weekly lessons to this group.',
       detail: 'This week’s lessons tell learners which lessons to practise this week.',
-      shot: 'focus', tap: { text: 'Show weekly lessons to this group', sel: 'label' },
+      shot: 'focus', tap: '[data-admin-row="lessons"]',
+      action: async (h) => { await h.tap({ text: 'Show weekly lessons to this group', sel: 'label' }) },
     },
     {
       caption: 'Choose this week’s lessons. Tap the lessons to practise. Pick up to 5.',
@@ -46,8 +52,9 @@ export default {
       shot: 'save', tap: { text: 'Save lessons' },
     },
     {
-      caption: 'Tap Show members to see everyone in the group.',
-      shot: 'members', tap: { text: 'Show members' },
+      caption: 'Tap Back to Admin tools, then Members. The list of everyone in the group loads by itself.',
+      shot: 'members', tap: { text: 'Back to Admin tools', sel: 'button' },
+      action: async (h) => { await h.tap('[data-admin-row="members"]') },
     },
     {
       caption: 'Tap a name to see what you can do: rename, make admin, or remove.',
