@@ -1,8 +1,8 @@
 // Owner-only client for GET /api/admin/users (the "Super admin tools" page). Read-only. Same conventions as admins.ts.
 import { type AdminFailure, type AdminResult, mapAdminFailure } from './admins'
 
-export type Standing = 'listed' | 'listed_no_score' | 'listed_no_profile' | 'hidden_flagged'
-export type OverallStatus = 'listed' | 'hidden_flagged' | 'no_group'
+export type Standing = 'listed' | 'listed_no_score' | 'listed_no_profile' | 'listed_flagged'
+export type OverallStatus = 'listed' | 'no_group'
 export type UserSort = 'newest' | 'active'
 export interface UserGroup { id: string; name: string; role: 'owner' | 'admin' | 'member'; memberCount: number; standing: Standing }
 export interface UserInfo {
@@ -22,7 +22,7 @@ export interface UserInfo {
 export interface UserPage { users: UserInfo[]; page: number; pageSize: number; total: number }
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object'
-const STANDINGS = ['listed', 'listed_no_score', 'listed_no_profile', 'hidden_flagged']
+const STANDINGS = ['listed', 'listed_no_score', 'listed_no_profile', 'listed_flagged']
 
 function asUser(u: unknown): UserInfo | null {
   if (!isObj(u) || typeof u.id !== 'string' || typeof u.email !== 'string') return null
@@ -36,7 +36,7 @@ function asUser(u: unknown): UserInfo | null {
     id: u.id, email: u.email, nickname: String(u.nickname ?? ''), avatar: String(u.avatar ?? ''),
     created: Number(u.created) || 0, lastActive: Number(u.lastActive) || 0, accountAgeDays: Number(u.accountAgeDays) || 0,
     role: u.role === 'super' ? 'super' : u.role === 'admin' ? 'admin' : 'user', deviceCount: Number(u.deviceCount) || 0, groups,
-    boardStatus: u.boardStatus === 'hidden_flagged' || u.boardStatus === 'no_group' ? u.boardStatus : 'listed', teacherRequest: t,
+    boardStatus: u.boardStatus === 'no_group' ? 'no_group' : 'listed', teacherRequest: t,
   }
 }
 

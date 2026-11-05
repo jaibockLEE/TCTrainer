@@ -79,12 +79,12 @@ export default {
       before: async (h) => { await h.waitFor('.ta-card[data-state="pending"]'); await h.reveal('.ta-card') },
     },
     {
-      caption: 'When the owner approves, the Friends tab changes to Your groups.',
+      caption: 'When the owner approves, the Friends tab shows Create a group and Admin tools.',
       detail: 'Then you can create a group and share the invite link. See the Teacher guide for the next steps.',
       pos: 'top',
       shot: 'approved', tap: { text: 'Check again', sel: 'button' },
       before: (h) => { h.fake.decideMe('approved') },
-      action: async (h) => { await h.waitText(/Your groups|Create a group/); await h.hold(600) },
+      action: async (h) => { await h.waitText(/Create a group|Admin tools/); await h.hold(600) },
     },
   ],
 }

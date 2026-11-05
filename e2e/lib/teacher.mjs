@@ -131,11 +131,12 @@ export async function teacher() {
     await p.waitForSelector('.ta-card[data-state="pending"]', { timeout: 6000 })
     check('asking again after a decline works (a new pending request, no note needed)', calls(f, 'POST', '/api/teacher/request').length === 3 && f.requests.length === 1)
 
-    // the owner approves: coming back to the app switches Friends to "Your groups"
+    // the owner approves: coming back to the app switches Friends to the admin view (Find your group + Create a group + an Admin tools row)
     f.decideMe('approved')
     await comeBack(p)
-    await waitFor(p, () => /Your groups/.test(document.querySelector('#lb-step-h')?.textContent ?? ''), null, 8000)
-    check('approved: after the refresh Friends switches to the teacher "Your groups" view and the card is gone', !(await p.$('.ta-card')) && /Your groups/.test((await textOf(p, '#lb-step-h')) ?? ''))
+    await waitFor(p, () => /Find your group/.test(document.querySelector('#lb-step-h')?.textContent ?? ''), null, 8000)
+    await p.waitForSelector('[data-admin-row=admin-tools]', { timeout: 6000 })
+    check('approved: after the refresh Friends switches to the admin view (Create a group, an Admin tools row) and the card is gone', !(await p.$('.ta-card')) && /Create a group/.test((await textOf(p, 'section.lb')) ?? '') && !!(await p.$('[data-admin-row=admin-tools]')))
     check('approved: the Friends data was refreshed from the server', calls(f, 'GET', '/api/board/me').length >= 2)
     await p.close()
   }
@@ -151,8 +152,8 @@ export async function teacher() {
     check('approved (not yet refreshed): "Teacher access is on" and a "Show my group tools" button', /Teacher access is on/.test(t ?? '') && /Show my group tools/.test(t ?? ''), t ?? '')
     f.role = 'admin'
     await click(p, 'Show my group tools', '.ta-card button')
-    await waitFor(p, () => /Your groups/.test(document.querySelector('#lb-step-h')?.textContent ?? ''), null, 8000)
-    check('"Show my group tools" opens Your groups', !(await p.$('.ta-card')))
+    await waitFor(p, () => /Find your group/.test(document.querySelector('#lb-step-h')?.textContent ?? ''), null, 8000)
+    check('"Show my group tools" opens the admin view', !(await p.$('.ta-card')) && !!(await p.$('[data-admin-row=admin-tools]')))
     await p.close()
   }
 
@@ -161,7 +162,7 @@ export async function teacher() {
     const p = await newPage(ctx, { tag: TAG })
     const f = await open(p, { role: 'admin' })
     await friendsTab(p); await tab(p, 'Friends')
-    await waitFor(p, () => /Your groups/.test(document.querySelector('#lb-step-h')?.textContent ?? ''))
+    await waitFor(p, () => /Find your group/.test(document.querySelector('#lb-step-h')?.textContent ?? ''))
     await wait(400)
     check('admin: no teacher card and no request lookup at all', !(await p.$('.ta-card')) && calls(f, 'GET', '/api/teacher/request').length === 0)
     await p.close()

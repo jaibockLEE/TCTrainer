@@ -3,10 +3,11 @@ import {
   clearMemberReport, listMembers, removeGroupMember, renameGroupMember, revealInviteCode, rotateGroupCode, setGroupMemberRole,
   type BoardGroup, type BoardMe, type BoardState, type ManagedGroup, type Member,
 } from '../lib/leaderboard'
-import { ADMIN } from '../lib/labels'
+import { ADMIN, TEACHER } from '../lib/labels'
 import { FocusAdmin } from './Focus'
 import { Confirm, CodePanel, Problem, focusSoon } from './lbParts'
 import { NicknameField } from './NicknameField'
+import { checklistState, hasOtherMembers, markHidden, readHidden, showChecklist } from './teacherModel'
 import {
   cleanName, failureCopy, memberActions, nicknameProblem, pickManaged, placesLine, roleLabel,
   type AdminSub, type MemberAction,
@@ -74,6 +75,8 @@ interface ToolsProps {
   /** The "Create a group" form, or null when the person may not create groups. */
   createSlot: ReactNode
   onShared: (groupId: string) => void
+  /** Group ids whose invite link was shared or copied on this device (for the Getting started card). */
+  sharedIds: string[]
 }
 
 /**
@@ -125,6 +128,7 @@ export function AdminTools(p: ToolsProps) {
           </select>
         </label>
       )}
+      <GettingStarted groups={groups} me={me} sharedIds={p.sharedIds} onStep={(g, sub) => { setPicked(g); onOpen(sub) }} />
       {asGroup && groups!.length === 1 && <p className="lb-admin-group"><strong>{asGroup.name}</strong></p>}
       {asGroup && (
         <ul className="settings-rows lb-admin-rows" aria-label={`Tools for ${asGroup.name}`}>
@@ -135,6 +139,46 @@ export function AdminTools(p: ToolsProps) {
       )}
       {p.createSlot}
     </PageShell>
+  )
+}
+
+/**
+ * The first-run checklist (create a group, share the link, choose the weekly lessons) as a small card at the top of Admin tools,
+ * until all three steps are done or the person hides it. The ticks come from real data (the group exists, the link was
+ * shared or someone joined, the weekly lessons are on), see teacherModel.ts.
+ */
+function GettingStarted({ groups, me, sharedIds, onStep }: { groups: ManagedGroup[] | null; me: BoardMe; sharedIds: string[]; onStep: (groupId: string, sub: AdminSub) => void }) {
+  const [hidden, setHidden] = useState(() => readHidden())
+  if (groups === null) return null
+  const joined = new Map(me.groups.map((g) => [g.id, g]))
+  const mine = groups.filter((g) => g.mine || joined.get(g.id)?.canManage)
+  const first = mine[0] ?? null
+  const state = checklistState({
+    groupName: first?.name ?? null,
+    shared: !!first && (sharedIds.includes(first.id) || hasOtherMembers(first.memberCount)),
+    lessonsSet: mine.some((g) => (joined.get(g.id)?.focus.lessons.length ?? 0) > 0),
+  })
+  if (!showChecklist(state, hidden)) return null
+  const hide = () => { markHidden(); setHidden(true); focusSoon(document.getElementById('lb-admin-h')) }
+  return (
+    <section className="lb-card lb-started" aria-labelledby="lb-started-h">
+      <h3 id="lb-started-h">{ADMIN.gettingStarted}</h3>
+      <p className="note lb-chk-progress" role="status" aria-live="polite">{state.progress}.</p>
+      <ol className="lb-chk" aria-label="Set-up steps">
+        {state.steps.map((step, n) => (
+          <li key={step.id} className={`lb-chk-item${step.done ? ' lb-chk-done' : ''}${step.current ? ' lb-chk-now' : ''}`} aria-current={step.current ? 'step' : undefined}>
+            <span className="lb-chk-n" aria-hidden="true">{step.done ? '✓' : n + 1}</span>
+            <div className="lb-chk-body">
+              <h4>{step.title}</h4>
+              <p className="note small">{step.id === 'create' && !step.done ? ADMIN.startedCreate : step.status}</p>
+              {step.id === 'share' && first && <div className="buttons"><button type="button" className={step.current ? 'primary' : 'secondary'} onClick={() => onStep(first.id, 'invite')}>{TEACHER.shareInvite}</button></div>}
+              {step.id === 'lessons' && first && <div className="buttons"><button type="button" className="secondary" onClick={() => onStep(first.id, 'lessons')}>{TEACHER.chooseLessons}</button></div>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="buttons"><button type="button" className="lb-linkbtn" onClick={hide}>{ADMIN.hideStarted}</button></div>
+    </section>
   )
 }
 
@@ -234,6 +278,7 @@ function MembersPage({ s, group, memberCap, say, onChanged }: { s: BoardState; g
                 {m.isMe && <span className="lb-you"> (You)</span>}
                 {m.role !== 'member' && <span className="lb-tag">{roleLabel(m.role)}</span>}
                 {m.reported && <span className="lb-tag">Reported</span>}
+                {m.underReview && <span className="lb-tag">{ADMIN.underReview}</span>}
               </>
             )
             if (actions.length === 0) return <li key={m.key}><div className="lb-m-name lb-m-static">{tags}</div></li>

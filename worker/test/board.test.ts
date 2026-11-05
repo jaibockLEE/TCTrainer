@@ -387,13 +387,14 @@ describe('the board', () => {
     for (const u of users) { expect(text).not.toContain(u.id); expect(text).not.toContain(u.email) }
   })
 
-  it('omits flagged users from others but still shows them to themselves, without any accusation', async () => {
+  it('lists flagged users for everyone, with their score as stored, and never mentions a flag on the board', async () => {
     const { h, id, users } = await setup(3)
     const [a, b, c] = users as [typeof users[0], typeof users[0], typeof users[0]]
     for (const u of users) await h.optIn(u)
     await h.setScore(a, WEEK, 100, 2); await h.setScore(b, WEEK, 50, 1); await h.setScore(c, WEEK, 9999, 7, 1)
     const others = await board(h, a, id)
-    expect(others.json.rows.map((x: { xp: number }) => x.xp)).toEqual([100, 50])
+    expect(others.json.rows.map((x: { xp: number }) => x.xp)).toEqual([9999, 100, 50])
+    expect(others.json.group).toMatchObject({ memberCount: 3, shownCount: 3 })
     const self = await board(h, c, id)
     expect(self.json.rows.map((x: { xp: number }) => x.xp)).toEqual([9999, 100, 50])
     expect(self.json.me.rank).toBe(1)
@@ -505,20 +506,36 @@ describe('the board', () => {
       const r = await board(h, users[0]!, id)
       expect(rowsOf(r).map((x) => x.nickname).sort()).toEqual(['Same Name', 'Same Name 2', 'Same Name 3'])
     })
-    it('a flagged member is hidden from others but sees themselves; the counts stay honest', async () => {
+    it('a flagged member is listed for everyone, in every view; the counts agree with the rows; admins see a "score under review" note', async () => {
       const { h, id, users } = await setup(4)
       await h.setScore(users[3]!, WEEK, 9999, 7, 1)
-      const others = await board(h, users[0]!, id)
-      expect(others.json.rows).toHaveLength(3)
-      expect(others.json.group).toMatchObject({ memberCount: 4, shownCount: 3 })
+      for (const qs of ['', '&view=steady']) {
+        const others = await board(h, users[0]!, id, qs)
+        expect(others.json.rows, qs).toHaveLength(4)
+        expect(others.json.group).toMatchObject({ memberCount: 4, shownCount: 4 })
+      }
       const self = await board(h, users[3]!, id)
       expect(self.json.rows).toHaveLength(4)
       expect(self.json.me.rank).toBe(1)
-      // flagged only for another week: still listed this week
+      // flagged only for another week: the same
       await h.setScore(users[2]!, '2026-10-19', 5, 1, 1)
-      expect((await board(h, users[0]!, id)).json.rows).toHaveLength(3)
-      // the admin member list shows everyone, flagged or not
-      expect((await h.call(users[0]!, 'GET', `/api/board/groups/${id}/members`)).json.members).toHaveLength(4)
+      expect((await board(h, users[0]!, id)).json.rows).toHaveLength(4)
+      // the admin member list shows everyone, and marks only the flagged one as under review
+      const list = (await h.call(users[0]!, 'GET', `/api/board/groups/${id}/members`)).json.members as { underReview: boolean }[]
+      expect(list).toHaveLength(4)
+      expect(list.filter((m) => m.underReview)).toHaveLength(1)
+    })
+    it('the owner (super admin) is never marked under review, even with a flagged row', async () => {
+      const h = harness()
+      const [root, mem] = [await h.user('root'), await h.user('mem')]
+      const { id, code } = await groupOf(h, root)
+      await h.call(mem, 'POST', '/api/board/join', { code })
+      await h.setScore(root, WEEK, 9999, 7, 1)
+      await h.setScore(mem, WEEK, 9999, 7, 1)
+      const list = (await h.call(root, 'GET', `/api/board/groups/${id}/members`)).json.members as { isMe: boolean; underReview: boolean }[]
+      expect(list.find((m) => m.isMe)!.underReview).toBe(false)
+      expect(list.find((m) => !m.isMe)!.underReview).toBe(true)
+      expect((await board(h, mem, id)).json.rows).toHaveLength(2)
     })
     it('the focus view lists members with no focus XP too, and an empty focus board still reports the real member count', async () => {
       const { h, id, users } = await setup(3)
@@ -1202,17 +1219,16 @@ describe('focus leaderboard (per-chapter weekly XP)', () => {
     expect((await focusBoard(h, a, id)).json.rows[0]).toMatchObject({ xp: 120 })
   })
 
-  it('privacy rules match the main board: everyone is listed with a rank, flagged others are not', async () => {
+  it('privacy rules match the main board: everyone is listed with a rank, flagged members too', async () => {
     const { h, id, users } = await setup(4)
     const [a, b, c, d] = users as [U, U, U, U]
     await setFocus(h, a, id, { enabled: true, lessons: ['2-3'] })
     await lessonXp(h, a, WEEK, '2-3', 100); await lessonXp(h, b, WEEK, '2-3', 300); await lessonXp(h, c, WEEK, '2-3', 900); await lessonXp(h, d, WEEK, '2-3', 5000)
     for (const u of users) await h.setScore(u, WEEK, 6000, 3, u === c ? 1 : 0) // c is flagged
-    // others never see c (flagged)
+    // everyone sees c, ranked by the stored focus XP
     const others = await focusBoard(h, a, id)
-    expect(xps(others)).toEqual([5000, 300, 100])
-    expect(others.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3])
-    // c sees themselves
+    expect(xps(others)).toEqual([5000, 900, 300, 100])
+    expect(others.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4])
     const self = await focusBoard(h, c, id)
     expect(xps(self)).toEqual([5000, 900, 300, 100])
     expect(self.json.me.rank).toBe(2)

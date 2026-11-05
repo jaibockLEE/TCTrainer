@@ -17,6 +17,9 @@
       "Everyone in your group now shows on the Friends board, not just the top ten and the people near you.",
       "Admin tools now open as their own pages with a Back button: Members, Weekly lessons, and Invite link and code.",
       "The member list loads by itself as soon as you open it.",
+      "Teachers and admins now see the same Friends tab as everyone else, with an Admin tools row below the board.",
+      "The set-up steps (create a group, share the link, choose lessons) now live in a Getting started card on the Admin tools page.",
+      "Nobody is hidden from the board any more. If a score looks unusual, only admins see a quiet note that it is under review.",
       "The owner has a new Super admin tools page in Friends to look up everyone who has signed up.",
       "Teacher guides are now shown only to teachers.",
       "Everyone can watch a new short guide on how to ask for teacher access."

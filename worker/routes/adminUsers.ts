@@ -29,12 +29,11 @@ interface MemberRow { user_id: string; group_id: string; name: string; role: str
 const placeholders = (n: number) => Array.from({ length: n }, () => '?').join(',')
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => '\\' + c)
 
-export type UserBoardStatus = 'listed' | 'hidden_flagged' | 'no_group'
+export type UserBoardStatus = 'listed' | 'no_group'
 
-/** Summary across a user's groups: listed if any group lists them, hidden only when every group hides them. */
+/** Summary across a user's groups: on a board when they are in any group (nobody is ever hidden; see board/visibility.ts). */
 export function overallStatus(groups: readonly { standing: BoardStanding }[]): UserBoardStatus {
-  if (groups.length === 0) return 'no_group'
-  return groups.some((g) => g.standing !== 'hidden_flagged') ? 'listed' : 'hidden_flagged'
+  return groups.length === 0 ? 'no_group' : 'listed'
 }
 
 /** Whole days between two instants (never negative). */
@@ -140,7 +139,7 @@ async function detailFor(db: Db, users: readonly UserRow[], now: number, superAd
       name: g.name,
       role: g.role === 'owner' ? 'owner' : g.role === 'admin' ? 'admin' : 'member',
       memberCount: g.n,
-      standing: standingOf({ flagged: g.flagged, hasScore: g.scored === 1, hasProfile: profiled.has(u.id) }),
+      standing: standingOf({ flagged: g.flagged, hasScore: g.scored === 1, hasProfile: profiled.has(u.id), isSuper: role === 'super' }),
     }))
     return {
       role,

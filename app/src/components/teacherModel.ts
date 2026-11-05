@@ -1,11 +1,5 @@
-// Pure logic behind the teacher's "Your groups" view on the Friends tab (UI redesign plan, section 4.2c). No React, no network.
+// Pure logic behind the first-run "Getting started" card inside Admin tools. No React, no network.
 import { TEACHER } from '../lib/labels'
-
-/** What the Friends tab opens on: the teacher's "Your groups" view for anyone who may create groups, else the learner's tab. */
-export type FriendsView = 'teacher' | 'learner'
-export function friendsViewFor(me: { canCreateGroups: boolean } | null | undefined): FriendsView {
-  return me?.canCreateGroups ? 'teacher' : 'learner'
-}
 
 export type StepId = 'create' | 'share' | 'lessons'
 

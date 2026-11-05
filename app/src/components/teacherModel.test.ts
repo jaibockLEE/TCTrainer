@@ -1,21 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { HIDDEN_KEY, SHARED_KEY, checklistState, friendsViewFor, hasOtherMembers, markHidden, markShared, readHidden, readShared, showChecklist } from './teacherModel'
+import { HIDDEN_KEY, SHARED_KEY, checklistState, hasOtherMembers, markHidden, markShared, readHidden, readShared, showChecklist } from './teacherModel'
 
 const memory = (init: Record<string, string> = {}) => {
   const m = new Map(Object.entries(init))
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v) } }
 }
 
-describe('friendsViewFor (which Friends view opens)', () => {
-  it('admins, owners and the super admin (canCreateGroups) open on Your groups', () => {
-    expect(friendsViewFor({ canCreateGroups: true })).toBe('teacher')
-  })
-  it('plain learners, and a Friends tab that has not loaded, keep the learner view', () => {
-    expect(friendsViewFor({ canCreateGroups: false })).toBe('learner')
-    expect(friendsViewFor(null)).toBe('learner')
-    expect(friendsViewFor(undefined)).toBe('learner')
-  })
-})
 
 describe('checklistState', () => {
   const none = { groupName: null, shared: false, lessonsSet: false }

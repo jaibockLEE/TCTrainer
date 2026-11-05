@@ -49,7 +49,7 @@ export interface BoardData {
   rows: BoardRow[]
   me: { key: string; nickname: string; avatar: string; xp: number; activeDays: number; rank?: number }
 }
-export interface Member { key: string; nickname: string; avatar: string; role: GroupRole; reported: boolean; isMe: boolean }
+export interface Member { key: string; nickname: string; avatar: string; role: GroupRole; reported: boolean; isMe: boolean; underReview: boolean }
 /** What an admin sees and edits (GET/PUT /api/board/groups/:id/focus). `from` is the Monday the setting started to apply. */
 export interface FocusSettings {
   week: string
@@ -228,7 +228,7 @@ export const listMembers = (id: string) =>
     if (!isObj(d) || !Array.isArray(d.members)) return null
     return d.members.filter(isObj).map((m): Member => ({
       key: String(m.key), nickname: String(m.nickname ?? ''), avatar: String(m.avatar ?? ''),
-      role: asGroupRole(m.role), reported: m.reported === true, isMe: m.isMe === true,
+      role: asGroupRole(m.role), reported: m.reported === true, isMe: m.isMe === true, underReview: m.underReview === true,
     }))
   })
 /** A group an admin (or the owner) may manage, from GET /api/admin/groups. `mine`: they created it. */
