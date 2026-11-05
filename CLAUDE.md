@@ -34,6 +34,11 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   **Migration `0008_teacher_requests.sql` (teacher access requests) must be applied manually BEFORE deploying** the code that
   uses it: without it `/api/teacher/request` and `/api/admin/teacher-requests` answer 503 (the rest of the app is unaffected;
   the Friends "Are you a teacher?" card simply stays hidden).
+- **Changelog rule**: every user-visible change adds or extends an entry in `app/src/data/changelog.json` (newest first,
+  `{ date: 'YYYY-MM-DD', title, items: [...] }`, plain friendly words for learners and teachers, one short sentence per item, no
+  jargon or internal names) **in the same commit**. It shows under Settings -> Help and about -> About -> "What's new". A unit test
+  (`app/src/lib/changelog.test.ts`) checks format, real dates, newest-first order and no empty items; it cannot know whether you
+  forgot an entry, so that is on you. The entries are AI-written and not proofread by the owner.
 - Commit author is already configured (`Jaibock Lee <jaibock@hotmail.com>`; remote account `jaibockLEE`).
 
 ## Conventions and gotchas
@@ -55,6 +60,18 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   tiny placeholders from `e2e/fixtures/help/` instead of real media. Details: `guides/README.md`.
 - Don't add heavy dependencies to the root or `app/` `package.json` (Cloudflare installs the root;
   Chromium/puppeteer lives only in `e2e/`).
+
+## Automatic updates
+
+A new service worker that is installed and waiting is applied automatically (no "Update now" press needed) behind a modal
+("Updating TC Trainer", `components/UpdateModal.tsx`) that vanishes when the page reloads. The decision is the pure, unit-tested
+`shouldAutoApply` in `app/src/lib/autoUpdate.ts`: only when the app is visible and online, on a quiet screen (Study home, Progress,
+Friends list, Settings list; never a guided lesson/review, lesson page, Settings page, Help or while typing) and the learner has been
+idle ~3 s, plus a loop guard (not again within 5 min, at most 3 per 30 min; remembered in `tctrainer.update.applies`). The same apply
+also runs at launch. A failure or a 15 s timeout shows "Couldn't update. We'll try again." with Close; the "Update now" banner stays as
+the manual path, and Settings -> Help and about has Check for updates. `src/sw.ts` is unchanged on purpose: it still waits for the
+`SKIP_WAITING` message, so older installed clients (button only) keep working. e2e (`update` suite) fakes a waiting worker through
+`window.__TCT_PWA_TEST__` (localhost/127.0.0.1 only, see `lib/pwa.ts`); a real waiting worker can only be verified on a real deploy.
 
 ## Two hosts (move to tctrainer.app)
 

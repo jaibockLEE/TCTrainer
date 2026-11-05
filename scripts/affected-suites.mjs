@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'account', 'board', 'invite', 'teacher', 'help', 'settings', 'mic', 'dexie', 'offline', 'a11y']
+export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'update', 'account', 'board', 'invite', 'teacher', 'help', 'settings', 'mic', 'dexie', 'offline', 'a11y']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
 const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'intro', 'move', 'a11y']
@@ -65,6 +65,14 @@ export const RULES = [
   ['app/src/lib/settingsSummaries*', ['settings']],
   ['app/src/components/help.css', ['help']],
   ['app/src/lib/helpGuides*', ['help']],
+  ['app/src/components/UpdateModal*', ['update', 'settings']],
+  ['app/src/components/AboutSection*', ['update', 'settings']],
+  ['app/src/components/Changelog*', ['update', 'settings']],
+  ['app/src/lib/autoUpdate*', ['update']],
+  ['app/src/lib/updateSafety*', ['update']],
+  ['app/src/lib/changelog*', ['update', 'settings']],
+  ['app/src/data/changelog.json', ['update', 'settings']],
+  ['app/src/lib/pwa.ts', ['update', 'offline', 'settings']],
   ['app/src/components/MoveNotice*', ['move', 'home']],
   ['app/src/lib/moveNotice*', ['move', 'home']],
   ['app/src/lib/xp/**', ['xp', 'progress', 'home', 'lesson']],
@@ -86,6 +94,7 @@ export const RULES = [
   ['e2e/lib/landing.mjs', ['landing']],
   ['e2e/lib/intro.mjs', ['intro']],
   ['e2e/lib/move.mjs', ['move']],
+  ['e2e/lib/update.mjs', ['update']],
   ['e2e/lib/account.mjs', ['account']],
   ['e2e/lib/board.mjs', ['board', 'teacher', 'intro', 'invite']],
   ['e2e/lib/invite.mjs', ['invite']],
