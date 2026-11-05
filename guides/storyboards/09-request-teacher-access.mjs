@@ -56,27 +56,32 @@ export default {
       caption: 'Tap Ask for teacher access.',
       detail: 'You see this under Are you a teacher? at the bottom of the Friends tab.',
       shot: 'ask', tap: { text: 'Ask for teacher access', sel: 'button' },
+      pos: 'top',   // the card is at the bottom of Friends: keep the caption off it
       before: (h) => h.waitText(/Are you a teacher/),
     },
     {
       caption: 'Type a short note for the owner. Say your school and class.',
       detail: 'The note is optional. The owner sees your email and this note, and nobody else does.',
+      pos: 'top',
       shot: 'note', tap: 'textarea',
       action: async (h) => { await h.page.keyboard.type('I teach Class 3B at Demo School.', { delay: h.video ? 60 : 0 }); await h.hold(300) },
     },
     {
       caption: 'Tap Send request.',
+      pos: 'top',
       shot: 'send-request', tap: { text: 'Send request', sel: 'button' },
     },
     {
       caption: 'Your request is waiting. The owner will look at it soon.',
       detail: 'You can keep using the app. Tap Check again any time to see if the owner has decided.',
+      pos: 'top',
       shot: 'pending', highlight: '.ta-card',
-      before: (h) => h.waitText(/Your request was sent/),
+      before: async (h) => { await h.waitFor('.ta-card[data-state="pending"]'); await h.reveal('.ta-card') },
     },
     {
       caption: 'When the owner approves, the Friends tab changes to Your groups.',
       detail: 'Then you can create a group and share the invite link. See the Teacher guide for the next steps.',
+      pos: 'top',
       shot: 'approved', tap: { text: 'Check again', sel: 'button' },
       before: (h) => { h.fake.decideMe('approved') },
       action: async (h) => { await h.waitText(/Your groups|Create a group/); await h.hold(600) },
