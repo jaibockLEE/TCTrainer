@@ -118,6 +118,14 @@ export async function mic() {
             review: '.sl-review',
             again: () => p.evaluate(() => [...document.querySelectorAll('.sl-review button')].find((x) => x.textContent.includes('Try again')).click()),
           })
+          // Tones only (word check is off in this run): the score shows the tones part alone, announced in full.
+          const sc = await p.evaluate(() => ({
+            head: document.querySelector('.sl-review .sp-message')?.textContent ?? '', parts: document.querySelector('.sl-review .sp-parts')?.textContent ?? '',
+            live: document.querySelector('.sl-review .sp-score[role=status] .sp-sr')?.textContent ?? '', submit: document.querySelector('.sl-submit')?.textContent.trim() ?? '',
+            sw: document.documentElement.scrollWidth, iw: innerWidth,
+          }))
+          check('guided speak-line (tones only): score "Score N · band" with "Tones N" and no "Words"', /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(sc.head) && /^Tones \d{1,3}$/.test(sc.parts) && /^Score \d{1,3} out of 100\. .*Tones \d/.test(sc.live) && !/Words/.test(sc.live), JSON.stringify(sc))
+          check('guided speak-line (tones only): button says Done at a pass, Keep going below it, no overflow', sc.submit === (/Pass$/.test(sc.head) ? 'Done' : 'Keep going') && sc.sw <= sc.iw + 1, JSON.stringify(sc))
           // Leave the screen: the stream is released shortly after (a following speaking step would reuse it).
           await p.$eval('.sl-skip', (b) => b.click())
           // the app releases the stream after an idle spell (about 7 s): deep waits it out, fast stops as soon as it is released
@@ -157,6 +165,14 @@ export async function mic() {
       review: '.compare',
       again: () => page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('Try again')).click()),
     })
+    // The Speaking exercise shows the same score (tones only here), and the Next button says Keep going below a pass.
+    const sx = await page.evaluate(() => ({
+      head: document.querySelector('.card .sp-message')?.textContent ?? '', parts: document.querySelector('.card .sp-parts')?.textContent ?? '',
+      live: document.querySelector('.card .sp-score[role=status] .sp-sr')?.textContent ?? '', next: document.querySelector('.next-area .show')?.textContent.trim() ?? '',
+    }))
+    check('Speaking exercise (tones only): score "Score N · band" with "Tones N" and a spoken version', /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(sx.head) && /^Tones \d{1,3}$/.test(sx.parts) && /^Score \d{1,3} out of 100\./.test(sx.live), JSON.stringify(sx))
+    check('Speaking exercise: the Next button reads "Keep going →" only for partial credit, otherwise "Next →"',
+      /Almost there$/.test(sx.head) ? sx.next === 'Keep going →' : /Pass$|Keep practising$/.test(sx.head) && sx.next === 'Next →', JSON.stringify(sx))
     // 'You' playback: ten presses create at most one Audio element.
     await page.evaluate(() => { window.__mic.trackAudio = true })
     for (let i = 0; i < ATTEMPTS; i++) {

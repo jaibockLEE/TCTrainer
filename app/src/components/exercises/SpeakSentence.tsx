@@ -46,7 +46,7 @@ export function SpeakSentence({ item, onFinish, onSkip }: {
       </div>
       {verdict && (
         <div className="next-area">
-          <p className="next-review" role="status">{verdict.correct ? 'Well done. That counts as a pass.' : 'Not yet. This line will come back another day.'}</p>
+          <p className="next-review" role="status">{verdict.correct ? 'Well done. That counts as a pass.' : verdict.partial ? 'Almost there. This line will come back another day.' : 'Not yet. This line will come back another day.'}</p>
           <ContinueButton onClick={() => onFinish({ passed: verdict.correct })} label="Next →" />
         </div>
       )}
