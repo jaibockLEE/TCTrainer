@@ -18,6 +18,7 @@ export default {
   id: 'troubleshooting',
   title: 'Troubleshooting: sound, updates, new address, backup',
   audience: 'both',
+  for: 'everyone',   // who the app shows it to: 'everyone' | 'teachers' (admin/super accounts; UI-level only, the files are public)
   summary: 'No sound? How to update the app, the new address tctrainer.app, and how to back up and restore your progress.',
   fake: { signedIn: false },
   steps: [

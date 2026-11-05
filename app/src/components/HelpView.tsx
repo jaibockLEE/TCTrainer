@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { formatDuration, loadHelpManifest, type HelpGuide, type HelpManifest } from '../lib/helpGuides'
+import { formatDuration, loadHelpManifest, visibleTo, type HelpGuide, type HelpManifest } from '../lib/helpGuides'
+import { useTeacherStatus } from '../lib/useIsTeacher'
 import { ReplayIntro, useOnline } from './ReplayIntro'
 import { useAuth } from '../lib/auth'
 import { TEACHER_ACCESS } from '../lib/labels'
@@ -50,6 +51,12 @@ function GuidePage({ g, next, online, onBack, onNext }: { g: HelpGuide; next?: H
  * written steps). The list comes from public/help/guides.json (written by `npm run guides`); the videos and PDFs are published
  * as release assets and copied next to it at deploy time, so any of them can be missing: the steps never are.
  * App owns which guide is open (and its browser-history entry), like the Settings pages.
+ *
+ * Who sees what: teacher guides (and the Teacher guide booklet) are listed only for teachers (admin/super accounts); everyone
+ * else sees the `for: 'everyone'` guides, which include "How to ask for teacher access". While the session is still loading,
+ * or signed out, a person counts as not a teacher. This is a UI-level separation only: the PDFs and videos are public static
+ * files, so hiding the rows and links hides them from the page, it does not protect the content from anyone with the URL.
+ * A deep link or history entry to a guide the person may not see falls back to the list.
  */
 export function HelpView({ guideId, onGuide, onBack, onOpenTeachers }: { guideId?: string; onGuide?: (id: string | undefined) => void; onBack?: () => void; onOpenTeachers?: () => void }) {
   const [state, setState] = useState<{ manifest: HelpManifest; cached: boolean } | null | undefined>(undefined)
@@ -62,9 +69,14 @@ export function HelpView({ guideId, onGuide, onBack, onOpenTeachers }: { guideId
     loadHelpManifest().then((r) => { if (live) setState(r) })
     return () => { live = false }
   }, [])
-  const guides = state?.manifest.guides ?? []
+  const { isTeacher, known } = useTeacherStatus()
+  const guides = visibleTo(state?.manifest.guides ?? [], isTeacher)
+  const booklets = visibleTo(state?.manifest.booklets ?? [], isTeacher)
   const index = guideId ? guides.findIndex((g) => g.id === guideId) : -1
   const open = index >= 0 ? guides[index] : undefined
+  // A guide that is hidden from this person (or no longer exists): go back to the list once we know who they are.
+  const hiddenLink = !!guideId && !open && !!state && known
+  useEffect(() => { if (hiddenLink) onGuide?.(undefined) }, [hiddenLink, onGuide])
 
   // On the list: focus the heading, or the row we came back from.
   useEffect(() => {
@@ -90,7 +102,7 @@ export function HelpView({ guideId, onGuide, onBack, onOpenTeachers }: { guideId
         <>
           {state.cached && !online && <p className="note" role="status">You are offline. The steps are saved on this device; videos and PDFs need internet.</p>}
           <ul className="settings-rows help-list">
-            {state.manifest.booklets.map((b) => (
+            {booklets.map((b) => (
               <li key={b.id}>
                 <a className="settings-row help-row" href={b.pdf} download aria-label={`${b.title} (PDF)`}>
                   <span className="settings-row-text">

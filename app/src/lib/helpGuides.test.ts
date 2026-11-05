@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { formatDuration, helpPath, loadHelpManifest, parseHelpManifest, requestHelp, takeHelpRequest } from './helpGuides'
+import { formatDuration, helpPath, loadHelpManifest, parseHelpManifest, requestHelp, takeHelpRequest, visibleTo } from './helpGuides'
 
 const memStorage = () => {
   const m = new Map<string, string>()
@@ -43,6 +43,28 @@ describe('parseHelpManifest', () => {
     const m = parseHelpManifest(manifest([guide({ video: undefined, illustrative: true })]))
     expect(m?.guides[0].video).toBeUndefined()
     expect(m?.guides[0].illustrative).toBe(true)
+  })
+})
+
+describe('who sees a guide (for: everyone | teachers)', () => {
+  it('reads the field and falls back to the audience when it is missing or invalid', () => {
+    const m = parseHelpManifest(manifest([
+      guide({ id: 'a', for: 'teachers' }), guide({ id: 'b', for: 'everyone', audience: 'teacher' }),
+      guide({ id: 'c', audience: 'teacher' }), guide({ id: 'd', audience: 'both', for: 'nope' }), guide({ id: 'e' }),
+    ]))
+    expect(m?.guides.map((g) => g.for)).toEqual(['teachers', 'everyone', 'teachers', 'everyone', 'everyone'])
+  })
+  it('booklets: a missing field hides only the teacher booklet', () => {
+    const m = parseHelpManifest(manifest([guide()], { booklets: [
+      { id: 'learner-guide', title: 'L', summary: 'x', pdf: '/help/pdf/l.pdf' }, { id: 'teacher-guide', title: 'T', summary: 'x', pdf: '/help/pdf/t.pdf' },
+      { id: 'other', title: 'O', summary: 'x', pdf: '/help/pdf/o.pdf', for: 'teachers' },
+    ] }))
+    expect(m?.booklets.map((b) => b.for)).toEqual(['everyone', 'teachers', 'teachers'])
+  })
+  it('visibleTo: teachers see all, everyone else only the everyone items', () => {
+    const items = [{ id: 1, for: 'everyone' as const }, { id: 2, for: 'teachers' as const }, { id: 3, for: 'everyone' as const }]
+    expect(visibleTo(items, true).map((i) => i.id)).toEqual([1, 2, 3])
+    expect(visibleTo(items, false).map((i) => i.id)).toEqual([1, 3])
   })
 })
 

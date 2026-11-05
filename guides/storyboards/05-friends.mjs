@@ -2,6 +2,7 @@ export default {
   id: 'friends',
   title: 'Friends and your class group',
   audience: 'both',
+  for: 'everyone',   // who the app shows it to: 'everyone' | 'teachers' (admin/super accounts; UI-level only, the files are public)
   summary: 'Join your class group with a code, pick a nickname and emoji, and see the weekly board and the Focus ranking.',
   fake: { leaderboard: true, signedIn: true, customNames: true, role: 'user', focus: ['1-1', '1-2'] },
   steps: [

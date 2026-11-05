@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { TEACHER_ACCESS as T } from '../lib/labels'
+import { REQUEST_GUIDE_ID } from '../lib/helpGuides'
+import { useIsTeacher } from '../lib/useIsTeacher'
 import { SignIn } from './AccountPanel'
 import './account.css'
 import './help.css'
 import './teachers.css'
 
 /**
- * "For teachers": what a teacher can do, the steps to get access, and links to the Teacher guide and Help. Works signed out
+ * "For teachers": what a teacher can do, the steps to get access, and links to the Teacher guide (teachers only; everyone else gets the guide on how to ask for access) and Help. Works signed out
  * (the button opens the normal sign-in form right here) and signed in (the next step is on the Friends tab).
  * Heading order: the app's h1, then this page's h2, then h3 for each part.
  */
-export function TeachersView({ onBack, onOpenFriends, onOpenHelp }: { onBack: () => void; onOpenFriends?: () => void; onOpenHelp?: () => void }) {
+export function TeachersView({ onBack, onOpenFriends, onOpenHelp, onOpenGuide }: { onBack: () => void; onOpenFriends?: () => void; onOpenHelp?: () => void; onOpenGuide?: (id: string) => void }) {
   const auth = useAuth()
   const [signing, setSigning] = useState(false)
   const headRef = useRef<HTMLHeadingElement>(null)
@@ -21,7 +23,7 @@ export function TeachersView({ onBack, onOpenFriends, onOpenHelp }: { onBack: ()
 
   const signedIn = auth.status === 'signed-in'
   const canSignIn = auth.config.accounts && !signedIn && auth.status !== 'loading'
-  const isTeacher = auth.role === 'admin' || auth.role === 'super'
+  const isTeacher = useIsTeacher()
 
   return (
     <section className="teachers panel" aria-labelledby="teachers-h">
@@ -61,7 +63,10 @@ export function TeachersView({ onBack, onOpenFriends, onOpenHelp }: { onBack: ()
 
       <p className="note">{T.privacy}</p>
       <div className="teachers-links">
-        <a className="help-pdf" href="/help/pdf/teacher-guide.pdf" download>{T.guideLink}</a>
+        {/* UI-level only: the PDF is a public file, so this hides the link for non-teachers, it does not protect the content. */}
+        {isTeacher
+          ? <a className="help-pdf" href="/help/pdf/teacher-guide.pdf" download>{T.guideLink}</a>
+          : onOpenGuide && <button type="button" className="secondary" onClick={() => onOpenGuide(REQUEST_GUIDE_ID)}>{T.requestGuideLink}</button>}
         {onOpenHelp && <button type="button" className="secondary" onClick={onOpenHelp}>{T.helpLink}</button>}
       </div>
     </section>

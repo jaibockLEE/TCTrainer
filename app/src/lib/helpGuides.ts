@@ -2,6 +2,14 @@
 // reads it, defensively: a malformed file or entry is dropped rather than breaking the page, and only same-site /help/ paths are used.
 
 export type HelpAudience = 'learner' | 'teacher' | 'both'
+/**
+ * Who is shown the guide in the app: everyone, or only teachers (admin/super accounts). UI-level only: the PDFs and videos are
+ * public static files under /help, so this hides links and rows, it does NOT protect the content from someone who has the URL.
+ */
+export type HelpFor = 'everyone' | 'teachers'
+
+/** The guide on how to ask for teacher access: the one teacher-related guide everyone may see. */
+export const REQUEST_GUIDE_ID = 'request-teacher-access'
 
 export interface HelpVideo { src: string; captions: string; poster: string; seconds: number; bytes: number }
 export interface HelpStep { n: number; text: string; detail?: string }
@@ -10,6 +18,7 @@ export interface HelpGuide {
   title: string
   audience: HelpAudience
   audienceLabel: string
+  for: HelpFor
   summary: string
   /** The pictures are drawings, not recordings of the real app. */
   illustrative: boolean
@@ -17,7 +26,7 @@ export interface HelpGuide {
   pdf: string
   steps: HelpStep[]
 }
-export interface HelpBooklet { id: string; title: string; summary: string; pdf: string }
+export interface HelpBooklet { id: string; title: string; for: HelpFor; summary: string; pdf: string }
 export interface HelpManifest { site: string; guides: HelpGuide[]; booklets: HelpBooklet[] }
 
 export const HELP_MANIFEST_URL = '/help/guides.json'
@@ -31,6 +40,10 @@ export const helpPath = (v: unknown): string | null => {
   return s && /^\/help\/[A-Za-z0-9._/-]+$/.test(s) && !s.includes('..') && !s.includes('//') ? s : null
 }
 const AUDIENCES: HelpAudience[] = ['learner', 'teacher', 'both']
+const parseFor = (v: unknown, fallback: HelpFor): HelpFor => (v === 'everyone' || v === 'teachers' ? v : fallback)
+
+/** Guides and booklets a person may see: teachers see everything, everyone else only the `everyone` ones. */
+export const visibleTo = <T extends { for: HelpFor }>(items: T[], isTeacher: boolean): T[] => (isTeacher ? items : items.filter((i) => i.for === 'everyone'))
 
 function parseVideo(v: unknown): HelpVideo | undefined {
   if (!isObj(v)) return undefined
@@ -58,6 +71,8 @@ function parseGuide(v: unknown): HelpGuide | null {
   const video = parseVideo(v.video)
   return {
     id, title, audience, audienceLabel: str(v.audienceLabel, 80) ?? (audience === 'teacher' ? 'For teachers' : audience === 'learner' ? 'For learners' : 'For everyone'),
+    // A manifest saved before the field existed: teacher-only guides stay hidden (hide when unsure).
+    for: parseFor(v.for, audience === 'teacher' ? 'teachers' : 'everyone'),
     summary, illustrative: v.illustrative === true, ...(video ? { video } : {}), pdf, steps,
   }
 }
@@ -71,7 +86,7 @@ export function parseHelpManifest(raw: unknown): HelpManifest | null {
   for (const b of Array.isArray(raw.booklets) ? raw.booklets : []) {
     if (!isObj(b)) continue
     const id = str(b.id, 60), title = str(b.title, 120), summary = str(b.summary), pdf = helpPath(b.pdf)
-    if (id && title && summary && pdf) booklets.push({ id, title, summary, pdf })
+    if (id && title && summary && pdf) booklets.push({ id, title, for: parseFor(b.for, /teacher/.test(id) ? 'teachers' : 'everyone'), summary, pdf })
   }
   return { site: str(raw.site, 100) ?? 'https://tctrainer.app', guides, booklets }
 }

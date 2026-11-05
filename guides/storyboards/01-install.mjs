@@ -4,6 +4,7 @@ export default {
   id: 'install',
   title: 'Install on your iPhone or Android',
   audience: 'both',
+  for: 'everyone',   // who the app shows it to: 'everyone' | 'teachers' (admin/super accounts; UI-level only, the files are public)
   summary: 'Put the TC Trainer icon on your home screen so it opens like any other app. Pictures are illustrations.',
   mock: true,
   steps: [

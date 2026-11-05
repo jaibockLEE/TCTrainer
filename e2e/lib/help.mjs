@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ARTIFACTS, DIST, ROOT, check, env, errors, newPage, openSettings, setScheme, wait } from './harness.mjs'
+import { installFake } from './board.mjs'
 
 const manifest = () => JSON.parse(readFileSync(resolve(DIST, 'help/guides.json'), 'utf8'))
 const FIX = resolve(ROOT, 'fixtures/help')
@@ -33,7 +34,11 @@ const listVisible = (page) => page.waitForFunction(() => !!document.querySelecto
 
 export async function help() {
   console.log('\n== Help: list of guides, a page per guide, captions, PDF links, Back, entry points, layout, offline ==')
-  const m = manifest()
+  // Who sees what: this first part runs signed out (accounts off), so `m` is the manifest as a NON-teacher sees it: only the
+  // `for: 'everyone'` guides and booklets. The last part checks the other audiences. (UI-level only: the media is public.)
+  const all = manifest()
+  const everyone = (xs) => xs.filter((x) => x.for === 'everyone')
+  const m = { ...all, guides: everyone(all.guides), booklets: everyone(all.booklets) }
   const ctx = await env.browser.createBrowserContext()
   const errors0 = errors.length
   const page = await newPage(ctx, { tag: 'HELP' })
@@ -52,7 +57,10 @@ export async function help() {
   await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
 
-  check('the manifest has guides, each with steps and a PDF', m.guides.length >= 1 && m.guides.every((g) => g.steps.length > 0 && g.pdf.startsWith('/help/pdf/')), String(m.guides.length))
+  check('the manifest has guides, each with steps and a PDF', all.guides.length >= 1 && all.guides.every((g) => g.steps.length > 0 && g.pdf.startsWith('/help/pdf/')), String(all.guides.length))
+  check('every guide and booklet says who sees it (for: everyone | teachers)', [...all.guides, ...all.booklets].every((x) => x.for === 'everyone' || x.for === 'teachers'))
+  const forOf = (id) => [...all.guides, ...all.booklets].find((x) => x.id === id)?.for
+  check('teacher-group and the Teacher guide booklet are teachers-only; the request guide, learner guides and the Learner guide are for everyone', forOf('teacher-group') === 'teachers' && forOf('teacher-guide') === 'teachers' && forOf('request-teacher-access') === 'everyone' && forOf('learner-guide') === 'everyone' && forOf('first-lesson') === 'everyone' && forOf('sign-in') === 'everyone')
   const withVideo = m.guides.filter((g) => g.video)
   check('the manifest has guides with video entries (the media itself is published as release assets)', withVideo.length >= 1)
 
@@ -72,7 +80,8 @@ export async function help() {
     return { tag: r.tagName, title: r.querySelector('.settings-row-title')?.textContent, sub: r.querySelector('.settings-row-sub')?.textContent, hint: r.querySelector('.help-hint')?.textContent, href: r.getAttribute('href'), download: r.hasAttribute('download'), h: Math.round(r.getBoundingClientRect().height) }
   }))
   const nb = m.booklets.length
-  check('the list starts with the booklets (PDF rows: Learner guide, Teacher guide), then the guides in manifest order',
+  check('signed out: the list starts with the visible booklets (PDF rows: Learner guide only), then the everyone-guides in manifest order, no teacher rows',
+    !rows.some((r) => /^Teacher/.test(r.title) || r.href?.includes('teacher-guide')) &&
     JSON.stringify(rows.map((r) => r.title)) === JSON.stringify([...m.booklets.map((b) => b.title), ...m.guides.map((g) => g.title)]) && rows.slice(0, nb).every((r, i) => r.tag === 'A' && r.href === m.booklets[i].pdf && r.download && r.hint === 'PDF'), rows.map((r) => r.title).join(' | '))
   check('every guide row says who it is for and the video length, and has a small "Video" or "PDF" hint', rows.slice(nb).every((r, i) => r.tag === 'BUTTON' && r.sub.startsWith(m.guides[i].audienceLabel) && r.hint === (m.guides[i].video ? 'Video' : 'PDF') && (!m.guides[i].video || /Video( \d|$)/.test(r.sub))), JSON.stringify(rows.slice(nb).map((r) => [r.sub, r.hint])))
   check('rows are at least 44px high', rows.every((r) => r.h >= 44))
@@ -143,6 +152,61 @@ export async function help() {
   const urls = [...new Set([...m.guides.flatMap((g) => [g.pdf, g.video?.src, g.video?.captions, g.video?.poster]), ...m.booklets.map((b) => b.pdf)].filter(Boolean))]
   const statuses = await page.evaluate(async (urls) => Promise.all(urls.map(async (u) => { const r = await fetch(u, { method: 'HEAD' }); return [u, r.status, r.headers.get('content-type')] })), urls)
   check('every PDF, video, captions file and poster link answers 200 with the right type (fixtures)', statuses.every(([u, s, t]) => s === 200 && (u.endsWith('.pdf') ? /pdf/.test(t) : u.endsWith('.mp4') ? /video\/mp4/.test(t) : u.endsWith('.vtt') ? /text\/vtt/.test(t) : /image/.test(t))), JSON.stringify(statuses.filter(([, s]) => s !== 200)))
+
+  // ---- who sees what: non-teacher, teacher (admin), owner (super), signed out; a hidden guide degrades to the list ---------------
+  {
+    const TG = 'Teacher: create a group and manage it', RG = 'How to ask for teacher access'
+    const ctx2 = await env.browser.createBrowserContext()
+    const openAs = async (opts) => {
+      const pg = await newPage(ctx2, { tag: 'HELP' })
+      await pg.setBypassServiceWorker(true)
+      await pg.setRequestInterception(true)
+      await pg.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
+      const f = installFake(pg, { leaderboard: false, ...opts })
+      await pg.goto(env.base + '/', { waitUntil: 'networkidle0' })
+      await pg.waitForSelector('header.top .help-link', { timeout: 8000 })
+      for (let i = 0; i < 40 && !f.calls.some((c) => c.path === '/api/account/me'); i++) await wait(100)
+      await wait(300)
+      await pg.click('header.top .help-link')
+      await pg.waitForSelector('section.help .help-list', { timeout: 8000 })
+      return { pg, f }
+    }
+    const titles = (pg) => pg.evaluate(() => [...document.querySelectorAll('.help-list li .settings-row-title')].map((e) => e.textContent))
+    const want = (g, b) => [...b.map((x) => x.title), ...g.map((x) => x.title)]
+    for (const [label, opts] of [['signed-in learner (role user)', { role: 'user' }], ['signed out', { signedIn: false, role: 'user' }]]) {
+      const { pg } = await openAs(opts)
+      const t = await titles(pg)
+      check(label + ': sees only the everyone-guides and booklets, including the request guide', JSON.stringify(t) === JSON.stringify(want(everyone(all.guides), everyone(all.booklets))) && t.includes(RG) && !t.includes(TG) && !t.includes('Teacher guide'), t.join(' | '))
+      check(label + ': no link to a teacher PDF anywhere on the list', !(await pg.$('section.help a[href*="teacher-guide"]')))
+      await pg.click('.help-list button.help-row[data-help-row="request-teacher-access"]')
+      await pg.waitForSelector('.help-guide-page', { timeout: 6000 })
+      check(label + ': the request guide opens, and its Next guide (none after the last) never leads to a teacher guide', (await heading(pg)) === RG && !(await pg.$eval('.help-guide-page', (e) => /Teacher: /.test(e.querySelector('.help-next')?.textContent ?? ''))))
+      await pg.close()
+    }
+    for (const role of ['admin', 'super']) {
+      const { pg } = await openAs({ role })
+      const t = await titles(pg)
+      check(role + ' (teacher): sees every guide and booklet, including the Teacher guide and the teacher group guide', JSON.stringify(t) === JSON.stringify(want(all.guides, all.booklets)) && t.includes(TG) && t.includes('Teacher guide') && t.includes(RG), t.join(' | '))
+      await pg.close()
+    }
+    {
+      // A guide that is hidden from the person (here: the session ends while a teacher guide is open) falls back to the list.
+      const { pg, f } = await openAs({ role: 'admin' })
+      await pg.click('.help-list button.help-row[data-help-row="teacher-group"]')
+      await pg.waitForSelector('.help-guide-page', { timeout: 6000 })
+      check('teacher opens the teacher guide page', (await heading(pg)) === TG)
+      f.signedIn = false
+      await pg.evaluate(() => window.dispatchEvent(new Event('online')))
+      await pg.waitForFunction(() => !!document.querySelector('section.help .help-list') && !document.querySelector('.help-guide-page'), { timeout: 12000 })
+      const t = await titles(pg)
+      check('the session ended while a teacher guide was open: the page goes back to the list, which no longer shows teacher guides', !t.includes(TG) && !t.includes('Teacher guide') && t.includes(RG), t.join(' | '))
+      await pg.goBack().catch(() => {})
+      await wait(300)
+      check('...and the browser Back does not leave a stale guide entry (still in the app, on the list or Study)', (await pg.url()).startsWith(env.base))
+      await pg.close()
+    }
+    await ctx2.close()
+  }
 
   // ---- layout: the list and a guide page -------------------------------------------------------------------------
   await openHelpFromSettings(page)

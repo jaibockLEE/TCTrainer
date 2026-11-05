@@ -5,6 +5,7 @@ export default {
   id: 'speaking-writing',
   title: 'Practice speaking and writing',
   audience: 'learner',
+  for: 'everyone',   // who the app shows it to: 'everyone' | 'teachers' (admin/super accounts; UI-level only, the files are public)
   summary: 'Say a word into the microphone, check your tones, and trace Chinese characters with your finger.',
   fake: { signedIn: false },
   seed: (page) => seedLearner(page, { streak: 2, lessons: ['1-1'] }),
