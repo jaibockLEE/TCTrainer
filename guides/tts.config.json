@@ -1,0 +1,33 @@
+{
+  "_comment": "Narration for the guide videos. Change engine/voice/speed here (or with the env vars TTS_ENGINE, TTS_VOICE, TTS_SPEED), then run `npm run guides` again. Samples of the voices: research/tts-samples/. Models are downloaded on first use into .work/tts (git-ignored), checked against guides/tts/models.json.",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "leadInSeconds": 0.25,
+  "pauseAfterSeconds": 0.9,
+  "audioBitrateKbps": 72,
+  "pronunciations": [
+    ["tctrainer.app", "T C Trainer dot app"],
+    ["TC Trainer", "T C Trainer"],
+    ["TCTrainer", "T C Trainer"],
+    ["PDFs", "P D Fs"],
+    ["PDF", "P D F"],
+    ["XP", "X P"],
+    ["iPhone", "eye phone"],
+    ["iPad", "eye pad"],
+    ["iOS", "eye O S"],
+    ["Wi-Fi", "why fy"],
+    ["WiFi", "why fy"],
+    ["OK", "okay"],
+    ["URL", "U R L"],
+    ["QR", "Q R"],
+    ["ABCD2345", "A B C D, 2 3 4 5"],
+    ["13+", "13 or older"],
+    ["e.g.", "for example"],
+    ["i.e.", "that is"],
+    ["etc.", "and so on"],
+    ["vs.", "versus"],
+    ["Pinyin", "Pin yin"],
+    ["pinyin", "pin yin"]
+  ]
+}
