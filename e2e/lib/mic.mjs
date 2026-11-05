@@ -122,10 +122,17 @@ export async function mic() {
           const sc = await p.evaluate(() => ({
             head: document.querySelector('.sl-review .sp-message')?.textContent ?? '', parts: document.querySelector('.sl-review .sp-parts')?.textContent ?? '',
             live: document.querySelector('.sl-review .sp-score[role=status] .sp-sr')?.textContent ?? '', submit: document.querySelector('.sl-submit')?.textContent.trim() ?? '',
+            selfReport: !!document.querySelector('.sl-self'),
             sw: document.documentElement.scrollWidth, iw: innerWidth,
           }))
-          check('guided speak-line (tones only): score "Score N · band" with "Tones N" and no "Words"', /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(sc.head) && /^Tones \d{1,3}$/.test(sc.parts) && /^Score \d{1,3} out of 100\. .*Tones \d/.test(sc.live) && !/Words/.test(sc.live), JSON.stringify(sc))
-          check('guided speak-line (tones only): button says Done at a pass, Keep going below it, no overflow', sc.submit === (/Pass$/.test(sc.head) ? 'Done' : 'Keep going') && sc.sw <= sc.iw + 1, JSON.stringify(sc))
+          // Chrome's fake capture device is a beep, not a voice, so the tone check often finds no clear voice. Then nothing is measured:
+          // no score is shown and the learner is asked how it went (the old behaviour). With a measurable recording the score shows.
+          if (sc.head) {
+            check('guided speak-line (tones only): score "Score N · band" with "Tones N" and no "Words"', /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(sc.head) && /^Tones \d{1,3}$/.test(sc.parts) && /^Score \d{1,3} out of 100\. .*Tones \d/.test(sc.live) && !/Words/.test(sc.live), JSON.stringify(sc))
+            check('guided speak-line (tones only): button says Done at a pass, Keep going below it, no overflow', sc.submit === (/Pass$/.test(sc.head) ? 'Done' : 'Keep going') && sc.sw <= sc.iw + 1, JSON.stringify(sc))
+          } else {
+            check('guided speak-line (nothing measurable): no score is shown, the self-report fallback is offered, no overflow', sc.selfReport && !sc.submit && sc.sw <= sc.iw + 1, JSON.stringify(sc))
+          }
           // Leave the screen: the stream is released shortly after (a following speaking step would reuse it).
           await p.$eval('.sl-skip', (b) => b.click())
           // the app releases the stream after an idle spell (about 7 s): deep waits it out, fast stops as soon as it is released
@@ -169,10 +176,16 @@ export async function mic() {
     const sx = await page.evaluate(() => ({
       head: document.querySelector('.card .sp-message')?.textContent ?? '', parts: document.querySelector('.card .sp-parts')?.textContent ?? '',
       live: document.querySelector('.card .sp-score[role=status] .sp-sr')?.textContent ?? '', next: document.querySelector('.next-area .show')?.textContent.trim() ?? '',
+      yesNo: !!document.querySelector('.answer-yes'),
     }))
-    check('Speaking exercise (tones only): score "Score N · band" with "Tones N" and a spoken version', /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(sx.head) && /^Tones \d{1,3}$/.test(sx.parts) && /^Score \d{1,3} out of 100\./.test(sx.live), JSON.stringify(sx))
-    check('Speaking exercise: the Next button reads "Keep going →" only for partial credit, otherwise "Next →"',
-      /Almost there$/.test(sx.head) ? sx.next === 'Keep going →' : /Pass$|Keep practising$/.test(sx.head) && sx.next === 'Next →', JSON.stringify(sx))
+    if (sx.head) {
+      check('Speaking exercise (tones only): score "Score N · band" with "Tones N" and a spoken version', /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(sx.head) && /^Tones \d{1,3}$/.test(sx.parts) && /^Score \d{1,3} out of 100\./.test(sx.live), JSON.stringify(sx))
+      check('Speaking exercise: the Next button reads "Keep going →" only for partial credit, otherwise "Next →"',
+        /Almost there$/.test(sx.head) ? sx.next === 'Keep going →' : /Pass$|Keep practising$/.test(sx.head) && sx.next === 'Next →', JSON.stringify(sx))
+    } else {
+      // The fake beep is not a voice: nothing measurable, so no score and the "Did you say it right?" fallback stays.
+      check('Speaking exercise (nothing measurable): no score is shown and the yes/no self-report is offered', sx.yesNo && !sx.next, JSON.stringify(sx))
+    }
     // 'You' playback: ten presses create at most one Audio element.
     await page.evaluate(() => { window.__mic.trackAudio = true })
     for (let i = 0; i < ATTEMPTS; i++) {
