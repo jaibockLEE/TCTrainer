@@ -137,6 +137,8 @@ export async function update() {
     await waitDialog(page, 10000)
     check('back online: it applies', true)
     await page.close()
+    // Offline mode makes unrelated background requests fail on purpose; do not count those.
+    for (let i = errors.length - 1; i >= errors0; i--) if (/ERR_INTERNET_DISCONNECTED|net::ERR_/.test(errors[i])) errors.splice(i, 1)
   }
 
   // ---- no reload loop, and the button still works -------------------------------------------------------------------------
