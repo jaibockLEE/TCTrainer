@@ -4,6 +4,7 @@ export default {
   id: 'daily-routine',
   title: 'Daily routine: review due words, goal, streak',
   audience: 'learner',
+  for: 'everyone',   // who the app shows it to: 'everyone' | 'teachers' (admin/super accounts; UI-level only, the files are public)
   summary: 'A few minutes every day: review the words that are due, reach your goal and keep your streak.',
   fake: { signedIn: false },
   seed: (page) => seedLearner(page, { streak: 4, due: 12, weak: 5, lessons: ['1-1'] }),

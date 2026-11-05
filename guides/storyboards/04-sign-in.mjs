@@ -4,6 +4,7 @@ export default {
   id: 'sign-in',
   title: 'Sign in to keep your progress on every device',
   audience: 'both',
+  for: 'everyone',   // who the app shows it to: 'everyone' | 'teachers' (admin/super accounts; UI-level only, the files are public)
   summary: 'Use your email to save your progress and open it on a second phone or computer.',
   fake: { signedIn: false, leaderboard: false },
   steps: [

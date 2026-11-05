@@ -52,7 +52,7 @@ function guideHtml(b, { cover = true } = {}) {
   const intro = b.mock
     ? `<p class="note">These pictures are drawings that show roughly what you will see. Your phone may look a little different. Read the words next to each picture.</p>`
     : `<p class="note">Watch the short silent video with big captions in the app: Settings, then Help and guides. These pages show the same steps.</p>`
-  return `<article class="guide"><h2>${esc(b.title)}</h2><p class="aud">${esc(AUDIENCE_LABEL[b.audience])}</p><p class="lead">${esc(b.summary)}</p>${intro}${b.steps.map((s, i) => stepHtml(b.id, s, i)).join('')}</article>`
+  return `<article class="guide"><h2>${esc(b.title)}</h2><p class="aud">${esc(b.audienceLabel ?? AUDIENCE_LABEL[b.audience])}</p><p class="lead">${esc(b.summary)}</p>${intro}${b.steps.map((s, i) => stepHtml(b.id, s, i)).join('')}</article>`
 }
 
 const doc = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${CSS}.sr{position:absolute;left:-9999px}</style></head><body>${body}</body></html>`

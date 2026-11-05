@@ -91,6 +91,22 @@ A row opens that guide's own page: title, video (native controls, captions on by
 Download PDF, the numbered steps and Next guide. `components/HelpView.tsx`; App keeps which guide is open and a browser-history entry for
 it (`useSettingsHistory` with the `tctHelpGuide` key), like the Settings pages, so the phone's Back returns to the list.
 
+## Who sees which guide
+
+Every guide and both booklets carry `for: 'everyone' | 'teachers'` in `guides.json` (set by the storyboard; the booklets in `COMBINED`
+in `lib/manifest.mjs`). The app (`HelpView`, `TeachersView`) lists `teachers` items only for **teachers**: signed-in accounts whose role
+is `admin` or `super` (`app/src/lib/useIsTeacher.ts`; loading, signed out and expired all count as not a teacher). The one
+teacher-related guide for everyone is `request-teacher-access` ("How to ask for teacher access"); the For teachers page and the
+Friends "How teacher access works" link open it for non-teachers. A guide that becomes hidden while open (session ended) falls
+back to the list. **This is a UI-level separation only**: the PDFs and videos stay public static files under `/help` (and release
+assets), so it hides links and rows, it does not protect the content from anyone who has the URL.
+
+Changing only `for` or `audienceLabel` changes `guides.json`, not the recordings: no re-recording is needed. Regenerate with
+`npm run guides -- --only=<id>` (the manifest always lists every guide; the other guides' video lengths are kept from the committed
+`guides.json`, but their media must exist on disk when the manifest is written: download the release assets into `app/public/help`
+first, e.g. `gh release download guides-latest --dir app/public/help --pattern '*.mp4' --pattern '*.vtt' --pattern '*-poster.jpg'`).
+A `--no-video` run on a checkout without the media drops every video entry from the manifest: restore `guides.json` afterwards.
+
 ## Add or change a guide
 
 Create `guides/storyboards/NN-name.mjs` (the number sets the order) with a default export:
@@ -100,6 +116,8 @@ export default {
   id: 'my-guide',                 // file names and URL: letters, digits, dashes
   title: 'My guide',
   audience: 'learner',            // 'learner' | 'teacher' | 'both' (decides which booklet it joins)
+  audienceLabel: 'For learners',  // optional: replaces the default label of the audience on the Help page and in the PDF
+  for: 'everyone',                // 'everyone' | 'teachers': who the APP shows it to (required, see "Who sees which guide")
   summary: 'One plain sentence.',
   fake: { signedIn: false },      // options for installFake (leaderboard, signedIn, role: 'user' | 'admin' | 'super', focus, joined, ...)
   seed: (page) => seedLearner(page, { streak: 4, due: 12 }),   // optional starting data

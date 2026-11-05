@@ -10,8 +10,8 @@ export const AUDIENCE_LABEL = {
   both: 'For learners and teachers',
 }
 export const COMBINED = [
-  { id: 'learner-guide', title: 'Learner guide', summary: 'All the learner guides in one printable booklet.', audiences: ['learner', 'both'] },
-  { id: 'teacher-guide', title: 'Teacher guide', summary: 'Everything a teacher or group admin needs, in one printable booklet.', audiences: ['teacher', 'both'] },
+  { id: 'learner-guide', title: 'Learner guide', summary: 'All the learner guides in one printable booklet.', audiences: ['learner', 'both'], for: 'everyone' },
+  { id: 'teacher-guide', title: 'Teacher guide', summary: 'Everything a teacher or group admin needs, in one printable booklet.', audiences: ['teacher', 'both'], for: 'teachers' },
 ]
 
 function previous() {
@@ -30,7 +30,8 @@ export function buildManifest(boards, results) {
       id: b.id,
       title: b.title,
       audience: b.audience,
-      audienceLabel: AUDIENCE_LABEL[b.audience],
+      audienceLabel: b.audienceLabel ?? AUDIENCE_LABEL[b.audience],
+      for: b.for,
       summary: b.summary,
       illustrative: !!b.mock,
       ...(hasVideo ? { video: { src: `/help/${b.id}.mp4`, captions: `/help/${b.id}.vtt`, poster: `/help/${b.id}-poster.jpg`, seconds, bytes: statSync(mp4).size } } : {}),
@@ -42,6 +43,6 @@ export function buildManifest(boards, results) {
     version: 1,
     site: 'https://tctrainer.app',
     guides,
-    booklets: COMBINED.map((c) => ({ id: c.id, title: c.title, summary: c.summary, pdf: `/help/pdf/${c.id}.pdf` })),
+    booklets: COMBINED.map((c) => ({ id: c.id, title: c.title, for: c.for, summary: c.summary, pdf: `/help/pdf/${c.id}.pdf` })),
   }
 }

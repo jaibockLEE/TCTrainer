@@ -4,6 +4,7 @@ export default {
   id: 'first-lesson',
   title: 'Your first lesson',
   audience: 'learner',
+  for: 'everyone',   // who the app shows it to: 'everyone' | 'teachers' (admin/super accounts; UI-level only, the files are public)
   summary: 'Listen, tap the answers, keep your hearts, and finish a lesson to earn XP.',
   fake: { signedIn: false },
   pos: 'top', // the lesson's buttons are at the bottom, so captions go at the top

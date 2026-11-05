@@ -7,6 +7,7 @@
       "title": "Install on your iPhone or Android",
       "audience": "both",
       "audienceLabel": "For learners and teachers",
+      "for": "everyone",
       "summary": "Put the TC Trainer icon on your home screen so it opens like any other app. Pictures are illustrations.",
       "illustrative": true,
       "pdf": "/help/pdf/install.pdf",
@@ -62,6 +63,7 @@
       "title": "Your first lesson",
       "audience": "learner",
       "audienceLabel": "For learners",
+      "for": "everyone",
       "summary": "Listen, tap the answers, keep your hearts, and finish a lesson to earn XP.",
       "illustrative": false,
       "video": {
@@ -134,6 +136,7 @@
       "title": "Daily routine: review due words, goal, streak",
       "audience": "learner",
       "audienceLabel": "For learners",
+      "for": "everyone",
       "summary": "A few minutes every day: review the words that are due, reach your goal and keep your streak.",
       "illustrative": false,
       "video": {
@@ -193,6 +196,7 @@
       "title": "Sign in to keep your progress on every device",
       "audience": "both",
       "audienceLabel": "For learners and teachers",
+      "for": "everyone",
       "summary": "Use your email to save your progress and open it on a second phone or computer.",
       "illustrative": false,
       "video": {
@@ -253,6 +257,7 @@
       "title": "Friends and your class group",
       "audience": "both",
       "audienceLabel": "For learners and teachers",
+      "for": "everyone",
       "summary": "Join your class group with a code, pick a nickname and emoji, and see the weekly board and the Focus ranking.",
       "illustrative": false,
       "video": {
@@ -308,6 +313,7 @@
       "title": "Teacher: create a group and manage it",
       "audience": "teacher",
       "audienceLabel": "For teachers and group admins",
+      "for": "teachers",
       "summary": "Create a group, share the invite link, set this week’s lessons, and rename, promote or remove members.",
       "illustrative": false,
       "video": {
@@ -376,6 +382,7 @@
       "title": "Practice speaking and writing",
       "audience": "learner",
       "audienceLabel": "For learners",
+      "for": "everyone",
       "summary": "Say a word into the microphone, check your tones, and trace Chinese characters with your finger.",
       "illustrative": false,
       "video": {
@@ -430,6 +437,7 @@
       "title": "Troubleshooting: sound, updates, new address, backup",
       "audience": "both",
       "audienceLabel": "For learners and teachers",
+      "for": "everyone",
       "summary": "No sound? How to update the app, the new address tctrainer.app, and how to back up and restore your progress.",
       "illustrative": false,
       "video": {
@@ -484,18 +492,92 @@
           "detail": "The app asks you to confirm. Tap Replace my progress. This replaces the progress on that phone."
         }
       ]
+    },
+    {
+      "id": "request-teacher-access",
+      "title": "How to ask for teacher access",
+      "audience": "teacher",
+      "audienceLabel": "For anyone who wants to run a class",
+      "for": "everyone",
+      "summary": "Sign in, ask the owner for teacher access with a short note, and see what happens when it is approved.",
+      "illustrative": false,
+      "video": {
+        "src": "/help/request-teacher-access.mp4",
+        "captions": "/help/request-teacher-access.vtt",
+        "poster": "/help/request-teacher-access-poster.jpg",
+        "seconds": 47,
+        "bytes": 1323107
+      },
+      "pdf": "/help/pdf/request-teacher-access.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Open TC Trainer and tap Help.",
+          "detail": "You can also tap Teaching a class? on the welcome screen the first time you open the app."
+        },
+        {
+          "n": 2,
+          "text": "Tap Teaching a class? How to create a group.",
+          "detail": "This opens the For teachers page. It lists what a teacher can do."
+        },
+        {
+          "n": 3,
+          "text": "Tap Sign in as a teacher.",
+          "detail": "Teacher access belongs to an account, so you sign in with your email first."
+        },
+        {
+          "n": 4,
+          "text": "Type your email and tick I am 13 or older.",
+          "detail": "Use your own school or work email. We only use it to send you a sign-in code."
+        },
+        {
+          "n": 5,
+          "text": "Tap Send code. Then type the 6 numbers from your email.",
+          "detail": "The email comes from TC Trainer. Look in your spam folder if you cannot see it."
+        },
+        {
+          "n": 6,
+          "text": "Tap Go to Friends."
+        },
+        {
+          "n": 7,
+          "text": "Tap Ask for teacher access.",
+          "detail": "You see this under Are you a teacher? at the bottom of the Friends tab."
+        },
+        {
+          "n": 8,
+          "text": "Type a short note for the owner. Say your school and class.",
+          "detail": "The note is optional. The owner sees your email and this note, and nobody else does."
+        },
+        {
+          "n": 9,
+          "text": "Tap Send request."
+        },
+        {
+          "n": 10,
+          "text": "Your request is waiting. The owner will look at it soon.",
+          "detail": "You can keep using the app. Tap Check again any time to see if the owner has decided."
+        },
+        {
+          "n": 11,
+          "text": "When the owner approves, the Friends tab changes to Your groups.",
+          "detail": "Then you can create a group and share the invite link. See the Teacher guide for the next steps."
+        }
+      ]
     }
   ],
   "booklets": [
     {
       "id": "learner-guide",
       "title": "Learner guide",
+      "for": "everyone",
       "summary": "All the learner guides in one printable booklet.",
       "pdf": "/help/pdf/learner-guide.pdf"
     },
     {
       "id": "teacher-guide",
       "title": "Teacher guide",
+      "for": "teachers",
       "summary": "Everything a teacher or group admin needs, in one printable booklet.",
       "pdf": "/help/pdf/teacher-guide.pdf"
     }

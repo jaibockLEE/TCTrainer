@@ -86,6 +86,7 @@ export const TEACHER_ACCESS = {
   accountsOff: 'Teacher groups need an account, and accounts are not switched on right now.',
   alreadyTeacher: 'You already have teacher access. Your groups are on the Friends tab.',
   guideLink: 'Teacher guide (PDF)',
+  requestGuideLink: 'Video guide: how to ask for teacher access',
   helpLink: 'Help and guides',
   back: 'Back',
   // Links into the page.

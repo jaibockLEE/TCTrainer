@@ -2,6 +2,7 @@ export default {
   id: 'teacher-group',
   title: 'Teacher: create a group and manage it',
   audience: 'teacher',
+  for: 'teachers',   // who the app shows it to: 'everyone' | 'teachers' (admin/super accounts; UI-level only, the files are public)
   summary: 'Create a group, share the invite link, set this week’s lessons, and rename, promote or remove members.',
   fake: { leaderboard: true, signedIn: true, customNames: true, role: 'admin' },
   steps: [
