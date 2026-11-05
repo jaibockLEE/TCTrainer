@@ -42,8 +42,8 @@ export default {
       shot: 'steady', tap: { text: 'Steady learners' },
     },
     {
-      caption: 'Tap Focus. It ranks XP from the lessons your teacher picked.',
-      detail: 'Your teacher chooses this week's lessons. They also show on your Study page.',
+      caption: 'Tap Focus. It ranks XP from this week’s lessons, the ones your teacher picked.',
+      detail: 'Your teacher chooses this week’s lessons. They also show on your Study page.',
       shot: 'focus', tap: { text: 'Focus', sel: 'section.lb button', exact: true },
     },
   ],

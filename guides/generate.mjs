@@ -1,7 +1,9 @@
-// Regenerates the user guides: videos + captions + posters + PDFs + guides.json in app/public/help/.
+// Regenerates the user guides: narrated videos + captions + posters + PDFs + guides.json in app/public/help/.
+// Only guides.json is committed; the media is published to the `guides-latest` release by `npm run guides:publish`.
 //   npm run guides                      everything (needs app/dist: run `npm run check` first)
 //   npm run guides -- --only=first-lesson,sign-in
 //   npm run guides -- --no-video        screenshots, PDFs and the manifest only (fast)
+//   npm run guides -- --no-tts          silent videos (no speech engine needed)
 // See guides/README.md. Not part of CI or `npm run check`.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -12,18 +14,25 @@ import { recordStoryboard } from './lib/run.mjs'
 import { renderMock } from './lib/mockups.mjs'
 import { buildPdfs } from './lib/pdf.mjs'
 import { buildManifest } from './lib/manifest.mjs'
+import { TtsError, loadTtsConfig } from './lib/tts.mjs'
 
 const args = process.argv.slice(2)
 const flag = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3)
 const only = flag('only')?.split(',').map((s) => s.trim()).filter(Boolean)
 const noVideo = args.includes('--no-video')
 const noPdf = args.includes('--no-pdf')
+const noTts = args.includes('--no-tts')
 
 const fail = (m) => { console.error('\nguides: ' + m); process.exit(1) }
 
 if (!existsSync(resolve(DIST, 'index.html'))) fail(`${DIST} is missing. Build the app first: run \`npm run check\` (or \`npm run build --prefix app\`).`)
 let ffmpeg
 try { ffmpeg = findFfmpeg() } catch (e) { fail(e.message) }
+let tts = null
+if (!noVideo && !noTts) {
+  try { tts = loadTtsConfig() } catch (e) { fail(e.message) }
+  console.log(`Narration: ${tts.engine} / ${tts.voice} / speed ${tts.speed} (change in guides/tts.config.json; --no-tts for silent videos)`)
+}
 let puppeteer
 try { puppeteer = loadPuppeteer() } catch (e) { fail(e.message) }
 
@@ -54,20 +63,25 @@ try {
       console.log(`illustrated guide, ${sb.steps.length} pictures (${((Date.now() - t) / 1000).toFixed(0)}s)`)
       continue
     }
-    const r = await recordStoryboard(browser, server.url, sb, ffmpeg, OUT, { video: !noVideo })
+    const r = await recordStoryboard(browser, server.url, sb, ffmpeg, OUT, { video: !noVideo, tts })
     if (r) results[sb.id] = r
     console.log(r ? `${r.seconds}s video, ${(r.bytes / 1e6).toFixed(2)} MB, ${r.cues.length} captions` : 'screenshots only', `(${((Date.now() - t) / 1000).toFixed(0)}s)`)
     if (r?.errors.length) console.log('  page errors: ' + [...new Set(r.errors)].join(' | '))
-    if (r && r.bytes > 3e6) console.log('  !! video is over 3 MB')
-    if (r && (r.seconds < 25 || r.seconds > 100)) console.log(`  !! video length ${r.seconds}s is outside 30-90 s`)
+    if (r && r.bytes > 4e6) console.log('  !! video is over 4 MB: lower VIDEO.crf/width in lib/recorder.mjs')
+    if (r && (r.seconds < 25 || r.seconds > (tts ? 180 : 100))) console.log(`  !! video length ${r.seconds}s is outside ${tts ? '25-180' : '25-100'} s`)
+    if (r && r.cues.length !== sb.steps.length) console.log(`  !! ${r.cues.length} captions for ${sb.steps.length} steps`)
   }
   const manifest = buildManifest(boards, results)
   writeFileSync(resolve(OUT, 'guides.json'), JSON.stringify(manifest, null, 2) + '\n')
   if (!noPdf) await buildPdfs(browser, boards, manifest)
+} catch (e) {
+  if (e instanceof TtsError) console.error('\nguides: ' + e.message)
+  else throw e
+  process.exitCode = 1
 } finally {
   await browser.close()
   await server.close()
 }
 const size = (d) => readdirSync(d).filter((f) => statSync(resolve(d, f)).isFile()).reduce((n, f) => n + statSync(resolve(d, f)).size, 0)
-console.log(`\nDone in ${((Date.now() - t0) / 1000).toFixed(0)}s. app/public/help: ${(size(OUT) / 1e6).toFixed(1)} MB media + ${(size(OUT_PDF) / 1e6).toFixed(1)} MB PDF.`)
+if (!process.exitCode) console.log(`\nDone in ${((Date.now() - t0) / 1000).toFixed(0)}s. app/public/help: ${(size(OUT) / 1e6).toFixed(1)} MB media + ${(size(OUT_PDF) / 1e6).toFixed(1)} MB PDF.`)
 void readFileSync

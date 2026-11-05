@@ -24,3 +24,8 @@ sources/books/
 
 # Guide generator intermediates
 guides/.work/
+
+# Generated guide media (mp4, vtt, posters, PDFs): published as assets of the `guides-latest` GitHub release (npm run guides:publish)
+# and copied into app/dist/help by the CI deploy job. Only the manifest stays in git. e2e/fixtures/help/ (tiny placeholders) is not under this rule.
+app/public/help/*
+!app/public/help/guides.json

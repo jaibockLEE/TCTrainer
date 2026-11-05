@@ -146,6 +146,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read # also what `gh release download` needs (GH_TOKEN below is the job's GITHUB_TOKEN)
     # Deploys queue one at a time and are never cancelled half-way (a newer pending deploy replaces an older pending one).
     concurrency:
       group: deploy-production
@@ -191,6 +193,19 @@ jobs:
         with:
           name: app-dist
           path: app/dist
+      - name: Download the guide videos and PDFs (release assets, not in the repository)
+        if: steps.gate.outputs.deploy == 'true'
+        # Never fatal: without the release or some assets the Help page still shows the written steps (the videos just do not play).
+        continue-on-error: true
+        run: |
+          mkdir -p app/dist/help/pdf
+          if ! gh release download guides-latest --repo "${{ github.repository }}" --dir app/dist/help --pattern '*' --clobber; then
+            echo "::notice title=Guide media missing::release guides-latest could not be downloaded (not published yet?). Deploying without the guide videos and PDFs; run npm run guides:publish."
+            exit 0
+          fi
+          # Asset names are flat (pdf--x.pdf); put the PDFs back under pdf/.
+          for f in app/dist/help/pdf--*; do [ -e "$f" ] && mv "$f" "app/dist/help/pdf/${f##*/pdf--}"; done
+          echo "### Guide media: $(ls app/dist/help | wc -l) files from release guides-latest" >> "$GITHUB_STEP_SUMMARY"
       - name: Deploy (wrangler uses the downloaded app/dist, no rebuild)
         if: steps.gate.outputs.deploy == 'true'
         run: |

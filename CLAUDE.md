@@ -46,6 +46,13 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   `.work/lessonmode/`. Raw PDFs and publisher audio (`sources/audio`, `sources/books`) are git-ignored.
 - All English translations, grammar notes, comprehension questions and stage-direction pinyin in the
   lessons are AI-written drafts, not proofread. Don't describe them as reviewed.
+- **User guides** (`guides/`, `npm run guides`): narrated videos (local Kokoro/Piper text-to-speech, config in `guides/tts.config.json`,
+  models + venv in git-ignored `.work/tts/`), captions and PDFs are generated, **never committed**: `app/public/help/*` is git-ignored
+  except `guides.json` (the manifest, which stays in git). After regenerating run `npm run guides:publish`: it uploads to the GitHub
+  release `guides-latest` (jaibockLEE token via `gh auth token --user jaibockLEE`), replaces files with `--clobber` and deletes every
+  release asset the manifest no longer lists (that is how old versions are removed). The CI `deploy` job downloads the release assets
+  into `app/dist/help` before `wrangler deploy` (non-fatal; the Help page falls back to the written steps). The e2e `help` suite serves
+  tiny placeholders from `e2e/fixtures/help/` instead of real media. Details: `guides/README.md`.
 - Don't add heavy dependencies to the root or `app/` `package.json` (Cloudflare installs the root;
   Chromium/puppeteer lives only in `e2e/`).
 

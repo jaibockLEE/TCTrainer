@@ -2,12 +2,12 @@ export default {
   id: 'teacher-group',
   title: 'Teacher: create a group and manage it',
   audience: 'teacher',
-  summary: 'Create a group, share the invite link, set this week's lessons, and rename, promote or remove members.',
+  summary: 'Create a group, share the invite link, set this week’s lessons, and rename, promote or remove members.',
   fake: { leaderboard: true, signedIn: true, customNames: true, role: 'admin' },
   steps: [
     {
       caption: 'Sign in with your teacher account. Tap Friends.',
-      detail: 'Only group admins see Create a group. If you do not, ask the owner to make you an admin.',
+      detail: 'Only teachers see Your groups and Create a group. If you do not, tap Ask for teacher access on the Friends tab. The owner turns on class tools for your email.',
       shot: 'tab', tap: { text: 'Friends', sel: 'nav.tabs button', exact: true },
     },
     {
@@ -32,11 +32,11 @@ export default {
     },
     {
       caption: 'Tap Manage group, or scroll to Admin tools. Tick Show weekly lessons to this group.',
-      detail: 'This week's lessons tell learners which lessons to practise this week.',
+      detail: 'This week’s lessons tell learners which lessons to practise this week.',
       shot: 'focus', tap: { text: 'Show weekly lessons to this group', sel: 'label' },
     },
     {
-      caption: 'Tap the lessons to practise. Pick up to 5.',
+      caption: 'Choose this week’s lessons. Tap the lessons to practise. Pick up to 5.',
       shot: 'chapters', tap: { text: 'Lesson 1', sel: 'label' },
       action: async (h) => { await h.tap({ text: 'Lesson 2', sel: 'label' }) },
     },
@@ -55,7 +55,7 @@ export default {
     },
     {
       caption: 'Tap Make admin to let another teacher help run this group.',
-      detail: 'An admin can share the invite link, set this week's lessons and manage members. You stay the owner. Tap Remove admin to undo it.',
+      detail: 'An admin can share the invite link, set this week’s lessons and manage members. You stay the owner. Tap Remove admin to undo it.',
       shot: 'admin', tap: { text: 'Make admin', sel: 'button' },
     },
   ],

@@ -91,6 +91,7 @@ export const RULES = [
   ['e2e/lib/invite.mjs', ['invite']],
   ['e2e/lib/teacher.mjs', ['teacher']],
   ['e2e/lib/help.mjs', ['help']],
+  ['e2e/fixtures/help/**', ['help']],
   ['e2e/lib/settings.mjs', ['settings']],
   ['e2e/lib/mic.mjs', ['mic']],
   ['e2e/lib/a11y.mjs', ['a11y']],
