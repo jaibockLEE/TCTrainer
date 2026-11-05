@@ -80,6 +80,8 @@ const press = async (page, label, sel = 'button') => {
   if (!ok) throw new Error(`no enabled "${label}" button in ${sel}`)
 }
 const pressWhenReady = async (page, label, sel) => { await until(`button "${label}"`, () => press(page, label, sel).then(() => true, () => false)) }
+/** Opens a row of the Friends admin pages ('admin-tools', 'super-tools', 'members', 'lessons', 'invite'). */
+const pressRow = (page, row) => page.evaluate((row) => { const b = document.querySelector(`[data-admin-row="${row}"]`); if (!b) throw new Error('no row ' + row); b.scrollIntoView({ block: 'center' }); b.click() }, row)
 const textOf = (page, sel) => page.$eval(sel, (e) => e.innerText.replace(/\s+/g, ' ')).catch(() => '')
 const typeInto = async (page, sel, v) => { await page.focus(sel); await page.$eval(sel, (i) => i.select()); await page.keyboard.press('Backspace'); await page.type(sel, v) }
 const appDbReady = (page) => page.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 15_000 })
@@ -338,6 +340,11 @@ export async function realworker() {
     check('friend: no Focus ranking before the admin sets one', !(await F.page.evaluate(() => [...document.querySelectorAll('.lb-seg button')].some((b) => b.textContent === 'Focus'))))
 
     // weekly lessons, set by the admin in the app
+    // Admin tools is a page of its own: Weekly lessons is a row on it
+    await OWNER.page.waitForSelector('[data-admin-row=admin-tools]', { timeout: 20_000 })
+    await pressRow(OWNER.page, 'admin-tools')
+    await OWNER.page.waitForSelector('#lb-admin-h', { timeout: 10_000 })
+    await pressRow(OWNER.page, 'lessons')
     await OWNER.page.waitForSelector('.lb-focus-admin', { timeout: 20_000 })
     await until('the focus tool to load', () => OWNER.page.$('.lb-focus-admin input[type=checkbox]'))
     await OWNER.page.evaluate(() => document.querySelector('.lb-focus-admin .lb-check input').click())
@@ -359,6 +366,32 @@ export async function realworker() {
     await waitFn(F.page, () => document.querySelector('.lb-table caption')?.textContent.startsWith('Focus XP'), undefined, 15_000)
     const frow = await meRow(F.page)
     check('friend (Friends tab, Focus ranking): rank 1 with 40 XP (not the 60 of the week)', /^1\b/.test(frow) && /\b40\b/.test(frow) && !/\b60\b/.test(frow), frow)
+
+    // ---- the admin pages against the real Worker: Members loads by itself and lists both people; Super admin tools lists everyone -----------------
+    await press(OWNER.page, 'Back to Admin tools', '.lb-page > button')
+    await OWNER.page.waitForSelector('#lb-admin-h', { timeout: 10_000 })
+    await pressRow(OWNER.page, 'members')
+    await waitFn(OWNER.page, () => document.querySelectorAll('.lb-members-list li').length >= 2, undefined, 20_000)
+    const memTxt = await textOf(OWNER.page, '.lb-members-page')
+    check('Admin tools > Members (real Worker): the list loads by itself with the owner and the friend, no button to press first', !/Show members|Load members/.test(memTxt) && (await OWNER.page.$$eval('.lb-members-list li', (l) => l.length)) === 2, memTxt)
+    const everyone = await api(base, ownerCookie, 'GET', '/api/admin/users')
+    check('server: the owner lists everyone (full emails), no-store; a member is refused (403)', everyone.status === 200 && /no-store/.test(everyone.headers.get('cache-control') ?? '') && everyone.json.users.some((u) => u.email === FRIEND) && (await api(base, fCookie, 'GET', '/api/admin/users')).status === 403, JSON.stringify(everyone.json).slice(0, 300))
+    const fr = everyone.json.users.find((u) => u.email === FRIEND)
+    check('server: the friend is shown as a member of Real Class who is on the board (listed), 2 members', fr?.groups?.length === 1 && fr.groups[0].name === 'Real Class' && fr.groups[0].memberCount === 2 && fr.boardStatus === 'listed' && fr.deviceCount >= 1 && fr.role === 'user', JSON.stringify(fr))
+    await press(OWNER.page, 'Back to Admin tools', '.lb-page > button')
+    await OWNER.page.waitForSelector('#lb-admin-h', { timeout: 10_000 })
+    await press(OWNER.page, 'Back to Friends', '.lb-page > button')
+    await OWNER.page.waitForSelector('[data-admin-row=super-tools]', { timeout: 15_000 })
+    await pressRow(OWNER.page, 'super-tools')
+    await OWNER.page.waitForSelector('#lb-super-h', { timeout: 10_000 })
+    await waitFn(OWNER.page, () => document.querySelectorAll('.lb-people > li').length >= 2, undefined, 20_000)
+    await typeInto(OWNER.page, '.lb-super-controls input[type=search]', FRIEND.split('@')[0])
+    await waitFn(OWNER.page, () => document.querySelectorAll('.lb-people > li').length === 1, undefined, 20_000)
+    await OWNER.page.evaluate(() => document.querySelector('.lb-person').click())
+    await OWNER.page.waitForSelector('.lb-person-detail', { timeout: 10_000 })
+    const pd = await textOf(OWNER.page, '.lb-person-detail')
+    check('Super admin tools (real Worker): searching for the friend shows their full email, group, role and "On the board"', pd.includes(FRIEND) && /Real Class/.test(pd) && /2 members/.test(pd) && /On the board/.test(pd) && /Role User/.test(pd), pd)
+    await press(OWNER.page, 'Back to Friends', '.lb-page > button')
 
     // ---- (f) teacher access: ask in the app, the owner approves in the UI, the learner becomes an admin and creates a group -------------------------------
     const TD = await dev('teacher')
@@ -382,7 +415,7 @@ export async function realworker() {
     const queue = await api(base, ownerCookie, 'GET', '/api/admin/teacher-requests')
     check('teacher access: the owner (and only the owner) sees the full email, a nickname and the note', queue.json?.requests?.length === 1 && queue.json.requests[0].email === TEACHER && !!queue.json.requests[0].nickname && queue.json.requests[0].note === 'I teach Year 5 Mandarin' && (await api(base, tCookie, 'GET', '/api/admin/teacher-requests')).status === 403 && (await api(base, fCookie, 'GET', '/api/admin/teacher-requests')).status === 403, JSON.stringify(queue.json))
     // the owner, in the app
-    await tab(OWNER.page, 'Settings')
+    await openSettings(OWNER.page, 'Account')
     await OWNER.page.waitForSelector('.acct-requests', { timeout: 20_000 })
     await waitFn(OWNER.page, (email) => (document.querySelector('.acct-requests')?.innerText ?? '').includes(email), TEACHER, 15_000)
     check('teacher access (owner UI): the request is listed with the email and note, and the heading counts it', /1 request waiting/.test(await textOf(OWNER.page, '.acct-requests h4')) && /I teach Year 5 Mandarin/.test(await textOf(OWNER.page, '.acct-requests')))
