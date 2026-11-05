@@ -13,7 +13,11 @@ export default {
       shot: 'settings', tap: { text: 'Settings', sel: 'nav.tabs button', exact: true },
     },
     {
-      caption: 'Scroll down to Account. Tap the Email address box and type your email.',
+      caption: 'Tap Account.',
+      shot: 'account', tap: { text: 'Account', sel: '.settings-row' },
+    },
+    {
+      caption: 'Tap the Email address box and type your email.',
       detail: 'Use your own email. We only use it to send you a sign-in code.',
       shot: 'email', tap: EMAIL,
       action: async (h) => { await h.page.keyboard.type('maria.demo@example.com', { delay: h.video ? 80 : 0 }); await h.hold(400) },
@@ -44,7 +48,7 @@ export default {
       shot: 'sync', tap: { text: 'Sync now' },
     },
     {
-      caption: 'On your second phone or computer: open TC Trainer, go to Settings, and sign in with the same email.',
+      caption: 'On your second phone or computer: open TC Trainer, tap Settings, then Account, and sign in with the same email.',
       detail: 'Your lessons, words and streak come across. Use the same email on every device.',
       shot: 'second', highlight: '.account',
     },

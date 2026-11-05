@@ -34,6 +34,10 @@ export default {
       before: (h) => h.hideCard(),
     },
     {
+      caption: 'Tap Sound and speech.',
+      shot: 'soundrow', tap: { text: 'Sound and speech', sel: '.settings-row' },
+    },
+    {
       caption: 'Untick Let other apps’ audio keep playing.',
       detail: 'With this ticked, an iPhone on silent keeps TC Trainer quiet too. Unticking it lets the app play sound even on silent.',
       shot: 'audio', tap: { text: 'Let other apps', sel: 'label' },
@@ -44,9 +48,10 @@ export default {
     },
     {
       caption: 'To get the newest version, close the app completely and open it again.',
-      detail: 'If you see Update now at the top of the screen, tap it. Your version number is at the bottom of Settings, under Your data.',
+      detail: 'If you see Update now at the top of the screen, tap it. Your version number is in Settings, under Help and about.',
       shot: 'update', highlight: { text: 'Version', sel: 'p.note' },
       before: async (h) => {
+        await h.settingsTo('Help and about')
         await h.page.evaluate(() => { for (const p of document.querySelectorAll('p.note.small')) if (/^Version /.test(p.textContent)) p.textContent = 'Version (your version number)' })
       },
     },
@@ -58,10 +63,10 @@ export default {
       hold: 5000,
     },
     {
-      caption: 'No account? Back up first. In Settings, Your data, tap Download a backup.',
+      caption: 'No account? Back up first. In Settings, tap Your data, then tap Download a backup.',
       detail: 'The backup is a file with your progress and settings. Keep it safe, for example in your Files app or email it to yourself.',
       shot: 'backup', highlight: { text: 'Download a backup' },
-      before: async (h) => { await h.hideCard(); await h.reveal({ text: 'Download a backup' }, 0.35) },
+      before: async (h) => { await h.hideCard(); await h.settingsTo('Your data'); await h.reveal({ text: 'Download a backup' }, 0.35) },
     },
     {
       caption: 'On the new address, tap Restore from a backup and choose your file.',

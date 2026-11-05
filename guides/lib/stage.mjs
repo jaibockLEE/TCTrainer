@@ -149,6 +149,17 @@ function makeHelpers(s, o) {
       await sleep(s.video ? 400 : 120)
     },
     async hideCard() { await page.evaluate(() => document.getElementById('g-card')?.remove()); await sleep(s.video ? 300 : 80) },
+    /** Unrecorded shortcut: from anywhere in Settings, opens the page with this title (Settings is a list of pages). No dot, no ring. */
+    async settingsTo(title) {
+      await page.evaluate(() => {
+        const back = document.querySelector('.settings-back')
+        if (back) back.click(); else [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === 'Settings')?.click()
+      })
+      await page.waitForSelector('.settings-home', { visible: true, timeout: 10000 })
+      await page.evaluate((t) => { [...document.querySelectorAll('.settings-row')].find((r) => r.querySelector('.settings-row-title')?.textContent === t)?.click() }, title)
+      await page.waitForFunction((t) => document.querySelector('#settings-page-h')?.textContent === t, { timeout: 10000 }, title)
+      await sleep(s.video ? 400 : 120)
+    },
     async scrollTop() { await page.evaluate(() => window.scrollTo(0, 0)); await sleep(150) },
   }
   return h
