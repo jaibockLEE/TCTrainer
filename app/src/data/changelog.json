@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-11-05",
+    "title": "Friends, admin tools and guides",
+    "items": [
+      "Everyone in your group now shows on the Friends board, not just the top ten and the people near you.",
+      "Admin tools now open as their own pages with a Back button: Members, Weekly lessons, and Invite link and code.",
+      "The member list loads by itself as soon as you open it.",
+      "The owner has a new Super admin tools page in Friends to look up everyone who has signed up.",
+      "Teacher guides are now shown only to teachers.",
+      "Everyone can watch a new short guide on how to ask for teacher access."
+    ]
+  },
+  {
+    "date": "2026-11-05",
     "title": "Updates now install by themselves",
     "items": [
       "New versions of TC Trainer now install on their own, so you no longer need to press a button.",
