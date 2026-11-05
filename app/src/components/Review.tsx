@@ -131,7 +131,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     setSentences((q) => q.filter((x) => x.key !== item.key))
     setSentencesDone((n) => n + 1)
     const { xp } = recordSentence(item.key, passed, today())
-    try { await recordLessonAnswer('speaking', 1, xp ? XP_SENTENCE : 0) } catch { /* progress is best effort */ }
+    try { await recordLessonAnswer('speaking', 1, xp ? XP_SENTENCE : 0, new Date(), item.lessonId) } catch { /* progress is best effort */ }
     celebrateIfComplete()
   }
 
