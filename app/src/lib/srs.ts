@@ -23,6 +23,15 @@ export const MAX_CORRECT_PER_SESSION = 3
 /** Extra practice serves words answered correctly within this long after all the others. */
 const RECENTLY_RIGHT_MS = 60 * 60 * 1000
 
+/**
+ * The lesson that owns a word for XP and the weekly-lessons board: the lesson that FIRST taught it. A word that reappears in
+ * a later lesson has `repeatOf` pointing at the first teaching, so repeats credit that first lesson (the same rule as the
+ * guided lessons' new-word XP). Null for ids outside any lesson.
+ */
+export function xpLessonOfWordId(wordId: string): string | null {
+  return lessonOfWordId(WORDS_BY_ID.get(wordId)?.repeatOf ?? wordId)
+}
+
 /** Cards forgotten this many times are flagged as leeches. */
 export const LEECH_LAPSES = 6
 /** Learning steps due within this window stay in the current session. */
@@ -299,7 +308,7 @@ export async function rate(card: StudyCard, grade: Grade, durationMs: number, no
     if (award) { try { xp = await reviewXpFor(card, grade, now) } catch { /* best effort */ } }
     await db.reviews.add({ cardId: card.id, rating: grade, stateBefore: card.state, reviewedAt: now, durationMs })
     await recordAnswer(card.skill, now)
-    if (xp > 0) credited = await creditInTransaction('review', xp, now, lessonOfWordId(card.wordId))
+    if (xp > 0) credited = await creditInTransaction('review', xp, now, xpLessonOfWordId(card.wordId))
   })
   if (credited !== 0) notifyXpChanged()
   const tier = SKILL_TIER[card.skill]
