@@ -119,6 +119,11 @@ export interface SyllableResult {
   /** null when not graded (neutral tone, or no pitch found). */
   correct: boolean | null
   shape: Shape | null
+  /**
+   * How far the expected tone's fit was beyond what is accepted (<= 0 when correct). Lets the speech score
+   * tell a close miss from a clear one (lib/speech/adapt.ts). Absent when the syllable was not graded.
+   */
+  over?: number
 }
 
 export interface ToneResult {
@@ -155,8 +160,8 @@ export function classifyTones(
     if (e.tone === 5 || !shape) return { ...e, expected: e.tone, heard: null, correct: null, shape }
     const d = GRADED_TONES.map((t) => toneDistance(shape, t, position(i), best.shift, best.scale, slopeWeight))
     const heard = GRADED_TONES[d.indexOf(Math.min(...d))]
-    const correct = d[e.tone - 1] <= Math.min(...d) + margin
-    return { text: e.text, expected: e.tone, written: e.written, heard, correct, shape }
+    const over = d[e.tone - 1] - (Math.min(...d) + margin)
+    return { text: e.text, expected: e.tone, written: e.written, heard, correct: over <= 0, shape, over }
   })
   return { syllables, shift: best.shift }
 }
