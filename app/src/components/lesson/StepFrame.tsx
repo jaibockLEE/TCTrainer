@@ -214,7 +214,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
         <p className="gl-sheet-note">{verdict.mistakes} wrong pairing{verdict.mistakes === 1 ? '' : 's'}.</p>
       )}
       {step.explain && <p className="gl-sheet-note"><Mixed text={step.explain} /></p>}
-      {!ok && retry && <p className="gl-sheet-note">This one will come back later.</p>}
+      {!ok && retry && <p className="gl-sheet-note">{step.type === 'vocab-choice' && step.drill ? 'This one will come back next.' : 'This one will come back later.'}</p>}
       {heartLost && <p className="gl-sheet-note">You lost a heart.</p>}
       <button ref={button} type="button" className="primary gl-continue" onClick={go}>Continue</button>
     </div>

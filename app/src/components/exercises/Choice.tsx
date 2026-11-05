@@ -36,8 +36,8 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
     playWord(word)
   }, [options, answer, word, shownAt])
 
-  const verdict = done ? (correct ? 'Correct!' : 'Not quite. Here is the answer:') : ''
   const note = done && !correct && result?.fault ? PICK_FAULT_NOTE[result.fault] : ''
+  const verdict = done ? (correct ? 'Correct!' : `Not quite.${note ? ` ${note}` : ''} Here is the answer:`) : ''
   return (
     <>
       <div className="card">
@@ -64,7 +64,7 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
           {done && (
             <>
               <p className={`verdict ${correct ? 'right' : 'wrong'}`}>
-                {verdict}{note && <> {note}</>}
+                {verdict}
               </p>
               <WordAnswer word={word} showHanzi={false} />
             </>
