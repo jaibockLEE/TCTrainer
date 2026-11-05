@@ -40,6 +40,11 @@ export const RULES = [
   ['wrangler*.jsonc', ['account', 'board', 'invite', 'teacher', 'realworker']],
   // App features.
   ['app/src/components/Leaderboard*', ['board', 'invite', 'teacher', 'home']],
+  ['app/src/components/AdminTools*', ['board', 'teacher', 'invite', 'a11y']],
+  ['app/src/components/SuperAdminTools*', ['board', 'teacher']],
+  ['app/src/components/lbParts*', ['board', 'invite', 'teacher']],
+  ['app/src/components/useDepthHistory*', ['board', 'teacher', 'settings']],
+  ['app/src/lib/adminUsers*', ['board', 'teacher']],
   ['app/src/components/Teacher*', ['teacher', 'board', 'account']],
   ['app/src/components/teachers.css', ['teacher', 'board', 'a11y']],
   ['app/src/components/AdminsSection*', ['teacher', 'board', 'account']],

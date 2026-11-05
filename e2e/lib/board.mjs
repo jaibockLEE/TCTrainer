@@ -1426,3 +1426,194 @@ export async function boardTeacher() {
   check('teacher view suite: no page errors', errors.length === errors0, errors.slice(errors0).join(' | '))
   await ctx.close()
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Admin tools and Super admin tools as their own pages: rows, nested Back, auto-loading Members (loading, error, retry), Escape,
+// tab taps, the owner's list of everyone (search, sort, pages, detail), layout at 320/390 in light and dark.
+// ---------------------------------------------------------------------------------------------------------------------
+
+const goFriendsTab = async (p) => {
+  await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
+  await tab(p, 'Friends')
+  await p.waitForSelector('table.lb-table', { timeout: 8000 })
+}
+const histLevel = (p) => p.evaluate(() => Number(history.state?.tctFriendsNav) || 0)
+const adminCalled = (f, suffix) => f.calls.some((c) => c.path.endsWith(suffix) && c.path.startsWith('/api/board/groups/'))
+
+export async function boardAdminPages() {
+  console.log('\n== Friends: Admin tools and Super admin tools pages (rows, Back, auto-loading members, search, layout) ==')
+  const ctx = await env.browser.createBrowserContext()
+  const errors0 = errors.length
+
+  // ---- an admin: the row, nested Back, auto-load, deep rows ------------------------------------------------------------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'admin', ownClass: true, joined: true })
+    await goFriendsTab(p)
+    await waitText(p, /Admin tools/)
+    check('admin: Friends has an "Admin tools" row and no "Super admin tools" row', !!(await p.$('[data-admin-row=admin-tools]')) && !(await p.$('[data-admin-row=super-tools]')) && !/Super admin tools/.test((await lbText(p)) ?? ''))
+    check('admin: the board screen has no member list, lessons editor or invite code, and no member/invite/focus admin call was made', !(await p.$('.lb-members-list, .lb-focus-admin, .lb-code-panel')) && !adminCalled(f, '/members') && !adminCalled(f, '/invite'))
+    const h0 = await p.evaluate(() => history.length)
+    await openAdmin(p)
+    check('Admin tools opens one history entry', (await histLevel(p)) === 1 && (await p.evaluate(() => history.length)) === h0 + 1)
+    check('the list page has "Back to Friends" first, an h2 heading and the group name', /Back to Friends/.test(await p.$eval('.lb-page > button', (b) => b.getAttribute('aria-label'))) && (await p.$eval('#lb-admin-h', (h) => h.tagName)) === 'H2' && /Class 3B/.test(await p.$eval('.lb-page', (e) => e.innerText)))
+    await openTool(p, 'members', 'Members')
+    check('a tool page opens a second history entry and shows "Back to Admin tools" and the group', (await histLevel(p)) === 2 && /Back to Admin tools/.test(await p.$eval('.lb-page > button', (b) => b.getAttribute('aria-label'))) && /Class 3B/.test(await p.$eval('.lb-page', (e) => e.innerText)))
+    await waitFor(p, () => document.querySelectorAll('.lb-members-list li').length > 1)
+    check('Members: the list is there with no button to press first; the live region announced the count', (await p.$$eval('.lb-members-list li', (l) => l.length)) === 15 && /15 members/.test(await p.$eval('.lb-members-page [role=status]', (e) => e.textContent)))
+    await click(p, 'Back to Admin tools', '.lb-page > button')
+    await waitFor(p, () => !!document.querySelector('#lb-admin-h'))
+    check('in-app Back from a tool: the list again, one history entry left, focus on the Members row', (await histLevel(p)) === 1 && (await p.evaluate(() => document.activeElement?.dataset?.adminRow)) === 'members')
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    check('Escape on the list returns to Friends; no history entry is left and focus is on the Friends heading', (await histLevel(p)) === 0 && (await focusedId(p)) === 'lb-step-h')
+
+    // a slow load shows a loading state in a live region; a failure shows a calm message with Try again
+    f.membersDelay = 700
+    await openAdmin(p)
+    await openRow(p, 'members')
+    await waitFor(p, () => /Loading members/.test(document.querySelector('.lb-members-page [role=status]')?.textContent ?? ''))
+    check('Members while loading: "Loading members..." in a polite live region and no list yet', !(await p.$('.lb-members-list')) && (await p.$eval('.lb-members-page [role=status]', (e) => e.getAttribute('aria-live'))) === 'polite')
+    await waitFor(p, () => !!document.querySelector('.lb-members-list'))
+    await toFriends(p)
+    f.membersDelay = 0; f.membersFail = 1
+    await openAdmin(p)
+    await openRow(p, 'members')
+    await waitFor(p, () => !!document.querySelector('.lb-members-page .lb-error'))
+    const failText = await p.$eval('.lb-members-page', (e) => e.innerText)
+    check('Members failing to load: one calm sentence, an alert, a Try again button (44px), no list', /Something went wrong/.test(failText) && !(await p.$('.lb-members-list')) && (await p.$eval('.lb-members-page .buttons button', (b) => b.textContent === 'Try again' && b.getBoundingClientRect().height >= 43.5)))
+    await click(p, 'Try again', '.lb-members-page button')
+    await waitFor(p, () => !!document.querySelector('.lb-members-list'))
+    check('Try again loads the members and the error goes away', !(await p.$('.lb-members-page .lb-error')) && (await p.$$eval('.lb-members-list li', (l) => l.length)) === 15)
+    // the browser's Back twice
+    await p.goBack()
+    await waitFor(p, () => !!document.querySelector('#lb-admin-h') && !document.querySelector('#lb-admin-sub-h'))
+    await p.goBack()
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    check('browser Back twice: Members -> Admin tools -> Friends', (await histLevel(p)) === 0 && !(await p.$('.lb-page')))
+    // a tab tap from a tool page returns to the board and leaves no stale history entries
+    await openAdmin(p)
+    await openRow(p, 'invite')
+    await p.waitForSelector('.lb-code-panel')
+    await tab(p, 'Friends')
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    check('tapping the Friends tab on a tool page returns to the board and pops both history entries', !(await p.$('.lb-page')) && (await histLevel(p)) === 0)
+    await p.close()
+  }
+
+  // ---- owner: Super admin tools --------------------------------------------------------------------------------------------------
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'super', joined: true })
+    await goFriendsTab(p)
+    await waitText(p, /Super admin tools/)
+    check('owner: Friends has both "Admin tools" and "Super admin tools"', !!(await p.$('[data-admin-row=admin-tools]')) && !!(await p.$('[data-admin-row=super-tools]')))
+    check('owner: no list of people is fetched until Super admin tools opens', !f.calls.some((c) => c.path === '/api/admin/users'))
+    await openRow(p, 'super-tools')
+    await p.waitForSelector('#lb-super-h', { timeout: 6000 })
+    await waitFor(p, () => document.querySelectorAll('.lb-people > li').length === 50)
+    check('Super admin tools: its own page with focus on the heading, Back to Friends, one history entry', (await focusedId(p)) === 'lb-super-h' && /Back to Friends/.test(await p.$eval('.lb-page > button', (b) => b.getAttribute('aria-label'))) && (await histLevel(p)) === 1)
+    check('it lists 50 people on page 1 with their full email and says "Showing 1 to 50 of 61 people."', /Showing 1 to 50 of 61 people\./.test(await p.$eval('.lb-super-status', (e) => e.textContent)) && /di\.solo@example\.com/.test(await p.$eval('.lb-people', (e) => e.innerText)))
+    const first = f.calls.find((c) => c.path === '/api/admin/users')
+    check('the request is GET /api/admin/users?sort=newest&page=1 (no search text) and nothing is written', first?.m === 'GET' && first.query.sort === 'newest' && first.query.page === '1' && first.query.query === undefined && !f.calls.some((c) => c.m !== 'GET' && c.path.startsWith('/api/admin')), JSON.stringify(first?.query))
+    check('Previous page is disabled on page 1 and "Page 1 of 2" is text', await p.$eval('.lb-pager button', (b) => b.disabled) && /Page 1 of 2/.test(await p.$eval('.lb-pager', (e) => e.innerText)))
+    await p.evaluate(() => [...document.querySelectorAll('.lb-person')].find((b) => /Cy Flagged/.test(b.textContent))?.click())
+    await waitFor(p, () => !!document.querySelector('.lb-person-detail'))
+    const det = await p.$eval('.lb-person-detail', (e) => e.innerText.replace(/\s+/g, ' '))
+    check('detail panel: nickname, full email, registered and age, last active, devices, role, groups with member count and board standing', /Cy Flagged/.test(det) && /cy\.flagged@example\.com/.test(det) && /Registered/.test(det) && /20 days ago/.test(det) && /Devices signed in 3/.test(det) && /Role User/.test(det) && /Class 3B/.test(det) && /15 members/.test(det) && /Not shown to others/.test(det), det)
+    check('the row is a button with aria-expanded=true controlling the panel', await p.$eval('.lb-person[aria-expanded=true]', (b) => b.getAttribute('aria-controls') === document.querySelector('.lb-person-detail').id))
+    await p.evaluate(() => [...document.querySelectorAll('.lb-person')].find((b) => /Ben Learner/.test(b.textContent))?.click())
+    await waitFor(p, () => /Ben Learner/.test(document.querySelector('.lb-person-detail')?.innerText ?? ''))
+    const det2 = await p.$eval('.lb-person-detail', (e) => e.innerText.replace(/\s+/g, ' '))
+    check('another person: two groups, one "0 XP this week (no score yet)" and one "On the board"', /Class 3B/.test(det2) && /Study Club/.test(det2) && /0 XP this week/.test(det2) && /On the board/.test(det2), det2)
+    await click(p, 'Next page', '.lb-pager button')
+    await waitFor(p, () => document.querySelectorAll('.lb-people > li').length === 11)
+    check('Next page: the second page holds the other 11 people and the request says page=2', /Showing 51 to 61 of 61 people\./.test(await p.$eval('.lb-super-status', (e) => e.textContent)) && f.calls.filter((c) => c.path === '/api/admin/users').pop().query.page === '2' && (await p.$$eval('.lb-pager button', (bs) => bs[1].disabled)))
+    await p.type('.lb-super-controls input[type=search]', 'flagged')
+    await waitFor(p, () => document.querySelectorAll('.lb-people > li').length === 1)
+    const sq = f.calls.filter((c) => c.path === '/api/admin/users').pop()
+    check('search by nickname or email: one match, back on page 1, the request carries query=flagged', /Cy Flagged/.test(await p.$eval('.lb-people', (e) => e.innerText)) && sq.query.query === 'flagged' && sq.query.page === '1' && /Showing 1 to 1 of 1 people\./.test(await p.$eval('.lb-super-status', (e) => e.textContent)))
+    await p.$eval('.lb-super-controls input[type=search]', (i) => { i.focus(); i.select() })
+    await p.type('.lb-super-controls input[type=search]', 'nobody-like-this')
+    await waitFor(p, () => /Nobody matches/.test(document.querySelector('.lb-super-status')?.textContent ?? ''))
+    check('no match: a calm line in the live region, no list, no pager', !(await p.$('.lb-people')) && !(await p.$('.lb-pager')))
+    await p.$eval('.lb-super-controls input[type=search]', (i) => { i.focus(); i.select() })
+    await p.keyboard.press('Backspace')
+    await waitFor(p, () => document.querySelectorAll('.lb-people > li').length === 50)
+    await p.select('.lb-super-controls select', 'active')
+    await waitFor(p, () => /ana\.teacher/.test(document.querySelector('.lb-people > li')?.innerText ?? ''))
+    const sa = f.calls.filter((c) => c.path === '/api/admin/users').pop()
+    check('sort by Last active asks the server (sort=active, page 1) and the most recently active person is first', sa.query.sort === 'active' && sa.query.page === '1')
+    f.usersFail = 1
+    await p.select('.lb-super-controls select', 'newest')
+    await waitFor(p, () => !!document.querySelector('.lb-page .lb-error'))
+    check('a failed load says so calmly, with a Try again button', /Couldn't load|Something went wrong/.test(await p.$eval('.lb-page', (e) => e.innerText)))
+    await click(p, 'Try again', '.lb-page button')
+    await waitFor(p, () => document.querySelectorAll('.lb-people > li').length === 50 && !document.querySelector('.lb-page .lb-error'))
+    check('Try again recovers and the list is back', (await p.$$eval('.lb-people > li', (l) => l.length)) === 50)
+    await p.goBack()
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    check('browser Back from Super admin tools returns to Friends', !(await p.$('.lb-page')) && (await histLevel(p)) === 0)
+    await p.close()
+  }
+  // an admin who is not the owner never gets the people list
+  {
+    const p = await newPage(ctx, { tag: TAG })
+    const f = await open(p, { role: 'admin', ownClass: true, joined: true })
+    await goFriendsTab(p)
+    await waitText(p, /Admin tools/)
+    const status = await p.evaluate(async () => (await fetch('/api/admin/users')).status)
+    check('an admin who is not the owner: the people list answers 403 and the app never asked for it', status === 403 && f.calls.filter((c) => c.path === '/api/admin/users').length === 1 && !(await p.$('[data-admin-row=super-tools]')))
+    await p.close()
+  }
+
+  // ---- layout: 390 and 320, light and dark ---------------------------------------------------------------------------------------------
+  for (const w of [390, 320]) {
+    for (const scheme of ['light', 'dark']) {
+      const lctx = await env.browser.createBrowserContext()
+      const p = await newPage(lctx, { tag: TAG, width: w, scheme })
+      await open(p, { role: 'super', joined: true, ownClass: true, customNames: true })
+      await goFriendsTab(p)
+      await waitText(p, /Super admin tools/)
+      const fits = async (name) => {
+        check(`${name} (${w}px, ${scheme}): no horizontal overflow`, await noOverflow(p))
+        check(`${name} (${w}px, ${scheme}): every control is at least 44px tall and inside the viewport`, await p.$$eval('.lb button, .lb select, .lb input:not([type=radio]):not([type=checkbox])', (els) => els.filter((e) => e.offsetParent && !e.closest('.visually-hidden')).every((e) => { const r = e.getBoundingClientRect(); return r.height >= 43.5 && r.left >= -0.5 && r.right <= window.innerWidth + 0.5 })))
+        const ho = await p.evaluate(headingOutline)
+        check(`${name} (${w}px, ${scheme}): one h1 and heading levels in order`, ho.h1 === 1 && ho.jumps.length === 0, JSON.stringify(ho))
+      }
+      await fits('Friends with the admin rows')
+      await openRow(p, 'admin-tools'); await p.waitForSelector('#lb-admin-h')
+      await fits('Admin tools list')
+      await snap(p, `admin-list-${scheme}-${w}`)
+      await openTool(p, 'members', 'Members')
+      await waitFor(p, () => document.querySelectorAll('.lb-members-list li').length > 1)
+      await memberRow(p, 'Calm Panda')
+      await fits('Members (a row expanded)')
+      await snap(p, `admin-members-page-${scheme}-${w}`)
+      await click(p, 'Back to Admin tools', '.lb-page > button')
+      await openTool(p, 'invite', 'Invite link and code')
+      await p.waitForSelector('.lb-code-panel')
+      await fits('Invite link and code')
+      await snap(p, `admin-invite-${scheme}-${w}`)
+      await click(p, 'Back to Admin tools', '.lb-page > button')
+      await openTool(p, 'lessons', 'Weekly lessons')
+      await p.waitForSelector('.lb-focus-admin')
+      await fits('Weekly lessons')
+      await toFriends(p)
+      await openRow(p, 'super-tools'); await p.waitForSelector('#lb-super-h')
+      await waitFor(p, () => document.querySelectorAll('.lb-people > li').length === 50)
+      await p.evaluate(() => [...document.querySelectorAll('.lb-person')].find((b) => /Ben Learner/.test(b.textContent))?.click())
+      await waitFor(p, () => !!document.querySelector('.lb-person-detail'))
+      await fits('Super admin tools (a person expanded)')
+      check(`Super admin tools (${w}px, ${scheme}): long emails stay inside their rows`, await p.$$eval('.lb-person-mail, .lb-person-mail-full', (els) => els.filter((e) => e.offsetParent).every((e) => e.getBoundingClientRect().right <= window.innerWidth + 0.5)))
+      await snap(p, `super-people-${scheme}-${w}`)
+      await lctx.close()
+    }
+  }
+
+  for (let i = errors.length - 1; i >= errors0; i--) {
+    if (errors[i].startsWith(TAG) && /Failed to load resource: the server responded with a status of 4(00|01|03|04|29)|status of 500/.test(errors[i])) errors.splice(i, 1)
+  }
+  check('admin pages suite: no page errors', errors.length === errors0, errors.slice(errors0).join(' | '))
+  await ctx.close()
+}

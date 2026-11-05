@@ -121,7 +121,7 @@ function PersonDetail({ u, now }: { u: UserInfo; now: number }) {
         <div><dt>Board</dt><dd>{SUPER.overall[u.boardStatus]}</dd></div>
         {u.teacherRequest && <div><dt>Teacher access</dt><dd>{SUPER.request[u.teacherRequest.status].replace('Teacher access: ', '')} (asked {fmtDate(u.teacherRequest.created)})</dd></div>}
       </dl>
-      <h4 className="lb-person-h">Groups</h4>
+      <h3 className="lb-person-h">Groups</h3>
       {u.groups.length === 0
         ? <p className="note small">Not in any group.</p>
         : (
