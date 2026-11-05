@@ -1,9 +1,9 @@
 // Wrong answers for generated lesson steps. Same ideas as lib/distractors.ts,
 // but every choice comes from an injected rng and word pool, so a seed always
 // yields the same plan (distractors.ts uses Math.random and the global word list).
-// Exports: DistractCtx, hanziText, hanziLength, neighbours, pinyinChoices,
+// Exports: DistractCtx, hanziText, hanziLength, neighbours, pinyinPickChoices,
 // meaningChoices, hanziOptions, clozeOptions, lineDistractors, buildBank.
-import { parsePinyin, withSyllableTone, type Tone } from '../pinyin.ts'
+import { pinyinPickOptions, syllablesOf } from '../pinyinPick.ts'
 import { displayPinyin } from '../distractors.ts'
 import { writtenForm, type Word } from '../vocab.ts'
 import type { Dialogue, DialogueLine, LessonFile, Seg } from './types.ts'
@@ -33,28 +33,25 @@ export function neighbours(dc: DistractCtx, anchor: { book: number; lesson: numb
   return shuffle(dc.rng, eligible).sort((a, b) => Math.abs(position(a) - at) - Math.abs(position(b) - at))
 }
 
-const syllableCount = (p: string) => parsePinyin(p).filter((t) => t.kind === 'syllable').length
+const poolSyllables = new WeakMap<readonly Word[], string[]>()
+/** Every base syllable the word list uses, sorted: the "syllable inventory in the data" that small lessons fall back to. */
+function syllableInventory(pool: readonly Word[]): string[] {
+  let inv = poolSyllables.get(pool)
+  if (!inv) {
+    inv = [...new Set(pool.flatMap((w) => syllablesOf(displayPinyin(w).split('/')[0]).map((s) => s.base)))].sort()
+    poolSyllables.set(pool, inv)
+  }
+  return inv
+}
 
-/** Up to four pinyin options: the answer, tone-changed versions of it, then other words' pinyin. Shuffled. */
-export function pinyinChoices(dc: DistractCtx, w: Word): string[] {
-  const answer = displayPinyin(w)
-  const seen = new Map<string, string>([[lc(answer), answer]])
-  const tokens = parsePinyin(answer)
-  const syllables = tokens.flatMap((t, i) => (t.kind === 'syllable' ? [i] : []))
-  for (let tries = 0; tries < 20 && seen.size < 3 && syllables.length; tries++) {
-    const i = syllables[Math.floor(dc.rng() * syllables.length)]
-    const current = (tokens[i] as { tone: Tone }).tone
-    const others = ([1, 2, 3, 4, 5] as Tone[]).filter((t) => t !== current && (t !== 5 || syllables.length > 1))
-    const v = withSyllableTone(tokens, i, others[Math.floor(dc.rng() * others.length)])
-    if (!seen.has(lc(v))) seen.set(lc(v), v)
-  }
-  const count = syllableCount(answer)
-  const others = neighbours(dc, w, (x) => x.id === w.id || x.hanzi === w.hanzi).map(displayPinyin)
-  for (const p of [...others.filter((p) => syllableCount(p) === count), ...others]) {
-    if (seen.size >= 4) break
-    if (!seen.has(lc(p))) seen.set(lc(p), p)
-  }
-  return shuffle(dc.rng, [...seen.values()])
+/**
+ * Up to four TONELESS pinyin options for "tap the tone on the right pinyin" (lib/pinyinPick.ts): the answer's
+ * sound plus different pinyin from nearby lessons (same syllable count and look-alikes first), then the syllable
+ * inventory. Never two options with the same base syllables, never a tone-only variant of the answer. Shuffled.
+ */
+export function pinyinPickChoices(dc: DistractCtx, w: Word): string[] {
+  const others = neighbours(dc, w, (x) => x.id === w.id || x.hanzi === w.hanzi).slice(0, 60).map(displayPinyin)
+  return pinyinPickOptions(displayPinyin(w), others, dc.rng, syllableInventory(dc.pool))
 }
 
 /** Up to four English options: the answer and other words' meanings, mostly from nearby lessons. Shuffled. */

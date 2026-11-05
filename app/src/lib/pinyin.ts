@@ -36,6 +36,9 @@ const ZERO_INITIAL = [
 const VALID = new Set<string>(ZERO_INITIAL)
 for (const i of INITIALS) for (const f of FINALS) VALID.add(i + f)
 
+/** Every syllable the parser accepts (permissive: some never occur in Mandarin). Sorted, so callers stay deterministic. */
+export const ALL_SYLLABLES: readonly string[] = [...VALID].sort()
+
 const MAX_SYLLABLE = 6
 
 interface Letter { ch: string; base: string; tone: Tone | null }
@@ -168,7 +171,7 @@ export function toZhuyin(text: string): string {
 const MARKS: Record<string, string> = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', ü: 'ǖǘǚǜ' }
 
 /** Removes tone marks, keeping letter case. */
-function stripTones(text: string): string {
+export function stripTones(text: string): string {
   return [...text].map((ch) => {
     const t = TONED[ch]
     if (!t) return ch

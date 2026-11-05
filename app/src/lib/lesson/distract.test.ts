@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { WORDS } from '../vocab'
+import { displayPinyin } from '../distractors'
+import { optionText, syllablesOf } from '../pinyinPick'
 import type { Word } from '../vocab'
 import mini from './__fixtures__/mini.json'
-import { buildBank, clozeOptions, hanziLength, hanziOptions, hanziText, lineDistractors, meaningChoices, pinyinChoices, type DistractCtx } from './distract'
+import { buildBank, clozeOptions, hanziLength, hanziOptions, hanziText, lineDistractors, meaningChoices, pinyinPickChoices, type DistractCtx } from './distract'
 import { mulberry32 } from './rng'
 import type { DialogueLine, LessonFile, Seg } from './types'
 
@@ -13,22 +15,65 @@ const l45 = WORDS.filter((w) => w.book === 4 && w.lesson === 5)
 const seg = (h: string, p = h, wordId?: string): Seg => ({ h, p, ...(wordId ? { wordId } : {}) })
 const mkWord = (id: string, hanzi: string, pinyin: string, english: string, extra: Partial<Word> = {}): Word => ({ id, book: 7, lesson: 1, order: 1, hanzi, pinyin, english, ...extra })
 
-describe('pinyinChoices / meaningChoices', () => {
+describe('pinyinPickChoices', () => {
+  const baseKey = (p: string) => syllablesOf(p).map((x) => x.base).join(' ')
+  it('gives four toneless options with different base syllables, the answer sound once, deterministically', () => {
+    for (const w of l45) {
+      const o = pinyinPickChoices(dc(3), w)
+      expect(o).toHaveLength(4)
+      expect(o.filter((x) => x === optionText(displayPinyin(w).split('/')[0]))).toHaveLength(1)
+      expect(new Set(o.map(baseKey)).size).toBe(4)
+      for (const x of o) expect(x).toBe(x.toLowerCase()), expect(x).not.toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/)
+      expect(pinyinPickChoices(dc(3), w)).toEqual(o)
+    }
+  })
+  it('never offers a tone-only variant of the answer, over every word of several books', () => {
+    for (const w of STUDY.filter((x) => x.lesson % 4 === 0)) {
+      const own = baseKey(displayPinyin(w).split('/')[0])
+      const o = pinyinPickChoices(dc(w.order + 1), w)
+      expect(o.filter((x) => baseKey(x) === own), w.id).toHaveLength(1)
+    }
+  }, 30_000)
+  it('draws look-alikes of the same length first', () => {
+    const w = mkWord('x', '你好', 'nǐ hǎo', 'hello')
+    for (const x of pinyinPickChoices(dc(2), w)) expect(syllablesOf(x)).toHaveLength(2)
+  })
+  it('puts the answer in different positions for different seeds', () => {
+    const w = l45[0]
+    const at = new Set(Array.from({ length: 30 }, (_, i) => pinyinPickChoices(dc(i + 1), w).indexOf(optionText(displayPinyin(w).split('/')[0]))))
+    expect(at.size).toBeGreaterThan(1)
+  })
+  it('handles the neutral tone, erhua and a two-reading answer', () => {
+    const neutral = mkWord('n', '嗎', 'ma', 'question particle')
+    expect(pinyinPickChoices(dc(1), neutral)).toContain('ma')
+    const erhua = mkWord('e', '花兒', 'huār', 'flower')
+    const o = pinyinPickChoices(dc(1), erhua)
+    expect(o).toContain('huar')
+  })
+  it('a two-reading answer offers its first reading and never the second as a distractor', () => {
+    const w = mkWord('p', '行', 'xíng / háng', 'to walk / row')
+    const o = pinyinPickChoices(dc(1), w)
+    expect(o).toContain('xing')
+    expect(o).not.toContain('hang')
+  })
+  it('falls back to the syllable inventory when the pool has nothing else (a tiny lesson)', () => {
+    const w = mkWord('x', '好', 'hǎo', 'good')
+    const o = pinyinPickChoices(dc(1, { pool: [w] }), w)
+    expect(o).toHaveLength(4)
+    expect(new Set(o).size).toBe(4)
+    expect(o).toContain('hao')
+    expect(pinyinPickChoices(dc(1, { pool: [w] }), w)).toEqual(o)
+  })
+})
+
+describe('meaningChoices', () => {
   it('contain the answer once, are unique, at most four, and are deterministic', () => {
     for (const w of l45) {
-      const p = pinyinChoices(dc(3), w), m = meaningChoices(dc(3), w)
-      expect(p).toHaveLength(4)
-      expect(new Set(p.map((x) => x.toLowerCase())).size).toBe(4)
+      const m = meaningChoices(dc(3), w)
       expect(m).toHaveLength(4)
       expect(new Set(m).size).toBe(4)
       expect(m).toContain(w.english)
-      expect(pinyinChoices(dc(3), w)).toEqual(p)
     }
-  })
-  it('include tone-changed versions of the answer', () => {
-    const w = mkWord('x', '你好', 'nǐ hǎo', 'hello')
-    const p = pinyinChoices(dc(2), w)
-    expect(p.filter((x) => x !== 'nǐ hǎo' && /hǎo|nǐ|hāo|hào|háo|ni|nī|ní|nì/.test(x)).length).toBeGreaterThan(0)
   })
   it('never offer a word with the same hanzi or meaning as the answer', () => {
     const w = mkWord('x', '好', 'hǎo', 'good')
@@ -47,9 +92,6 @@ describe('pinyinChoices / meaningChoices', () => {
   it('degrade to fewer options with a tiny pool, never to duplicates', () => {
     const w = mkWord('x', '好', 'hǎo', 'good')
     expect(meaningChoices(dc(1, { pool: [w] }), w)).toEqual(['good'])
-    const p = pinyinChoices(dc(1, { pool: [w] }), w)
-    expect(new Set(p).size).toBe(p.length)
-    expect(p).toContain('hǎo')
   })
 })
 

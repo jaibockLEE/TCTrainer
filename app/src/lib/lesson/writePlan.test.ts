@@ -72,7 +72,7 @@ describe('buildPlan: write block', () => {
   it('never trims write steps and does not count them toward maxExercises', () => {
     const plan = buildPlan(lesson, base(5, { maxExercises: 10 }))
     expect(writes(plan)).toHaveLength(writes(buildPlan(lesson, base(5, { maxExercises: 200 }))).length)
-    const graded = plan.filter((s) => !TEACH.includes(s.type) && s.type !== 'write-word')
+    const graded = plan.filter((s) => !TEACH.includes(s.type) && s.type !== 'write-word' && !(s.type === 'vocab-choice' && s.drill))
     expect(graded.length).toBeLessThanOrEqual(10)
   })
 

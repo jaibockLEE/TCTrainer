@@ -3,6 +3,7 @@
 // syntax only and no DOM, so Node can import it directly.
 // Exports: ValidationResult, validateLesson(x). Errors are "path: message"
 // strings such as "dialogues[0].lines[1].segs: segment text must join to hanzi".
+import { optionText } from '../pinyinPick.ts'
 import type { ClipRef, DialogueLine, LessonFile, Seg } from './types.ts'
 import { LESSON_SCHEMA } from './types.ts'
 
@@ -267,7 +268,9 @@ export function validateLesson(input: unknown): ValidationResult {
           const wordId = str(s, 'wordId', p)
           if (!isStr(s.mode) || !VOCAB_MODES.includes(s.mode)) err(`${p}.mode`, `expected one of ${VOCAB_MODES.join(', ')}`)
           const answer = str(s, 'answer', p)
-          if (wordId && answer) once(s.options, answer, p)
+          if (s.pick !== undefined && s.pick !== 'tone') err(`${p}.pick`, "expected 'tone' when present")
+          // Tone-button steps: toneless options, the answer's sound among them once.
+          if (wordId && answer) once(s.options, s.pick === 'tone' ? optionText(answer.split('/')[0]) : answer, p)
           break
         }
         case 'translate-choice': {

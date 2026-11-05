@@ -33,7 +33,8 @@ const optionOrder = (s: ExerciseStep): string => {
     default: return ''
   }
 }
-const withIds = (p: PlanStep[]) => exercises(p).filter((s) => s.type !== 'speak-line')
+// A new word's drill steps are the same in every run (fixed order, fixed modes, by design): variety is judged on the rest.
+const withIds = (p: PlanStep[]) => exercises(p).filter((s) => s.type !== 'speak-line' && !(s.type === 'vocab-choice' && s.drill))
 
 function overlap(a: PlanStep[], b: PlanStep[]) {
   const A = withIds(a), B = withIds(b)

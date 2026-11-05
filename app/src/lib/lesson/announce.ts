@@ -1,5 +1,6 @@
 // What a screen reader hears when a guided-lesson answer is graded (A14). The feedback sheet is a plain group that
 // is read only when the user navigates to it, so the same facts go through the polite live region as well.
+import { PICK_FAULT_NOTE } from '../pinyinPick.ts'
 import type { Verdict } from './grade.ts'
 import type { ExerciseStep } from './steps.ts'
 
@@ -12,6 +13,7 @@ export function verdictAnnouncement(step: ExerciseStep, verdict: Verdict, hearts
   if (verdict.partial) return `Almost there. Score ${verdict.score}. Partial credit, and no heart lost.`
   if (verdict.correct) return verdict.score !== undefined ? `Correct. Score ${verdict.score}.` : 'Correct.'
   const parts = ['Not quite.']
+  if (verdict.pinyinFault) parts.push(PICK_FAULT_NOTE[verdict.pinyinFault])
   if (step.type === 'match-pairs') {
     if (verdict.mistakes) parts.push(`${verdict.mistakes} wrong pairing${verdict.mistakes === 1 ? '' : 's'}.`)
   } else if (verdict.expected) {

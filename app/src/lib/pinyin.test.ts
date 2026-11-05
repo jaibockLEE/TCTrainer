@@ -36,13 +36,14 @@ describe('retone', () => {
 })
 
 describe('distractors', () => {
-  it('gives four distinct options including the answer for every word', async () => {
-    const { pinyinOptions, meaningOptions, displayPinyin } = await import('./distractors')
+  it('gives four distinct options (toneless pinyin, the answer sound among them) for every word', async () => {
+    const { optionText } = await import('./pinyinPick')
+    const { pinyinPickOptionsFor, meaningOptions, displayPinyin } = await import('./distractors')
     const { STUDY_WORDS } = await import('./vocab')
     for (const w of STUDY_WORDS) {
-      const p = pinyinOptions(w)
+      const p = pinyinPickOptionsFor(w)
       expect(new Set(p).size, w.hanzi).toBe(4)
-      expect(p).toContain(displayPinyin(w))
+      expect(p).toContain(optionText(displayPinyin(w).split('/')[0]))
       const m = meaningOptions(w)
       expect(new Set(m).size, w.hanzi).toBe(4)
       expect(m).toContain(w.english)

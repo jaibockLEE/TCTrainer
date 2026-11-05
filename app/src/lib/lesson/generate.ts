@@ -8,9 +8,10 @@ import { displayPinyin } from '../distractors.ts'
 import { wordWeight } from '../mastery.ts'
 import type { Word } from '../vocab.ts'
 import {
-  buildBank, clozeOptions, hanziLength, hanziOptions, hanziText, lineDistractors, meaningChoices, pinyinChoices,
+  buildBank, clozeOptions, hanziLength, hanziOptions, hanziText, lineDistractors, meaningChoices, pinyinPickChoices,
   type DistractCtx,
 } from './distract.ts'
+import { optionText } from '../pinyinPick.ts'
 import { shuffle, type Rng } from './rng.ts'
 import type { ExerciseStep, PlanStep, VocabMode } from './steps.ts'
 import { WRITE_REPS } from './writeScore.ts'
@@ -49,12 +50,26 @@ const INTRO_SKIP_LEVEL = 3
 const EXTRA_QUIZ_WEIGHT = 2.2
 /** Every question mode a word can be quizzed in; each run draws them in a fresh random order. */
 const QUIZ_MODES: VocabMode[] = ['hanzi-meaning', 'audio-meaning', 'hanzi-pinyin', 'meaning-hanzi', 'audio-pinyin', 'audio-hanzi']
+/**
+ * A new word is drilled on its own right after its intro card: hear it and pick the meaning, then see it and pick the
+ * pinyin (by tapping the tone). Everything before the first match-pairs is drill, so the words are known one by one
+ * before they are paired.
+ */
+const DRILL_MODES: VocabMode[] = ['audio-meaning', 'hanzi-pinyin']
+/**
+ * Most new words drilled after ONE intro card. Only matters when `generate.introBatch` is large (the default card
+ * holds 4): the words over the cap wait and are drilled after the NEXT card (or at the end of the vocab block, which
+ * drains the rest), and stay out of match-pairs until they have been drilled.
+ */
+export const DRILL_MAX_PER_BLOCK = 8
 const lc = (x: string) => x.toLowerCase()
 const MAX_TILES = 12
 const MAX_SPEAK_SYLLABLES = 8
 const TEACH = new Set<PlanStep['type']>(['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue'])
 const isTeach = (s: PlanStep) => TEACH.has(s.type)
 const isWrite = (s: PlanStep) => s.type === 'write-word'
+/** A new word's drill step: fixed in place and exempt from trimming and from the exercise budget (see trim). */
+const isDrill = (s: PlanStep) => s.type === 'vocab-choice' && s.drill === true
 const isPunct = (s: Seg) => s.p === ''
 const clip = (l: { audio?: ClipRef; tts?: string }) => ({
   ...(l.audio ? { audio: { ...l.audio } } : {}),
@@ -118,14 +133,19 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   }
 
   // ---------------------------------------------------------------- vocab
-  function vocabChoice(w: Word, mode: VocabMode): Ex<'vocab-choice'> | null {
+  function vocabChoice(w: Word, mode: VocabMode, drill = false): Ex<'vocab-choice'> | null {
     const kind = mode.endsWith('meaning') ? 'meaning' : mode.endsWith('pinyin') ? 'pinyin' : 'hanzi'
     const answer = kind === 'meaning' ? w.english : kind === 'pinyin' ? displayPinyin(w) : hanziText(w)
-    const options = kind === 'meaning' ? meaningChoices(dc, w) : kind === 'pinyin' ? pinyinChoices(dc, w) : hanziOptions(dc, w)
-    if (!answer || options.length < 2 || options.filter((o) => o === answer).length !== 1) return null
+    const options = kind === 'meaning' ? meaningChoices(dc, w) : kind === 'pinyin' ? pinyinPickChoices(dc, w) : hanziOptions(dc, w)
+    // Pinyin answers: the options are toneless and the learner taps a tone, so the answer's option is its sound.
+    const own = kind === 'pinyin' ? optionText(answer.split('/')[0]) : answer
+    if (!answer || !own || options.length < 2 || options.filter((o) => o === own).length !== 1) return null
     // Heard hanzi: another option that sounds the same would make two answers.
     if (mode === 'audio-hanzi' && dc.pool.some((x) => x.id !== w.id && options.includes(hanziText(x)) && lc(displayPinyin(x)) === lc(displayPinyin(w)))) return null
-    return { id: uid(`vocab-choice:${w.id}:${mode}`), type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: w.id, mode, options, answer }
+    return {
+      id: uid(`vocab-choice:${w.id}:${drill ? 'drill-' : ''}${mode}`), type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: w.id, mode, options, answer,
+      ...(kind === 'pinyin' ? { pick: 'tone' as const } : {}), ...(drill ? { drill: true as const } : {}),
+    }
   }
 
   /** Draws question modes from a reshuffled deck: spread across modes, avoiding the word's earlier modes and the previous question's mode. */
@@ -194,6 +214,20 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     const quizzed = new Set<string>()
     const twice = lessonWords.length <= 8
     let matchCount = rng() < 0.5 ? 1 : 0, sinceMatch: Word[] = [], batchesSinceMatch = 0
+    /** New words waiting for their one-by-one drill (those over DRILL_MAX_PER_BLOCK after a card). */
+    let waiting: Word[] = []
+    /** The drill: for each word in order, its two drill questions. The words then count for the next match-pairs. */
+    const drillWords = (ws: Word[]) => {
+      for (const w of ws) {
+        for (const mode of DRILL_MODES) {
+          const s = vocabChoice(w, mode, true)
+          if (!s) continue
+          out.push(s)
+          modesOf.set(w.id, (modesOf.get(w.id) ?? new Set<VocabMode>()).add(mode))
+        }
+      }
+      sinceMatch.push(...ws)
+    }
     const flushMatch = () => {
       const m = matchPairs(sinceMatch, matchCount % 2 === 0 ? 'english' : 'pinyin')
       if (m) {
@@ -214,13 +248,21 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
         fresh.push(w)
       }
       if (fresh.length) out.push({ id: uid(`intro-vocab:${fresh[0].id}`), type: 'intro-vocab', phase: 'vocab', attempt: 0, wordIds: fresh.map((w) => w.id) })
+      // New words are drilled one by one right away (the drill is their first question); words over the cap wait.
+      waiting = [...waiting, ...fresh]
+      const drillNow = waiting.slice(0, DRILL_MAX_PER_BLOCK)
+      waiting = waiting.slice(DRILL_MAX_PER_BLOCK)
+      drillWords(drillNow)
+      const drilled = new Set(drillNow.map((w) => w.id))
+      const undrilled = new Set(waiting.map((w) => w.id))
       // A word listed twice (same hanzi and meaning) is quizzed once.
       const quiz = batch.filter((w) => {
         const key = `${w.hanzi}|${w.english}`
         if (quizzed.has(key)) return false
         quizzed.add(key)
         return true
-      })
+      }).filter((w) => !undrilled.has(w.id))
+      // Then the usual quiz pass (the drill's two questions are already used up in each new word's modes).
       for (const w of byWeight(shuffle(rng, quiz))) {
         const s = quizOne(w)
         if (s) out.push(s)
@@ -237,10 +279,12 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
         const s = heavy ? quizOne(heavy) : null
         if (s) out.push(s)
       }
-      sinceMatch.push(...quiz)
+      sinceMatch.push(...quiz.filter((x) => !drilled.has(x.id)))
       if (++batchesSinceMatch >= 2) flushMatch()
     }
-    if (batchesSinceMatch > 0) flushMatch()
+    // Words still waiting (only after very large cards) are drilled now, before the last match-pairs.
+    drillWords(waiting)
+    if (batchesSinceMatch > 0 || waiting.length) flushMatch()
     out.push(...authoredIn('vocab'))
     return out
   }
@@ -462,24 +506,25 @@ const TRIM_FLOOR: Record<string, number> = {
 const TRIM_BIAS: Record<string, number> = { 'vocab-choice': 4, 'match-pairs': 1 }
 
 /**
- * Drops generated exercises until at most `max` remain. Each type present keeps a floor
+ * Drops generated exercises until at most `max` remain (a new word's drill steps are not counted and never dropped: the
+ * budget is for everything else, so a lesson with many new words runs longer by two quick questions per word). Each type present keeps a floor
  * (TRIM_FLOOR); the surplus comes off the most over-represented type (vocab-choice first),
  * at random. Only when every type is at its floor does
  * the floor give way, using the same rule with floor 1 and then the same rule.
  */
 function trim(plan: PlanStep[], max: number, keep: ReadonlySet<PlanStep>, rng: Rng): PlanStep[] {
-  let count = plan.filter((s) => !isTeach(s) && !isWrite(s)).length
+  let count = plan.filter((s) => !isTeach(s) && !isWrite(s) && !isDrill(s)).length
   if (count <= max) return plan
   const drop = new Set<number>()
   const byType = new Map<string, number[]>()
   plan.forEach((s, i) => {
-    if (isTeach(s) || isWrite(s) || keep.has(s)) return
+    if (isTeach(s) || isWrite(s) || isDrill(s) || keep.has(s)) return
     const k = bucket(s)
     byType.set(k, [...(byType.get(k) ?? []), i])
   })
   // Authored steps of a type count toward its floor.
   const total = new Map<string, number>()
-  for (const s of plan) if (!isTeach(s) && !isWrite(s)) total.set(bucket(s), (total.get(bucket(s)) ?? 0) + 1)
+  for (const s of plan) if (!isTeach(s) && !isWrite(s) && !isDrill(s)) total.set(bucket(s), (total.get(bucket(s)) ?? 0) + 1)
   const left = new Map(total)
   const dropOne = (floorOf: (k: string) => number): boolean => {
     let best: string | null = null, bestScore = -Infinity
@@ -508,11 +553,11 @@ function trim(plan: PlanStep[], max: number, keep: ReadonlySet<PlanStep>, rng: R
 /** Exclusive end of the run of exercises (same phase, no teaching card) that starts at or contains `i`. */
 function segmentEnd(p: PlanStep[], i: number): number {
   let j = i + 1
-  while (j < p.length && !isTeach(p[j]) && p[j].phase === p[i].phase) j++
+  while (j < p.length && !isTeach(p[j]) && !isDrill(p[j]) && p[j].phase === p[i].phase) j++
   return j
 }
 
-const clash = (p: PlanStep[], a: number) => (a >= 0 && a + 1 < p.length && !isTeach(p[a]) && !isWrite(p[a]) && p[a].type === p[a + 1].type ? 1 : 0)
+const clash = (p: PlanStep[], a: number) => (a >= 0 && a + 1 < p.length && !isTeach(p[a]) && !isWrite(p[a]) && !isDrill(p[a]) && !isDrill(p[a + 1]) && p[a].type === p[a + 1].type ? 1 : 0)
 const clashes = (p: PlanStep[], lo: number, hi: number) => {
   let n = 0
   for (let a = Math.max(0, lo); a <= hi; a++) n += clash(p, a)
@@ -538,7 +583,7 @@ function separate(plan: PlanStep[]): PlanStep[] {
     // Nothing later helped (the tail of a segment): try swapping with an earlier step of the same segment.
     if (!clash(p, i - 1)) continue
     let start = i
-    while (start > 0 && !isTeach(p[start - 1]) && p[start - 1].phase === p[i].phase) start--
+    while (start > 0 && !isTeach(p[start - 1]) && !isDrill(p[start - 1]) && p[start - 1].phase === p[i].phase) start--
     for (let j = i - 2; j >= start; j--) {
       const before = clashes(p, j - 1, i)
       ;[p[i], p[j]] = [p[j], p[i]]
@@ -554,7 +599,7 @@ function spreadAudio(plan: PlanStep[]): PlanStep[] {
   const p = plan.slice()
   let run = 0
   for (let i = 0; i < p.length; i++) {
-    if (isTeach(p[i]) || isWrite(p[i]) || isAudioStep(p[i])) {
+    if (isTeach(p[i]) || isWrite(p[i]) || isDrill(p[i]) || isAudioStep(p[i])) {
       run = 0
       continue
     }

@@ -8,6 +8,7 @@ import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
 import type { Verdict } from '../../lib/lesson/grade'
 import { HEADINGS } from '../../lib/labels'
+import { PICK_FAULT_NOTE } from '../../lib/pinyinPick'
 import type { ExerciseStep } from '../../lib/lesson/steps'
 import type { LessonFile } from '../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../lib/vocab'
@@ -207,6 +208,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
         </p>
       )}
       {verdict.nearMiss && <p className="gl-sheet-note">Right words, wrong order.</p>}
+      {verdict.pinyinFault && <p className="gl-sheet-note">{PICK_FAULT_NOTE[verdict.pinyinFault]}</p>}
       {almost && <p className="gl-sheet-note">Score {verdict.score}. Partial credit, and no heart lost.</p>}
       {step.type === 'match-pairs' && verdict.mistakes !== undefined && verdict.mistakes > 0 && (
         <p className="gl-sheet-note">{verdict.mistakes} wrong pairing{verdict.mistakes === 1 ? '' : 's'}.</p>
