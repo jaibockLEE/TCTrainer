@@ -49,7 +49,7 @@ export default {
     },
     {
       caption: 'To get the newest version, close the app completely and open it again.',
-      detail: 'If you see Update now at the top of the screen, tap it. Your version number is in Settings, under Help and about.',
+      detail: 'The app also updates by itself when you are not in a lesson, or tap Check for updates under Help and about. Your version number is in Settings, under Help and about.',
       shot: 'update', highlight: { text: 'Version', sel: 'p.note' },
       before: async (h) => {
         await h.settingsTo('Help and about')

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { onMicNotice, type MicNotice } from '../lib/mic'
-import { applyUpdate, retryDownload, usePwaStatus } from '../lib/pwa'
+import { retryDownload, usePwaStatus } from '../lib/pwa'
 import { UpdateAutomation } from './UpdateModal'
 
 /** Offline download progress and update prompts, shown at the top of every screen. Also the microphone notes. */
@@ -37,7 +37,8 @@ function MicNoticeBar() {
 function PwaStatus() {
   const status = usePwaStatus()
   // 'applying' and 'update-failed' are shown by the update dialog (UpdateModal.tsx), not by this banner.
-  if (status.kind === 'idle' || status.kind === 'applying' || status.kind === 'update-failed') return null
+  // A ready update has no banner or button: it installs by itself at a quiet moment (UpdateModal.tsx).
+  if (status.kind === 'idle' || status.kind === 'applying' || status.kind === 'update-failed' || status.kind === 'update-ready') return null
 
   if (status.kind === 'downloading') {
     const pct = Math.floor((status.done / Math.max(1, status.total)) * 100)
@@ -52,17 +53,6 @@ function PwaStatus() {
           </span>
         </div>
         <div className="app-status-bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>
-      </div>
-    )
-  }
-
-  if (status.kind === 'update-ready') {
-    return (
-      <div className="app-status update" role="status" aria-live="polite">
-        <div className="app-status-row">
-          <span>A new version of TC Trainer is ready. It installs by itself when you are not in the middle of something.</span>
-          <button className="primary small-btn" onClick={applyUpdate}>Update now</button>
-        </div>
       </div>
     )
   }

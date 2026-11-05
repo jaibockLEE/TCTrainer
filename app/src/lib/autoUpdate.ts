@@ -81,6 +81,24 @@ export function shouldAutoApply(input: AutoApplyInput): boolean {
   return loopGuardAllows(input)
 }
 
+export interface UpdateProgress {
+  /** Plain-language step, e.g. "Downloading the new version… 40%". */
+  label: string
+  /** 0-100 when the count is real (files downloaded so far), else null: an honest, labelled, indeterminate bar. */
+  percent: number | null
+}
+
+/** What the update dialog says for an 'applying' status. Percentages come only from real counts. */
+export function updateProgress(s: { phase: 'downloading' | 'installing' | 'restarting'; done?: number; total?: number }): UpdateProgress {
+  if (s.phase === 'restarting') return { label: 'Restarting TC Trainer…', percent: null }
+  if (s.phase === 'installing') return { label: 'Installing…', percent: null }
+  if (s.total && s.total > 0 && s.done !== undefined) {
+    const percent = Math.max(0, Math.min(100, Math.floor((s.done / s.total) * 100)))
+    return { label: `Downloading the new version… ${percent}%`, percent }
+  }
+  return { label: 'Downloading the new version…', percent: null }
+}
+
 /** Remember an apply, keeping the last ten (older ones no longer matter to the guard). */
 export function withApply(recent: number[], now: number): number[] {
   return [...recent.filter((t) => t <= now && now - t < APPLY_WINDOW_MS), now].slice(-10)

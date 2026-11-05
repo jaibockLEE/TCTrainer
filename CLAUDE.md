@@ -63,15 +63,20 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
 
 ## Automatic updates
 
-A new service worker that is installed and waiting is applied automatically (no "Update now" press needed) behind a modal
-("Updating TC Trainer", `components/UpdateModal.tsx`) that vanishes when the page reloads. The decision is the pure, unit-tested
-`shouldAutoApply` in `app/src/lib/autoUpdate.ts`: only when the app is visible and online, on a quiet screen (Study home, Progress,
-Friends list, Settings list; never a guided lesson/review, lesson page, Settings page, Help or while typing) and the learner has been
-idle ~3 s, plus a loop guard (not again within 5 min, at most 3 per 30 min; remembered in `tctrainer.update.applies`). The same apply
-also runs at launch. A failure or a 15 s timeout shows "Couldn't update. We'll try again." with Close; the "Update now" banner stays as
-the manual path, and Settings -> Help and about has Check for updates. `src/sw.ts` is unchanged on purpose: it still waits for the
-`SKIP_WAITING` message, so older installed clients (button only) keep working. e2e (`update` suite) fakes a waiting worker through
-`window.__TCT_PWA_TEST__` (localhost/127.0.0.1 only, see `lib/pwa.ts`); a real waiting worker can only be verified on a real deploy.
+A new service worker that is installed and waiting is applied automatically; there is **no "Update now" banner or button** any
+more (older installed clients still show theirs and keep working). While it applies, `components/UpdateModal.tsx` shows a full-screen,
+indismissable dialog ("Updating TC Trainer", role=dialog aria-modal, focus trapped, no Close, Escape and backdrop do nothing) with a
+role=progressbar and a plain label: "Downloading the new version... N%" (real file counts from the service worker's `progress`
+messages, only when Check for updates caught a version still downloading), "Installing..." and "Restarting TC Trainer..." (honestly
+indeterminate bars, never a fake percentage; no motion under reduced motion). It disappears when the page reloads. A failure or a 15 s
+without progress turns it into "Couldn't update. We'll try again." with the only Close button (Escape works there too); the retry
+waits for the loop-guard cooldown. The decision is the pure, unit-tested `shouldAutoApply` in `app/src/lib/autoUpdate.ts`: only when
+the app is visible and online, on a quiet screen (Study home, Progress, Friends list, Settings list; never a guided lesson/review,
+lesson page, Settings page, Help or while typing) and idle ~3 s, plus a loop guard (not again within 5 min, at most 3 per 30 min;
+`tctrainer.update.applies`). The same apply runs at launch. Settings -> Help and about -> About has **Check for updates**, which
+starts the same flow immediately. `src/sw.ts` is unchanged on purpose (it waits for `SKIP_WAITING`), so old clients keep working.
+e2e (`update` suite) fakes a worker through `window.__TCT_PWA_TEST__` (localhost/127.0.0.1 only, see `lib/pwa.ts`); a real
+waiting worker can only be verified on a real deploy.
 
 ## Two hosts (move to tctrainer.app)
 

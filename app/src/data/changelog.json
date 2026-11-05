@@ -28,7 +28,9 @@
     "items": [
       "New versions of TC Trainer now install on their own, so you no longer need to press a button.",
       "The update waits for a quiet screen and never interrupts a lesson, a review or something you are typing.",
-      "While it installs you see a short \"Updating TC Trainer\" message, then the app reloads with your progress safe.",
+      "While it installs, a full-screen \"Updating TC Trainer\" page shows a progress bar and says what it is doing, then the app restarts with your progress safe.",
+      "The old \"Update now\" button is gone, because updates no longer need your help.",
+      "If an update does not work, you get a calm message with a Close button, and the app tries again later.",
       "Settings, then Help and about, now has a What's new list (this one) and a Check for updates button."
     ]
   },

@@ -2,7 +2,7 @@
 // TC Trainer's service worker: keeps the whole app (code, audio, stroke data)
 // on the device for offline use, reports download progress to the page, and
 // installs new versions only when the page says so with a SKIP_WAITING message (sent by the automatic update at a safe moment,
-// lib/autoUpdate.ts, or by the "Update now" button; keep this protocol as is so older installed pages keep working).
+// lib/autoUpdate.ts, or by the older "Update now" button of already-installed pages; keep this protocol as is so older installed pages keep working).
 //
 // The build fills in self.__WB_MANIFEST with every file and its revision.
 

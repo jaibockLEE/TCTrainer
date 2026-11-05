@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { shouldAutoApply } from '../lib/autoUpdate'
+import { shouldAutoApply, updateProgress, type UpdateProgress } from '../lib/autoUpdate'
 import { changelog, formatChangelogDate } from '../lib/changelog'
 import { applyUpdateAutomatically, dismissUpdateFailure, lastApplied, readApplies, usePwaStatus, useUpdatedNote } from '../lib/pwa'
 import { getUpdateRoute, idleFor, isTyping, onUpdateRouteChange, trackActivity } from '../lib/updateSafety'
 
 /**
  * Automatic updates. Watches for a downloaded new version and, at a safe moment (see lib/autoUpdate.ts), applies it. While it
- * applies, a modal says so; it goes away by itself when the page reloads. If the switch fails or takes too long, the modal
- * turns into a calm message with Close, and the "Update now" button banner stays as the manual way.
+ * applies, a full-screen dialog with a progress bar says so (no Close, Escape does nothing); it goes away by itself when the page
+ * reloads. If the switch fails or takes too long it turns into a calm message with Close (the only time it can be closed).
  */
 export function UpdateAutomation() {
   const status = usePwaStatus()
@@ -48,7 +48,8 @@ export function UpdateAutomation() {
 
   return (
     <>
-      {(status.kind === 'applying' || status.kind === 'update-failed') && <UpdateModal failed={status.kind === 'update-failed'} />}
+      {status.kind === 'applying' && <UpdateModal progress={updateProgress(status)} />}
+      {status.kind === 'update-failed' && <UpdateModal progress={null} />}
       {note && <UpdatedToast />}
     </>
   )
@@ -56,7 +57,8 @@ export function UpdateAutomation() {
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
-function UpdateModal({ failed }: { failed: boolean }) {
+function UpdateModal({ progress }: { progress: UpdateProgress | null }) {
+  const failed = progress === null
   const box = useRef<HTMLDivElement>(null)
   // Focus goes into the dialog, stays there, and goes back where it was when the dialog closes.
   useEffect(() => {
@@ -69,8 +71,22 @@ function UpdateModal({ failed }: { failed: boolean }) {
     if (failed) box.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true })
   }, [failed])
 
+  // Focus never leaves the dialog (a tap on the backdrop must not move it to the page behind).
+  useEffect(() => {
+    const back = (e: FocusEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) (box.current.querySelector<HTMLElement>('button') ?? box.current).focus({ preventScroll: true })
+    }
+    document.addEventListener('focusin', back)
+    return () => document.removeEventListener('focusin', back)
+  }, [])
+
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape' && failed) { e.stopPropagation(); dismissUpdateFailure(); return }
+    if (e.key === 'Escape') {
+      // Only the failure message can be closed; while updating, Escape does nothing.
+      e.preventDefault(); e.stopPropagation()
+      if (failed) dismissUpdateFailure()
+      return
+    }
     if (e.key !== 'Tab') return
     const items = [...(box.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].filter((el) => !el.hasAttribute('disabled'))
     if (items.length === 0) { e.preventDefault(); box.current?.focus(); return }
@@ -95,10 +111,26 @@ function UpdateModal({ failed }: { failed: boolean }) {
         onKeyDown={onKeyDown}
       >
         <h2 id="update-modal-title">{failed ? "Couldn't update" : 'Updating TC Trainer'}</h2>
-        <div className="update-modal-body" id="update-modal-text" role="status" aria-live="polite">
-          {failed
-            ? <p>Couldn't update. We'll try again.</p>
-            : <><span className="spinner" aria-hidden="true" /><p>Getting the latest version. This takes a few seconds.</p></>}
+        <div className="update-modal-body" id="update-modal-text">
+          {progress ? (
+            <>
+              <div
+                className={`update-bar${progress.percent === null ? ' indeterminate' : ''}`}
+                role="progressbar"
+                aria-label="Update progress"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progress.percent ?? undefined}
+                aria-valuetext={progress.label}
+              >
+                <span style={progress.percent === null ? undefined : { width: `${progress.percent}%` }} />
+              </div>
+              <p className="update-label" role="status" aria-live="polite">{progress.label}</p>
+              <p className="update-sub">Please keep this window open. Your progress is saved.</p>
+            </>
+          ) : (
+            <p role="status" aria-live="polite">Couldn't update. We'll try again.</p>
+          )}
         </div>
         {failed && <button type="button" className="primary" onClick={dismissUpdateFailure}>Close</button>}
       </div>

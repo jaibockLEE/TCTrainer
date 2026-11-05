@@ -4,6 +4,9 @@ import { useSyncExternalStore } from 'react'
 import type { SwMessage } from './sw-messages'
 import { APPLY_TIMEOUT_MS, loopGuardAllows, parseApplies, withApply } from './autoUpdate'
 
+/** Where the automatic update is: fetching files (real counts), switching versions, reloading. */
+export type UpdatePhase = 'downloading' | 'installing' | 'restarting'
+
 export type PwaStatus =
   | { kind: 'idle' }
   /** Saving files for offline use: the first time, or a new version in the background. */
@@ -11,7 +14,7 @@ export type PwaStatus =
   | { kind: 'offline-ready' }
   | { kind: 'update-ready' }
   /** Switching to the new version automatically (the modal is up; the page reloads when it has taken over). */
-  | { kind: 'applying' }
+  | { kind: 'applying'; phase: UpdatePhase; done?: number; total?: number }
   /** The automatic switch did not finish in time; the button path still works. */
   | { kind: 'update-failed' }
   | { kind: 'failed'; update: boolean }
@@ -44,7 +47,7 @@ export function usePwaStatus(): PwaStatus {
  * apply 'ok' reloads after applyMs; 'fail' does nothing (so the timeout path runs). once: after one simulated apply the
  * pretend update is gone (like a real one); without it the update "comes back" on every load, which the loop test uses.
  */
-interface PwaTestHook { ready?: boolean; readyAfterMs?: number; apply?: 'ok' | 'fail'; applyMs?: number; timeoutMs?: number; once?: boolean }
+interface PwaTestHook { downloadMs?: number; ready?: boolean; readyAfterMs?: number; apply?: 'ok' | 'fail'; applyMs?: number; timeoutMs?: number; once?: boolean }
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 function testHook(): PwaTestHook | null {
   try {
@@ -71,12 +74,14 @@ let applyTimer: ReturnType<typeof setTimeout> | undefined
 /** Switches to the downloaded new version; the page reloads when it takes over. (The button and the automatic path both use this.) */
 export function applyUpdate() {
   const hook = testHook()
-  if (hook?.ready) {
+  if (hook && (hook.ready || hook.downloadMs)) {
     if (hook.apply === 'fail') return
+    const total = hook.applyMs ?? 600
+    setTimeout(() => { if (status.kind === 'applying') set({ kind: 'applying', phase: 'restarting' }) }, total * 0.6)
     setTimeout(() => {
       try { sessionStorage.setItem(SIM_DONE_KEY, '1') } catch { /* ignore */ }
       location.reload()
-    }, hook.applyMs ?? 600)
+    }, total)
     return
   }
   registration?.waiting?.postMessage({ type: 'SKIP_WAITING' })
@@ -91,8 +96,13 @@ export function applyUpdateAutomatically() {
   const now = Date.now()
   rememberApply(now)
   try { localStorage.setItem(PENDING_KEY, JSON.stringify({ from: __BUILD_ID__, at: now })) } catch { /* storage blocked */ }
-  set({ kind: 'applying' })
+  set({ kind: 'applying', phase: 'installing' })
   applyUpdate()
+  armTimeout()
+}
+
+/** Gives up (calm failure message) if the current phase makes no progress for a while, so nothing stays stuck behind the modal. */
+function armTimeout() {
   clearTimeout(applyTimer)
   applyTimer = setTimeout(() => {
     if (status.kind !== 'applying') return
@@ -101,24 +111,67 @@ export function applyUpdateAutomatically() {
   }, testHook()?.timeoutMs ?? APPLY_TIMEOUT_MS)
 }
 
+/** True when a new version is waiting to be switched to (or the e2e hook pretends so). */
+const hasWaiting = () => !!registration?.waiting || !!testHook()?.ready
+
+/** The modal's download phase ended: switch over. */
+function installDownloaded() {
+  if (status.kind !== 'applying' || status.phase !== 'downloading') return
+  rememberApply(Date.now())
+  set({ kind: 'applying', phase: 'installing' })
+  applyUpdate()
+  armTimeout()
+}
+
+/** Check for updates found a version still downloading: show the modal with real progress, then install it. */
+function followDownload(worker: ServiceWorker | null) {
+  try { localStorage.setItem(PENDING_KEY, JSON.stringify({ from: __BUILD_ID__, at: Date.now() })) } catch { /* storage blocked */ }
+  set({ kind: 'applying', phase: 'downloading' })
+  armTimeout()
+  worker?.addEventListener('statechange', () => {
+    if (worker.state === 'installed') installDownloaded()
+    else if (worker.state === 'redundant' && status.kind === 'applying') set({ kind: 'update-failed' })
+  })
+}
+
 /** The learner closed the "couldn't update" message: the button banner is back, and the automatic path retries after the cooldown. */
 export function dismissUpdateFailure() {
-  if (status.kind === 'update-failed') set({ kind: 'update-ready' })
+  if (status.kind === 'update-failed') set(hasWaiting() ? { kind: 'update-ready' } : { kind: 'idle' })
 }
 
 export type UpdateCheck = 'latest' | 'ready' | 'downloading' | 'offline' | 'unavailable'
 
 /** "Check for updates" (Settings -> Help and about): looks for a new version now and says what it found. */
 export async function checkForUpdates(): Promise<UpdateCheck> {
-  if (testHook()?.ready) return status.kind === 'update-ready' ? 'ready' : 'latest'
+  const hook = testHook()
+  if (status.kind === 'applying') return 'ready'
+  if (hook?.downloadMs) { simulateDownload(hook.downloadMs); return 'downloading' }
+  if (hook?.ready) { if (status.kind === 'update-ready') { applyUpdateAutomatically(); return 'ready' } return 'latest' }
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'offline'
   if (!registration) return 'unavailable'
   try { await registration.update() } catch { return 'offline' }
   if (registration.waiting) {
-    if (status.kind === 'idle' || status.kind === 'offline-ready') set({ kind: 'update-ready' })
+    // The learner asked: no quiet-moment wait; the same automatic flow with the modal.
+    set({ kind: 'update-ready' })
+    applyUpdateAutomatically()
     return 'ready'
   }
-  return registration.installing ? 'downloading' : 'latest'
+  if (registration.installing) { followDownload(registration.installing); return 'downloading' }
+  return 'latest'
+}
+
+/** e2e only: a pretend download with real-looking counts, then the pretend install. */
+function simulateDownload(ms: number) {
+  const total = 20
+  followDownload(null)
+  let done = 0
+  const tick = setInterval(() => {
+    if (status.kind !== 'applying') { clearInterval(tick); return }
+    done++
+    set({ kind: 'applying', phase: 'downloading', done, total })
+    armTimeout()
+    if (done >= total) { clearInterval(tick); installDownloaded() }
+  }, ms / total)
 }
 
 // "Updated" note after an automatic update: a short line for a few seconds, only when the build really changed.
@@ -149,23 +202,29 @@ export function retryDownload() {
 
 function onMessage(message: SwMessage) {
   if (message.type === 'progress') {
-    if (message.done < message.total) set({ kind: 'downloading', done: message.done, total: message.total, update: message.update })
+    if (status.kind === 'applying') {
+      if (status.phase === 'downloading') { set({ kind: 'applying', phase: 'downloading', done: message.done, total: message.total }); armTimeout() }
+    } else if (message.done < message.total) set({ kind: 'downloading', done: message.done, total: message.total, update: message.update })
   } else if (message.type === 'installed') {
     if (!message.update) set({ kind: 'offline-ready' })
     // An update waits for the automatic apply or the button (see the statechange listener below).
-    else setTimeout(() => { if (registration?.waiting && status.kind !== 'applying') set({ kind: 'update-ready' }) }, 0)
+    else setTimeout(() => {
+      if (status.kind === 'applying' && status.phase === 'downloading') installDownloaded()
+      else if (registration?.waiting && status.kind !== 'applying') set({ kind: 'update-ready' })
+    }, 0)
   } else if (message.type === 'failed') {
-    set({ kind: 'failed', update: message.update })
+    if (status.kind === 'applying') set({ kind: 'update-failed' })
+    else set({ kind: 'failed', update: message.update })
   }
 }
 
 export async function startPwa() {
   const hook = testHook()
-  if (hook?.ready) {
+  if (hook && (hook.ready || hook.downloadMs)) {
     consumePending(true)
     let done = false
     try { done = !!hook.once && sessionStorage.getItem(SIM_DONE_KEY) === '1' } catch { /* ignore */ }
-    if (!done) setTimeout(() => set({ kind: 'update-ready' }), hook.readyAfterMs ?? 0)
+    if (hook.ready && !done) setTimeout(() => set({ kind: 'update-ready' }), hook.readyAfterMs ?? 0)
     return
   }
   if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return
@@ -181,6 +240,7 @@ export async function startPwa() {
     if (!controlled) { controlled = true; return }
     if (reloading) return
     reloading = true
+    if (status.kind === 'applying') { clearTimeout(applyTimer); set({ kind: 'applying', phase: 'restarting' }) }
     location.reload()
   })
 

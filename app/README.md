@@ -90,10 +90,11 @@ Other features:
   the next phase.
 - **Download progress and updates.** On the first visit a banner shows
   "Saving for offline use… 45%, keep this page open" until every file is on
-  the device. New versions download in the background and show
-  **Update now**; tapping it reloads into the new version (no need to
-  re-add the home-screen icon). An update that wasn't applied takes effect
-  the next time the app is opened. Settings shows the version.
+  the device. New versions download in the background and install by
+  themselves at a quiet moment (never during a lesson or while typing)
+  behind a full-screen "Updating TC Trainer" progress dialog, then the app
+  reloads (no need to re-add the home-screen icon). **Check for updates**
+  in Settings starts it on request. Settings shows the version.
 
 ## Tone checking
 

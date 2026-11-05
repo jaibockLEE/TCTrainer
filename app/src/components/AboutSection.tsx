@@ -4,8 +4,8 @@ import { Changelog } from './Changelog'
 
 const MESSAGES: Record<UpdateCheck, string> = {
   latest: 'You have the latest version.',
-  ready: 'A new version is ready. It installs by itself at a quiet moment.',
-  downloading: 'A new version is downloading. It installs by itself when it is ready.',
+  ready: 'A new version was found. Updating now.',
+  downloading: 'A new version was found. Updating now.',
   offline: 'You are offline. Try again when you are connected.',
   unavailable: 'Updates are checked automatically each time you open the app.',
 }

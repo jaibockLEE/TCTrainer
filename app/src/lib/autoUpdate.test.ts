@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { APPLY_COOLDOWN_MS, MAX_APPLIES, MIN_IDLE_MS, loopGuardAllows, parseApplies, routeFor, shouldAutoApply, withApply, type AutoApplyInput } from './autoUpdate'
+import { updateProgress, APPLY_COOLDOWN_MS, MAX_APPLIES, MIN_IDLE_MS, loopGuardAllows, parseApplies, routeFor, shouldAutoApply, withApply, type AutoApplyInput } from './autoUpdate'
 
 const NOW = 1_000_000_000_000
 const base: AutoApplyInput = {
@@ -57,6 +57,20 @@ describe('loop guard', () => {
   it('a clock that moved backwards does not block forever', () => {
     expect(loopGuardAllows({ lastApplied: NOW + 10 * APPLY_COOLDOWN_MS, now: NOW })).toBe(true)
   })
+})
+
+describe('updateProgress', () => {
+  it('uses real counts while downloading', () => {
+    expect(updateProgress({ phase: 'downloading', done: 8, total: 20 })).toEqual({ label: 'Downloading the new version… 40%', percent: 40 })
+    expect(updateProgress({ phase: 'downloading', done: 99, total: 100 }).percent).toBe(99)
+  })
+  it('is honestly indeterminate when no count is known', () => {
+    expect(updateProgress({ phase: 'downloading' })).toEqual({ label: 'Downloading the new version…', percent: null })
+    expect(updateProgress({ phase: 'downloading', done: 3, total: 0 }).percent).toBeNull()
+    expect(updateProgress({ phase: 'installing' })).toEqual({ label: 'Installing…', percent: null })
+    expect(updateProgress({ phase: 'restarting' })).toEqual({ label: 'Restarting TC Trainer…', percent: null })
+  })
+  it('clamps odd counts', () => expect(updateProgress({ phase: 'downloading', done: 50, total: 20 }).percent).toBe(100))
 })
 
 describe('helpers', () => {

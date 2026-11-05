@@ -30,7 +30,12 @@ const dialogUp = (page) => page.$('[role="dialog"][aria-modal="true"]').then((e)
 const waitDialog = (page, timeout = 15000) => page.waitForSelector('[role="dialog"][aria-modal="true"]', { timeout })
 const waitNoDialog = (page, timeout = 15000) => page.waitForFunction(() => !document.querySelector('[role="dialog"][aria-modal="true"]'), { timeout })
 const applies = (page) => page.evaluate(() => { try { return JSON.parse(localStorage.getItem('tctrainer.update.applies') ?? '[]').length } catch { return -1 } })
-const banner = (page) => page.evaluate(() => /A new version of TC Trainer is ready/.test(document.querySelector('.app-status.update')?.textContent ?? ''))
+// There is no "Update now" banner or button any more, anywhere.
+const updateNow = (page) => page.evaluate(() => /Update now/i.test(document.body.innerText) || !!document.querySelector('.app-status.update'))
+const bar = (page) => page.evaluate(() => {
+  const b = document.querySelector('[role="dialog"] [role="progressbar"]')
+  return b ? { now: b.getAttribute('aria-valuenow'), min: b.getAttribute('aria-valuemin'), max: b.getAttribute('aria-valuemax'), text: b.getAttribute('aria-valuetext'), label: document.querySelector('[role="dialog"] .update-label')?.textContent ?? '' } : null
+})
 
 export async function update() {
   console.log('\n== Automatic updates and What\'s new ==')
@@ -46,16 +51,25 @@ export async function update() {
       const el = document.querySelector('[role="dialog"]')
       const title = document.getElementById(el.getAttribute('aria-labelledby'))?.textContent
       const status = el.querySelector('[role="status"][aria-live="polite"]')
-      const sp = el.querySelector('.spinner')
+      const fill = el.querySelector('.update-bar > span')
+      const back = document.querySelector('.update-backdrop').getBoundingClientRect()
       return {
-        modal: el.getAttribute('aria-modal'), title, status: status?.textContent ?? null, spinner: !!sp, spinnerHidden: sp?.getAttribute('aria-hidden'),
-        anim: sp ? getComputedStyle(sp).animationName : null, focusInside: el.contains(document.activeElement) || document.activeElement === el,
+        modal: el.getAttribute('aria-modal'), title, status: status?.textContent ?? null,
+        anim: fill ? getComputedStyle(fill).animationName : null, focusInside: el.contains(document.activeElement) || document.activeElement === el,
         described: !!document.getElementById(el.getAttribute('aria-describedby')),
+        full: back.width === innerWidth && back.height === innerHeight,
       }
     })
     check('modal: role=dialog, aria-modal, labelled "Updating TC Trainer"', d.modal === 'true' && d.title === 'Updating TC Trainer', JSON.stringify(d))
-    check('modal: polite live status with the calm text', /Getting the latest version\. This takes a few seconds\./.test(d.status ?? ''), d.status)
-    check('modal: spinner is decorative and does not animate under reduced motion', d.spinner && d.spinnerHidden === 'true' && d.anim === 'none', JSON.stringify(d))
+    check('modal: polite live status in plain words (Installing… or Restarting TC Trainer…)', /^(Installing…|Restarting TC Trainer…)$/.test(d.status ?? ''), d.status)
+    check('modal: the bar does not animate under reduced motion', d.anim === 'none', JSON.stringify(d))
+    check('modal: covers the whole screen', d.full, JSON.stringify(d))
+    const pb = await bar(page)
+    check('progress bar: role=progressbar, min 0, max 100, labelled, no fake percentage while the phase has no count', pb && pb.min === '0' && pb.max === '100' && pb.now === null && /Installing|Restarting/.test(pb.text ?? '') && pb.text === pb.label, JSON.stringify(pb))
+    // Not dismissable: Escape and a tap on the backdrop do nothing; no button at all.
+    await page.keyboard.press('Escape')
+    await page.mouse.click(3, 3)
+    check('modal: Escape and a tap on the backdrop do not close it', await dialogUp(page))
     check('modal: focus moved into the dialog and it has a description', d.focusInside && d.described, JSON.stringify(d))
     // Focus trap: Tab and Shift+Tab never leave the dialog.
     let trapped = true
@@ -72,7 +86,7 @@ export async function update() {
     check('the page reloaded once for the update', page.__navs === 2, String(page.__navs))
     await page.waitForFunction(() => /Updated to the version of \d+ \w+ \d{4}\./.test(document.querySelector('.update-toast')?.textContent ?? ''), { timeout: 5000 }).catch(() => {})
     check('a brief "Updated to the version of <date>" note shows after the reload', /Updated to the version of \d+ \w+ \d{4}\./.test(await page.$eval('.update-toast', (e) => e.textContent).catch(() => '')))
-    check('no update banner is left after the update', !(await banner(page)))
+    check('no "Update now" banner or button anywhere after the update', !(await updateNow(page)))
     check('the apply was recorded once for the loop guard', (await applies(page)) === 1)
     await page.close()
   }
@@ -85,8 +99,8 @@ export async function update() {
     await guidedUp(page)
     // Answer a few steps so there is a saved run to resume.
     await playRun(page, { prefix: 'upd', overflow: false, stopAfter: 3, dialogueDone: false, decide: () => 'correct' })
-    await page.waitForFunction(() => !!document.querySelector('.app-status.update'), { timeout: 8000 })
-    check('during a guided lesson the update is only announced (banner), not applied', await banner(page) && !(await dialogUp(page)))
+    await wait(2500)
+    check('during a guided lesson the update is not applied and nothing announces a button', !(await dialogUp(page)) && !(await updateNow(page)))
     const navsInLesson = page.__navs
     await wait(6000) // well past the idle time and several evaluation rounds
     check('still not applied after waiting in the lesson (no modal, no reload)', !(await dialogUp(page)) && page.__navs === navsInLesson && (await page.$('.guided')) !== null, String(page.__navs))
@@ -131,7 +145,7 @@ export async function update() {
     await page.setOfflineMode(true)
     await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
     await wait(6000)
-    check('offline: no attempt (no modal), the banner is the only trace', !(await dialogUp(page)) && page.__navs === 1)
+    check('offline: no attempt (no modal)', !(await dialogUp(page)) && page.__navs === 1)
     await page.setOfflineMode(false)
     await page.evaluate(() => window.dispatchEvent(new Event('online')))
     await waitDialog(page, 10000)
@@ -146,16 +160,42 @@ export async function update() {
     const page = await launch({ ready: true, applyMs: 500 }) // the "new version" comes back after every reload
     await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
     await waitDialog(page)
-    await page.waitForFunction(() => !document.querySelector('[role="dialog"]') && !!document.querySelector('.app-status.update'), { timeout: 15000 })
+    await page.waitForFunction(() => !document.querySelector('[role="dialog"]') && !!document.querySelector('.home[data-ready]'), { timeout: 15000 })
     await wait(300)
     const navsAfterFirst = page.__navs
     await wait(9000)
     check('no loop: the update came back after the reload but was not applied again', !(await dialogUp(page)) && page.__navs === navsAfterFirst, `${navsAfterFirst} -> ${page.__navs}`)
     check('no loop: exactly one automatic apply is recorded', (await applies(page)) === 1)
-    check('the manual "Update now" button is still offered', await banner(page) && !!(await page.$('.app-status.update button.primary')))
-    await page.click('.app-status.update button.primary')
+    check('no "Update now" button is offered', !(await updateNow(page)))
+    await openSettings(page, 'Help and about')
+    const navsBeforeCheck = page.__navs
+    await clickText(page, 'Check for updates')
+    await waitDialog(page, 5000)
     await wait(2500)
-    check('and pressing it still updates (the page reloads)', page.__navs === navsAfterFirst + 1, `${navsAfterFirst} -> ${page.__navs}`)
+    check('and Check for updates still starts the update (modal, then reload)', page.__navs === navsBeforeCheck + 1, `${navsBeforeCheck} -> ${page.__navs}`)
+    await page.close()
+  }
+
+  // ---- Check for updates while a version is still downloading: real counts, then Installing, Restarting ----------------------
+  {
+    const page = await launch({ downloadMs: 5000, applyMs: 2400, once: true })
+    await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    await openSettings(page, 'Help and about')
+    await clickText(page, 'Check for updates')
+    await waitDialog(page, 5000)
+    const seen = []
+    const t0 = Date.now()
+    while (Date.now() - t0 < 14000 && (await dialogUp(page))) {
+      const b = await bar(page).catch(() => null)
+      if (b) seen.push(b)
+      await wait(120)
+    }
+    const dl = seen.filter((b) => /^Downloading the new version… \d+%$/.test(b.label))
+    const nums = dl.map((b) => Number(b.now))
+    check('download phase: the bar shows real counts and the label matches aria-valuenow', dl.length >= 3 && dl.every((b) => b.now !== null && b.label.includes(b.now + '%') && b.min === '0' && b.max === '100'), JSON.stringify(dl.slice(0, 3)))
+    check('download phase: the percentage only goes up', nums.every((n, i) => i === 0 || n >= nums[i - 1]), nums.join(','))
+    check('then Installing… and Restarting TC Trainer… are shown in order', seen.some((b) => b.label === 'Installing…') && seen.some((b) => b.label === 'Restarting TC Trainer…') && seen.findIndex((b) => b.label === 'Installing…') < seen.findIndex((b) => b.label === 'Restarting TC Trainer…'), [...new Set(seen.map((b) => b.label.replace(/\d+%/, 'N%')))].join(' | '))
+    check('the modal is gone after the restart', !(await dialogUp(page)))
     await page.close()
   }
 
@@ -170,6 +210,7 @@ export async function update() {
       const el = document.querySelector('[role="dialog"]')
       return { buttons: [...el.querySelectorAll('button')].map((b) => b.textContent), focusOnClose: document.activeElement?.textContent === 'Close', labelled: !!document.getElementById(el.getAttribute('aria-labelledby'))?.textContent }
     })
+    check('failure: the progress bar is gone, only the calm text and Close remain', !(await bar(page)))
     check('failure: one Close button, focused, dialog still labelled', f.buttons.length === 1 && f.buttons[0] === 'Close' && f.focusOnClose && f.labelled, JSON.stringify(f))
     let trapped = true
     for (const shift of [false, true, false]) {
@@ -182,7 +223,7 @@ export async function update() {
     await page.keyboard.press('Escape')
     await waitNoDialog(page, 3000)
     check('Escape closes the failure message', !(await dialogUp(page)))
-    check('after Close the "Update now" banner is the fallback', await banner(page))
+    check('after Close there is no Update now button; the app is usable', !(await updateNow(page)) && !!(await page.$('nav.tabs')))
     await wait(5000)
     check('it does not retry right away (cooldown), so it never gets stuck behind the modal', !(await dialogUp(page)) && page.__navs === 1)
     await page.close()

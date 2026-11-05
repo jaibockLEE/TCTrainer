@@ -3,7 +3,7 @@ import {
   confirmDelete, describeStatus, dismissExpired, requestCode, revokeDevice, signOut, signOutAll, startDelete, useAuth, useSyncStatus, verifyCode,
   type AuthState,
 } from '../lib/auth'
-import { applyUpdate, usePwaStatus } from '../lib/pwa'
+import { checkForUpdates, usePwaStatus } from '../lib/pwa'
 import { acknowledgeSyncNotice, syncNow } from '../lib/sync'
 import { syncBoot, useConflictPhase } from '../lib/syncBoot'
 import {
@@ -268,7 +268,7 @@ function SyncChip() {
           Sync now
         </button>
         {sync.state === 'update-needed' && pwa.kind === 'update-ready' && (
-          <button type="button" className="primary" onClick={applyUpdate}>Update now</button>
+          <button type="button" className="primary" onClick={() => { void checkForUpdates() }}>Check for updates</button>
         )}
       </div>
       {sync.summary && <SyncNote text={sync.summary} />}
