@@ -53,7 +53,7 @@ export function encode(ffmpeg, dir, rec, out) {
   const lines = []
   for (let i = 0; i < fr.length; i++) {
     const next = i + 1 < fr.length ? fr[i + 1].ts : Math.max(rec.end, fr[i].ts + 0.5)
-    lines.push(`file '${fr[i].file}'`, `duration ${Math.max(0.02, next - fr[i].ts).toFixed(4)}`)
+    lines.push(`file '${fr[i].file}'`, `duration ${Math.max(0.0005, next - fr[i].ts).toFixed(4)}`)
   }
   lines.push(`file '${fr.at(-1).file}'`) // the concat demuxer needs the last file repeated
   writeFileSync(resolve(dir, 'frames.txt'), lines.join('\n'))

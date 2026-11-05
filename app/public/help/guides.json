@@ -68,8 +68,8 @@
         "src": "/help/first-lesson.mp4",
         "captions": "/help/first-lesson.vtt",
         "poster": "/help/first-lesson-poster.jpg",
-        "seconds": 64,
-        "bytes": 1914935
+        "seconds": 45,
+        "bytes": 1914849
       },
       "pdf": "/help/pdf/first-lesson.pdf",
       "steps": [
@@ -140,8 +140,8 @@
         "src": "/help/daily-routine.mp4",
         "captions": "/help/daily-routine.vtt",
         "poster": "/help/daily-routine-poster.jpg",
-        "seconds": 66,
-        "bytes": 663254
+        "seconds": 40,
+        "bytes": 879527
       },
       "pdf": "/help/pdf/daily-routine.pdf",
       "steps": [
@@ -199,8 +199,8 @@
         "src": "/help/sign-in.mp4",
         "captions": "/help/sign-in.vtt",
         "poster": "/help/sign-in-poster.jpg",
-        "seconds": 58,
-        "bytes": 870153
+        "seconds": 41,
+        "bytes": 823184
       },
       "pdf": "/help/pdf/sign-in.pdf",
       "steps": [
@@ -211,35 +211,39 @@
         },
         {
           "n": 2,
-          "text": "Scroll down to Account. Tap the Email address box and type your email.",
-          "detail": "Use your own email. We only use it to send you a sign-in code."
+          "text": "Tap Account."
         },
         {
           "n": 3,
+          "text": "Tap the Email address box and type your email.",
+          "detail": "Use your own email. We only use it to send you a sign-in code."
+        },
+        {
+          "n": 4,
           "text": "Tick the box: I am 13 or older.",
           "detail": "Accounts are for people aged 13 and over."
         },
         {
-          "n": 4,
+          "n": 5,
           "text": "Tap Send code."
         },
         {
-          "n": 5,
+          "n": 6,
           "text": "Open your email. Find the 6 numbers. Type them here.",
           "detail": "The email comes from TC Trainer. Look in your spam folder if you cannot see it. The code stops working after a short time. When all 6 numbers are in, you are signed in."
         },
         {
-          "n": 6,
+          "n": 7,
           "text": "You are signed in. Your progress now saves to your account."
         },
         {
-          "n": 7,
+          "n": 8,
           "text": "Sync now saves your progress and fetches progress from your other devices.",
           "detail": "It also happens by itself when you have internet. You only need Sync now if you want it right away."
         },
         {
-          "n": 8,
-          "text": "On your second phone or computer: open TC Trainer, go to Settings, and sign in with the same email.",
+          "n": 9,
+          "text": "On your second phone or computer: open TC Trainer, tap Settings, then Account, and sign in with the same email.",
           "detail": "Your lessons, words and streak come across. Use the same email on every device."
         }
       ]
@@ -255,8 +259,8 @@
         "src": "/help/friends.mp4",
         "captions": "/help/friends.vtt",
         "poster": "/help/friends-poster.jpg",
-        "seconds": 54,
-        "bytes": 715676
+        "seconds": 35,
+        "bytes": 970979
       },
       "pdf": "/help/pdf/friends.pdf",
       "steps": [
@@ -294,8 +298,8 @@
         },
         {
           "n": 8,
-          "text": "Tap Focus. It ranks XP from the lessons your teacher picked.",
-          "detail": "Your teacher chooses this week's lessons. They also show on your Study page."
+          "text": "Tap Focus. It ranks XP from this week’s lessons, the ones your teacher picked.",
+          "detail": "Your teacher chooses this week’s lessons. They also show on your Study page."
         }
       ]
     },
@@ -304,21 +308,21 @@
       "title": "Teacher: create a group and manage it",
       "audience": "teacher",
       "audienceLabel": "For teachers and group admins",
-      "summary": "Create a group, share the invite link, set this week's lessons, and rename, promote or remove members.",
+      "summary": "Create a group, share the invite link, set this week’s lessons, and rename, promote or remove members.",
       "illustrative": false,
       "video": {
         "src": "/help/teacher-group.mp4",
         "captions": "/help/teacher-group.vtt",
         "poster": "/help/teacher-group-poster.jpg",
-        "seconds": 75,
-        "bytes": 1139255
+        "seconds": 51,
+        "bytes": 1326449
       },
       "pdf": "/help/pdf/teacher-group.pdf",
       "steps": [
         {
           "n": 1,
           "text": "Sign in with your teacher account. Tap Friends.",
-          "detail": "Only group admins see Create a group. If you do not, ask the owner to make you an admin."
+          "detail": "Only teachers see Your groups and Create a group. If you do not, tap Ask for teacher access on the Friends tab. The owner turns on class tools for your email."
         },
         {
           "n": 2,
@@ -341,11 +345,11 @@
         {
           "n": 6,
           "text": "Tap Manage group, or scroll to Admin tools. Tick Show weekly lessons to this group.",
-          "detail": "This week's lessons tell learners which lessons to practise this week."
+          "detail": "This week’s lessons tell learners which lessons to practise this week."
         },
         {
           "n": 7,
-          "text": "Tap the lessons to practise. Pick up to 5."
+          "text": "Choose this week’s lessons. Tap the lessons to practise. Pick up to 5."
         },
         {
           "n": 8,
@@ -363,7 +367,7 @@
         {
           "n": 11,
           "text": "Tap Make admin to let another teacher help run this group.",
-          "detail": "An admin can share the invite link, set this week's lessons and manage members. You stay the owner. Tap Remove admin to undo it."
+          "detail": "An admin can share the invite link, set this week’s lessons and manage members. You stay the owner. Tap Remove admin to undo it."
         }
       ]
     },
@@ -378,8 +382,8 @@
         "src": "/help/speaking-writing.mp4",
         "captions": "/help/speaking-writing.vtt",
         "poster": "/help/speaking-writing-poster.jpg",
-        "seconds": 58,
-        "bytes": 737997
+        "seconds": 43,
+        "bytes": 751671
       },
       "pdf": "/help/pdf/speaking-writing.pdf",
       "steps": [
@@ -432,8 +436,8 @@
         "src": "/help/troubleshooting.mp4",
         "captions": "/help/troubleshooting.vtt",
         "poster": "/help/troubleshooting-poster.jpg",
-        "seconds": 49,
-        "bytes": 621158
+        "seconds": 37,
+        "bytes": 871455
       },
       "pdf": "/help/pdf/troubleshooting.pdf",
       "steps": [
@@ -448,30 +452,34 @@
         },
         {
           "n": 3,
+          "text": "Tap Sound and speech."
+        },
+        {
+          "n": 4,
           "text": "Untick Let other apps’ audio keep playing.",
           "detail": "With this ticked, an iPhone on silent keeps TC Trainer quiet too. Unticking it lets the app play sound even on silent."
         },
         {
-          "n": 4,
+          "n": 5,
           "text": "Also check that Sound effects is ticked."
         },
         {
-          "n": 5,
+          "n": 6,
           "text": "To get the newest version, close the app completely and open it again.",
-          "detail": "If you see Update now at the top of the screen, tap it. Your version number is at the bottom of Settings, under Your data."
+          "detail": "If you see Update now at the top of the screen, tap it. Your version number is in Settings, under Help and about."
         },
         {
-          "n": 6,
+          "n": 7,
           "text": "The app has a new address: tctrainer.app",
           "detail": "If you used the old address (it ends in workers.dev), you will see a notice. Open tctrainer.app instead, and sign in again. Your account brings your progress back."
         },
         {
-          "n": 7,
-          "text": "No account? Back up first. In Settings, Your data, tap Download a backup.",
+          "n": 8,
+          "text": "No account? Back up first. In Settings, tap Your data, then tap Download a backup.",
           "detail": "The backup is a file with your progress and settings. Keep it safe, for example in your Files app or email it to yourself."
         },
         {
-          "n": 8,
+          "n": 9,
           "text": "On the new address, tap Restore from a backup and choose your file.",
           "detail": "The app asks you to confirm. Tap Replace my progress. This replaces the progress on that phone."
         }
