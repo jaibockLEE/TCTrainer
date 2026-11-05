@@ -7,7 +7,11 @@
       "If you miss one of those questions, it comes straight back.",
       "Pinyin questions now let you build the answer: tap a sound, then its tone, and check it when the line is full.",
       "After a pinyin answer, each sound shows whether it was right, right with the wrong tone, or a different sound.",
-      "The step count on the lesson page now shows how many questions a lesson really has."
+      "The step count on the lesson page now shows how many questions a lesson really has.",
+      "The tone buttons now show a big tone mark, with the tone number small in the corner.",
+      "Every sound in a pinyin question now has four choices, shuffled together.",
+      "Hearts now crack on the first mistake and break on the second, so you get ten tries in a lesson.",
+      "Sound effects now play in all the practice drills again, and a finished practice session has its own little tune."
     ]
   },
   {
