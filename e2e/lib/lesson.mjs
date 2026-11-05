@@ -183,7 +183,7 @@ export async function guidedRun() {
   feedbackChecks('R1 (light, 390)', probeA.res)
   console.log('R1 types:', logA.types.join(','), '| teach:', logA.teach.join(','))
   check('teach order: goals card, then the dialogue, then new words', logA.teach.indexOf('dialogue') >= 0 && logA.teach.indexOf('dialogue') < logA.teach.indexOf('vocab') && logA.teach.indexOf('text') < logA.teach.indexOf('dialogue'), logA.teach.join(','))
-  // New words are drilled one by one right after their card, before any match-pairs: per word, hear it and pick the meaning, then see it and pick the pinyin by tone.
+  // New words are drilled one by one right after their card, before any match-pairs: per word, see it and build the pinyin (one drill each).
   {
     const seq = logA.seq.filter((e) => e.attempt === 0 || e.teach)
     const bad = []
@@ -191,13 +191,13 @@ export async function guidedRun() {
     const firstMatch = seq.findIndex((e) => e.type === 'match-pairs')
     seq.forEach((e, k) => {
       if (e.teach !== 'vocab') return
-      const next = seq.slice(k + 1, k + 1 + 2 * e.words)
-      const ok = next.length === 2 * e.words && next.every((x, j) => x.drill && (j % 2 === 0 ? x.mode === 'audio-meaning' : x.mode === 'hanzi-pinyin' && x.pick === 'tiles') && (j % 2 === 0 || x.id.split(':')[1] === next[j - 1].id.split(':')[1]))
+      const next = seq.slice(k + 1, k + 1 + e.words)
+      const ok = next.length === e.words && next.every((x) => x.drill && x.mode === 'hanzi-pinyin' && x.pick === 'tiles')
       if (!ok) bad.push(next.map((x) => x.id ?? x.teach).join(','))
       if (firstMatch < 0 || k < firstMatch) { wordsBeforeMatch += e.words; drillsBeforeMatch += next.filter((x) => x.drill).length }
     })
-    check('new words: each card is followed by its words one by one (hear it + pick the meaning, then see it + pick the pinyin by tone)', seq.some((e) => e.teach === 'vocab') && bad.length === 0, bad.slice(0, 2).join(' | '))
-    check('new words: match-pairs comes only after every word introduced before it was drilled', firstMatch > 0 && drillsBeforeMatch === 2 * wordsBeforeMatch && seq.slice(0, firstMatch).filter((e) => e.drill).length === drillsBeforeMatch, JSON.stringify({ firstMatch, drillsBeforeMatch, wordsBeforeMatch }))
+    check('new words: each card is followed by its words one by one (see it and build the pinyin, one drill each)', seq.some((e) => e.teach === 'vocab') && bad.length === 0, bad.slice(0, 2).join(' | '))
+    check('new words: match-pairs comes only after every word introduced before it was drilled', firstMatch > 0 && drillsBeforeMatch === wordsBeforeMatch && seq.slice(0, firstMatch).filter((e) => e.drill).length === drillsBeforeMatch, JSON.stringify({ firstMatch, drillsBeforeMatch, wordsBeforeMatch }))
     const wrongDrill = logA.seq.findIndex((e, k) => e.attempt === 1 && e.drill && logA.seq[k - 1]?.id === e.id && logA.seq[k - 1].attempt === 0)
     check('a missed drill step comes straight back (next screen, same id, attempt 1)', wrongDrill > 0, JSON.stringify(logA.seq.filter((e) => e.attempt > 0).slice(0, 3)))
   }

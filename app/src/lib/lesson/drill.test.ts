@@ -21,12 +21,12 @@ const drillOf = (s: PlanStep): s is VC => s.type === 'vocab-choice' && s.drill =
 const lessonWords = (b: number, l: number) => WORDS.filter((w) => w.book === b && w.lesson === l)
 
 describe('new words are drilled one by one, before the match', () => {
-  it('each intro card is followed by its words in order: hear and pick the meaning, then see and pick the pinyin', () => {
+  it('each intro card is followed by its words in order: see the hanzi and build the pinyin (one drill each)', () => {
     for (let seed = 1; seed <= 6; seed++) {
       const plan = buildPlan(metaOnly(), ctx(seed))
       plan.forEach((s, i) => {
         if (s.type !== 'intro-vocab') return
-        const expected = s.wordIds.flatMap((id) => [`vocab-choice:${id}:drill-audio-meaning`, `vocab-choice:${id}:drill-hanzi-pinyin`])
+        const expected = s.wordIds.map((id) => `vocab-choice:${id}:drill-hanzi-pinyin`)
         expect(plan.slice(i + 1, i + 1 + expected.length).map((x) => x.id), `seed ${seed}`).toEqual(expected)
       })
     }
@@ -39,10 +39,10 @@ describe('new words are drilled one by one, before the match', () => {
     for (const s of d) {
       expect(s.phase).toBe('vocab')
       expect(s.attempt).toBe(0)
-      if (s.mode === 'hanzi-pinyin') expect(s.pick).toBe('tiles')
-      else expect(s.mode).toBe('audio-meaning')
+      expect(s.mode).toBe('hanzi-pinyin')
+      expect(s.pick).toBe('tiles')
     }
-    expect(d.filter((s) => s.mode === 'hanzi-pinyin')).toHaveLength(d.filter((s) => s.mode === 'audio-meaning').length)
+    expect(new Set(d.map((s) => s.wordId)).size).toBe(d.length)
   })
 
   it('every match-pairs comes after the drill of every word in it (and of every word introduced before it)', () => {
@@ -100,7 +100,7 @@ describe('new words are drilled one by one, before the match', () => {
     const lw = lessonWords(4, 5)
     const dup = { ...lw[0], id: `${lw[0].id}-dup`, order: 999, repeatOf: lw[0].id }
     const plan = buildPlan(metaOnly(), ctx(1, { words: [...WORDS, dup] }))
-    expect(plan.filter(drillOf).filter((s) => s.wordId === lw[0].id)).toHaveLength(2)
+    expect(plan.filter(drillOf).filter((s) => s.wordId === lw[0].id)).toHaveLength(1)
     expect(plan.filter(drillOf).some((s) => s.wordId === dup.id)).toBe(false)
   })
 
@@ -116,16 +116,16 @@ describe('new words are drilled one by one, before the match', () => {
     const afterCard: number[] = []
     let count = -1
     for (const s of plan) {
-      if (s.type === 'intro-vocab') { if (count >= 0) afterCard.push(count); count = 0 } else if (drillOf(s) && s.mode === 'audio-meaning') count++
+      if (s.type === 'intro-vocab') { if (count >= 0) afterCard.push(count); count = 0 } else if (drillOf(s)) count++
     }
     afterCard.push(count)
     // The last card's block also drains whatever was still waiting, so the cap holds for every block before it.
     expect(afterCard.length).toBeGreaterThan(1)
     for (const n of afterCard.slice(0, -1)) expect(n).toBeLessThanOrEqual(DRILL_MAX_PER_BLOCK)
-    // Every new word is drilled exactly once (two steps), and before any match-pairs that includes it.
+    // Every new word is drilled exactly once, and before any match-pairs that includes it.
     const intro = plan.flatMap((s) => (s.type === 'intro-vocab' ? s.wordIds : []))
     const d = plan.filter(drillOf)
-    for (const id of intro) expect(d.filter((s) => s.wordId === id)).toHaveLength(2)
+    for (const id of intro) expect(d.filter((s) => s.wordId === id)).toHaveLength(1)
     const seen = new Set<string>()
     for (const s of plan) {
       if (drillOf(s)) seen.add(s.wordId)

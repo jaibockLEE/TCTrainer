@@ -216,7 +216,7 @@ describe('buildPlan: tiny and odd vocab lists', () => {
     const words = [w('b7-1-1', '好', 'hǎo', 'good'), w('b7-1-2', '大', 'dà', 'big'), w('b7-1-3', '小', 'xiǎo', 'small')]
     const q = buildPlan(lesson7(), ctx(1, { words })).filter((s) => s.type === 'vocab-choice')
     expect(q.filter((s) => s.type === 'vocab-choice' && !s.drill)).toHaveLength(6)
-    expect(q.filter((s) => s.type === 'vocab-choice' && s.drill)).toHaveLength(6)
+    expect(q.filter((s) => s.type === 'vocab-choice' && s.drill)).toHaveLength(3)
     expect(new Set(q.map((s) => (s.type === 'vocab-choice' ? s.mode : ''))).size).toBeGreaterThan(1)
   })
 

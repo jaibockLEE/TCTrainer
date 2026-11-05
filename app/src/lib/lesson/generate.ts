@@ -51,11 +51,12 @@ const EXTRA_QUIZ_WEIGHT = 2.2
 /** Every question mode a word can be quizzed in; each run draws them in a fresh random order. */
 const QUIZ_MODES: VocabMode[] = ['hanzi-meaning', 'audio-meaning', 'hanzi-pinyin', 'meaning-hanzi', 'audio-pinyin', 'audio-hanzi']
 /**
- * A new word is drilled on its own right after its intro card: hear it and pick the meaning, then see it and pick the
- * pinyin (by tapping the tone). Everything before the first match-pairs is drill, so the words are known one by one
- * before they are paired.
+ * A new word is drilled on its own right after its intro card with ONE question: see the hanzi and build the pinyin.
+ * Everything before the first match-pairs is drill, so the words are known one by one before they are paired. A word whose
+ * pinyin cannot be asked that way (more than MAX_LINE_SYLLABLES syllables) is drilled with its meaning instead.
  */
-const DRILL_MODES: VocabMode[] = ['audio-meaning', 'hanzi-pinyin']
+const DRILL_MODE: VocabMode = 'hanzi-pinyin'
+const DRILL_FALLBACK: VocabMode = 'hanzi-meaning'
 /**
  * Most new words drilled after ONE intro card. Only matters when `generate.introBatch` is large (the default card
  * holds 4): the words over the cap wait and are drilled after the NEXT card (or at the end of the vocab block, which
@@ -223,12 +224,10 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     /** The drill: for each word in order, its two drill questions. The words then count for the next match-pairs. */
     const drillWords = (ws: Word[]) => {
       for (const w of ws) {
-        for (const mode of DRILL_MODES) {
-          const s = vocabChoice(w, mode, true)
-          if (!s) continue
-          out.push(s)
-          modesOf.set(w.id, (modesOf.get(w.id) ?? new Set<VocabMode>()).add(mode))
-        }
+        const s = vocabChoice(w, DRILL_MODE, true) ?? vocabChoice(w, DRILL_FALLBACK, true)
+        if (!s) continue
+        out.push(s)
+        modesOf.set(w.id, (modesOf.get(w.id) ?? new Set<VocabMode>()).add(s.mode))
       }
       sinceMatch.push(...ws)
     }
