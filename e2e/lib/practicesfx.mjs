@@ -1,0 +1,94 @@
+// Sound effects in "Practice by skill": every drill answers with the same chime / soft "not quite" as a guided lesson, and a
+// finished session plays the completion fanfare. The page records the first frequency of every synthesized tone
+// (window.__sfx, see harness newPage): correct starts at 523.25 Hz, wrong at 311.13, complete rises through 329.63.
+import { buildPick, check, clickText, env, newPage, seedReturning, wait } from './harness.mjs'
+
+const CORRECT = 523.25, WRONG = 311.13, COMPLETE = 329.63 // the fanfare's second note: its first (261.63) is also the second note of the wrong sound
+
+const open = async (ctx, name, extra = {}) => {
+  const page = await newPage(ctx, { tag: `SFX${name}` })
+  if (extra.settings) await page.evaluateOnNewDocument((s) => { try { localStorage.setItem('tctrainer.settings', JSON.stringify({ ...JSON.parse(localStorage.getItem('tctrainer.settings') || '{}'), ...s })) } catch { /* ignore */ } }, extra.settings)
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+  await seedReturning(page)
+  await page.waitForSelector('.exercise-list', { timeout: 8000 })
+  await clickText(page, name, '.exercise')
+  return page
+}
+const heard = (page, from) => page.evaluate((i) => window.__sfx.slice(i), from)
+const mark = (page) => page.evaluate(() => window.__sfx.length)
+const first = (xs) => xs[0]
+
+export async function practiceSounds(ctx) {
+  console.log('\n== Practice by skill: sound effects ==')
+
+  // Meaning (multiple choice): the sound at the moment the verdict shows.
+  let page = await open(ctx, 'Meaning')
+  await page.waitForSelector('.choice')
+  let at = await mark(page)
+  await (await page.$('.choice')).click()
+  await page.waitForSelector('.verdict')
+  await wait(200)
+  let v = await page.$eval('.verdict', (e) => e.textContent), h = await heard(page, at)
+  check('Practice > Meaning: a tap on an answer plays the right/wrong sound (chime for Correct!, soft tone for a miss)', first(h) === (/^Correct/.test(v) ? CORRECT : WRONG) && h.length >= 2, JSON.stringify([v, h]))
+  await page.close()
+
+  // Pinyin (the builder): the sound when Check answer is pressed.
+  page = await open(ctx, 'Pinyin')
+  await page.waitForSelector('.pb')
+  at = await mark(page)
+  const n = (await page.$$('.pb-slot')).length
+  const labels = await page.$$eval('.pb-tile', (e) => e.map((x) => x.getAttribute('aria-label').replace('syllable ', '')))
+  await buildPick(page, labels.slice(0, n).map((s) => [s, 1]))
+  await page.waitForSelector('.verdict')
+  await wait(200)
+  v = await page.$eval('.verdict', (e) => e.textContent); h = await heard(page, at)
+  check('Practice > Pinyin (builder): Check answer plays the right/wrong sound', first(h) === (/^Correct/.test(v) ? CORRECT : WRONG) && h.length >= 2, JSON.stringify([v, h]))
+  await page.close()
+
+  // Flashcards: Knew it -> chime, Not yet -> soft tone; finishing the session plays the fanfare.
+  page = await open(ctx, 'Flashcards')
+  await page.waitForSelector('button.show')
+  // One miss first, then Knew it on every card until the session is done.
+  const results = []
+  for (let i = 0; i < 60 && !(await page.$('.review-done')); i++) {
+    await clickText(page, 'Show answer', 'button.show').catch(() => {})
+    await page.waitForSelector('.answer-yes', { timeout: 3000 }).catch(() => {})
+    if (!(await page.$('.answer-yes'))) continue
+    const yes = i > 0
+    at = await mark(page)
+    await page.click(yes ? '.answer-yes' : '.answer-no')
+    await wait(150)
+    if (i < 3) results.push([yes ? 'yes' : 'no', first(await heard(page, at))])
+  }
+  check('Practice > Flashcards: "Knew it" plays the chime and "Not yet" the soft tone', results.length >= 2 && results.every(([k, f]) => f === (k === 'yes' ? CORRECT : WRONG)), JSON.stringify(results))
+  await page.waitForSelector('.review-done', { timeout: 8000 }).catch(() => {})
+  await wait(300)
+  const all = await heard(page, 0)
+  check('Practice > Flashcards: finishing the session plays the completion fanfare', all.includes(COMPLETE) && !!(await page.$('.review-done')), JSON.stringify(all.slice(-8)))
+  await page.close()
+
+  // Speaking: no microphone here, so the learner says how it went (Show answer, then Yes / Not quite).
+  page = await open(ctx, 'Speaking')
+  await page.waitForSelector('button.show')
+  await clickText(page, 'Show answer', 'button.show').catch(() => {})
+  await page.waitForSelector('.answer-yes', { timeout: 4000 }).catch(() => {})
+  at = await mark(page)
+  if (await page.$('.answer-yes')) {
+    await page.click('.answer-no')
+    await wait(150)
+    h = await heard(page, at)
+    check('Practice > Speaking: saying how it went plays the matching sound ("Not quite" = soft tone)', first(h) === WRONG, JSON.stringify(h))
+  } else check('Practice > Speaking: a self-rating (Yes / Not quite) is offered without a microphone', false, await page.evaluate(() => document.body.innerText.slice(0, 200)))
+  await page.close()
+
+  // The "Sound effects" setting still silences all of it.
+  page = await open(ctx, 'Meaning', { settings: { soundEffects: false } })
+  await page.waitForSelector('.choice')
+  at = await mark(page)
+  await (await page.$('.choice')).click()
+  await page.waitForSelector('.verdict')
+  await wait(300)
+  check('Practice: with Sound effects off, an answer plays nothing', (await heard(page, at)).length === 0)
+  await page.close()
+}

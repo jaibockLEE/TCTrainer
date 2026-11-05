@@ -3,7 +3,9 @@ import type { Grade } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
 import type { StudyCard } from '../../lib/db'
 import { describeInterval } from '../../lib/grading'
+import { sfxForGrade } from '../../lib/practiceSfx'
 import { getSettings } from '../../lib/settings'
+import { playSfx } from '../../lib/sfx'
 import { nextReviewIn, type RateOptions } from '../../lib/srs'
 import type { Word } from '../../lib/vocab'
 import { Reading } from '../Reading'
@@ -13,6 +15,13 @@ export interface ExerciseProps {
   word: Word
   /** `opts.partialCredit`: a speaking score below the pass mark (rated, but not mastery evidence). */
   onGrade: (grade: Grade, opts?: RateOptions) => void
+}
+
+/** Plays the right/wrong sound once the app's grade for the answer is known (the verdict is on screen), like the lesson's feedback sheet. */
+export function useVerdictSound(grade: Grade | undefined, silent = false) {
+  useEffect(() => {
+    if (grade !== undefined && !silent) playSfx(sfxForGrade(grade))
+  }, [grade, silent])
 }
 
 /** When the word comes back, in words, for the grade the app gave. */
@@ -49,12 +58,14 @@ export function NextButton({ card, grade, onGrade, pendingLabel = 'Checking…',
  * A yes/no answer for when only the student can know (flashcards, or when
  * nothing could be measured). Keys 1 and 2. Either button moves on.
  */
-export function AnswerButtons({ question, no, yes, onAnswer }: {
+export function AnswerButtons({ question, no, yes, onAnswer: rawOnAnswer }: {
   question: string
   no: string
   yes: string
   onAnswer: (yes: boolean) => void
 }) {
+  // Self-rated answers (Knew it / Not yet, Yes / Not quite) make the same right/wrong sound as a graded one.
+  const onAnswer = useCallback((yes: boolean) => { playSfx(yes ? 'correct' : 'wrong'); rawOnAnswer(yes) }, [rawOnAnswer])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!getSettings().digitShortcuts || e.ctrlKey || e.metaKey || e.altKey) return
