@@ -4,12 +4,12 @@
 import { logEvent, nowMs } from '../auth/clock'
 import { hmacHex, randomToken, sha256Hex } from '../auth/crypto'
 import { hit } from '../auth/otp'
-import { canCreateGroups, roleOfUser, type Role } from '../auth/roles'
+import { canCreateGroups, roleOfUser, superAdminEmail, type Role } from '../auth/roles'
 import { isResponse, requireSession } from '../auth/session'
 import { AVATARS, customNamesAllowed, generateAvatar, generateNickname, isAvatar, validateGroupName, validateName } from '../board/names'
 import { effectiveFocus, focusStartWeek, loadFocusRows, parseFocusBody, purgeFocusData, saveFocus, upcomingFocus, type EffectiveFocus } from '../board/focus'
 import { decryptCode, encryptCode } from '../board/vault'
-import { isHiddenFromOthers } from '../board/visibility'
+import { isUnderReview } from '../board/visibility'
 import { addDaysStr, currentWeek, isMonday, recomputeWeeklyScores } from '../board/scores'
 import type { Db, Stmt } from '../db'
 import { errorResponse, json } from '../http'
@@ -170,6 +170,8 @@ interface MemberRow {
   xp: number | null
   active_days: number | null
   flagged: number | null
+  /** The account's email, lower-cased: only used to recognise the super admin, never returned. */
+  email: string | null
   /** XP in the focus chapters that week (only selected for the focus view). */
   fx?: number | null
 }
@@ -181,8 +183,9 @@ async function loadMembers(db: Db, groupId: string, week: string, focus: readonl
     : ''
   const r = await db
     .prepare(
-      `SELECT m.user_id, m.role, m.joined, p.nickname, p.emoji, p.custom_nick, s.xp, s.active_days, s.flagged${fxSql}
+      `SELECT m.user_id, m.role, m.joined, lower(u.email) AS email, p.nickname, p.emoji, p.custom_nick, s.xp, s.active_days, s.flagged${fxSql}
        FROM memberships m
+       LEFT JOIN users u ON u.id = m.user_id
        LEFT JOIN profiles p ON p.user_id = m.user_id
        LEFT JOIN weekly_scores s ON s.user_id = m.user_id AND s.week = ?
        WHERE m.group_id = ? ORDER BY m.joined, m.user_id`,
@@ -439,6 +442,8 @@ async function listMembers({ request, env, db }: RouteContext, groupId: string):
       role: groupRoleOf(m.role),
       reported: reported.has(m.user_id),
       isMe: m.user_id === s.userId,
+      // Information for admins only (never changes who is listed): this week's score failed the plausibility checks. Never for the owner.
+      underReview: isUnderReview(m.flagged, !!m.email && m.email === superAdminEmail(env)),
     })
   }
   return json({ members: out })
@@ -625,8 +630,9 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
   }
   const meEntry = entries.find((e) => e.isMe)!
 
-  // Every member is listed with a rank; others who are flagged by the plausibility checks are left out (I always see myself).
-  const listed = entries.filter((e) => e.isMe || !isHiddenFromOthers(e.flagged ? 1 : 0))
+  // Every member is listed with a rank. Nobody is hidden: the plausibility flag is information for admins only (see board/visibility.ts
+  // for the anti-cheat tradeoff: a flagged score is ranked as stored; the daily and weekly clamps still bound it).
+  const listed = entries
   const cmp = (x: Entry, y: Entry) =>
     view === 'steady' ? y.activeDays - x.activeDays || y.xp - x.xp : view === 'focus' ? y.xp - x.xp : y.xp - x.xp || y.activeDays - x.activeDays
   listed.sort((x, y) => cmp(x, y) || (x.uid < y.uid ? -1 : 1))

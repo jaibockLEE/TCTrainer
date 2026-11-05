@@ -192,8 +192,8 @@ describe('GET /api/admin/users', () => {
     const by = Object.fromEntries(r.json.users.map((u: { email: string }) => [u.email.split('@')[0], u]))
     expect(by.mem1.groups).toEqual([{ id: g.id, name: 'Class 1A', role: 'member', memberCount: 4, standing: 'listed' }])
     expect(by.mem1.boardStatus).toBe('listed')
-    expect(by.mem2.groups[0].standing).toBe('hidden_flagged')
-    expect(by.mem2.boardStatus).toBe('hidden_flagged')
+    expect(by.mem2.groups[0].standing).toBe('listed_flagged')
+    expect(by.mem2.boardStatus).toBe('listed')
     expect(by.mem3.groups[0].standing).toBe('listed_no_profile')
     expect(by.mem3.boardStatus).toBe('listed')
     const own = (await h.call(root, 'GET', '/api/admin/users?query=owner')).json.users[0]
@@ -204,7 +204,7 @@ describe('GET /api/admin/users', () => {
     expect(again.groups[0].standing).toBe('listed_no_score')
     // agreement with what the board itself shows the others
     const board = await h.call(owner, 'GET', `/api/board?group=${g.id}`)
-    expect(board.json.group).toMatchObject({ memberCount: 4, shownCount: 3 })
+    expect(board.json.group).toMatchObject({ memberCount: 4, shownCount: 4 })
   })
 
   it('includes the teacher-request status', async () => {
