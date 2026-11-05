@@ -133,6 +133,8 @@ export async function xp() {
   check('a new account levels up in its first run: dismissible card, in an aria-live region, with level and tier', /Level up!/.test(card ?? '') && /(Level \d+|Getting started) · /.test(card ?? '') && (await exists(page, '.xp-live[aria-live="polite"] .levelup-card')), card ?? '')
   check('level-up is not full screen or a dialog', !(await exists(page, '.levelup-card[role="dialog"]')) && (await page.$eval('.levelup-card', (e) => e.getBoundingClientRect().height < innerHeight / 2)))
   await snap(page, 'summary-levelup-light-390')
+  // The Summary is taller now that new words are drilled (more answers listed): centre the card first, puppeteer's own scroll can leave it under the sticky top bar.
+  await page.$eval('.levelup-card button', (e) => e.scrollIntoView({ block: 'center' })).catch(() => {})
   await page.click('.levelup-card button').catch(() => {})
   check('the level-up card can be dismissed', !(await exists(page, '.levelup-card')))
   const afterDump = await dbDump(page)

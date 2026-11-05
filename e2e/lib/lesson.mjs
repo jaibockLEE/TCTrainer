@@ -508,7 +508,10 @@ await page.click('.guided-card .primary')
   check('speak-line (no recogniser): the score is the tones score alone ("Tones N", no "Words")', nr && /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(nr.verdict) && /^Tones \d{1,3}$/.test(nr.parts) && !/Words/.test(nr.live) && /Tones \d/.test(nr.live), JSON.stringify(nr))
   check('speak-line (no recogniser): Keep going / Done still commits without losing a heart', noRec.sheet && noRec.heartsAfter === noRec.heartsBefore, JSON.stringify([noRec.sheet, noRec.heartsBefore, noRec.heartsAfter]))
   await page.close()
-  await pinyinPick(ctx)
+  // A fresh browser context: in this one the lesson's words are already known, so there would be no new-word drills.
+  const fresh = await browser.createBrowserContext()
+  await pinyinPick(fresh)
+  await fresh.close()
   await ctx.close()
 }
 
