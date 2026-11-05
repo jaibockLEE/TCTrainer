@@ -9,6 +9,7 @@ import { isResponse, requireSession } from '../auth/session'
 import { AVATARS, customNamesAllowed, generateAvatar, generateNickname, isAvatar, validateGroupName, validateName } from '../board/names'
 import { effectiveFocus, focusStartWeek, loadFocusRows, parseFocusBody, purgeFocusData, saveFocus, upcomingFocus, type EffectiveFocus } from '../board/focus'
 import { decryptCode, encryptCode } from '../board/vault'
+import { isHiddenFromOthers } from '../board/visibility'
 import { addDaysStr, currentWeek, isMonday, recomputeWeeklyScores } from '../board/scores'
 import type { Db, Stmt } from '../db'
 import { errorResponse, json } from '../http'
@@ -19,8 +20,6 @@ import type { RouteContext, RouteHandler } from './types'
 export const MEMBER_CAP = 60
 /** Groups one user can be in (created or joined). */
 export const MAX_GROUPS = 5
-/** Rows shown at the top of a board. */
-export const TOP_N = 10
 /** Join attempts per user per hour. */
 export const JOIN_TRIES_PER_HOUR = 10
 /** Admin renames per user per hour. */
@@ -602,7 +601,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
 
   // Focus view: the chapters in force for THAT week (history is kept). Nothing in force: an empty board, never an error.
   const focus = view === 'focus' ? effectiveFocus((await loadFocusRows(db, [a.id])).get(a.id) ?? [], week) : null
-  if (focus && !focus.enabled) return json(emptyFocusBoard(a, week, now), 200, { 'Cache-Control': 'private, no-cache' })
+  if (focus && !focus.enabled) return json(emptyFocusBoard(a, week, now, await memberCount(db, a.id)), 200, { 'Cache-Control': 'private, no-cache' })
   const [members, reported] = await Promise.all([loadMembers(db, a.id, week, focus?.lessons ?? []), reportedIn(db, a.id)])
   const seen = new Map<string, number>()
   const entries: Entry[] = []
@@ -627,7 +626,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
   const meEntry = entries.find((e) => e.isMe)!
 
   // Every member is listed with a rank; others who are flagged by the plausibility checks are left out (I always see myself).
-  const listed = entries.filter((e) => e.isMe || !e.flagged)
+  const listed = entries.filter((e) => e.isMe || !isHiddenFromOthers(e.flagged ? 1 : 0))
   const cmp = (x: Entry, y: Entry) =>
     view === 'steady' ? y.activeDays - x.activeDays || y.xp - x.xp : view === 'focus' ? y.xp - x.xp : y.xp - x.xp || y.activeDays - x.activeDays
   listed.sort((x, y) => cmp(x, y) || (x.uid < y.uid ? -1 : 1))
@@ -645,15 +644,8 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
     isMe: e.isMe,
   })
 
-  const meIdx = listed.indexOf(meEntry)
-  const pick = new Set<number>()
-  for (let i = 0; i < Math.min(TOP_N, listed.length); i++) pick.add(i)
-  if (meIdx >= TOP_N) {
-    pick.add(meIdx - 1)
-    pick.add(meIdx)
-    if (meIdx + 1 < listed.length) pick.add(meIdx + 1)
-  }
-  const rows = [...pick].sort((x, y) => x - y).map((i) => row(listed[i]!))
+  // Every listed member is sent (a group holds at most MEMBER_CAP, so this stays small): nobody is cut off below a top-N.
+  const rows = listed.map(row)
 
   const body = {
     group: { id: a.id, name: a.name, memberCount: members.length, shownCount: listed.length },
@@ -675,9 +667,9 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
 }
 
 /** The focus view of a group with no focus in force that week: nothing to rank, nothing about anybody. */
-function emptyFocusBoard(a: GroupAccess, week: string, now: number) {
+function emptyFocusBoard(a: GroupAccess, week: string, now: number, members: number) {
   return {
-    group: { id: a.id, name: a.name, memberCount: 0, shownCount: 0 },
+    group: { id: a.id, name: a.name, memberCount: members, shownCount: 0 },
     week,
     view: 'focus' as const,
     generatedAt: now,

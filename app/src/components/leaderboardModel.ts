@@ -234,3 +234,21 @@ export const roleLabel = (r: 'owner' | 'admin' | 'member'): string => (r === 'ow
 export const canAdmin = (me: BoardMe): boolean => me.role === 'admin' || me.role === 'super' || me.groups.some((g) => g.canManage)
 /** The selected group when it is still in the list, else the first. */
 export const pickManaged = <T extends { id: string }>(groups: readonly T[], wanted: string | null): T | null => groups.find((g) => g.id === wanted) ?? groups[0] ?? null
+
+// ---- Friends sub-pages (Admin tools and Super admin tools) ------------------------------------------
+
+/** The pages inside a group's Admin tools. */
+export type AdminSub = 'members' | 'lessons' | 'invite'
+/** Which page of the Friends tab is open: nothing (the board), Admin tools (and one of its pages), or Super admin tools. */
+export type FriendsRoute = { kind: 'admin'; sub: AdminSub | null } | { kind: 'super' } | null
+
+/** History depth of a route: 0 the board, 1 a page, 2 a page opened from Admin tools. */
+export const routeDepth = (r: FriendsRoute): number => (!r ? 0 : r.kind === 'admin' && r.sub ? 2 : 1)
+/** The route after the browser went back to `level`. */
+export const routeAtLevel = (r: FriendsRoute, level: number): FriendsRoute =>
+  level <= 0 ? null : r && r.kind === 'admin' && level === 1 ? { kind: 'admin', sub: null } : r
+/** The route one level up (the in-app Back button and Escape). */
+export const routeUp = (r: FriendsRoute): FriendsRoute => routeAtLevel(r, routeDepth(r) - 1)
+
+/** "7 of 60 places used" for the Members row. */
+export const placesLine = (used: number, cap: number): string => `${used} of ${cap} places used`

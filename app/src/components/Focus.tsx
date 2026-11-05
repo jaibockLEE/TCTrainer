@@ -64,7 +64,8 @@ export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, 
 }
 
 /** The admin's "Weekly lessons" tool for one group: switch it on, pick up to five lessons, choose when it starts. */
-export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup; say: (m: string) => void }) {
+/** `bare`: shown on a page that already has the "Weekly lessons" heading. */
+export function FocusAdmin({ s, group, say, bare = false }: { s: BoardState; group: BoardGroup; say: (m: string) => void; bare?: boolean }) {
   const index = useLessonIndex()
   const books = useMemo(() => booksOf(index), [index])
   const [saved, setSaved] = useState<FocusSettings | null>(null)
@@ -100,7 +101,7 @@ export function FocusAdmin({ s, group, say }: { s: BoardState; group: BoardGroup
 
   return (
     <div className="lb-focus-admin">
-      <h3 className="lb-weekly-h" id={`lb-weekly-h-${group.id}`} tabIndex={-1}>{WEEKLY.tool}</h3>
+      {!bare && <h3 className="lb-weekly-h" id={`lb-weekly-h-${group.id}`} tabIndex={-1}>{WEEKLY.tool}</h3>}
       <p className="note small">Choose the lessons your group should practice. Members see them on their Study page, with a Focus ranking in Friends of the XP earned in those lessons. Only XP earned after learners update the app counts.</p>
       {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       {!saved && !err && <p className="note">Loading...</p>}

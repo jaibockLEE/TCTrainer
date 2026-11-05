@@ -50,7 +50,7 @@ try {
     ['move', async () => (await import('./lib/move.mjs')).move()],
     ['update', async () => (await import('./lib/update.mjs')).update()],
     ['account', async () => (await import('./lib/account.mjs')).account()],
-    ['board', async () => { const m = await import('./lib/board.mjs'); await m.board(); await m.boardFocus(); await m.boardGroupAdmins(); await m.boardTeacher() }],
+    ['board', async () => { const m = await import('./lib/board.mjs'); await m.board(); await m.boardFocus(); await m.boardGroupAdmins(); await m.boardTeacher(); await m.boardAdminPages() }],
     ['invite', async () => (await import('./lib/invite.mjs')).invite()],
     ['teacher', async () => (await import('./lib/teacher.mjs')).teacher()],
     ['help', async () => (await import('./lib/help.mjs')).help()],
