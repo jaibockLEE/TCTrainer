@@ -269,11 +269,19 @@ const SKILL_TIER: Partial<Record<Skill, EvidenceTier>> = {
   recall: 'recall', listening: 'recall', speaking: 'recall',
 }
 
+export interface RateOptions {
+  /**
+   * The answer was a speaking score below the pass mark that earned partial credit (lib/speech/score.ts). The card is
+   * scheduled by its grade (Hard) as usual, but the answer is not mastery evidence: only a pass moves a word up.
+   */
+  partialCredit?: boolean
+}
+
 /**
  * Rates a card. Review XP (xp/award.ts) is credited in the same transaction unless `award` is
  * false (guided lessons pay their own XP for the answer). XP problems never fail the answer.
  */
-export async function rate(card: StudyCard, grade: Grade, durationMs: number, now = new Date(), award = true) {
+export async function rate(card: StudyCard, grade: Grade, durationMs: number, now = new Date(), award = true, opts: RateOptions = {}) {
   const { card: next } = scheduler.next(card, now, grade)
   const updated: StudyCard = { ...card, ...next }
   if (card.skill === 'writing') {
@@ -295,7 +303,7 @@ export async function rate(card: StudyCard, grade: Grade, durationMs: number, no
   })
   if (credited !== 0) notifyXpChanged()
   const tier = SKILL_TIER[card.skill]
-  if (tier && grade !== Rating.Again) {
+  if (tier && grade !== Rating.Again && !opts.partialCredit) {
     try { await recordEvidence(card.wordId, tier, true, now, { fsrsIntervalDays: updated.scheduled_days }) } catch { /* best effort */ }
   }
   return updated

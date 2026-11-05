@@ -19,6 +19,11 @@ describe('verdictAnnouncement (A14)', () => {
     expect(verdictAnnouncement(pairs, { correct: false, expected: 'a = b; c = d', mistakes: 3 })).toBe('Not quite. 3 wrong pairings.')
     expect(verdictAnnouncement(pairs, { correct: false, expected: 'a = b', mistakes: 1 })).toBe('Not quite. 1 wrong pairing.')
   })
+  it('says the score for a scored speaking answer and mentions partial credit and hearts', () => {
+    const speak = { id: 's', phase: 'speak', attempt: 0, type: 'speak-line' } as unknown as ExerciseStep
+    expect(verdictAnnouncement(speak, { correct: true, expected: '你好', score: 78 })).toBe('Correct. Score 78.')
+    expect(verdictAnnouncement(speak, { correct: false, expected: '你好', score: 62, partial: true }, 3)).toBe('Almost there. Score 62. Partial credit, and no heart lost.')
+  })
   it('stays silent while a speaking answer waits for the learner to say how it went', () => {
     expect(verdictAnnouncement(vocab, { correct: false, expected: 'x', needsSelfReport: true })).toBe('')
   })

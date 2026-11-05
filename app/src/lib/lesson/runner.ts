@@ -22,7 +22,11 @@ export { writePosition }
 export type RunPhase = 'teach' | 'practice' | 'out-of-hearts' | 'done'
 
 /** Structural subset of grade.ts's Verdict, so the runner does not depend on it. */
-export interface RunVerdict { correct: boolean; expected: string; nearMiss?: boolean; mistakes?: number }
+export interface RunVerdict {
+  correct: boolean; expected: string; nearMiss?: boolean; mistakes?: number
+  /** speak-line: the speech score and whether it earned partial credit (not correct, no heart lost, partial XP). */
+  score?: number; partial?: boolean
+}
 
 export interface StepResult {
   stepId: string
@@ -32,6 +36,8 @@ export interface StepResult {
   correct: boolean
   ms: number
   hintsUsed: boolean
+  /** True for a speak-line that earned partial credit: counted as not correct, no heart lost, proportional XP. */
+  partial?: true
   /** True when this answer cost a heart. */
   heartLost: boolean
   /** XP awarded for this answer (completion bonuses are separate). */
@@ -294,7 +300,9 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       const cost = !correct && state.heartsEnabled ? Math.min(action.result.heartCost ?? cap, cap) : 0
       const canRetry = !correct && step.type !== 'speak-line' && step.attempt < MAX_RETRIES
       const gaveUp = !correct && !canRetry
-      const xp = correct ? xpFor(step, step.attempt, hintsUsed) : 0
+      // A partly credited speak-line is not correct (it is not a pass) but still pays proportional XP; it never costs a heart (cap is 0).
+      const partial = !correct && step.type === 'speak-line' && verdict.partial === true && verdict.score !== undefined
+      const xp = correct || partial ? xpFor(step, step.attempt, hintsUsed, verdict.score) : 0
 
       let next: RunState = state
       let queue = state.queue
@@ -310,6 +318,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       const result: StepResult = {
         stepId: step.id, type: step.type, attempt: step.attempt, correct, ms, hintsUsed,
         heartLost: cost > 0, xp, gaveUp,
+        ...(partial ? { partial: true as const } : {}),
       }
       return {
         ...next,

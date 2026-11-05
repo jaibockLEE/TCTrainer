@@ -9,7 +9,8 @@ import type { ExerciseStep } from './steps.ts'
  */
 export function verdictAnnouncement(step: ExerciseStep, verdict: Verdict, heartsLeftAfterMiss?: number): string {
   if (verdict.needsSelfReport) return ''
-  if (verdict.correct) return 'Correct.'
+  if (verdict.partial) return `Almost there. Score ${verdict.score}. Partial credit, and no heart lost.`
+  if (verdict.correct) return verdict.score !== undefined ? `Correct. Score ${verdict.score}.` : 'Correct.'
   const parts = ['Not quite.']
   if (step.type === 'match-pairs') {
     if (verdict.mistakes) parts.push(`${verdict.mistakes} wrong pairing${verdict.mistakes === 1 ? '' : 's'}.`)

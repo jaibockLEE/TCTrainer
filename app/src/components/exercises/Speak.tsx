@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Rating } from 'ts-fsrs'
+import { Rating, type Grade } from 'ts-fsrs'
 import { playWord, recordingUrl, stopAudio } from '../../lib/audio'
 import { preparePlayback } from '../../lib/audioSession'
 import { micErrorMessage, resetMic } from '../../lib/mic'
-import { gradeSpeaking } from '../../lib/grading'
 import { useSettings } from '../../lib/settings'
 import { analyzeLearner, analyzeModel, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../lib/tones/analyze'
 import { expectedSyllables } from '../../lib/tones/classify'
 import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, type RecognitionOutcome } from '../../lib/voice'
-import { biasPhrases, matchSegments, summarize, speechVerdict, type HeardSegment } from '../../lib/speechMatch'
+import { biasPhrases, matchSegments, speechVerdict, type HeardSegment } from '../../lib/speechMatch'
+import { speechScoreFor } from '../../lib/speech/adapt'
+import { capRating, isPartial, ratingFor, type SpeakRating } from '../../lib/speech/score'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { SpeechResult } from '../SpeechResult'
@@ -175,15 +176,15 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   }, [heard, target])
   const tonesRight = checked.filter((s) => s.correct).length
   const verdict = speechVerdict(words ? words.pass : undefined, checked.length ? tonesRight / checked.length : undefined, 1)
-  const autoGrade = gradeSpeaking({
-    tonesRight,
-    tonesChecked: checked.length,
-    recognized: words ? words.pass : undefined,
-    chars: words ? summarize(words) : undefined,
-    attempts,
-    usedHint: hint,
-  })
+  // Words (60%) and tones (40%) become one score; its rating replaces the old all-or-nothing rule (lib/speech/score.ts).
+  const score = useMemo(() => speechScoreFor(expected, words, learner), [expected, words, learner])
+  const RATINGS: Record<SpeakRating, Grade> = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good }
+  // Undefined when nothing could be measured (the learner says how it went). A hint or a second recording lowers Good to Hard, as before.
+  const autoGrade: Grade | undefined = score.used === 'none' ? undefined : RATINGS[capRating(ratingFor(score.score), { usedHint: hint, attempts })]
   const grade = override === null ? autoGrade : override ? Rating.Good : Rating.Again
+  /** Below the pass mark but earning partial credit: scheduled as Hard, not mastery evidence. */
+  const partial = override === null && score.used !== 'none' && isPartial(score.score)
+  const give = (g: Grade) => onGrade(g, partial ? { partialCredit: true } : undefined)
   const judgedWrong = autoGrade === Rating.Again
   const checking = tones.status === 'analyzing' || heard === 'listening'
   const gradedSyllables = expected.filter((e) => e.tone !== 5).length
@@ -251,7 +252,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
               <button className="secondary" onClick={tryAgain}>↺ Try again</button>
             </div>
 
-            {words && <SpeechResult words={words} verdict={{ ...verdict, message: words.pass ? 'The word came through.' : 'The word was not recognised. Try again, speaking a bit slower.' }} />}
+            {words && <SpeechResult words={words} verdict={{ ...verdict, message: words.pass ? 'The word came through.' : 'The word was not recognised. Try again, speaking a bit slower.' }} score={score} />}
+            {!words && score.used === 'tones' && <SpeechResult words={null} verdict={verdict} score={score} />}
             {canRecognize && !denied && (
               <div className="recognize">
                 {heard === 'listening' && <p className="note">Listening... say the word now.</p>}
@@ -276,7 +278,10 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
       </div>
       {phase === 'review' && (checking || autoGrade !== undefined
         ? (
-          <NextButton card={card} grade={checking ? undefined : grade} onGrade={onGrade}>
+          <NextButton card={card} grade={checking ? undefined : grade} onGrade={give} label={partial ? 'Keep going →' : 'Next →'}>
+            {!checking && partial && (
+              <p className="note small">Try again for a full pass, or keep going: this counts as partial credit.</p>
+            )}
             {!checking && (
               override === null
                 ? <button className="link correction" onClick={() => setOverride(judgedWrong)}>

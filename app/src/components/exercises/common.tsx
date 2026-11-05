@@ -4,14 +4,15 @@ import { playWord } from '../../lib/audio'
 import type { StudyCard } from '../../lib/db'
 import { describeInterval } from '../../lib/grading'
 import { getSettings } from '../../lib/settings'
-import { nextReviewIn } from '../../lib/srs'
+import { nextReviewIn, type RateOptions } from '../../lib/srs'
 import type { Word } from '../../lib/vocab'
 import { Reading } from '../Reading'
 
 export interface ExerciseProps {
   card: StudyCard
   word: Word
-  onGrade: (grade: Grade) => void
+  /** `opts.partialCredit`: a speaking score below the pass mark (rated, but not mastery evidence). */
+  onGrade: (grade: Grade, opts?: RateOptions) => void
 }
 
 /** When the word comes back, in words, for the grade the app gave. */
@@ -24,11 +25,13 @@ export function NextReview({ card, grade }: { card: StudyCard; grade: Grade }) {
  * says when the word comes back. While `grade` is unknown (still checking),
  * the button waits.
  */
-export function NextButton({ card, grade, onGrade, pendingLabel = 'Checking…', children }: {
+export function NextButton({ card, grade, onGrade, pendingLabel = 'Checking…', label = 'Next →', children }: {
   card: StudyCard
   grade: Grade | undefined
   onGrade: (g: Grade) => void
   pendingLabel?: string
+  /** The button text once the grade is known. */
+  label?: string
   /** Shown between the review note and the button (e.g. a correction link). */
   children?: ReactNode
 }) {
@@ -37,7 +40,7 @@ export function NextButton({ card, grade, onGrade, pendingLabel = 'Checking…',
     <div className="next-area">
       {grade !== undefined && <NextReview card={card} grade={grade} />}
       {children}
-      <ContinueButton onClick={next} label={grade === undefined ? pendingLabel : 'Next →'} disabled={grade === undefined} />
+      <ContinueButton onClick={next} label={grade === undefined ? pendingLabel : label} disabled={grade === undefined} />
     </div>
   )
 }

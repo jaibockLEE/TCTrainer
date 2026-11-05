@@ -191,10 +191,13 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
   }, [onContinue])
 
   const ok = verdict.correct
+  // A speak-line with partial credit: calm wording, no cross, and the score.
+  const almost = !ok && verdict.partial === true
+  const title = ok ? 'Correct!' : almost ? 'Almost there' : 'Not quite'
   return (
-    <div className={`gl-sheet ${ok ? 'gl-sheet-right' : 'gl-sheet-wrong'}`} role="group" aria-label={ok ? 'Correct' : 'Not quite'}>
+    <div className={`gl-sheet ${ok ? 'gl-sheet-right' : 'gl-sheet-wrong'}`} role="group" aria-label={ok ? 'Correct' : almost ? 'Almost there' : 'Not quite'}>
       <p className="gl-sheet-title">
-        <span aria-hidden="true">{ok ? '✓' : '✗'}</span> {ok ? 'Correct!' : 'Not quite'}
+        <span aria-hidden="true">{ok ? '✓' : almost ? '≈' : '✗'}</span> {title}
         {replay && <button type="button" className="gl-mini" onClick={replay} aria-label="Play again">🔊</button>}
       </p>
       {!ok && (
@@ -204,6 +207,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
         </p>
       )}
       {verdict.nearMiss && <p className="gl-sheet-note">Right words, wrong order.</p>}
+      {almost && <p className="gl-sheet-note">Score {verdict.score}. Partial credit, and no heart lost.</p>}
       {step.type === 'match-pairs' && verdict.mistakes !== undefined && verdict.mistakes > 0 && (
         <p className="gl-sheet-note">{verdict.mistakes} wrong pairing{verdict.mistakes === 1 ? '' : 's'}.</p>
       )}

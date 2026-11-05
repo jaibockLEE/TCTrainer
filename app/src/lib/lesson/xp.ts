@@ -1,6 +1,7 @@
 // Guided-lesson scoring constants and XP rules. Pure; no DOM, erasable syntax only.
 // Exports: HEARTS, MAX_RETRIES, XP_CORRECT, XP_SPEAK, XP_RETRY, XP_COMPLETION, XP_FLAWLESS,
 // XP_WRITE_CHAR, writeXpFor, heartCostFor, xpFor, bonusXp, applyRepeatDiscount, repeatFactor, REPEAT_FACTORS, Bonus.
+import { xpForScore } from '../speech/score'
 import type { ExerciseStep, PlanStep } from './steps.ts'
 
 /** Hearts per run (local to the run, no refill). */
@@ -32,11 +33,13 @@ export function writeXpFor(qualified: boolean, alreadyPaidToday: boolean): numbe
 }
 
 /**
- * XP for a correct answer. A hinted answer (text revealed in a listening step) earns nothing,
+ * XP for a correct answer (or, for a scored speak-line, a partly credited one). A hinted answer (text revealed in a listening step) earns nothing,
  * as if it were wrong, but is not penalised otherwise.
  */
-export function xpFor(step: { type: ExerciseStep['type'] }, attempt: number, hintsUsed = false): number {
+export function xpFor(step: { type: ExerciseStep['type'] }, attempt: number, hintsUsed = false, speechScore?: number): number {
   if (hintsUsed) return 0
+  // A scored speak-line: full XP at a pass, proportional partial XP from PARTIAL_MIN, none below (lib/speech/score.ts xpForScore).
+  if (step.type === 'speak-line' && speechScore !== undefined) return xpForScore(speechScore, XP_SPEAK)
   if (attempt > 0) return XP_RETRY
   return step.type === 'speak-line' ? XP_SPEAK : XP_CORRECT
 }

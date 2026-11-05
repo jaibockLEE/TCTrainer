@@ -9,7 +9,7 @@ import { notifyActivity } from '../lib/sync'
 import { appSentences } from '../lib/sentenceApp'
 import { recordSentence, XP_SENTENCE, type SentenceItem } from '../lib/sentences'
 import { today } from '../lib/db'
-import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession } from '../lib/srs'
+import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession, type RateOptions } from '../lib/srs'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { Celebration } from './Celebration'
 import { GoalRecap } from './DailyGoal'
@@ -135,10 +135,11 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     celebrateIfComplete()
   }
 
-  const grade = useCallback(async (g: Grade) => {
+  const grade = useCallback(async (g: Grade, opts?: RateOptions) => {
     if (!card) return
-    const updated = await rate(card, g, Date.now() - shownAt.current)
-    const rightCount = (correct.current.get(card.id) ?? 0) + (g === Rating.Again ? 0 : 1)
+    const updated = await rate(card, g, Date.now() - shownAt.current, undefined, true, opts)
+    // A partly credited speaking answer is scheduled (Hard) but is not a "right" answer for the session.
+    const rightCount = (correct.current.get(card.id) ?? 0) + (g === Rating.Again || opts?.partialCredit ? 0 : 1)
     correct.current.set(card.id, rightCount)
     // Missed or shaky words come back soon; a word answered correctly
     // MAX_CORRECT_PER_SESSION times doesn't come back this session.

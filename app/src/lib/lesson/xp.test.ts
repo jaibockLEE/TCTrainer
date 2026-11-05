@@ -26,6 +26,21 @@ describe('xpFor', () => {
     expect(xpFor({ type: 'cloze' }, 1)).toBe(4)
     expect(xpFor({ type: 'cloze' }, 2)).toBe(4)
   })
+  it('a scored speak-line pays full XP at a pass, proportional XP from 40, nothing below', () => {
+    expect(xpFor({ type: 'speak-line' }, 0, false, 70)).toBe(15)
+    expect(xpFor({ type: 'speak-line' }, 0, false, 100)).toBe(15)
+    expect(xpFor({ type: 'speak-line' }, 0, false, 60)).toBe(9)
+    expect(xpFor({ type: 'speak-line' }, 0, false, 40)).toBe(6)
+    expect(xpFor({ type: 'speak-line' }, 0, false, 39)).toBe(0)
+    expect(xpFor({ type: 'speak-line' }, 0, true, 90)).toBe(0)
+  })
+  it('partial speak XP goes through the same repeat-day taper', () => {
+    expect(applyRepeatDiscount(xpFor({ type: 'speak-line' }, 0, false, 60), true)).toBe(5) // 9 x 0.5 rounded
+    expect(applyRepeatDiscount(xpFor({ type: 'speak-line' }, 0, false, 60), 3)).toBe(0)
+  })
+  it('the score is ignored for other step types', () => {
+    expect(xpFor({ type: 'cloze' }, 0, false, 10)).toBe(10)
+  })
   it('pays nothing when a hint was used', () => {
     expect(xpFor({ type: 'listen-pick' }, 0, true)).toBe(0)
     expect(xpFor({ type: 'listen-pick' }, 1, true)).toBe(0)

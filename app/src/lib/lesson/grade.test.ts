@@ -136,6 +136,28 @@ describe('speak-line', () => {
       expect(gradeStep(sp, r({ chars: chars(true), recognized: false, tonesRight: 3, tonesChecked: 3 })).correct).toBe(true)
     })
   })
+  describe('with a speech score (words 60% + tones 40%)', () => {
+    it('a score at or above 70 is correct, with the score kept', () => {
+      expect(gradeStep(sp, r({ score: 70 }))).toEqual({ correct: true, expected: '你好嗎', score: 70 })
+      expect(gradeStep(sp, r({ score: 100 })).correct).toBe(true)
+    })
+    it('40-69 is not correct but earns partial credit', () => {
+      expect(gradeStep(sp, r({ score: 69 }))).toEqual({ correct: false, expected: '你好嗎', score: 69, partial: true })
+      expect(gradeStep(sp, r({ score: 40 })).partial).toBe(true)
+    })
+    it('below 40 is not correct and has no partial credit', () => {
+      expect(gradeStep(sp, r({ score: 39 }))).toEqual({ correct: false, expected: '你好嗎', score: 39 })
+      expect(gradeStep(sp, r({ score: 0 })).partial).toBeUndefined()
+    })
+    it('the score decides over the old fields and never asks for a self-report', () => {
+      const v = gradeStep(sp, r({ score: 60, tonesRight: 3, tonesChecked: 3, recognized: true }))
+      expect(v.correct).toBe(false)
+      expect(v.needsSelfReport).toBeUndefined()
+    })
+    it('a right-words / wrong-tones line (60) is partial, not a hard fail', () => {
+      expect(gradeStep(sp, r({ score: 60 }))).toMatchObject({ correct: false, partial: true })
+    })
+  })
   it('a wrong-shaped response asks for a self-report', () => {
     expect(gradeStep(sp, { picked: 'x' }).needsSelfReport).toBe(true)
   })

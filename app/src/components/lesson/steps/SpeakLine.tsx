@@ -10,6 +10,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSettings } from '../../../lib/settings'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { SENTENCE_TONE_PASS, type SpeakResponse } from '../../../lib/lesson/grade'
+import { speechScoreFor } from '../../../lib/speech/adapt'
+import { isPartial } from '../../../lib/speech/score'
 import { biasPhrases, matchSegments, speechVerdict, summarize, type HeardSegment } from '../../../lib/speechMatch'
 import { analyzeLearner, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../../lib/tones/analyze'
 import { expectedSyllables } from '../../../lib/tones/classify'
@@ -89,7 +91,10 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   }, [heard, step.hanzi])
   const recognized = words ? words.pass : undefined
   const verdict = speechVerdict(recognized, checked.length ? tonesRight / checked.length : undefined, SENTENCE_TONE_PASS)
-  const measurable = verdict.kind !== 'unmeasured'
+  // Words (60%) and tones (40%) become one score with partial credit (lib/speech/score.ts); 'none' = nothing measured.
+  const score = useMemo(() => speechScoreFor(expected, words, learner), [expected, words, learner])
+  const measurable = score.used !== 'none'
+  const partial = measurable && isPartial(score.score)
   const micUnavailable = !canRecord || micError !== null
   const needSelfReport = !graded && (micUnavailable || (phase === 'review' && !measurable)) && !(phase === 'recording' || phase === 'analyzing')
 
@@ -97,7 +102,8 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
     if (sent.current || graded) return
     sent.current = true
     const response: SpeakResponse = {
-      tonesRight, tonesChecked: checked.length, recognized, ...(words ? { chars: summarize(words) } : {}), attempts, usedHint: false, ...extra,
+      tonesRight, tonesChecked: checked.length, recognized, ...(words ? { chars: summarize(words) } : {}),
+      ...(measurable ? { score: score.score } : {}), attempts, usedHint: false, ...extra,
     }
     onAnswer(response, { ms: elapsed(), hintsUsed: 0 })
   }
@@ -241,7 +247,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
             {!graded && <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>↺ Try again</button>}
           </div>
 
-          <SpeechResult words={words} verdict={verdict} />
+          <SpeechResult words={words} verdict={verdict} score={score} />
 
           {canRecognize && !denied && !graded && (
             <div className="sl-recognize">
@@ -265,8 +271,15 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
           )}
           <WordCheckNotice />
 
+          {!graded && measurable && !score.passed && (
+            <p className="note small sl-partial">
+              {partial
+                ? 'Try again for a full pass, or keep going: this counts as partial credit and costs no heart.'
+                : 'No credit for this one yet. Try again, or keep going.'}
+            </p>
+          )}
           {!graded && measurable && (
-            <button type="button" className="primary sl-submit" onClick={() => commit({})}>Done</button>
+            <button type="button" className="primary sl-submit" onClick={() => commit({})}>{score.passed ? 'Done' : 'Keep going'}</button>
           )}
         </div>
       )}

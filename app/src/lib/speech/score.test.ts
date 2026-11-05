@@ -5,7 +5,7 @@ import {
   splitSyllable, toneless, wordCredit, xpForScore, type SyllableInput, type ToneVerdict,
 } from './score'
 
-const syl = (target: string, heard: string | null | undefined, toneVerdict?: ToneVerdict, extra: Partial<SyllableInput> = {}): SyllableInput => ({ target, heard, toneVerdict, ...extra })
+const syl = (target: string, heard?: string | null, toneVerdict?: ToneVerdict, extra: Partial<SyllableInput> = {}): SyllableInput => ({ target, heard, toneVerdict, ...extra })
 /** n syllables, tones only: k right and the rest wrong, so the score is the share right. */
 const tonesOnly = (n: number, k: number) => computeSpeechScore({ syllables: Array.from({ length: n }, (_, i) => syl('ma', undefined, i < k ? 'right' : 'wrong')) })
 

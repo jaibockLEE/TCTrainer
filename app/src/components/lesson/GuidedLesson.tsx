@@ -251,7 +251,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     const verdict = gradeStep(cur, response)
     const hinted = meta.hintsUsed > 0
     dispatch({ type: 'ANSWER', result: { correct: verdict.correct, ms: meta.ms, verdict, hintsUsed: hinted }, now: Date.now() })
-    const xp = verdict.correct ? applyRepeatDiscount(xpFor(cur, cur.attempt, hinted), repeatToday) : 0
+    const xp = verdict.correct || verdict.partial ? applyRepeatDiscount(xpFor(cur, cur.attempt, hinted, verdict.score), repeatToday) : 0
     recordedXp.current += xp
     const kind = cur.type === 'speak-line' ? 'speaking' : 'lesson'
     pending.current = pending.current.then(async () => {

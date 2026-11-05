@@ -118,6 +118,43 @@ describe('perfect run', () => {
     expect(s.results[0].xp).toBe(15)
     expect(s.xp).toBe(15 + 30)
   })
+  describe('speak-line with a speech score', () => {
+    const partialAnswer = (score: number): RunAction => ({
+      type: 'ANSWER', result: { correct: false, ms: 500, verdict: { correct: false, expected: 'x', score, partial: true } },
+    })
+    const passAnswer = (score: number): RunAction => ({
+      type: 'ANSWER', result: { correct: true, ms: 500, verdict: { correct: true, expected: 'x', score } },
+    })
+    it('a pass pays the full 15', () => {
+      const s = run(init([speak(1)]), passAnswer(78))
+      expect(s.results[0]).toMatchObject({ correct: true, xp: 15, heartLost: false })
+      expect(s.results[0].partial).toBeUndefined()
+    })
+    it('partial credit pays proportional XP, loses no heart, is not correct and is not requeued', () => {
+      const s = run(init([speak(1), choice(1)]), partialAnswer(60))
+      expect(s.results[0]).toMatchObject({ correct: false, partial: true, xp: 9, heartLost: false, gaveUp: true })
+      expect(s.hearts).toBe(5)
+      expect(s.xp).toBe(9)
+      expect(s.queue.filter((q) => q.type === 'speak-line')).toHaveLength(1) // only the one just answered, no retry copy
+      expect(s.total).toBe(2)
+    })
+    it('below 40 pays nothing and still loses no heart', () => {
+      const s = run(init([speak(1)]), { type: 'ANSWER', result: { correct: false, ms: 500, verdict: { correct: false, expected: 'x', score: 30 } } })
+      expect(s.results[0]).toMatchObject({ correct: false, xp: 0, heartLost: false })
+      expect(s.hearts).toBe(5)
+    })
+    it('partial credit keeps the run from being flawless but never ends it', () => {
+      const s = run(init([speak(1)]), partialAnswer(55), next)
+      expect(s.phase).toBe('done')
+      expect(summarize(s).flawless).toBe(false)
+      expect(summarize(s).heartsLost).toBe(0)
+    })
+    it('ignores partial on other step types', () => {
+      const s = run(init([choice(1)]), partialAnswer(60))
+      expect(s.results[0].xp).toBe(0)
+      expect(s.results[0].partial).toBeUndefined()
+    })
+  })
   it('records the verdict during feedback, clears it after', () => {
     let s = init([choice(1), choice(2)])
     s = run(s, right())

@@ -5,6 +5,7 @@
 import { Rating } from 'ts-fsrs'
 import { gradeSpeaking, type SpeakResult } from '../grading.ts'
 import { speechVerdict } from '../speechMatch.ts'
+import { PASS_SCORE, isPartial } from '../speech/score.ts'
 import type { ExerciseStep } from './steps.ts'
 
 export interface Verdict {
@@ -17,6 +18,10 @@ export interface Verdict {
   mistakes?: number
   /** speak-line: nothing could be measured, so the student must say how it went. */
   needsSelfReport?: boolean
+  /** speak-line: the speech score 0-100 (lib/speech/score.ts) that decided `correct`, when one was computed. */
+  score?: number
+  /** speak-line: below the pass score but earning partial credit (score >= PARTIAL_MIN). `correct` is false. */
+  partial?: boolean
 }
 
 /** match-pairs passes with at most this many wrong pairings. */
@@ -25,6 +30,8 @@ export const MATCH_MAX_MISTAKES = 2
 export const SENTENCE_TONE_PASS = 0.6
 
 export interface SpeakResponse extends SpeakResult {
+  /** The speech score 0-100 (words 60% + tones 40%, lib/speech/score.ts) when anything could be measured. It decides the verdict. */
+  score?: number
   /** The student's own "I said it right", used only when nothing could be measured. */
   selfReport?: boolean
 }
@@ -59,13 +66,19 @@ export function gradeMatchPairs(step: Extract<ExerciseStep, { type: 'match-pairs
 }
 
 /**
- * Speaking a sentence is a coach, not a gate. With a character check (`chars`) it passes
+ * Speaking a sentence is a coach, not a gate. With a score (`r.score`, lib/speech/score.ts) it passes at PASS_SCORE and
+ * below that earns partial credit from PARTIAL_MIN. Otherwise, with a character check (`chars`) it passes
  * when the words were recognised and the tones are good enough. Without one it fails only when
  * speech recognition heard something else or too few tones were right; with nothing measurable it
  * asks for a self-report (and uses it if given).
  */
 export function gradeSpeakLine(step: Extract<ExerciseStep, { type: 'speak-line' }>, r: SpeakResponse): Verdict {
   const expected = step.hanzi
+  // The score calculator decides when the screen computed one: a pass is correct, partial credit is not (but costs no heart).
+  if (typeof r.score === 'number') {
+    const correct = r.score >= PASS_SCORE
+    return { correct, expected, score: r.score, ...(!correct && isPartial(r.score) ? { partial: true } : {}) }
+  }
   // Words and tones together (see speechVerdict): the words must be recognised AND the tones good enough.
   if (r.chars) {
     const v = speechVerdict(r.chars.pass, r.tonesChecked > 0 ? r.tonesRight / r.tonesChecked : undefined, SENTENCE_TONE_PASS)
