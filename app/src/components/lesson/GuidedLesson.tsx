@@ -7,7 +7,7 @@ import { dailyProgress, type Completion, type DailyProgress } from '../../lib/go
 import {
   buildPlan, discardRun, exitLesson, finishLesson, freshSeed, getClipPlayer, getLessonProgress, gradeStep, hasProgressed, initRun,
   isExerciseStep, isTeachStep, isWriteStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32,
-  priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, settledWithin, snapshotOf, summarize, writePosition, xpFor,
+  heartAnnouncement, heartCostFor, heartEventFor, priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, settledWithin, snapshotOf, summarize, writePosition, xpFor,
   type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type ResumeInfo, type RunState, type StepResponse,
   type WriteStep,
 } from '../../lib/lesson'
@@ -260,7 +260,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       await recordLessonAnswer(kind, rated ? 0 : 1, xp, new Date(), lesson.id)
     }).catch(() => {})
     // The feedback sheet is only read when navigated to: say the verdict, the right answer and any lost heart here.
-    setAnnounce(verdictAnnouncement(cur, verdict, !verdict.correct && s.heartsEnabled && s.hearts > 0 ? s.hearts - 1 : undefined))
+    setAnnounce(verdictAnnouncement(cur, verdict, !verdict.correct && s.heartsEnabled && heartCostFor(cur) > 0 ? heartAnnouncement(s.mistakes + 1, s.maxHearts) : undefined))
   }, [repeatToday, lesson.id])
 
   // One finished character write of the word being written. The last one resolves the step: the results of its
@@ -431,7 +431,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const frame = {
     stepKey: `${state.phase}:${state.restarts}:${step ? `${step.id}#${step.attempt}` : ''}`,
     progress: state.progress,
-    hearts: state.hearts,
+    mistakes: state.mistakes,
     maxHearts: state.maxHearts,
     showHearts: state.heartsEnabled,
     answered,
@@ -473,6 +473,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
         player={player}
         retry={!!last && !last.correct && !last.gaveUp}
         heartLost={!!last?.heartLost}
+        heartEvent={last?.heartLost ? heartEventFor(state.mistakes) : undefined}
         onContinue={onContinue}
       />
     ) : exercise.type === 'word-order' ? (

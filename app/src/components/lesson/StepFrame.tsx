@@ -13,6 +13,7 @@ import type { ExerciseStep } from '../../lib/lesson/steps'
 import type { LessonFile } from '../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../lib/vocab'
 import { Reading } from '../Reading'
+import { Hearts } from './Hearts'
 import { findLine, Mixed, segsText } from './steps/common'
 
 /** Let the chime finish before the answer is spoken. */
@@ -20,19 +21,10 @@ const CHIME_MS = 350
 /** Match-pairs: the last word was spoken at the tap; delay the verdict sound until it is done. */
 const AFTER_WORD_MS = 700
 
-function Hearts({ hearts, max }: { hearts: number; max: number }) {
-  return (
-    <span className="gl-hearts" role="img" aria-label={`${hearts} of ${max} hearts`}>
-      {Array.from({ length: max }, (_, i) => (
-        <span key={i} className={i < hearts ? 'gl-heart' : 'gl-heart gl-heart-lost'} aria-hidden="true">{i < hearts ? '♥' : '♡'}</span>
-      ))}
-    </span>
-  )
-}
-
-export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, announce, onExit, stepKey, children, footer }: {
+export function StepFrame({ progress, mistakes, maxHearts, showHearts, answered, announce, onExit, stepKey, children, footer }: {
   progress: number
-  hearts: number
+  /** Mistakes so far (each cracks or breaks half a heart, see lib/lesson/hearts.ts). */
+  mistakes: number
   maxHearts: number
   showHearts: boolean
   /** Whether any answer has been given (changes the exit message). */
@@ -88,7 +80,7 @@ export function StepFrame({ progress, hearts, maxHearts, showHearts, answered, a
         <div className="gl-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <span style={{ width: `${pct}%` }} />
         </div>
-        {showHearts && <Hearts hearts={hearts} max={maxHearts} />}
+        {showHearts && <Hearts mistakes={mistakes} max={maxHearts} />}
       </header>
       <div className="gl-sr" role="status" aria-live="polite">{announce}</div>
       <div className="gl-body" ref={body}>{children}</div>
@@ -135,7 +127,7 @@ function Expected({ step, verdict }: { step: ExerciseStep; verdict: Verdict }) {
   return <Mixed text={verdict.expected} />
 }
 
-export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost, onContinue }: {
+export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost, heartEvent, onContinue }: {
   step: ExerciseStep
   verdict: Verdict
   lesson: LessonFile
@@ -143,6 +135,8 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
   /** The step will come back later in this run. */
   retry: boolean
   heartLost: boolean
+  /** What the mistake did to its heart: the first one cracks it, the second breaks it. */
+  heartEvent?: 'cracked' | 'broken'
   onContinue: () => void
 }) {
   const button = useRef<HTMLButtonElement>(null)
@@ -160,7 +154,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
   useEffect(() => {
     if (sounded.current) return
     sounded.current = true
-    const name = verdict.correct ? 'correct' : heartLost ? 'heart-lost' : 'wrong'
+    const name = verdict.correct ? 'correct' : heartLost ? (heartEvent === 'broken' ? 'heart-break' : 'heart-lost') : 'wrong'
     // Match-pairs already said the last word at the tap: let it finish before the sound.
     if (step.type === 'match-pairs' && getSettings().speakCorrect) setTimeout(() => playSfx(name), AFTER_WORD_MS)
     else playSfx(name)
@@ -215,7 +209,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
       )}
       {step.explain && <p className="gl-sheet-note"><Mixed text={step.explain} /></p>}
       {!ok && retry && <p className="gl-sheet-note">{step.type === 'vocab-choice' && step.drill ? 'This one will come back next.' : 'This one will come back later.'}</p>}
-      {heartLost && <p className="gl-sheet-note">You lost a heart.</p>}
+      {heartLost && <p className="gl-sheet-note">{heartEvent === 'broken' ? 'Your heart broke.' : 'Your heart cracked.'}</p>}
       <button ref={button} type="button" className="primary gl-continue" onClick={go}>Continue</button>
     </div>
   )

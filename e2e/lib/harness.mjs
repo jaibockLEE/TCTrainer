@@ -102,6 +102,18 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
   }
   await page.evaluateOnNewDocument(() => {
     window.addEventListener('unhandledrejection', (e) => console.error('UNHANDLED REJECTION: ' + (e.reason?.stack ?? e.reason)))
+    // Sound effects (lib/sfx.ts) are synthesized: record the first frequency of every tone they schedule, so a test can tell which one played.
+    window.__sfx = []
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (AC) {
+      const make = AC.prototype.createOscillator
+      AC.prototype.createOscillator = function () {
+        const o = make.call(this)
+        const set = o.frequency.setValueAtTime.bind(o.frequency)
+        o.frequency.setValueAtTime = (f, t) => { window.__sfx.push(Math.round(f * 100) / 100); return set(f, t) }
+        return o
+      }
+    }
     window.__media = new Set()
     const play = HTMLMediaElement.prototype.play
     // __said counts word playbacks (per-word recordings and computer-voice utterances); lesson-track clips are not counted.
@@ -267,8 +279,10 @@ export const readStep = (page) => page.evaluate(() => {
   }
   return null
 })
-const heartsLabel = (page) => page.$eval('.gl-hearts', (e) => e.getAttribute('aria-label')).catch(() => null)
-export const heartsNow = async (page) => { const l = await heartsLabel(page); return l ? Number(l.split(' ')[0]) : null }
+// Every heart has two states (cracked, then broken): the lesson counts TRIES (10 with 5 hearts), data-tries on the hearts.
+export const heartsNow = (page) => page.$eval('.gl-hearts', (e) => Number(e.dataset.tries)).catch(() => null)
+/** The hearts' accessible label, e.g. "5 of 5 hearts, 1 cracked, 9 tries left". */
+export const heartsLabel = (page) => page.$eval('.gl-hearts', (e) => e.getAttribute('aria-label')).catch(() => null)
 
 async function choose(page, idx) {
   const btns = await page.$$('.st-choices .choice')

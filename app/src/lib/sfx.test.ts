@@ -60,7 +60,7 @@ describe('sfx', () => {
 
   it('keeps sounds short, quiet and in a warm register', async () => {
     const { SOUNDS } = await load()
-    const caps: Record<string, number> = { correct: 0.6, wrong: 0.6, 'heart-lost': 0.6, complete: 1.2, 'level-up': 1.5 }
+    const caps: Record<string, number> = { correct: 0.6, wrong: 0.6, 'heart-lost': 0.6, 'heart-break': 0.6, complete: 1.2, 'level-up': 1.5 }
     for (const [name, tones] of Object.entries(SOUNDS)) {
       const total = Math.max(...tones.map((t) => t.at + t.dur))
       expect(total).toBeLessThanOrEqual(caps[name])

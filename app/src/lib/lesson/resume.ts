@@ -107,7 +107,9 @@ function withWriteDefaults(s: RunState): RunState {
   }
   const writes = Array.isArray(raw.writes) ? raw.writes.filter((w) => !!w && typeof w === 'object' && typeof w.stepId === 'string' && Array.isArray(w.reps)) : []
   const paid = Array.isArray(raw.writeXpPaid) ? raw.writeXpPaid.filter((c): c is string => typeof c === 'string') : []
-  return { ...s, plan, queue, current, partial, writes, skipWriting: raw.skipWriting === true, writeXpPaid: paid }
+  // Runs saved before hearts had two states: N hearts left are N whole hearts (no cracks).
+  const mistakes = typeof raw.mistakes === 'number' && raw.mistakes >= 0 ? Math.floor(raw.mistakes) : Math.max(0, 2 * (s.maxHearts - s.hearts))
+  return { ...s, mistakes, plan, queue, current, partial, writes, skipWriting: raw.skipWriting === true, writeXpPaid: paid }
 }
 
 /** A snapshot read back from storage, or null when it is missing, of another version or damaged. */

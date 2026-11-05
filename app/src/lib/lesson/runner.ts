@@ -80,8 +80,18 @@ export interface RunState {
   current: PlanStep | null
   status: 'asking' | 'feedback'
   verdict: RunVerdict | null
-  /** Hearts left. Never Infinity (not JSON-safe): when hearts do not apply, `heartsEnabled` is false. */
+  /**
+   * Hearts left, a cracked one still counting: maxHearts - floor(mistakes / 2). Never Infinity (not JSON-safe): when hearts do
+   * not apply, `heartsEnabled` is false.
+   */
   hearts: number
+  /**
+   * Mistakes made that cost a heart. Every heart has two states: the first mistake on it CRACKS it, the next BREAKS it, so
+   * a run allows 2 * maxHearts mistakes (ten with the usual five hearts). Heart i = floor(mistakes / 2) is the cracked one
+   * when mistakes is odd; the hearts before it are broken. Saved runs from before this have no field: resume.ts derives
+   * mistakes = 2 * (maxHearts - hearts), so N hearts left stay N whole hearts.
+   */
+  mistakes: number
   maxHearts: number
   /** False when hearts are off in Settings or after "continue without hearts". */
   heartsEnabled: boolean
@@ -209,6 +219,7 @@ export function initRun(plan: readonly PlanStep[], opts: InitOptions): RunState 
     status: 'asking',
     verdict: null,
     hearts: maxHearts,
+    mistakes: 0,
     maxHearts,
     heartsEnabled: opts.hearts ?? true,
     heartsOff: false,
@@ -316,6 +327,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         queue = step.type === 'vocab-choice' && step.drill ? [queue[0], copy, ...queue.slice(1)] : [...queue, copy]
         total += 1
       }
+      const mistakes = state.mistakes + (cost > 0 ? 1 : 0)
       const resolved = state.resolved + (canRetry ? 0 : 1)
       const result: StepResult = {
         stepId: step.id, type: step.type, attempt: step.attempt, correct, ms, hintsUsed,
@@ -328,7 +340,8 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         total,
         resolved,
         progress: Math.max(state.progress, ratio(resolved, total)),
-        hearts: Math.max(0, state.hearts - cost),
+        mistakes,
+        hearts: Math.max(0, state.maxHearts - Math.floor(mistakes / 2)),
         xp: state.xp + xp,
         results: [...state.results, result],
         status: 'feedback',
@@ -417,6 +430,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         status: 'asking',
         verdict: null,
         hearts: state.maxHearts,
+        mistakes: 0,
         total: queue.length,
         resolved: 0,
         results: [],
@@ -459,6 +473,9 @@ export interface RunSummary {
   writing: { done: number; qualified: number; skipped: number; /** Raw XP earned by qualified characters (before the repeat discount; included in xp). */ xp: number; characters: WriteCharResult[] }
   restarts: number
   heartsLeft: number
+  /** Mistakes that cost half a heart each, and the tries left (2 * maxHearts - mistakes). */
+  mistakes: number
+  triesLeft: number
   heartsLost: number
   heartsEnabled: boolean
   heartsOff: boolean
@@ -496,6 +513,8 @@ export function summarize(state: RunState): RunSummary {
     },
     restarts: state.restarts,
     heartsLeft: state.hearts,
+    mistakes: state.mistakes,
+    triesLeft: Math.max(0, 2 * state.maxHearts - state.mistakes),
     heartsLost: state.results.filter(r => r.heartLost).length,
     heartsEnabled: state.heartsEnabled,
     heartsOff: state.heartsOff,

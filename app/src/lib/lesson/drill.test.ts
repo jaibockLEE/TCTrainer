@@ -213,7 +213,8 @@ describe('the runner: drills repeat at once, pay a little less', () => {
   it('still costs a heart and stops repeating after MAX_RETRIES, like any step', () => {
     let s = initRun([drill(1), drill(2)], { seed: 1, now: 0 })
     s = runReducer(s, bad)
-    expect(s.hearts).toBe(4)
+    expect(s.mistakes).toBe(1)
+    expect(s.hearts).toBe(5)
     s = runReducer(runReducer(s, { type: 'CONTINUE' }), bad)
     s = runReducer(runReducer(s, { type: 'CONTINUE' }), bad)
     expect(s.results.filter((r) => !r.correct)).toHaveLength(3)

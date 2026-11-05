@@ -97,10 +97,10 @@ describe('WRITE_REP', () => {
     expect(sum.writing.characters).toHaveLength(1)
   })
 
-  it('a wrong exercise elsewhere still costs its heart; the write step is not requeued with it', () => {
+  it('a wrong exercise elsewhere still costs half a heart; the write step is not requeued with it', () => {
     let s = init([choice(1), wr('一')])
     s = run(s, wrong, next)
-    expect(s.hearts).toBe(4)
+    expect(s.mistakes).toBe(1)
     s = run(s, ...times(5, rep()), next)
     expect(s.queue.map((q) => q.id)).toEqual(['vocab-choice:w1'])
     expect(s.queue[0].attempt).toBe(1)
@@ -161,7 +161,7 @@ describe('SKIP', () => {
 
   it('a restart after losing all hearts keeps unfinished writes and drops finished ones', () => {
     let s = init([choice(1), choice(2), choice(3), choice(4), choice(5), wr('一'), wr('二')], { maxHearts: 1 })
-    s = run(s, wrong, next)
+    s = run(s, wrong, next, wrong, next)
     expect(s.phase).toBe('out-of-hearts')
     s = run(s, { type: 'RESTART_EXERCISES' })
     expect(s.queue.filter((q) => q.type === 'write-word').map((q) => q.id)).toEqual(['write-word:w1:一', 'write-word:w1:二'])

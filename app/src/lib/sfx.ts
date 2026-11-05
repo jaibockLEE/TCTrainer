@@ -3,7 +3,7 @@
 import { preparePlayback } from './audioSession'
 import { getSettings } from './settings'
 
-export type Sfx = 'correct' | 'wrong' | 'complete' | 'heart-lost' | 'level-up'
+export type Sfx = 'correct' | 'wrong' | 'complete' | 'heart-lost' | 'heart-break' | 'level-up'
 
 interface Tone {
   /** Start offset in seconds. */
@@ -45,6 +45,8 @@ export const SOUNDS: Record<Sfx, Tone[]> = {
   ],
   // Muted soft pluck/thud: a low tone sagging from A3 to D3, ~0.35 s. Replaces 'wrong' when a heart is lost.
   'heart-lost': [note(0, 220, 0.35, 0.25, 'sine', [0.5, 0.2], 146.83)],
+  // A heart breaking: the same soft pluck, lower and a touch longer, over a muted tick (~0.5 s). Quiet like the rest.
+  'heart-break': [note(0, 196, 0.5, 0.25, 'sine', [0.5, 0.2], 98), note(0.02, 392, 0.08, 0.06, 'sine')],
 }
 
 const ATTACK = 0.015

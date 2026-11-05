@@ -173,10 +173,11 @@ describe('perfect run', () => {
 })
 
 describe('wrong answers and requeue', () => {
-  it('requeues a copy at the end with attempt+1, costing a heart and one total', () => {
+  it('requeues a copy at the end with attempt+1, costing half a heart (it cracks) and one total', () => {
     let s = init([choice(1), choice(2), choice(3)])
     s = run(s, wrong())
-    expect(s.hearts).toBe(4)
+    expect(s.hearts).toBe(5)
+    expect(s.mistakes).toBe(1)
     expect(s.total).toBe(4)
     expect(s.resolved).toBe(0)
     expect(ids(s)).toEqual(['vocab-choice:w1#0', 'vocab-choice:w2#0', 'vocab-choice:w3#0', 'vocab-choice:w1#1'])
@@ -217,7 +218,8 @@ describe('wrong answers and requeue', () => {
     expect(s.resolved).toBe(2)
     s = run(s, next)
     expect(s.phase).toBe('done')
-    expect(s.hearts).toBe(2)
+    expect(s.mistakes).toBe(3)
+    expect(s.hearts).toBe(4) // the third mistake broke the first heart and cracked the second
     const sum = summarize(s)
     expect(sum.gaveUp).toEqual(['vocab-choice:w1'])
     expect(sum.wrongAnswers).toBe(3)
@@ -294,7 +296,8 @@ describe('speak-line and match-pairs', () => {
   })
   it('match-pairs costs at most one heart even if the caller passes more', () => {
     const s = run(init([pairs(1)]), { type: 'ANSWER', result: { correct: false, ms: 1, verdict: BAD, heartCost: 2 as 1 } })
-    expect(s.hearts).toBe(4)
+    expect(s.mistakes).toBe(1)
+    expect(s.hearts).toBe(5)
   })
   it('an explicit heartCost of 0 on a normal step is honoured', () => {
     const s = run(init([choice(1)]), { type: 'ANSWER', result: { correct: false, ms: 1, verdict: BAD, heartCost: 0 } })
@@ -340,16 +343,20 @@ describe('SKIP', () => {
 })
 
 describe('hearts exhaustion', () => {
-  const dying = () => init([choice(1), choice(2), choice(3)]) // each wrong requeues, so 5 wrongs possible
+  // Every heart has two states (cracked, then broken), so five hearts take TEN mistakes.
+  const dying = () => init([choice(1), choice(2), choice(3), choice(4)]) // each wrong requeues, so up to 12 wrongs are possible
   const drain = (s: RunState) => {
-    for (let i = 0; i < 5; i++) s = run(s, wrong(), i < 4 ? next : { type: 'CONTINUE' })
+    for (let i = 0; i < 10; i++) s = run(s, wrong(), i < 9 ? next : { type: 'CONTINUE' })
     return s
   }
 
   it('shows feedback first, then out-of-hearts on CONTINUE', () => {
     let s = dying()
-    for (let i = 0; i < 4; i++) s = run(s, wrong(), next)
+    for (let i = 0; i < 9; i++) s = run(s, wrong(), next)
+    expect(s.hearts).toBe(1) // nine mistakes: four hearts broken, the fifth cracked
+    expect(s.mistakes).toBe(9)
     s = run(s, wrong())
+    expect(s.mistakes).toBe(10)
     expect(s.hearts).toBe(0)
     expect(s.phase).toBe('practice')
     expect(s.status).toBe('feedback')
@@ -361,7 +368,7 @@ describe('hearts exhaustion', () => {
   })
 
   it('RESTART_EXERCISES refills hearts, rebuilds the queue and resets XP, results and counters but not progress', () => {
-    let s = init([teach(1), choice(1), choice(2), choice(3), speak(1)])
+    let s = init([teach(1), choice(1), choice(2), choice(3), speak(1)], { maxHearts: 2 })
     s = run(s, next, right(), next) // 1 correct: resolved 1/4
     const progressBefore = s.progress
     expect(progressBefore).toBeCloseTo(1 / 4)
@@ -370,7 +377,8 @@ describe('hearts exhaustion', () => {
     const shufflesBefore = s.shuffles
     s = run(s, { type: 'RESTART_EXERCISES' })
     expect(s.phase).toBe('practice')
-    expect(s.hearts).toBe(5)
+    expect(s.hearts).toBe(2)
+    expect(s.mistakes).toBe(0)
     expect(s.xp).toBe(0)
     expect(s.results).toEqual([])
     expect(s.restarts).toBe(1)
@@ -389,9 +397,9 @@ describe('hearts exhaustion', () => {
     let s = dying()
     s = drain(s)
     s = run(s, { type: 'RESTART_EXERCISES' })
-    for (let i = 0; i < 3; i++) s = run(s, right(), next)
+    for (let i = 0; i < 4; i++) s = run(s, right(), next)
     expect(s.phase).toBe('done')
-    expect(s.xp).toBe(30 + 20) // two answers + completion, no flawless
+    expect(s.xp).toBe(40 + 20) // four answers + completion, no flawless
     expect(summarize(s).flawless).toBe(false)
     expect(summarize(s).restarts).toBe(1)
   })
@@ -421,15 +429,18 @@ describe('hearts exhaustion', () => {
     expect(s.xp).toBe(summarize(s).xpBreakdown.answers)
   })
 
-  it('if hearts hit 0 on the final step the run just finishes', () => {
-    // 5 single-attempt wrongs: speak failures cost nothing, so use choices given up at attempt 2
+  it('if the last try runs out on the final step the run just finishes', () => {
+    // Three wrongs on one step (given up at attempt 2) with plenty of hearts: nothing pauses.
     let s = init([choice(1)])
-    s = run(s, wrong(), next, wrong(), next, wrong()) // 3 wrongs, hearts 2
+    s = run(s, wrong(), next, wrong(), next, wrong())
     s = run(s, next)
     expect(s.phase).toBe('done')
-    // now with exactly 3 hearts and the last give-up emptying them
-    let t = init([choice(1)], { maxHearts: 3 })
-    t = run(t, wrong(), next, wrong(), next, wrong())
+    // One try left (a cracked last heart) and the final give-up breaks it: the run finishes, no hearts-out pause.
+    let t = init([choice(1)], { maxHearts: 2 })
+    t = run(t, wrong(), next, wrong(), next)
+    t = { ...t, mistakes: 3, hearts: 1 }
+    t = run(t, wrong())
+    expect(t.mistakes).toBe(4)
     expect(t.hearts).toBe(0)
     t = run(t, next)
     expect(t.phase).toBe('done')
