@@ -7,16 +7,16 @@ describe('asUserPage', () => {
     const p = asUserPage({
       page: 2, pageSize: 50, total: 120,
       users: [
-        { id: 'u1', email: 'a@x.test', nickname: 'Fox', avatar: '🦊', created: 5, lastActive: 9, accountAgeDays: 3, role: 'admin', deviceCount: 2, boardStatus: 'hidden_flagged',
-          groups: [{ id: 'g', name: 'C', role: 'owner', memberCount: 4, standing: 'hidden_flagged' }, { id: 'h', name: 'D', role: 'x', standing: 'bogus' }],
+        { id: 'u1', email: 'a@x.test', nickname: 'Fox', avatar: '🦊', created: 5, lastActive: 9, accountAgeDays: 3, role: 'admin', deviceCount: 2, boardStatus: 'no_group',
+          groups: [{ id: 'g', name: 'C', role: 'owner', memberCount: 4, standing: 'listed_flagged' }, { id: 'h', name: 'D', role: 'x', standing: 'bogus' }],
           teacherRequest: { status: 'pending', created: 7 } },
         { nope: true },
       ],
     })!
     expect(p).toMatchObject({ page: 2, total: 120 })
     expect(p.users).toHaveLength(1)
-    expect(p.users[0]).toMatchObject({ role: 'admin', deviceCount: 2, boardStatus: 'hidden_flagged', teacherRequest: { status: 'pending' } })
-    expect(p.users[0]!.groups.map((g) => [g.role, g.standing])).toEqual([['owner', 'hidden_flagged'], ['member', 'listed']])
+    expect(p.users[0]).toMatchObject({ role: 'admin', deviceCount: 2, boardStatus: 'no_group', teacherRequest: { status: 'pending' } })
+    expect(p.users[0]!.groups.map((g) => [g.role, g.standing])).toEqual([['owner', 'listed_flagged'], ['member', 'listed']])
   })
   it('rejects a body without users', () => { expect(asUserPage({})).toBeNull(); expect(asUserPage(null)).toBeNull() })
 })

@@ -14,9 +14,9 @@ import { SuperAdminTools } from './SuperAdminTools'
 import { useDepthHistory } from './useDepthHistory'
 import { CodePanel, Confirm, Problem, focusSoon } from './lbParts'
 import { ADMIN, SUPER } from '../lib/labels'
-import { FOCUS_EXPLAINER, focusOn, lessonLabel } from './focusModel'
-import { TEACHER, WEEKLY } from '../lib/labels'
-import { checklistState, friendsViewFor, hasOtherMembers, markHidden, markShared, readHidden, readShared, showChecklist } from './teacherModel'
+import { FOCUS_EXPLAINER, focusOn } from './focusModel'
+import { TEACHER } from '../lib/labels'
+import { markShared, readShared } from './teacherModel'
 import { InviteCard } from './InviteCard'
 import { TeacherAccessCard } from './TeacherAccessCard'
 import { JoinIdentity } from './JoinIdentity'
@@ -237,7 +237,7 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
 /** tbody children must be rows; a keyed wrapper for two sibling rows. */
 function FragmentRow({ children }: { children: ReactNode }) { return <>{children}</> }
 
-function BoardScreen({ s, me, now, say, openSettings, teacher = false }: { s: BoardState; me: BoardMe; now: number; say: (m: string) => void; openSettings: () => void; teacher?: boolean }) {
+function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: BoardMe; now: number; say: (m: string) => void; openSettings: () => void }) {
   const group = me.groups.find((g) => g.id === s.sel.group) ?? me.groups[0]!
   const board = s.board
   const offline = s.stale || (s.error === 'network' && !!board)
@@ -259,9 +259,7 @@ function BoardScreen({ s, me, now, say, openSettings, teacher = false }: { s: Bo
   return (
     <>
       <div className="lb-top">
-        {teacher
-          ? <h3 className="lb-board-h">{group.name} leaderboard</h3>
-          : <h2 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h2>}
+        <h2 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h2>
         <button type="button" className="secondary lb-gear" onClick={openSettings}>Friends settings</button>
       </div>
       {me.groups.length > 1 && (
@@ -272,7 +270,7 @@ function BoardScreen({ s, me, now, say, openSettings, teacher = false }: { s: Bo
           </select>
         </label>
       )}
-      <p className="note lb-members">{membersLine(board && board.group.id === group.id && board.rows.length > 0 && board.group.shownCount !== undefined ? board.group.shownCount : group.memberCount)}</p>
+      <p className="note lb-members">{membersLine(board && board.group.id === group.id && board.rows.length > 0 ? board.rows.length : group.memberCount)}</p>
 
       <div className="lb-controls">
         <div className="lb-seg" role="group" aria-label="What to rank by">
@@ -327,7 +325,6 @@ function useManagedGroups(enabled: boolean, refreshKey: string) {
   }, [enabled, refreshKey])
   return { groups, err, reload }
 }
-type Managed = ReturnType<typeof useManagedGroups>
 
 /**
  * The way into the admin pages from the Friends tab: one row for Admin tools (group admins, owners, the super admin) and
@@ -341,87 +338,6 @@ function AdminEntry({ me, onAdmin, onSuper }: { me: BoardMe; onAdmin: () => void
         {me.role === 'super' && <PageRow rowId="super-tools" title={SUPER.tools} sub={SUPER.toolsSub} onOpen={onSuper} />}
       </ul>
     </section>
-  )
-}
-
-// ---- the teacher's "Your groups" view -----------------------------------------------------------------
-
-interface TeacherCard { id: string; name: string; memberCount: number; lessons: string[] }
-
-/**
- * The Friends tab for someone who may create groups: a set-up checklist (until done or hidden), a card per group with
- * Share invite link and Manage group, the board, and joining with a code as a quiet extra. The admin tools stay below.
- */
-function TeacherView({ s, me, now, say, managed, sharedIds, openAdmin, onCreated, onJoin, openSettings }: {
-  s: BoardState; me: BoardMe; now: number; say: (m: string) => void; managed: Managed; sharedIds: string[]
-  openAdmin: (groupId: string, sub: AdminSub | null) => void
-  onCreated: (code: string, name: string, id: string) => void
-  onJoin: () => void; openSettings: () => void
-}) {
-  const [hidden, setHidden] = useState(() => readHidden())
-  const headRef = useRef<HTMLHeadingElement>(null)
-  const { groups } = managed
-  // "Your" groups: the ones they own or administer as a member. The super admin also manages every other group, but those only appear in Admin tools.
-  const joined = new Map(me.groups.map((g) => [g.id, g]))
-  const cards: TeacherCard[] = (groups ?? []).filter((g) => g.mine || joined.get(g.id)?.canManage).map((g) => {
-    const f = joined.get(g.id)?.focus
-    return { id: g.id, name: g.name, memberCount: g.memberCount, lessons: f?.enabled ? f.lessons : [] }
-  })
-  const first = cards[0] ?? null
-  const state = checklistState({
-    groupName: first?.name ?? null,
-    shared: !!first && (sharedIds.includes(first.id) || hasOtherMembers(first.memberCount)),
-    lessonsSet: cards.some((c) => c.lessons.length > 0),
-  })
-  const checklist = groups !== null && showChecklist(state, hidden)
-
-  // Each of these opens the right Admin tools page directly (Back returns to Friends through Admin tools).
-  const share = (g: TeacherCard) => openAdmin(g.id, 'invite')
-  const manage = (g: TeacherCard) => openAdmin(g.id, null)
-  const chooseLessons = (g: TeacherCard) => openAdmin(g.id, 'lessons')
-  const hide = () => { markHidden(); setHidden(true); focusSoon(headRef.current) }
-
-  return (
-    <>
-      <h2 id="lb-step-h" tabIndex={-1} ref={headRef}>{TEACHER.heading}</h2>
-      {groups === null && !managed.err && <p className="note">Loading your groups...</p>}
-      {managed.err && <Problem>{managed.err}</Problem>}
-      {checklist && (
-        <>
-          <p className="note lb-chk-progress" role="status" aria-live="polite">Teacher tools are on for you. {state.progress}.</p>
-          <ol className="lb-chk" aria-label="Set-up steps">
-            {state.steps.map((step, n) => (
-              <li key={step.id} className={`lb-chk-item${step.done ? ' lb-chk-done' : ''}${step.current ? ' lb-chk-now' : ''}`} aria-current={step.current ? 'step' : undefined}>
-                <span className="lb-chk-n" aria-hidden="true">{step.done ? '✓' : n + 1}</span>
-                <div className="lb-chk-body">
-                  <h3>{step.title}</h3>
-                  <p className="note small">{step.status}</p>
-                  {step.id === 'create' && !step.done && <CreateForm s={s} onCreated={onCreated} inline />}
-                  {step.id === 'share' && first && <div className="buttons"><button type="button" className={step.current ? 'primary' : 'secondary'} onClick={() => share(first)}>{TEACHER.shareInvite}</button></div>}
-                  {step.id === 'lessons' && first && <div className="buttons"><button type="button" className="secondary" onClick={() => chooseLessons(first)}>{TEACHER.chooseLessons}</button></div>}
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="buttons"><button type="button" className="lb-linkbtn" onClick={hide}>{TEACHER.hideChecklist}</button></div>
-        </>
-      )}
-      {cards.map((g) => (
-        <section key={g.id} className="lb-card lb-group-card" aria-labelledby={`lb-gc-${g.id}`}>
-          <h3 id={`lb-gc-${g.id}`}>{g.name}</h3>
-          <p className="note lb-gc-line">{membersLine(g.memberCount)}</p>
-          <div className="lb-gc-btns">
-            <button type="button" className="primary" onClick={() => share(g)}>{TEACHER.shareInvite}</button>
-            <button type="button" className="secondary" onClick={() => manage(g)}>{TEACHER.manageGroup}</button>
-          </div>
-          <p className="note small lb-gc-lessons">{g.lessons.length > 0 ? `${WEEKLY.thisWeeksLessons}: ${g.lessons.map(lessonLabel).join(', ')}` : `${WEEKLY.thisWeeksLessons}: none chosen yet.`}</p>
-        </section>
-      ))}
-      {me.groups.length > 0 && <BoardScreen s={s} me={me} now={now} say={say} openSettings={openSettings} teacher />}
-      <div className="lb-card lb-join-more">
-        <button type="button" className="lb-linkbtn" onClick={onJoin}>{cards.length === 0 ? TEACHER.joinDifferent : TEACHER.joinWithCode}</button>
-      </div>
-    </>
   )
 }
 
@@ -504,7 +420,7 @@ function useNow(version: unknown): number {
   return now
 }
 
-type Mode = 'main' | 'settings' | 'add' | 'join'
+type Mode = 'main' | 'settings' | 'add'
 
 /** `onGuided` is accepted for the app shell but unused here: the weekly-lessons card now lives on Home. */
 export function Leaderboard(props: { onGuided?: (book: number, lesson: number) => void; onOpenTeachers?: () => void; navToken?: unknown } = {}) {
@@ -532,8 +448,7 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
 
   const me = s.me
   const screen = screenFor(me, s.ready)
-  const teacher = friendsViewFor(me) === 'teacher'
-  const effective = shown ? 'code' : route ? route.kind : mode === 'main' ? (teacher ? 'teacher' : screen) : mode
+  const effective = shown ? 'code' : route ? route.kind : mode === 'main' ? screen : mode
   // After a step change (turned on, joined, created, opened settings) move focus to that step's heading.
   const first = useRef(true)
   useEffect(() => {
@@ -566,7 +481,7 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
     body = (
       <AdminTools
         s={s} me={me} say={say} groups={managed.groups} groupsErr={managed.err} reload={() => void managed.reload()} picked={picked} setPicked={setPicked}
-        sub={route.sub} onOpen={(sub) => setRoute({ kind: 'admin', sub })} onBack={() => setRoute(routeUp(route))} onShared={markSharedFor}
+        sub={route.sub} sharedIds={sharedIds} onOpen={(sub) => setRoute({ kind: 'admin', sub })} onBack={() => setRoute(routeUp(route))} onShared={markSharedFor}
         createSlot={me.canCreateGroups && (managed.groups?.length ?? 0) >= 0 && managed.groups !== null ? <CreateForm s={s} onCreated={onCreated} /> : null}
       />
     )
@@ -576,22 +491,12 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
     body = <Settings s={s} me={me} say={say} onBack={() => setMode('main')} onAdd={() => { setNotice(''); setMode('add') }} />
   } else if (mode === 'add') {
     body = <GroupsEntry s={s} me={me} say={(m) => { say(m); setMode('main') }} onCreated={onCreated} onBack={() => setMode('settings')} />
-  } else if (mode === 'join') {
-    body = (
-      <>
-        <JoinForm s={s} say={(m) => { say(m); setMode('main') }} headId="lb-step-h" />
-        <div className="buttons"><button type="button" className="secondary" onClick={() => setMode('main')}>Back</button></div>
-      </>
-    )
-  } else if (teacher) {
-    body = <TeacherView s={s} me={me} now={now} say={say} managed={managed} sharedIds={sharedIds} openAdmin={openAdmin} onCreated={onCreated} onJoin={() => { setNotice(''); setMode('join') }} openSettings={openSettings} />
   } else if (screen === 'groups') {
     body = <GroupsEntry s={s} me={me} say={say} onCreated={onCreated} />
   } else {
     body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={openSettings} />
   }
-  // In the teacher view the tools appear once there is a group (before that, creating one is step 1 of the checklist).
-  const manage = me && showTools && !route && mode === 'main' && (!teacher || (managed.groups?.length ?? 0) > 0 || !!managed.err)
+  const manage = me && showTools && !route && mode === 'main'
     ? <AdminEntry me={me} onAdmin={() => openAdmin(null, null)} onSuper={() => setRoute({ kind: 'super' })} />
     : null
   // The Super admin entry also shows to the owner when they are not a group admin at all.
