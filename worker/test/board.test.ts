@@ -424,51 +424,111 @@ describe('the board', () => {
     expect(r.json.me.rank).toBe(4)
   })
 
-  describe('top 10 plus neighbours', () => {
-    async function crowd() {
-      const s = await setup(15)
-      for (let i = 0; i < 15; i++) {
-        await s.h.optIn(s.users[i]!)
-        await s.h.setScore(s.users[i]!, WEEK, 1000 - i * 10, 3)
-      }
+  describe('every listed member is sent, not just a top 10', () => {
+    async function crowd(n = 15) {
+      const s = await setup(n)
+      for (let i = 0; i < n; i++) await s.h.setScore(s.users[i]!, WEEK, 1000 - i * 10, 3)
       return s
     }
-    it('top: someone ranked 1 sees only the top 10', async () => {
+    it('a member ranked first sees all 15 members', async () => {
       const { h, id, users } = await crowd()
       const r = await board(h, users[0]!, id)
-      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
       expect(r.json.rows.filter((x: { isMe: boolean }) => x.isMe)).toHaveLength(1)
+      expect(r.json.group).toMatchObject({ memberCount: 15, shownCount: 15 })
     })
-    it('inside the top 10 there is no extra row', async () => {
+    it('a member ranked last sees everyone too, and the same rows as the first', async () => {
       const { h, id, users } = await crowd()
-      const r = await board(h, users[9]!, id)
-      expect(r.json.rows).toHaveLength(10)
-      expect(r.json.me.rank).toBe(10)
+      const first = await board(h, users[0]!, id)
+      const last = await board(h, users[14]!, id)
+      expect(last.json.rows).toHaveLength(15)
+      expect(last.json.me.rank).toBe(15)
+      const strip = (j: { rows: { key: string; rank: number }[] }) => j.rows.map((x) => [x.key, x.rank])
+      expect(strip(last.json)).toEqual(strip(first.json))
     })
-    it('middle: top 10 plus me with one neighbour either side', async () => {
-      const { h, id, users } = await crowd()
-      const r = await board(h, users[12]!, id)
-      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14])
-      expect(r.json.me.rank).toBe(13)
+    it('a full group (MEMBER_CAP) lists every member', async () => {
+      const { h, id, users } = await crowd(MEMBER_CAP)
+      const r = await board(h, users[MEMBER_CAP - 1]!, id)
+      expect(r.json.rows).toHaveLength(MEMBER_CAP)
+      expect(r.json.group).toMatchObject({ memberCount: MEMBER_CAP, shownCount: MEMBER_CAP })
+    }, 120_000)
+    it('the steady view lists everyone too, including members with 0 days', async () => {
+      const { h, id, users } = await crowd(12)
+      const r = await board(h, users[5]!, id, '&view=steady')
+      expect(r.json.rows).toHaveLength(12)
     })
-    it('just outside the top: the neighbour above is already in the list', async () => {
-      const { h, id, users } = await crowd()
-      const r = await board(h, users[10]!, id)
-      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
-    })
-    it('bottom: only a neighbour above', async () => {
-      const { h, id, users } = await crowd()
-      const r = await board(h, users[14]!, id)
-      expect(r.json.rows.map((x: { rank: number }) => x.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15])
-    })
-    it('with ties around me, neighbours are the adjacent listed rows', async () => {
-      const { h, id, users } = await crowd()
-      for (const i of [11, 12, 13]) await h.setScore(users[i]!, WEEK, 860, 3)
-      const r = await board(h, users[12]!, id)
+    it('with ties, ranks are shared and nobody is dropped', async () => {
+      const { h, id, users } = await crowd(12)
+      for (const i of [3, 4, 5]) await h.setScore(users[i]!, WEEK, 960, 3)
+      const r = await board(h, users[11]!, id)
+      expect(r.json.rows).toHaveLength(12)
       const ranks = r.json.rows.map((x: { rank: number }) => x.rank)
-      expect(ranks.slice(10).length).toBeGreaterThanOrEqual(2)
-      expect(r.json.me.rank).toBe(12)
-      expect(ranks.slice(10).every((x: number) => x === 11 || x === 12)).toBe(true)
+      expect(ranks.slice(3, 6)).toEqual([4, 4, 4])
+      expect(ranks[6]).toBe(7)
+    })
+  })
+
+  describe('member visibility: every non-flagged member always appears', () => {
+    const rowsOf = (r: { json: { rows: { nickname: string; xp: number }[] } }) => r.json.rows
+    it('a member with no profile row is listed with a generated nickname and 0 XP', async () => {
+      const { h, id, users } = await setup(3)
+      const ghost = users[2]!
+      await h.db.prepare('DELETE FROM profiles WHERE user_id = ?').bind(ghost.id).run()
+      const r = await board(h, users[0]!, id)
+      expect(r.json.rows).toHaveLength(3)
+      expect(rowsOf(r).map((x) => x.nickname)).toContain(generateNickname(ghost.id))
+      expect(r.json.group).toMatchObject({ memberCount: 3, shownCount: 3 })
+      const list = await h.call(users[0]!, 'GET', `/api/board/groups/${id}/members`)
+      expect(list.json.members).toHaveLength(3)
+    })
+    it('a member with no score row is listed with 0 XP in every view and in past weeks', async () => {
+      const { h, id, users } = await setup(3)
+      await h.setScore(users[0]!, WEEK, 40, 2)
+      await h.db.prepare('DELETE FROM weekly_scores WHERE user_id = ?').bind(users[2]!.id).run()
+      for (const qs of ['', '&view=steady', '&week=2026-10-19']) {
+        const r = await board(h, users[0]!, id, qs)
+        expect(r.json.rows, qs).toHaveLength(3)
+      }
+      const r = await board(h, users[0]!, id)
+      expect(rowsOf(r).filter((x) => x.xp === 0)).toHaveLength(2)
+    })
+    it('legacy opted_in = 0 and hide_rank = 1 never hide a member', async () => {
+      const { h, id, users } = await setup(3)
+      await h.db.prepare('UPDATE profiles SET opted_in = 0, hide_rank = 1').run()
+      const r = await board(h, users[0]!, id)
+      expect(r.json.rows).toHaveLength(3)
+      expect(r.json.rows.every((x: { rank: number }) => typeof x.rank === 'number')).toBe(true)
+    })
+    it('identical nicknames are told apart instead of merged', async () => {
+      const { h, id, users } = await setup(3)
+      await h.db.prepare("UPDATE profiles SET nickname = 'Same Name', custom_nick = NULL").run()
+      const r = await board(h, users[0]!, id)
+      expect(rowsOf(r).map((x) => x.nickname).sort()).toEqual(['Same Name', 'Same Name 2', 'Same Name 3'])
+    })
+    it('a flagged member is hidden from others but sees themselves; the counts stay honest', async () => {
+      const { h, id, users } = await setup(4)
+      await h.setScore(users[3]!, WEEK, 9999, 7, 1)
+      const others = await board(h, users[0]!, id)
+      expect(others.json.rows).toHaveLength(3)
+      expect(others.json.group).toMatchObject({ memberCount: 4, shownCount: 3 })
+      const self = await board(h, users[3]!, id)
+      expect(self.json.rows).toHaveLength(4)
+      expect(self.json.me.rank).toBe(1)
+      // flagged only for another week: still listed this week
+      await h.setScore(users[2]!, '2026-10-19', 5, 1, 1)
+      expect((await board(h, users[0]!, id)).json.rows).toHaveLength(3)
+      // the admin member list shows everyone, flagged or not
+      expect((await h.call(users[0]!, 'GET', `/api/board/groups/${id}/members`)).json.members).toHaveLength(4)
+    })
+    it('the focus view lists members with no focus XP too, and an empty focus board still reports the real member count', async () => {
+      const { h, id, users } = await setup(3)
+      const off = await board(h, users[0]!, id, '&view=focus')
+      expect(off.json.rows).toEqual([])
+      expect(off.json.group.memberCount).toBe(3)
+      await h.call(users[0]!, 'PUT', `/api/board/groups/${id}/focus`, { enabled: true, lessons: ['1-1'] })
+      const on = await board(h, users[1]!, id, '&view=focus')
+      expect(on.json.rows).toHaveLength(3)
+      expect(on.json.rows.every((x: { xp: number }) => x.xp === 0)).toBe(true)
     })
   })
 

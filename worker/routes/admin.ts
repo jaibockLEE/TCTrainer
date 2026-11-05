@@ -6,6 +6,7 @@ import { roleOfUser, superAdminEmail } from '../auth/roles'
 import { isResponse, requireSession } from '../auth/session'
 import { errorResponse, json } from '../http'
 import { readJson } from './auth'
+import { listUsers } from './adminUsers'
 import { mayManage } from './board'
 import type { RouteContext, RouteHandler } from './types'
 
@@ -99,6 +100,7 @@ async function revoke(c: RouteContext): Promise<Response> {
 export const adminRoutes: RouteHandler = async (c) => {
   const m = c.request.method
   if (c.path === '/api/admin/groups') return m === 'GET' ? groups(c) : null
+  if (c.path === '/api/admin/users') return m === 'GET' ? listUsers(c) : null
   if (c.path !== '/api/admin/admins') return null
   if (m === 'GET') return list(c)
   if (m === 'POST') return grant(c)
