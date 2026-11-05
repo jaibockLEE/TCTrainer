@@ -264,6 +264,19 @@ a run writes a record to the `lessons` table, adds to the day's answers and XP
 the lesson complete. Only **Book 4 (lessons 1-10)** has lesson files so far; a
 lesson without one simply shows no "Guided lesson" card.
 
+**New words are drilled one by one.** Right after each new-words card, every word on it gets two short
+questions, in the card's order: hear it and pick the meaning, then see it and pick the pinyin. A miss comes straight
+back. Only after that do the quizzes and the matching exercise (match-pairs) use those words; words you already know
+(in Review) get no card and no drill. These drill steps (`vocab-choice` with `drill: true`) are never trimmed or
+reordered and do not count against `maxExercises`; they pay 5 XP (4 on a retry). A card larger than
+`DRILL_MAX_PER_BLOCK` (8) words drills the rest after the next card (lib/lesson/generate.ts).
+
+**Pinyin answers are picked by tone.** Wherever the answer is pinyin (the lesson's pinyin questions and Practice >
+Pinyin), the four options are different toneless sounds (never tone-only variants of the answer). The learner picks
+a sound, then taps a tone 1-5 (5 = neutral) in the one shared row below (one row per syllable for longer words, then
+Check); the answer is right only when both are. Wrong answers say "Right sound, wrong tone." or "Different sound."
+(lib/pinyinPick.ts, components/PinyinPick.tsx). Runs saved before this keep their old toned-option steps.
+
 **The English translations of the dialogues are draft, AI-written text and have
 not been reviewed by a person.** The hanzi and pinyin come from the textbook PDF;
 the grammar notes are parsed from it and some are omitted where parsing failed.
