@@ -203,3 +203,58 @@ export const SETTINGS_PAGES = [
 export type SettingsPage = (typeof SETTINGS_PAGES)[number]['id']
 
 export const settingsTitle = (page: SettingsPage): string => SETTINGS_PAGES.find((p) => p.id === page)!.title
+
+/** Friends admin pages: "Admin tools" and its sub-pages, and the owner's "Super admin tools". Calm, plain wording; AI-written, to be proofread by the owner. */
+export const ADMIN = {
+  tools: 'Admin tools',
+  toolsSub: 'Members, weekly lessons and the invite link',
+  backToFriends: 'Back to Friends',
+  backToTools: 'Back to Admin tools',
+  groupLabel: 'Group',
+  members: 'Members',
+  weekly: 'Weekly lessons',
+  weeklySub: "Choose the lessons your group practices",
+  invite: 'Invite link and code',
+  inviteSub: 'Share or copy the link, or make a new code',
+  loadingMembers: 'Loading members...',
+  membersLoaded: (n: number) => `${n} ${n === 1 ? 'member' : 'members'}.`,
+  membersFailed: "Couldn't load the members.",
+  retry: 'Try again',
+  noMembers: 'Nobody is in this group yet.',
+  loadingInvite: 'Loading the invite link...',
+  rotateCode: 'Rotate code',
+  rotated: 'New code made. The old code and link no longer work.',
+  noLink: 'This group was made before invite links existed. Rotate the code once to get a link you can share.',
+  noGroups: 'No groups yet.',
+  loadingGroups: 'Loading groups...',
+  superNote: 'You can see and manage every group, including ones you are not in.',
+} as const
+
+export const SUPER = {
+  tools: 'Super admin tools',
+  toolsSub: 'Everyone who has registered, read-only',
+  back: 'Back to Friends',
+  search: 'Search by email or nickname',
+  sort: 'Sort by',
+  sortNewest: 'Newest first',
+  sortActive: 'Last active',
+  loading: 'Loading people...',
+  failed: "Couldn't load the people.",
+  retry: 'Try again',
+  none: 'Nobody matches that search.',
+  prev: 'Previous page',
+  next: 'Next page',
+  privacy: 'Only you can see this page. Emails are never shown to anyone else.',
+  standing: {
+    listed: 'On the board',
+    listed_no_score: 'On the board with 0 XP this week (no score yet)',
+    listed_no_profile: 'On the board with a made-up nickname (no profile yet)',
+    hidden_flagged: "Not shown to others: this week's score is being checked",
+  },
+  overall: {
+    listed: 'On a board',
+    hidden_flagged: 'Hidden from others (score being checked)',
+    no_group: 'Not in any group',
+  },
+  request: { pending: 'Teacher access: waiting', approved: 'Teacher access: approved', declined: 'Teacher access: declined' },
+} as const

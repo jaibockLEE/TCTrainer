@@ -135,7 +135,7 @@ function AppMain() {
           <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onBack={() => setView({ name: 'home' })} />
         )}
         {view.name === 'progress' && <ProgressView onOpenSettings={() => setView({ name: 'settings' })} />}
-        {view.name === 'friends' && friends && <Leaderboard onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
+        {view.name === 'friends' && friends && <Leaderboard navToken={view} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
         {view.name === 'settings' && <SettingsView page={view.page} onPage={(page) => setView({ name: 'settings', page })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
         {view.name === 'help' && <HelpView guideId={view.guide} onGuide={(guide) => setView({ name: 'help', back: view.back, guide })} onBack={() => setView(view.back)}onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
         {view.name === 'teachers' && <TeachersView onBack={() => setView(view.back)} onOpenFriends={() => setView({ name: 'friends' })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} />}

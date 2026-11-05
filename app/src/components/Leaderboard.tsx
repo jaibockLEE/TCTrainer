@@ -1,111 +1,26 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  clearMemberReport, createNewGroup, deleteMyData, joinWithCode, leaveGroup, getBoardState, listManagedGroups, listMembers, OPEN_REFRESH_MS, refreshBoard, removeGroupMember, reportNickname,
-  renameGroupMember, revealInviteCode, rotateGroupCode, saveProfile, select, setGroupMemberRole, useLeaderboard,
-  type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type ManagedGroup, type Member,
+  createNewGroup, deleteMyData, joinWithCode, leaveGroup, getBoardState, listManagedGroups, OPEN_REFRESH_MS, refreshBoard, reportNickname,
+  saveProfile, select, useLeaderboard,
+  type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type ManagedGroup,
 } from '../lib/leaderboard'
 import {
-  CODE_LENGTH, asOfText, canAddGroup, canAdmin, cleanName, codeComplete, daysText, failureCopy, joinAvatar, joinNickname, joinNotice, memberActions, membersLine, nameProblem, nicknameProblem,
-  normaliseCode, pickManaged, rankText, roleLabel, screenFor, segmentRows, showCode, weekHeadline,
-  type MemberAction,
+  CODE_LENGTH, asOfText, canAddGroup, canAdmin, cleanName, codeComplete, daysText, failureCopy, joinAvatar, joinNickname, joinNotice, membersLine, nameProblem, nicknameProblem,
+  normaliseCode, rankText, roleLabel, routeAtLevel, routeDepth, routeUp, screenFor, segmentRows, showCode, weekHeadline,
+  type AdminSub, type FriendsRoute,
 } from './leaderboardModel'
-import { FocusAdmin } from './Focus'
+import { AdminTools, PageRow } from './AdminTools'
+import { SuperAdminTools } from './SuperAdminTools'
+import { useDepthHistory } from './useDepthHistory'
+import { CodePanel, Confirm, Problem, focusSoon } from './lbParts'
+import { ADMIN, SUPER } from '../lib/labels'
 import { FOCUS_EXPLAINER, focusOn, lessonLabel } from './focusModel'
 import { TEACHER, WEEKLY } from '../lib/labels'
 import { checklistState, friendsViewFor, hasOtherMembers, markHidden, markShared, readHidden, readShared, showChecklist } from './teacherModel'
-import { inviteLink } from '../lib/invite'
 import { InviteCard } from './InviteCard'
 import { TeacherAccessCard } from './TeacherAccessCard'
 import { JoinIdentity } from './JoinIdentity'
-import { NicknameField } from './NicknameField'
 import './leaderboard.css'
-
-function Problem({ children }: { children: string }) {
-  if (!children) return null
-  return <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{children}</p>
-}
-
-/** Moves focus to an element on the next frame (after React has drawn the new screen). */
-const focusSoon = (el: HTMLElement | null) => { setTimeout(() => el?.focus(), 0) }
-
-// ---- shared pieces ------------------------------------------------------------------------------
-
-/**
- * A group's join code (new group, rotated code, or revealed again) as an invite link to share, plus the plain code.
- * The link is built from where the app is served, so it follows the site to a new address.
- */
-function CodePanel({ title, code, onDone, onShared }: { title: string; code: string; onDone: () => void; onShared?: () => void }) {
-  const headRef = useRef<HTMLHeadingElement>(null)
-  const codeRef = useRef<HTMLInputElement>(null)
-  const linkRef = useRef<HTMLInputElement>(null)
-  const [msg, setMsg] = useState('')
-  const link = inviteLink(window.location.origin, code)
-  const canShare = typeof navigator.share === 'function'
-  useEffect(() => { headRef.current?.focus() }, [])
-
-  /** Clipboard first; else select the text and try the old way; else ask the person to copy the selected text. */
-  const copyText = async (text: string, el: HTMLInputElement | null, done: string, isLink = false) => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setMsg(done)
-      if (isLink) onShared?.()
-      return
-    } catch { /* fall through to the manual way */ }
-    if (el) {
-      el.focus(); el.select()
-      try { if (document.execCommand('copy')) { setMsg(done); if (isLink) onShared?.(); return } } catch { /* ignore */ }
-    }
-    setMsg('Select the text above and copy it.')
-  }
-  const share = async () => {
-    try {
-      await navigator.share({ title: 'Join my TC Trainer group', text: 'Join my group on TC Trainer:', url: link })
-      onShared?.()
-    } catch (e) {
-      if (e instanceof DOMException && e.name === 'AbortError') return // the person closed the share sheet
-      await copyText(link, linkRef.current, 'Copied the invite link.', true)
-    }
-  }
-  return (
-    <div className="lb-code-panel" role="group" aria-labelledby="lb-code-h">
-      <h2 id="lb-code-h" tabIndex={-1} ref={headRef}>{title}</h2>
-      <p>Send this invite link to the people you want in your group. They tap it, sign in, and join with one tap.</p>
-      <label className="lb-field">
-        <span>Invite link</span>
-        <input ref={linkRef} className="lb-code lb-link" readOnly value={link} onFocus={(e) => e.currentTarget.select()} />
-      </label>
-      <p className="note"><strong>Anyone with this link can join. Rotate the code to turn it off.</strong></p>
-      <label className="lb-field">
-        <span>Join code</span>
-        <input ref={codeRef} className="lb-code lb-code-shown" readOnly value={showCode(code)} onFocus={(e) => e.currentTarget.select()} />
-      </label>
-      <p className="visually-hidden" role="status" aria-live="polite">{msg}</p>
-      {msg && <p className="note lb-copied" aria-hidden="true">{msg}</p>}
-      <div className="buttons">
-        {canShare && <button type="button" className="primary" onClick={share}>Share invite link</button>}
-        <button type="button" className={canShare ? 'secondary' : 'primary'} onClick={() => copyText(link, linkRef.current, 'Copied the invite link.', true)}>Copy invite link</button>
-        <button type="button" className="secondary" onClick={() => copyText(code, codeRef.current, 'Copied the code.')}>Copy code</button>
-        <button type="button" className="secondary" onClick={onDone}>Done</button>
-      </div>
-      <p className="note small">You can show this again later from the group's Admin tools.</p>
-    </div>
-  )
-}
-
-/** An inline "are you sure": the safe button is focused first. */
-function Confirm({ text, yes, onYes, onNo, danger = false, busy = false }: { text: ReactNode; yes: string; onYes: () => void; onNo: () => void; danger?: boolean; busy?: boolean }) {
-  const no = useRef<HTMLButtonElement>(null)
-  useEffect(() => { no.current?.focus() }, [])
-  return (
-    <div className="lb-confirm" role="group" aria-label="Please confirm">
-      <p>{text}</p>
-      <div className="buttons">
-        <button ref={no} type="button" className="secondary" onClick={onNo}>Cancel</button>
-        <button type="button" className={danger ? 'danger' : 'primary'} disabled={busy} onClick={onYes}>{yes}</button>
-      </div>
-    </div>
-  )
-}
 
 interface ProfileDraft { avatar: string; nickname: string }
 
@@ -357,7 +272,7 @@ function BoardScreen({ s, me, now, say, openSettings, teacher = false }: { s: Bo
           </select>
         </label>
       )}
-      <p className="note lb-members">{membersLine(group.memberCount)}</p>
+      <p className="note lb-members">{membersLine(board && board.group.id === group.id && board.rows.length > 0 && board.group.shownCount !== undefined ? board.group.shownCount : group.memberCount)}</p>
 
       <div className="lb-controls">
         <div className="lb-seg" role="group" aria-label="What to rank by">
@@ -393,142 +308,6 @@ function BoardScreen({ s, me, now, say, openSettings, teacher = false }: { s: Bo
 
 // ---- settings -----------------------------------------------------------------------------------
 
-function OwnerTools({ s, group, memberCap, onCode, say, onChanged }: { s: BoardState; group: BoardGroup; memberCap: number; onCode: (code: string, name: string, title?: string, groupId?: string) => void; say: (m: string) => void; onChanged?: () => void }) {
-  const [members, setMembers] = useState<Member[] | null>(null)
-  const [err, setErr] = useState('')
-  const [rotate, setRotate] = useState(false)
-  const [noLink, setNoLink] = useState(false)
-  // One member row is expanded at a time; `removing` is the inline confirm for that row.
-  const [open, setOpen] = useState<string | null>(null)
-  const [removing, setRemoving] = useState<string | null>(null)
-  // The inline rename form for one row: its key, the text being typed and a problem the server reported.
-  const [renaming, setRenaming] = useState<string | null>(null)
-  const [renameText, setRenameText] = useState('')
-  const [renameErr, setRenameErr] = useState('')
-  const renameRef = useRef<HTMLInputElement>(null)
-  const canRename = !!s.me?.profile.customNamesAllowed
-  const listRef = useRef<HTMLUListElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
-  // Opening a row moves focus to its first action.
-  useEffect(() => { if (open) focusSoon(panelRef.current?.querySelector<HTMLElement>('button') ?? null) }, [open])
-  const load = async () => {
-    const res = await listMembers(group.id)
-    if (res.ok) { setMembers(res.data); setErr('') } else setErr(failureCopy(res.kind))
-  }
-  const collapse = (m: Member) => { setOpen(null); setRemoving(null); setRenaming(null); focusSoon(document.getElementById(`lb-mrow-${m.key}`)) }
-  const startRename = (m: Member) => { setRemoving(null); setRenameErr(''); setRenameText(m.nickname); setRenaming(m.key) }
-  useEffect(() => { if (renaming) { renameRef.current?.focus(); renameRef.current?.select() } }, [renaming])
-  const cancelRename = (m: Member) => { setRenaming(null); setRenameErr(''); focusSoon(document.getElementById(`lb-mact-rename-${m.key}`)) }
-  const saveRename = async (m: Member) => {
-    if (s.busy || nicknameProblem(renameText)) return
-    setRenameErr('')
-    const res = await renameGroupMember(group.id, m.key, cleanName(renameText))
-    if (res.ok) {
-      say(`${m.nickname} is now called ${res.data.nickname}.`)
-      await load()
-      collapse(m)
-    } else {
-      setRenameErr(res.kind === 'bad_request' ? 'That nickname cannot be used. Please try another one.' : failureCopy(res.kind))
-      renameRef.current?.focus()
-    }
-  }
-  const run = async (m: Member, action: MemberAction) => {
-    if (action === 'remove') {
-      const res = await removeGroupMember(group.id, m.key)
-      setRemoving(null)
-      if (res.ok) { say(`${m.nickname} was removed from the group.`); setOpen(null); await load(); onChanged?.(); focusSoon(listRef.current) } else setErr(failureCopy(res.kind))
-      return
-    }
-    const res = action === 'clear-report' ? await clearMemberReport(group.id, m.key) : await setGroupMemberRole(group.id, m.key, action === 'make-admin' ? 'admin' : 'member')
-    if (!res.ok) { setErr(failureCopy(res.kind)); return }
-    say(action === 'clear-report' ? `Report cleared for ${m.nickname}.` : action === 'make-admin' ? `${m.nickname} is now an admin of ${group.name}.` : `${m.nickname} is no longer an admin of ${group.name}.`)
-    await load()
-    collapse(m)
-  }
-  const doRotate = async () => {
-    const res = await rotateGroupCode(group.id)
-    setRotate(false)
-    if (res.ok) onCode(res.data, group.name, undefined, group.id); else setErr(failureCopy(res.kind))
-  }
-  const showInvite = async () => {
-    const res = await revealInviteCode(group.id)
-    if (!res.ok) { setErr(failureCopy(res.kind)); return }
-    if (res.data.code) { setErr(''); setNoLink(false); onCode(res.data.code, group.name, `Invite link for ${group.name}`, group.id) } else setNoLink(true)
-  }
-  const label = (a: MemberAction, m: Member) =>
-    a === 'remove' ? 'Remove from group' : a === 'rename' ? 'Rename' : a === 'make-admin' ? 'Make admin' : a === 'remove-admin' ? 'Remove admin' : `Report cleared for ${m.nickname}`
-  return (
-    <div className="lb-owner">
-      <p className="note">{group.memberCount} of {memberCap} places used.</p>
-      <Problem>{err}</Problem>
-      {noLink && <p className="note" role="status">This group was made before invite links existed. Rotate the code once to get a link you can share.</p>}
-      <div className="buttons">
-        <button type="button" className="secondary" onClick={showInvite}>{TEACHER.shareInvite}</button>
-        <button type="button" className="secondary" onClick={load}>{members ? 'Reload members' : 'Show members'}</button>
-        <button type="button" className="secondary" onClick={() => setRotate(true)}>Rotate code</button>
-      </div>
-      <FocusAdmin s={s} group={group} say={say} />
-      {rotate && <Confirm text="Make a new join code? The old code stops working. People already in the group stay in." yes="Make a new code" busy={s.busy} onYes={doRotate} onNo={() => setRotate(false)} />}
-      {members && (
-        <ul className="lb-members-list" ref={listRef} tabIndex={-1} aria-label={`Members of ${group.name}`}>
-          {members.map((m) => {
-            const actions = memberActions(m, canRename)
-            const tags = (
-              <>
-                <span aria-hidden="true">{m.avatar}</span> <strong>{m.nickname}</strong>
-                {m.isMe && <span className="lb-you"> (You)</span>}
-                {m.role !== 'member' && <span className="lb-tag">{roleLabel(m.role)}</span>}
-                {m.reported && <span className="lb-tag">Reported</span>}
-              </>
-            )
-            if (actions.length === 0) return <li key={m.key}><div className="lb-m-name lb-m-static">{tags}</div></li>
-            const isOpen = open === m.key
-            return (
-              <li key={m.key}>
-                <button
-                  type="button" id={`lb-mrow-${m.key}`} className="lb-m-row" aria-expanded={isOpen} aria-controls={`lb-mpanel-${m.key}`}
-                  onClick={() => { setRemoving(null); setRenaming(null); setOpen(isOpen ? null : m.key) }}
-                >
-                  <span className="lb-m-name">{tags}</span>
-                  <span className="lb-m-caret" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
-                </button>
-                {isOpen && (
-                  <div className="lb-m-panel" id={`lb-mpanel-${m.key}`} role="group" aria-label={`Manage ${m.nickname}`} ref={panelRef}>
-                    <div className="buttons">
-                      {actions.map((a) => (
-                        <button
-                          key={a} type="button" id={`lb-mact-${a}-${m.key}`} className={a === 'remove' ? 'danger' : 'secondary'} disabled={s.busy}
-                          aria-expanded={a === 'rename' ? renaming === m.key : undefined}
-                          onClick={() => (a === 'remove' ? (setRenaming(null), setRemoving(m.key)) : a === 'rename' ? startRename(m) : void run(m, a))}
-                        >{label(a, m)}</button>
-                      ))}
-                    </div>
-                    {renaming === m.key && (
-                      <form className="lb-rename" aria-label={`Rename ${m.nickname}`} onSubmit={(e) => { e.preventDefault(); void saveRename(m) }}>
-                        <NicknameField
-                          id={`lb-rename-${m.key}`} label="New nickname" emoji={m.avatar} value={renameText} inputRef={renameRef}
-                          onChange={(v) => { setRenameText(v); setRenameErr('') }}
-                          help="Everyone in their groups will see this. They can change it again themselves."
-                        />
-                        <Problem>{renameErr}</Problem>
-                        <div className="buttons">
-                          <button type="submit" className="primary" disabled={s.busy || !!nicknameProblem(renameText)}>Save</button>
-                          <button type="button" className="secondary" onClick={() => cancelRename(m)}>Cancel</button>
-                        </div>
-                      </form>
-                    )}
-                    {removing === m.key && <Confirm text={`Remove ${m.nickname} from ${group.name}?`} yes="Remove" danger busy={s.busy} onYes={() => void run(m, 'remove')} onNo={() => setRemoving(null)} />}
-                  </div>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-    </div>
-  )
-}
-
 /** The groups the person can manage (the super admin: all of them), loaded when `enabled` and again whenever `refreshKey` changes. */
 function useManagedGroups(enabled: boolean, refreshKey: string) {
   const [groups, setGroups] = useState<ManagedGroup[] | null>(null)
@@ -551,48 +330,21 @@ function useManagedGroups(enabled: boolean, refreshKey: string) {
 type Managed = ReturnType<typeof useManagedGroups>
 
 /**
- * Admin tools on the Friends tab for every group the person administers (group admins, owners, the super admin for all).
- * One group is shown at a time, picked from a dropdown when there is more than one. Creating a group is only offered
- * to people with the global admin role. "Manage group" on a group card moves focus to this card's heading.
+ * The way into the admin pages from the Friends tab: one row for Admin tools (group admins, owners, the super admin) and
+ * one for Super admin tools (the owner only). Each opens its own page. Creating a group is on the Admin tools page.
  */
-function ManageGroups({ s, me, say, onCreated, onCode, showCreate, managed, picked, setPicked }: {
-  s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string, id: string) => void; onCode: (code: string, name: string, title?: string, groupId?: string) => void
-  showCreate: boolean; managed: Managed; picked: string | null; setPicked: (id: string) => void
-}) {
-  const { groups, err, reload: load } = managed
-  const cur = groups ? pickManaged(groups, picked) : null
-  const asGroup: BoardGroup | null = cur && { id: cur.id, name: cur.name, role: cur.mine ? 'owner' : 'admin', memberCount: cur.memberCount, canManage: true, focus: { enabled: false, lessons: [] } }
+function AdminEntry({ me, onAdmin, onSuper }: { me: BoardMe; onAdmin: () => void; onSuper: () => void }) {
   return (
-    <section className="lb-card lb-manage" aria-labelledby="lb-manage-h">
-      <h2 id="lb-manage-h" tabIndex={-1}>Admin tools</h2>
-      {me.role === 'super' && <p className="note">You can see and manage every group, including ones you are not in.</p>}
-      <Problem>{err}</Problem>
-      {groups === null && !err && <p className="note">Loading groups...</p>}
-      {groups !== null && groups.length === 0 && <p className="note">No groups yet.{showCreate ? ' Create the first one below.' : ''}</p>}
-      {groups !== null && groups.length > 1 && (
-        <label className="lb-field lb-select">
-          <span>Group</span>
-          <select value={cur?.id ?? ''} onChange={(e) => setPicked(e.target.value)}>
-            {groups.map((g) => <option key={g.id} value={g.id}>{g.name} ({g.memberCount})</option>)}
-          </select>
-        </label>
-      )}
-      {asGroup && groups!.length === 1 && <p><strong>{asGroup.name}</strong></p>}
-      {asGroup && <OwnerTools key={asGroup.id} s={s} group={asGroup} memberCap={me.limits.memberCap} onCode={onCode} say={say} onChanged={load} />}
-      {showCreate && <CreateForm s={s} onCreated={onCreated} />}
+    <section className="lb-card lb-manage" aria-label="Tools for admins">
+      <ul className="settings-rows">
+        <PageRow rowId="admin-tools" title={ADMIN.tools} sub={ADMIN.toolsSub} onOpen={onAdmin} />
+        {me.role === 'super' && <PageRow rowId="super-tools" title={SUPER.tools} sub={SUPER.toolsSub} onOpen={onSuper} />}
+      </ul>
     </section>
   )
 }
 
 // ---- the teacher's "Your groups" view -----------------------------------------------------------------
-
-/** Moves focus to an element and scrolls it into view (after React has drawn it). */
-const goTo = (id: string) => setTimeout(() => {
-  const el = document.getElementById(id)
-  if (!el) return
-  el.focus()
-  el.scrollIntoView({ block: 'start' })
-}, 60)
 
 interface TeacherCard { id: string; name: string; memberCount: number; lessons: string[] }
 
@@ -600,14 +352,13 @@ interface TeacherCard { id: string; name: string; memberCount: number; lessons: 
  * The Friends tab for someone who may create groups: a set-up checklist (until done or hidden), a card per group with
  * Share invite link and Manage group, the board, and joining with a code as a quiet extra. The admin tools stay below.
  */
-function TeacherView({ s, me, now, say, managed, sharedIds, setPicked, onCreated, onCode, onJoin, openSettings }: {
-  s: BoardState; me: BoardMe; now: number; say: (m: string) => void; managed: Managed; sharedIds: string[]; setPicked: (id: string) => void
-  onCreated: (code: string, name: string, id: string) => void; onCode: (code: string, name: string, title?: string, groupId?: string) => void
+function TeacherView({ s, me, now, say, managed, sharedIds, openAdmin, onCreated, onJoin, openSettings }: {
+  s: BoardState; me: BoardMe; now: number; say: (m: string) => void; managed: Managed; sharedIds: string[]
+  openAdmin: (groupId: string, sub: AdminSub | null) => void
+  onCreated: (code: string, name: string, id: string) => void
   onJoin: () => void; openSettings: () => void
 }) {
   const [hidden, setHidden] = useState(() => readHidden())
-  const [err, setErr] = useState('')
-  const [noLink, setNoLink] = useState(false)
   const headRef = useRef<HTMLHeadingElement>(null)
   const { groups } = managed
   // "Your" groups: the ones they own or administer as a member. The super admin also manages every other group, but those only appear in Admin tools.
@@ -624,13 +375,10 @@ function TeacherView({ s, me, now, say, managed, sharedIds, setPicked, onCreated
   })
   const checklist = groups !== null && showChecklist(state, hidden)
 
-  const share = async (g: TeacherCard) => {
-    const res = await revealInviteCode(g.id)
-    if (!res.ok) { setErr(failureCopy(res.kind)); return }
-    if (res.data.code) { setErr(''); setNoLink(false); onCode(res.data.code, g.name, `Invite link for ${g.name}`, g.id) } else setNoLink(true)
-  }
-  const manage = (g: TeacherCard) => { setPicked(g.id); goTo('lb-manage-h') }
-  const chooseLessons = (g: TeacherCard) => { setPicked(g.id); goTo(`lb-weekly-h-${g.id}`) }
+  // Each of these opens the right Admin tools page directly (Back returns to Friends through Admin tools).
+  const share = (g: TeacherCard) => openAdmin(g.id, 'invite')
+  const manage = (g: TeacherCard) => openAdmin(g.id, null)
+  const chooseLessons = (g: TeacherCard) => openAdmin(g.id, 'lessons')
   const hide = () => { markHidden(); setHidden(true); focusSoon(headRef.current) }
 
   return (
@@ -649,7 +397,7 @@ function TeacherView({ s, me, now, say, managed, sharedIds, setPicked, onCreated
                   <h3>{step.title}</h3>
                   <p className="note small">{step.status}</p>
                   {step.id === 'create' && !step.done && <CreateForm s={s} onCreated={onCreated} inline />}
-                  {step.id === 'share' && first && <div className="buttons"><button type="button" className={step.current ? 'primary' : 'secondary'} onClick={() => void share(first)}>{TEACHER.shareInvite}</button></div>}
+                  {step.id === 'share' && first && <div className="buttons"><button type="button" className={step.current ? 'primary' : 'secondary'} onClick={() => share(first)}>{TEACHER.shareInvite}</button></div>}
                   {step.id === 'lessons' && first && <div className="buttons"><button type="button" className="secondary" onClick={() => chooseLessons(first)}>{TEACHER.chooseLessons}</button></div>}
                 </div>
               </li>
@@ -658,14 +406,12 @@ function TeacherView({ s, me, now, say, managed, sharedIds, setPicked, onCreated
           <div className="buttons"><button type="button" className="lb-linkbtn" onClick={hide}>{TEACHER.hideChecklist}</button></div>
         </>
       )}
-      <Problem>{err}</Problem>
-      {noLink && <p className="note" role="status">This group was made before invite links existed. Rotate the code once in Admin tools to get a link you can share.</p>}
       {cards.map((g) => (
         <section key={g.id} className="lb-card lb-group-card" aria-labelledby={`lb-gc-${g.id}`}>
           <h3 id={`lb-gc-${g.id}`}>{g.name}</h3>
           <p className="note lb-gc-line">{membersLine(g.memberCount)}</p>
           <div className="lb-gc-btns">
-            <button type="button" className="primary" onClick={() => void share(g)}>{TEACHER.shareInvite}</button>
+            <button type="button" className="primary" onClick={() => share(g)}>{TEACHER.shareInvite}</button>
             <button type="button" className="secondary" onClick={() => manage(g)}>{TEACHER.manageGroup}</button>
           </div>
           <p className="note small lb-gc-lessons">{g.lessons.length > 0 ? `${WEEKLY.thisWeeksLessons}: ${g.lessons.map(lessonLabel).join(', ')}` : `${WEEKLY.thisWeeksLessons}: none chosen yet.`}</p>
@@ -761,13 +507,19 @@ function useNow(version: unknown): number {
 type Mode = 'main' | 'settings' | 'add' | 'join'
 
 /** `onGuided` is accepted for the app shell but unused here: the weekly-lessons card now lives on Home. */
-export function Leaderboard(props: { onGuided?: (book: number, lesson: number) => void; onOpenTeachers?: () => void } = {}) {
+export function Leaderboard(props: { onGuided?: (book: number, lesson: number) => void; onOpenTeachers?: () => void; navToken?: unknown } = {}) {
   const s = useLeaderboard()
   const [mode, setMode] = useState<Mode>('main')
   const [notice, setNotice] = useState('')
   const [shown, setShown] = useState<{ code: string; title: string; groupId?: string } | null>(null)
   const [picked, setPicked] = useState<string | null>(null)
   const [sharedIds, setSharedIds] = useState<string[]>(() => readShared())
+  // Admin tools / Super admin tools are pages with their own history entries (like Settings): Back goes up one level.
+  const [route, setRoute] = useState<FriendsRoute>(null)
+  useDepthHistory(routeDepth(route), (level) => setRoute((r) => routeAtLevel(r, level)))
+  // Tapping the Friends tab again (or anything else that sets the app view) returns to the board.
+  const navToken = props.navToken
+  useEffect(() => { setRoute(null) }, [navToken])
 
   // Fetch when the tab opens and when the app comes back to the foreground. Opening refetches data older than ~10 s; Home's background use keeps the one-minute throttle.
   useEffect(() => {
@@ -781,7 +533,7 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
   const me = s.me
   const screen = screenFor(me, s.ready)
   const teacher = friendsViewFor(me) === 'teacher'
-  const effective = shown ? 'code' : mode === 'main' ? (teacher ? 'teacher' : screen) : mode
+  const effective = shown ? 'code' : route ? route.kind : mode === 'main' ? (teacher ? 'teacher' : screen) : mode
   // After a step change (turned on, joined, created, opened settings) move focus to that step's heading.
   const first = useRef(true)
   useEffect(() => {
@@ -790,15 +542,16 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
   }, [effective])
 
   // Group admins, owners and the super admin always get the group tools, even before they have joined anything.
-  const showTools = !!me && mode === 'main' && !shown && canAdmin(me)
+  const showTools = !!me && (mode === 'main' || !!route) && !shown && canAdmin(me)
   const joinedKey = (me?.groups ?? []).map((g) => `${g.id}:${g.role}`).join(',')
   const managed = useManagedGroups(showTools, joinedKey)
 
   const say = (m: string) => setNotice(m)
   const now = useNow(`${s.boardAt}|${s.error}|${s.loading}`)
-  const onCreated = (code: string, name: string, id: string) => { void managed.reload(); setPicked(id); setShown({ code, title: `${name} is ready`, groupId: id }); setMode('main') }
-  const onCode = (code: string, name: string, title?: string, groupId?: string) => setShown({ code, title: title ?? `New code for ${name}`, groupId })
-  const onShared = () => { if (shown?.groupId) setSharedIds(markShared(shown.groupId)) }
+  const onCreated = (code: string, name: string, id: string) => { void managed.reload(); setPicked(id); setRoute(null); setShown({ code, title: `${name} is ready`, groupId: id }); setMode('main') }
+  const markSharedFor = (groupId: string) => setSharedIds(markShared(groupId))
+  const onShared = () => { if (shown?.groupId) markSharedFor(shown.groupId) }
+  const openAdmin = (groupId: string | null, sub: AdminSub | null) => { if (groupId) setPicked(groupId); setNotice(''); setRoute({ kind: 'admin', sub }) }
   const openSettings = () => { setNotice(''); setMode('settings') }
   const onTeacherApproved = useCallback(() => { void refreshBoard({ force: true }) }, [])
 
@@ -809,6 +562,16 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
     body = screen === 'loading'
       ? <p className="note">Loading Friends...</p>
       : <div className="lb-card"><Problem>{failureCopy(s.error ?? 'other')}</Problem><div className="buttons"><button type="button" className="secondary" onClick={() => void refreshBoard({ force: true })}>Try again</button></div></div>
+  } else if (route?.kind === 'admin') {
+    body = (
+      <AdminTools
+        s={s} me={me} say={say} groups={managed.groups} groupsErr={managed.err} reload={() => void managed.reload()} picked={picked} setPicked={setPicked}
+        sub={route.sub} onOpen={(sub) => setRoute({ kind: 'admin', sub })} onBack={() => setRoute(routeUp(route))} onShared={markSharedFor}
+        createSlot={me.canCreateGroups && (managed.groups?.length ?? 0) >= 0 && managed.groups !== null ? <CreateForm s={s} onCreated={onCreated} /> : null}
+      />
+    )
+  } else if (route?.kind === 'super') {
+    body = <SuperAdminTools onBack={() => setRoute(null)} />
   } else if (mode === 'settings') {
     body = <Settings s={s} me={me} say={say} onBack={() => setMode('main')} onAdd={() => { setNotice(''); setMode('add') }} />
   } else if (mode === 'add') {
@@ -821,25 +584,27 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
       </>
     )
   } else if (teacher) {
-    body = <TeacherView s={s} me={me} now={now} say={say} managed={managed} sharedIds={sharedIds} setPicked={setPicked} onCreated={onCreated} onCode={onCode} onJoin={() => { setNotice(''); setMode('join') }} openSettings={openSettings} />
+    body = <TeacherView s={s} me={me} now={now} say={say} managed={managed} sharedIds={sharedIds} openAdmin={openAdmin} onCreated={onCreated} onJoin={() => { setNotice(''); setMode('join') }} openSettings={openSettings} />
   } else if (screen === 'groups') {
     body = <GroupsEntry s={s} me={me} say={say} onCreated={onCreated} />
   } else {
     body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={openSettings} />
   }
   // In the teacher view the tools appear once there is a group (before that, creating one is step 1 of the checklist).
-  const ownsAny = (managed.groups ?? []).some((g) => g.mine || me?.groups.some((x) => x.id === g.id && x.canManage))
-  const manage = me && showTools && (!teacher || (managed.groups?.length ?? 0) > 0 || !!managed.err)
-    ? <ManageGroups s={s} me={me} say={say} onCreated={onCreated} onCode={onCode} showCreate={me.canCreateGroups && (teacher ? ownsAny : screen !== 'groups')} managed={managed} picked={picked} setPicked={setPicked} />
+  const manage = me && showTools && !route && mode === 'main' && (!teacher || (managed.groups?.length ?? 0) > 0 || !!managed.err)
+    ? <AdminEntry me={me} onAdmin={() => openAdmin(null, null)} onSuper={() => setRoute({ kind: 'super' })} />
     : null
+  // The Super admin entry also shows to the owner when they are not a group admin at all.
+  const ownerOnly = me && me.role === 'super' && !route && mode === 'main' && !shown && !showTools
 
   return (
     <section className="lb" aria-label="Friends" data-screen={effective}>
       <p className="note lb-notice" role="status" aria-live="polite">{notice}</p>
-      {!shown && <InviteCard s={s} say={say} />}
+      {!shown && !route && <InviteCard s={s} say={say} />}
       {body}
       {manage}
-      {me && mode === 'main' && !shown && <TeacherAccessCard canCreateGroups={me.canCreateGroups} onApproved={onTeacherApproved} onOpenInfo={props.onOpenTeachers} />}
+      {ownerOnly}
+      {me && mode === 'main' && !shown && !route && <TeacherAccessCard canCreateGroups={me.canCreateGroups} onApproved={onTeacherApproved} onOpenInfo={props.onOpenTeachers} />}
     </section>
   )
 }

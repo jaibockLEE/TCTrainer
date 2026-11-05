@@ -190,3 +190,32 @@
 .lb-board-h { font-size: 1rem; margin: 0; }
 .lb-join-more { padding: 4px 8px; }
 @media (max-width: 340px) { .lb-gc-btns { grid-template-columns: 1fr; } }
+
+/* Admin tools and Super admin tools: pages like Settings, with rows that open sub-pages. */
+.lb-page { min-width: 0; }
+.lb-page .lb-owner { margin-top: 4px; }
+.lb-admin-group { margin: 4px 0 10px; overflow-wrap: anywhere; }
+.lb-admin-rows { margin: 8px 0 12px; }
+.lb-manage .settings-rows { margin: 0; }
+.lb-members-page .lb-members-list { margin-top: 4px; }
+
+.lb-super-controls { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+@media (min-width: 560px) { .lb-super-controls { grid-template-columns: 2fr 1fr; } }
+.lb-super-status { min-height: 1.4em; }
+.lb-people { list-style: none; margin: 8px 0; padding: 0; }
+.lb-people > li { padding: 4px 0; border-top: 1px solid var(--border); min-width: 0; }
+.lb-people > li:first-child { border-top: none; }
+.lb-person { align-items: flex-start; padding: 8px 4px; }
+.lb-person .lb-m-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.lb-person-mail, .lb-person-mail-full { overflow-wrap: anywhere; word-break: break-word; color: var(--muted); font-size: 0.92rem; }
+.lb-person-line { display: block; overflow-wrap: anywhere; }
+.lb-person-detail { margin-left: 4px; }
+.lb-dl { margin: 4px 0 8px; display: grid; gap: 6px; }
+.lb-dl > div { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.lb-dl dt { font-weight: 700; font-size: 0.85rem; color: var(--muted); }
+.lb-dl dd { margin: 0; overflow-wrap: anywhere; }
+.lb-person-h { margin: 8px 0 4px; font-size: 1rem; }
+.lb-person-groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lb-person-groups li { overflow-wrap: anywhere; }
+.lb-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 4px; }
+.lb-pager button { min-height: 44px; }
