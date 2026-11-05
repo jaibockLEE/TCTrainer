@@ -1,7 +1,8 @@
 // Registers the service worker and tracks offline downloads and updates for
-// the status banner.
+// the status banner, and runs the automatic update (see lib/autoUpdate.ts for when it is safe).
 import { useSyncExternalStore } from 'react'
 import type { SwMessage } from './sw-messages'
+import { APPLY_TIMEOUT_MS, loopGuardAllows, parseApplies, withApply } from './autoUpdate'
 
 export type PwaStatus =
   | { kind: 'idle' }
@@ -9,6 +10,10 @@ export type PwaStatus =
   | { kind: 'downloading'; done: number; total: number; update: boolean }
   | { kind: 'offline-ready' }
   | { kind: 'update-ready' }
+  /** Switching to the new version automatically (the modal is up; the page reloads when it has taken over). */
+  | { kind: 'applying' }
+  /** The automatic switch did not finish in time; the button path still works. */
+  | { kind: 'update-failed' }
   | { kind: 'failed'; update: boolean }
 
 let status: PwaStatus = { kind: 'idle' }
@@ -31,9 +36,110 @@ export function usePwaStatus(): PwaStatus {
   )
 }
 
-/** Switches to the downloaded new version; the page reloads when it takes over. */
+/**
+ * Test hook (e2e only): window.__TCT_PWA_TEST__ pretends a new version is waiting, so the automatic update can be exercised
+ * without a second deploy. Honoured only on localhost / 127.0.0.1 (never on a real host), only read, and all it can do is
+ * show the update flow and reload this page: it cannot register, replace or message a real service worker.
+ *   { ready: true, readyAfterMs?: number, apply?: 'ok' | 'fail', applyMs?: number, timeoutMs?: number, once?: boolean }
+ * apply 'ok' reloads after applyMs; 'fail' does nothing (so the timeout path runs). once: after one simulated apply the
+ * pretend update is gone (like a real one); without it the update "comes back" on every load, which the loop test uses.
+ */
+interface PwaTestHook { ready?: boolean; readyAfterMs?: number; apply?: 'ok' | 'fail'; applyMs?: number; timeoutMs?: number; once?: boolean }
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]']
+function testHook(): PwaTestHook | null {
+  try {
+    if (typeof window === 'undefined' || !LOCAL_HOSTS.includes(window.location.hostname)) return null
+    return (window as unknown as { __TCT_PWA_TEST__?: PwaTestHook }).__TCT_PWA_TEST__ ?? null
+  } catch { return null }
+}
+const SIM_DONE_KEY = 'tct.pwaTest.applied'
+
+const APPLIES_KEY = 'tctrainer.update.applies'
+const PENDING_KEY = 'tctrainer.update.pending'
+
+/** Times of recent automatic applies (the loop guard's memory). Storage may be blocked; then it is just empty. */
+export function readApplies(): number[] {
+  try { return parseApplies(localStorage.getItem(APPLIES_KEY)) } catch { return [] }
+}
+function rememberApply(now: number) {
+  try { localStorage.setItem(APPLIES_KEY, JSON.stringify(withApply(readApplies(), now))) } catch { /* storage blocked */ }
+}
+export const lastApplied = (): number | null => { const a = readApplies(); return a.length ? Math.max(...a) : null }
+
+let applyTimer: ReturnType<typeof setTimeout> | undefined
+
+/** Switches to the downloaded new version; the page reloads when it takes over. (The button and the automatic path both use this.) */
 export function applyUpdate() {
+  const hook = testHook()
+  if (hook?.ready) {
+    if (hook.apply === 'fail') return
+    setTimeout(() => {
+      try { sessionStorage.setItem(SIM_DONE_KEY, '1') } catch { /* ignore */ }
+      location.reload()
+    }, hook.applyMs ?? 600)
+    return
+  }
   registration?.waiting?.postMessage({ type: 'SKIP_WAITING' })
+}
+
+/**
+ * The automatic path: remember that we are applying (for the loop guard and the "Updated" note after the reload), show the
+ * modal, ask for the switch, and give up with a calm failure after a timeout so nothing can stay stuck behind the modal.
+ */
+export function applyUpdateAutomatically() {
+  if (status.kind !== 'update-ready') return
+  const now = Date.now()
+  rememberApply(now)
+  try { localStorage.setItem(PENDING_KEY, JSON.stringify({ from: __BUILD_ID__, at: now })) } catch { /* storage blocked */ }
+  set({ kind: 'applying' })
+  applyUpdate()
+  clearTimeout(applyTimer)
+  applyTimer = setTimeout(() => {
+    if (status.kind !== 'applying') return
+    try { localStorage.removeItem(PENDING_KEY) } catch { /* ignore */ }
+    set({ kind: 'update-failed' })
+  }, testHook()?.timeoutMs ?? APPLY_TIMEOUT_MS)
+}
+
+/** The learner closed the "couldn't update" message: the button banner is back, and the automatic path retries after the cooldown. */
+export function dismissUpdateFailure() {
+  if (status.kind === 'update-failed') set({ kind: 'update-ready' })
+}
+
+export type UpdateCheck = 'latest' | 'ready' | 'downloading' | 'offline' | 'unavailable'
+
+/** "Check for updates" (Settings -> Help and about): looks for a new version now and says what it found. */
+export async function checkForUpdates(): Promise<UpdateCheck> {
+  if (testHook()?.ready) return status.kind === 'update-ready' ? 'ready' : 'latest'
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'offline'
+  if (!registration) return 'unavailable'
+  try { await registration.update() } catch { return 'offline' }
+  if (registration.waiting) {
+    if (status.kind === 'idle' || status.kind === 'offline-ready') set({ kind: 'update-ready' })
+    return 'ready'
+  }
+  return registration.installing ? 'downloading' : 'latest'
+}
+
+// "Updated" note after an automatic update: a short line for a few seconds, only when the build really changed.
+let updatedNote = false
+const noteListeners = new Set<() => void>()
+function showUpdatedNote() {
+  updatedNote = true
+  noteListeners.forEach((l) => l())
+  setTimeout(() => { updatedNote = false; noteListeners.forEach((l) => l()) }, 7000)
+}
+export function useUpdatedNote(): boolean {
+  return useSyncExternalStore((l) => { noteListeners.add(l); return () => noteListeners.delete(l) }, () => updatedNote)
+}
+function consumePending(simulated: boolean) {
+  try {
+    const raw = localStorage.getItem(PENDING_KEY)
+    if (!raw) return
+    localStorage.removeItem(PENDING_KEY)
+    const from = (JSON.parse(raw) as { from?: string }).from
+    if (simulated || from !== __BUILD_ID__) showUpdatedNote()
+  } catch { /* storage blocked or malformed */ }
 }
 
 /** Tries a failed download again. */
@@ -46,14 +152,22 @@ function onMessage(message: SwMessage) {
     if (message.done < message.total) set({ kind: 'downloading', done: message.done, total: message.total, update: message.update })
   } else if (message.type === 'installed') {
     if (!message.update) set({ kind: 'offline-ready' })
-    // An update waits for the button (see the statechange listener below).
-    else setTimeout(() => { if (registration?.waiting) set({ kind: 'update-ready' }) }, 0)
+    // An update waits for the automatic apply or the button (see the statechange listener below).
+    else setTimeout(() => { if (registration?.waiting && status.kind !== 'applying') set({ kind: 'update-ready' }) }, 0)
   } else if (message.type === 'failed') {
     set({ kind: 'failed', update: message.update })
   }
 }
 
 export async function startPwa() {
+  const hook = testHook()
+  if (hook?.ready) {
+    consumePending(true)
+    let done = false
+    try { done = !!hook.once && sessionStorage.getItem(SIM_DONE_KEY) === '1' } catch { /* ignore */ }
+    if (!done) setTimeout(() => set({ kind: 'update-ready' }), hook.readyAfterMs ?? 0)
+    return
+  }
   if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return
   const sw = navigator.serviceWorker
   sw.addEventListener('message', (e) => onMessage(e.data as SwMessage))
@@ -70,6 +184,7 @@ export async function startPwa() {
     location.reload()
   })
 
+  consumePending(false)
   try {
     registration = await sw.register(`${import.meta.env.BASE_URL}sw.js`, { updateViaCache: 'none' })
   } catch {
@@ -77,24 +192,30 @@ export async function startPwa() {
   }
 
   // An update downloaded last time but not applied yet: the app has just
-  // opened, so switch to it. Chrome ignores the request while the page is
-  // still loading, so wait for the load to finish and ask again if needed.
+  // opened, so switch to it (unless the loop guard says it already did so
+  // lately; then the button banner is the way). Chrome ignores the request
+  // while the page is still loading, so wait for the load to finish and ask
+  // again if needed.
   if (registration.waiting && hadController) {
-    const loaded = document.readyState === 'complete'
-      ? Promise.resolve()
-      : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }))
-    await loaded
-    for (let attempt = 0; attempt < 5 && registration.waiting && !reloading; attempt++) {
-      applyUpdate()
-      await new Promise((resolve) => setTimeout(resolve, 1000))
+    set({ kind: 'update-ready' })
+    if (loopGuardAllows({ lastApplied: lastApplied(), recentApplies: readApplies() })) {
+      const loaded = document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }))
+      await loaded
+      applyUpdateAutomatically()
+      for (let attempt = 1; attempt < 5 && registration.waiting && !reloading; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        if (registration.waiting && !reloading) applyUpdate()
+      }
+      if (reloading) return
     }
-    if (reloading) return
   }
 
   registration.addEventListener('updatefound', () => {
     const worker = registration?.installing
     worker?.addEventListener('statechange', () => {
-      if (worker.state === 'installed' && sw.controller) set({ kind: 'update-ready' })
+      if (worker.state === 'installed' && sw.controller && status.kind !== 'applying') set({ kind: 'update-ready' })
     })
   })
 

@@ -551,6 +551,28 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .modal h2 { margin: 4px 0 8px; }
 .modal-icon { font-size: 2.4rem; }
 
+/* Automatic update: the modal while a new version is applied, and the note after the reload (components/UpdateModal.tsx) */
+.update-backdrop {
+  position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.update-modal {
+  width: 100%; max-width: 360px; box-sizing: border-box; text-align: center; padding: 20px 16px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+.update-modal:focus { outline: none; }
+.update-modal h2 { margin: 0 0 10px; font-size: 1.2rem; overflow-wrap: anywhere; }
+.update-modal-body { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 4px; }
+.update-modal-body p { margin: 0; overflow-wrap: anywhere; }
+.update-modal .spinner { width: 28px; height: 28px; border-width: 3px; }
+.update-modal button { min-height: 44px; min-width: 120px; margin-top: 12px; }
+.update-toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 76px; z-index: 105; max-width: calc(100vw - 32px); box-sizing: border-box;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--good); background: var(--surface); color: var(--text);
+  font-size: 0.9rem; font-weight: 600; text-align: center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
 /* Move notice (old address only; components/MoveNotice.tsx) */
 .move-notice {
   margin: 8px 0; padding: 12px; border-radius: 12px; border: 1px solid var(--accent);

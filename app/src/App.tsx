@@ -27,6 +27,8 @@ import { recordLessonTime } from './lib/progress'
 import { takeHelpRequest } from './lib/helpGuides'
 import { takeTeachersRequest } from './lib/teacher'
 import { useSyncBoot } from './lib/syncBoot'
+import { routeFor } from './lib/autoUpdate'
+import { setUpdateRoute } from './lib/updateSafety'
 
 const GuidedLesson = lazy(() => import('./components/lesson/GuidedLesson'))
 
@@ -83,6 +85,8 @@ function AppMain() {
   const guideOpen = view.name === 'help' && !!view.guide
   useSettingsHistory(guideOpen, () => setView((v) => (v.name === 'help' ? { name: 'help', back: v.back } : v)), 'tctHelpGuide')
 
+  // The automatic update waits for a quiet screen (lib/autoUpdate.ts).
+  useEffect(() => { setUpdateRoute(routeFor(view)); return () => setUpdateRoute('other') }, [view])
   // Each screen opens at the top rather than where the last one was scrolled to.
   useEffect(() => { window.scrollTo(0, 0) }, [view])
   // Tell the reminder server this device is still in use (and today's progress).
