@@ -1,0 +1,123 @@
+[
+  {
+    "date": "2026-11-05",
+    "title": "Updates now install by themselves",
+    "items": [
+      "New versions of TC Trainer now install on their own, so you no longer need to press a button.",
+      "The update waits for a quiet screen and never interrupts a lesson, a review or something you are typing.",
+      "While it installs you see a short \"Updating TC Trainer\" message, then the app reloads with your progress safe.",
+      "Settings, then Help and about, now has a What's new list (this one) and a Check for updates button."
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "title": "Settings in seven pages, a first-time tour and help guides",
+    "items": [
+      "Settings is now a short list of seven groups, each with its own page and a one-line summary.",
+      "New learners see three welcome screens the first time they open the app, and you can replay them from Help and about.",
+      "Help now has a list of short guides, one page for each topic.",
+      "Teachers can ask for teacher access from the Friends tab, and a new For teachers page explains how to set up a class group.",
+      "Lessons, Review and Practice now use the same names everywhere in the app.",
+      "Buttons, colors and text are easier to read, and screens fit better on small phones and with larger text."
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "title": "Speaking scores with partial credit",
+    "items": [
+      "When you say a sentence, you now get a score out of 100 instead of just right or wrong.",
+      "The score looks at both the words you said and your tones.",
+      "A good try that is not perfect earns part of the points, and you do not lose a heart for it.",
+      "A partly right answer earns some XP but does not count as mastered yet, so you keep practicing it."
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "title": "A new Study screen and the move to tctrainer.app",
+    "items": [
+      "TC Trainer now lives at tctrainer.app, and the old address shows a short notice while you move over.",
+      "If you sign in on the new address, your progress comes with you. You can also save a backup file and restore it there.",
+      "The Study screen is now a row of cards: this week's lessons, today's goal, and an earlier lesson to practice again.",
+      "Your XP and level now sit in one box at the top, and your streak is in the header.",
+      "The book lists remember which ones you left open.",
+      "A lesson you clear without losing a heart adds the next lesson to your study list, and you can undo it."
+    ]
+  },
+  {
+    "date": "2026-11-02",
+    "title": "Friends and groups",
+    "items": [
+      "Teachers and group leaders can now create groups, and learners join with a link or a code.",
+      "You choose your own nickname for the leaderboard, and names are checked to keep them friendly.",
+      "Leaders can pick weekly lessons for their group, and the group sees a ranking for those lessons.",
+      "You decide whether you appear on the board, and the board shows who is in the group.",
+      "Your ticked lessons and a few settings now follow you to your other devices."
+    ]
+  },
+  {
+    "date": "2026-11-01",
+    "title": "Accounts and syncing between devices",
+    "items": [
+      "You can now sign in with your email, using a code we send you. An account is optional.",
+      "When you are signed in, your progress is saved to your account and stays in step across your phone and computer.",
+      "You can see your devices, sign out everywhere, download all your data or delete your account.",
+      "A new welcome screen lets you sign in or carry on without an account.",
+      "The Friends tab shows a weekly leaderboard for the groups you belong to.",
+      "Saying words out loud is more reliable on iPhone.",
+      "Writing practice in lessons now asks you to write whole words, not just single characters."
+    ]
+  },
+  {
+    "date": "2026-10-31",
+    "title": "Writing steps, resuming and mastery",
+    "items": [
+      "Lessons now include a handwriting step with five guided tries for each character.",
+      "If you leave a lesson part-way, you can pick it up again where you stopped.",
+      "Questions change each time you do a lesson, so you are not just remembering the order.",
+      "Each lesson and word now shows how well you know it.",
+      "Speaking practice listens to one full sentence at a time and checks each character."
+    ]
+  },
+  {
+    "date": "2026-10-30",
+    "title": "XP, levels and the Progress tab",
+    "items": [
+      "You now earn XP for learning, and your level goes up as you go.",
+      "A new Progress tab shows your week and how it compares with your own past weeks.",
+      "You can set a weekly XP goal, and the app suggests one that suits you.",
+      "After a right answer in a lesson the app can say the answer aloud.",
+      "Answer sounds are softer, and there is a small new sound when you level up."
+    ]
+  },
+  {
+    "date": "2026-10-29",
+    "title": "Guided lessons for Books 1 to 5",
+    "items": [
+      "New guided lessons walk you through every lesson of Books 1 to 5, with audio.",
+      "Each lesson starts with the dialogue, then teaches the new words and checks them with short exercises.",
+      "Time spent in a guided lesson now counts toward your daily goal and streak.",
+      "Right and wrong answers have their own short sounds.",
+      "The lesson texts, translations and notes were written with AI help and have not been fully proofread yet."
+    ]
+  },
+  {
+    "date": "2026-10-13",
+    "title": "Goals, streaks and reminders",
+    "items": [
+      "A stronger daily goal, streak freezes and a small celebration when you reach your goal.",
+      "Optional daily reminders that tell you how much is waiting for you.",
+      "The app now checks every exercise for you, and one Next button moves you on."
+    ]
+  },
+  {
+    "date": "2026-10-06",
+    "title": "Books 3 to 5 and working offline",
+    "items": [
+      "Books 3, 4 and 5 are now in the app.",
+      "You can save each book's audio on your phone to use it without internet.",
+      "The app shows how far the offline download has got, and tells you when a new version is ready.",
+      "You can save a backup of your progress and restore it on another device.",
+      "Lesson progress colors are easier to tell apart."
+    ]
+  }
+]
