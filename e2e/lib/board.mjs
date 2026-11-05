@@ -44,7 +44,7 @@ function makeUsers() {
   const base = [
     { id: 'u-ana', email: 'ana.teacher@school.example', nickname: 'Ana Teacher', avatar: '🦉', created: now - 90 * day, lastActive: now - 1 * day, accountAgeDays: 90, role: 'admin', deviceCount: 2, groups: [g('Class 3B', 'owner', 15, 'listed')], boardStatus: 'listed', teacherRequest: { status: 'approved', created: now - 80 * day } },
     { id: 'u-ben', email: 'ben.learner@example.com', nickname: 'Ben Learner', avatar: '🐯', created: now - 30 * day, lastActive: now - 2 * day, accountAgeDays: 30, role: 'user', deviceCount: 1, groups: [g('Class 3B', 'member', 15, 'listed_no_score'), g('Study Club', 'member', 4, 'listed')], boardStatus: 'listed', teacherRequest: null },
-    { id: 'u-cy', email: 'cy.flagged@example.com', nickname: 'Cy Flagged', avatar: '🐙', created: now - 20 * day, lastActive: now - 3 * day, accountAgeDays: 20, role: 'user', deviceCount: 3, groups: [g('Class 3B', 'member', 15, 'hidden_flagged')], boardStatus: 'hidden_flagged', teacherRequest: null },
+    { id: 'u-cy', email: 'cy.flagged@example.com', nickname: 'Cy Flagged', avatar: '🐙', created: now - 20 * day, lastActive: now - 3 * day, accountAgeDays: 20, role: 'user', deviceCount: 3, groups: [g('Class 3B', 'member', 15, 'listed_flagged')], boardStatus: 'listed', teacherRequest: null },
     { id: 'u-di', email: 'di.solo@example.com', nickname: 'Di Solo', avatar: '🦊', created: now - 5 * day, lastActive: now - 200 * day, accountAgeDays: 5, role: 'user', deviceCount: 0, groups: [], boardStatus: 'no_group', teacherRequest: { status: 'pending', created: now - 4 * day } },
   ]
   const more = Array.from({ length: 57 }, (_, i) => {
@@ -277,7 +277,7 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
       if (act[2] === 'rotate-code') { g.code = ROTATED; g.noEnc = false; return reply(req, 200, { code: ROTATED }) }
       if (act[2] === 'invite') return reply(req, 200, g.noEnc ? { available: false } : { available: true, code: g.code })
       if (s.membersFail > 0) { s.membersFail--; return reply(req, 500, { error: 'server_error' }) }
-      const membersBody = { members: [{ key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, role: g.myRole ?? 'member', reported: false, isMe: true }, ...g.members.map((x) => ({ key: x.key, nickname: x.nick, avatar: x.avatar, role: x.role, reported: x.reported, isMe: false }))] }
+      const membersBody = { members: [{ key: meKey(g), nickname: nickOf(), avatar: s.profile.avatar, role: g.myRole ?? 'member', reported: false, isMe: true, underReview: false }, ...g.members.map((x) => ({ key: x.key, nickname: x.nick, avatar: x.avatar, role: x.role, reported: x.reported, isMe: false, underReview: !!x.underReview }))] }
       if (s.membersDelay) return void setTimeout(() => reply(req, 200, membersBody), s.membersDelay)
       return reply(req, 200, membersBody)
     }
@@ -344,9 +344,9 @@ const memberRow = (page, name) => page.evaluate((name) => {
   b.scrollIntoView({ block: 'center' }); b.click(); return true
 }, name)
 const expandedRows = (page) => page.$$eval('.lb-m-row[aria-expanded=true]', (bs) => bs.map((b) => b.textContent.replace(/\s+/g, ' ').trim()))
-/** An admin's Friends tab opens on "Your groups"; the learner's "Join with a code" form is one tap away. Learners land on it directly. */
+/** The Friends tab (learner and admin alike) opens on the "Join with a code" form when the person is in no group. */
 const toJoinForm = async (page) => {
-  await waitText(page, /Find your group|Your groups/)
+  await waitText(page, /Find your group/)
   if (await page.$('.lb-code')) return
   const ok = await page.evaluate(() => {
     const b = [...document.querySelectorAll('.lb-linkbtn')].find((e) => /Join (a different group )?with a code/.test(e.textContent))
@@ -418,7 +418,7 @@ export async function board() {
   await page.waitForSelector('section.lb #lb-step-h', { timeout: 6000 })
   let t = await lbText(page)
   check('no "Friends" page heading: the section is labelled, and starts straight at its own step', !(await page.$$eval('section.lb h2', (hs) => hs.some((h) => h.textContent.trim() === 'Friends'))) && (await page.$eval('section.lb', (e) => e.getAttribute('aria-label'))) === 'Friends' && !/^Friends\b/.test(t ?? ''), t ?? '')
-  check('first visit (admin, no group): "Your groups" with Create a group first, a 3-step checklist and joining as a quiet link (no learner join card first, no tick box, no hide/show wording)', /^Your groups/.test(t ?? '') && /0 of 3 steps done/.test(t ?? '') && /Create a group/.test(t ?? '') && /Share the invite link/.test(t ?? '') && /Choose this week's lessons/.test(t ?? '') && /Join a different group with a code/.test(t ?? '') && !/Find your group/.test(t ?? '') && !(await page.$('.lb input[type=checkbox]')) && !(await page.$('.lb-code')) && !/Turn on|Show me|Keep me hidden|Hide my rank|stay hidden|Compare your weekly/i.test(t ?? ''), t ?? '')
+  check('first visit (admin, no group): the learner tab: Find your group with Join with a code, Create a group below it and an Admin tools row; no "Your groups" block, no checklist, no tick box, no hide/show wording', /^Find your group/.test(t ?? '') && /Join with a code/.test(t ?? '') && /Create a group/.test(t ?? '') && /Admin tools/.test(t ?? '') && !/Your groups|steps done|Share the invite link/.test(t ?? '') && !(await page.$('.lb input[type=checkbox]')) && !/Turn on|Show me|Keep me hidden|Hide my rank|stay hidden|Compare your weekly/i.test(t ?? ''), t ?? '')
   const hoFirst = await page.evaluate(headingOutline)
   check('Friends: one h1, heading levels in order (A10)', hoFirst.h1 === 1 && hoFirst.jumps.length === 0, JSON.stringify(hoFirst))
   check('first visit: nothing is fetched about other people', !fake.calls.some((c) => c.path === '/api/board' && c.m === 'GET'))
@@ -426,7 +426,7 @@ export async function board() {
 
   // ---- join with a wrong then the right code ---------------------------------------------------------------
   await toJoinForm(page)
-  check('admin: "Join a different group with a code" opens the learner join form with its heading focused', (await focusedId(page)) === 'lb-step-h' && /Join with a code/.test(await page.$eval('#lb-step-h', (e) => e.textContent)))
+  check('admin: the join form is right there with its heading', /Join with a code/.test(await page.$eval('section.lb', (e) => e.innerText)) && !!(await page.$('.lb-code')))
   await page.type('.lb-code', 'wxyz 2345')
   const typed = await page.$eval('.lb-code', (i) => i.value)
   check('code input is forgiving: lowercase and a space become "WXYZ 2345"', typed === 'WXYZ 2345', typed)
@@ -699,7 +699,7 @@ export async function board() {
   await snap(page, 'delete-light-390')
   await click(page, 'Delete my leaderboard data')
   await click(page, 'Delete my leaderboard data', '.lb-confirm button')
-  await waitText(page, /Your groups/)
+  await waitText(page, /Find your group/)
   check('delete: DELETE /api/board/me with X-TCT, back to the first-visit screen, cache emptied', fake.calls.some((c) => c.m === 'DELETE' && c.path === '/api/board/me' && c.tct === '1') && fake.groups.length === 0 && (await page.evaluate(() => !(localStorage.getItem('tctrainer.board') ?? '').includes('Class 3B'))))
   check('aria-live status region exists on the screen', !!(await page.$('section.lb [role=status][aria-live=polite]')))
   await page.close()
@@ -715,9 +715,9 @@ export async function board() {
       check(`tab bar: 4 tabs, 44px, no overlap or clipping (${w}px, ${scheme})`, boxes.length === 4 && boxes.every((b, i) => b.h >= 43.5 && b.sw <= b.cw + 1 && (i === 0 || b.l >= boxes[i - 1].r - 0.5)) && boxes[3].r <= w, JSON.stringify(boxes))
       await tab(p, 'Friends')
       await p.waitForSelector('section.lb #lb-step-h')
-      await waitText(p, /Your groups/)
-      check(`no horizontal overflow, Your groups first run (${w}px, ${scheme})`, await noOverflow(p))
-      check(`checklist, create form and join link fit inside the viewport, 44px targets (${w}px, ${scheme})`, await p.$$eval('.lb-chk-item, .lb button, .lb input', (els) => els.filter((e) => e.offsetParent).every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 0.5 && (e.matches('.lb-chk-item') || r.height >= 43.5) })))
+      await waitText(p, /Find your group/)
+      check(`no horizontal overflow, Find your group first run (${w}px, ${scheme})`, await noOverflow(p))
+      check(`create form and join form fit inside the viewport, 44px targets (${w}px, ${scheme})`, await p.$$eval('.lb-chk-item, .lb button, .lb input', (els) => els.filter((e) => e.offsetParent).every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 0.5 && (e.matches('.lb-chk-item') || r.height >= 43.5) })))
       if (!(w === 390 && scheme === 'light')) await snap(p, `groups-${scheme}-${w}`)
       await toJoinForm(p)
       check(`join form fits inside the viewport, 44px targets (${w}px, ${scheme})`, await p.$$eval('.lb-join-notice, .lb button, .lb input.lb-code', (els) => els.filter((e) => e.offsetParent).every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 0.5 && (e.matches('.lb-join-notice') || r.height >= 43.5) })))
@@ -775,9 +775,9 @@ export async function board() {
       await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
       await tab(p, 'Friends')
       await p.waitForSelector('section.lb #lb-step-h')
-      await waitText(p, /Your groups/)
+      await waitText(p, /Find your group/)
       t = await lbText(p)
-      check(`admin (${w}px): Your groups offers Create a group first, and Join with a code only as a quiet link`, /Create a group/.test(t ?? '') && /Join a different group with a code/.test(t ?? '') && !/Find your group/.test(t ?? '') && !(await p.$('.lb-code')))
+      check(`admin (${w}px): Friends is the learner tab with Join with a code and Create a group, and an Admin tools row; no Your groups block`, /Create a group/.test(t ?? '') && /Join with a code/.test(t ?? '') && /Admin tools/.test(t ?? '') && !/Your groups/.test(t ?? ''))
       await tab(p, 'Settings')
       await p.waitForSelector('section.account')
       check(`admin (${w}px): no Admins section (owner only)`, !(await p.$('.acct-admins')) && !f.calls.some((c) => c.path === '/api/admin/admins'))
@@ -808,7 +808,7 @@ export async function board() {
       await tab(p, 'Friends')
       await p.waitForSelector('section.lb .lb-manage [data-admin-row=admin-tools]')
       t = await lbText(p)
-      check(`owner (${w}px): Friends offers joining with a code and an Admin tools row, plus Super admin tools (owner only)`, /Join a different group with a code/.test(t ?? '') && /Admin tools/.test(t ?? '') && !!(await p.$('[data-admin-row=super-tools]')), t ?? '')
+      check(`owner (${w}px): Friends offers joining with a code and an Admin tools row, plus Super admin tools (owner only)`, /Join with a code/.test(t ?? '') && /Admin tools/.test(t ?? '') && !!(await p.$('[data-admin-row=super-tools]')), t ?? '')
       check(`owner (${w}px): the Create a group form is on the Friends tab`, /Create a group/.test(t ?? ''))
       await openAdmin(p)
       await waitText(p, /Class 9Z/)
@@ -837,7 +837,7 @@ export async function board() {
     await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
     await tab(p, 'Friends')
     await p.waitForSelector('section.lb #lb-step-h')
-    await waitText(p, /Your groups/)
+    await waitText(p, /Find your group/)
     f.role = 'user' // the global admin role was revoked behind the client's back
     await p.type('.lb-form input:not(.lb-code):not([type=checkbox])', 'Club Z')
     await click(p, 'Create group')
@@ -1248,73 +1248,77 @@ export async function boardGroupAdmins() {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// The teacher's "Your groups" view: first run (Create a group first + checklist), ticks as steps are done, a running group's card,
-// learners unchanged, layout (320/390, light/dark), 44px targets, heading order.
+// Teachers and admins: Friends looks like the learner tab (no "Your groups" block); the first-run steps are a "Getting started" card
+// on the Admin tools page. Ticks as steps are done, Hide this, a running group, learners unchanged, layout (320/390, light/dark).
 // ---------------------------------------------------------------------------------------------------------------------
 
-const stepsOf = (p) => p.$$eval('.lb-chk-item', (lis) => lis.map((li) => ({ title: li.querySelector('h3')?.textContent, done: li.classList.contains('lb-chk-done'), current: li.getAttribute('aria-current') === 'step', text: li.innerText.replace(/\s+/g, ' ') })))
+const stepsOf = (p) => p.$$eval('.lb-started .lb-chk-item', (lis) => lis.map((li) => ({ title: li.querySelector('h4')?.textContent, done: li.classList.contains('lb-chk-done'), current: li.getAttribute('aria-current') === 'step', text: li.innerText.replace(/\s+/g, ' ') })))
 const progressOf = (p) => p.$eval('.lb-chk-progress', (e) => e.textContent).catch(() => '')
 const sharedKey = (p) => p.evaluate(() => localStorage.getItem('tctrainer.teacher.shared'))
 
 export async function boardTeacher() {
-  console.log('\n== Friends: teacher "Your groups" view (first-run checklist, group card, learner unchanged, layout) ==')
+  console.log('\n== Friends: teacher/admin (no "Your groups" block; Getting started card in Admin tools; learner unchanged; layout) ==')
   const ctx = await env.browser.createBrowserContext()
   const errors0 = errors.length
   let t
 
-  // ---- an admin with no group: Create a group first, then each step ticks as it is really done ---------------------------
+  // ---- an admin with no group: Friends is the learner tab plus an Admin tools row; the steps tick as they are really done ----
   {
     const p = await newPage(ctx, { tag: TAG })
     const f = await open(p, { role: 'admin', customNames: true, newGroupEmpty: true })
     await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
     await tab(p, 'Friends')
-    await waitText(p, /Your groups/)
-    await p.waitForSelector('.lb-chk-item')
-    let st = await stepsOf(p)
-    check('no group yet: the heading is "Your groups", the learner "Join with a code" card is not first', (await p.$eval('#lb-step-h', (e) => e.textContent)) === 'Your groups' && !(await p.$('.lb-code')) && !/Find your group/.test((await lbText(p)) ?? ''))
-    check('first-run checklist: an ordered list of 3 steps, none done, step 1 is the current step', (await p.$('ol.lb-chk')) !== null && JSON.stringify(st.map((x) => x.title)) === JSON.stringify(['Create a group', 'Share the invite link', "Choose this week's lessons"]) && st.every((x) => !x.done) && JSON.stringify(st.map((x) => x.current)) === '[true,false,false]', JSON.stringify(st))
-    check('progress is text in a polite live region: "0 of 3 steps done"', /0 of 3 steps done/.test(await progressOf(p)) && (await p.$eval('.lb-chk-progress', (e) => e.getAttribute('role') === 'status' && e.getAttribute('aria-live') === 'polite')))
-    check('step 1 holds the Create a group form (name field + button); no group exists and no Admin tools yet', !!(await p.$('.lb-chk-item form.lb-form input')) && !(await p.$('.lb-manage')) && !(await p.$('.lb-group-card')))
+    await waitText(p, /Find your group/)
+    await p.waitForSelector('[data-admin-row=admin-tools]')
+    t = await lbText(p)
+    check('no group yet: Friends is the learner tab (Find your group, Join with a code, Create a group) with an Admin tools row; no "Your groups" block, no checklist, no group card', /^Find your group/.test(t ?? '') && /Join with a code/.test(t ?? '') && /Create a group/.test(t ?? '') && !/Your groups|steps done|Manage group/.test(t ?? '') && !(await p.$('.lb-chk, .lb-group-card, .lb-started')), t ?? '')
     const ho = await p.evaluate(headingOutline)
-    check('Your groups: one h1, heading levels in order (h2 Your groups, h3 steps)', ho.h1 === 1 && ho.jumps.length === 0 && ho.levels.includes(3), JSON.stringify(ho))
-    await snap(p, 'teacher-first-light-390')
+    check('Friends (admin): one h1, heading levels in order', ho.h1 === 1 && ho.jumps.length === 0, JSON.stringify(ho))
+    await openAdmin(p)
+    await p.waitForSelector('.lb-started')
+    let st = await stepsOf(p)
+    check('Admin tools: a "Getting started" card with an ordered list of 3 steps, none done, step 1 current', (await p.$('ol.lb-chk')) !== null && JSON.stringify(st.map((x) => x.title)) === JSON.stringify(['Create a group', 'Share the invite link', "Choose this week's lessons"]) && st.every((x) => !x.done) && JSON.stringify(st.map((x) => x.current)) === '[true,false,false]', JSON.stringify(st))
+    check('progress is text in a polite live region: "0 of 3 steps done"', /0 of 3 steps done/.test(await progressOf(p)) && (await p.$eval('.lb-chk-progress', (e) => e.getAttribute('role') === 'status' && e.getAttribute('aria-live') === 'polite')))
+    check('step 1 points at the Create a group form below the card; the page has that form', /Create a group below/.test(st[0].text) && !!(await p.$('.lb-page form.lb-form input')))
+    const ho2 = await p.evaluate(headingOutline)
+    check('Admin tools with the card: one h1, h2 page heading, h3 card, h4 steps, in order', ho2.h1 === 1 && ho2.jumps.length === 0 && ho2.levels.includes(4), JSON.stringify(ho2))
+    await snap(p, 'started-light-390')
 
-    await p.type('.lb-chk-item form.lb-form input', 'Class 4A')
-    await click(p, 'Create group')
+    // create from the Admin tools page
+    await p.type('.lb-page form.lb-form input', 'Class 4A')
+    await click(p, 'Create group', '.lb-page form button')
     await p.waitForSelector('.lb-code-panel', { timeout: 6000 })
     check('creating shows the invite link panel with its heading focused', (await focusedId(p)) === 'lb-code-h' && /Class 4A is ready/.test((await lbText(p)) ?? ''))
     check('creating alone does not count as sharing (nothing remembered yet)', (await sharedKey(p)) === null)
     await click(p, 'Done', '.lb-code-panel button')
-    await p.waitForSelector('.lb-group-card', { timeout: 6000 })
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    const clubId = f.groups.find((g) => g.name === 'Class 4A').id
+    await openAdmin(p)
     await waitFor(p, () => /1 of 3 steps done/.test(document.querySelector('.lb-chk-progress')?.textContent ?? ''))
     st = await stepsOf(p)
-    const clubId = f.groups.find((g) => g.name === 'Class 4A').id
     check('after creating: step 1 is Done with the group name in words, step 2 is the current step', st[0].done && /Done: Class 4A/.test(st[0].text) && !st[1].done && st[1].current && !st[2].done && !st[2].current, JSON.stringify(st))
-    check('after Done: focus is back on the "Your groups" heading', (await focusedId(p)) === 'lb-step-h')
-    t = await lbText(p)
-    check('a group card appears with Share invite link and Manage group (44px), and the Admin tools are below it', /Class 4A/.test(await p.$eval('.lb-group-card h3', (e) => e.textContent)) && JSON.stringify(await p.$$eval('.lb-group-card button', (bs) => bs.map((b) => [b.textContent, b.getBoundingClientRect().height >= 43.5]))) === JSON.stringify([['Share invite link', true], ['Manage group', true]]) && !!(await p.$('.lb-manage')) && /Admin tools/.test(t ?? ''), t ?? '')
-    await snap(p, 'teacher-step2-light-390')
+    await snap(p, 'started-step2-light-390')
 
-    // step 2: Share the invite link opens the Invite link and code page directly (the current link loads there); copying it ticks the step
-    await click(p, 'Share invite link', '.lb-chk-item button')
+    // step 2: Share the invite link opens the Invite link and code page directly; copying it ticks the step
+    await click(p, 'Share invite link', '.lb-started button')
     await p.waitForSelector('.lb-page .lb-code-panel .lb-link', { timeout: 6000 })
     check('Share invite link (step 2) opens the Invite link and code page directly and shows the current link from the admin-only endpoint', f.calls.some((c) => c.m === 'GET' && c.path === `/api/board/groups/${clubId}/invite`) && /Invite link and code/.test(await p.$eval('#lb-admin-sub-h', (e) => e.textContent)) && /Class 4A/.test((await lbText(p)) ?? ''))
-    await toFriends(p)
-    await p.waitForSelector('.lb-chk-item')
+    await click(p, 'Back to Admin tools', '.lb-page > button')
+    await p.waitForSelector('.lb-started')
     check('only looking at the link does not tick step 2', !(await stepsOf(p))[1].done && (await sharedKey(p)) === null)
-    await click(p, 'Share invite link', '.lb-chk-item button')
+    await click(p, 'Share invite link', '.lb-started button')
     await p.waitForSelector('.lb-code-panel', { timeout: 6000 })
     await p.evaluate(() => { window.__copied = null; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (x) => { window.__copied = x } }, configurable: true }) })
     await click(p, 'Copy invite link', '.lb-code-panel button')
     await waitFor(p, () => !!window.__copied)
     check('Copy invite link remembers the group on this device (tctrainer.teacher.shared)', JSON.stringify(JSON.parse(await sharedKey(p))) === JSON.stringify([clubId]))
-    await toFriends(p)
+    await click(p, 'Back to Admin tools', '.lb-page > button')
     await waitFor(p, () => /2 of 3 steps done/.test(document.querySelector('.lb-chk-progress')?.textContent ?? ''))
     st = await stepsOf(p)
     check('after sharing: steps 1 and 2 are Done, step 3 is the current step', st[0].done && st[1].done && /Done/.test(st[1].text) && !st[2].done && st[2].current, JSON.stringify(st))
 
-    // step 3: Choose lessons moves focus to the Weekly lessons tool, which works as before
-    await click(p, 'Choose lessons', '.lb-chk-item button')
+    // step 3: Choose lessons opens Weekly lessons directly
+    await click(p, 'Choose lessons', '.lb-started button')
     await waitFor(p, () => document.querySelector('#lb-admin-sub-h')?.textContent === 'Weekly lessons')
     check('Choose lessons opens the Weekly lessons page directly, its heading focused and in view', (await focusedId(p)) === 'lb-admin-sub-h' && await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= -1 && r.top < window.innerHeight }))
     await p.waitForSelector('.lb-focus-admin .lb-check')
@@ -1324,26 +1328,18 @@ export async function boardTeacher() {
     await clickLesson(p, 3)
     await click(p, 'Save lessons', '.lb-focus-admin button')
     await waitText(p, /Lessons saved\. Class 4A will see this lesson this week\./)
-    await toFriends(p)
-    await waitFor(p, () => !document.querySelector('.lb-chk'))
-    check('after saving lessons the checklist is complete and goes away; the card names the lessons', !(await p.$('.lb-chk')) && /This week's lessons: Book 2 · Lesson 3/.test(await p.$eval('.lb-group-card', (e) => e.innerText)))
-    await snap(p, 'teacher-done-light-390')
+    await click(p, 'Back to Admin tools', '.lb-page > button')
+    await waitFor(p, () => !document.querySelector('.lb-started'))
+    check('after saving lessons the card is complete and goes away; the tools stay', !(await p.$('.lb-started')) && !!(await p.$('[data-admin-row=members]')))
+    await snap(p, 'started-done-light-390')
     // a reload keeps it all (data comes from the server and this device's remembered flag)
     await p.reload({ waitUntil: 'networkidle0' })
     await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
     await tab(p, 'Friends')
-    await p.waitForSelector('.lb-group-card', { timeout: 6000 })
-    check('after a reload: no checklist, still the group card', !(await p.$('.lb-chk')) && !!(await p.$('.lb-group-card')))
-
-    // Manage group opens the existing tools with focus on them
-    await click(p, 'Manage group', '.lb-group-card button')
-    await waitFor(p, () => document.activeElement?.id === 'lb-admin-h')
-    check('Manage group opens the Admin tools page directly with its heading focused and in view', await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= -1 && r.top < window.innerHeight }) && /Back to Friends/.test(await p.$eval('.lb-page button', (b) => b.textContent)))
-    await openTool(p, 'members', 'Members')
-    await waitFor(p, () => !!document.querySelector('.lb-members-list'))
-    check('Members loads by itself and lists the group (just you so far)', (await p.$$eval('.lb-members-list li', (ls) => ls.length)) === 1 && /\(You\)/.test(await p.$eval('.lb-members-list', (e) => e.innerText)))
-    await toFriends(p)
-    check('Join with a code is a quiet link below the group, not the first card', /Join with a code/.test(await p.$eval('.lb-join-more', (e) => e.innerText)) && (await p.$eval('.lb-join-more', (e) => !e.querySelector('input'))))
+    await p.waitForSelector('[data-admin-row=admin-tools]', { timeout: 6000 })
+    await openAdmin(p)
+    await p.waitForSelector('[data-admin-row=members]')
+    check('after a reload: no Getting started card', !(await p.$('.lb-started')))
     await p.close()
   }
 
@@ -1353,25 +1349,29 @@ export async function boardTeacher() {
     await open(p, { role: 'admin', ownClass: true, joined: true })
     await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
     await tab(p, 'Friends')
-    await p.waitForSelector('.lb-group-card', { timeout: 6000 })
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    await openAdmin(p)
+    await p.waitForSelector('.lb-started', { timeout: 6000 })
     // The fake class has other members, so the invite link has plainly been shared; lessons are not chosen yet: 2 of 3.
     const st = await stepsOf(p)
     check('a group that already has members counts as shared: 2 of 3 steps done (lessons not chosen)', st[0].done && st[1].done && !st[2].done && /2 of 3 steps done/.test(await progressOf(p)), JSON.stringify(st))
-    await click(p, 'Hide this')
-    await waitFor(p, () => !document.querySelector('.lb-chk'))
-    check('Hide this removes the checklist and keeps focus in the view (the heading)', (await focusedId(p)) === 'lb-step-h')
+    await click(p, 'Hide this', '.lb-started button')
+    await waitFor(p, () => !document.querySelector('.lb-started'))
+    check('Hide this removes the card and keeps focus on the page heading', (await focusedId(p)) === 'lb-admin-h')
     await p.reload({ waitUntil: 'networkidle0' })
     await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
     await tab(p, 'Friends')
-    await p.waitForSelector('.lb-group-card', { timeout: 6000 })
-    check('after a reload the checklist stays hidden', !(await p.$('.lb-chk')) && (await p.evaluate(() => localStorage.getItem('tctrainer.teacher.hidden'))) === '1')
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+    await openAdmin(p)
+    await p.waitForSelector('[data-admin-row=members]')
+    check('after a reload the card stays hidden', !(await p.$('.lb-started')) && (await p.evaluate(() => localStorage.getItem('tctrainer.teacher.hidden'))) === '1')
     await p.close()
   }
 
   // ---- layout, both states, 320/390, light/dark ------------------------------------------------------------------------
   for (const w of [390, 320]) {
     for (const scheme of ['light', 'dark']) {
-      // running group: card above the board, join as a quiet link, tools below
+      // running group: the learner layout (heading, board) then the Admin tools row
       {
         const lctx = await env.browser.createBrowserContext()
         const p = await newPage(lctx, { tag: TAG, width: w, scheme })
@@ -1380,9 +1380,8 @@ export async function boardTeacher() {
         await tab(p, 'Friends')
         await p.waitForSelector('table.lb-table', { timeout: 6000 })
         await p.waitForSelector('.lb-manage [data-admin-row=admin-tools]', { timeout: 6000 })
-        const order = await p.evaluate(() => { const y = (s) => document.querySelector(s)?.getBoundingClientRect().top ?? -1; return [y('#lb-step-h'), y('.lb-group-card'), y('table.lb-table'), y('.lb-join-more'), y('.lb-manage')] })
-        check(`running group (${w}px, ${scheme}): Your groups, then the group card, the board, the join link and the admin tools, in that order; no checklist (all three steps are done)`, order.every((y, i) => i === 0 || y > order[i - 1]) && !(await p.$('.lb-chk')), JSON.stringify(order))
-        check(`running group (${w}px, ${scheme}): the card has Share invite link and Manage group, both 44px, and the lessons line`, await p.$$eval('.lb-group-card', (cs) => cs.length === 1 && [...cs[0].querySelectorAll('button')].length === 2 && [...cs[0].querySelectorAll('button')].every((b) => b.getBoundingClientRect().height >= 43.5) && /This week's lessons: Book 2 · Lesson 3, Book 2 · Lesson 4/.test(cs[0].innerText)))
+        const order = await p.evaluate(() => { const y = (s) => document.querySelector(s)?.getBoundingClientRect().top ?? -1; return [y('#lb-step-h'), y('table.lb-table'), y('.lb-manage')] })
+        check(`running group (${w}px, ${scheme}): the group heading, the board, then the Admin tools row, in that order; no group card, no checklist`, order.every((y, i) => i === 0 || y > order[i - 1]) && !(await p.$('.lb-chk, .lb-group-card')), JSON.stringify(order))
         check(`running group (${w}px, ${scheme}): no horizontal overflow`, await noOverflow(p))
         check(`running group (${w}px, ${scheme}): every control is at least 44px and inside the viewport`, await p.$$eval('.lb button, .lb select, .lb input:not([type=radio]):not([type=checkbox])', (els) => els.filter((e) => e.offsetParent).every((e) => { const r = e.getBoundingClientRect(); return r.height >= 43.5 && r.left >= 0 && r.right <= window.innerWidth + 0.5 })))
         const ho = await p.evaluate(headingOutline)
@@ -1390,16 +1389,18 @@ export async function boardTeacher() {
         await snap(p, `teacher-active-${scheme}-${w}`)
         await p.close(); await lctx.close()
       }
-      // first run: checklist
+      // first run: the Getting started card on the Admin tools page
       {
         const lctx = await env.browser.createBrowserContext()
         const p = await newPage(lctx, { tag: TAG, width: w, scheme })
         await open(p, { role: 'admin' })
         await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
         await tab(p, 'Friends')
-        await p.waitForSelector('.lb-chk-item', { timeout: 6000 })
+        await p.waitForSelector('[data-admin-row=admin-tools]', { timeout: 6000 })
+        await openAdmin(p)
+        await p.waitForSelector('.lb-started .lb-chk-item', { timeout: 6000 })
         check(`first run (${w}px, ${scheme}): no horizontal overflow`, await noOverflow(p))
-        check(`first run (${w}px, ${scheme}): every control is at least 44px and inside the viewport; the current step has a heavier border`, await p.$$eval('.lb button, .lb input', (els) => els.filter((e) => e.offsetParent).every((e) => { const r = e.getBoundingClientRect(); return r.height >= 43.5 && r.left >= 0 && r.right <= window.innerWidth + 0.5 })) && await p.$eval('.lb-chk-now', (e) => parseFloat(getComputedStyle(e).borderTopWidth) >= 3))
+        check(`first run (${w}px, ${scheme}): every control is at least 44px and inside the viewport`, await p.$$eval('.lb button, .lb input', (els) => els.filter((e) => e.offsetParent).every((e) => { const r = e.getBoundingClientRect(); return r.height >= 43.5 && r.left >= 0 && r.right <= window.innerWidth + 0.5 })))
         const ho = await p.evaluate(headingOutline)
         check(`first run (${w}px, ${scheme}): heading levels in order, one h1`, ho.h1 === 1 && ho.jumps.length === 0, JSON.stringify(ho))
         await snap(p, `teacher-first-${scheme}-${w}`)
@@ -1416,7 +1417,7 @@ export async function boardTeacher() {
     await tab(p, 'Friends')
     await waitText(p, /Find your group/)
     t = await lbText(p)
-    check('learner: still "Find your group" with Join with a code first; no checklist, no group card, no teacher tools', /Join with a code/.test(t ?? '') && !/Your groups|steps done|Share the invite link|Manage group/.test(t ?? '') && !(await p.$('.lb-chk, .lb-group-card, .lb-manage')) && !f.calls.some((c) => c.path === '/api/admin/groups'), t ?? '')
+    check('learner: "Find your group" with Join with a code; no checklist, no Admin tools, no admin request', /Join with a code/.test(t ?? '') && !/Your groups|steps done|Share the invite link|Manage group/.test(t ?? '') && !(await p.$('.lb-chk, .lb-group-card, .lb-manage, .lb-started')) && !f.calls.some((c) => c.path === '/api/admin/groups'), t ?? '')
     await p.close()
   }
 
@@ -1449,6 +1450,7 @@ export async function boardAdminPages() {
   {
     const p = await newPage(ctx, { tag: TAG })
     const f = await open(p, { role: 'admin', ownClass: true, joined: true })
+    f.groups[0].members[0].underReview = true // the server's plausibility flag: information for admins only, nobody is hidden
     await goFriendsTab(p)
     await waitText(p, /Admin tools/)
     check('admin: Friends has an "Admin tools" row and no "Super admin tools" row', !!(await p.$('[data-admin-row=admin-tools]')) && !(await p.$('[data-admin-row=super-tools]')) && !/Super admin tools/.test((await lbText(p)) ?? ''))
@@ -1461,6 +1463,7 @@ export async function boardAdminPages() {
     check('a tool page opens a second history entry and shows "Back to Admin tools" and the group', (await histLevel(p)) === 2 && /Back to Admin tools/.test(await p.$eval('.lb-page > button', (b) => b.getAttribute('aria-label'))) && /Class 3B/.test(await p.$eval('.lb-page', (e) => e.innerText)))
     await waitFor(p, () => document.querySelectorAll('.lb-members-list li').length > 1)
     check('Members: the list is there with no button to press first; the live region announced the count', (await p.$$eval('.lb-members-list li', (l) => l.length)) === 15 && /15 members/.test(await p.$eval('.lb-members-page [role=status]', (e) => e.textContent)))
+    check('a member whose score is under review is listed like everyone else; admins see a calm "Score under review" tag on exactly that row', (await p.$$eval('.lb-members-list .lb-tag', (t) => t.filter((x) => x.textContent === 'Score under review').length)) === 1 && !/hidden|flag/i.test(await p.$eval('.lb-members-page', (e) => e.innerText)))
     await click(p, 'Back to Admin tools', '.lb-page > button')
     await waitFor(p, () => !!document.querySelector('#lb-admin-h'))
     check('in-app Back from a tool: the list again, one history entry left, focus on the Members row', (await histLevel(p)) === 1 && (await p.evaluate(() => document.activeElement?.dataset?.adminRow)) === 'members')
@@ -1520,7 +1523,7 @@ export async function boardAdminPages() {
     await p.evaluate(() => [...document.querySelectorAll('.lb-person')].find((b) => /Cy Flagged/.test(b.textContent))?.click())
     await waitFor(p, () => !!document.querySelector('.lb-person-detail'))
     const det = await p.$eval('.lb-person-detail', (e) => e.innerText.replace(/\s+/g, ' '))
-    check('detail panel: nickname, full email, registered and age, last active, devices, role, groups with member count and board standing', /Cy Flagged/.test(det) && /cy\.flagged@example\.com/.test(det) && /Registered/.test(det) && /20 days ago/.test(det) && /Devices signed in 3/.test(det) && /Role User/.test(det) && /Class 3B/.test(det) && /15 members/.test(det) && /Not shown to others/.test(det), det)
+    check('detail panel: nickname, full email, registered and age, last active, devices, role, groups with member count and board standing', /Cy Flagged/.test(det) && /cy\.flagged@example\.com/.test(det) && /Registered/.test(det) && /20 days ago/.test(det) && /Devices signed in 3/.test(det) && /Role User/.test(det) && /Class 3B/.test(det) && /15 members/.test(det) && /under review/.test(det), det)
     check('the row is a button with aria-expanded=true controlling the panel', await p.$eval('.lb-person[aria-expanded=true]', (b) => b.getAttribute('aria-controls') === document.querySelector('.lb-person-detail').id))
     await p.evaluate(() => [...document.querySelectorAll('.lb-person')].find((b) => /Ben Learner/.test(b.textContent))?.click())
     await waitFor(p, () => /Ben Learner/.test(document.querySelector('.lb-person-detail')?.innerText ?? ''))
