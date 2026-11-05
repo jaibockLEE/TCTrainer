@@ -1,5 +1,6 @@
 // Guided-lesson step runner: a pure, serializable reducer (no React, no IO, no clock, no Math.random).
-// Teach cards run ungraded; wrong exercise steps are requeued at the end, reshuffled, up to MAX_RETRIES times.
+// Teach cards run ungraded; wrong exercise steps are requeued at the end (a new word's drill step: right after the
+// feedback), reshuffled, up to MAX_RETRIES times.
 // All randomness derives from RunState.seed + RunState.shuffles, so a run replays identically from its actions.
 // Exports: RunPhase, RunVerdict, StepResult, RunState, RunAction, RunSummary, InitOptions,
 // WriteProgress, WriteCharResult, writePosition, isTeachStep, isExerciseStep, isWriteStep, initRun, runReducer, reshuffleForRetry, summarize.
@@ -311,7 +312,8 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         const [rng, drawn] = draw(state)
         next = drawn
         const copy = reshuffleForRetry({ ...step, attempt: step.attempt + 1 }, rng)
-        queue = [...queue, copy]
+        // A just-introduced word's drill repeats right away (the next card); everything else goes to the end.
+        queue = step.type === 'vocab-choice' && step.drill ? [queue[0], copy, ...queue.slice(1)] : [...queue, copy]
         total += 1
       }
       const resolved = state.resolved + (canRetry ? 0 : 1)

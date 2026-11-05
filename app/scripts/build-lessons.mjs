@@ -10,7 +10,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const pub = resolve(root, 'public')
 const dir = resolve(pub, 'lessons')
 const { validateLesson } = await import(pathToFileURL(resolve(root, 'src/lib/lesson/validate.ts')).href)
-const wordIds = new Set(JSON.parse(readFileSync(resolve(root, 'src/data/words.json'), 'utf8')).map((w) => w.id))
+const { estimateSteps } = await import(pathToFileURL(resolve(root, 'src/lib/lesson/estimate.ts')).href)
+const allWords = JSON.parse(readFileSync(resolve(root, 'src/data/words.json'), 'utf8'))
+const wordIds = new Set(allWords.map((w) => w.id))
 
 const errors = []
 const index = []
@@ -52,11 +54,9 @@ for (const file of files) {
     }
   }
 
-  // Rough exercise count: authored steps plus generated ones, capped like the generator.
+  // "~N steps": the questions in a first run, from the planner's own rules (src/lib/lesson/estimate.ts; a unit test checks it against buildPlan).
   const lines = (lesson.dialogues ?? []).reduce((n, d) => n + d.lines.length, 0)
-  const vocab = (lesson.intro ?? []).filter((b) => b.kind === 'vocab').reduce((n, b) => n + b.wordIds.length, 0)
-  const cap = lesson.generate?.maxSteps ?? 36
-  const steps = Math.min(cap, (lesson.steps?.length ?? 0) + vocab + Math.min(lines, 12) + 4)
+  const steps = estimateSteps({ words: allWords.filter((w) => w.book === lesson.book && w.lesson === lesson.lesson), lines, authored: lesson.steps?.length ?? 0, cap: lesson.generate?.maxExercises })
   index.push({
     id: lesson.id, book: lesson.book, lesson: lesson.lesson, title: lesson.title,
     // Size as the LF file the deployed (Linux) build serves; Windows checkouts are CRLF.

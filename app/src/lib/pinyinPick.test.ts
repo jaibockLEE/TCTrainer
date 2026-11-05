@@ -1,0 +1,155 @@
+import { describe, expect, it } from 'vitest'
+import {
+  composeBuilt, emptyLine, gradePinyinBuild, lineComplete, lineStep, optionText, pinyinTileBank, readingsOf, syllablesOf, toneSyllable,
+  type LineAction, type LineState,
+} from './pinyinPick'
+import { mulberry32 } from './lesson/rng'
+
+const rng = (seed = 1) => mulberry32(seed)
+const base = (p: string) => syllablesOf(p)[0].base
+const INV = ['ma', 'ba', 'pa', 'na', 'da', 'ta', 'la', 'ga', 'ka', 'ha', 'fa', 'sa', 'xue', 'xie', 'sheng', 'shen', 'ye', 'shi', 'ni', 'hao']
+
+describe('syllablesOf / optionText / toneSyllable', () => {
+  it('reads tones and strips them', () => {
+    expect(syllablesOf('nǐ hǎo').map((s) => [s.plain, s.tone])).toEqual([['ni', 3], ['hao', 3]])
+    expect(syllablesOf('yèshì').map((s) => s.plain)).toEqual(['ye', 'shi'])
+    expect(optionText('Nǐ hǎo')).toBe('ni hao')
+    expect(syllablesOf('ma')[0].tone).toBe(5)
+    expect(optionText('nǚ')).toBe('nü')
+    expect(optionText('huār')).toBe('huar')
+  })
+  it('puts a tone on a toneless syllable', () => {
+    expect(toneSyllable('ma', 2)).toBe('má')
+    expect(toneSyllable('ma', 5)).toBe('ma')
+    expect(toneSyllable('lü', 3)).toBe('lǚ')
+    expect(toneSyllable('xue', 2)).toBe('xué')
+    expect(composeBuilt([{ s: 'xue', tone: 2 }, { s: 'sheng', tone: 5 }])).toBe('xué sheng')
+  })
+  it('lists the readings of a two-reading answer', () => {
+    expect(readingsOf('hàn / hé')).toEqual(['hàn', 'hé'])
+  })
+})
+
+describe('gradePinyinBuild', () => {
+  it('is right only when every slot has the right sound and tone', () => {
+    expect(gradePinyinBuild('mā', [{ s: 'ma', tone: 1 }])).toEqual({ correct: true, slots: ['right'] })
+    expect(gradePinyinBuild('mā', [{ s: 'ma', tone: 2 }])).toEqual({ correct: false, slots: ['tone'], fault: 'tone' })
+    expect(gradePinyinBuild('mā', [{ s: 'ba', tone: 1 }])).toEqual({ correct: false, slots: ['sound'], fault: 'sound' })
+    expect(gradePinyinBuild('mā', [{ s: 'ba', tone: 2 }]).fault).toBe('sound')
+  })
+  it('judges each slot of a longer word, and a wrong sound anywhere makes the fault "sound"', () => {
+    expect(gradePinyinBuild('yèshì', [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 4 }]).correct).toBe(true)
+    expect(gradePinyinBuild('yèshì', [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 1 }])).toEqual({ correct: false, slots: ['right', 'tone'], fault: 'tone' })
+    expect(gradePinyinBuild('yèshì', [{ s: 'ye', tone: 4 }, { s: 'xie', tone: 4 }])).toEqual({ correct: false, slots: ['right', 'sound'], fault: 'sound' })
+    expect(gradePinyinBuild('yèshì', [{ s: 'shi', tone: 4 }, { s: 'ye', tone: 4 }]).slots).toEqual(['sound', 'sound'])
+  })
+  it('a line of the wrong length is wrong', () => {
+    expect(gradePinyinBuild('nǐ hǎo', [{ s: 'ni', tone: 3 }]).correct).toBe(false)
+    expect(gradePinyinBuild('nǐ hǎo', [{ s: 'ni', tone: 3 }]).fault).toBe('sound')
+    expect(gradePinyinBuild('mā', [{ s: 'ma', tone: 1 }, { s: 'ma', tone: 1 }]).correct).toBe(false)
+  })
+  it('knows the neutral tone (5), erhua, repeated syllables and either reading of a two-reading answer', () => {
+    expect(gradePinyinBuild('ma', [{ s: 'ma', tone: 5 }]).correct).toBe(true)
+    expect(gradePinyinBuild('ma', [{ s: 'ma', tone: 1 }]).correct).toBe(false)
+    expect(gradePinyinBuild('huār', [{ s: 'huar', tone: 1 }]).correct).toBe(true)
+    expect(gradePinyinBuild('māma', [{ s: 'ma', tone: 1 }, { s: 'ma', tone: 5 }]).correct).toBe(true)
+    expect(gradePinyinBuild('hàn / hé', [{ s: 'han', tone: 4 }]).correct).toBe(true)
+    expect(gradePinyinBuild('hàn / hé', [{ s: 'he', tone: 2 }]).correct).toBe(true)
+    expect(gradePinyinBuild('hàn / hé', [{ s: 'he', tone: 4 }]).fault).toBe('tone')
+  })
+})
+
+describe('pinyinTileBank', () => {
+  const cands = ['má', 'mǎ', 'bā', 'pá', 'fǎ', 'dà', 'nǐ', 'lái', 'wǒ', 'tā', 'mèi', 'mén', 'xué xiào', 'shēng cí']
+  const sorted = (xs: string[]) => [...xs].sort()
+  it('holds the word\'s own syllables plus different distractors, 4 to 6 tiles, no tone-only variants', () => {
+    for (const answer of ['mā', 'nǐ hǎo', 'xuésheng', 'yèshì', 'nǚ\'ér']) {
+      for (let seed = 1; seed < 20; seed++) {
+        const bank = pinyinTileBank(answer, cands, rng(seed), INV)
+        const own = syllablesOf(answer).map((s) => s.plain)
+        expect(bank.length, answer).toBeGreaterThanOrEqual(Math.max(4, own.length + 1))
+        expect(bank.length).toBeLessThanOrEqual(Math.max(6, own.length + 1))
+        for (const p of own) expect(bank.filter((x) => x === p).length).toBe(own.filter((x) => x === p).length)
+        const distract = [...bank]
+        for (const p of own) distract.splice(distract.indexOf(p), 1)
+        expect(new Set(distract).size).toBe(distract.length)
+        for (const d of distract) expect(own.map(base)).not.toContain(base(d))
+        for (const t of bank) expect(t).not.toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/)
+      }
+    }
+  })
+  it('a word that repeats a syllable has as many copies as needed, and no distractor is that syllable', () => {
+    const bank = pinyinTileBank('māma', cands, rng(3), INV)
+    expect(bank.filter((x) => x === 'ma')).toHaveLength(2)
+    expect(bank.length).toBeGreaterThanOrEqual(4)
+  })
+  it('is deterministic per seed, and the order varies between seeds', () => {
+    expect(pinyinTileBank('mā', cands, rng(5), INV)).toEqual(pinyinTileBank('mā', cands, rng(5), INV))
+    const orders = new Set(Array.from({ length: 30 }, (_, i) => pinyinTileBank('xuésheng', cands, rng(i + 1), INV).join(',')))
+    expect(orders.size).toBeGreaterThan(5)
+    expect(sorted(pinyinTileBank('mā', cands, rng(5), INV))).toEqual(sorted(pinyinTileBank('mā', cands, rng(5), INV)))
+  })
+  it('prefers look-alikes: the distractors share an initial or final with the word', () => {
+    const bank = pinyinTileBank('mā', ['xiàng', 'mèi', 'bā', 'tiān', 'mén', 'pá', 'lǎo'], rng(1), INV)
+    expect(bank).toContain('mei')
+    expect(bank.filter((x) => ['ba', 'men', 'pa'].includes(x)).length).toBeGreaterThan(0)
+  })
+  it('falls back to the syllable inventory when there are no other candidates, and to every known syllable with none at all', () => {
+    const a = pinyinTileBank('mā', [], rng(3), INV)
+    expect(a).toHaveLength(4)
+    expect(new Set(a).size).toBe(4)
+    expect(a).toContain('ma')
+    const b = pinyinTileBank('mā', [], rng(3))
+    expect(b).toHaveLength(4)
+    expect(new Set(b).size).toBe(4)
+  })
+  it('returns nothing for text that is not pinyin', () => {
+    expect(pinyinTileBank('…', ['má'], rng(1), INV)).toEqual([])
+  })
+})
+
+describe('the answer line (undo, redo, submit gating)', () => {
+  const run = (...actions: LineAction[]) => actions.reduce<{ state: LineState; hint?: string }>((acc, a) => lineStep(acc.state, a, 2), { state: emptyLine })
+  const slots = (s: LineState) => s.slots.map((x) => `${x.tile}:${x.tone}`).join(' ')
+
+  it('select then tone places the syllable in the next slot and clears the selection', () => {
+    const r = run({ type: 'select', tile: 3 }, { type: 'tone', tone: 2 })
+    expect(slots(r.state)).toBe('3:2')
+    expect(r.state.sel).toBeNull()
+  })
+  it('a tone with nothing selected is ignored with a hint; so is a tone on a full line', () => {
+    expect(run({ type: 'tone', tone: 1 })).toEqual({ state: emptyLine, hint: 'pick-first' })
+    const full = run({ type: 'select', tile: 0 }, { type: 'tone', tone: 1 }, { type: 'select', tile: 1 }, { type: 'tone', tone: 4 })
+    expect(lineStep({ ...full.state, sel: 2 }, { type: 'tone', tone: 1 }, 2).hint).toBe('full')
+    expect(slots(lineStep({ ...full.state, sel: 2 }, { type: 'tone', tone: 1 }, 2).state)).toBe('0:1 1:4')
+  })
+  it('a used tile cannot be selected again; the selected tile again deselects', () => {
+    const r = run({ type: 'select', tile: 0 }, { type: 'tone', tone: 1 }, { type: 'select', tile: 0 })
+    expect(r.state.sel).toBeNull()
+    expect(run({ type: 'select', tile: 1 }, { type: 'select', tile: 1 }).state.sel).toBeNull()
+    expect(run({ type: 'select', tile: 1 }, { type: 'select', tile: 2 }).state.sel).toBe(2)
+  })
+  it('undo removes the last syllable and frees its tile (which can be placed again), and does nothing on an empty line', () => {
+    expect(run({ type: 'undo' }).state).toEqual(emptyLine)
+    const r = run({ type: 'select', tile: 0 }, { type: 'tone', tone: 1 }, { type: 'select', tile: 1 }, { type: 'tone', tone: 2 }, { type: 'undo' })
+    expect(slots(r.state)).toBe('0:1')
+    const again = lineStep(lineStep(r.state, { type: 'select', tile: 1 }, 2).state, { type: 'tone', tone: 3 }, 2)
+    expect(slots(again.state)).toBe('0:1 1:3')
+  })
+  it('removeFrom drops that syllable and everything after it', () => {
+    const r = run({ type: 'select', tile: 0 }, { type: 'tone', tone: 1 }, { type: 'select', tile: 1 }, { type: 'tone', tone: 2 }, { type: 'removeFrom', index: 0 })
+    expect(r.state.slots).toEqual([])
+    expect(lineStep(r.state, { type: 'removeFrom', index: 5 }, 2).state).toBe(r.state)
+  })
+  it('Check is allowed only when every slot is filled, and nothing submits by itself', () => {
+    let s = emptyLine
+    expect(lineComplete(s, 2)).toBe(false)
+    s = lineStep(lineStep(s, { type: 'select', tile: 0 }, 2).state, { type: 'tone', tone: 1 }, 2).state
+    expect(lineComplete(s, 2)).toBe(false)
+    s = lineStep(lineStep(s, { type: 'select', tile: 1 }, 2).state, { type: 'tone', tone: 1 }, 2).state
+    expect(lineComplete(s, 2)).toBe(true)
+    s = lineStep(s, { type: 'undo' }, 2).state
+    expect(lineComplete(s, 2)).toBe(false)
+    expect(lineComplete(emptyLine, 0)).toBe(false)
+  })
+})

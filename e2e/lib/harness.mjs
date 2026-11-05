@@ -276,10 +276,71 @@ async function choose(page, idx) {
   await btns[idx].click()
 }
 
+// ---- pinyin answers: build the line from syllable tiles and tones (components/PinyinBuild) --------
+/** Toneless text of a pinyin string, spaces and apostrophes removed ("yèshì" -> "yeshi"). */
+export const tonelessOf = (p) => p.split('/')[0].trim().normalize('NFD').replace(/[̀́̄̌]/g, '').normalize('NFC').toLowerCase().replace(/[\s']+/g, '')
+/** The tone (1-5) of each of n syllables of a toned pinyin string. */
+export function tonesOf(p, n) {
+  const first = p.split('/')[0].trim()
+  const toneIn = (t) => { const d = t.normalize('NFD'); return d.includes('̄') ? 1 : d.includes('́') ? 2 : d.includes('̌') ? 3 : d.includes('̀') ? 4 : 5 }
+  const parts = first.split(/[\s']+/)
+  if (parts.length === n) return parts.map(toneIn)
+  const marks = [...first.normalize('NFD')].map((c) => ({ '̄': 1, '́': 2, '̌': 3, '̀': 4 })[c]).filter(Boolean)
+  return Array.from({ length: n }, (_, i) => marks[i] ?? 5)
+}
+/** The answer's syllables, found by cutting its toneless text into tiles of the bank (a repeated tile may be used as often as it occurs). */
+export function answerSyllables(step) {
+  const target = tonelessOf(step.answer)
+  const walk = (rest, left) => {
+    if (!rest) return []
+    for (const t of new Set(left)) {
+      if (!rest.startsWith(t)) continue
+      const next = [...left]; next.splice(next.indexOf(t), 1)
+      const tail = walk(rest.slice(t.length), next)
+      if (tail) return [t, ...tail]
+    }
+    return null
+  }
+  return walk(target, step.options) ?? []
+}
+/** Builds the line: for each [syllable, tone] tap the tile, then the tone; then press Check answer (unless `check` is false). */
+export async function buildPick(page, parts, { check = true } = {}) {
+  for (const [syl, tone] of parts) {
+    const tiles = await page.$$(`.pb-tile:not(:disabled)`)
+    let tile = null
+    for (const t of tiles) if ((await t.evaluate((e) => e.getAttribute('aria-label'))) === `syllable ${syl}`) { tile = t; break }
+    if (!tile) throw new Error(`no free tile "${syl}"`)
+    await tile.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await tile.click()
+    const b = await page.$(`.pb-tone[data-tone="${tone}"]`)
+    await b.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await b.click()
+  }
+  if (check) {
+    const c = await page.$('[data-pb-check]')
+    await c.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await c.click()
+  }
+}
+/** how: 'correct', 'wrong' (a different sound in the first slot) or 'wrong-tone' (right sounds, the first tone changed). */
+async function actPinyin(page, step, how) {
+  const syls = answerSyllables(step)
+  if (!syls.length) throw new Error(`cannot split the answer into tiles for ${step.id}`)
+  const tones = tonesOf(step.answer, syls.length)
+  const parts = syls.map((s, i) => [s, tones[i]])
+  if (how === 'wrong') {
+    const spare = [...step.options]
+    for (const s of syls) spare.splice(spare.indexOf(s), 1)
+    parts[0] = [spare[0], 1]
+  } else if (how === 'wrong-tone') parts[0] = [parts[0][0], (parts[0][1] % 5) + 1]
+  return buildPick(page, parts)
+}
+
 /** Answer (or deliberately miss) one exercise step. */
 async function act(page, step, how) {
   const t = step.type
   const wrongOf = (i, n) => (i + 1) % n
+  if (t === 'vocab-choice' && step.pick === 'tiles') return actPinyin(page, step, how)
   if (t === 'vocab-choice' || t === 'cloze' || t === 'translate-choice' || t === 'comprehension' || t === 'listen-pick') {
     const n = step.options.length
     const ai = t === 'vocab-choice' || t === 'translate-choice' ? step.options.indexOf(step.answer)
@@ -333,7 +394,7 @@ async function act(page, step, how) {
 export async function playRun(page, opts) {
   const seenTypes = new Set(); const seenTeach = new Set()
   const attempts = new Map()      // step id -> max data-attempt seen
-  const log = { sheets: [], answered: 0, types: [], teach: [], retries: [], overflow: [], hearts: [], spoke: [] }
+  const log = { seq: [], sheets: [], answered: 0, types: [], teach: [], retries: [], overflow: [], hearts: [], spoke: [] }
   let guard = 0; let i = 0; let dialogueDone = opts.dialogueDone
   // Review screenshots (artifacts/): ~0.5 s each, so fast mode only takes them on runs that ask (opts.shots) -- the primary light and dark runs.
   const snapshot = async (name) => { if (opts.shots ?? !page.__fast) await shot(page, `${opts.prefix}-${name}`) }
@@ -367,6 +428,7 @@ export async function playRun(page, opts) {
         else await wait(250)
         const lockedAfter = await page.$eval('.gl-teach-wrap .gl-continue', (b) => b.disabled)
         log.vocabGate.push({ cards: cards.length, lockedBefore, lockedAfter, hasLead })
+        log.seq.push({ teach: 'vocab', words: cards.length })
         if (opts.netWords) log.vocabAudio = opts.netWords.slice(before).map((r) => r.status)
       }
       if (kind === 'grammar') { { const b = await page.$('.gl-example .play, .gl-turn .play'); await b?.evaluate((e) => e.scrollIntoView({ block: 'center' })); await b?.click() } await nap(page, 60, 300) }
@@ -409,6 +471,7 @@ export async function playRun(page, opts) {
     if (wrap.id !== step.id || wrap.attempt !== step.attempt) {
       log.attrMismatch = `${wrap.id}/${wrap.attempt} vs ${step.id}/${step.attempt}`
     }
+    log.seq.push({ id: step.id, attempt: wrap.attempt, type: step.type, drill: !!step.drill, pick: step.pick, mode: step.mode })
     const prev = attempts.get(step.id)
     if (prev !== undefined && wrap.attempt > prev) log.retries.push({ id: step.id, attempt: wrap.attempt, after: i })
     attempts.set(step.id, Math.max(prev ?? 0, wrap.attempt))
@@ -448,7 +511,7 @@ export async function playRun(page, opts) {
     if (!page.__fast || (opts.trackSaid && (step.type === 'vocab-choice' || step.type === 'match-pairs'))) await wait(700)
     log.said ??= []
     log.said.push({ type: step.type, mode: step.mode, how, pairs: step.pairs?.length, delta: (await page.evaluate(() => window.__said)) - saidBefore })
-    if (how === 'wrong') {
+    if (how === 'wrong' || how === 'wrong-tone') {
       await wait(100)
       log.hearts.push({ step: step.id, before: hBefore, after: await heartsNow(page), attempt: wrap.attempt })
     }

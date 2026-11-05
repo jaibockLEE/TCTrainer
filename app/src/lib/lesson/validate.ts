@@ -3,6 +3,7 @@
 // syntax only and no DOM, so Node can import it directly.
 // Exports: ValidationResult, validateLesson(x). Errors are "path: message"
 // strings such as "dialogues[0].lines[1].segs: segment text must join to hanzi".
+import { syllablesOf } from '../pinyinPick.ts'
 import type { ClipRef, DialogueLine, LessonFile, Seg } from './types.ts'
 import { LESSON_SCHEMA } from './types.ts'
 
@@ -267,7 +268,15 @@ export function validateLesson(input: unknown): ValidationResult {
           const wordId = str(s, 'wordId', p)
           if (!isStr(s.mode) || !VOCAB_MODES.includes(s.mode)) err(`${p}.mode`, `expected one of ${VOCAB_MODES.join(', ')}`)
           const answer = str(s, 'answer', p)
-          if (wordId && answer) once(s.options, answer, p)
+          if (s.pick !== undefined && s.pick !== 'tiles') err(`${p}.pick`, "expected 'tiles' when present")
+          if (wordId && answer && s.pick === 'tiles') {
+            // Tile steps: toneless syllables, the bank holding every syllable of the answer as often as it occurs.
+            if (strList(s.options, `${p}.options`, 1)) {
+              const need = syllablesOf(answer.split('/')[0]).map((x) => x.plain)
+              const missing = need.filter((q) => (s.options as string[]).filter((o) => o === q).length < need.filter((z) => z === q).length)
+              if (!need.length || missing.length) err(`${p}.options`, `must hold every syllable of "${answer}" as toneless tiles`)
+            }
+          } else if (wordId && answer) once(s.options, answer, p)
           break
         }
         case 'translate-choice': {

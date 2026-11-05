@@ -1,39 +1,42 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { playWord } from '../../lib/audio'
-import { displayPinyin, meaningOptions, pinyinOptions } from '../../lib/distractors'
+import { displayPinyin, meaningOptions, pinyinTilesFor } from '../../lib/distractors'
 import { gradeChoice } from '../../lib/grading'
-import { getSettings } from '../../lib/settings'
-import { Reading } from '../Reading'
+import { gradePinyinBuild, PICK_FAULT_NOTE, type Built, type PickFault } from '../../lib/pinyinPick'
+import { useChoiceKeys } from '../lesson/steps/common'
+import { PinyinBuild } from '../PinyinBuild'
 import { NextButton, WordAnswer, type ExerciseProps } from './common'
 
-/** Multiple choice: characters → pinyin, or characters → English meaning. */
+/** Multiple choice: characters → pinyin (tap the tone on the right pinyin), or characters → English meaning. */
 export function Choice({ card, word, onGrade }: ExerciseProps) {
   const kind = card.skill === 'pinyin' ? 'pinyin' : 'meaning'
-  const [options] = useState(() => (kind === 'pinyin' ? pinyinOptions(word) : meaningOptions(word)))
+  const [options] = useState(() => (kind === 'pinyin' ? pinyinTilesFor(word) : meaningOptions(word)))
   const answer = kind === 'pinyin' ? displayPinyin(word) : word.english
   const [picked, setPicked] = useState<string | null>(null)
-  const correct = picked === answer
+  // Pinyin: the verdict of the tapped tone (right sound AND tone). Meaning: the picked text is the answer.
+  const [result, setResult] = useState<{ correct: boolean; fault?: PickFault } | null>(null)
+  const correct = kind === 'pinyin' ? result?.correct === true : picked === answer
+  const done = kind === 'pinyin' ? result !== null : picked !== null
   const [shownAt] = useState(() => Date.now())
   const [answerMs, setAnswerMs] = useState(0)
 
-  const pick = useCallback((option: string) => {
+  const pick = useCallback((i: number) => {
     if (picked !== null) return
-    setPicked(option)
+    setPicked(options[i])
     setAnswerMs(Date.now() - shownAt)
     playWord(word)
-  }, [picked, word, shownAt])
+  }, [picked, options, word, shownAt])
+  useChoiceKeys(options.length, kind === 'meaning' && picked === null, pick)
 
-  useEffect(() => {
-    if (picked !== null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (!getSettings().digitShortcuts || e.ctrlKey || e.metaKey || e.altKey) return
-      const i = Number(e.key) - 1
-      if (i >= 0 && i < options.length) pick(options[i])
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [picked, options, pick])
+  const submitBuilt = useCallback((built: Built[]) => {
+    setPicked('built')
+    setResult(gradePinyinBuild(answer, built))
+    setAnswerMs(Date.now() - shownAt)
+    playWord(word)
+  }, [answer, word, shownAt])
 
+  const note = done && !correct && result?.fault ? PICK_FAULT_NOTE[result.fault] : ''
+  const verdict = done ? (correct ? 'Correct!' : `Not quite.${note ? ` ${note}` : ''} Here is the answer:`) : ''
   return (
     <>
       <div className="card">
@@ -41,25 +44,33 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
         <div className="card-front compact">
           <div className="hanzi" lang="zh-TW">{word.hanzi}</div>
         </div>
-        <div className="choices" role="group" aria-label="Answers">
-          {options.map((o, i) => {
-            const state = picked === null ? '' : o === answer ? 'right' : o === picked ? 'wrong' : 'faded'
-            return (
-              <button key={o} className={`choice ${state}`} onClick={() => pick(o)} disabled={picked !== null}>
-                <span className="choice-key">{i + 1}</span>
-                {kind === 'pinyin' ? <Reading pinyin={o} /> : <span>{o}</span>}
-              </button>
-            )
-          })}
-        </div>
-        {picked !== null && (
-          <>
-            <p className={`verdict ${correct ? 'right' : 'wrong'}`}>{correct ? 'Correct!' : 'Not quite. Here is the answer:'}</p>
-            <WordAnswer word={word} showHanzi={false} />
-          </>
+        {kind === 'pinyin' ? (
+          <PinyinBuild tiles={options} answer={answer} graded={done} onSubmit={submitBuilt} />
+        ) : (
+          <div className="choices" role="group" aria-label="Answers">
+            {options.map((o, i) => {
+              const state = picked === null ? '' : o === answer ? 'right' : o === picked ? 'wrong' : 'faded'
+              return (
+                <button key={o} className={`choice ${state}`} onClick={() => pick(i)} disabled={picked !== null}>
+                  <span className="choice-key">{i + 1}</span>
+                  <span>{o}</span>
+                </button>
+              )
+            })}
+          </div>
         )}
+        <div role="status">
+          {done && (
+            <>
+              <p className={`verdict ${correct ? 'right' : 'wrong'}`}>
+                {verdict}
+              </p>
+              <WordAnswer word={word} showHanzi={false} />
+            </>
+          )}
+        </div>
       </div>
-      {picked !== null && <NextButton card={card} grade={gradeChoice(correct, answerMs)} onGrade={onGrade} />}
+      {done && <NextButton card={card} grade={gradeChoice(correct, answerMs)} onGrade={onGrade} />}
     </>
   )
 }

@@ -6,6 +6,7 @@ import { useSettings } from '../../../lib/settings'
 import { speakableText, WORDS_BY_ID } from '../../../lib/vocab'
 import { RemindMe, useRemind } from './RemindMe'
 import { Reading } from '../../Reading'
+import { PinyinBuild } from '../../PinyinBuild'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import {
   ChoiceList, Hanzi, PlayButton, Prompt, useStopwatch, usePromptFocus, type StepProps,
@@ -48,9 +49,11 @@ export function VocabChoice({ step, lesson, player, onAnswer, feedback, autoPlay
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Pinyin answers: tap the tone on the pinyin you think is right (runs saved before this tap a toned option).
+  const tonePick = step.pick === 'tiles'
   const question = INSTRUCTION[step.mode]
   const rightIndex = step.options.indexOf(step.answer)
-  const items = step.options.map((o) => ({
+  const items = (tonePick ? [] : step.options).map((o) => ({
     key: o,
     content: target === 'pinyin' ? <Reading pinyin={o} /> : target === 'hanzi' ? <Hanzi text={o} /> : <span>{o}</span>,
   }))
@@ -68,13 +71,22 @@ export function VocabChoice({ step, lesson, player, onAnswer, feedback, autoPlay
         {source === 'hanzi' && <Hanzi text={word?.hanzi ?? ''} />}
         {source === 'meaning' && <p className="st-english">{word?.english ?? ''}</p>}
       </div>
-      <ChoiceList
-        items={items}
-        label="Answers"
-        graded={feedback !== null}
-        rightIndex={rightIndex}
-        onChoose={(i) => onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: remind.hintsUsed })}
-      />
+      {tonePick ? (
+        <PinyinBuild
+          tiles={step.options}
+          answer={step.answer}
+          graded={feedback !== null}
+          onSubmit={(built) => onAnswer({ built }, { ms: elapsed(), hintsUsed: remind.hintsUsed })}
+        />
+      ) : (
+        <ChoiceList
+          items={items}
+          label="Answers"
+          graded={feedback !== null}
+          rightIndex={rightIndex}
+          onChoose={(i) => onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: remind.hintsUsed })}
+        />
+      )}
       <RemindMe remind={remind} wordIds={[step.wordId]} lesson={lesson} player={player} graded={feedback !== null} />
     </div>
   )

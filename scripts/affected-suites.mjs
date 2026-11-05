@@ -90,6 +90,7 @@ export const RULES = [
   // The e2e suite itself: a lib file maps to the suite it implements; shared plumbing runs everything.
   ['e2e/artifacts/**', []],
   ['e2e/lib/lesson.mjs', ['lesson']],
+  ['e2e/lib/pinyinpick.mjs', ['lesson']], // run by the lesson suite
   ['e2e/lib/home.mjs', ['home']],
   ['e2e/lib/xp.mjs', ['xp']],
   ['e2e/lib/progress.mjs', ['progress']],

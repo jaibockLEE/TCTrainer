@@ -1,5 +1,5 @@
 // Wrong answers for the multiple-choice exercises.
-import { parsePinyin, withSyllableTone, type Tone } from './pinyin'
+import { pinyinTileBank, syllablesOf } from './pinyinPick'
 import { STUDY_WORDS, type Word } from './vocab'
 
 function shuffle<T>(items: T[]): T[] {
@@ -31,30 +31,13 @@ function neighbors(w: Word): Word[] {
   }
 }
 
-const syllableCount = (p: string) => parsePinyin(p).filter((t) => t.kind === 'syllable').length
-
+let inventory: string[] | null = null
 /**
- * Four pinyin options: the answer, up to two versions of it with one tone
- * changed (the most common mistake), and pinyin from other words.
+ * The bank of toneless syllable tiles for building the pinyin answer (lib/pinyinPick.ts): the word's own syllables and different look-alikes. Shuffled.
  */
-export function pinyinOptions(w: Word): string[] {
-  const answer = displayPinyin(w)
-  const options = new Set([answer])
-  const tokens = parsePinyin(answer)
-  const syllables = tokens.flatMap((t, i) => (t.kind === 'syllable' ? [i] : []))
-  for (let tries = 0; tries < 20 && options.size < 3 && syllables.length; tries++) {
-    const i = syllables[Math.floor(Math.random() * syllables.length)]
-    const current = (tokens[i] as { tone: Tone }).tone
-    const others = ([1, 2, 3, 4, 5] as Tone[]).filter((t) => t !== current && (t !== 5 || syllables.length > 1))
-    options.add(withSyllableTone(tokens, i, others[Math.floor(Math.random() * others.length)]))
-  }
-  const count = syllableCount(answer)
-  const others = neighbors(w).map(displayPinyin)
-  for (const p of [...others.filter((p) => syllableCount(p) === count), ...others]) {
-    if (options.size >= 4) break
-    if (p.toLowerCase() !== answer.toLowerCase()) options.add(p)
-  }
-  return shuffle([...options])
+export function pinyinTilesFor(w: Word): string[] {
+  inventory ??= [...new Set(STUDY_WORDS.flatMap((x) => syllablesOf(displayPinyin(x).split('/')[0]).map((s) => s.base)))].sort()
+  return pinyinTileBank(displayPinyin(w), neighbors(w).slice(0, 60).map(displayPinyin), Math.random, inventory)
 }
 
 /** Four English options: the answer and meanings of other words, mostly from nearby lessons. */

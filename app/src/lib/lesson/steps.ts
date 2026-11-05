@@ -27,7 +27,15 @@ export type TeachStep =
 export type VocabMode = 'hanzi-meaning' | 'hanzi-pinyin' | 'meaning-hanzi' | 'audio-meaning' | 'audio-pinyin' | 'audio-hanzi'
 
 export type ExerciseStep =
-  | (StepBase & { type: 'vocab-choice'; wordId: string; mode: VocabMode; options: string[]; answer: string })
+  /**
+   * `pick: 'tiles'` (generated plans, pinyin answers only: modes hanzi-pinyin / audio-pinyin): the answer is BUILT from `options`,
+   * a bank of TONELESS syllable tiles ("ye", "shi", ...: the word's own plus look-alike distractors, a repeated syllable as many
+   * times as it occurs), each given a tone 1-5; `answer` is the full pinyin with tone marks. Without it (authored steps, runs
+   * saved before this) `options` are toned pinyin and a tap on one is the answer.
+   * `drill: true`: the one-by-one drill of a word just introduced (right after its intro card): never trimmed, never
+   * reordered, a wrong answer repeats at once. Its id is `vocab-choice:<wordId>:drill-<mode>`.
+   */
+  | (StepBase & { type: 'vocab-choice'; wordId: string; mode: VocabMode; options: string[]; answer: string; pick?: 'tiles'; drill?: true })
   | (StepBase & { type: 'match-pairs'; pairs: { id: string; left: string; right: string }[]; rightKind: 'pinyin' | 'english' })
   | (StepBase & { type: 'cloze'; lineId?: string; segs: Seg[]; blank: number; options: string[]; english: string; audio?: ClipRef; tts?: string })
   | (StepBase & { type: 'word-order'; lineId?: string; prompt: { english: string } | { audio: ClipRef; tts?: string };

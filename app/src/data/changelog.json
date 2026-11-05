@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-11-05",
+    "title": "New words one at a time, and pinyin you build",
+    "items": [
+      "In a lesson, each new word now gets its own short question right after its card, before the matching game.",
+      "If you miss one of those questions, it comes straight back.",
+      "Pinyin questions now let you build the answer: tap a sound, then its tone, and check it when the line is full.",
+      "After a pinyin answer, each sound shows whether it was right, right with the wrong tone, or a different sound.",
+      "The step count on the lesson page now shows how many questions a lesson really has."
+    ]
+  },
+  {
+    "date": "2026-11-05",
     "title": "Friends, admin tools and guides",
     "items": [
       "Everyone in your group now shows on the Friends board, not just the top ten and the people near you.",

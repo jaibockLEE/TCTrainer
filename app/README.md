@@ -264,6 +264,25 @@ a run writes a record to the `lessons` table, adds to the day's answers and XP
 the lesson complete. Only **Book 4 (lessons 1-10)** has lesson files so far; a
 lesson without one simply shows no "Guided lesson" card.
 
+**New words are drilled one by one.** Right after each new-words card, every word on it gets one short
+question, in the card's order: see the hanzi and build the pinyin. A miss comes straight
+back. Only after that do the quizzes and the matching exercise (match-pairs) use those words; words you already know
+(in Review) get no card and no drill. These drill steps (`vocab-choice` with `drill: true`) are never trimmed or
+reordered and do not count against `maxExercises`; they pay 5 XP (4 on a retry). The "~N steps" on the lesson page is
+`estimateSteps` (lib/lesson/estimate.ts, checked against the planner by a test), written to `lessons/index.json`. A card larger than
+`DRILL_MAX_PER_BLOCK` (8) words drills the rest after the next card (lib/lesson/generate.ts).
+
+**Pinyin answers are built like a sentence.** Wherever the answer is pinyin (the lesson's pinyin questions, the new-word
+drills and Practice > Pinyin), the learner fills an answer line with one slot per syllable: tap a toneless syllable tile
+(the word's own syllables plus look-alike distractors, all different sounds, 4-6 tiles), then a tone 1-5 (5 = neutral) in
+the one shared row; the toned syllable goes on the line and its tile is used up. A tone before a tile is ignored with a
+hint. Undo removes the last syllable (tapping a placed one removes it and the rest); Check answer is enabled only when the
+line is full and is never pressed for the learner. Right only when every slot has the right sound AND tone; the slots then
+show green (right), yellow (right sound, wrong tone) or red (wrong sound), with marks and words, and the feedback says
+"Right sound, wrong tone." or "Different sound." There are no keyboard shortcuts for it by design (real buttons only).
+Words of more than 6 syllables get no such question in lessons. (lib/pinyinPick.ts, components/PinyinBuild.tsx.) Runs
+saved before this keep their old toned-option steps.
+
 **The English translations of the dialogues are draft, AI-written text and have
 not been reviewed by a person.** The hanzi and pinyin come from the textbook PDF;
 the grammar notes are parsed from it and some are omitted where parsing failed.

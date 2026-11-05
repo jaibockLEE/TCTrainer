@@ -331,7 +331,7 @@ async function guided() {
   })
   const wrong = said.find((s) => /Not quite/.test(s.title))
   const right = said.find((s) => /Correct/.test(s.title))
-  check('Guided lesson: a wrong answer is announced as "Not quite. The answer is ..." in the polite live region', !!wrong && /^Not quite\. The answer is \S/.test(wrong.live), JSON.stringify(said))
+  check('Guided lesson: a wrong answer is announced as "Not quite. The answer is ..." in the polite live region', !!wrong && /^Not quite\. (Right sound, wrong tone\. |Different sound\. )?The answer is \S/.test(wrong.live), JSON.stringify(said))
   check('Guided lesson: a right answer is announced as "Correct."', !!right && /^Correct\./.test(right.live), JSON.stringify(said))
   check('Guided lesson: the live region is polite and not aria-hidden', await page.evaluate(() => { const l = document.querySelector('.gl-sr'); return l?.getAttribute('aria-live') === 'polite' && l.getAttribute('role') === 'status' && !l.closest('[aria-hidden="true"]') }).catch(() => true))
   await ctx.close()

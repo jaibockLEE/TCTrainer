@@ -4,7 +4,7 @@ import { playRun, readStep } from '../../e2e/lib/harness.mjs'
 import { sleep } from './stage.mjs'
 
 /** True when the lesson is on an exercise question (not a teaching card). */
-export const onQuestion = (page) => page.evaluate(() => !!document.querySelector('.gl-step .st-choices .choice'))
+export const onQuestion = (page) => page.evaluate(() => !!document.querySelector('.gl-step .st-choices .choice, .gl-step .pb-tile'))
 
 /** Taps Continue through teaching cards (silently, no caption) until the first multiple-choice question is up. */
 export async function reachQuestion(h) {
@@ -34,6 +34,8 @@ export async function choice(h, how) {
   if (!step?.options) throw new Error('current step has no options: ' + step?.type)
   const t = step.type
   const n = step.options.length
+  // Pinyin answers (syllable tiles): the tap is on a tile; the storyboards that use this only show the question.
+  if (step.pick === 'tiles') return { text: '', sel: '.gl-step .pb-tile', nth: 0 }
   const ai = t === 'vocab-choice' || t === 'translate-choice' ? step.options.indexOf(step.answer)
     : t === 'cloze' ? step.options.indexOf(step.segs[step.blank].h) : step.answerIndex
   const idx = how === 'wrong' ? (ai + 1) % n : ai

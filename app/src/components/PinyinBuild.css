@@ -1,0 +1,58 @@
+/* Pinyin answers built like the sentence builder: answer line, syllable tiles, one shared tone row (components/PinyinBuild.tsx). */
+.pb { display: grid; gap: 12px; align-self: stretch; width: 100%; min-width: 0; }
+.pb-hint { margin: 0; font-size: 0.95rem; color: var(--muted); text-align: center; min-height: 1.4em; }
+.pb-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px 0; border-bottom: 2px solid var(--border); min-height: 64px; }
+.pb-slot {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 56px; min-height: 52px; padding: 4px 10px;
+  border-radius: 10px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.3rem; font-weight: 600;
+}
+.pb-empty { border-style: dashed; background: transparent; }
+.pb-filled { cursor: pointer; }
+.pb-filled:disabled { opacity: 1; cursor: default; }
+.pb.toned .pb-filled.tone-1 { color: var(--tone-1); }
+.pb.toned .pb-filled.tone-2 { color: var(--tone-2); }
+.pb.toned .pb-filled.tone-3 { color: var(--tone-3); }
+.pb.toned .pb-filled.tone-4 { color: var(--tone-4); }
+.pb.toned .pb-filled.tone-5 { color: var(--tone-5); }
+.pb-slot-mark { font-size: 0.9rem; font-weight: 700; }
+/* After checking, like the tiles of the sentence builder: green right, yellow right sound but wrong tone, red wrong sound. */
+.pb-s-right { border-color: var(--good); background: color-mix(in srgb, var(--good) 22%, var(--surface)); }
+.pb-s-tone { border-color: var(--started-edge); background: color-mix(in srgb, var(--started) 40%, var(--surface)); }
+.pb-s-sound { border-color: var(--again); background: color-mix(in srgb, var(--again) 22%, var(--surface)); }
+.pb .pb-filled.pb-s-right, .pb .pb-filled.pb-s-tone, .pb .pb-filled.pb-s-sound { color: var(--text); }
+.pb-s-right .pb-slot-mark { color: var(--good); }
+.pb-s-sound .pb-slot-mark { color: var(--again); }
+.pb-legend { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; font-size: 0.85rem; }
+.pb-leg { padding: 2px 8px; border-radius: 8px; border: 2px solid var(--border); color: var(--text); }
+
+.pb-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pb-tile {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 56px; min-height: 52px; padding: 4px 12px;
+  border-radius: 10px; border: 2px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 1.3rem; font-weight: 600; cursor: pointer;
+}
+.pb-ghost { border-style: dashed; background: transparent; color: transparent; cursor: default; user-select: none; }
+/* Selected: thick border and a lifted look, not colour alone. */
+.pb-tile.pb-selected { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent), 0 3px 0 var(--accent); background: var(--surface); }
+.pb-tile:disabled { opacity: 1; cursor: default; }
+.pb-tile:focus-visible, .pb-tone:focus-visible, .pb-slot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Five across when they fit (44px each), otherwise wrapping in order 1-5. */
+.pb-tones { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; max-width: 26rem; width: 100%; justify-self: center; }
+.pb-tone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 44px; min-height: 52px; padding: 2px 0;
+  border-radius: 10px; line-height: 1.1; border: 2px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+}
+.pb-tone:disabled { cursor: default; opacity: 0.7; }
+.pb-n { font-size: 1.15rem; font-weight: 700; }
+.pb-glyph { font-size: 1rem; font-weight: 700; }
+/* Tone colours only with "Color syllables by tone"; the number and glyph carry the tone either way. */
+.pb.toned .pb-tone.tone-1 { color: var(--tone-1); }
+.pb.toned .pb-tone.tone-2 { color: var(--tone-2); }
+.pb.toned .pb-tone.tone-3 { color: var(--tone-3); }
+.pb.toned .pb-tone.tone-4 { color: var(--tone-4); }
+.pb.toned .pb-tone.tone-5 { color: var(--tone-5); }
+
+.pb-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px; }
+.pb-undo, .pb-check { min-height: 48px; width: 100%; }
+.pb-answer { margin: 0; font-size: 1.1rem; text-align: center; }
+.pb-answer .reading { font-size: 1.3rem; font-weight: 600; }

@@ -4,6 +4,7 @@ import {
   ARTIFACTS, check, clickText, dbDump, env, exists, heartsNow, leaveSummary, loadLessonJson, newPage, openLessonPage, overflow,
   DEEP, guidedUp, nap, playRun, putStore, readStep, readStore, setScheme, shot, text, wait,
 } from './harness.mjs'
+import { pinyinPick } from './pinyinpick.mjs'
 
 // ---- dialogue + audio checks -----------------------------------------------------
 async function dialogueChecks(page, lessonJson, netAudio) {
@@ -182,13 +183,31 @@ export async function guidedRun() {
   feedbackChecks('R1 (light, 390)', probeA.res)
   console.log('R1 types:', logA.types.join(','), '| teach:', logA.teach.join(','))
   check('teach order: goals card, then the dialogue, then new words', logA.teach.indexOf('dialogue') >= 0 && logA.teach.indexOf('dialogue') < logA.teach.indexOf('vocab') && logA.teach.indexOf('text') < logA.teach.indexOf('dialogue'), logA.teach.join(','))
+  // New words are drilled one by one right after their card, before any match-pairs: per word, see it and build the pinyin (one drill each).
+  {
+    const seq = logA.seq.filter((e) => e.attempt === 0 || e.teach)
+    const bad = []
+    let drillsBeforeMatch = 0, wordsBeforeMatch = 0
+    const firstMatch = seq.findIndex((e) => e.type === 'match-pairs')
+    seq.forEach((e, k) => {
+      if (e.teach !== 'vocab') return
+      const next = seq.slice(k + 1, k + 1 + e.words)
+      const ok = next.length === e.words && next.every((x) => x.drill && x.mode === 'hanzi-pinyin' && x.pick === 'tiles')
+      if (!ok) bad.push(next.map((x) => x.id ?? x.teach).join(','))
+      if (firstMatch < 0 || k < firstMatch) { wordsBeforeMatch += e.words; drillsBeforeMatch += next.filter((x) => x.drill).length }
+    })
+    check('new words: each card is followed by its words one by one (see it and build the pinyin, one drill each)', seq.some((e) => e.teach === 'vocab') && bad.length === 0, bad.slice(0, 2).join(' | '))
+    check('new words: match-pairs comes only after every word introduced before it was drilled', firstMatch > 0 && drillsBeforeMatch === wordsBeforeMatch && seq.slice(0, firstMatch).filter((e) => e.drill).length === drillsBeforeMatch, JSON.stringify({ firstMatch, drillsBeforeMatch, wordsBeforeMatch }))
+    const wrongDrill = logA.seq.findIndex((e, k) => e.attempt === 1 && e.drill && logA.seq[k - 1]?.id === e.id && logA.seq[k - 1].attempt === 0)
+    check('a missed drill step comes straight back (next screen, same id, attempt 1)', wrongDrill > 0, JSON.stringify(logA.seq.filter((e) => e.attempt > 0).slice(0, 3)))
+  }
   check('new words: instruction shown, Continue locked until each word is tapped, then unlocked', (logA.vocabGate ?? []).length > 0 && logA.vocabGate.every((g) => g.hasLead && g.cards > 0 && g.lockedBefore && !g.lockedAfter), JSON.stringify(logA.vocabGate))
   check('R1 covered several step types', logA.types.length >= 5, logA.types.join(','))
   check('R1 data-step-id/data-attempt match step data', !logA.attrMismatch, logA.attrMismatch)
   const h = logA.hearts[0]
   check('wrong answer: hearts 5 -> 4', h && h.before === 5 && h.after === 4, JSON.stringify(h))
   const w = logA.sheets.find((s) => s.title.includes('Not quite'))
-  check('wrong feedback sheet shown, mentions heart + comes back', w && /lost a heart/.test(w.text) && /come back later/.test(w.text), w?.text)
+  check('wrong feedback sheet shown, mentions heart + comes back', w && /lost a heart/.test(w.text) && /come back (later|next)/.test(w.text), w?.text)
   check('feedback sheet takes focus (Continue button)', logA.sheets.length > 0 && logA.sheets.every((s) => s.focusInSheet && s.focusedIsContinue), `${logA.sheets.filter((s) => !s.focusedIsContinue).length} sheets without focus`)
   check('missed step returns with data-attempt=1 and same id', logA.retries.some((r) => r.id === h?.step && r.attempt === 1), JSON.stringify(logA.retries))
   check('vocab word audio (playWord) loaded', (logA.vocabAudio ?? []).length === 0 || logA.vocabAudio.every((s) => s < 400), JSON.stringify(logA.vocabAudio))
@@ -489,6 +508,10 @@ await page.click('.guided-card .primary')
   check('speak-line (no recogniser): the score is the tones score alone ("Tones N", no "Words")', nr && /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(nr.verdict) && /^Tones \d{1,3}$/.test(nr.parts) && !/Words/.test(nr.live) && /Tones \d/.test(nr.live), JSON.stringify(nr))
   check('speak-line (no recogniser): Keep going / Done still commits without losing a heart', noRec.sheet && noRec.heartsAfter === noRec.heartsBefore, JSON.stringify([noRec.sheet, noRec.heartsBefore, noRec.heartsAfter]))
   await page.close()
+  // A fresh browser context: in this one the lesson's words are already known, so there would be no new-word drills.
+  const fresh = await browser.createBrowserContext()
+  await pinyinPick(fresh)
+  await fresh.close()
   await ctx.close()
 }
 

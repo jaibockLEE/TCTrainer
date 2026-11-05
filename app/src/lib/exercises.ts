@@ -4,7 +4,7 @@ import { SKILL_DRILLS } from './labels'
 export type Exercise = 'pinyin' | 'meaning' | 'speaking' | 'writing' | 'flashcards'
 
 export const EXERCISES: { id: Exercise; name: string; icon: string; description: string }[] = [
-  { id: 'pinyin', name: SKILL_DRILLS.pinyin, icon: '拼', description: 'Characters → pick the right pinyin' },
+  { id: 'pinyin', name: SKILL_DRILLS.pinyin, icon: '拼', description: 'Characters → build the pinyin from syllables and tones' },
   { id: 'meaning', name: SKILL_DRILLS.meaning, icon: '意', description: 'Characters → pick the English meaning' },
   { id: 'speaking', name: SKILL_DRILLS.speaking, icon: '說', description: 'Words and sentences → say it, then compare' },
   { id: 'writing', name: SKILL_DRILLS.writing, icon: '寫', description: 'Pinyin and English → write the characters' },
