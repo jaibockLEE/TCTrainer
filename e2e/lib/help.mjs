@@ -1,21 +1,38 @@
-// Help and guides: the page lists every guide of public/help/guides.json (written by `npm run guides`), each video has a captions
-// track and no autoplay, every PDF/video/caption/poster link answers 200, the text steps are there, the entry points work, and the
-// layout holds at 320/390 in light and dark. Offline the text stays and the videos give way to a note.
+// Help and guides: the page is a LIST of guides (booklets first); a row opens that guide's own page (video with a captions track and no
+// autoplay, Download PDF, numbered steps, Next guide); Back to Help, the browser Back and the entry points work; the layout holds at
+// 320/390 in light and dark. Offline the text stays and the videos give way to a note.
+//
+// The generated media (mp4, vtt, posters, PDFs) is NOT in git or in the CI build (it is a release asset copied in at deploy), so this
+// suite answers every /help/* media request from the tiny placeholders in e2e/fixtures/help. It tests the page, not the media; the
+// manifest (app/public/help/guides.json) is the real one.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { ARTIFACTS, DIST, check, env, errors, newPage, openSettings, setScheme, wait } from './harness.mjs'
+import { ARTIFACTS, DIST, ROOT, check, env, errors, newPage, openSettings, setScheme, wait } from './harness.mjs'
 
 const manifest = () => JSON.parse(readFileSync(resolve(DIST, 'help/guides.json'), 'utf8'))
-const tab = (page, label) => page.evaluate((label) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === label)?.click() }, label)
-const openFromSettings = async (page) => {
-  await openSettings(page, 'Help and about')
-  await page.waitForFunction(() => [...document.querySelectorAll('.settings .settings-row-title')].some((b) => b.textContent.trim() === 'Help and guides'), { timeout: 5000 })
-  await page.evaluate(() => [...document.querySelectorAll('.settings .settings-row')].find((b) => b.querySelector('.settings-row-title')?.textContent.trim() === 'Help and guides').click())
-  await page.waitForSelector('section.help .help-guide', { timeout: 8000 })
+const FIX = resolve(ROOT, 'fixtures/help')
+const fixture = (pathname) => {
+  if (pathname.endsWith('.mp4')) return ['video.mp4', 'video/mp4']
+  if (pathname.endsWith('.vtt')) return ['captions.vtt', 'text/vtt; charset=utf-8']
+  if (pathname.endsWith('.pdf')) return ['doc.pdf', 'application/pdf']
+  if (pathname.endsWith('.jpg')) return ['poster.jpg', 'image/jpeg']
+  return null
 }
+const openHelpFromSettings = async (page) => {
+  await openSettings(page, 'Help and about')
+  await page.evaluate(() => [...document.querySelectorAll('.settings .settings-row')].find((b) => b.querySelector('.settings-row-title')?.textContent.trim() === 'Help and guides').click())
+  await page.waitForSelector('section.help .help-list', { timeout: 8000 })
+}
+const openRow = async (page, title) => {
+  await page.evaluate((title) => [...document.querySelectorAll('.help-list button.help-row')].find((b) => b.querySelector('.settings-row-title')?.textContent === title).click(), title)
+  await page.waitForSelector('.help-guide-page', { timeout: 6000 })
+}
+const heading = (page) => page.evaluate(() => document.querySelector('.help-guide-page h2')?.textContent ?? null)
+const onList = (page) => page.evaluate(() => !!document.querySelector('section.help .help-list') && !document.querySelector('.help-guide-page'))
+const listVisible = (page) => page.waitForFunction(() => !!document.querySelector('section.help .help-list') && !document.querySelector('.help-guide-page'), { timeout: 5000 })
 
 export async function help() {
-  console.log('\n== Help: guides list, videos with captions, PDF links, entry points, layout, offline ==')
+  console.log('\n== Help: list of guides, a page per guide, captions, PDF links, Back, entry points, layout, offline ==')
   const m = manifest()
   const ctx = await env.browser.createBrowserContext()
   const errors0 = errors.length
@@ -23,76 +40,146 @@ export async function help() {
   await page.setBypassServiceWorker(true)
   await page.setRequestInterception(true)
   // Accounts are off here (no /api): the welcome screen never shows, and these checks are about Help only.
-  page.on('request', (req) => { if (new URL(req.url()).pathname === '/api/config') req.respond({ status: 200, contentType: 'application/json', body: '{"accounts":false,"leaderboard":false}' }); else if (new URL(req.url()).pathname.startsWith('/api/')) req.respond({ status: 404, contentType: 'application/json', body: '{}' }); else req.continue() })
+  page.on('request', (req) => {
+    const path = new URL(req.url()).pathname
+    if (path === '/api/config') req.respond({ status: 200, contentType: 'application/json', body: '{"accounts":false,"leaderboard":false}' })
+    else if (path.startsWith('/api/')) req.respond({ status: 404, contentType: 'application/json', body: '{}' })
+    else if (path.startsWith('/help/') && fixture(path)) {
+      const [file, contentType] = fixture(path)
+      req.respond({ status: 200, contentType, headers: { 'Accept-Ranges': 'bytes' }, body: readFileSync(resolve(FIX, file)) })
+    } else req.continue()
+  })
   await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
 
   check('the manifest has guides, each with steps and a PDF', m.guides.length >= 1 && m.guides.every((g) => g.steps.length > 0 && g.pdf.startsWith('/help/pdf/')), String(m.guides.length))
+  const withVideo = m.guides.filter((g) => g.video)
+  check('the manifest has guides with video entries (the media itself is published as release assets)', withVideo.length >= 1)
 
   // ---- entry points ---------------------------------------------------------------------------------------
   await page.waitForSelector('.home[data-ready], .home', { timeout: 8000 })
   const headerHelp = await page.evaluate(() => { const b = document.querySelector('header.top .help-link'); const r = b?.getBoundingClientRect(); return b ? { text: b.textContent.trim(), h: Math.round(r.height), w: Math.round(r.width) } : null })
   check('Study header has a visible "Help" button, at least 44px', headerHelp?.text === 'Help' && headerHelp.h >= 44 && headerHelp.w >= 44, JSON.stringify(headerHelp))
   await page.click('header.top .help-link')
-  await page.waitForSelector('section.help .help-guide', { timeout: 8000 })
-  check('the Study "Help" button opens the Help page', await page.$eval('section.help h2', (h) => h.textContent === 'Help and guides'))
+  await page.waitForSelector('section.help .help-list', { timeout: 8000 })
+  check('the Study "Help" button opens the Help list', await page.$eval('section.help h2', (h) => h.textContent === 'Help and guides'))
   check('the tab bar stays and Settings is the highlighted tab on the Help page', await page.evaluate(() => document.querySelector('nav.tabs button.active')?.textContent === 'Settings'))
-  await page.evaluate(() => document.querySelector('.help-back').click())
-  await page.waitForSelector('.home', { timeout: 5000 })
-  check('Back returns to Study', await page.evaluate(() => !document.querySelector('section.help') && !!document.querySelector('.home')))
-  await openFromSettings(page)
-  check('Settings > "Help and guides" opens the Help page', true)
+  check('focus is on the Help heading', await page.evaluate(() => document.activeElement?.id === 'help-h'))
 
   // ---- the list ---------------------------------------------------------------------------------------------
-  const view = await page.evaluate(() => [...document.querySelectorAll('.help-guide')].map((a) => ({
-    title: a.querySelector('h3')?.textContent,
-    steps: [...a.querySelectorAll('.help-steps li')].map((l) => l.querySelector('.help-step-text')?.textContent),
-    video: (() => { const v = a.querySelector('video'); return v ? { controls: v.controls, autoplay: v.autoplay, preload: v.getAttribute('preload'), poster: v.getAttribute('poster'), src: v.querySelector('source')?.getAttribute('src'), tracks: [...v.querySelectorAll('track')].map((t) => ({ kind: t.kind, src: t.getAttribute('src'), def: t.default })) } : null })(),
-    pdf: a.querySelector('a.help-pdf')?.getAttribute('href'),
-    pdfDownload: a.querySelector('a.help-pdf')?.hasAttribute('download'),
-  })))
-  check('the page lists every guide in the manifest, in order', JSON.stringify(view.map((v) => v.title)) === JSON.stringify(m.guides.map((g) => g.title)), view.map((v) => v.title).join(' | '))
-  check('every guide shows all its text steps (usable without playing the video)', view.every((v, i) => JSON.stringify(v.steps) === JSON.stringify(m.guides[i].steps.map((s) => s.text))))
-  const withVideo = m.guides.filter((g) => g.video)
-  check('guides with a video show a <video controls preload=none poster>, never autoplay', withVideo.length >= 1 && view.every((v, i) => !m.guides[i].video || (v.video && v.video.controls && !v.video.autoplay && v.video.preload === 'none' && v.video.poster === m.guides[i].video.poster && v.video.src === m.guides[i].video.src)), JSON.stringify(view.map((v) => v.video)).slice(0, 300))
-  check('every video has a default English captions track', view.every((v) => !v.video || (v.video.tracks.length === 1 && v.video.tracks[0].kind === 'captions' && v.video.tracks[0].def)))
-  check('every guide has a "Download PDF" link; the page has the booklets too', view.every((v, i) => v.pdf === m.guides[i].pdf && v.pdfDownload) && (await page.$$eval('.help-booklets a.help-pdf', (a) => a.length)) === m.booklets.length)
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.help-list li')].map((li) => {
+    const r = li.querySelector('.help-row')
+    return { tag: r.tagName, title: r.querySelector('.settings-row-title')?.textContent, sub: r.querySelector('.settings-row-sub')?.textContent, hint: r.querySelector('.help-hint')?.textContent, href: r.getAttribute('href'), download: r.hasAttribute('download'), h: Math.round(r.getBoundingClientRect().height) }
+  }))
+  const nb = m.booklets.length
+  check('the list starts with the booklets (PDF rows: Learner guide, Teacher guide), then the guides in manifest order',
+    JSON.stringify(rows.map((r) => r.title)) === JSON.stringify([...m.booklets.map((b) => b.title), ...m.guides.map((g) => g.title)]) && rows.slice(0, nb).every((r, i) => r.tag === 'A' && r.href === m.booklets[i].pdf && r.download && r.hint === 'PDF'), rows.map((r) => r.title).join(' | '))
+  check('every guide row says who it is for and the video length, and has a small "Video" or "PDF" hint', rows.slice(nb).every((r, i) => r.tag === 'BUTTON' && r.sub.startsWith(m.guides[i].audienceLabel) && r.hint === (m.guides[i].video ? 'Video' : 'PDF') && (!m.guides[i].video || /Video( \d|$)/.test(r.sub))), JSON.stringify(rows.slice(nb).map((r) => [r.sub, r.hint])))
+  check('rows are at least 44px high', rows.every((r) => r.h >= 44))
+  check('the list shows no videos or step lists (those live on the guide pages)', await page.evaluate(() => !document.querySelector('section.help video') && !document.querySelector('section.help .help-steps')))
 
-  // ---- every file the page points at is served ---------------------------------------------------------------
+  // ---- a guide page -----------------------------------------------------------------------------------------
+  const g0 = withVideo[0]
+  const i0 = m.guides.findIndex((g) => g.id === g0.id)
+  await openRow(page, g0.title)
+  check('tapping a row opens that guide: h2 is its title and gets focus', (await heading(page)) === g0.title && (await page.evaluate(() => document.activeElement?.tagName === 'H2')))
+  check('the guide page has a "Back to Help" button', await page.evaluate(() => document.querySelector('.help-back')?.textContent.includes('Back to Help')))
+  const pg = await page.evaluate(() => {
+    const v = document.querySelector('video')
+    const a = document.querySelector('a.help-pdf')
+    return {
+      video: v ? { controls: v.controls, autoplay: v.autoplay, preload: v.getAttribute('preload'), poster: v.getAttribute('poster'), src: v.querySelector('source')?.getAttribute('src'), tracks: [...v.querySelectorAll('track')].map((t) => ({ kind: t.kind, src: t.getAttribute('src'), def: t.default })) } : null,
+      pdf: a?.getAttribute('href'), pdfText: a?.textContent, pdfDownload: a?.hasAttribute('download'),
+      steps: [...document.querySelectorAll('.help-steps li .help-step-text')].map((s) => s.textContent),
+      next: document.querySelector('.help-next')?.textContent ?? null,
+    }
+  })
+  check('the video has native controls, no autoplay, preload none, the poster and the mp4', !!pg.video && pg.video.controls && !pg.video.autoplay && pg.video.preload === 'none' && pg.video.poster === g0.video.poster && pg.video.src === g0.video.src, JSON.stringify(pg.video))
+  check('the video has one default English captions track', pg.video?.tracks.length === 1 && pg.video.tracks[0].kind === 'captions' && pg.video.tracks[0].def && pg.video.tracks[0].src === g0.video.captions)
+  check('"Download PDF" points at the guide PDF', pg.pdfText === 'Download PDF' && pg.pdf === g0.pdf && pg.pdfDownload)
+  check('every written step is there, numbered, in order', JSON.stringify(pg.steps) === JSON.stringify(g0.steps.map((s) => s.text)))
+  check('"Next guide" names the following guide (none on the last)', i0 === m.guides.length - 1 ? pg.next === null : pg.next === `Next guide: ${m.guides[i0 + 1].title} ›`, String(pg.next))
+  const cues = await page.evaluate(async (u) => (await fetch(u)).text(), g0.video.captions)
+  check('the captions file is WebVTT', cues.startsWith('WEBVTT'))
+
+  // Back behaviour: the button, then the browser/hardware Back, with a single history entry per page.
+  await page.evaluate(() => document.querySelector('.help-back').click())
+  await listVisible(page)
+  check('"Back to Help" returns to the list and focus lands on the row we came from', await page.evaluate((t) => document.activeElement?.querySelector?.('.settings-row-title')?.textContent === t, g0.title))
+  await openRow(page, g0.title)
+  await page.goBack()
+  await listVisible(page)
+  check('the browser Back from a guide returns to the list (and stays in the app)', (await onList(page)) && page.url().startsWith(env.base))
+  if (m.guides.length > 1) {
+    await openRow(page, m.guides[0].title)
+    const nextBtn = await page.$('.help-next')
+    await nextBtn.click()
+    await page.waitForFunction((t) => document.querySelector('.help-guide-page h2')?.textContent === t, { timeout: 5000 }, m.guides[1].title)
+    check('"Next guide" opens the next guide with focus on its heading', await page.evaluate(() => document.activeElement?.tagName === 'H2'))
+    await page.goBack()
+    await listVisible(page)
+    check('after Next guide, one Back still returns to the list', await onList(page))
+  }
+  await page.evaluate(() => document.querySelector('.help-back').click())
+  await page.waitForSelector('.home', { timeout: 5000 })
+  check('Back from the list returns to Study', await page.evaluate(() => !document.querySelector('section.help') && !!document.querySelector('.home')))
+
+  // From Settings: guide > browser Back > list > browser Back > the Settings page it was opened from.
+  await openHelpFromSettings(page)
+  check('Settings > "Help and guides" opens the Help list', true)
+  await openRow(page, g0.title)
+  await page.goBack()
+  await listVisible(page)
+  check('Settings > Help > guide: the browser Back returns to the Help list first', await onList(page))
+  await page.goBack()
+  await page.waitForSelector('.settings-page-help', { timeout: 5000 })
+  check('...and the next Back returns to Help and about (never out of the app)', page.url().startsWith(env.base))
+  await openHelpFromSettings(page)
+  await page.evaluate(() => document.querySelector('.help-back').click())
+  await page.waitForSelector('.settings-page-help', { timeout: 4000 })
+  check('Back from the Help list returns to Help and about', true)
+
+  // ---- every media link the page points at is served (here: the fixtures) ----------------------------------------
   const urls = [...new Set([...m.guides.flatMap((g) => [g.pdf, g.video?.src, g.video?.captions, g.video?.poster]), ...m.booklets.map((b) => b.pdf)].filter(Boolean))]
   const statuses = await page.evaluate(async (urls) => Promise.all(urls.map(async (u) => { const r = await fetch(u, { method: 'HEAD' }); return [u, r.status, r.headers.get('content-type')] })), urls)
-  check('every PDF, video, captions file and poster answers 200 with the right type', statuses.every(([u, s, t]) => s === 200 && (u.endsWith('.pdf') ? /pdf/.test(t) : u.endsWith('.mp4') ? /video\/mp4/.test(t) : u.endsWith('.vtt') ? /text\/vtt/.test(t) : /image/.test(t))), JSON.stringify(statuses.filter(([, s]) => s !== 200)))
-  const vtt = await page.evaluate(async (u) => (await fetch(u)).text(), withVideo[0].video.captions)
-  check('a captions file is WebVTT with one cue per step', vtt.startsWith('WEBVTT') && (vtt.match(/-->/g) ?? []).length === withVideo[0].steps.length, `${(vtt.match(/-->/g) ?? []).length} cues vs ${withVideo[0].steps.length} steps`)
+  check('every PDF, video, captions file and poster link answers 200 with the right type (fixtures)', statuses.every(([u, s, t]) => s === 200 && (u.endsWith('.pdf') ? /pdf/.test(t) : u.endsWith('.mp4') ? /video\/mp4/.test(t) : u.endsWith('.vtt') ? /text\/vtt/.test(t) : /image/.test(t))), JSON.stringify(statuses.filter(([, s]) => s !== 200)))
 
-  // ---- layout -----------------------------------------------------------------------------------------------------
+  // ---- layout: the list and a guide page -------------------------------------------------------------------------
+  await openHelpFromSettings(page)
   for (const [w, scheme] of [[320, 'light'], [390, 'light'], [320, 'dark'], [390, 'dark']]) {
     await page.setViewport({ width: w, height: 800, isMobile: true })
     await setScheme(page, scheme)
-    await wait(150)
-    const lay = await page.evaluate(() => {
-      const d = document.documentElement
-      const small = [...document.querySelectorAll('section.help a, section.help button, section.help summary')].filter((e) => e.getBoundingClientRect().height < 43.5 && e.getBoundingClientRect().height > 0).map((e) => e.textContent.trim().slice(0, 30))
-      const wide = [...document.querySelectorAll('section.help *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map((e) => e.className || e.tagName)
-      const fs = parseFloat(getComputedStyle(document.querySelector('.help-step-text')).fontSize)
-      return { sw: d.scrollWidth, iw: innerWidth, small, wide, fs }
-    })
-    check(`${w}px ${scheme}: no horizontal overflow, targets >= 44px, step text >= 17px`, lay.sw <= lay.iw && lay.small.length === 0 && lay.wide.length === 0 && lay.fs >= 17, JSON.stringify(lay))
-    if (w === 390) await page.screenshot({ path: resolve(ARTIFACTS, `help-${scheme}-390.png`), fullPage: false })
+    for (const where of ['list', 'guide']) {
+      if (where === 'guide') await openRow(page, m.guides[i0].title)
+      else if (!(await onList(page))) { await page.evaluate(() => document.querySelector('.help-back').click()); await listVisible(page) }
+      await wait(150)
+      const lay = await page.evaluate(() => {
+        const d = document.documentElement
+        const small = [...document.querySelectorAll('section.help a, section.help button, section.help summary')].filter((e) => e.getBoundingClientRect().height < 43.5 && e.getBoundingClientRect().height > 0).map((e) => e.textContent.trim().slice(0, 30))
+        const wide = [...document.querySelectorAll('section.help *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map((e) => e.className || e.tagName)
+        const st = document.querySelector('.help-step-text')
+        return { sw: d.scrollWidth, iw: innerWidth, small, wide, fs: st ? parseFloat(getComputedStyle(st).fontSize) : 99 }
+      })
+      check(`${w}px ${scheme} ${where}: no horizontal overflow, targets >= 44px, step text >= 17px`, lay.sw <= lay.iw && lay.small.length === 0 && lay.wide.length === 0 && lay.fs >= 17, JSON.stringify(lay))
+      if (w === 390) await page.screenshot({ path: resolve(ARTIFACTS, `help-${where}-${scheme}-390.png`), fullPage: false })
+    }
   }
   await page.setViewport({ width: 390, height: 844, isMobile: true })
   await setScheme(page, 'light')
 
   check('no console or page errors before the offline checks', errors.length === errors0, errors.slice(errors0).join(' | ').slice(0, 300))
 
-  // ---- offline: text stays, videos give way ---------------------------------------------------------------------
-  await page.evaluate(() => document.querySelector('.help-back').click())
-  await page.waitForSelector('.settings-page-help') // Back returns to where Help was opened from: Settings > Help and about
+  // ---- offline: text stays, videos give way ---------------------------------------------------------------
+  await page.evaluate(() => document.querySelector('.help-back').click()) // guide -> list
+  await listVisible(page)
+  await page.evaluate(() => document.querySelector('.help-back').click()) // list -> Help and about
+  await page.waitForSelector('.settings-page-help')
   await page.setOfflineMode(true)
   await page.evaluate(() => window.dispatchEvent(new Event('offline')))
-  await openFromSettings(page)
+  await openHelpFromSettings(page)
+  await openRow(page, g0.title)
   const off = await page.evaluate(() => ({ videos: document.querySelectorAll('video').length, steps: document.querySelectorAll('.help-steps li').length, note: !!document.querySelector('.help-offline') }))
-  check('offline: the remembered steps still show, videos are replaced by a note', off.videos === 0 && off.steps === m.guides.reduce((n, g) => n + g.steps.length, 0) && off.note, JSON.stringify(off))
+  check('offline: the remembered steps still show on the guide page, the video is replaced by a note', off.videos === 0 && off.steps === g0.steps.length && off.note, JSON.stringify(off))
   // The failed network fetch of guides.json is the point of this step, not an app error.
   for (let i = errors.length - 1; i >= errors0; i--) if (/ERR_INTERNET_DISCONNECTED|Failed to (load resource|fetch)|net::/.test(errors[i])) errors.splice(i, 1)
   await page.setOfflineMode(false)

@@ -3,9 +3,15 @@
 .help h2 { margin-top: 4px; }
 .help p { font-size: 1.05rem; line-height: 1.45; }
 .help-back { min-height: 44px; margin-bottom: 8px; }
-.help-guide { margin-top: 16px; min-width: 0; }
-.help-guide h3 { font-size: 1.25rem; margin: 0 0 4px; overflow-wrap: anywhere; }
-.help-guide h4 { font-size: 1.05rem; margin: 14px 0 6px; }
+.help-guide-page h2 { font-size: 1.35rem; margin: 4px 0 4px; overflow-wrap: anywhere; }
+.help-guide-page h3 { font-size: 1.1rem; margin: 18px 0 6px; }
+.help-list { margin: 12px 0 8px; }
+a.help-row { text-decoration: none; box-sizing: border-box; }
+.help-hint {
+  flex: none; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  color: var(--muted); font-size: 0.85rem; font-weight: 700;
+}
+.help-next { min-height: 44px; width: 100%; margin-top: 18px; text-align: left; overflow-wrap: anywhere; }
 .help-meta { color: var(--muted); margin: 0 0 6px; font-size: 0.95rem !important; }
 .help-video { display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; max-height: 70vh; margin: 12px auto; background: #000; border-radius: 12px; }
 .help-steps { margin: 0; padding-left: 0; list-style: none; counter-reset: help-step; }
@@ -20,9 +26,6 @@
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-top: 12px; border: 2px solid var(--accent); border-radius: 10px;
   color: var(--accent); font-weight: 700; text-decoration: none; background: var(--surface);
 }
-.help-booklets ul { list-style: none; margin: 0; padding: 0; }
-.help-booklets li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 8px; }
-.help-booklets .help-pdf { margin-top: 0; }
 .help-link { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 1rem; }
 .top-row .help-link { margin-left: auto; }
 .help-settings { min-height: 44px; }

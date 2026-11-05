@@ -43,7 +43,7 @@ type View =
   | { name: 'progress' }
   | { name: 'settings'; page?: SettingsPage }
   | { name: 'friends' }
-  | { name: 'help'; back: View }
+  | { name: 'help'; back: View; guide?: string }
   | { name: 'teachers'; back: View }
 
 /**
@@ -79,6 +79,9 @@ function AppMain() {
   // A Settings page (or Help opened from one) holds one history entry: the phone's Back button returns to the Settings list.
   const settingsOpen = (view.name === 'settings' && !!view.page) || (view.name === 'help' && view.back.name === 'settings' && !!view.back.page)
   useSettingsHistory(settingsOpen, () => setView({ name: 'settings' }))
+  // A Help guide page holds its own entry on top: Back returns to the list of guides (not out of Help).
+  const guideOpen = view.name === 'help' && !!view.guide
+  useSettingsHistory(guideOpen, () => setView((v) => (v.name === 'help' ? { name: 'help', back: v.back } : v)), 'tctHelpGuide')
 
   // Each screen opens at the top rather than where the last one was scrolled to.
   useEffect(() => { window.scrollTo(0, 0) }, [view])
@@ -134,7 +137,7 @@ function AppMain() {
         {view.name === 'progress' && <ProgressView onOpenSettings={() => setView({ name: 'settings' })} />}
         {view.name === 'friends' && friends && <Leaderboard onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
         {view.name === 'settings' && <SettingsView page={view.page} onPage={(page) => setView({ name: 'settings', page })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
-        {view.name === 'help' && <HelpView onBack={() => setView(view.back)} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
+        {view.name === 'help' && <HelpView guideId={view.guide} onGuide={(guide) => setView({ name: 'help', back: view.back, guide })} onBack={() => setView(view.back)}onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
         {view.name === 'teachers' && <TeachersView onBack={() => setView(view.back)} onOpenFriends={() => setView({ name: 'friends' })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} />}
       </main>
       <nav className="tabs" aria-label="Main">
