@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   clearMemberReport, listMembers, removeGroupMember, renameGroupMember, revealInviteCode, rotateGroupCode, setGroupMemberRole,
   type BoardGroup, type BoardMe, type BoardState, type ManagedGroup, type Member,
@@ -19,17 +19,24 @@ const SUB_TITLE: Record<AdminSub, string> = { members: ADMIN.members, lessons: A
 /** A page with a Back button, a focused heading and Escape-to-go-back, like a Settings page. */
 export function PageShell({ title, back, onBack, id, children }: { title: string; back: string; onBack: () => void; id: string; children: ReactNode }) {
   const head = useRef<HTMLHeadingElement>(null)
-  useEffect(() => { head.current?.focus({ preventScroll: true }) }, [])
+  useEffect(() => { window.scrollTo(0, 0); head.current?.focus({ preventScroll: true }) }, [])
   // Escape goes back, unless it belongs to something inside the page (an open confirmation, a form field, a dropdown).
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key !== 'Escape' || e.defaultPrevented) return
-    const t = e.target as HTMLElement
-    if (t.closest('[role="dialog"], select, input:not([type="checkbox"]):not([type="radio"])')) return
-    onBack()
-  }
+  // Listened for on the document: after a confirmation closes, keyboard focus is on the page itself, not inside this section.
+  const backRef = useRef(onBack)
+  useEffect(() => { backRef.current = onBack })
+  useEffect(() => {
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      const t = e.target as HTMLElement | null
+      if (t?.closest?.('[role="dialog"], select, input:not([type="checkbox"]):not([type="radio"]), textarea')) return
+      backRef.current()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
   return (
-    <section className="settings settings-page panel lb-page" aria-labelledby={id} onKeyDown={onKeyDown} data-page={id}>
-      <button type="button" className="secondary settings-back" onClick={onBack}><span aria-hidden="true">‹ </span>{back}</button>
+    <section className="settings settings-page panel lb-page" aria-labelledby={id} data-page={id}>
+      <button type="button" className="secondary settings-back" aria-label={back} onClick={onBack}><span aria-hidden="true">‹ </span>{back}</button>
       <h2 id={id} tabIndex={-1} ref={head}>{title}</h2>
       {children}
     </section>
