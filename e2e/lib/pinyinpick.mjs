@@ -34,11 +34,16 @@ async function continueSheet(page) {
   await clickText(page, 'Continue', '.gl-continue')
   await page.waitForFunction(() => !document.querySelector('.gl-sheet'), { timeout: 5000 }).catch(() => {})
 }
-const startLesson = async (page) => {
-  await openLessonPage(page, env.target.book, env.target.lesson)
-  if (await exists(page, '.guided-card .secondary')) await page.click('.guided-card .secondary')
-  else await page.click('.guided-card .primary')
-  await guidedUp(page)
+/** Opens the lesson and starts it fresh (Start over when a run is saved), retrying once if the lesson screen does not come up. */
+export const startLesson = async (page) => {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await openLessonPage(page, env.target.book, env.target.lesson)
+    await page.waitForSelector('.guided-card .primary', { timeout: 8000 })
+    await wait(400) // Resume / Start over settle once the saved run has been read
+    if (await exists(page, '.guided-card .secondary')) await page.click('.guided-card .secondary')
+    else await page.click('.guided-card .primary')
+    try { await guidedUp(page, 15000); return } catch (e) { if (attempt) throw e }
+  }
 }
 
 /** Sizes and order of the pinyin controls on screen. */

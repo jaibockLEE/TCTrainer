@@ -3,7 +3,8 @@
 // Covers: icons (inline SVG, 5 of them, some cracked), data-state / data-anim attributes, the aria label and the polite
 // announcement in tries left, the feedback sheet wording, the animation (real motion: crack and shatter keyframes, about
 // 0.7 s) and prefers-reduced-motion (no animation, just the new state), 320/390 in light and dark with no overflow.
-import { check, clickText, env, exists, guidedUp, heartsLabel, heartsNow, newPage, openLessonPage, overflow, playRun, shot, wait } from './harness.mjs'
+import { check, clickText, heartsLabel, heartsNow, newPage, overflow, playRun, shot, wait } from './harness.mjs'
+import { startLesson } from './pinyinpick.mjs'
 
 const state = (page) => page.evaluate(() => {
   const hearts = [...document.querySelectorAll('.gl-hearts .gl-heart')]
@@ -32,10 +33,7 @@ const state = (page) => page.evaluate(() => {
 async function twoMistakes(ctx, { width, height, scheme, reduced }) {
   const tag = `hearts (${width}, ${scheme}, ${reduced ? 'reduced motion' : 'motion'})`
   const page = await newPage(ctx, { width, height, scheme, reduceMotion: reduced, tag: `H${width}${scheme}${reduced ? 'r' : 'm'}` })
-  await openLessonPage(page, env.target.book, env.target.lesson)
-  if (await exists(page, '.guided-card .secondary')) await page.click('.guided-card .secondary')
-  else await page.click('.guided-card .primary')
-  await guidedUp(page)
+  await startLesson(page)
   let s
   // Mistake 1: cracks the first heart.
   await playRun(page, { prefix: 'hearts', overflow: false, shots: false, stopAfter: 1, dialogueDone: false, decide: () => 'wrong' })
