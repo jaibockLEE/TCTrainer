@@ -292,7 +292,7 @@ async function choose(page, idx) {
 
 // ---- pinyin answers: build the line from syllable tiles and tones (components/PinyinBuild) --------
 /** Toneless text of a pinyin string, spaces and apostrophes removed ("yèshì" -> "yeshi"). */
-export const tonelessOf = (p) => p.split('/')[0].trim().normalize('NFD').replace(/[̀́̄̌]/g, '').normalize('NFC').toLowerCase().replace(/[\s']+/g, '')
+export const tonelessOf = (p) => p.split('/')[0].trim().normalize('NFD').replace(/[̀́̄̌]/g, '').normalize('NFC').toLowerCase().replace(/[^a-zü]+/g, '')
 /** The tone (1-5) of each of n syllables of a toned pinyin string. */
 export function tonesOf(p, n) {
   const first = p.split('/')[0].trim()

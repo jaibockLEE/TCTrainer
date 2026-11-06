@@ -71,7 +71,7 @@
         "captions": "/help/first-lesson.vtt",
         "poster": "/help/first-lesson-poster.jpg",
         "seconds": 45,
-        "bytes": 1914849
+        "bytes": 1898691
       },
       "pdf": "/help/pdf/first-lesson.pdf",
       "steps": [
@@ -143,8 +143,8 @@
         "src": "/help/daily-routine.mp4",
         "captions": "/help/daily-routine.vtt",
         "poster": "/help/daily-routine-poster.jpg",
-        "seconds": 40,
-        "bytes": 879527
+        "seconds": 45,
+        "bytes": 942550
       },
       "pdf": "/help/pdf/daily-routine.pdf",
       "steps": [
@@ -204,7 +204,7 @@
         "captions": "/help/sign-in.vtt",
         "poster": "/help/sign-in-poster.jpg",
         "seconds": 41,
-        "bytes": 823184
+        "bytes": 834219
       },
       "pdf": "/help/pdf/sign-in.pdf",
       "steps": [
@@ -265,7 +265,7 @@
         "captions": "/help/friends.vtt",
         "poster": "/help/friends-poster.jpg",
         "seconds": 35,
-        "bytes": 970979
+        "bytes": 974895
       },
       "pdf": "/help/pdf/friends.pdf",
       "steps": [
@@ -320,15 +320,15 @@
         "src": "/help/teacher-group.mp4",
         "captions": "/help/teacher-group.vtt",
         "poster": "/help/teacher-group-poster.jpg",
-        "seconds": 51,
-        "bytes": 1326449
+        "seconds": 56,
+        "bytes": 1382678
       },
       "pdf": "/help/pdf/teacher-group.pdf",
       "steps": [
         {
           "n": 1,
           "text": "Sign in with your teacher account. Tap Friends.",
-          "detail": "Only teachers see Your groups and Create a group. If you do not, tap Ask for teacher access on the Friends tab. The owner turns on class tools for your email."
+          "detail": "Only teachers see Create a group and Admin tools. If you do not, tap Ask for teacher access on the Friends tab. The owner turns on class tools for your email."
         },
         {
           "n": 2,
@@ -350,28 +350,33 @@
         },
         {
           "n": 6,
-          "text": "Tap Manage group, or scroll to Admin tools. Tick Show weekly lessons to this group.",
-          "detail": "This week’s lessons tell learners which lessons to practise this week."
+          "text": "Tap Admin tools under the board.",
+          "detail": "Admin tools has Members, Weekly lessons, and Invite link and code, each on its own page."
         },
         {
           "n": 7,
-          "text": "Choose this week’s lessons. Tap the lessons to practise. Pick up to 5."
+          "text": "Tap Weekly lessons, then tick Show weekly lessons to this group.",
+          "detail": "This week’s lessons tell learners which lessons to practise this week."
         },
         {
           "n": 8,
-          "text": "Tap Save lessons. Choose This week or Next week first if you like."
+          "text": "Choose this week’s lessons. Tap the lessons to practise. Pick up to 5."
         },
         {
           "n": 9,
-          "text": "Tap Show members to see everyone in the group."
+          "text": "Tap Save lessons. Choose This week or Next week first if you like."
         },
         {
           "n": 10,
+          "text": "Tap Back to Admin tools, then Members. The list of everyone in the group loads by itself."
+        },
+        {
+          "n": 11,
           "text": "Tap a name to see what you can do: rename, make admin, or remove.",
           "detail": "Rename a nickname that is not suitable. Remove someone who should not be in the group. Rotate code stops the old code and link from working."
         },
         {
-          "n": 11,
+          "n": 12,
           "text": "Tap Make admin to let another teacher help run this group.",
           "detail": "An admin can share the invite link, set this week’s lessons and manage members. You stay the owner. Tap Remove admin to undo it."
         }
@@ -390,7 +395,7 @@
         "captions": "/help/speaking-writing.vtt",
         "poster": "/help/speaking-writing-poster.jpg",
         "seconds": 43,
-        "bytes": 751671
+        "bytes": 784860
       },
       "pdf": "/help/pdf/speaking-writing.pdf",
       "steps": [
@@ -444,8 +449,8 @@
         "src": "/help/troubleshooting.mp4",
         "captions": "/help/troubleshooting.vtt",
         "poster": "/help/troubleshooting-poster.jpg",
-        "seconds": 37,
-        "bytes": 871455
+        "seconds": 42,
+        "bytes": 908661
       },
       "pdf": "/help/pdf/troubleshooting.pdf",
       "steps": [
@@ -474,7 +479,7 @@
         {
           "n": 6,
           "text": "To get the newest version, close the app completely and open it again.",
-          "detail": "If you see Update now at the top of the screen, tap it. Your version number is in Settings, under Help and about."
+          "detail": "The app also updates by itself when you are not in a lesson, or tap Check for updates under Help and about. Your version number is in Settings, under Help and about."
         },
         {
           "n": 7,
@@ -505,8 +510,8 @@
         "src": "/help/request-teacher-access.mp4",
         "captions": "/help/request-teacher-access.vtt",
         "poster": "/help/request-teacher-access-poster.jpg",
-        "seconds": 47,
-        "bytes": 1323107
+        "seconds": 48,
+        "bytes": 1371561
       },
       "pdf": "/help/pdf/request-teacher-access.pdf",
       "steps": [
@@ -560,7 +565,7 @@
         },
         {
           "n": 11,
-          "text": "When the owner approves, the Friends tab changes to Your groups.",
+          "text": "When the owner approves, the Friends tab shows Create a group and Admin tools.",
           "detail": "Then you can create a group and share the invite link. See the Teacher guide for the next steps."
         }
       ]

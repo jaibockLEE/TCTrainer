@@ -3,8 +3,8 @@
 import { playRun, readStep } from '../../e2e/lib/harness.mjs'
 import { sleep } from './stage.mjs'
 
-/** True when the lesson is on an exercise question (not a teaching card). */
-export const onQuestion = (page) => page.evaluate(() => !!document.querySelector('.gl-step .st-choices .choice, .gl-step .pb-tile'))
+/** True when the lesson is on a multiple-choice question (not a teaching card, and not the pinyin builder, which the helpers answer silently). */
+export const onQuestion = (page) => page.evaluate(() => !!document.querySelector('.gl-step .st-choices .choice'))
 
 /** Taps Continue through teaching cards (silently, no caption) until the first multiple-choice question is up. */
 export async function reachQuestion(h) {
