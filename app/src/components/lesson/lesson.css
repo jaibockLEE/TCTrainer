@@ -14,9 +14,35 @@
 .gl-bar span { display: block; height: 100%; background: var(--good); border-radius: 6px; transition: width 0.3s ease; }
 /* scrolling a line into view (active line while playing) must clear the sticky top bar above */
 .gl-line { scroll-margin-top: 72px; }
-.gl-hearts { display: inline-flex; gap: 2px; font-size: 1.1rem; }
-.gl-heart { color: var(--again); }
-.gl-heart-lost { color: var(--muted); }
+/* Hearts with two states (components/lesson/Hearts.tsx): full, cracked, broken; crack and shatter animations. */
+.gl-hearts { display: inline-flex; gap: 2px; align-items: center; }
+.gl-heart { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; color: var(--again); }
+.gl-heart-svg { display: block; overflow: visible; }
+.gl-heart-body { fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+.gl-heart-crack { fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.gl-heart-broken { color: var(--muted); }
+.gl-heart-broken .gl-heart-body { fill: none; stroke-width: 1.8; stroke-dasharray: 3 2; }
+.gl-shatter { position: absolute; inset: 0; pointer-events: none; }
+.gl-heart-ghost { position: absolute; inset: 0; display: grid; place-items: center; color: var(--again); }
+.gl-shard { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--again); clip-path: polygon(0 100%, 50% 0, 100% 100%); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gl-heart[data-anim="crack"] .gl-heart-svg { animation: gl-wiggle 0.38s ease-in-out; }
+  .gl-heart[data-anim="crack"] .gl-heart-crack { animation: gl-crack 0.35s ease-out 0.34s backwards; }
+  .gl-heart[data-anim="shatter"] .gl-heart-svg { animation: gl-empty 0.2s ease-out 0.3s backwards; }
+  .gl-heart[data-anim="shatter"] .gl-heart-ghost { animation: gl-ghost 0.3s ease-out forwards; }
+  .gl-heart[data-anim="shatter"] .gl-shard { animation: gl-fly 0.7s cubic-bezier(.2,.7,.3,1) forwards; }
+}
+@keyframes gl-wiggle {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-2px) rotate(-14deg); }
+  40% { transform: translateX(2px) rotate(12deg); }
+  60% { transform: translateX(-1.5px) rotate(-9deg); }
+  80% { transform: translateX(1px) rotate(5deg); }
+}
+@keyframes gl-crack { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gl-empty { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gl-ghost { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.25); } }
+@keyframes gl-fly { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.5); } }
 
 .gl-body { flex: 1; display: flex; flex-direction: column; padding: 8px 0 24px; scroll-padding-bottom: 180px; }
 /* The sticky footer / feedback sheet is in normal flow after the body, so it can only cover content

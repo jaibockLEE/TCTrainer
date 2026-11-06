@@ -10,6 +10,7 @@ import { appSentences } from '../lib/sentenceApp'
 import { recordSentence, XP_SENTENCE, type SentenceItem } from '../lib/sentences'
 import { today } from '../lib/db'
 import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession, type RateOptions } from '../lib/srs'
+import { playSfx } from '../lib/sfx'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { Celebration } from './Celebration'
 import { GoalRecap } from './DailyGoal'
@@ -105,6 +106,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   const finished = !card && !sentence && !sentencesLoading && done + sentencesDone > 0
   useEffect(() => {
     if (!finished) return
+    playSfx('complete') // the session is done: the same little fanfare as a finished lesson
     let canceled = false
     ;(async () => {
       if (exercise) await recordFinished(exercise)

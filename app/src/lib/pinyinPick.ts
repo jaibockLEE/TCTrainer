@@ -49,43 +49,78 @@ function likeness(a: string, b: string): number {
   return (ai === bi ? 3 : 0) + (af === bf ? 3 : 0) + (a[0] === b[0] ? 1 : 0) + (a.at(-1) === b.at(-1) ? 1 : 0) - Math.abs(a.length - b.length) * 0.5
 }
 
+/** Most tiles in a bank: 4 per syllable for up to 4 syllables. A longer word keeps every one of its own syllables inside the cap. */
+export const MAX_BANK_TILES = 16
+/** Options per syllable: the right one and this many look-alike distractors. */
+const DISTRACTORS_PER_SYLLABLE = 3
+
 /**
- * The bank of toneless syllable tiles for an answer, shuffled: the first reading's own syllables (a repeated syllable,
- * as in "māma", gets that many tiles) plus distractors, in total about 4-6 (the word's length + 2, at least 4, at most
- * 6 unless the word itself is longer). Every distractor is a DIFFERENT base syllable: never one the word uses, never a
- * tone-only variant (tones are chosen separately), never a duplicate of another distractor. Distractors are the
- * look-alikes (same initial or final) of the word's syllables, taken from `candidates` (other words' pinyin, nearest
- * lessons first) and then from `inventory` (the data's syllables; with a tiny inventory every syllable the parser knows).
+ * The tile groups of an answer, before they are mixed: one group per syllable of the first reading, each holding that
+ * syllable (a repeated one, as in "māma", gets its own copy) and 3 look-alike distractors, every distractor a DIFFERENT
+ * base syllable (never one the word uses, never a tone-only variant, never a duplicate of another distractor). A word of
+ * more than 4 syllables gets MAX_BANK_TILES in all: its own syllables and as many distractors as fit, shared out in turn.
+ * Distractors are the look-alikes (same initial or final) of the group's syllable, taken from `candidates` (other words'
+ * pinyin, nearest lessons first) and then from `inventory` (the data's syllables; with a tiny inventory every syllable
+ * the parser knows). Exposed for tests; use pinyinTileBank.
  */
-export function pinyinTileBank(answer: string, candidates: readonly string[], rng: Rng, inventory: readonly string[] = []): string[] {
+export function pinyinTileGroups(answer: string, candidates: readonly string[], rng: Rng, inventory: readonly string[] = []): string[][] {
   const own = syllablesOf(readingsOf(answer)[0] ?? '')
   if (!own.length) return []
   const used = new Set(own.map((s) => s.base))
-  const total = Math.max(4, Math.min(6, own.length + 2), own.length + 1)
-  const want = total - own.length
-  const near = (b: string) => Math.max(...own.map((s) => likeness(s.base, b)))
-  // Candidates' syllables (with plain text for erhua), nearest lessons first; ranked by likeness, stable.
-  const seen = new Set<string>()
+  const taken = new Set(used)
   const pool: { plain: string; base: string; i: number }[] = []
+  const seen = new Set<string>()
   for (const c of candidates) for (const s of syllablesOf(readingsOf(c)[0] ?? '')) {
     if (used.has(s.base) || seen.has(s.base)) continue
     seen.add(s.base)
     pool.push({ plain: s.plain, base: s.base, i: pool.length })
   }
-  const out: string[] = []
-  for (const p of pool.map((p) => ({ ...p, score: near(p.base) })).sort((a, b) => b.score - a.score || a.i - b.i)) {
-    if (out.length >= want) break
-    out.push(p.plain)
-  }
-  // Too few look-alikes in the data (a tiny lesson): the syllable inventory, closest first, from a few of the nearest by seed.
   const syllables = inventory.length >= 12 ? [...new Set(inventory)] : [...new Set([...inventory, ...ALL_SYLLABLES])]
-  const rest = syllables.filter((x) => !used.has(x) && !seen.has(x)).map((x, i) => ({ x, i, score: near(x) })).sort((a, b) => b.score - a.score || a.i - b.i)
-  for (let k = 0; out.length < want && rest.length; k++) {
-    const j = Math.floor(rng() * Math.min(6 + k, rest.length))
-    const [pick] = rest.splice(j, 1)
-    out.push(pick.x)
+  const rest = syllables.filter((x) => !used.has(x) && !seen.has(x)).map((x, i) => ({ plain: x, base: x, i }))
+  // Best untaken look-alike of syllable `at`: from the data's words first (stable ranking), then from the inventory
+  // (one of the closest few, by seed).
+  const rank = (list: typeof pool, base: string) => list.map((p) => ({ p, score: likeness(base, p.base) })).sort((a, b) => b.score - a.score || a.p.i - b.p.i).map((x) => x.p)
+  const ranked = own.map((s) => rank(pool, s.base))
+  const restRanked: (typeof pool)[] = [] // ranked on first need (rarely needed: the data has plenty of look-alikes)
+  let k = 0
+  const pickFor = (at: number): string | null => {
+    const hit = ranked[at].find((p) => !taken.has(p.base))
+    if (hit) { taken.add(hit.base); return hit.plain }
+    restRanked[at] ??= rank(rest, own[at].base)
+    const free = restRanked[at].filter((p) => !taken.has(p.base))
+    if (!free.length) return null
+    const pick = free[Math.floor(rng() * Math.min(6 + k++, free.length))]
+    taken.add(pick.base)
+    return pick.plain
   }
-  return shuffle(rng, [...own.map((s) => s.plain), ...out])
+  const total = Math.min(MAX_BANK_TILES, own.length * (DISTRACTORS_PER_SYLLABLE + 1))
+  const groups = own.map((s) => [s.plain])
+  const want = Math.max(0, total - own.length)
+  for (let added = 0, miss = 0; added < want && miss < own.length;) {
+    const at = (added + miss) % own.length
+    const d = pickFor(at)
+    if (d === null) { miss++; continue }
+    miss = 0
+    groups[at].push(d)
+    added++
+  }
+  return groups
+}
+
+/**
+ * The bank of toneless syllable tiles for an answer: pinyinTileGroups mixed into ONE shuffled list (deterministic per
+ * seed), never laid out syllable by syllable. The mix is redrawn until no 4 tiles in a row are exactly one syllable's own
+ * group, so a word's first row never holds just its first syllable's options.
+ */
+export function pinyinTileBank(answer: string, candidates: readonly string[], rng: Rng, inventory: readonly string[] = []): string[] {
+  const groups = pinyinTileGroups(answer, candidates, rng, inventory)
+  const all = groups.flat()
+  const key = (xs: readonly string[]) => [...xs].sort().join('|')
+  const groupKeys = new Set(groups.map(key))
+  const grouped = (bank: readonly string[]) => groups.length > 1 && bank.length > 4 && bank.some((_, i) => i + 4 <= bank.length && groupKeys.has(key(bank.slice(i, i + 4))))
+  let bank = shuffle(rng, all)
+  for (let tries = 0; tries < 50 && grouped(bank); tries++) bank = shuffle(rng, all)
+  return bank
 }
 
 // ---- the answer line as a small state machine (the component only draws it) --------------------------------------------

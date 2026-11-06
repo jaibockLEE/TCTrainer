@@ -9,7 +9,7 @@ import { recordStandaloneCharEvidence } from '../../lib/writeEvidence'
 import { Reading } from '../Reading'
 import { createWriter, loadStrokes, writerSize } from './hanziWriter'
 import { hiddenCharLabel, revealChar, type WriteView } from './writeReveal'
-import { AnswerButtons, NextButton, WordAnswer, type ExerciseProps } from './common'
+import { AnswerButtons, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
 
 type Info = Record<string, { profile?: WritingProfile; strokes?: number }>
 type Mode = 'guided' | 'blank'
@@ -146,6 +146,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
     .map((r) => gradeWriting({ checked: 1, mistakes: r.mistakes, usedDemo: r.helped, tracing: r.mode === 'guided' }))
     .filter((g): g is Grade => g !== undefined)
   const grade: Grade | undefined = grades.length ? (Math.min(...grades) as Grade) : undefined
+  useVerdictSound(done ? grade : undefined)
   const mistakes = first.reduce((n, r) => n + r.mistakes, 0)
   const anyHelped = first.some((r) => r.helped)
 

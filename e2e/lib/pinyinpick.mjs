@@ -34,17 +34,22 @@ async function continueSheet(page) {
   await clickText(page, 'Continue', '.gl-continue')
   await page.waitForFunction(() => !document.querySelector('.gl-sheet'), { timeout: 5000 }).catch(() => {})
 }
-const startLesson = async (page) => {
-  await openLessonPage(page, env.target.book, env.target.lesson)
-  if (await exists(page, '.guided-card .secondary')) await page.click('.guided-card .secondary')
-  else await page.click('.guided-card .primary')
-  await guidedUp(page)
+/** Opens the lesson and starts it fresh (Start over when a run is saved), retrying once if the lesson screen does not come up. */
+export const startLesson = async (page) => {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await openLessonPage(page, env.target.book, env.target.lesson)
+    await page.waitForSelector('.guided-card .primary', { timeout: 8000 })
+    await wait(400) // Resume / Start over settle once the saved run has been read
+    if (await exists(page, '.guided-card .secondary')) await page.click('.guided-card .secondary')
+    else await page.click('.guided-card .primary')
+    try { await guidedUp(page, 15000); return } catch (e) { if (attempt) throw e }
+  }
 }
 
 /** Sizes and order of the pinyin controls on screen. */
 const measure = (page) => page.evaluate(() => {
   const r = (e) => { const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, r: b.right } }
-  const tones = [...document.querySelectorAll('.pb-tone')].map((b) => ({ ...r(b), tone: b.dataset.tone, label: b.getAttribute('aria-label'), text: b.textContent, disabled: b.disabled, color: getComputedStyle(b).color, tag: b.tagName }))
+  const tones = [...document.querySelectorAll('.pb-tone')].map((b) => ({ ...r(b), tone: b.dataset.tone, label: b.getAttribute('aria-label'), text: b.textContent, disabled: b.disabled, color: getComputedStyle(b).color, tag: b.tagName, shape: (() => { const v = b.querySelector('svg'); const r2 = v?.getBoundingClientRect(); return v ? [r2.width, r2.height] : null })(), numSize: b.querySelector('.pb-n') ? parseFloat(getComputedStyle(b.querySelector('.pb-n')).fontSize) : null }))
   const tiles = [...document.querySelectorAll('.pb-tile')].map((b) => ({ ...r(b), tag: b.tagName, label: b.getAttribute('aria-label'), text: b.textContent, pressed: b.getAttribute('aria-pressed'), disabled: b.disabled, ghost: b.classList.contains('pb-ghost') }))
   const slots = [...document.querySelectorAll('.pb-slot')].map((b) => ({ ...r(b), tag: b.tagName, text: b.textContent, label: b.getAttribute('aria-label'), empty: b.classList.contains('pb-empty'), state: b.dataset.slotState ?? null }))
   const q = (s) => { const b = document.querySelector(s); return b ? { ...r(b), disabled: b.disabled, label: b.getAttribute('aria-label'), text: b.textContent.trim(), tag: b.tagName } : null }
@@ -56,9 +61,9 @@ function layoutChecks(tag, m, step) {
   check(`${tag}: the hint reads "Pick the sound, then its tone"`, m.hint === 'Pick the sound, then its tone', m.hint)
   check(`${tag}: an answer line with ${syl} slot(s) (one per syllable), all empty to start`, m.slots.length === syl && m.slots.every((s) => s.empty && /^Slot \d of \d, empty$/.test(s.label)), JSON.stringify(m.slots.map((s) => s.label)))
   const free = m.tiles.filter((t) => !t.ghost)
-  check(`${tag}: a bank of ${free.length} toneless syllable tiles named "syllable x", no tone marks`, free.length === step.options.length && free.length >= 4 && free.every((t) => /^syllable [a-zü]+$/.test(t.label) && !MARKS.test(t.text)), JSON.stringify(free.map((t) => t.label)))
+  check(`${tag}: a bank of ${free.length} toneless syllable tiles (4 per syllable, at most 16) named "syllable x", no tone marks`, free.length === step.options.length && free.length === Math.min(16, 4 * syl) && free.every((t) => /^syllable [a-zü]+$/.test(t.label) && !MARKS.test(t.text)), JSON.stringify(free.map((t) => t.label)))
   check(`${tag}: the tiles are real buttons`, free.every((t) => t.tag === 'BUTTON') && m.tones.every((t) => t.tag === 'BUTTON') && m.undo?.tag === 'BUTTON' && m.check?.tag === 'BUTTON')
-  check(`${tag}: one shared row of five tone buttons 1-5 in order ("tone 1" ...), each with its number and a glyph`, m.tones.length === 5 && m.tones.every((b, i) => b.tone === String(i + 1) && b.label === `tone ${i + 1}` && b.text.startsWith(String(i + 1)) && b.text.length > 1), JSON.stringify(m.tones.map((b) => b.label + '/' + b.text)))
+  check(`${tag}: one shared row of five tone buttons in order, named "tone 1" to "tone 4" and "neutral tone"; the tone shape is the big label, the number a small corner label, and the neutral tone shows a dot with no 5`, m.tones.length === 5 && m.tones.every((b, i) => b.tone === String(i + 1) && b.label === (i === 4 ? 'neutral tone' : `tone ${i + 1}`) && b.shape && b.shape[0] >= 26 && (i === 4 ? b.text === '' && b.numSize === null : b.text === String(i + 1) && b.numSize <= 11)), JSON.stringify(m.tones.map((b) => [b.label, b.text, b.shape, b.numSize])))
   check(`${tag}: the five tone buttons sit in one line, left to right`, m.tones.every((b, i) => i === 0 || (Math.abs(b.y - m.tones[0].y) < 1 && b.x > m.tones[i - 1].x)), JSON.stringify(m.tones.map((b) => [Math.round(b.x), Math.round(b.y)])))
   check(`${tag}: Undo ("Undo last syllable", with a glyph) and Check answer are there, both disabled while the line is empty`, m.undo && m.check && m.undo.disabled && m.check.disabled && m.undo.label === 'Undo last syllable' && /⌫/.test(m.undo.text) && m.check.text === 'Check answer', JSON.stringify([m.undo, m.check]))
   const all = [...free, ...m.tones, ...m.slots, m.undo, m.check]

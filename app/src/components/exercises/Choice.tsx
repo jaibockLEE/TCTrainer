@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { playWord } from '../../lib/audio'
+import { playSfx } from '../../lib/sfx'
 import { displayPinyin, meaningOptions, pinyinTilesFor } from '../../lib/distractors'
 import { gradeChoice } from '../../lib/grading'
 import { gradePinyinBuild, PICK_FAULT_NOTE, type Built, type PickFault } from '../../lib/pinyinPick'
@@ -20,20 +21,26 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
   const [shownAt] = useState(() => Date.now())
   const [answerMs, setAnswerMs] = useState(0)
 
+  /** The right/wrong sound at once (as in a lesson), then the word said once the chime is over. */
+  const announce = useCallback((ok: boolean) => {
+    playSfx(ok ? 'correct' : 'wrong')
+    setTimeout(() => playWord(word), 450)
+  }, [word])
+
   const pick = useCallback((i: number) => {
     if (picked !== null) return
     setPicked(options[i])
     setAnswerMs(Date.now() - shownAt)
-    playWord(word)
-  }, [picked, options, word, shownAt])
+    announce(options[i] === answer)
+  }, [picked, options, answer, announce, shownAt])
   useChoiceKeys(options.length, kind === 'meaning' && picked === null, pick)
 
   const submitBuilt = useCallback((built: Built[]) => {
     setPicked('built')
     setResult(gradePinyinBuild(answer, built))
     setAnswerMs(Date.now() - shownAt)
-    playWord(word)
-  }, [answer, word, shownAt])
+    announce(gradePinyinBuild(answer, built).correct)
+  }, [answer, announce, shownAt])
 
   const note = done && !correct && result?.fault ? PICK_FAULT_NOTE[result.fault] : ''
   const verdict = done ? (correct ? 'Correct!' : `Not quite.${note ? ` ${note}` : ''} Here is the answer:`) : ''

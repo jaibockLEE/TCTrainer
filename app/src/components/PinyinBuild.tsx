@@ -1,9 +1,21 @@
 import { useCallback, useState } from 'react'
 import type { Tone } from '../lib/pinyin'
-import { composeBuilt, emptyLine, gradePinyinBuild, LINE_HINT_TEXT, lineStep, readingsOf, syllablesOf, toneSyllable, TONE_MARK, type Built, type LineState, type SlotState } from '../lib/pinyinPick'
+import { composeBuilt, emptyLine, gradePinyinBuild, LINE_HINT_TEXT, lineStep, readingsOf, syllablesOf, toneSyllable, type Built, type LineState, type SlotState } from '../lib/pinyinPick'
 import { useSettings } from '../lib/settings'
 import { Reading } from './Reading'
 import './PinyinBuild.css'
+
+/** The tone drawn as its contour (flat, rising, dipping, falling) or, for the neutral tone, a dot: the main label of a tone button. */
+function ToneShape({ tone }: { tone: Tone }) {
+  return (
+    <svg className="pb-shape" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+      {tone === 5
+        ? <circle cx="12" cy="12" r="3.2" fill="currentColor" />
+        : <path d={SHAPES[tone]} fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />}
+    </svg>
+  )
+}
+const SHAPES: Record<1 | 2 | 3 | 4, string> = { 1: 'M4 8 H20', 2: 'M4 18 L20 6', 3: 'M4 7 L11 18 L20 6', 4: 'M4 6 L20 18' }
 
 const TONES: Tone[] = [1, 2, 3, 4, 5]
 const SLOT_MARK: Record<SlotState, string> = { right: '✓', tone: '≈', sound: '✗' }
@@ -118,9 +130,9 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
       </div>
       <div className="pb-tones" role="group" aria-label="Tones" data-pb-line="tones">
         {TONES.map((t) => (
-          <button key={t} type="button" className={`pb-tone tone-${t}`} data-tone={t} disabled={locked} aria-label={`tone ${t}`} onClick={() => place(t)}>
-            <span className="pb-n">{t}</span>
-            <span className="pb-glyph" aria-hidden="true">{TONE_MARK[t]}</span>
+          <button key={t} type="button" className={`pb-tone tone-${t}`} data-tone={t} disabled={locked} aria-label={t === 5 ? 'neutral tone' : `tone ${t}`} onClick={() => place(t)}>
+            {t !== 5 && <span className="pb-n" aria-hidden="true">{t}</span>}
+            <ToneShape tone={t} />
           </button>
         ))}
       </div>

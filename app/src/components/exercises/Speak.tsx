@@ -16,7 +16,7 @@ import { SpeechResult } from '../SpeechResult'
 import { WordCheckNotice } from '../WordCheckNotice'
 import { useSpeechDenied } from '../../lib/wordCheck'
 import { ToneChart } from '../ToneChart'
-import { AnswerButtons, ContinueButton, NextButton, WordAnswer, type ExerciseProps } from './common'
+import { AnswerButtons, ContinueButton, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
 
 type Phase = 'ready' | 'recording' | 'review'
 type ToneState =
@@ -187,6 +187,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const give = (g: Grade) => onGrade(g, partial ? { partialCredit: true } : undefined)
   const judgedWrong = autoGrade === Rating.Again
   const checking = tones.status === 'analyzing' || heard === 'listening'
+  // The verdict sound when the app's grade is known (partial credit is calm: no sound).
+  useVerdictSound(checking ? undefined : grade, partial)
   const gradedSyllables = expected.filter((e) => e.tone !== 5).length
 
   return (

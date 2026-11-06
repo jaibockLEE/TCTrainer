@@ -4,6 +4,8 @@ import {
   ARTIFACTS, check, clickText, dbDump, env, exists, heartsNow, leaveSummary, loadLessonJson, newPage, openLessonPage, overflow,
   DEEP, guidedUp, nap, playRun, putStore, readStep, readStore, setScheme, shot, text, wait,
 } from './harness.mjs'
+import { hearts } from './hearts.mjs'
+import { practiceSounds } from './practicesfx.mjs'
 import { pinyinPick } from './pinyinpick.mjs'
 
 // ---- dialogue + audio checks -----------------------------------------------------
@@ -205,9 +207,9 @@ export async function guidedRun() {
   check('R1 covered several step types', logA.types.length >= 5, logA.types.join(','))
   check('R1 data-step-id/data-attempt match step data', !logA.attrMismatch, logA.attrMismatch)
   const h = logA.hearts[0]
-  check('wrong answer: hearts 5 -> 4', h && h.before === 5 && h.after === 4, JSON.stringify(h))
+  check('wrong answer: the first mistake cracks a heart (10 tries -> 9)', h && h.before === 10 && h.after === 9, JSON.stringify(h))
   const w = logA.sheets.find((s) => s.title.includes('Not quite'))
-  check('wrong feedback sheet shown, mentions heart + comes back', w && /lost a heart/.test(w.text) && /come back (later|next)/.test(w.text), w?.text)
+  check('wrong feedback sheet shown, mentions heart + comes back', w && /Your heart cracked./.test(w.text) && /come back (later|next)/.test(w.text), w?.text)
   check('feedback sheet takes focus (Continue button)', logA.sheets.length > 0 && logA.sheets.every((s) => s.focusInSheet && s.focusedIsContinue), `${logA.sheets.filter((s) => !s.focusedIsContinue).length} sheets without focus`)
   check('missed step returns with data-attempt=1 and same id', logA.retries.some((r) => r.id === h?.step && r.attempt === 1), JSON.stringify(logA.retries))
   check('vocab word audio (playWord) loaded', (logA.vocabAudio ?? []).length === 0 || logA.vocabAudio.every((s) => s < 400), JSON.stringify(logA.vocabAudio))
@@ -258,7 +260,7 @@ export async function guidedRun() {
   })
   check('hearts hit 0 -> Out of hearts (1st)', (logB.ooh?.length ?? 0) >= 1 && /Out of hearts/.test(logB.ooh[0]), logB.ooh?.[0])
   console.log('R2 types:', logB.types.join(','))
-  check('Restart questions refills hearts to 5', logB.afterRestart?.hearts === 5, JSON.stringify(logB.afterRestart))
+  check('Restart questions refills every heart (5 whole hearts, 10 tries)', logB.afterRestart?.hearts === 10, JSON.stringify(logB.afterRestart))
   check('lost all hearts again -> Out of hearts (2nd)', (logB.ooh?.length ?? 0) === 2)
   check('Continue without hearts hides hearts and run proceeds', logB.afterNoHearts && !logB.afterNoHearts.heartsShown && await exists(page, '.gl-summary'), JSON.stringify(logB.afterNoHearts))
   const sum2 = await text(page, '.gl-summary')
@@ -511,6 +513,8 @@ await page.click('.guided-card .primary')
   // A fresh browser context: in this one the lesson's words are already known, so there would be no new-word drills.
   const fresh = await browser.createBrowserContext()
   await pinyinPick(fresh)
+  await hearts(fresh)
+  await practiceSounds(fresh)
   await fresh.close()
   await ctx.close()
 }

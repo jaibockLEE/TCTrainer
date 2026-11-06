@@ -13,7 +13,7 @@ describe('verdictAnnouncement (A14)', () => {
     expect(verdictAnnouncement(vocab, { correct: false, expected: 'night market' })).toBe('Not quite. The answer is night market.')
   })
   it('adds the near miss and the hearts left', () => {
-    expect(verdictAnnouncement(vocab, { correct: false, expected: '你好', nearMiss: true }, 3)).toBe('Not quite. The answer is 你好. Right words, wrong order. You lost a heart, 3 left.')
+    expect(verdictAnnouncement(vocab, { correct: false, expected: '你好', nearMiss: true }, 'Heart cracked. 9 tries left.')).toBe('Not quite. The answer is 你好. Right words, wrong order. Heart cracked. 9 tries left.')
   })
   it('does not read the whole pair list for match-pairs, only the number of mistakes', () => {
     expect(verdictAnnouncement(pairs, { correct: false, expected: 'a = b; c = d', mistakes: 3 })).toBe('Not quite. 3 wrong pairings.')
@@ -22,7 +22,7 @@ describe('verdictAnnouncement (A14)', () => {
   it('says the score for a scored speaking answer and mentions partial credit and hearts', () => {
     const speak = { id: 's', phase: 'speak', attempt: 0, type: 'speak-line' } as unknown as ExerciseStep
     expect(verdictAnnouncement(speak, { correct: true, expected: '你好', score: 78 })).toBe('Correct. Score 78.')
-    expect(verdictAnnouncement(speak, { correct: false, expected: '你好', score: 62, partial: true }, 3)).toBe('Almost there. Score 62. Partial credit, and no heart lost.')
+    expect(verdictAnnouncement(speak, { correct: false, expected: '你好', score: 62, partial: true }, 'Heart cracked. 9 tries left.')).toBe('Almost there. Score 62. Partial credit, and no heart lost.')
   })
   it('stays silent while a speaking answer waits for the learner to say how it went', () => {
     expect(verdictAnnouncement(vocab, { correct: false, expected: 'x', needsSelfReport: true })).toBe('')

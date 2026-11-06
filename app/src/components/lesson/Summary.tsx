@@ -100,7 +100,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
 
       {(summary.heartsEnabled || summary.skipped > 0) && (
         <div className="panel">
-          {summary.heartsEnabled && <p className="note">{summary.heartsLeft} heart{summary.heartsLeft === 1 ? '' : 's'} left.</p>}
+          {summary.heartsEnabled && <p className="note">{summary.heartsLeft} heart{summary.heartsLeft === 1 ? '' : 's'} left{summary.mistakes % 2 === 1 ? ' (one cracked)' : ''}, {summary.triesLeft} {summary.triesLeft === 1 ? 'try' : 'tries'} to spare.</p>}
           {summary.skipped > 0 && <p className="note">{summary.skipped} speaking step{summary.skipped === 1 ? '' : 's'} skipped.</p>}
         </div>
       )}
