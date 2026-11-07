@@ -199,7 +199,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
         <span aria-hidden="true">{ok ? '✓' : almost ? '≈' : '✗'}</span> {title}
         {replay && <button type="button" className="gl-mini" onClick={replay} aria-label="Play again">🔊</button>}
       </p>
-      {!ok && (
+      {(!ok || step.type === 'word-order') && (
         <p className="gl-sheet-answer">
           {step.type === 'match-pairs' ? 'Pairs: ' : 'Answer: '}
           <strong><Expected step={step} verdict={verdict} /></strong>
