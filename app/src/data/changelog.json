@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-11-06",
+    "title": "Sentence answers show pinyin",
+    "items": [
+      "When you miss a sentence-building question, the answer now shows the pinyin as well as the Chinese."
+    ]
+  },
+  {
     "date": "2026-11-05",
     "title": "New words one at a time, and pinyin you build",
     "items": [

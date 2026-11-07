@@ -124,6 +124,10 @@ function Expected({ step, verdict }: { step: ExerciseStep; verdict: Verdict }) {
     const seg = step.segs[step.blank]
     return <>{seg.h}{seg.p && <> (<Reading pinyin={seg.p} />)</>}</>
   }
+  if (step.type === 'word-order') {
+    const pinyin = step.answer.map((s) => s.p).filter(Boolean).join(' ')
+    return <><Mixed text={verdict.expected} />{pinyin && <> (<Reading pinyin={pinyin} />)</>}</>
+  }
   return <Mixed text={verdict.expected} />
 }
 
