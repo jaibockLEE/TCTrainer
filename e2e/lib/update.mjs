@@ -26,7 +26,12 @@ async function launch(hook, { width = 390, scheme = 'light', reduceMotion = true
   await page.goto(env.base + '/', { waitUntil: 'load' })
   return page
 }
-const dialogUp = (page) => page.$('[role="dialog"][aria-modal="true"]').then((e) => !!e)
+// The apply reloads the page, which destroys the execution context of a query that is in flight: look again once the new page is up.
+const dialogUp = async (page) => {
+  for (let i = 0; ; i++) {
+    try { return !!(await page.$('[role="dialog"][aria-modal="true"]')) } catch (e) { if (i >= 5 || !/context|navigat|detached/i.test(String(e))) throw e; await wait(250) }
+  }
+}
 const waitDialog = (page, timeout = 15000) => page.waitForSelector('[role="dialog"][aria-modal="true"]', { timeout })
 const waitNoDialog = (page, timeout = 15000) => page.waitForFunction(() => !document.querySelector('[role="dialog"][aria-modal="true"]'), { timeout })
 const applies = (page) => page.evaluate(() => { try { return JSON.parse(localStorage.getItem('tctrainer.update.applies') ?? '[]').length } catch { return -1 } })
