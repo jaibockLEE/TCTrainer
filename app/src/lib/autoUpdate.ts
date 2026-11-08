@@ -30,7 +30,7 @@ export function routeFor(view: { name: string; page?: unknown }): UpdateRoute {
     case 'progress': return 'progress'
     case 'friends': return 'friends'
     case 'settings': return view.page ? 'other' : 'settings-list'
-    case 'guided': case 'review': return 'run'
+    case 'guided': case 'review': case 'sentences': return 'run'
     default: return 'other'
   }
 }

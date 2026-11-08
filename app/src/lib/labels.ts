@@ -7,7 +7,7 @@
 //   Review          Words that are due today, scheduled by spaced repetition. Button: "Review 12 due words".
 //   Weak words      Words you often miss. Button: "Practice 4 weak words". (The owner kept "Weak words"; "Tricky words" was declined.)
 //   Practice        A flashcard drill on one skill. Group heading "Practice by skill"; items are named by the skill
-//                   (Pinyin, Meaning, Speaking, Writing, Flashcards). Never "quiz" or "exercise" in the UI.
+//                   (Pinyin, Meaning, Speaking, Writing, Flashcards, Sentences). Never "quiz" or "exercise" in the UI.
 //   Caught up       The chip on a skill row when nothing is left in that drill today.
 //   Study           The name of the main tab (kept; it is not also used as a section heading).
 //   Group           A set of friends or a class on the leaderboard; a teacher creates it and shares a code.
@@ -136,13 +136,14 @@ export const TEACHER_ACCESS = {
   adminsFull: 'You have reached the most admins you can have.',
 } as const
 
-/** The five skill drills. `Exercise` ids in lib/exercises.ts stay `pinyin | meaning | speaking | writing | flashcards`. */
+/** The six skill drills. `Exercise` ids in lib/exercises.ts stay `pinyin | meaning | speaking | writing | flashcards`; Sentences (tap the words into order) is its own drill, see SENTENCE_DRILL. */
 export const SKILL_DRILLS = {
   pinyin: 'Pinyin',
   meaning: 'Meaning',
   speaking: 'Speaking',
   writing: 'Writing',
   flashcards: 'Flashcards',
+  sentences: 'Sentences',
 } as const
 
 export const BUTTONS = {

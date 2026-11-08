@@ -3,7 +3,7 @@ import { State } from 'ts-fsrs'
 import { db, type StudyCard } from '../lib/db'
 import { updateSettings, useSettings } from '../lib/settings'
 import type { SessionOptions } from '../App'
-import { EXERCISES, type Exercise } from '../lib/exercises'
+import { EXERCISES, SENTENCE_DRILL, type Exercise } from '../lib/exercises'
 import { useMastery } from '../lib/mastery'
 import { dailyProgress, type DailyProgress } from '../lib/goal'
 import { dueAll, exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
@@ -33,11 +33,13 @@ interface Props {
   onStart: (title: string, cards: StudyCard[], options?: SessionOptions) => void
   onOpenLesson: (book: number, lesson: number) => void
   onGuided: (book: number, lesson: number) => void
+  /** Opens the Sentences drill (tap the words of a dialogue line into order). */
+  onSentences?: () => void
   onOpenProgress: () => void
   onOpenSettings?: () => void
 }
 
-export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSettings }: Props) {
+export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgress, onOpenSettings }: Props) {
   const settings = useSettings()
   const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
   const [weak, setWeak] = useState<StudyCard[]>([])
@@ -169,6 +171,18 @@ export function Home({ onStart, onOpenLesson, onGuided, onOpenProgress, onOpenSe
               </li>
             )
           })}
+          {onSentences && (
+            <li key={SENTENCE_DRILL.id}>
+              <button className="exercise" disabled={!settings.activeLessons.length} onClick={onSentences}>
+                <span className="exercise-icon" lang="zh-TW" aria-hidden="true">{SENTENCE_DRILL.icon}</span>
+                <span className="exercise-text">
+                  <strong>{SENTENCE_DRILL.name}</strong>
+                  <small>{SENTENCE_DRILL.description}</small>
+                </span>
+                <span className="exercise-counts">{!settings.activeLessons.length && <span className="note">Tick a lesson</span>}</span>
+              </button>
+            </li>
+          )}
         </ul>
       </div>}
 

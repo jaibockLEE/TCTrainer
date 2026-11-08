@@ -11,6 +11,7 @@ import { MoveNotice } from './components/MoveNotice'
 import { NotificationPrompt } from './components/NotificationPrompt'
 import { ProgressView } from './components/ProgressView'
 import { Review } from './components/Review'
+import { SentenceBuild } from './components/SentenceBuild'
 import { SettingsView } from './components/SettingsView'
 import { StreakChip } from './components/StreakChip'
 import { useSettingsHistory } from './components/useSettingsHistory'
@@ -42,6 +43,7 @@ type View =
   | { name: 'lesson'; book: number; lesson: number }
   | { name: 'review'; title: string; cards: StudyCard[]; options: SessionOptions; back: View }
   | { name: 'guided'; book: number; lesson: number; back: View }
+  | { name: 'sentences'; back: View }
   | { name: 'progress' }
   | { name: 'settings'; page?: SettingsPage }
   | { name: 'friends' }
@@ -111,6 +113,15 @@ function AppMain() {
     )
   }
 
+  if (view.name === 'sentences') {
+    return (
+      <main className="app guided-app">
+        <AppStatus />
+        <SentenceBuild onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
+      </main>
+    )
+  }
+
   if (view.name === 'review') {
     return (
       <main className="app">
@@ -133,7 +144,7 @@ function AppMain() {
       </header>
       <main>
         {(view.name === 'home' || (view.name === 'friends' && !friends)) && (
-          <Home key={homeKey} onOpenProgress={() => setView({ name: 'progress' })} onOpenSettings={() => setView({ name: 'settings' })} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />
+          <Home key={homeKey} onSentences={() => setView((back) => ({ name: 'sentences', back }))} onOpenProgress={() => setView({ name: 'progress' })} onOpenSettings={() => setView({ name: 'settings' })} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />
         )}
         {view.name === 'lesson' && (
           <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onBack={() => setView({ name: 'home' })} />

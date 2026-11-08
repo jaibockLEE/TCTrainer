@@ -79,6 +79,7 @@ describe('helpers', () => {
     expect(routeFor({ name: 'progress' })).toBe('progress')
     expect(routeFor({ name: 'friends' })).toBe('friends')
     expect(routeFor({ name: 'settings' })).toBe('settings-list')
+    expect(routeFor({ name: 'sentences' })).toBe('run')
     expect(routeFor({ name: 'settings', page: 'sound' })).toBe('other')
     expect(routeFor({ name: 'guided' })).toBe('run')
     expect(routeFor({ name: 'review' })).toBe('run')

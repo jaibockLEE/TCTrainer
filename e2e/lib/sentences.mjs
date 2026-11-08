@@ -159,5 +159,57 @@ export async function sentences() {
   check('with "Include full sentences" off no sentence item appears', !(await exists(page, '.sentence-card')) && !/sentence/.test((await text(page, '.review-done')) ?? ''))
   await page.close()
 
+  await sentenceBuild(ctx)
   await ctx.close()
+}
+
+/** Practice by skill -> Sentences: tap the Chinese words of a dialogue line into order (the lesson's word-order question). */
+async function sentenceBuild(ctx) {
+  console.log('\n== Practice by skill: Sentences (word order) ==')
+  const sfxCorrect = 523.25, sfxWrong = 311.13
+  for (const [width, scheme] of [[390, 'light'], [320, 'dark']]) {
+    const page = await newPage(ctx, { width, scheme, tag: `SB-${scheme}-${width}` })
+    await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), { activeLessons: [env.target.id], autoplay: false })
+    await page.reload({ waitUntil: 'networkidle0' })
+    await page.waitForSelector('.home[data-ready]')
+    await seedReturning(page)
+    await page.waitForSelector('.exercise-list')
+    await clickText(page, 'Sentences', '.exercise')
+    await page.waitForSelector('.sb .st-tile', { timeout: 15000 })
+    check(`Sentences (${scheme} ${width}): shows the English and a word bank`, !!(await text(page, '.st-english')) && (await page.$$('.sb .st-tile')).length >= 3)
+    await checkFits(check, `Sentences question fits at ${width} ${scheme}`, page)
+    const at = await page.evaluate(() => window.__sfx.length)
+    for (let i = 0; i < 30; i++) {
+      const t = await page.$('[aria-label="Word bank"] button.st-tile:not([disabled])')
+      if (!t) break
+      await tap(page, '[aria-label="Word bank"] button.st-tile:not([disabled])')
+      await wait(80)
+    }
+    await tap(page, '.gl-footer .primary')
+    await page.waitForSelector('.gl-sheet', { timeout: 5000 })
+    await wait(300)
+    const title = (await text(page, '.gl-sheet-title')) ?? ''
+    const heard = await page.evaluate((i) => window.__sfx.slice(i), at)
+    check('Sentences: checking plays the matching sound', heard[0] === (/Correct/.test(title) ? sfxCorrect : sfxWrong), JSON.stringify([title, heard]))
+    const ans = (await text(page, '[data-testid=sb-answer]')) ?? ''
+    check('Sentences: the answer shows hanzi, pinyin and English', /[㐀-鿿]/.test(ans) && /[a-zāáǎàēéěèīíǐìōóǒòūúǔù]/i.test(ans) && ans.length > 8, ans)
+    await checkFits(check, `Sentences feedback fits at ${width} ${scheme}`, page)
+    const days = (await dbDump(page)).days ?? []
+    check('Sentences: the answer counts for today and XP is attributed to the lesson', days.some((d) => (d.answers?.lesson ?? 0) >= 1) && (!/Correct/.test(title) || days.some((d) => d.xpByLesson?.[env.target.id] > 0)), JSON.stringify(days.map((d) => [d.answers, d.xpByLesson])))
+    await snap(page, `build-${scheme}-${width}`)
+    await page.close()
+  }
+
+  // Nothing ticked: the row is disabled with a hint.
+  const page = await newPage(ctx, { tag: 'SB-empty' })
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.evaluate(() => localStorage.setItem('tctrainer.settings', JSON.stringify({ activeLessons: [] })))
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]')
+  await seedReturning(page)
+  await page.waitForSelector('.exercise-list')
+  const off = await page.evaluate(() => [...document.querySelectorAll('.exercise')].find((b) => /Sentences/.test(b.textContent))?.disabled)
+  check('Sentences: with no ticked lesson the row is disabled', off === true)
+  await page.close()
 }
