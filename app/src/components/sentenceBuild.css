@@ -1,0 +1,8 @@
+/* Sentences drill (components/SentenceBuild.tsx). The question and feedback sheet use the guided lesson's styles. */
+.sb .sb-count { font-size: 0.9rem; color: var(--muted); min-width: 4.5ch; text-align: right; }
+.sb .card-tags { margin: 4px 0 8px; }
+.sb-answer { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); overflow-wrap: anywhere; }
+.sb-answer p { margin: 2px 0; }
+.sb-answer-hanzi { font-size: 1.25rem; }
+.sb-answer-english { color: color-mix(in srgb, var(--muted) 60%, var(--text)); }
+.sb-empty .note { max-width: 32ch; margin-inline: auto; }

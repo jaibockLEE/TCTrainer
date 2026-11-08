@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { BUTTONS, dueLabel, lessonCount, lessonRowLabel, lessonRowName, plural, SKILL_DRILLS, TABS, weakLabel } from './labels'
-import { EXERCISES } from './exercises'
+import { EXERCISES, SENTENCE_DRILL } from './exercises'
 
 describe('labels helpers', () => {
   it('pluralises the due and weak buttons', () => {
@@ -25,9 +25,9 @@ describe('labels helpers', () => {
     expect(lessonRowLabel(true)).toBe('Do again')
     expect(lessonRowName(lessonRowLabel(true), 2, 3).startsWith('Do again')).toBe(true)
   })
-  it('the five skill drills keep their ids and take the glossary names', () => {
+  it('the skill drills keep their ids and take the glossary names', () => {
     expect(EXERCISES.map((e) => e.id)).toEqual(['pinyin', 'meaning', 'speaking', 'writing', 'flashcards'])
-    expect(EXERCISES.map((e) => e.name)).toEqual(Object.values(SKILL_DRILLS))
+    expect([...EXERCISES, SENTENCE_DRILL].map((e) => e.name)).toEqual(Object.values(SKILL_DRILLS))
   })
   it('keeps the tab names', () => {
     expect(Object.values(TABS)).toEqual(['Study', 'Progress', 'Friends', 'Settings'])

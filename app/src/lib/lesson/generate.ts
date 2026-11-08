@@ -85,6 +85,21 @@ function isAudioStep(s: PlanStep): boolean {
   return false
 }
 
+/** The chunks a word-order sentence is built from (punctuation is not a tile). */
+const tilesOf = (segs: readonly Seg[]) => segs.filter((s) => !isPunct(s))
+
+/**
+ * A word-order step for one sentence (null with fewer than 2 or more than MAX_TILES word tiles). Used by the plan below and
+ * by the standalone Sentences drill (lib/sentenceBuild.ts), so both build the same question.
+ */
+export function buildWordOrderStep(
+  id: string, phase: Block, dc: DistractCtx, lesson: LessonFile, segs: readonly Seg[], prompt: Ex<'word-order'>['prompt'], lineId?: string,
+): Ex<'word-order'> | null {
+  const answer = tilesOf(segs).map((s) => ({ ...s }))
+  if (answer.length < 2 || answer.length > MAX_TILES) return null
+  return { id, type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer, undefined, segs.filter(isPunct)) }
+}
+
 export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   const cfg = lesson.generate ?? {}
   const rng = ctx.rng
@@ -293,7 +308,6 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   }
 
   // ------------------------------------------------------------- sentences
-  const tilesOf = (segs: readonly Seg[]) => segs.filter((s) => !isPunct(s))
   const copySegs = (segs: readonly Seg[]) => segs.map((s) => ({ ...s }))
 
   function cloze(ref: string, phase: Block, segs: readonly Seg[], blank: number, english: string, media: { audio?: ClipRef; tts?: string }, lineId?: string): Ex<'cloze'> | null {
@@ -306,9 +320,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   }
 
   function wordOrder(ref: string, phase: Block, segs: readonly Seg[], prompt: Ex<'word-order'>['prompt'], lineId?: string): Ex<'word-order'> | null {
-    const answer = copySegs(tilesOf(segs))
-    if (answer.length < 2 || answer.length > MAX_TILES) return null
-    return { id: uid(`word-order:${ref}`), type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer, undefined, segs.filter(isPunct)) }
+    return buildWordOrderStep(uid(`word-order:${ref}`), phase, dc, lesson, segs, prompt, lineId)
   }
 
   function listenPick(l: DialogueLine, ask: 'line' | 'translation'): Ex<'listen-pick'> | null {

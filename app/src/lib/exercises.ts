@@ -20,3 +20,9 @@ export function skillsFor(exercise: Exercise): Skill[] {
 export function exerciseOf(skill: Skill): Exercise {
   return FLASHCARD_SKILLS.includes(skill) ? 'flashcards' : (skill as Exercise)
 }
+
+/**
+ * Sentences: put the Chinese words of a dialogue line in order (the lesson's word-order question). It has no flashcards or
+ * schedule, so it is not an `Exercise` id; the Study screen lists it after the five card drills (components/SentenceBuild.tsx).
+ */
+export const SENTENCE_DRILL = { id: 'sentences', name: SKILL_DRILLS.sentences, icon: '句', description: 'English → tap the Chinese words in order' } as const
