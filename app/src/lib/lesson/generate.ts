@@ -308,7 +308,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   function wordOrder(ref: string, phase: Block, segs: readonly Seg[], prompt: Ex<'word-order'>['prompt'], lineId?: string): Ex<'word-order'> | null {
     const answer = copySegs(tilesOf(segs))
     if (answer.length < 2 || answer.length > MAX_TILES) return null
-    return { id: uid(`word-order:${ref}`), type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer) }
+    return { id: uid(`word-order:${ref}`), type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer, undefined, segs.filter(isPunct)) }
   }
 
   function listenPick(l: DialogueLine, ask: 'line' | 'translation'): Ex<'listen-pick'> | null {

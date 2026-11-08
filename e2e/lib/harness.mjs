@@ -374,7 +374,7 @@ async function act(page, step, how) {
       used.add(i); order.push(i)
     }
     // 'scramble': a bank distractor first, then the answer tiles reversed (gives misplaced + absent tiles).
-    const stray = step.bank.findIndex((_, k) => !used.has(k))
+    const stray = step.bank.findIndex((b, k) => !used.has(k) && b.p !== '')
     const clicks = how === 'wrong' ? [order[0]] : how === 'scramble' ? [...(stray >= 0 ? [stray] : []), ...[...order].reverse()] : order
     for (const i of clicks) { await kids[i].evaluate((e) => e.scrollIntoView({ block: 'center' })); await kids[i].click(); await nap(page, 5, 40) }
     if (how === 'wrong' && step.answer.length === 1) throw new Error('cannot miss a 1-tile word-order')

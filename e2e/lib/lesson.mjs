@@ -100,7 +100,7 @@ function feedbackProbe(prefix) {
   return {
     res,
     decideFor: (step) => {
-      if (!seen.scramble && step.type === 'word-order' && step.answer.length >= 2 && step.bank.length > step.answer.length) { seen.scramble = true; return 'scramble' }
+      if (!seen.scramble && step.type === 'word-order' && step.answer.length >= 2 && step.bank.filter((b) => b.p !== '').length > step.answer.length) { seen.scramble = true; return 'scramble' }
       if (!seen.cloze && step.type === 'cloze') { seen.cloze = true; return 'wrong' }
       return null
     },
@@ -109,6 +109,15 @@ function feedbackProbe(prefix) {
       if (step?.type === 'word-order' && seen.scramble && !res.tiles) {
         res.tiles = await page.$$eval('[data-tile-status]', (els) => els.map((e) => ({ s: e.dataset.tileStatus, l: e.getAttribute('aria-label') })))
         res.legend = !!(await page.$('[data-testid=tile-legend]'))
+        res.missing = await page.$$eval('[data-tile-missing]', (els) => els.map((e) => e.getAttribute('aria-label')))
+        res.missingLegend = !!(await page.$('[data-testid=tile-legend-missing]'))
+        res.punct = await page.$$eval('.st-tile-punct', (els) => els.map((e) => ({ l: e.getAttribute('aria-label'), s: e.dataset.tileStatus ?? null, reading: !!e.querySelector('.reading') })))
+        res.sheetPinyin = await page.evaluate(() => {
+          const el = document.querySelector('.gl-sheet-pinyin'); if (!el) return null
+          const a = document.querySelector('.gl-sheet-answer strong')
+          const r = el.getBoundingClientRect()
+          return { text: el.textContent, block: getComputedStyle(el).display === 'block', wrapped: /^\(.+\)$/.test(el.textContent), inside: r.left >= -1 && r.right <= innerWidth + 1, noXScroll: document.documentElement.scrollWidth <= innerWidth, above: a ? el.getBoundingClientRect().top >= a.getBoundingClientRect().top : true }
+        })
         await shot(page, `${prefix}-wordorder-colours`)
       }
       if (step?.type === 'cloze' && seen.cloze && !res.cloze) {
@@ -132,6 +141,12 @@ function feedbackChecks(tag, res) {
     !!res.tiles && res.tiles.some((t) => t.s === 'misplaced') && res.tiles.some((t) => t.s === 'absent'), JSON.stringify(res.tiles))
   check(`${tag}: tiles are labelled and a legend is shown`,
     !!res.tiles && res.tiles.every((t) => /right word, right place|right word, wrong place|not in this sentence/.test(t.l)) && res.legend, JSON.stringify(res.tiles))
+  check(`${tag}: unplaced answer words are highlighted yellow with a label and a legend entry (when any were left out)`,
+    !!res.missing && (res.missing.length === 0 ? !res.missingLegend : res.missingLegend && res.missing.every((l) => /missing from your answer/.test(l))), JSON.stringify([res.missing, res.missingLegend]))
+  check(`${tag}: punctuation tiles show no pinyin and no right/wrong status`,
+    !!res.punct && res.punct.every((t) => !t.reading && t.s === null && /punctuation mark/.test(t.l)), JSON.stringify(res.punct))
+  check(`${tag}: feedback sheet puts "(pinyin)" on its own line, whole and inside the screen`,
+    !!res.sheetPinyin && res.sheetPinyin.block && res.sheetPinyin.wrapped && res.sheetPinyin.inside && res.sheetPinyin.noXScroll, JSON.stringify(res.sheetPinyin))
   const c = res.cloze
   check(`${tag}: cloze reveal shows the correct word in the gap, its reading, and what was picked`,
     !!c && c.gap.includes(c.want.h) && c.picked.startsWith('You picked') && c.sheet.includes(c.want.h),

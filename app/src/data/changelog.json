@@ -3,7 +3,10 @@
     "date": "2026-11-06",
     "title": "Sentence answers show pinyin",
     "items": [
-      "Sentence-building questions now show the answer with its pinyin after you check, whether you got it right or not."
+      "Sentence-building questions now show the answer with its pinyin after you check, whether you got it right or not.",
+      "The pinyin under the answer now sits on its own line, so it no longer breaks right after the opening bracket.",
+      "Sentence-building questions now give you the sentence's punctuation marks as tiles, and leaving them out or misplacing them is never marked wrong.",
+      "After a wrong sentence answer, the words you forgot to place light up yellow in the word bank."
     ]
   },
   {

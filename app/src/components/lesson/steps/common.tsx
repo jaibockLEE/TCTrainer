@@ -51,7 +51,7 @@ import { getSettings, useSettings } from '../../../lib/settings'
 import { Reading } from '../../Reading'
 import { MarkedReading } from '../MarkedReading'
 import type { TileStatus } from '../../../lib/lesson/tiles'
-import { TILE_LABEL } from '../../../lib/lesson/tiles'
+import { isPunctTile, MISSING_LABEL, TILE_LABEL } from '../../../lib/lesson/tiles'
 import './steps.css'
 
 export type { StepResponse, Verdict }
@@ -333,31 +333,36 @@ export function ChoiceList({ items, label, graded, rightIndex, onChoose }: {
 
 // ---- tiles --------------------------------------------------------------
 
-export interface Tile { key: string; seg: Seg; used?: boolean; /** Wordle-style result of a wrong answer. */ status?: TileStatus }
+export interface Tile { key: string; seg: Seg; used?: boolean; /** Wordle-style result of a wrong answer. */ status?: TileStatus; /** Bank tile the answer needed but the learner left out (after a wrong check). */ missing?: boolean }
 
 const TILE_MARK: Record<TileStatus, string> = { right: '✓', misplaced: '↔', absent: '✗' }
 
 /** A word tile; a real button, Space/Enter toggles it. With `status` it shows the result (colour + mark + label). */
-export function TileButton({ seg, onClick, disabled, state = 'idle', showReading = true, status }: {
+export function TileButton({ seg, onClick, disabled, state = 'idle', showReading = true, status, missing }: {
   seg: Seg
+  missing?: boolean
   showReading?: boolean
   onClick: () => void
   disabled?: boolean
   state?: OptionState
   status?: TileStatus
 }) {
+  const punct = isPunctTile(seg)
+  const label = status ? `${seg.h}, ${TILE_LABEL[status]}` : missing ? `${seg.h}, ${MISSING_LABEL}` : punct ? `${seg.h}, punctuation mark` : seg.h
   return (
     <button
       type="button"
-      className={`st-tile st-${state}${status ? ` st-t-${status}` : ''}`}
+      className={`st-tile st-${state}${status ? ` st-t-${status}` : ''}${missing ? ' st-t-missing' : ''}${punct ? ' st-tile-punct' : ''}`}
       onClick={onClick}
       disabled={disabled}
-      aria-label={status ? `${seg.h}, ${TILE_LABEL[status]}` : seg.h}
+      aria-label={label}
       data-tile-status={status}
+      data-tile-missing={missing ? 'true' : undefined}
     >
       <Hanzi text={seg.h} />
       {showReading && seg.p ? <Reading pinyin={seg.p} /> : null}
       {status && <span className="st-tile-mark" aria-hidden="true">{TILE_MARK[status]}</span>}
+      {missing && <span className="st-tile-mark" aria-hidden="true">+</span>}
     </button>
   )
 }
@@ -380,7 +385,7 @@ export function TileBank({ tiles, onTap, disabled, label, state, live, empty, sh
       {tiles.map((t) =>
         t.used
           ? <span key={t.key} className="st-tile st-ghost" aria-hidden="true"><Hanzi text={t.seg.h} /></span>
-          : <TileButton key={t.key} seg={t.seg} state={state} status={t.status} showReading={showReading} disabled={disabled} onClick={() => onTap(t.key)} />,
+          : <TileButton key={t.key} seg={t.seg} state={state} status={t.status} missing={t.missing} showReading={showReading} disabled={disabled} onClick={() => onTap(t.key)} />,
       )}
     </div>
   )

@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import type { Seg } from '../../../lib/lesson/types'
-import { missingTiles, tileFeedback } from '../../../lib/lesson/tiles'
+import { isPunctTile, missingBankKeys, missingTiles, MISSING_LABEL, tileFeedback } from '../../../lib/lesson/tiles'
 import { showReading } from './reading'
 import {
   ClipControls, Mixed, Prompt, TextHint, TileBank, useCheckable, useClip, useStopwatch, usePromptFocus,
@@ -51,8 +51,13 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     [wrong, order, bank, step.answer],
   )
   const missing = wrong ? missingTiles(order.map((k) => bank[Number(k)].seg), step.answer) : 0
-  const answerTiles: Tile[] = order.map((k, i) => ({ key: k, seg: bank[Number(k)].seg, status: statuses?.[i] }))
-  const bankTiles: Tile[] = bank.map((t) => ({ ...t, used: order.includes(t.key) }))
+  // Punctuation tiles can be placed but are not graded, so they get no right/wrong status.
+  const answerTiles: Tile[] = order.map((k, i) => {
+    const seg = bank[Number(k)].seg
+    return { key: k, seg, status: isPunctTile(seg) ? undefined : statuses?.[i] }
+  })
+  const missingKeys = useMemo(() => (wrong ? missingBankKeys(bank, order, step.answer) : new Set<string>()), [wrong, bank, order, step.answer])
+  const bankTiles: Tile[] = bank.map((t) => ({ ...t, used: order.includes(t.key), missing: missingKeys.has(t.key) }))
   const reading = showReading(step, graded)
   const state = graded ? (feedback.correct ? 'right' : 'wrong') : undefined
 
@@ -84,6 +89,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
           <span><b className="st-t-right" aria-hidden="true">✓</b> right place</span>
           <span><b className="st-t-misplaced" aria-hidden="true">↔</b> wrong place</span>
           <span><b className="st-t-absent" aria-hidden="true">✗</b> not in sentence</span>
+          {missingKeys.size > 0 && <span data-testid="tile-legend-missing"><b className="st-t-missing" aria-hidden="true">+</b> {MISSING_LABEL}</span>}
         </div>
       )}
       {missing > 0 && <p className="st-missing" role="status">{missing} block{missing === 1 ? '' : 's'} missing.</p>}

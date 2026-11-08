@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { missingTiles, tileFeedback } from './tiles'
+import { isPunctTile, missingBankKeys, missingTiles, tileFeedback } from './tiles'
 
 const s = (...hs: string[]) => hs.map((h) => ({ h, p: '' }))
 
@@ -45,5 +45,36 @@ describe('missingTiles', () => {
     expect(missingTiles(s('我', '愛', '你', '他'), s('我', '愛', '你'))).toBe(0)
     expect(missingTiles(s('我'), s('我', '愛', '。'))).toBe(1)
     expect(missingTiles(s('我', '，'), s('我', '愛'))).toBe(1)
+  })
+})
+
+describe('isPunctTile', () => {
+  it('is true only for punctuation-only tiles', () => {
+    expect(isPunctTile({ h: '，', p: '' })).toBe(true)
+    expect(isPunctTile({ h: '？', p: '' })).toBe(true)
+    expect(isPunctTile({ h: '我', p: 'wǒ' })).toBe(false)
+  })
+})
+
+describe('missingBankKeys', () => {
+  const bank = (...hs: string[]) => hs.map((h, i) => ({ key: String(i), seg: { h, p: h === '，' || h === '。' ? '' : 'x' } }))
+  it('marks unplaced bank words the answer needs, not distractors', () => {
+    const b = bank('我', '愛', '你', '他')
+    expect([...missingBankKeys(b, ['0'], s('我', '愛', '你'))].sort()).toEqual(['1', '2'])
+  })
+  it('never marks punctuation, placed or not', () => {
+    const b = bank('我', '，', '愛', '。')
+    expect([...missingBankKeys(b, [], s('我', '愛'))].sort()).toEqual(['0', '2'])
+  })
+  it('counts duplicates: one placed 我 leaves one of the two missing', () => {
+    const b = bank('我', '愛', '我')
+    expect([...missingBankKeys(b, ['0'], s('我', '愛', '我'))].sort()).toEqual(['1', '2'])
+  })
+  it('a wrongly placed word still counts as placed; nothing is missing when all are placed', () => {
+    const b = bank('愛', '我', '他')
+    expect(missingBankKeys(b, ['0', '1'], s('我', '愛')).size).toBe(0)
+  })
+  it('台 and 臺 match', () => {
+    expect(missingBankKeys(bank('台灣'), [], s('臺灣')).size).toBe(1)
   })
 })

@@ -70,6 +70,10 @@
 .st-tile.st-t-right { border-color: var(--good); background: color-mix(in srgb, var(--good) 22%, var(--surface)); box-shadow: 0 2px 0 var(--good); }
 .st-tile.st-t-misplaced { border-color: var(--started-edge); background: color-mix(in srgb, var(--started) 40%, var(--surface)); box-shadow: 0 2px 0 var(--started-edge); }
 .st-tile.st-t-absent { border-color: var(--again); background: color-mix(in srgb, var(--again) 22%, var(--surface)); box-shadow: 0 2px 0 var(--again); }
+.st-tile.st-t-missing { border-color: var(--started-edge); border-style: dashed; background: color-mix(in srgb, var(--started) 40%, var(--surface)); box-shadow: 0 2px 0 var(--started-edge); }
+.st-tile.st-t-missing .reading, .st-tile.st-t-missing .reading span { color: var(--text); }
+.st-tile.st-t-missing .st-tile-mark { color: var(--text); }
+.st-tile-punct { min-width: 36px; padding-left: 8px; padding-right: 8px; }
 .st-tile.st-t-right .st-tile-mark { color: var(--good); }
 .st-tile.st-t-misplaced .st-tile-mark { color: var(--text); }
 .st-tile.st-t-absent .st-tile-mark { color: var(--again); }
@@ -79,6 +83,7 @@
 .st-legend b { display: inline-block; min-width: 1.3em; text-align: center; border: 2px solid; border-radius: 6px; margin-right: 4px; font-weight: 700; }
 .st-legend .st-t-right { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 22%, var(--surface)); }
 .st-legend .st-t-misplaced { border-color: var(--started-edge); color: var(--text); background: color-mix(in srgb, var(--started) 40%, var(--surface)); }
+.st-legend .st-t-missing { border-color: var(--started-edge); border-style: dashed; color: var(--text); background: color-mix(in srgb, var(--started) 40%, var(--surface)); }
 .st-legend .st-t-absent { border-color: var(--again); color: var(--again); background: color-mix(in srgb, var(--again) 22%, var(--surface)); }
 .st-missing { margin: 0; text-align: center; font-weight: 600; color: var(--muted); }
 .st-stimulus .st-picked .st-hanzi { font-size: 1.4rem; }

@@ -67,6 +67,11 @@
 .gl-sheet-right .gl-sheet-title { color: var(--good); }
 .gl-sheet-wrong .gl-sheet-title { color: var(--again); }
 .gl-sheet-answer { margin: 4px 0; }
+/* Word-order answer: the reading sits on its own line, so "(pinyin)" wraps as a unit and never splits after the bracket. */
+.gl-sheet-pinyin { display: block; font-weight: 400; overflow-wrap: anywhere; }
+/* .reading is normally an unbreakable inline-flex box, which is what let the line break right after "(". Inline here, so the text wraps at spaces. */
+.gl-sheet-pinyin .reading { display: inline; }
+.gl-sheet-pinyin .reading .zhuyin { margin-left: 0.6em; }
 .gl-sheet-note { margin: 4px 0; color: color-mix(in srgb, var(--muted) 60%, var(--text)); font-size: 0.9rem; }
 .gl-sheet .gl-continue { margin-top: 10px; }
 @keyframes gl-slide { from { transform: translateY(100%); } to { transform: none; } }

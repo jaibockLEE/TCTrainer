@@ -323,17 +323,32 @@ describe('buildPlan: dialogue and grammar generators', () => {
         }
   })
 
-  it('word-order has no punctuation tiles; the bank adds 1-3 extras that are not answer chunks', () => {
+  it('word-order answers have no punctuation; the bank adds 1-3 extras plus exactly the line punctuation marks', () => {
+    const lesson = bigLesson()
+    const lines = new Map(lesson.dialogues.flatMap((d) => d.lines).map((l) => [l.id, l]))
+    const count = (hs: string[]) => hs.reduce<Record<string, number>>((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 1 }), {})
+    let withMarks = 0
     for (let seed = 1; seed <= 10; seed++)
-      for (const s of buildPlan(bigLesson(), ctx(seed, { maxExercises: 999 })))
+      for (const s of buildPlan(lesson, ctx(seed, { maxExercises: 999 })))
         if (s.type === 'word-order') {
           expect(s.answer.every((t) => t.p !== '')).toBe(true)
-          expect(s.bank.length - s.answer.length).toBeGreaterThanOrEqual(1)
-          expect(s.bank.length - s.answer.length).toBeLessThanOrEqual(3)
+          const marks = s.bank.filter((t) => t.p === '')
+          const words = s.bank.filter((t) => t.p !== '')
+          expect(words.length - s.answer.length).toBeGreaterThanOrEqual(1)
+          expect(words.length - s.answer.length).toBeLessThanOrEqual(3)
           const answerH = new Set(s.answer.map((t) => t.h))
-          expect(s.bank.filter((t) => answerH.has(t.h)).map((t) => t.h).sort()).toEqual(s.answer.map((t) => t.h).sort())
+          expect(words.filter((t) => answerH.has(t.h)).map((t) => t.h).sort()).toEqual(s.answer.map((t) => t.h).sort())
+          const line = s.lineId ? lines.get(s.lineId) : undefined
+          if (line?.segs) {
+            expect(count(marks.map((t) => t.h))).toEqual(count(line.segs.filter((t) => t.p === '').map((t) => t.h)))
+            if (marks.length) withMarks++
+          }
           expect(gradeStep(s, { placed: s.answer }).correct).toBe(true)
+          // Punctuation is optional: placing it anywhere (or leaving it out) does not change the grade.
+          expect(gradeStep(s, { placed: [...marks, ...s.answer] }).correct).toBe(true)
+          expect(gradeStep(s, { placed: [...s.answer.slice(0, 1), ...marks, ...s.answer.slice(1)] }).correct).toBe(true)
         }
+    expect(withMarks).toBeGreaterThan(0)
   })
 
   it('skips segs-based types for lines without segs or with practice:false', () => {
@@ -375,7 +390,11 @@ describe('buildPlan: dialogue and grammar generators', () => {
     ]
     for (let seed = 1; seed < 6; seed++)
       for (const s of buildPlan(lesson, ctx(seed, { maxExercises: 999 }))) {
-        if (s.type === 'word-order') expect([...s.answer, ...s.bank].every((t) => t.p !== '' && !/[，。！、]/.test(t.h))).toBe(true)
+        // Marks are bank tiles (so a learner can place them) but never part of the answer or a distractor word.
+        if (s.type === 'word-order') {
+          expect(s.answer.every((t) => t.p !== '' && !/[，。！、]/.test(t.h))).toBe(true)
+          expect(s.bank.every((t) => (t.p === '') === /^[，。！、]$/.test(t.h))).toBe(true)
+        }
         if (s.type === 'cloze') expect(s.options.some((o) => /[，。！、]/.test(o))).toBe(false)
       }
   })

@@ -1,5 +1,5 @@
 // Wordle-style feedback for a wrong word-order answer. Pure, no DOM.
-// Exports: TileStatus, tileFeedback, missingTiles, TILE_LABEL.
+// Exports: TileStatus, tileFeedback, missingTiles, missingBankKeys, isPunctTile, TILE_LABEL, MISSING_LABEL.
 import { normalizeZh } from './grade.ts'
 import type { Seg } from './types.ts'
 
@@ -11,6 +11,9 @@ export const TILE_LABEL: Record<TileStatus, string> = {
   misplaced: 'right word, wrong place',
   absent: 'not in this sentence',
 }
+
+/** Accessible name of a bank word the learner left out of a wrong answer (also the legend wording). */
+export const MISSING_LABEL = 'missing from your answer'
 
 // Grading ignores spaces and punctuation and unifies 台/臺 (normalizeZh), so tiles are compared the same way.
 // Punctuation-only tiles are not graded: they count as 'right' and take no part in positions or counts.
@@ -50,4 +53,32 @@ export function tileFeedback(placed: readonly Seg[], answer: readonly Seg[]): Ti
 export function missingTiles(placed: readonly Seg[], answer: readonly Seg[]): number {
   const n = (segs: readonly Seg[]) => segs.filter((s) => key(s)).length
   return Math.max(0, n(answer) - n(placed))
+}
+
+/** A punctuation-only tile: it can be placed but is never graded, so it has no status and no reading. */
+export const isPunctTile = (s: Seg): boolean => !key(s)
+
+/**
+ * After a wrong check: which unplaced bank tiles are words the answer needed but the learner did not place.
+ * `bank` is the whole bank, `placedKeys` the keys of the placed ones. Counts are per word (graded form), so a word
+ * the answer has twice and the learner placed once marks one of its two bank copies. Punctuation is never missing.
+ */
+export function missingBankKeys(bank: readonly { key: string; seg: Seg }[], placedKeys: readonly string[], answer: readonly Seg[]): Set<string> {
+  const need = new Map<string, number>()
+  for (const a of answer) { const k = key(a); if (k) need.set(k, (need.get(k) ?? 0) + 1) }
+  const placed = new Set(placedKeys)
+  for (const b of bank) {
+    if (!placed.has(b.key)) continue
+    const k = key(b.seg)
+    const n = need.get(k) ?? 0
+    if (k && n > 0) need.set(k, n - 1)
+  }
+  const out = new Set<string>()
+  for (const b of bank) {
+    if (placed.has(b.key)) continue
+    const k = key(b.seg)
+    const n = need.get(k) ?? 0
+    if (k && n > 0) { need.set(k, n - 1); out.add(b.key) }
+  }
+  return out
 }
