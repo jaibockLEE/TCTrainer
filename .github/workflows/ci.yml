@@ -147,21 +147,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read # also what `gh release download` needs (GH_TOKEN below is the job's GITHUB_TOKEN)
+      contents: read # also what `gh release download` needs (GH_TOKEN in the steps below is the job's GITHUB_TOKEN)
     # Deploys queue one at a time and are never cancelled half-way (a newer pending deploy replaces an older pending one).
     concurrency:
       group: deploy-production
       cancel-in-progress: false
-    env:
-      # Secrets cannot be read in `if:`, so copy their presence into env and test it in the first step.
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      GH_TOKEN: ${{ github.token }}
+    # The Cloudflare secrets are given ONLY to the `wrangler deploy` step, never to the whole job: `npm ci` runs the install
+    # scripts of every dependency, and none of them may see a token that can edit Workers, routes and DNS.
     steps:
       - name: Decide whether to deploy
         id: gate
+        env:
+          # Secrets cannot be read in `if:`; only whether they are set is passed here, not their values.
+          HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+          if [ "$HAS_CF_TOKEN" != "true" ] || [ "$HAS_CF_ACCOUNT" != "true" ]; then
             echo "::notice title=Deploy skipped::CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID repository secrets are not set, so this job did nothing. Tests passed; Cloudflare Workers Builds is still the deployer until they are added."
             echo "### Deploy skipped: Cloudflare secrets not configured" >> "$GITHUB_STEP_SUMMARY"
             echo "deploy=false" >> "$GITHUB_OUTPUT"
@@ -197,6 +199,8 @@ jobs:
         if: steps.gate.outputs.deploy == 'true'
         # Never fatal: without the release or some assets the Help page still shows the written steps (the videos just do not play).
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p app/dist/help/pdf
           if ! gh release download guides-latest --repo "${{ github.repository }}" --dir app/dist/help --pattern '*' --clobber; then
@@ -208,6 +212,9 @@ jobs:
           echo "### Guide media: $(ls app/dist/help | wc -l) files from release guides-latest" >> "$GITHUB_STEP_SUMMARY"
       - name: Deploy (wrangler uses the downloaded app/dist, no rebuild)
         if: steps.gate.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           test -f app/dist/index.html || { echo "::error::app/dist/index.html missing; refusing to deploy"; exit 1; }
           # wrangler.jsonc has no `build` command, so wrangler only bundles worker/index.ts and uploads app/dist as-is.

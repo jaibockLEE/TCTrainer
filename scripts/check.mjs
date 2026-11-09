@@ -3,7 +3,8 @@
 //
 //   node scripts/check.mjs               run the gate; stamp on success
 //   node scripts/check.mjs --for-push    pre-push hook mode: reads the push list on stdin, skips the gate if every pushed commit's
-//                                        tree was already stamped as passing, otherwise runs it
+//                                        tree was already stamped as passing, runs it if the working directory is exactly
+//                                        the pushed content, and otherwise refuses the push (it would test other files)
 //
 // The stamp is a git TREE hash of the whole working directory (tracked + untracked-but-not-ignored files, computed with a
 // throwaway copy of the index, so the real index is untouched). A pushed commit is only skipped when its tree equals a stamped
@@ -63,6 +64,18 @@ export function pushedTrees(stdinText) {
   return trees
 }
 
+/**
+ * What the pre-push hook does, given the pushed trees, the stamped trees and the working directory's tree (null if unknown):
+ * 'skip' when every pushed tree already passed; 'run' when the check can run on exactly what is pushed (the working directory
+ * IS every pushed tree); 'refuse' otherwise, because the check runs on the files on disk, and those are not what is pushed
+ * (uncommitted or untracked files, `git push origin other:main`, several refs with different content).
+ */
+export function pushDecision(trees, stamped, working) {
+  if (trees.length > 0 && trees.every((t) => stamped.has(t))) return 'skip'
+  if (working && trees.every((t) => t === working)) return 'run' // also [] (only deletions): nothing new is pushed
+  return 'refuse'
+}
+
 function runGate() {
   const before = workingTree()
   const r = spawnSync('npm', ['run', 'check:run'], { stdio: 'inherit', shell: true })
@@ -82,15 +95,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (process.argv.includes('--for-push')) {
     let stdin = ''
     try { stdin = readFileSync(0, 'utf8') } catch { /* no stdin: run the gate */ }
-    let skip = false
+    let decision = 'refuse'
     try {
-      const trees = pushedTrees(stdin)
-      const stamped = new Set(readStamps())
-      skip = trees.length > 0 && trees.every((t) => stamped.has(t))
-    } catch { skip = false }
-    if (skip) {
+      decision = pushDecision(pushedTrees(stdin), new Set(readStamps()), workingTree())
+    } catch { /* cannot tell what is pushed: refuse rather than test something else */ }
+    if (decision === 'skip') {
       console.log('pre-push: `npm run check` already passed on exactly this content; skipping')
       process.exit(0)
+    }
+    if (decision === 'refuse') {
+      console.error([
+        'pre-push: refusing. The files on disk are not exactly what is being pushed (uncommitted or untracked files,',
+        'or a push of another ref), so the check would test the wrong content.',
+        'Commit (or stash) everything, or delete stray untracked files, then push again; or run `npm run check` on a clean',
+        'checkout of the commit you are pushing so its tree is stamped.',
+      ].join('\n'))
+      process.exit(1)
     }
   }
   process.exit(runGate())
