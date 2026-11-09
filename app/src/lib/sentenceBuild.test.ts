@@ -54,7 +54,7 @@ describe('pickLessonIds', () => {
 })
 
 describe('buildSession', () => {
-  it('returns word-order questions with the line English, no repeats and no punctuation tile', async () => {
+  it('returns word-order questions with the line English, no repeats, and the punctuation as part of the answer', async () => {
     const out = await buildSession(deps(['2-1', '2-2', '2-3', '3-1']))
     expect(out.length).toBe(BUILD_SESSION)
     expect(new Set(out.map((o) => o.key)).size).toBe(out.length)
@@ -62,7 +62,7 @@ describe('buildSession', () => {
     for (const o of out) {
       expect(o.step.type).toBe('word-order')
       expect('english' in o.step.prompt && o.step.prompt.english).toBe(o.line.english)
-      expect(o.step.answer.map((s) => s.h)).toEqual(['我们', o.step.answer[1].h, '很好', '学生'])
+      expect(o.step.answer.map((s) => s.h)).toEqual(['我们', o.step.answer[1].h, '很好', '学生', '。'])
       expect(o.step.bank.length).toBeGreaterThan(o.step.answer.length)
     }
   })

@@ -12,6 +12,7 @@ import {
   type DistractCtx,
 } from './distract.ts'
 import { MAX_LINE_SYLLABLES, syllablesOf } from '../pinyinPick.ts'
+import { isPunctText } from './grade.ts'
 import { shuffle, type Rng } from './rng.ts'
 import type { ExerciseStep, PlanStep, VocabMode } from './steps.ts'
 import { WRITE_REPS } from './writeScore.ts'
@@ -85,8 +86,31 @@ function isAudioStep(s: PlanStep): boolean {
   return false
 }
 
-/** The chunks a word-order sentence is built from (punctuation is not a tile). */
-const tilesOf = (segs: readonly Seg[]) => segs.filter((s) => !isPunct(s))
+/** Marks written doubled in Chinese (⋯⋯, ──) that the lesson data stores as one segment per half: one tile. */
+const DOUBLED = new Set(['⋯', '…', '─', '—'])
+
+/**
+ * The tiles a word-order sentence is built from, punctuation included (it is part of the answer). A space between two
+ * words joins them into one tile ("Gloria Lee"), other spaces are dropped, and a doubled mark (⋯⋯) is one tile.
+ */
+export function sentenceTiles(segs: readonly Seg[]): Seg[] {
+  const out: Seg[] = []
+  for (let i = 0; i < segs.length; i++) {
+    const s = segs[i]
+    const prev = out[out.length - 1]
+    if (s.h.trim() === '') {
+      const next = segs[i + 1]
+      if (prev && next && !isPunctText(prev.h) && !isPunctText(next.h) && next.h.trim() !== '') {
+        out[out.length - 1] = { h: `${prev.h}${s.h}${next.h}`, p: [prev.p, next.p].filter(Boolean).join(' ') }
+        i++
+      }
+      continue
+    }
+    if (prev && DOUBLED.has(s.h) && [...prev.h].every((c) => c === s.h)) { out[out.length - 1] = { ...prev, h: prev.h + s.h }; continue }
+    out.push({ ...s })
+  }
+  return out
+}
 
 /**
  * A word-order step for one sentence (null with fewer than 2 or more than MAX_TILES word tiles). Used by the plan below and
@@ -95,9 +119,10 @@ const tilesOf = (segs: readonly Seg[]) => segs.filter((s) => !isPunct(s))
 export function buildWordOrderStep(
   id: string, phase: Block, dc: DistractCtx, lesson: LessonFile, segs: readonly Seg[], prompt: Ex<'word-order'>['prompt'], lineId?: string,
 ): Ex<'word-order'> | null {
-  const answer = tilesOf(segs).map((s) => ({ ...s }))
-  if (answer.length < 2 || answer.length > MAX_TILES) return null
-  return { id, type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer, undefined, segs.filter(isPunct)) }
+  const answer = sentenceTiles(segs)
+  const words = answer.filter((s) => !isPunctText(s.h)).length
+  if (words < 2 || words > MAX_TILES) return null
+  return { id, type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer) }
 }
 
 export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {

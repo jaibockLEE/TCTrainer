@@ -58,7 +58,21 @@ describe('word-order', () => {
     answer: [t('你'), t('好'), t('嗎')], bank: [t('你'), t('好'), t('嗎'), t('不')], accept: ['您好嗎'],
   }
   it('accepts the exact order', () => expect(gradeStep(wo, { placed: [t('你'), t('好'), t('嗎')] })).toEqual({ correct: true, expected: '你好嗎' }))
-  it('ignores punctuation tiles', () => expect(gradeStep(wo, { placed: [t('你'), t('好'), { h: '，', p: '' }, t('嗎'), { h: '？', p: '' }] }).correct).toBe(true))
+  it('ignores punctuation tiles when the answer has none (a question saved before punctuation was graded)', () => expect(gradeStep(wo, { placed: [t('你'), t('好'), { h: '，', p: '' }, t('嗎'), { h: '？', p: '' }] }).correct).toBe(true))
+  describe('with punctuation in the answer', () => {
+    const P = (h: string) => ({ h, p: '' })
+    const wp: Of<'word-order'> = { ...wo, answer: [t('你'), t('好'), P('，'), t('嗎'), P('？')], bank: [t('你'), t('好'), P('，'), t('嗎'), P('？'), t('不')], accept: undefined }
+    it('is right with every mark in place, and the expected answer shows the marks', () =>
+      expect(gradeStep(wp, { placed: wp.answer })).toEqual({ correct: true, expected: '你好，嗎？' }))
+    it('accepts the ASCII form of a mark', () => expect(gradeStep(wp, { placed: [t('你'), t('好'), P(','), t('嗎'), P('?')] }).correct).toBe(true))
+    it('is wrong with a mark left out or misplaced, and says only the punctuation is wrong', () => {
+      for (const placed of [[t('你'), t('好'), t('嗎'), P('？')], [t('你'), P('，'), t('好'), t('嗎'), P('？')], [t('你'), t('好'), t('嗎')]]) {
+        expect(gradeStep(wp, { placed })).toEqual({ correct: false, expected: '你好，嗎？', punctOnly: true })
+      }
+    })
+    it('a reordered answer with every tile is a near miss, not punctuation-only', () =>
+      expect(gradeStep(wp, { placed: [t('好'), t('你'), P('，'), t('嗎'), P('？')] })).toEqual({ correct: false, expected: '你好，嗎？', nearMiss: true }))
+  })
   it('accepts a listed alternative', () => expect(gradeStep(wo, { placed: [t('您'), t('好'), t('嗎')] }).correct).toBe(true))
   it('accepts tiles that join to the same text with different chunking', () => {
     const w2: Of<'word-order'> = { ...wo, answer: [t('夜市'), t('好')], accept: undefined }

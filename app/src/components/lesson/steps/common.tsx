@@ -51,7 +51,7 @@ import { getSettings, useSettings } from '../../../lib/settings'
 import { Reading } from '../../Reading'
 import { MarkedReading } from '../MarkedReading'
 import type { TileStatus } from '../../../lib/lesson/tiles'
-import { isPunctTile, MISSING_LABEL, TILE_LABEL } from '../../../lib/lesson/tiles'
+import { isPunctTile, MISSING_LABEL, PUNCT_TILE_LABEL, TILE_LABEL } from '../../../lib/lesson/tiles'
 import './steps.css'
 
 export type { StepResponse, Verdict }
@@ -348,7 +348,8 @@ export function TileButton({ seg, onClick, disabled, state = 'idle', showReading
   status?: TileStatus
 }) {
   const punct = isPunctTile(seg)
-  const label = status ? `${seg.h}, ${TILE_LABEL[status]}` : missing ? `${seg.h}, ${MISSING_LABEL}` : punct ? `${seg.h}, punctuation mark` : seg.h
+  const label = status ? `${seg.h}, ${(punct ? PUNCT_TILE_LABEL : TILE_LABEL)[status]}`
+    : missing ? `${seg.h}, ${punct ? 'punctuation mark, ' : ''}${MISSING_LABEL}` : punct ? `${seg.h}, punctuation mark` : seg.h
   return (
     <button
       type="button"

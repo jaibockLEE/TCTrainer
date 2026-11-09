@@ -15,6 +15,8 @@ export interface Verdict {
   expected: string
   /** word-order: right tiles, wrong order. Still counts as wrong. */
   nearMiss?: boolean
+  /** word-order: the words are right and in order; only the punctuation is missing, extra or misplaced. Still counts as wrong. */
+  punctOnly?: boolean
   /** vocab-choice with tone buttons: why a wrong answer was wrong (right sound with the wrong tone, or a different sound). */
   pinyinFault?: PickFault
   /** The same, per slot of the answer line: right, right sound with the wrong tone, or a wrong sound. */
@@ -49,20 +51,50 @@ export type StepResponse =
   | { mistakes: number; matched: number }      // match-pairs
   | SpeakResponse                              // speak-line
 
-/** Normalization for word-order answers: spaces and punctuation removed, 台 = 臺. (Speech matching is in lib/speechMatch.ts.) */
+/** Chinese and ASCII punctuation marks (the lesson texts use the full-width ones, the dashes ─ and －, and the ellipsis ⋯). */
+const PUNCT = /[，,。.？?！!、；;：:「」『』“”"‘’'（）()…⋯—─－\-～~·‧《》〈〉【】]/g
+
+/** Normalization for comparing words only: spaces and punctuation removed, 台 = 臺. (Speech matching is in lib/speechMatch.ts.) */
 export function normalizeZh(s: string): string {
-  return s.replace(/[\s，,。.？?！!、；;：:「」『』“”"‘’'（）()…—～~·]/g, '').replace(/台/g, '臺')
+  return s.replace(/\s/g, '').replace(PUNCT, '').replace(/台/g, '臺')
 }
+
+/** True for text that is only punctuation (a punctuation tile). */
+export const isPunctText = (s: string): boolean => s.trim() !== '' && normalizeZh(s) === ''
+
+/** The same mark written in its ASCII or another full-width form counts as the same mark. */
+const SAME_MARK: Record<string, string> = {
+  ',': '，', '.': '。', '?': '？', '!': '！', ';': '；', ':': '：', '(': '（', ')': '）', '~': '～',
+  '…': '⋯', '—': '─', '－': '─', '-': '─', '‧': '·',
+}
+
+/** Normalization that KEEPS punctuation: spaces removed, 台 = 臺, equivalent marks unified (a "，" and a "," are the same). */
+export function normalizeZhPunct(s: string): string {
+  return [...s.replace(/\s/g, '').replace(/台/g, '臺')].map((c) => SAME_MARK[c] ?? c).join('')
+}
+
+/**
+ * Whether a word-order answer includes its punctuation as tiles to place. Questions made before punctuation was part of the
+ * answer (a lesson run saved on the device) have none, and keep the old rule: punctuation is not graded there.
+ */
+export const gradesPunctuation = (answer: readonly { h: string }[]): boolean => answer.some((t) => isPunctText(t.h))
 
 const joinH = (tiles: readonly { h: string }[]) => tiles.map((t) => t.h).join('')
 const sortedChars = (s: string) => [...s].sort().join('')
 
+/**
+ * A word-order answer is right when its tiles, punctuation included, give the sentence. `accept` alternatives are compared
+ * the same way (write them with their punctuation). A wrong answer with every tile but in another order is a near miss;
+ * one whose words are right and in order, with only the punctuation wrong, is `punctOnly`.
+ */
 export function gradeWordOrder(step: Extract<ExerciseStep, { type: 'word-order' }>, placed: readonly { h: string }[]): Verdict {
   const expected = joinH(step.answer)
-  const got = normalizeZh(joinH(placed))
-  const ok = [expected, ...(step.accept ?? [])].some((a) => normalizeZh(a) === got)
+  const norm = gradesPunctuation(step.answer) ? normalizeZhPunct : normalizeZh
+  const got = norm(joinH(placed))
+  const ok = [expected, ...(step.accept ?? [])].some((a) => norm(a) === got)
   if (ok) return { correct: true, expected }
-  const nearMiss = sortedChars(got) === sortedChars(normalizeZh(expected)) && got.length > 0
+  if (norm !== normalizeZh && normalizeZh(joinH(placed)) === normalizeZh(expected)) return { correct: false, expected, punctOnly: true }
+  const nearMiss = sortedChars(got) === sortedChars(norm(expected)) && got.length > 0
   return nearMiss ? { correct: false, expected, nearMiss: true } : { correct: false, expected }
 }
 

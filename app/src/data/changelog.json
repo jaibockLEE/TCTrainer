@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-11-09",
+    "title": "Punctuation counts in sentence building",
+    "items": [
+      "When you build a sentence, its punctuation marks are now part of the answer, so put each mark where it belongs.",
+      "Punctuation tiles now turn green, yellow or red after you check, just like the words.",
+      "If only the punctuation is off, the answer tells you the words were right.",
+      "The answer shown after you check now includes the sentence's punctuation, in the characters and in the pinyin."
+    ]
+  },
+  {
+    "date": "2026-11-09",
     "title": "Fewer slips and safer syncing",
     "items": [
       "Tapping an answer twice, or holding down Enter, now counts your answer only once and no longer skips the next word.",

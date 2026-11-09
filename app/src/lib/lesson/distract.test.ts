@@ -238,19 +238,14 @@ describe('buildBank', () => {
   it('can be given zero extras', () => {
     expect(buildBank(dc(1), lesson, answer, 0)).toHaveLength(3)
   })
-  it('adds the sentence punctuation as tiles, exactly as many of each mark as given, on top of the extras', () => {
-    const marks = [seg('，', ''), seg('，', ''), seg('？', '')]
+  it('keeps the punctuation of the answer as tiles (exactly its marks, never others) and sizes the extras by words only', () => {
+    const withMarks = [answer[0], seg('，', ''), answer[1], seg('，', ''), answer[2], seg('？', '')]
     for (let seed = 1; seed < 6; seed++) {
-      const bank = buildBank(dc(seed), lesson, answer, 1, marks)
-      expect(bank).toHaveLength(3 + 1 + 3)
+      const bank = buildBank(dc(seed), lesson, withMarks)
+      expect(bank).toHaveLength(6 + 1) // 3 words -> 1 extra, as without punctuation
       expect(bank.filter((b) => b.h === '，')).toHaveLength(2)
       expect(bank.filter((b) => b.h === '？')).toHaveLength(1)
       expect(bank.filter((b) => b.p === '')).toHaveLength(3)
     }
-    expect(buildBank(dc(1), lesson, answer, 0, [])).toHaveLength(3)
-  })
-  it('ignores non-punctuation segs passed as punctuation and never invents other marks', () => {
-    const bank = buildBank(dc(1), lesson, answer, 0, [seg('，', ''), seg('好', 'hǎo')])
-    expect(bank.map((b) => b.h).sort()).toEqual(['你', '夜市', '喜歡', '，'].sort())
   })
 })

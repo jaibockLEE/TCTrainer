@@ -144,11 +144,12 @@ export function lineDistractors(dc: DistractCtx, lesson: LessonFile, line: Dialo
 /**
  * The tile bank for a word-order step: the answer tiles plus 1-3 extra tiles
  * (more for longer sentences), shuffled. Extras never repeat a chunk of the
- * answer, so the answer is the only way to use every tile. `punct` are the sentence's punctuation marks (pinyin ''):
- * each one becomes a tile, exactly as many of each mark as the sentence has and never any other (not counted in the extras).
+ * answer, so the answer is the only way to use every tile. The answer's punctuation marks are tiles of the answer like its
+ * words (exactly the marks the sentence has, never any other); the number of extras depends on the words only.
  */
-export function buildBank(dc: DistractCtx, lesson: LessonFile, answer: readonly Seg[], extra?: number, punct: readonly Seg[] = []): Seg[] {
-  const n = extra ?? (answer.length <= 4 ? 1 : answer.length <= 7 ? 2 : 3)
+export function buildBank(dc: DistractCtx, lesson: LessonFile, answer: readonly Seg[], extra?: number): Seg[] {
+  const words = answer.filter((s) => !isPunct(s)).length
+  const n = extra ?? (words <= 4 ? 1 : words <= 7 ? 2 : 3)
   const used = new Set(answer.map((s) => s.h))
   const out: Seg[] = []
   const add = (s: Seg) => {
@@ -165,5 +166,5 @@ export function buildBank(dc: DistractCtx, lesson: LessonFile, answer: readonly 
       add({ h: hanziText(w), p: displayPinyin(w).replace(/\s+/g, '').toLowerCase(), wordId: w.id })
     }
   }
-  return shuffle(dc.rng, [...answer.map((s) => ({ ...s })), ...punct.filter(isPunct).map((s) => ({ ...s })), ...out])
+  return shuffle(dc.rng, [...answer.map((s) => ({ ...s })), ...out])
 }

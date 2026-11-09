@@ -2,6 +2,7 @@
 // return it). Prompt is English text or audio. Response: { placed: Seg[] } in placed order.
 // Exposes Check via setCheckable (or an inline button when the host doesn't provide it).
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { gradesPunctuation } from '../../../lib/lesson/grade'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import type { Seg } from '../../../lib/lesson/types'
 import { isPunctTile, missingBankKeys, missingTiles, MISSING_LABEL, tileFeedback } from '../../../lib/lesson/tiles'
@@ -51,10 +52,12 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     [wrong, order, bank, step.answer],
   )
   const missing = wrong ? missingTiles(order.map((k) => bank[Number(k)].seg), step.answer) : 0
-  // Punctuation tiles can be placed but are not graded, so they get no right/wrong status.
+  // Punctuation is part of the answer and is marked like a word, except in a question saved before that (no punctuation
+  // in its answer), where punctuation tiles are not graded and get no status.
+  const punctGraded = gradesPunctuation(step.answer)
   const answerTiles: Tile[] = order.map((k, i) => {
     const seg = bank[Number(k)].seg
-    return { key: k, seg, status: isPunctTile(seg) ? undefined : statuses?.[i] }
+    return { key: k, seg, status: isPunctTile(seg) && !punctGraded ? undefined : statuses?.[i] }
   })
   const missingKeys = useMemo(() => (wrong ? missingBankKeys(bank, order, step.answer) : new Set<string>()), [wrong, bank, order, step.answer])
   const bankTiles: Tile[] = bank.map((t) => ({ ...t, used: order.includes(t.key), missing: missingKeys.has(t.key) }))
@@ -94,6 +97,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
       )}
       {missing > 0 && <p className="st-missing" role="status">{missing} block{missing === 1 ? '' : 's'} missing.</p>}
       {graded && feedback.nearMiss && <p className="st-near-miss" role="status">Right words, wrong order.</p>}
+      {graded && feedback.punctOnly && <p className="st-near-miss" role="status">Right words. Check the punctuation.</p>}
       <TileBank tiles={bankTiles} onTap={place} disabled={graded} label="Word bank" showReading={reading} />
       {inline && !graded && (
         <button type="button" className="primary st-check" disabled={order.length === 0} onClick={stableCheck}>Check</button>

@@ -100,7 +100,9 @@ function feedbackProbe(prefix) {
   return {
     res,
     decideFor: (step) => {
-      if (!seen.scramble && step.type === 'word-order' && step.answer.length >= 2 && step.bank.filter((b) => b.p !== '').length > step.answer.length) { seen.scramble = true; return 'scramble' }
+      // A sentence with punctuation (its marks are part of the answer), 2+ words and a distractor word in the bank.
+      const words = step.type === 'word-order' ? step.answer.filter((a) => a.p !== '').length : 0
+      if (!seen.scramble && step.type === 'word-order' && words >= 2 && step.answer.some((a) => a.p === '') && step.bank.filter((b) => b.p !== '').length > words) { seen.scramble = true; return 'scramble' }
       if (!seen.cloze && step.type === 'cloze') { seen.cloze = true; return 'wrong' }
       return null
     },
@@ -112,6 +114,11 @@ function feedbackProbe(prefix) {
         res.missing = await page.$$eval('[data-tile-missing]', (els) => els.map((e) => e.getAttribute('aria-label')))
         res.missingLegend = !!(await page.$('[data-testid=tile-legend-missing]'))
         res.punct = await page.$$eval('.st-tile-punct', (els) => els.map((e) => ({ l: e.getAttribute('aria-label'), s: e.dataset.tileStatus ?? null, reading: !!e.querySelector('.reading') })))
+        res.sheetAnswer = await page.evaluate(() => {
+          const a = document.querySelector('.gl-sheet-answer strong'); if (!a) return null
+          const py = a.querySelector('.gl-sheet-pinyin')?.textContent ?? ''
+          return { hanzi: a.textContent.replace(py, ''), pinyin: py }
+        })
         res.sheetPinyin = await page.evaluate(() => {
           const el = document.querySelector('.gl-sheet-pinyin'); if (!el) return null
           const a = document.querySelector('.gl-sheet-answer strong')
@@ -140,11 +147,14 @@ function feedbackChecks(tag, res) {
   check(`${tag}: wrong word-order shows a misplaced (yellow) and an absent (red) tile`,
     !!res.tiles && res.tiles.some((t) => t.s === 'misplaced') && res.tiles.some((t) => t.s === 'absent'), JSON.stringify(res.tiles))
   check(`${tag}: tiles are labelled and a legend is shown`,
-    !!res.tiles && res.tiles.every((t) => /right word, right place|right word, wrong place|not in this sentence/.test(t.l)) && res.legend, JSON.stringify(res.tiles))
+    !!res.tiles && res.tiles.every((t) => /right word, right place|right word, wrong place|right place|wrong place|not in this sentence/.test(t.l)) && res.legend, JSON.stringify(res.tiles))
   check(`${tag}: unplaced answer words are highlighted yellow with a label and a legend entry (when any were left out)`,
     !!res.missing && (res.missing.length === 0 ? !res.missingLegend : res.missingLegend && res.missing.every((l) => /missing from your answer/.test(l))), JSON.stringify([res.missing, res.missingLegend]))
-  check(`${tag}: punctuation tiles show no pinyin and no right/wrong status`,
-    !!res.punct && res.punct.every((t) => !t.reading && t.s === null && /punctuation mark/.test(t.l)), JSON.stringify(res.punct))
+  // Punctuation is part of the answer: placed marks are graded like words (but show no pinyin and are named as marks).
+  check(`${tag}: punctuation tiles show no pinyin and placed ones get a right/wrong status`,
+    !!res.punct && res.punct.every((t) => !t.reading && /punctuation mark/.test(t.l)) && res.punct.some((t) => t.s !== null), JSON.stringify(res.punct))
+  check(`${tag}: the feedback sheet answer includes the sentence punctuation, in the hanzi and in the pinyin`,
+    !!res.sheetAnswer && /[，。？！、]/.test(res.sheetAnswer.hanzi) && /[,.?!]/.test(res.sheetAnswer.pinyin), JSON.stringify(res.sheetAnswer))
   check(`${tag}: feedback sheet puts "(pinyin)" on its own line, whole and inside the screen`,
     !!res.sheetPinyin && res.sheetPinyin.block && res.sheetPinyin.wrapped && res.sheetPinyin.inside && res.sheetPinyin.noXScroll, JSON.stringify(res.sheetPinyin))
   const c = res.cloze

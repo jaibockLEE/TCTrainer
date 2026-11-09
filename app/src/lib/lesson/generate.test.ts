@@ -323,7 +323,7 @@ describe('buildPlan: dialogue and grammar generators', () => {
         }
   })
 
-  it('word-order answers have no punctuation; the bank adds 1-3 extras plus exactly the line punctuation marks', () => {
+  it('word-order answers are the whole line, punctuation included; the bank adds 1-3 extra words', () => {
     const lesson = bigLesson()
     const lines = new Map(lesson.dialogues.flatMap((d) => d.lines).map((l) => [l.id, l]))
     const count = (hs: string[]) => hs.reduce<Record<string, number>>((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 1 }), {})
@@ -331,22 +331,26 @@ describe('buildPlan: dialogue and grammar generators', () => {
     for (let seed = 1; seed <= 10; seed++)
       for (const s of buildPlan(lesson, ctx(seed, { maxExercises: 999 })))
         if (s.type === 'word-order') {
-          expect(s.answer.every((t) => t.p !== '')).toBe(true)
           const marks = s.bank.filter((t) => t.p === '')
+          const answerWords = s.answer.filter((t) => t.p !== '')
           const words = s.bank.filter((t) => t.p !== '')
-          expect(words.length - s.answer.length).toBeGreaterThanOrEqual(1)
-          expect(words.length - s.answer.length).toBeLessThanOrEqual(3)
-          const answerH = new Set(s.answer.map((t) => t.h))
-          expect(words.filter((t) => answerH.has(t.h)).map((t) => t.h).sort()).toEqual(s.answer.map((t) => t.h).sort())
+          expect(words.length - answerWords.length).toBeGreaterThanOrEqual(1)
+          expect(words.length - answerWords.length).toBeLessThanOrEqual(3)
+          const answerH = new Set(answerWords.map((t) => t.h))
+          expect(words.filter((t) => answerH.has(t.h)).map((t) => t.h).sort()).toEqual(answerWords.map((t) => t.h).sort())
+          // Exactly the line's marks, all of them in the answer.
+          expect(count(marks.map((t) => t.h))).toEqual(count(s.answer.filter((t) => t.p === '').map((t) => t.h)))
           const line = s.lineId ? lines.get(s.lineId) : undefined
           if (line?.segs) {
-            expect(count(marks.map((t) => t.h))).toEqual(count(line.segs.filter((t) => t.p === '').map((t) => t.h)))
+            expect(s.answer.map((t) => t.h).join('')).toBe(line.segs.map((t) => t.h).join(''))
             if (marks.length) withMarks++
           }
           expect(gradeStep(s, { placed: s.answer }).correct).toBe(true)
-          // Punctuation is optional: placing it anywhere (or leaving it out) does not change the grade.
-          expect(gradeStep(s, { placed: [...marks, ...s.answer] }).correct).toBe(true)
-          expect(gradeStep(s, { placed: [...s.answer.slice(0, 1), ...marks, ...s.answer.slice(1)] }).correct).toBe(true)
+          // Punctuation is part of the answer: leaving it out or putting it elsewhere is wrong.
+          if (marks.length) {
+            expect(gradeStep(s, { placed: answerWords }).correct).toBe(false)
+            expect(gradeStep(s, { placed: [...marks, ...answerWords] }).correct).toBe(false)
+          }
         }
     expect(withMarks).toBeGreaterThan(0)
   })
@@ -381,7 +385,7 @@ describe('buildPlan: dialogue and grammar generators', () => {
     for (const s of buildPlan(lesson, ctx(1, { maxExercises: 999 }))) if (s.type === 'word-order') expect(s.lineId).toBe('d1-3')
   })
 
-  it('punctuation-only segments are never tiles and never blanks', () => {
+  it('punctuation-only segments are answer tiles (never distractors) and never blanks', () => {
     const lesson = bigLesson()
     lesson.dialogues[0].lines = [
       line('d1-1', [seg('你', 'nǐ'), punct('，'), seg('好', 'hǎo', 'b4-5-1'), punct('！')]),
@@ -390,10 +394,11 @@ describe('buildPlan: dialogue and grammar generators', () => {
     ]
     for (let seed = 1; seed < 6; seed++)
       for (const s of buildPlan(lesson, ctx(seed, { maxExercises: 999 }))) {
-        // Marks are bank tiles (so a learner can place them) but never part of the answer or a distractor word.
+        // Marks are tiles of the answer (placed like words) and never a distractor word.
         if (s.type === 'word-order') {
-          expect(s.answer.every((t) => t.p !== '' && !/[，。！、]/.test(t.h))).toBe(true)
+          expect(s.answer.every((t) => (t.p === '') === /^[，。！、]$/.test(t.h))).toBe(true)
           expect(s.bank.every((t) => (t.p === '') === /^[，。！、]$/.test(t.h))).toBe(true)
+          expect(s.bank.filter((t) => t.p === '').length).toBe(s.answer.filter((t) => t.p === '').length)
         }
         if (s.type === 'cloze') expect(s.options.some((o) => /[，。！、]/.test(o))).toBe(false)
       }

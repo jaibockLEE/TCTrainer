@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isPunctTile, missingBankKeys, missingTiles, tileFeedback } from './tiles'
+import { answerPinyin, isPunctTile, missingBankKeys, missingTiles, tileFeedback } from './tiles'
 
 const s = (...hs: string[]) => hs.map((h) => ({ h, p: '' }))
 
@@ -27,8 +27,15 @@ describe('tileFeedback', () => {
     expect(tileFeedback(s('我'), s('我', '愛', '你'))).toEqual(['right'])
     expect(tileFeedback([], s('我'))).toEqual([])
   })
-  it('punctuation is ignored like grading does', () => {
-    expect(tileFeedback(s('我', '，', '愛'), s('我', '愛', '。'))).toEqual(['right', 'right', 'right'])
+  it('punctuation in the answer is graded like a word', () => {
+    expect(tileFeedback(s('我', '，', '愛'), s('我', '愛', '。'))).toEqual(['right', 'absent', 'misplaced'])
+    expect(tileFeedback(s('我', '愛', '。'), s('我', '愛', '。'))).toEqual(['right', 'right', 'right'])
+    expect(tileFeedback(s('我', '。', '愛'), s('我', '愛', '。'))).toEqual(['right', 'misplaced', 'misplaced'])
+  })
+  it('an ASCII mark is the same mark as the full-width one', () => {
+    expect(tileFeedback(s('我', '愛', '.'), s('我', '愛', '。'))).toEqual(['right', 'right', 'right'])
+  })
+  it('an answer without punctuation (a question saved before punctuation was graded) still ignores it', () => {
     expect(tileFeedback(s('愛', '。', '我'), s('我', '愛'))).toEqual(['misplaced', 'right', 'misplaced'])
   })
   it('台 and 臺 are the same word', () => {
@@ -43,8 +50,8 @@ describe('missingTiles', () => {
   it('counts graded tiles still needed', () => {
     expect(missingTiles(s('我'), s('我', '愛', '你'))).toBe(2)
     expect(missingTiles(s('我', '愛', '你', '他'), s('我', '愛', '你'))).toBe(0)
-    expect(missingTiles(s('我'), s('我', '愛', '。'))).toBe(1)
-    expect(missingTiles(s('我', '，'), s('我', '愛'))).toBe(1)
+    expect(missingTiles(s('我'), s('我', '愛', '。'))).toBe(2) // the 。 is part of the answer
+    expect(missingTiles(s('我', '，'), s('我', '愛'))).toBe(1) // no punctuation in this answer: the ， is not counted
   })
 })
 
@@ -54,6 +61,10 @@ describe('isPunctTile', () => {
     expect(isPunctTile({ h: '？', p: '' })).toBe(true)
     expect(isPunctTile({ h: '我', p: 'wǒ' })).toBe(false)
   })
+  it('knows the dashes and the ellipsis the lessons use', () => {
+    for (const h of ['─', '－', '⋯⋯', '「', '）']) expect(isPunctTile({ h, p: '' }), h).toBe(true)
+    expect(isPunctTile({ h: 'ㄇ', p: '' })).toBe(false)
+  })
 })
 
 describe('missingBankKeys', () => {
@@ -62,7 +73,11 @@ describe('missingBankKeys', () => {
     const b = bank('我', '愛', '你', '他')
     expect([...missingBankKeys(b, ['0'], s('我', '愛', '你'))].sort()).toEqual(['1', '2'])
   })
-  it('never marks punctuation, placed or not', () => {
+  it('marks a punctuation mark the answer needs, never one it does not', () => {
+    const b = bank('我', '，', '愛', '。')
+    expect([...missingBankKeys(b, [], s('我', '愛', '。'))].sort()).toEqual(['0', '2', '3'])
+  })
+  it('never marks punctuation for an answer without punctuation (saved before it was graded)', () => {
     const b = bank('我', '，', '愛', '。')
     expect([...missingBankKeys(b, [], s('我', '愛'))].sort()).toEqual(['0', '2'])
   })
@@ -76,5 +91,18 @@ describe('missingBankKeys', () => {
   })
   it('台 and 臺 match', () => {
     expect(missingBankKeys(bank('台灣'), [], s('臺灣')).size).toBe(1)
+  })
+})
+
+describe('answerPinyin', () => {
+  const g = (...xs: [string, string][]) => xs.map(([h, p]) => ({ h, p }))
+  it('punctuates the pinyin like the sentence, capitalising each sentence', () => {
+    expect(answerPinyin(g(['你', 'nǐ'], ['好', 'hǎo'], ['，', ''], ['我', 'wǒ'], ['是', 'shì'], ['王', 'Wáng'], ['。', ''], ['你', 'nǐ'], ['呢', 'ne'], ['？', '']))).toBe('Nǐ hǎo, wǒ shì Wáng. Nǐ ne?')
+  })
+  it('opening marks go with the next word, dashes stand alone, and marks around a tile without reading are left out', () => {
+    expect(answerPinyin(g(['他', 'tā'], ['說', 'shuō'], ['「', ''], ['好', 'hǎo'], ['」', '']))).toBe('Tā shuō "hǎo"')
+    expect(answerPinyin(g(['北部', 'běibù'], ['─', ''], ['淡水', 'dànshuǐ']))).toBe('Běibù - dànshuǐ')
+    expect(answerPinyin(g(['像', 'xiàng'], ['「', ''], ['ㄇ', ''], ['」', ''], ['的', 'de']))).toBe('Xiàng de')
+    expect(answerPinyin(g(['嗯', 'en'], ['⋯⋯', ''], ['，', ''], ['好', 'hǎo']))).toBe('En..., hǎo')
   })
 })

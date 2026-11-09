@@ -10,6 +10,7 @@ import type { Verdict } from '../../lib/lesson/grade'
 import { HEADINGS } from '../../lib/labels'
 import { PICK_FAULT_NOTE } from '../../lib/pinyinPick'
 import type { ExerciseStep } from '../../lib/lesson/steps'
+import { answerPinyin } from '../../lib/lesson/tiles'
 import type { LessonFile } from '../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../lib/vocab'
 import { Reading } from '../Reading'
@@ -118,14 +119,18 @@ function replayFor(step: ExerciseStep, lesson: LessonFile, player: ClipPlayer): 
   }
 }
 
-function Expected({ step, verdict }: { step: ExerciseStep; verdict: Verdict }) {
+function Expected({ step, verdict, lesson }: { step: ExerciseStep; verdict: Verdict; lesson: LessonFile }) {
   if (step.type === 'vocab-choice' && step.mode.endsWith('pinyin')) return <Reading pinyin={verdict.expected} />
   if (step.type === 'cloze') {
     const seg = step.segs[step.blank]
     return <>{seg.h}{seg.p && <> (<Reading pinyin={seg.p} />)</>}</>
   }
   if (step.type === 'word-order') {
-    const pinyin = step.answer.map((s) => s.p).filter(Boolean).join(' ')
+    // The whole sentence with its punctuation, and its pinyin punctuated the same way: the dialogue line's own pinyin
+    // when the question is that line, otherwise built from the tiles.
+    const line = findLine(lesson, step.lineId)
+    const sameLine = line?.pinyin && line.hanzi.replace(/\s/g, '') === verdict.expected.replace(/\s/g, '')
+    const pinyin = sameLine ? line.pinyin : answerPinyin(step.answer)
     return <><Mixed text={verdict.expected} />{pinyin && <span className="gl-sheet-pinyin">(<Reading pinyin={pinyin} />)</span>}</>
   }
   return <Mixed text={verdict.expected} />
@@ -202,7 +207,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
       {(!ok || step.type === 'word-order') && (
         <p className="gl-sheet-answer">
           {step.type === 'match-pairs' ? 'Pairs: ' : 'Answer: '}
-          <strong><Expected step={step} verdict={verdict} /></strong>
+          <strong><Expected step={step} verdict={verdict} lesson={lesson} /></strong>
         </p>
       )}
       {verdict.nearMiss && <p className="gl-sheet-note">Right words, wrong order.</p>}
