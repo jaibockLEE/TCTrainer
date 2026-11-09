@@ -5,6 +5,7 @@ import { BAD_CODE_MESSAGE, checkCode, cleanup, issueAndSend, normaliseEmail, spe
 import { clearCookie, createSession, isResponse, readSessionToken, requireSession } from '../auth/session'
 import { sha256Hex } from '../auth/crypto'
 import { loginCodeEmail } from '../email/templates'
+import { clientIp } from '../ip'
 import { errorResponse, json } from '../http'
 import type { RouteContext, RouteHandler } from './types'
 
@@ -22,7 +23,7 @@ export async function readJson(request: Request): Promise<Record<string, unknown
   }
 }
 
-export const clientIp = (request: Request) => request.headers.get('CF-Connecting-IP') || 'unknown'
+export { clientIp }
 
 /** Maps a missing/short AUTH_SECRET to a 503 (fail closed) and logs the deployment problem once per request. */
 export async function failClosed(e: unknown, ctx: ExecutionContext): Promise<Response> {

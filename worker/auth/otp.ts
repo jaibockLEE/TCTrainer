@@ -3,12 +3,20 @@ import { CODE_MAX_ATTEMPTS, CODE_TTL_MS, MAX_EMAIL_LENGTH } from '../../shared'
 import type { Db } from '../db'
 import { EmailConfigError, makeSender, type EmailMessage } from '../email'
 import type { Env } from '../env'
+import { ipRateKey } from '../ip'
 import { hmacHex, randomCode, timingSafeEqual, AuthConfigError } from './crypto'
 import { logEvent } from './clock'
 
 export const EMAIL_PER_HOUR = 5
+/** Per client address per hour; IPv6 counts per /64 (see ipRateKey). */
 export const IP_PER_HOUR = 20
 export const DEFAULT_DAILY_SEND_LIMIT = 80
+/**
+ * Share of the daily ceiling that addresses WITHOUT an account (new sign-ups, or anyone typing random
+ * addresses) may use. The rest is reserved for existing accounts, so a stranger burning through the
+ * budget cannot lock everyone out of signing in. With the default ceiling of 80: 40 for new addresses.
+ */
+export const NEW_ADDRESS_SHARE = 0.5
 const HOUR_MS = 3_600_000
 const DAY_MS = 24 * HOUR_MS
 
@@ -79,22 +87,43 @@ export interface IssueOptions {
 export async function issueAndSend(o: IssueOptions): Promise<string | null> {
   const { env, ctx, db, now } = o
   const hour = Math.floor(now / HOUR_MS)
-  // Same amount of work for every outcome: both counters are always touched, a dummy HMAC stands in for invalid input.
-  const ipKey = 'otp:ip:' + (await hmacHex(env, o.ip, 'ip')).slice(0, 24) + ':' + hour
+  // Order of checks: nothing a refused request should not spend.
+  //  1. the per-IP counter (IPv6 per /64) is always bumped, so one network cannot hammer the endpoint;
+  //  2. invalid address, allowlist;
+  //  3. the per-email limit is only READ here: requests refused anyway (by the IP limit or the daily
+  //     ceiling) must not hold someone else's address at its limit;
+  //  4. the daily ceiling, with a capped share for addresses that have no account yet;
+  //  5. only then is the per-email counter bumped (re-checked atomically, for parallel requests).
+  // The caller answers the same whatever happens; the account lookup only picks the daily budget.
+  const ipKey = 'otp:ip:' + (await hmacHex(env, ipRateKey(o.ip), 'ip')).slice(0, 24) + ':' + hour
   const ipCount = await hit(db, ipKey, hour * HOUR_MS)
-  const emailId = (await hmacHex(env, o.email ?? '-invalid-', 'email')).slice(0, 24)
+  const emailId = (await hmacHex(env, o.email ?? '-invalid-', 'email')).slice(0, 24) // dummy HMAC for invalid input
   const emailKey = 'otp:email:' + emailId + ':' + hour
-  const emailCount = await hit(db, emailKey, hour * HOUR_MS)
   if (o.email === null) return null
-  if (ipCount > IP_PER_HOUR || emailCount > EMAIL_PER_HOUR) return null
+  if (ipCount > IP_PER_HOUR) return null
   if (!allowlistAllows(env, o.email)) return null
+  const used = await db.prepare('SELECT count FROM rate WHERE key = ?').bind(emailKey).first<{ count: number }>()
+  if ((used?.count ?? 0) >= EMAIL_PER_HOUR) return null
 
   const day = Math.floor(now / DAY_MS)
   const limit = Number.parseInt(env.DAILY_SEND_LIMIT ?? '', 10)
   const ceiling = Number.isFinite(limit) && limit >= 0 ? limit : DEFAULT_DAILY_SEND_LIMIT
   const dayKey = 'otp:day:' + day
+  const newKey = 'otp:day:new:' + day
+  const known = !!(await db.prepare('SELECT 1 AS x FROM users WHERE email = ?').bind(o.email).first())
+  if (!known && (await hit(db, newKey, day * DAY_MS)) > Math.floor(ceiling * NEW_ADDRESS_SHARE)) {
+    ctx.waitUntil(logEvent('send-ceiling', 'new-addresses'))
+    return null
+  }
+  const dayKeys = known ? [dayKey] : [dayKey, newKey]
   if ((await hit(db, dayKey, day * DAY_MS)) > ceiling) {
     ctx.waitUntil(logEvent('send-ceiling', 'reached'))
+    if (!known) await refund(db, newKey)
+    return null
+  }
+  if ((await hit(db, emailKey, hour * HOUR_MS)) > EMAIL_PER_HOUR) {
+    // A parallel request for the same address got there first: give the daily budget back.
+    await Promise.all(dayKeys.map((k) => refund(db, k)))
     return null
   }
 
@@ -111,7 +140,7 @@ export async function issueAndSend(o: IssueOptions): Promise<string | null> {
   const to = o.email
   // The email never left: hand back this request's share of every counter so a provider problem on our side
   // does not use up the learner's allowance for the hour.
-  const refundAll = () => Promise.all([ipKey, emailKey, dayKey].map((k) => refund(db, k))).then(() => undefined, () => undefined)
+  const refundAll = () => Promise.all([ipKey, emailKey, ...dayKeys].map((k) => refund(db, k))).then(() => undefined, () => undefined)
   ctx.waitUntil(
     (async () => {
       try {

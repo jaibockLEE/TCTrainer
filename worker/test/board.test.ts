@@ -30,6 +30,7 @@ function harness(extra: Partial<Env> = {}) {
     FEATURE_LEADERBOARD: '1',
     ENVIRONMENT: 'dev',
     SUPER_ADMIN_EMAIL: 'Root@Example.test',
+    DAILY_SEND_LIMIT: '1000', // big groups sign up more new accounts in one day than the default share for new addresses (40)
     AUTH_SECRET: 'test-secret-test-secret-test-secret-123456',
     TEST_DB: db,
     TEST_NOW: () => clock.t,

@@ -8,7 +8,7 @@ const { devOutbox } = await import('../email')
 const { sqliteDb } = await import('./sqliteDb')
 const crypto_ = await import('../auth/crypto')
 const { requireSession, SESSION_COOKIE } = await import('../auth/session')
-const { normaliseEmail, EMAIL_PER_HOUR } = await import('../auth/otp')
+const { normaliseEmail, EMAIL_PER_HOUR, NEW_ADDRESS_SHARE } = await import('../auth/otp')
 const { maskEmail } = await import('../routes/account')
 
 import type { Env } from '../env'
@@ -446,6 +446,7 @@ describe('start: rate limits', () => {
 
   it('stops at the global daily ceiling (DAILY_SEND_LIMIT) and resets the next day', async () => {
     const h = harness({ DAILY_SEND_LIMIT: '3' })
+    for (let i = 0; i < 4; i++) await seedUser(h, `u${i}@x.test`) // existing accounts: the whole budget is theirs
     for (let i = 0; i < 3; i++) expect((await h.start(`u${i}@x.test`, { ip: `9.9.9.${i}` })).headers.get('X-Dev-Code')).not.toBeNull()
     const over = await h.start('u3@x.test', { ip: '9.9.9.9' })
     expect(over.status).toBe(200)
@@ -453,6 +454,49 @@ describe('start: rate limits', () => {
     expect(devOutbox).toHaveLength(3)
     h.clock.t += DAY
     expect((await h.start('u3@x.test', { ip: '9.9.9.9' })).headers.get('X-Dev-Code')).not.toBeNull()
+  })
+
+  it('lets addresses without an account use only half the daily ceiling, keeping the rest for existing accounts', async () => {
+    expect(NEW_ADDRESS_SHARE).toBe(0.5)
+    const h = harness({ DAILY_SEND_LIMIT: '4' })
+    await seedUser(h, 'known1@x.test')
+    await seedUser(h, 'known2@x.test')
+    const codeFor = async (email: string, ip: string) => (await h.start(email, { ip, confirm13: true })).headers.get('X-Dev-Code')
+    expect(await codeFor('new1@x.test', '9.9.9.1')).not.toBeNull()
+    expect(await codeFor('new2@x.test', '9.9.9.2')).not.toBeNull()
+    const refused = await h.start('new3@x.test', { ip: '9.9.9.3', confirm13: true })
+    expect(refused.status).toBe(200) // same answer as a send
+    expect(await refused.json()).toEqual({ ok: true })
+    expect(refused.headers.get('X-Dev-Code')).toBeNull()
+    // Existing accounts still get in.
+    expect(await codeFor('known1@x.test', '9.9.9.4')).not.toBeNull()
+    expect(await codeFor('known2@x.test', '9.9.9.5')).not.toBeNull()
+    expect(await codeFor('known1@x.test', '9.9.9.6')).toBeNull() // now the whole ceiling (4) is used
+    expect(devOutbox).toHaveLength(4)
+  })
+
+  it('counts IPv6 clients per /64', async () => {
+    const h = harness()
+    for (let i = 0; i < 20; i++) expect((await h.start(`u${i}@x.test`, { ip: `2001:db8:5:6::${i + 1}` })).headers.get('X-Dev-Code')).not.toBeNull()
+    expect((await h.start('u99@x.test', { ip: '2001:db8:5:6:abcd::1' })).headers.get('X-Dev-Code')).toBeNull()
+    expect((await h.start('u99@x.test', { ip: '2001:db8:5:7::1' })).headers.get('X-Dev-Code')).not.toBeNull()
+  })
+
+  it('does not use up an address\'s allowance with requests refused by the IP limit or the daily ceiling', async () => {
+    const h = harness({ DAILY_SEND_LIMIT: '2' })
+    const emailCount = async () => (await h.db.prepare("SELECT SUM(count) AS n FROM rate WHERE key LIKE 'otp:email:%'").first<{ n: number | null }>())!.n ?? 0
+    // An attacker's IP over its limit: the victim's counter stays untouched.
+    for (let i = 0; i < 20; i++) await h.start(`filler${i}@x.test`, { ip: '6.6.6.6' })
+    for (let i = 0; i < 10; i++) await h.start('victim@x.test', { ip: '6.6.6.6' })
+    const before = await emailCount()
+    // The daily ceiling is long reached by now (2): more refused requests for the victim don't count either.
+    for (let i = 0; i < 10; i++) await h.start('victim@x.test', { ip: `7.7.7.${i}` })
+    expect(await emailCount()).toBe(before)
+    const victimRows = await h.db.prepare("SELECT COUNT(*) AS n FROM rate WHERE key LIKE 'otp:email:%'").first<{ n: number }>()
+    expect(victimRows!.n).toBe(1) // only filler0 was sent a code (new addresses may use half of 2)
+    // Next day the victim gets a code at once.
+    h.clock.t += DAY
+    expect((await h.start('victim@x.test', { ip: '8.8.8.8' })).headers.get('X-Dev-Code')).not.toBeNull()
   })
 
   it('defaults the ceiling to 80', async () => {
@@ -738,4 +782,8 @@ async function seedCode(h: ReturnType<typeof harness>, email: string, code: stri
     .prepare('INSERT INTO otp (email, code_hash, expires, attempts, created, confirm13) VALUES (?, ?, ?, 0, ?, ?)')
     .bind(email, hash, h.clock.t + 10 * MIN, h.clock.t, confirm13 ? 1 : 0)
     .run()
+}
+
+async function seedUser(h: ReturnType<typeof harness>, email: string) {
+  await h.db.prepare('INSERT INTO users (id, email, created) VALUES (?, ?, ?)').bind(crypto.randomUUID(), email, T0).run()
 }
