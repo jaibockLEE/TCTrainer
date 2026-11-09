@@ -3,11 +3,14 @@
 //   node smoke.mjs --only=lesson    guided run only; a comma list runs several: --only=xp,board   (also: home | landing | intro | move | update | xp | progress | mastery | write | sentences | mic | account | board | invite | teacher | help | settings | a11y | dexie | offline | coverage)
 //   node smoke.mjs --full           default set + play every lesson in lessons/index.json (slow; --book=N limits it)
 //   node smoke.mjs --only=realworker  opt-in, NOT in the default set: the real Worker + local D1 (`wrangler dev --local`) driven by several browser contexts (see README)
-// Env: E2E_PORT (default: any free port), E2E_LESSON (e.g. 4-5), E2E_CHROME (path to a Chrome/Chromium binary).
+// Env: E2E_PORT (default: any free port), E2E_LESSON (e.g. 4-5), E2E_CHROME (path to a Chrome/Chromium binary),
+//      E2E_COVERAGE=<file.json> (record the suite map: which source files each suite runs; needs TCT_SOURCEMAP=1 build).
+// Suite `canary` (~2 min) is the always-run smoke of the main paths; the local gate adds it to every app change.
 // Exits non-zero when any check fails.
 import { DIST, check, env, errors, launchBrowser, loadIndex, pickTarget, results } from './lib/harness.mjs'
 import { startServer } from './lib/server.mjs'
 import { keepAwake } from './lib/keepawake.mjs'
+import { coverageSuite, flushCoverage, writeCoverage } from './lib/coverage.mjs'
 
 keepAwake() // a sleeping Windows laptop kills the headless Chrome mid-run
 
@@ -38,6 +41,7 @@ try {
   await launchBrowser()
 
   const suites = [
+    ['canary', async () => (await import('./lib/canary.mjs')).canary()],
     ['lesson', async () => (await import('./lib/lesson.mjs')).guidedRun()],
     ['home', async () => (await import('./lib/home.mjs')).homeGuided()],
     ['xp', async () => (await import('./lib/xp.mjs')).xp()],
@@ -79,8 +83,10 @@ try {
       try {
         // Test hook for the recovery path below: E2E_FAKE_SLEEP=<suite> makes that suite's first attempt die as if the machine slept.
         if (process.env.E2E_FAKE_SLEEP === name && attempt === 0) { sleepEvents++; await env.browser.close(); throw new Error('Connection closed (simulated sleep)') }
+        coverageSuite(name)
         await run()
       } catch (e) { threw = true; check(`suite "${name}" ran to completion`, false, e?.stack?.split('\n').slice(0, 10).join(' | ') ?? String(e)) }
+      await flushCoverage().catch(() => {})
       console.log(`  (suite ${name}: ${((Date.now() - t0) / 1000).toFixed(0)}s)`)
       const failedNow = threw || results.slice(checks0).some((r) => !r.ok)
       if (!failedNow || attempt === 1) break
@@ -106,6 +112,8 @@ try {
   await env.browser?.close().catch(() => {})
   await server?.close().catch(() => {})
 }
+const coverageNote = writeCoverage()
+if (coverageNote) console.log(`\n${coverageNote}`)
 
 if (retriedAfterSleep.length) console.log(`\nNOTE: the machine slept during suite(s) ${retriedAfterSleep.join(', ')}; each was relaunched and run again once (the earlier attempt's results were discarded).`)
 const failed = results.filter((r) => !r.ok)

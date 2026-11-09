@@ -10,6 +10,7 @@
     "check": "node scripts/check.mjs",
     "check:run": "npm run typecheck && npm test && npm run check --prefix app",
     "gate": "node scripts/gate.mjs",
+    "suite-map": "node scripts/suite-map.mjs",
     "guides": "node guides/generate.mjs",
     "guides:publish": "node guides/publish.mjs",
     "prepare": "node scripts/setup-hooks.mjs"

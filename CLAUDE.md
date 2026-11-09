@@ -15,11 +15,22 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   writes a stamp (`.git/tct-check-stamp`, a tree hash of the exact working-directory content); `.githooks/pre-push` skips
   re-running check only when every pushed commit's tree equals a stamped tree, otherwise it runs it. `scripts/check.mjs`.
 - **Local gate = `npm run gate`**: `check`, then only the browser suites the change can affect
-  (`scripts/affected-suites.mjs` maps changed paths vs `origin/main` + uncommitted files to suites; unknown paths run ALL;
-  docs/tooling-only runs none; `node scripts/affected-suites.mjs --explain` shows why). `npm run gate -- --all` runs every
-  suite. For big or cross-cutting changes the full local run is still `cd e2e && npm run smoke` (~30 min sequential;
-  `npm run smoke:lesson` or `node smoke.mjs --only=a,b` pick suites). Edit the mapping in `scripts/affected-suites.mjs`
-  when adding a feature/suite.
+  (`scripts/affected-suites.mjs`, changed paths vs `origin/main` + uncommitted files; `node scripts/affected-suites.mjs --explain`
+  shows why). Selection: **core files** (`CORE`: App/main, db, sync, settings, sw, index.css/html, build and e2e plumbing,
+  package files) run ALL; app source (`app/src`, `shared`) uses the **suite map** when one is usable: the suites that really
+  ran the file (browser coverage) plus those that ran the files importing it, plus suites newer than the map (a file no suite
+  ran is judged by its importers; reaching a core file or nothing runs ALL); otherwise the hand-written `RULES` (no match =
+  ALL; docs/tooling-only = none). The **`canary`** suite (~10 s: boot, practice, a lesson's first steps, Progress, Settings,
+  offline) is added to every app change. `npm run gate -- --all` runs every suite, `-- --no-map` uses the rules only.
+  For big or cross-cutting changes the full local run is still `cd e2e && npm run smoke` (~30 min sequential).
+  Add a rule in `scripts/affected-suites.mjs` for non-source files (CSS, lesson JSON, e2e libs) when adding a feature/suite.
+- **Suite map** (`scripts/suite-map.mjs`, format in `scripts/coverage-map.mjs`): which app source files each e2e suite runs,
+  recorded by `e2e/lib/coverage.mjs` (V8 function coverage mapped through hidden source maps; module top-level code does not
+  count). CI records it on every push (build with `TCT_SOURCEMAP=1`, `E2E_COVERAGE` per e2e group) and the `suite-map` job
+  publishes it to the GitHub release `suite-map-latest` only when every suite passed; the deploy job deletes the `.map` files
+  so the site never serves them. The gate downloads it with `gh` into `.git/tct-suite-map.json` (refreshed every 6 h) and
+  ignores it when missing or older than 7 days. `npm run suite-map -- show | fetch | generate` (generate = local full run with
+  coverage, ~30 min).
 - **GitHub Actions** (`.github/workflows/ci.yml`) runs the full suite in parallel: `check` and `build` (app/dist artifact)
   concurrently, then `e2e` as a 5-group matrix on that artifact, then `deploy` (main pushes only, needs check + e2e).
   The matrix must list every suite exactly once (`scripts/ci-matrix.test.mjs`).

@@ -3,6 +3,7 @@ import puppeteer from 'puppeteer'
 import { mkdirSync, readFileSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { attachCoverage } from './coverage.mjs'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const APP = resolve(ROOT, '../app')
@@ -54,6 +55,7 @@ export async function launchBrowser() {
     dumpio: !!process.env.E2E_DUMPIO,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'],
   })
+  attachCoverage(env.browser, { dist: DIST, base: env.base }) // suite map recording, only with E2E_COVERAGE (lib/coverage.mjs)
   return env.browser
 }
 

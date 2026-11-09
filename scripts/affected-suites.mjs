@@ -6,16 +6,35 @@
 //   node scripts/affected-suites.mjs --json
 //
 // Changed files = `git diff <base>...HEAD` + uncommitted tracked changes + untracked files.
-// Rules are checked top to bottom, first match wins. A path that matches no rule runs ALL suites (the safe default).
 // GitHub CI always runs every suite in parallel, so this only decides what the *local* gate (`npm run gate`) runs.
+//
+// How a changed file picks suites (selectSuites):
+//  1. CORE files (app shell, database, sync, service worker, build and test plumbing) run ALL suites.
+//  2. App source (app/src, shared) with a usable SUITE MAP (scripts/suite-map.mjs: which files each suite really runs,
+//     recorded from browser coverage): the suites that ran the file's functions, plus the suites of the files that import
+//     one of its non-function VALUES (constants, objects, JSON: coverage cannot see where those are used), plus any suite
+//     newer than the map. A file no suite ran is judged by all its importers (followed up through files no suite ran).
+//     Reaching a core file that way, or finding nothing, runs ALL. A hand-written rule for the file is added on top.
+//  3. Otherwise the hand-written RULES, top to bottom, first match wins; a path that matches no rule runs ALL.
+//  The CANARY suite (~2 min, main paths) is added to every selection that touches the app, so a dependency the map
+//  misses still cannot break the app unnoticed. Without a map (none, older than 7 days, gh missing) only 1 and 3 apply.
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
+import { importGraph, loadSuiteMap } from './suite-map.mjs'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'update', 'account', 'board', 'invite', 'teacher', 'help', 'settings', 'mic', 'dexie', 'offline', 'a11y']
+export const ALL_SUITES = ['canary', 'lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'update', 'account', 'board', 'invite', 'teacher', 'help', 'settings', 'mic', 'dexie', 'offline', 'a11y']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
 const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'intro', 'move', 'a11y']
+
+/** Files every screen depends on: a change runs ALL suites, whatever the map says. */
+export const CORE = [
+  'app/src/App.tsx', 'app/src/main.tsx', 'app/src/sw.ts', 'app/src/lib/db.ts', 'app/src/lib/settings.ts', 'app/src/lib/sync/**',
+  'app/src/index.css', 'app/index.html', 'app/vite.config.ts', 'app/tsconfig*.json', 'app/package.json', 'app/package-lock.json',
+  'e2e/smoke.mjs', 'e2e/lib/harness.mjs', 'e2e/lib/server.mjs', 'e2e/lib/coverage.mjs', 'e2e/package.json', 'e2e/package-lock.json',
+  'package.json', 'package-lock.json',
+]
 
 /** [glob, suites]. `**` crosses folders, `*` does not. Documented in CLAUDE.md. */
 export const RULES = [
@@ -76,7 +95,10 @@ export const RULES = [
   ['app/src/lib/autoUpdate*', ['update']],
   ['app/src/lib/updateSafety*', ['update']],
   ['app/src/lib/changelog*', ['update', 'settings']],
-  ['app/src/data/changelog.json', ['update', 'settings']],
+  // AUTHORITATIVE (the map is not consulted): every user-visible change edits the changelog, and lib/changelog.ts parses
+  // it at module load (so the map credits every suite). Its format is unit-tested; it is shown only by What's new and the
+  // update dialog, whose suites these are.
+  ['app/src/data/changelog.json', ['update', 'settings', 'help', 'a11y'], 'only'],
   ['app/src/lib/pwa.ts', ['update', 'offline', 'settings']],
   ['app/src/components/MoveNotice*', ['move', 'home']],
   ['app/src/lib/moveNotice*', ['move', 'home']],
@@ -89,6 +111,7 @@ export const RULES = [
   ['app/index.html', STYLE],
   // The e2e suite itself: a lib file maps to the suite it implements; shared plumbing runs everything.
   ['e2e/artifacts/**', []],
+  ['e2e/lib/canary.mjs', ['canary']],
   ['e2e/lib/lesson.mjs', ['lesson']],
   ['e2e/lib/pinyinpick.mjs', ['lesson']], // run by the lesson suite
   ['e2e/lib/hearts.mjs', ['lesson']], // run by the lesson suite
@@ -130,16 +153,97 @@ const toRegExp = (glob) =>
         .replace(/\u0002/g, '.*') +
       '$',
   )
-const compiled = RULES.map(([glob, suites]) => ({ glob, suites, rx: toRegExp(glob) }))
+// A third element 'only' makes a rule authoritative: for its files the suite map is not consulted.
+const compiled = RULES.map(([glob, suites, mode]) => ({ glob, suites, only: mode === 'only', rx: toRegExp(glob) }))
+const coreRx = CORE.map(toRegExp)
+export const isCore = (file) => coreRx.some((rx) => rx.test(file))
+/** App source the suite map can speak for (it records app/src and shared files). */
+const isMappable = (file) => /^(app\/src|shared)\/.+\.(tsx?|jsx?|mjs|json)$/.test(file) && !/\.test\.|__tests__/.test(file)
+const norm = (raw) => raw.replace(/\\/g, '/').replace(/^\.\//, '')
 
-/** @returns {{ file: string, rule: string, suites: string[] }[]} */
+/** Whether an import edge can carry one of the target's non-function values (see dataExports in suite-map.mjs). */
+const carriesData = (info, data) => {
+  if (!data || !data.size) return false
+  if (info.effect || data.has('*')) return true
+  if (info.names === '*') return true
+  for (const n of info.names) if (data.has(n)) return true
+  return false
+}
+
+/**
+ * The suites a source file can affect according to the suite map, or null when the map cannot narrow it (run ALL).
+ * See the header. `importers`: from importGraph() (target -> Map(importer -> edge), plus .data), or a plain
+ * Map(target -> Set(importer)) in which every edge counts as carrying data.
+ */
+export function mapSuites(file, { map, importers }) {
+  const found = new Set(map.files[file] ?? [])
+  const seen = new Set([file])
+  const queue = [file]
+  while (queue.length) {
+    const f = queue.shift()
+    const ran = !!map.files[f]
+    const data = importers?.data?.get(f)
+    const edges = importers?.get(f)
+    for (const [imp, info] of edges instanceof Map ? edges : [...(edges ?? [])].map((i) => [i, null])) {
+      // From a file a suite ran, only an importer of its values can be affected where the file's own functions do not run.
+      if (ran && info && !carriesData(info, data) && !info.reexport) continue
+      if (seen.has(imp)) continue
+      seen.add(imp)
+      const own = map.files[imp]
+      if (own) {
+        own.forEach((s) => found.add(s))
+        if (info?.reexport) queue.push(imp) // passes the values on to its own importers
+        continue
+      }
+      if (isCore(imp)) return null // reached the app shell through files no suite ran: cannot narrow
+      queue.push(imp) // a file no suite ran (types, constants, glue): look further up
+    }
+  }
+  if (!found.size) return null
+  const newer = ALL_SUITES.filter((s) => s !== 'canary' && !map.suites.includes(s))
+  return { suites: [...found, ...newer], how: `${(map.files[file] ?? []).length ? 'ran by its suites' : 'not run itself'} + importers${newer.length ? ` + newer suites ${newer.join(',')}` : ''}` }
+}
+
+/**
+ * Hand-written rules only (no map, no core list): what each file maps to.
+ * @returns {{ file: string, rule: string, suites: string[] }[]}
+ */
 export function classify(files) {
   return files.map((raw) => {
-    const file = raw.replace(/\\/g, '/').replace(/^\.\//, '')
+    const file = norm(raw)
     const hit = compiled.find((r) => r.rx.test(file))
     if (!hit) return { file, rule: '(no rule: run everything)', suites: ALL_SUITES }
     return { file, rule: hit.glob, suites: hit.suites }
   })
+}
+
+/**
+ * The full selection (header 1-3): core files, the suite map when given, the rules. `ctx` = { map, importers } or {}.
+ * @returns {{ file: string, rule: string, suites: string[] }[]}
+ */
+export function classifyWith(files, ctx = {}) {
+  return files.map((raw) => {
+    const file = norm(raw)
+    if (isCore(file)) return { file, rule: 'core file: run everything', suites: ALL_SUITES }
+    const hit = compiled.find((r) => r.rx.test(file))
+    if (ctx.map && isMappable(file) && !hit?.only) {
+      const m = mapSuites(file, ctx)
+      if (!m) return { file, rule: 'suite map cannot narrow it (reaches the app shell, or nothing ran it): run everything', suites: ALL_SUITES }
+      const suites = [...new Set([...(hit?.suites ?? []), ...m.suites])]
+      return { file, rule: `suite map (${m.how})${hit ? ` + rule ${hit.glob}` : ''}`, suites }
+    }
+    if (!hit) return { file, rule: '(no rule: run everything)', suites: ALL_SUITES }
+    return { file, rule: hit.glob, suites: hit.suites }
+  })
+}
+
+/** Suites for a change with the full selection, in canonical order, with the canary added to anything touching the app. */
+export function selectSuites(files, ctx = {}) {
+  const classified = classifyWith(files, ctx)
+  const set = new Set(classified.flatMap((c) => c.suites))
+  const touchesApp = classified.some((c) => c.suites.length && /^(app|e2e|shared)\//.test(c.file))
+  if (touchesApp && [...set].some((s) => s !== 'realworker')) set.add('canary')
+  return [...ALL_SUITES, ...OPT_SUITES].filter((s) => set.has(s))
 }
 
 /** Suites to run for a list of changed files, in canonical (smoke.mjs) order. */
@@ -161,20 +265,27 @@ export function changedFiles(base = 'origin/main') {
   return [...new Set([...committed, ...git(['diff', '--name-only', 'HEAD']), ...git(['ls-files', '--others', '--exclude-standard'])])]
 }
 
-/** The suites to run for the current checkout (ALL when the base is missing). */
-export function currentSuites(base = 'origin/main', explain = false) {
+/** The suites to run for the current checkout (ALL when the base is missing). `useMap: false` = rules only. */
+export function currentSuites(base = 'origin/main', explain = false, { useMap = true } = {}) {
   const files = changedFiles(base)
   if (files === null) {
     console.error(`affected-suites: cannot diff against ${base} (run \`git fetch origin\`); running ALL suites`)
     return ALL_SUITES
   }
-  if (explain) for (const c of classify(files)) console.error(`  ${c.file}  <-  ${c.rule}  =>  ${c.suites.join(',') || '(none)'}`)
-  return suitesFor(files)
+  let ctx = {}
+  if (useMap && files.some((f) => isMappable(norm(f)))) {
+    const { map, why } = loadSuiteMap()
+    if (map) ctx = { map, importers: importGraph() }
+    console.error(`affected-suites: ${map ? 'using' : 'NOT using'} the suite map: ${why}${map ? '' : ' (rules only; unmapped app files run ALL)'}`)
+  }
+  const classified = classifyWith(files, ctx)
+  if (explain) for (const c of classified) console.error(`  ${c.file}  <-  ${c.rule}  =>  ${c.suites.join(',') || '(none)'}`)
+  return selectSuites(files, ctx)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2)
   const base = args.find((a) => a.startsWith('--base='))?.slice(7) || 'origin/main'
-  const suites = currentSuites(base, args.includes('--explain'))
+  const suites = currentSuites(base, args.includes('--explain'), { useMap: !args.includes('--no-map') })
   console.log(args.includes('--json') ? JSON.stringify(suites) : suites.join(','))
 }

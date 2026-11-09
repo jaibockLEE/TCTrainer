@@ -12,6 +12,11 @@ export default defineConfig({
       { find: /^@shared\//, replacement: fileURLToPath(new URL('../shared/', import.meta.url)) },
     ],
   },
+  build: {
+    // TCT_SOURCEMAP=1: write .map files next to the bundle (not referenced by it) for the suite map recording
+    // (e2e/lib/coverage.mjs). Production builds have none.
+    sourcemap: process.env.TCT_SOURCEMAP ? 'hidden' : false,
+  },
   test: {
     // Several suites sweep every study word or build dozens of lesson plans (5-7 s on a busy machine),
     // which tripped the 5 s default whenever agents or builds ran alongside.

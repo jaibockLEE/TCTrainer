@@ -1,6 +1,8 @@
 // Local gate: `npm run check`, then only the browser smoke suites the change can affect.
 //
-//   npm run gate               check + affected suites (see scripts/affected-suites.mjs for the path -> suite mapping)
+//   npm run gate               check + affected suites (scripts/affected-suites.mjs: core files, the suite map, the rules;
+//                              the canary suite is added to any app change)
+//   npm run gate -- --no-map   the same without the suite map (hand-written rules only)
 //   npm run gate -- --all      check + every default suite (same as `cd e2e && npm run smoke`)
 //   npm run gate -- --base=<ref>   diff against <ref> instead of origin/main
 //
@@ -23,7 +25,7 @@ run('npm', ['run', 'check'])
 
 const all = args.includes('--all')
 const base = args.find((a) => a.startsWith('--base='))?.slice(7) || 'origin/main'
-const suites = all ? null : currentSuites(base, true)
+const suites = all ? null : currentSuites(base, true, { useMap: !args.includes('--no-map') })
 if (!all && suites.length === 0) {
   console.log('\ngate: check passed; no browser suites affected by this change (docs/tooling only). Done.')
   process.exit(0)
