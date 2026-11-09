@@ -67,6 +67,8 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   /** Correct answers per card in this session. */
   const correct = useRef(new Map<string, number>())
   const shownAt = useRef(0)
+  /** Cards already graded (by object: a card that comes back later in the session is a new object). */
+  const graded = useRef(new WeakSet<StudyCard>())
   const [celebration, setCelebration] = useState<Completion | null>(null)
   /** Today's goal after the set, shown on the "All done" screen. */
   const [recap, setRecap] = useState<DailyProgress | null>(null)
@@ -138,7 +140,10 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   }
 
   const grade = useCallback(async (g: Grade, opts?: RateOptions) => {
-    if (!card) return
+    // One grade per card shown: a double tap, a held key or Next + Enter together must not
+    // rate it twice (two reviews, double XP, the next card skipped). A card that comes back is a new object.
+    if (!card || graded.current.has(card)) return
+    graded.current.add(card)
     const updated = await rate(card, g, Date.now() - shownAt.current, undefined, true, opts)
     // A partly credited speaking answer is scheduled (Hard) but is not a "right" answer for the session.
     const rightCount = (correct.current.get(card.id) ?? 0) + (g === Rating.Again || opts?.partialCredit ? 0 : 1)

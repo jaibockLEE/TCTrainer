@@ -64,9 +64,13 @@ function createTracker(db: AppDb): DirtyTracker {
     emit()
   }
 
+  /** The load of the persisted list, if one was started: a flush must not overwrite keys it has not merged yet. */
+  let loading: Promise<void> | undefined
+
   async function flush(): Promise<void> {
     if (timer !== undefined) { clearTimeout(timer); timer = undefined }
     try {
+      if (loading) await loading
       const keys = [...stamps.keys()]
       // Only touches an existing record: a device that never synced stores nothing (first sign-in marks everything dirty).
       await updateState(db, (s) => { s.dirty = keys })
@@ -112,15 +116,28 @@ function createTracker(db: AppDb): DirtyTracker {
       return () => { if (!done) { done = true; suspended-- } }
     },
     exempt(tx: unknown) { if (typeof tx === 'object' && tx !== null) exempt.add(tx) },
-    async load() {
-      const row = await readStateRow(db)
-      for (const k of row?.dirty ?? []) if (!stamps.has(k)) stamps.set(k, ++counter)
-      emit()
+    load() {
+      const p = (async () => {
+        const row = await readStateRow(db)
+        for (const k of row?.dirty ?? []) if (!stamps.has(k)) stamps.set(k, ++counter)
+        emit()
+      })()
+      loading = p.catch(() => {})
+      return p
     },
     flush,
     subscribe(fn) { listeners.add(fn); return () => { listeners.delete(fn) } },
     reset() { stamps.clear(); emit() },
   }
+}
+
+/**
+ * Installs the hooks and merges the persisted list, at app start. Without this the hooks only existed once sync started
+ * (sign-in), so study done while signed out or with an expired session was never marked, and signing back in to the same
+ * account (which does not mark everything dirty) left those pages un-uploaded.
+ */
+export function startDirtyTracking(db: AppDb): Promise<void> {
+  return getTracker(db).load().catch(() => {})
 }
 
 /** Runs `fn` with the hooks suspended (bulk imports, backup restore). */

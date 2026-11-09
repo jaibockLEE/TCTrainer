@@ -2,6 +2,13 @@
 // conflict that needs a SwitchDecision), stopSync() / onSignOut() on sign-out; study code: notifyActivity().
 import { createSyncEngine, type SyncEngine } from './engine'
 import { prepareSignIn, type PrepareResult, type SwitchDecision } from './switching'
+import { startDirtyTracking } from './dirty'
+import { db } from '../db'
+
+/** Call once at app start, before any study write: from then on every local change is remembered for the next upload. */
+export function startSyncTracking(): void {
+  void startDirtyTracking(db)
+}
 
 export { useSyncStatus, describeStatus, syncStatusStore, createStatusStore } from './status'
 export type { SyncStatus, SyncState } from './status'

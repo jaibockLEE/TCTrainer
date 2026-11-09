@@ -68,6 +68,24 @@ export async function practiceSounds(ctx) {
   check('Practice > Flashcards: finishing the session plays the completion fanfare', all.includes(COMPLETE) && !!(await page.$('.review-done')), JSON.stringify(all.slice(-8)))
   await page.close()
 
+  // A double tap on "Knew it" grades the card once: one review row, and the next card is not skipped.
+  page = await open(ctx, 'Flashcards')
+  await page.waitForSelector('button.show')
+  await clickText(page, 'Show answer', 'button.show').catch(() => {})
+  await page.waitForSelector('.answer-yes', { timeout: 3000 })
+  const countReviews = () => page.evaluate(() => new Promise((res) => {
+    const r = indexedDB.open('tctrainer')
+    r.onsuccess = () => { const c = r.result.transaction('reviews').objectStore('reviews').count(); c.onsuccess = () => { res(c.result); r.result.close() } }
+    r.onerror = () => res(-1)
+  }))
+  const before = await countReviews()
+  const left = () => page.evaluate(() => document.querySelector('.review-progress, [role=progressbar]')?.textContent ?? '')
+  await page.evaluate(() => { const b = document.querySelector('.answer-yes'); b.click(); b.click() })
+  await wait(600)
+  const after = await countReviews()
+  check('Practice > Flashcards: a double tap on "Knew it" records one answer, not two', before >= 0 && after - before === 1, JSON.stringify({ before, after, progress: await left() }))
+  await page.close()
+
   // Speaking: no microphone here, so the learner says how it went (Show answer, then Yes / Not quite).
   page = await open(ctx, 'Speaking')
   await page.waitForSelector('button.show')

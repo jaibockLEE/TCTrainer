@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-11-09",
+    "title": "Fewer slips and safer syncing",
+    "items": [
+      "Tapping an answer twice, or holding down Enter, now counts your answer only once and no longer skips the next word.",
+      "Words you study while signed out are now saved to your account the next time you sign in.",
+      "Daily reminders and sign-in codes are better protected against misuse, so they keep reaching you."
+    ]
+  },
+  {
     "date": "2026-11-07",
     "title": "Sentences practice",
     "items": [

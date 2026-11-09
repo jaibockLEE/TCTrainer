@@ -68,7 +68,7 @@ export function AnswerButtons({ question, no, yes, onAnswer: rawOnAnswer }: {
   const onAnswer = useCallback((yes: boolean) => { playSfx(yes ? 'correct' : 'wrong'); rawOnAnswer(yes) }, [rawOnAnswer])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!getSettings().digitShortcuts || e.ctrlKey || e.metaKey || e.altKey) return
+      if (!getSettings().digitShortcuts || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
       if (e.key === '1') onAnswer(false)
       else if (e.key === '2') onAnswer(true)
     }
@@ -92,7 +92,8 @@ export function ContinueButton({ onClick, label = 'Continue', disabled = false }
     const onKey = (e: KeyboardEvent) => {
       // Leave Enter / Space to a focused button (e.g. "Try again") or link.
       if (e.target instanceof HTMLButtonElement && !e.target.classList.contains('show')) return
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!disabled) onClick() }
+      // A held key repeats: only the first press counts.
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!disabled && !e.repeat) onClick() }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

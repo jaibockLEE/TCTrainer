@@ -5,9 +5,12 @@ import App from './App.tsx'
 import { startBooks } from './lib/books'
 import { startInvites } from './lib/invite'
 import { startPwa } from './lib/pwa'
+import { startSyncTracking } from './lib/sync'
 
 // A group invite link (#join=CODE) is read and removed from the address bar before anything renders.
 startInvites()
+// Remember local changes for upload even while signed out (they sync after the next sign-in).
+startSyncTracking()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
