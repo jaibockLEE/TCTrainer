@@ -153,6 +153,8 @@ export async function teacher() {
     f.role = 'admin'
     await click(p, 'Show my group tools', '.ta-card button')
     await waitFor(p, () => /Find your group/.test(document.querySelector('#lb-step-h')?.textContent ?? ''), null, 8000)
+    // The heading can paint a frame before the card goes and the admin row appears (seen on CI): wait for the whole state.
+    await waitFor(p, () => !document.querySelector('.ta-card') && !!document.querySelector('[data-admin-row=admin-tools]'), null, 8000).catch(() => {})
     check('"Show my group tools" opens the admin view', !(await p.$('.ta-card')) && !!(await p.$('[data-admin-row=admin-tools]')))
     await p.close()
   }
