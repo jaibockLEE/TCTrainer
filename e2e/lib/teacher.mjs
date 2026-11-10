@@ -185,7 +185,7 @@ export async function teacher() {
     const p = await newPage(ctx, { tag: TAG })
     const f = await open(p, { role: 'user', signedIn: false })
     await p.waitForSelector('nav.tabs')
-    check('signed out: no Friends tab and no teacher card anywhere', !(await p.$('.ta-card')) && (await p.$$eval('nav.tabs button', (bs) => bs.map((b) => b.textContent))).join('|') === 'Study|Progress|Settings')
+    check('signed out: no Friends tab and no teacher card anywhere', !(await p.$('.ta-card')) && (await p.$$eval('nav.tabs button', (bs) => bs.map((b) => b.textContent))).join('|') === 'Study|Progress|Tools|Settings')
     await click(p, 'Help', 'button.help-link')
     await p.waitForSelector('section.help')
     check('Help has a "Teaching a class? How to create a group" button', await p.evaluate(() => [...document.querySelectorAll('section.help button')].some((b) => b.textContent === 'Teaching a class? How to create a group')))

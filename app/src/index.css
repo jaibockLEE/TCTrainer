@@ -263,6 +263,9 @@ legend { font-weight: 600; padding: 0 0 8px; }
   flex: 1; min-width: 0; max-width: 200px; min-height: 48px; background: none; border: none; padding: 10px 4px; overflow-wrap: anywhere; border-radius: 10px; color: var(--muted); font-weight: 600;
 }
 .tabs button.active { background: var(--surface-2); color: var(--text); }
+/* Five tabs (Friends shown): smaller labels so "Progress" and "Settings" fit whole on a 320px phone. */
+.tabs.tabs-5 { gap: 2px; padding-left: 4px; padding-right: 4px; }
+.tabs.tabs-5 button { padding: 10px 2px; font-size: 0.8rem; overflow-wrap: normal; }
 
 /* Exercise picker */
 .exercise-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

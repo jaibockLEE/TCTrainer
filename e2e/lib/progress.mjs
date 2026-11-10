@@ -71,7 +71,7 @@ export async function progress() {
 
   // ---- Home: the one-time prompt, then the tab ------------------------------------------
   const tabs = await page.$$eval('.tabs button', (b) => b.map((x) => x.textContent))
-  check('bottom tabs are Study | Progress | Settings', JSON.stringify(tabs) === JSON.stringify(['Study', 'Progress', 'Settings']), JSON.stringify(tabs))
+  check('bottom tabs are Study | Progress | Tools | Settings', JSON.stringify(tabs) === JSON.stringify(['Study', 'Progress', 'Tools', 'Settings']), JSON.stringify(tabs))
   const box = await text(page, '.xp-card')
   check('Home XP box: no goal yet, so a calm "No goal set" line with a way to set one (no popup card, no pressure)', /This week 300 XP/.test(box ?? '') && /No goal set/.test(box ?? '') && /Set a goal/.test(box ?? '') && !/lose|lost|miss|streak|expire|hurry|ends in|last chance/i.test(box ?? '') && !(await exists(page, '.weekly-card, .weekly-prompt')), box ?? '')
   await snap(page, 'home-prompt-light-390')

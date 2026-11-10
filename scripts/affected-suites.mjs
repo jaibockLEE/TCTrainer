@@ -23,7 +23,7 @@ import { pathToFileURL } from 'node:url'
 import { importGraph, loadSuiteMap } from './suite-map.mjs'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['canary', 'lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'update', 'account', 'board', 'invite', 'teacher', 'help', 'settings', 'mic', 'dexie', 'offline', 'a11y']
+export const ALL_SUITES = ['canary', 'lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'update', 'account', 'board', 'invite', 'teacher', 'help', 'settings', 'tools', 'mic', 'dexie', 'offline', 'a11y']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
 const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'intro', 'move', 'a11y']
@@ -69,7 +69,7 @@ export const RULES = [
   ['app/src/components/AdminsSection*', ['teacher', 'board', 'account']],
   ['app/src/lib/teacher*', ['teacher', 'board']],
   ['app/src/lib/admins*', ['teacher', 'board', 'account']],
-  ['app/src/lib/labels*', ['teacher', 'board', 'home', 'help', 'intro', 'a11y']],
+  ['app/src/lib/labels*', ['teacher', 'board', 'home', 'help', 'intro', 'tools', 'a11y']],
   ['app/src/components/Focus*', ['board', 'invite', 'home']],
   ['app/src/components/Invite*', ['board', 'invite', 'home']],
   ['guides/**', []], // the guide generator is run by hand, never by CI
@@ -88,6 +88,11 @@ export const RULES = [
   ['app/src/components/WeeklyGoalPicker.tsx', ['settings', 'help', 'intro', 'progress', 'home', 'a11y']],
   ['app/src/lib/settingsSummaries*', ['settings']],
   ['app/src/components/help.css', ['help']],
+  ['app/src/components/tools.css', ['tools']],
+  ['app/src/components/Dictionary*', ['tools']],
+  ['app/src/components/ToolsView*', ['tools']],
+  ['app/src/lib/dictionary*', ['tools']],
+  ['e2e/lib/tools.mjs', ['tools']],
   ['app/src/lib/helpGuides*', ['help']],
   ['app/src/components/UpdateModal*', ['update', 'settings']],
   ['app/src/components/AboutSection*', ['update', 'settings']],

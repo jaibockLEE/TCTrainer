@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-11-09",
+    "title": "New Tools tab with a dictionary",
+    "items": [
+      "A new Tools tab at the bottom of the screen holds handy extras.",
+      "The first tool is a dictionary of every word in the books.",
+      "Search by characters, by pinyin with or without tone marks, or by English.",
+      "Show one or more books, or a single lesson, and sort by book order, pinyin, English or strokes.",
+      "Tap the play button next to a word to hear it."
+    ]
+  },
+  {
+    "date": "2026-11-09",
     "title": "Punctuation counts in sentence building",
     "items": [
       "When you build a sentence, its punctuation marks are now part of the answer, so put each mark where it belongs.",

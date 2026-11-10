@@ -396,14 +396,14 @@ export async function board() {
     const page = await newPage(ctx, { tag: TAG })
     await open(page, { leaderboard: false })
     await wait(300)
-    check('flag off: tab bar stays at 3 tabs, no Friends', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Settings"]', JSON.stringify(await tabLabels(page)))
+    check('flag off: tab bar stays at 4 tabs, no Friends', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Tools","Settings"]', JSON.stringify(await tabLabels(page)))
     await page.close()
   }
   {
     const page = await newPage(ctx, { tag: TAG })
     await open(page, { signedIn: false })
     await wait(300)
-    check('signed out (leaderboard flag on): no Friends tab', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Settings"]', JSON.stringify(await tabLabels(page)))
+    check('signed out (leaderboard flag on): no Friends tab', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Tools","Settings"]', JSON.stringify(await tabLabels(page)))
     await page.close()
   }
 
@@ -411,7 +411,7 @@ export async function board() {
   const page = await newPage(ctx, { tag: TAG })
   const fake = await open(page)
   await waitFor(page, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
-  check('signed in + flag on: the tab bar has 4 tabs including Friends', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Friends","Settings"]', JSON.stringify(await tabLabels(page)))
+  check('signed in + flag on: the tab bar has 5 tabs including Friends', JSON.stringify(await tabLabels(page)) === '["Study","Progress","Friends","Tools","Settings"]', JSON.stringify(await tabLabels(page)))
   const tabBox = await page.$$eval('nav.tabs button', (bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, h: r.height, sw: b.scrollWidth, cw: b.clientWidth } }))
   check('tab bar at 390: targets at least 44px, no overlap, no clipped labels', tabBox.every((b, i) => b.h >= 43.5 && b.sw <= b.cw + 1 && (i === 0 || b.l >= tabBox[i - 1].r - 0.5)), JSON.stringify(tabBox))
   await tab(page, 'Friends')
@@ -712,7 +712,7 @@ export async function board() {
       await open(p, { customNames: true })
       await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
       const boxes = await p.$$eval('nav.tabs button', (bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, h: r.height, sw: b.scrollWidth, cw: b.clientWidth } }))
-      check(`tab bar: 4 tabs, 44px, no overlap or clipping (${w}px, ${scheme})`, boxes.length === 4 && boxes.every((b, i) => b.h >= 43.5 && b.sw <= b.cw + 1 && (i === 0 || b.l >= boxes[i - 1].r - 0.5)) && boxes[3].r <= w, JSON.stringify(boxes))
+      check(`tab bar: 5 tabs, 44px, one line each, no overlap or clipping (${w}px, ${scheme})`, boxes.length === 5 && boxes.every((b, i) => b.h >= 43.5 && b.h <= boxes[0].h + 0.5 && b.sw <= b.cw + 1 && (i === 0 || b.l >= boxes[i - 1].r - 0.5)) && boxes[4].r <= w, JSON.stringify(boxes))
       await tab(p, 'Friends')
       await p.waitForSelector('section.lb #lb-step-h')
       await waitText(p, /Find your group/)

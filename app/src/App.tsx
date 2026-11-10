@@ -16,9 +16,10 @@ import { SettingsView } from './components/SettingsView'
 import { StreakChip } from './components/StreakChip'
 import { useSettingsHistory } from './components/useSettingsHistory'
 import { TeachersView } from './components/TeachersView'
+import { ToolsView } from './components/ToolsView'
 import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
-import { TABS, type SettingsPage } from './lib/labels'
+import { TABS, type SettingsPage, type ToolId } from './lib/labels'
 import { useActiveTimer } from './lib/activeTime'
 import { useAuth } from './lib/auth'
 import { checkDayComplete } from './lib/goal'
@@ -47,6 +48,7 @@ type View =
   | { name: 'progress' }
   | { name: 'settings'; page?: SettingsPage }
   | { name: 'friends' }
+  | { name: 'tools'; tool?: ToolId }
   | { name: 'help'; back: View; guide?: string }
   | { name: 'teachers'; back: View }
 
@@ -87,6 +89,9 @@ function AppMain() {
   const guideOpen = view.name === 'help' && !!view.guide
   useSettingsHistory(guideOpen, () => setView((v) => (v.name === 'help' ? { name: 'help', back: v.back } : v)), 'tctHelpGuide')
 
+  // An open tool (the Dictionary) holds one entry too: Back returns to the Tools list.
+  useSettingsHistory(view.name === 'tools' && !!view.tool, () => setView({ name: 'tools' }), 'tctTool')
+
   // The automatic update waits for a quiet screen (lib/autoUpdate.ts).
   useEffect(() => { setUpdateRoute(routeFor(view)); return () => setUpdateRoute('other') }, [view])
   // Each screen opens at the top rather than where the last one was scrolled to.
@@ -97,7 +102,7 @@ function AppMain() {
   useSyncBoot()
 
   // The Study tab covers the home screen and everything opened from it (a lesson page); Friends only when that tab exists.
-  const studyActive = view.name !== 'settings' && view.name !== 'help' && view.name !== 'teachers' && view.name !== 'progress' && !(view.name === 'friends' && friends)
+  const studyActive = view.name !== 'settings' && view.name !== 'help' && view.name !== 'teachers' && view.name !== 'progress' && view.name !== 'tools' && !(view.name === 'friends' && friends)
   const start = (title: string, cards: StudyCard[], options: SessionOptions = {}) =>
     setView((back) => ({ name: 'review', title, cards, options, back }))
 
@@ -151,14 +156,16 @@ function AppMain() {
         )}
         {view.name === 'progress' && <ProgressView onOpenSettings={() => setView({ name: 'settings' })} />}
         {view.name === 'friends' && friends && <Leaderboard navToken={view} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onOpenTeachers={() => setView((back) => ({ name: 'help', back, guide: REQUEST_GUIDE_ID }))} />}
+        {view.name === 'tools' && <ToolsView tool={view.tool} onTool={(tool) => setView({ name: 'tools', tool })} />}
         {view.name === 'settings' && <SettingsView page={view.page} onPage={(page) => setView({ name: 'settings', page })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
         {view.name === 'help' && <HelpView guideId={view.guide} onGuide={(guide) => setView({ name: 'help', back: view.back, guide })} onBack={() => setView(view.back)}onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
         {view.name === 'teachers' && <TeachersView onBack={() => setView(view.back)} onOpenFriends={() => setView({ name: 'friends' })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} onOpenGuide={(guide) => setView((back) => ({ name: 'help', back, guide }))} />}
       </main>
-      <nav className="tabs" aria-label="Main">
+      <nav className={`tabs${friends ? ' tabs-5' : ''}`} aria-label="Main">
         <button className={studyActive ? 'active' : ''} aria-current={studyActive ? 'page' : undefined} onClick={() => setView({ name: 'home' })}>{TABS.study}</button>
         <button className={view.name === 'progress' ? 'active' : ''} aria-current={view.name === 'progress' ? 'page' : undefined} onClick={() => setView({ name: 'progress' })}>{TABS.progress}</button>
         {friends && <button className={view.name === 'friends' ? 'active' : ''} aria-current={view.name === 'friends' ? 'page' : undefined} onClick={() => setView({ name: 'friends' })}>{TABS.friends}</button>}
+        <button className={view.name === 'tools' ? 'active' : ''} aria-current={view.name === 'tools' ? 'page' : undefined} onClick={() => setView({ name: 'tools' })}>{TABS.tools}</button>
         <button className={view.name === 'settings' || view.name === 'help' || view.name === 'teachers' ? 'active' : ''} aria-current={view.name === 'settings' || view.name === 'help' || view.name === 'teachers' ? 'page' : undefined} onClick={() => setView({ name: 'settings' })}>{TABS.settings}</button>
       </nav>
     </div>

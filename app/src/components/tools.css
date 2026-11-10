@@ -1,0 +1,42 @@
+/* The Tools tab (ToolsView.tsx) and the Dictionary tool (Dictionary.tsx). */
+.tools-icon {
+  flex: none; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--accent-bg); color: var(--accent-text); font-size: 1.4rem;
+}
+.tools-back { min-height: 44px; margin-bottom: 8px; }
+.dictionary h2 { margin-top: 4px; font-size: 1.25rem; }
+.dictionary h2:focus { outline: none; }
+.dictionary h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.dict-controls { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 8px; min-width: 0; }
+.dict-label { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 6px; display: block; }
+.dict-search-row { margin-top: -6px; }
+.dict-search {
+  font: inherit; width: 100%; box-sizing: border-box; min-height: 48px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+}
+.dict-fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
+.dict-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dict-chip {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 14px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+}
+.dict-chip.on { background: var(--accent-bg); border-color: var(--accent-bg); color: var(--accent-text); }
+/* Radio chips: the real input stays focusable and announced; the label is what you see. */
+.dict-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.dict-chip:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dict-selects { display: flex; flex-wrap: wrap; gap: 12px; }
+.dict-select { flex: 1 1 160px; min-width: 0; }
+.dict-select select {
+  font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+}
+
+.dict-count { color: var(--muted); font-size: 0.9rem; margin: 12px 0 8px; }
+.dict-clear { min-height: 44px; margin-bottom: 4px; }
+.dict-empty { margin: 16px 0; }
+.dict-list li { grid-template-areas: 'play main main' 'play english english' 'play places places'; }
+.dict-list .word-english { color: var(--text); font-size: 0.95rem; overflow-wrap: anywhere; }
+.dict-places { grid-area: places; color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+.dict-more { width: 100%; min-height: 48px; }

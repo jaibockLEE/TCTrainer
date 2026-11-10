@@ -22,7 +22,32 @@ export const TABS = {
   study: 'Study',
   progress: 'Progress',
   friends: 'Friends',
+  tools: 'Tools',
   settings: 'Settings',
+} as const
+
+/** The Tools tab and its tools. Add a row to TOOL_LIST (and a case in components/ToolsView.tsx) for each new tool. */
+export type ToolId = 'dictionary'
+export const TOOL_LIST: { id: ToolId; title: string; sub: string; icon: string }[] = [
+  { id: 'dictionary', title: 'Dictionary', sub: 'Every word in the books. Search by hanzi, pinyin or English.', icon: '字' },
+]
+
+export const TOOLS = {
+  back: 'Back to Tools',
+  dictionary: 'Dictionary',
+  dictionaryLead: 'Every word from the books. Tap ▶ to hear a word.',
+  search: 'Search',
+  searchHint: 'For example 好, hao or good',
+  searchIn: 'Search in',
+  books: 'Books',
+  allBooks: 'All books',
+  lesson: 'Lesson',
+  allLessons: 'All lessons',
+  sort: 'Sort by',
+  closestFirst: 'Closest matches first',
+  clear: 'Clear search and filters',
+  noMatch: 'No words match. Try fewer letters, or search in All.',
+  showMore: (next: number, left: number) => `Show ${next} more (${left} left)`,
 } as const
 
 export const TERMS = {

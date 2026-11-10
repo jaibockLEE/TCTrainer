@@ -30,7 +30,7 @@ describe('labels helpers', () => {
     expect([...EXERCISES, SENTENCE_DRILL].map((e) => e.name)).toEqual(Object.values(SKILL_DRILLS))
   })
   it('keeps the tab names', () => {
-    expect(Object.values(TABS)).toEqual(['Study', 'Progress', 'Friends', 'Settings'])
+    expect(Object.values(TABS)).toEqual(['Study', 'Progress', 'Friends', 'Tools', 'Settings'])
   })
 })
 

@@ -1,6 +1,6 @@
 // Browser smoke tests against the production build in ../app/dist.
 //   node smoke.mjs                  default CI set: guided run + Dexie upgrade/backups + offline
-//   node smoke.mjs --only=lesson    guided run only; a comma list runs several: --only=xp,board   (also: home | landing | intro | move | update | xp | progress | mastery | write | sentences | mic | account | board | invite | teacher | help | settings | a11y | dexie | offline | coverage)
+//   node smoke.mjs --only=lesson    guided run only; a comma list runs several: --only=xp,board   (also: home | landing | intro | move | update | xp | progress | mastery | write | sentences | mic | account | board | invite | teacher | help | settings | tools | a11y | dexie | offline | coverage)
 //   node smoke.mjs --full           default set + play every lesson in lessons/index.json (slow; --book=N limits it)
 //   node smoke.mjs --only=realworker  opt-in, NOT in the default set: the real Worker + local D1 (`wrangler dev --local`) driven by several browser contexts (see README)
 // Env: E2E_PORT (default: any free port), E2E_LESSON (e.g. 4-5), E2E_CHROME (path to a Chrome/Chromium binary),
@@ -59,6 +59,7 @@ try {
     ['teacher', async () => (await import('./lib/teacher.mjs')).teacher()],
     ['help', async () => (await import('./lib/help.mjs')).help()],
     ['settings', async () => (await import('./lib/settings.mjs')).settings()],
+    ['tools', async () => (await import('./lib/tools.mjs')).tools()],
     ['mic', async () => (await import('./lib/mic.mjs')).mic()],
     ['dexie', async () => (await import('./lib/data.mjs')).dexie()],
     ['offline', async () => (await import('./lib/data.mjs')).offline()],
