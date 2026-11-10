@@ -9,6 +9,8 @@ const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8
 const unique = (ws) => new Set(ws.map((w) => w.repeatOf ?? w.id)).size
 const TOTAL = unique(WORDS)
 const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `tools-${name}.png`), fullPage: true })
+/** A DOM click: a real tap can land on the fixed tab bar when the target scrolls in under it (CI's viewport). */
+const tap = (page, sel) => page.$eval(sel, (b) => b.click())
 const tab = (page, label) => page.evaluate((l) => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === l)?.click() }, label)
 const tabLabels = (page) => page.$$eval('nav.tabs button', (bs) => bs.map((b) => b.textContent))
 const rows = (page) => page.$$eval('.dict-list li', (ls) => ls.map((l) => ({
@@ -39,7 +41,7 @@ const selectBy = (page, labelText, value) => page.evaluate((labelText, value) =>
 async function openDictionary(page) {
   await tab(page, 'Tools')
   await page.waitForSelector('.tools [data-tool="dictionary"]', { timeout: 8000 })
-  await page.click('[data-tool="dictionary"]')
+  await tap(page, '[data-tool="dictionary"]')
   await page.waitForSelector('.dict-list', { timeout: 8000 })
   await wait(200)
 }
@@ -61,13 +63,13 @@ export async function tools() {
     await snap(page, 'list')
 
     // The Dictionary: everything, 50 rows at a time.
-    await page.click('[data-tool="dictionary"]')
+    await tap(page, '[data-tool="dictionary"]')
     await page.waitForSelector('.dict-list', { timeout: 8000 })
     check('dictionary: the heading has focus', await page.evaluate(() => document.activeElement?.tagName === 'H2' && document.activeElement.textContent === 'Dictionary'))
     check('dictionary: the count is every word in the series', (await count(page)).startsWith(`${TOTAL.toLocaleString('en')} words`), `${await count(page)} vs ${TOTAL}`)
     const first = await rows(page)
     check('dictionary: 50 rows at first, in book order (Book 1, lesson 1 first)', first.length === 50 && first[0].id === 'b1-1-1' && first[0].places.startsWith('Book 1, lesson 1'), `${first.length} ${first[0]?.id}`)
-    await page.click('.dict-more')
+    await tap(page, '.dict-more')
     await wait(150)
     check('dictionary: Show more adds 50 rows', (await rows(page)).length === 100)
     await snap(page, 'all')
@@ -139,7 +141,8 @@ export async function tools() {
 
     // Playing a word plays its recording (or the computer voice).
     const said0 = await page.evaluate(() => window.__said)
-    await page.click('.dict-list li .play')
+    // A DOM click: a real tap could land on the fixed tab bar when the row scrolls in under it (CI's viewport).
+    await page.$eval('.dict-list li .play', (b) => b.click())
     await page.waitForFunction((n) => window.__said > n, { timeout: 5000 }, said0).then(() => check('play: the ▶ button plays the word', true), () => check('play: the ▶ button plays the word', false))
 
     // The search survives a tab switch.
@@ -148,7 +151,7 @@ export async function tools() {
     await page.waitForSelector('.home[data-ready]', { timeout: 8000 })
     await openDictionary(page)
     check('the search is kept after visiting another tab', (await page.$eval('.dict-search', (e) => e.value)) === 'teacher' && (await rows(page))[0]?.hanzi === '老師')
-    await page.click('.dict-clear')
+    await tap(page, '.dict-clear')
     await wait(150)
     check('Clear empties the search', (await page.$eval('.dict-search', (e) => e.value)) === '' && (await count(page)).startsWith(`${TOTAL.toLocaleString('en')} words`))
 
@@ -156,9 +159,9 @@ export async function tools() {
     await page.goBack()
     const back = await page.waitForSelector('.tools [data-tool="dictionary"]', { timeout: 5000 }).then(() => true, () => false)
     check('Back (history) returns from the Dictionary to the Tools list', back)
-    await page.click('[data-tool="dictionary"]')
+    await tap(page, '[data-tool="dictionary"]')
     await page.waitForSelector('.dict-list', { timeout: 8000 })
-    await page.click('.tools-back')
+    await tap(page, '.tools-back')
     check('"Back to Tools" returns to the list', await page.waitForSelector('.tools [data-tool="dictionary"]', { timeout: 5000 }).then(() => true, () => false))
 
     // 320px, dark: no sideways scroll, controls wrap.
