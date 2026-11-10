@@ -7,3 +7,8 @@
 *.sh text eol=lf
 .githooks/* text eol=lf
 e2e/fixtures/help/* binary
+# The Camera tool's vendored reader and converted dictionary: stored and served byte for byte (see their README files).
+app/public/ocr/** binary
+app/public/cedict/*.txt binary
+*.wasm binary
+*.gz binary

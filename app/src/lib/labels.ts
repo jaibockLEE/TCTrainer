@@ -27,10 +27,43 @@ export const TABS = {
 } as const
 
 /** The Tools tab and its tools. Add a row to TOOL_LIST (and a case in components/ToolsView.tsx) for each new tool. */
-export type ToolId = 'dictionary'
+export type ToolId = 'dictionary' | 'camera'
 export const TOOL_LIST: { id: ToolId; title: string; sub: string; icon: string }[] = [
   { id: 'dictionary', title: 'Dictionary', sub: 'Every word in the books. Search by hanzi, pinyin or English.', icon: '字' },
+  { id: 'camera', title: 'Camera', sub: 'Take a photo of Chinese text and read it word by word.', icon: '📷' },
 ]
+
+/** The Camera tool (components/CameraTool.tsx). AI-written wording, to be proofread by the owner. */
+export const CAMERA = {
+  title: 'Camera',
+  lead: 'Take a photo of printed Chinese, like a menu, a sign or a page. Your phone reads the characters. The photo never leaves your phone.',
+  take: 'Take a photo',
+  choose: 'Choose a photo',
+  firstTime: 'The first time, TC Trainer downloads the reader and a dictionary (about 7 MB). After that it works without internet.',
+  photoAlt: 'Your photo',
+  dragHint: 'To read only part of the photo, drag a box around it.',
+  readPart: 'Read this part',
+  readAll: 'Read the whole photo',
+  loading: (p?: number) => (p === undefined ? 'Getting the reader ready...' : `Getting the reader ready... ${Math.round(p * 100)}%`),
+  reading: (p?: number) => (p === undefined ? 'Reading the text...' : `Reading the text... ${Math.round(p * 100)}%`),
+  failed: "Couldn't read this photo. Please try again.",
+  offlineFirst: 'The reader needs the internet the first time. Connect and try again.',
+  notImage: "That file isn't a photo. Please choose a picture.",
+  nothing: 'No Chinese characters were found. Try a closer photo, with the text straight and well lit.',
+  bookOnly: 'Only words from the books have meanings right now. Connect to the internet once to get the full dictionary.',
+  showLegend: 'Show',
+  pinyin: 'Pinyin',
+  english: 'English',
+  tapHint: 'Tap a word to see its pinyin and meaning. Words with a red outline are in your books.',
+  unknownShort: 'not found',
+  unknown: 'This character is not in the dictionary. The reader may have misread it.',
+  inBooks: (where: string) => `In your books: ${where}`,
+  closeWord: 'Close',
+  fixSummary: 'Fix the text',
+  fixLabel: 'Text from the photo',
+  fixHint: 'If a character was misread, correct it here. The words above update as you type.',
+  readerCredit: 'Text reading by Tesseract (Apache 2.0 licence).',
+} as const
 
 export const TOOLS = {
   back: 'Back to Tools',

@@ -3,7 +3,7 @@
 // surviving a tab switch, 320px layout and light/dark screenshots.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { APP, ARTIFACTS, check, env, newPage, wait } from './harness.mjs'
+import { APP, ARTIFACTS, ROOT, check, env, newPage, wait } from './harness.mjs'
 
 const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
 const unique = (ws) => new Set(ws.map((w) => w.repeatOf ?? w.id)).size
@@ -175,6 +175,122 @@ export async function tools() {
     const chipsOk = await small.$$eval('.dict-chip, .dict-search, .dict-select select, .tools-back', (els) => els.every((e) => { const b = e.getBoundingClientRect(); return b.height >= 44 && b.right <= window.innerWidth + 0.5 }))
     check('320px: every control is at least 44px tall and on screen', chipsOk)
     await snap(small, 'dark-320')
+    await small.close()
+    await page.close()
+  } finally {
+    await ctx.close()
+  }
+  await camera()
+}
+
+const FIX = (name) => resolve(ROOT, 'fixtures/ocr', name)
+const words = (page) => page.$$eval('.cam-word', (bs) => bs.map((b) => ({ text: b.dataset.word, book: b.classList.contains('book'), py: b.querySelector('.cam-py')?.textContent ?? null, en: b.querySelector('.cam-en')?.textContent ?? null })))
+const upload = async (page, file) => { const input = await page.$('input[data-camera="choose"]'); await input.uploadFile(FIX(file)) }
+const doneReading = (page) => page.waitForFunction(() => !document.querySelector('.cam-progress') && (document.querySelector('.cam-word') || document.querySelector('[data-camera="none"]') || document.querySelector('.cam-error')), { timeout: 90000 }).then(() => true, () => false)
+
+/** The Camera tool: a printed photo is read on the device, split into words, hanzi only until the switches are on. */
+async function camera() {
+  console.log('\n== Tools: Camera (read hanzi from a photo) ==')
+  const ctx = await env.browser.createBrowserContext()
+  try {
+    const page = await newPage(ctx, { tag: 'CAM' })
+    await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    // The reader and dictionary are not part of the app download.
+    const sw = await page.evaluate(() => fetch('/sw.js').then((r) => r.text()))
+    check('camera: the reader and dictionary are not precached with the app', !/ocr\/|cedict\//.test(sw))
+    await page.evaluate(() => navigator.serviceWorker?.ready)
+
+    await tab(page, 'Tools')
+    await page.waitForSelector('[data-tool="camera"]', { timeout: 8000 })
+    await tap(page, '[data-tool="camera"]')
+    await page.waitForSelector('.camera-tool', { timeout: 8000 })
+    check('camera: the heading has focus', await page.evaluate(() => document.activeElement?.tagName === 'H2' && document.activeElement.textContent === 'Camera'))
+    check('camera: "Take a photo" opens the back camera, "Choose a photo" the gallery', await page.evaluate(() => document.querySelector('input[data-camera="take"]')?.getAttribute('capture') === 'environment' && !document.querySelector('input[data-camera="choose"]')?.hasAttribute('capture')))
+
+    await upload(page, 'sign.png')
+    const read = await doneReading(page)
+    let w = await words(page)
+    check('camera: the photo is read and split into words', read && ['今天', '天氣', '老師'].every((t) => w.some((x) => x.text === t)), JSON.stringify(w.map((x) => x.text)))
+    check('camera: by default only the hanzi show (no pinyin, no English)', w.length > 0 && w.every((x) => x.py === null && x.en === null))
+    check('camera: book words are marked', w.find((x) => x.text === '老師')?.book === true)
+    await snap(page, 'camera-hanzi')
+
+    // The switches reveal pinyin, then English, for every word.
+    const sw2 = (label) => page.evaluate((l) => { [...document.querySelectorAll('.cam-switch')].find((s) => s.textContent.trim() === l)?.querySelector('input').click() }, label)
+    await sw2('Pinyin'); await wait(150)
+    w = await words(page)
+    check('camera: the Pinyin switch shows pinyin under every word', w.every((x) => x.py !== null && x.en === null) && /lǎo\s?shī/.test(w.find((x) => x.text === '老師')?.py ?? ''), JSON.stringify(w.slice(0, 4)))
+    await sw2('English'); await wait(150)
+    w = await words(page)
+    check('camera: the English switch adds English', w.every((x) => x.en !== null) && /teacher/.test(w.find((x) => x.text === '老師')?.en ?? ''), JSON.stringify(w.slice(0, 4)))
+    await snap(page, 'camera-all')
+    await sw2('Pinyin'); await sw2('English'); await wait(150)
+
+    // Tap a word: its readings and meaning, and where the books teach it.
+    await tap(page, '.cam-word[data-word="老師"]')
+    await page.waitForSelector('.cam-detail', { timeout: 3000 })
+    const detail = await page.$eval('.cam-detail', (d) => d.innerText)
+    check('camera: tapping a word shows its pinyin, meaning and lesson', /teacher/.test(detail) && /In your books: Book 1, lesson \d+/.test(detail), detail)
+    const said0 = await page.evaluate(() => window.__said)
+    await tap(page, '.cam-detail .play')
+    check('camera: the word can be played', await page.waitForFunction((n) => window.__said > n, { timeout: 5000 }, said0).then(() => true, () => false))
+    await tap(page, '.cam-word[data-word="天氣"]')
+    await wait(150)
+    const cedict = await page.$eval('.cam-detail', (d) => d.innerText)
+    check('camera: a word outside the books gets its meaning from the dictionary', /weather/i.test(cedict), cedict)
+
+    // Fixing the text re-splits it.
+    await page.evaluate(() => { document.querySelector('.cam-fix').open = true })
+    await page.$eval('.cam-fix textarea', (t) => { t.focus(); t.select() })
+    await page.keyboard.press('Backspace')
+    await page.type('.cam-fix textarea', '學生')
+    await wait(150)
+    w = await words(page)
+    check('camera: correcting the text updates the words', w.length === 1 && w[0].text === '學生', JSON.stringify(w))
+
+    // Drag a box: only that part is read.
+    const box = await page.$eval('.cam-photo', (d) => { const r = d.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } })
+    await page.evaluate(() => document.querySelector('.cam-photo').scrollIntoView({ block: 'center' }))
+    const b2 = await page.$eval('.cam-photo', (d) => { const r = d.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } })
+    await page.mouse.move(b2.x + 2, b2.y + b2.h * 0.36)
+    await page.mouse.down()
+    await page.mouse.move(b2.x + b2.w * 0.5, b2.y + b2.h * 0.6, { steps: 5 })
+    await page.mouse.move(b2.x + b2.w * 0.75, b2.y + b2.h * 0.8, { steps: 5 })
+    await page.mouse.up()
+    const part = await page.waitForSelector('[data-camera="read-part"]', { timeout: 3000 }).then(() => true, () => false)
+    check('camera: dragging on the photo offers "Read this part"', part, JSON.stringify(box))
+    if (part) {
+      await tap(page, '[data-camera="read-part"]')
+      await doneReading(page)
+      w = await words(page)
+      check('camera: only the chosen part (the second line) is read', w.some((x) => x.text === '老師') && !w.some((x) => x.text === '天氣' || x.text === '今天'), JSON.stringify(w.map((x) => x.text)))
+    }
+
+    // Kept on the device for offline use.
+    const cached = await page.evaluate(async () => (await (await caches.open('tools-media-v1')).keys()).map((r) => new URL(r.url).pathname))
+    check('camera: the reader and dictionary are kept on the device after first use', cached.some((p) => /cedict\/cedict-/.test(p)) && cached.some((p) => /chi_tra/.test(p)) && cached.some((p) => /\.wasm$/.test(p)), JSON.stringify(cached))
+
+    // A photo with no Chinese gets a plain message.
+    await upload(page, 'latin.png')
+    await doneReading(page)
+    check('camera: a photo without Chinese says so calmly', !!(await page.$('[data-camera="none"]')))
+
+    // 320px, dark.
+    const small = await newPage(ctx, { tag: 'CAM320', width: 320, height: 640, scheme: 'dark' })
+    await small.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await small.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    await tab(small, 'Tools')
+    await small.waitForSelector('[data-tool="camera"]')
+    await tap(small, '[data-tool="camera"]')
+    await small.waitForSelector('.camera-tool')
+    await upload(small, 'sign.png')
+    await doneReading(small)
+    await small.evaluate(() => [...document.querySelectorAll('.cam-switch input')].forEach((i) => i.click()))
+    await wait(200)
+    check('camera 320px: no horizontal scroll with pinyin and English on', await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    check('camera 320px: buttons and word cards are at least 44px', await small.$$eval('.cam-file, .cam-word, .cam-switch, .tools-back', (els) => els.every((x) => x.getBoundingClientRect().height >= 44)))
+    await snap(small, 'camera-dark-320')
     await small.close()
     await page.close()
   } finally {

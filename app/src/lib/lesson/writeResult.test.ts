@@ -51,7 +51,7 @@ describe('finishCharacter', () => {
   })
 })
 
-describe('help the learner asked for (assisted) vs the automatic opening demo', () => {
+describe('help the learner asked for (assisted) vs no help', () => {
   const id = word.id
   const clean = (m = 0): WriteRep[] => Array.from({ length: 5 }, () => ({ mistakes: m, assisted: false }))
 

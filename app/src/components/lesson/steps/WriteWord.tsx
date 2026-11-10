@@ -1,9 +1,10 @@
 // write-word: write a whole word five times over guide outlines (the outline is never hidden). Each rep writes the
 // word's characters in order, one square each; then the next rep starts with the first character again.
-// Rep 1 opens each character with the stroke-order demo; reps 2-3 give a hint after 2 misses; reps 4-5 give less help.
-// A character write is finished when Hanzi Writer's quiz completes; it reports { mistakes, assisted } upward (the runner
-// counts reps and decides what comes next). "Show me" and "Show next stroke" are free but mark the rep assisted ONLY
-// when the learner asked for them: the automatic opening demo is not help. No hearts, never right/wrong; may be skipped.
+// Nothing animates on its own: the stroke-order demo plays only when the learner taps "Show me" (owner's choice). Reps 2-3
+// give a hint after 2 misses; reps 4-5 give less help. A character write is finished when Hanzi Writer's quiz completes; it
+// reports { mistakes, assisted } upward (the runner counts reps and decides what comes next). "Show me" and "Show next
+// stroke" mark the rep assisted, except "Show me" in rep 1: watching the stroke order once before the first trace is what
+// rep 1 always included (it used to play by itself), so it is not counted as help. No hearts, never right/wrong; may be skipped.
 import type HanziWriter from 'hanzi-writer'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { playWord, stopAudio } from '../../../lib/audio'
@@ -129,8 +130,12 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
     ctl.current = {
       showMe: () => {
         if (p.closed) return
-        p.assisted = true; p.base += p.seg; p.seg = 0; p.done = 0
-        setAssisted(true); setBusy(true); setArmed(''); setStatus('Showing the stroke order.')
+        // Rep 1's stroke-order demo is free (see the header); later reps count it as help.
+        const help = r > 1
+        if (help) p.assisted = true
+        p.base += p.seg; p.seg = 0; p.done = 0
+        if (help) setAssisted(true)
+        setBusy(true); setArmed(''); setStatus('Showing the stroke order.')
         w.cancelQuiz()
         w.animateCharacter({ onComplete: afterDemo })
       },
@@ -151,12 +156,9 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       },
     }
 
-    if (r === 1) {
-      // The stroke-order demo opens the first rep of each character; the learner then traces. It plays on its own,
-      // so it is NOT help the learner asked for: the rep stays unassisted (p.assisted is only set by showMe/nextStroke).
-      setBusy(true); setStatus('Watch the stroke order first.')
-      w.animateCharacter({ onComplete: afterDemo })
-    } else startQuiz(0)
+    // The learner traces straight away; "Show me" plays the stroke order when they want it.
+    if (r === 1) setStatus('Trace the character. Tap Show me to see the stroke order.')
+    startQuiz(0)
 
     const stopScroll = (e: TouchEvent) => { if (e.cancelable) e.preventDefault() }
     el.addEventListener('touchmove', stopScroll, { passive: false })

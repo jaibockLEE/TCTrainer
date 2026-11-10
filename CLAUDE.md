@@ -69,6 +69,12 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   release asset the manifest no longer lists (that is how old versions are removed). The CI `deploy` job downloads the release assets
   into `app/dist/help` before `wrangler deploy` (non-fatal; the Help page falls back to the written steps). The e2e `help` suite serves
   tiny placeholders from `e2e/fixtures/help/` instead of real media. Details: `guides/README.md`.
+- **Tools tab** (`components/ToolsView.tsx`, `lib/labels.ts` TOOL_LIST): Dictionary (`lib/dictionary.ts`) and Camera (`components/CameraTool.tsx`,
+  `lib/ocr/`). The Camera tool reads photos on the phone with Tesseract.js, vendored (not an npm dependency) in `app/public/ocr/<version>/`
+  by `node app/scripts/vendor-ocr.mjs`, and looks words up in the book words first, then CC-CEDICT (CC BY-SA 4.0: attribution on the
+  tool page; the adapted file `app/public/cedict/cedict-<date>.txt` stays CC BY-SA, see its README) made by `node app/scripts/build-cedict.mjs`.
+  Both folders are kept out of the precache (`vite.config.ts` globIgnores) and cached on first use by `sw.ts` (`tools-media-v1`, not a
+  `tct-` cache, so app updates keep it). Bumping either: update `OCR_VERSION` / `CEDICT_FILE` and delete the old files.
 - Don't add heavy dependencies to the root or `app/` `package.json` (Cloudflare installs the root;
   Chromium/puppeteer lives only in `e2e/`).
 

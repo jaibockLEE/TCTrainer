@@ -21,6 +21,9 @@ const INDEX = '/__tct-index__'
 /** Books saved for offline use (audio and stroke data). Shared with src/lib/books.ts. */
 const MEDIA = 'books-media-v1'
 const MEDIA_INDEX = '/__media-index__'
+/** The Camera tool's reader and dictionary: cached on first use, kept across app updates (lib/ocr/reader.ts prunes old versions). */
+const TOOLS_MEDIA = 'tools-media-v1'
+const isToolFile = (path: string) => /\/(ocr|cedict)\//.test(path)
 const isBookFile = (url: string) => /\/(audio\/[^/]+\.mp3|hanzi\/[^/]+\.json|lessons\/[^/]+\.json)$/.test(url)
 
 /** Short hash of the file list, so each version gets its own cache. */
@@ -215,6 +218,14 @@ self.addEventListener('fetch', (event) => {
       const key = request.mode === 'navigate' ? absolute('index.html') : url.origin + url.pathname
       const cached = (await cache.match(key)) ?? (isBookFile(key) ? await (await caches.open(MEDIA)).match(key) : undefined)
       if (cached) return request.headers.has('range') ? partial(request, cached) : await unredirected(cached)
+      if (isToolFile(url.pathname)) {
+        const tools = await caches.open(TOOLS_MEDIA)
+        const hit = await tools.match(key)
+        if (hit) return hit
+        const response = await fetch(request)
+        if (response.status === 200) event.waitUntil(tools.put(key, response.clone()).catch(() => {}))
+        return response
+      }
     } catch {
       // Fall through to the network rather than showing an error page.
     }

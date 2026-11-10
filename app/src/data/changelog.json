@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-11-09",
+    "title": "Stroke order when you ask for it",
+    "items": [
+      "In lessons, writing practice no longer plays the stroke order by itself.",
+      "Tap Show me whenever you want to see how a character is written.",
+      "Watching the stroke order in the first round still does not count as help."
+    ]
+  },
+  {
+    "date": "2026-11-09",
+    "title": "Read Chinese with your camera",
+    "items": [
+      "A new Camera tool in the Tools tab reads printed Chinese from a photo.",
+      "Take a photo or choose one, and the words appear as cards with only the characters showing.",
+      "Turn on Pinyin or English to see them under every word, or tap one word to see its meaning.",
+      "Drag a box on the photo to read just one part, and fix any misread character by hand.",
+      "Your photo stays on your phone. The first use downloads the reader and a dictionary, then it works offline."
+    ]
+  },
+  {
+    "date": "2026-11-09",
     "title": "New Tools tab with a dictionary",
     "items": [
       "A new Tools tab at the bottom of the screen holds handy extras.",

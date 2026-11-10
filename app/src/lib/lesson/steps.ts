@@ -47,7 +47,7 @@ export type ExerciseStep =
   | (StepBase & { type: 'speak-line'; lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string })
 
 // ---- Writing practice: graded by completed reps, never right/wrong ---------
-/** One finished trace of a character: stroke mistakes made, and whether the learner ASKED for help ("Show me" / "Show next stroke"). The automatic opening demo is not help. */
+/** One finished trace of a character: stroke mistakes made, and whether the learner ASKED for help ("Show me" / "Show next stroke"). "Show me" in rep 1 is not help (watching the stroke order once before the first trace). */
 export interface WriteRep { mistakes: number; assisted: boolean }
 
 /**

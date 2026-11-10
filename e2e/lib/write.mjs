@@ -106,7 +106,7 @@ const repOf = async (page) => {
   const m = /rep (\d) of (\d)/.exec(t)
   return m ? Number(m[1]) : /done/.test(t) ? 99 : 0
 }
-/** The controls are enabled and the quiz is running (data-armed): the opening demo / "Show me" animation has ended. Strokes drawn before that are ignored. */
+/** The controls are enabled and the quiz is running (data-armed): any "Show me" animation has ended. Strokes drawn before that are ignored. */
 const interactive = (page) => page.waitForFunction(() => {
   const b = [...document.querySelectorAll('.wr-actions button')].find((x) => x.textContent === 'Show me')
   return !!b && !b.disabled && document.querySelector('.write-box')?.dataset.armed === 'true'
@@ -165,6 +165,7 @@ async function writeReps(page, step, opts = {}) {
     if (opts.shots?.[k]) await snap(page, opts.shots[k])
     else if (k === 0 && opts.shot) await snap(page, opts.shot)
     seen.assistedFlags.push(box.assisted)
+    if (rep === 1 && ci === 0) seen.rep1Status = await text(page, '.wr-status')
     let startStroke = 0
     if ((helpReps.includes(rep) && ci === 0) || helpWrites.includes(k)) {
       await clickText(page, 'Show me', '.wr-actions button')
@@ -172,6 +173,7 @@ async function writeReps(page, step, opts = {}) {
       seen.helpBusy = await page.$$eval('.wr-actions button', (b) => b.every((x) => x.disabled))
       await interactive(page)
       seen.assistedAfterHelp = await page.$eval('.write-box', (e) => e.dataset.assisted)
+      if (rep === 1) seen.rep1HelpAssisted = seen.assistedAfterHelp
       seen.helped.push(k)
     }
     if (opts.nextStrokeOn === rep && ci === 0) {
@@ -225,7 +227,7 @@ export async function write() {
       onWrite: async (p, step, log) => {
         logA = log
         const first = doneA.length === 0
-        const seen = await writeReps(p, step, first ? { shot: 'a-rep1-390-light' } : { helpOn: 3 })
+        const seen = await writeReps(p, step, first ? { shot: 'a-rep1-390-light', helpOn: 1 } : { helpOn: 3 })
         const info = await p.evaluate(() => { const s = document.querySelector('.gl-sheet-write'); return { text: s?.innerText.replace(/\n+/g, ' | '), q: s?.dataset.qualified, focus: document.activeElement?.textContent } })
         if (first) await snap(p, 'a-sheet-390-light')
         doneA.push({ char: step.chars[0], wordId: step.wordId, seen, info })
@@ -249,9 +251,11 @@ export async function write() {
       check(`A: ${d.char} the outline is drawn on every rep`, d.seen.outlineEveryRep)
       check(`A: ${d.char} exactly one writing canvas is mounted per rep (no leaked svgs)`, d.seen.boxes === 1, String(d.seen.boxes))
       check(`A: ${d.char} writing area has an accessible name with the stroke count`, d.seen.label === `Writing area for ${d.char}, ${n} strokes`, d.seen.label)
-      check(`A: ${d.char} rep 1 (automatic stroke demo, no help asked) is NOT assisted, nor is rep 2`, d.seen.assistedFlags[0] === 'false' && d.seen.assistedFlags[1] === 'false', JSON.stringify(d.seen.assistedFlags))
+      check(`A: ${d.char} rep 1 starts ready to trace, no stroke demo plays by itself`, /Tap Show me to see the stroke order/.test(d.seen.rep1Status ?? ''), d.seen.rep1Status)
+      check(`A: ${d.char} rep 1 (including Show me there) is NOT assisted, nor is rep 2`, d.seen.assistedFlags[0] === 'false' && d.seen.assistedFlags[1] === 'false', JSON.stringify(d.seen.assistedFlags))
     }
     const one = doneA.find((d) => d.char === '一'); const two = doneA.find((d) => d.char === '也')
+    check('A: 一 "Show me" in rep 1 plays the stroke order and is not counted as help', one?.seen.rep1HelpAssisted === 'false' && one.seen.helped.includes(0), JSON.stringify([one?.seen.rep1HelpAssisted, one?.seen.helped]))
     check('A: 一 sheet says 5 of 5 reps unassisted and Qualified (calm wording)', /Character done: 5 of 5 reps unassisted/.test(one?.info.text ?? '') && /Qualified/.test(one.info.text) && one.info.q === 'true', one?.info.text)
     check('A: 也 used "Show me" on rep 3: only that rep is marked assisted, the sheet says 4 of 5', two?.seen.assistedAfterHelp === 'true' && two.seen.helpBusy === true && /Character done: 4 of 5 reps unassisted/.test(two.info.text), JSON.stringify([two?.seen.assistedAfterHelp, two?.seen.helpBusy, two?.info.text]))
     check('A: the character still finishes and qualifies after Show me', two?.info.q === 'true', two?.info.text)
@@ -481,7 +485,7 @@ export async function write() {
   check('G: exactly one writing canvas is mounted at a time', sg?.boxes === 1, String(sg?.boxes))
   check('G: the accessible name says which character of the word this is', /^Writing area for 一, character 1 of 2, 1 strokes$/.test(sg?.label ?? ''), sg?.label)
   check('G: the word row shows the current character and the ones already written in this rep (reset each rep)', sg?.slots.every((s, i) => s === (i % 2 === 0 ? 'now,todo' : 'done,now')), JSON.stringify(sg?.slots))
-  check('G: no write is marked assisted: the automatic opening demo is not help', sg?.assistedFlags.every((f) => f === 'false'), JSON.stringify(sg?.assistedFlags))
+  check('G: no write is marked assisted when no help was asked for', sg?.assistedFlags.every((f) => f === 'false'), JSON.stringify(sg?.assistedFlags))
   check('G: the sheet says 5 of 5 reps unassisted for BOTH characters and Qualified', /一: 5 of 5 reps unassisted/.test(obsG.info?.text ?? '') && /下: 5 of 5 reps unassisted/.test(obsG.info.text) && !/4 of 5/.test(obsG.info.text) && obsG.info.q === 'true', obsG.info?.text)
   check('G: focus lands on Continue in the sheet', obsG.info?.focus === 'Continue')
   check('G: no horizontal overflow on the write screens at 390', (logG?.overflow?.length ?? 0) === 0, logG?.overflow?.join(' ; '))

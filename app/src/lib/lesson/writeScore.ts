@@ -10,7 +10,7 @@ export const WRITE_REPS = 5
 export const QUALIFY_UNASSISTED = 3
 /** ...and at most this many mistakes per rep on average. */
 export const QUALIFY_MEAN_MISTAKES = 2
-/** An assisted rep (the learner pressed "Show me" / "Show next stroke"; the automatic opening demo does not count) counts as at least this many mistakes when rating the card. */
+/** An assisted rep (the learner pressed "Show me" after rep 1, or "Show next stroke") counts as at least this many mistakes when rating the card. */
 export const DEMO_REP_MISTAKES = 6
 
 /** Mistakes of a rep, cleaned (integer >= 0). */

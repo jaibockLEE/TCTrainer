@@ -55,7 +55,9 @@ export default defineConfig({
         // separately, only for the books a student chooses (public/books.json).
         globPatterns: ['**/*.{js,css,html,png,svg}', '*.json', 'audio/*.json', 'lessons/index.json'],
         // Never precache the Help videos, captions, posters or PDFs (public/help/): they are big, optional and fetched on demand.
-        globIgnores: ['help/**'],
+        // Nor the Camera tool's reader and dictionary (public/ocr/, public/cedict/): ~7 MB, fetched only by people who use it and
+        // then kept by the service worker's own cache (src/sw.ts, tools-media-v1).
+        globIgnores: ['help/**', 'ocr/**', 'cedict/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // A classic script, which every browser accepts as a service worker.
         rollupFormat: 'iife',

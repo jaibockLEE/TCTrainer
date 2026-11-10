@@ -77,7 +77,8 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
   if (!intro) await page.evaluateOnNewDocument(() => { try { if (!localStorage.getItem('tctrainer.intro')) localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   if (process.env.E2E_TRACE) { page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0,200))); page.on('error', (e) => console.log('PAGE ERROR(crash)', e.message)); page.on('framenavigated', (f) => { if (f === page.mainFrame()) console.log('NAV', f.url()) }); env.browser.on('disconnected', () => console.log('BROWSER DISCONNECTED')) }
   page.on('pageerror', (e) => errors.push(`${tag} pageerror: ${e.message}`))
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(`${tag} console: ${m.text()}`) })
+  // Tesseract (the Camera tool's text reader) prints harmless "Parameter not found" notes about its model as console errors.
+  page.on('console', (m) => { if (m.type() === 'error' && !/^Warning: Parameter not found: /.test(m.text())) errors.push(`${tag} console: ${m.text()}`) })
   page.on('requestfailed', (r) => { if (!/favicon|aborted/i.test(r.failure()?.errorText ?? '')) errors.push(`${tag} requestfailed: ${r.url()} ${r.failure()?.errorText}`) })
   // E2E_CPU=4 (any factor >= 1): throttle the page's CPU like a slow CI runner, to flush out races between the test and the app.
   if (Number(process.env.E2E_CPU) > 1) await (await page.createCDPSession()).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.E2E_CPU) })
