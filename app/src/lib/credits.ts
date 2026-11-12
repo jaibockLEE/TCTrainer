@@ -1,5 +1,5 @@
-// Credits and licences for the data and libraries the app uses (Settings -> Help and about -> About -> Credits and licences,
-// components/Credits.tsx). CC-CEDICT's CC BY-SA licence asks for attribution: keep its entry. AI-written wording, to be
+// Credits and licences for the data, voices and libraries the app uses (Settings -> Help and about -> Credits,
+// components/Credits.tsx). Every attribution in the app belongs here, not on the screens that use it. CC-CEDICT's CC BY-SA licence asks for attribution: keep its entry. AI-written wording, to be
 // proofread by the owner.
 
 export interface Credit {
@@ -7,7 +7,8 @@ export interface Credit {
   use: string
   /** Who made it, with a link. */
   source: { name: string; href: string }[]
-  licence: { name: string; href: string }
+  /** Absent when no licence applies or none is claimed (e.g. a service). */
+  licence?: { name: string; href: string }
   /** Anything else the licence or honesty asks to say (e.g. changes made). */
   note?: string
 }
@@ -39,5 +40,29 @@ export const CREDITS: Credit[] = [
     source: [{ name: 'Cloudflare Workers AI', href: 'https://developers.cloudflare.com/workers-ai/' }, { name: "Meta's M2M100 model", href: 'https://github.com/facebookresearch/fairseq/tree/main/examples/m2m_100' }],
     licence: { name: 'MIT License', href: 'https://github.com/facebookresearch/fairseq/blob/main/LICENSE' },
     note: 'Only the text you choose or write is sent for translation, never your photo.',
+  },
+  {
+    use: 'Recordings of single words',
+    source: [{ name: 'Microsoft Azure text-to-speech (Taiwan Mandarin voices)', href: 'https://learn.microsoft.com/azure/ai-services/speech-service/' }],
+  },
+  {
+    use: 'Review scheduling (when each word comes back)',
+    source: [{ name: 'ts-fsrs (FSRS algorithm)', href: 'https://github.com/open-spaced-repetition/ts-fsrs' }],
+    licence: { name: 'MIT License', href: 'https://github.com/open-spaced-repetition/ts-fsrs/blob/main/LICENSE' },
+  },
+  {
+    use: 'App framework',
+    source: [{ name: 'React', href: 'https://react.dev/' }],
+    licence: { name: 'MIT License', href: 'https://github.com/facebook/react/blob/main/LICENSE' },
+  },
+  {
+    use: 'Saving your progress on the device',
+    source: [{ name: 'Dexie.js', href: 'https://dexie.org/' }],
+    licence: { name: 'Apache License 2.0', href: 'https://www.apache.org/licenses/LICENSE-2.0' },
+  },
+  {
+    use: 'Celebration confetti',
+    source: [{ name: 'canvas-confetti', href: 'https://github.com/catdad/canvas-confetti' }],
+    licence: { name: 'ISC License', href: 'https://github.com/catdad/canvas-confetti/blob/master/LICENSE' },
   },
 ]

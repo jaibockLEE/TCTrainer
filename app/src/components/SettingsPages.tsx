@@ -9,6 +9,7 @@ import { CALIBRATION_RECORDINGS, loadVoiceProfile, resetVoiceProfile } from '../
 import type { Strictness } from '../lib/tones/classify'
 import { updateSettings, useSettings, type Reading as ReadingMode } from '../lib/settings'
 import { AboutSection } from './AboutSection'
+import { Credits } from './Credits'
 import { AccountPanel } from './AccountPanel'
 import { NotificationSettings } from './NotificationSettings'
 import { OfflineBooksSettings } from './OfflineBooks'
@@ -342,6 +343,10 @@ export function HelpPage({ onOpenHelp, onOpenTeachers, accountsOn }: { onOpenHel
       <fieldset>
         <legend><h3 className="legend-h">About</h3></legend>
         <AboutSection />
+      </fieldset>
+      <fieldset>
+        <legend><h3 className="legend-h">Credits</h3></legend>
+        <Credits />
       </fieldset>
     </>
   )

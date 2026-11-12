@@ -8,7 +8,7 @@ Chinese-English dictionary published by MDBG, based on CEDICT by Paul Andrew Den
 - Changes made (by `app/scripts/build-cedict.mjs`): simplified headwords removed; entries whose traditional form has no
   Chinese character removed; at most 4 senses kept per reading; readings that are only "variant of" or "used in" notes
   removed when the word has other readings; tone-number pinyin kept as is (converted to tone marks when shown).
-- The app shows this attribution in Settings -> Help and about -> About -> Credits and licences. The licence covers this data file only, not the TC Trainer code
+- The app shows this attribution in Settings -> Help and about -> Credits. The licence covers this data file only, not the TC Trainer code
   that reads it.
 
 To update: `node app/scripts/build-cedict.mjs`, then set `CEDICT_FILE` in `app/src/lib/ocr/cedict.ts` and delete the old file.

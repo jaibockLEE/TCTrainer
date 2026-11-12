@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { attachCoverage } from './coverage.mjs'
+import { attachFitAudit } from './fitAudit.mjs'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const APP = resolve(ROOT, '../app')
@@ -76,6 +77,7 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
   // A blank browser would open on the first-launch intro; every suite but landing/intro starts as someone who has seen it.
   if (!intro) await page.evaluateOnNewDocument(() => { try { if (!localStorage.getItem('tctrainer.intro')) localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   if (process.env.E2E_TRACE) { page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0,200))); page.on('error', (e) => console.log('PAGE ERROR(crash)', e.message)); page.on('framenavigated', (f) => { if (f === page.mainFrame()) console.log('NAV', f.url()) }); env.browser.on('disconnected', () => console.log('BROWSER DISCONNECTED')) }
+  await attachFitAudit(page, ARTIFACTS)
   page.on('pageerror', (e) => errors.push(`${tag} pageerror: ${e.message}`))
   // Tesseract (the Camera tool's text reader) prints harmless "Parameter not found" notes about its model as console errors.
   page.on('console', (m) => { if (m.type() === 'error' && !/^Warning: Parameter not found: /.test(m.text())) errors.push(`${tag} console: ${m.text()}`) })

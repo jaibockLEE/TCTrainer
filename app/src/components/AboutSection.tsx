@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { checkForUpdates, type UpdateCheck } from '../lib/pwa'
 import { Changelog } from './Changelog'
-import { Credits } from './Credits'
 
 const MESSAGES: Record<UpdateCheck, string> = {
   latest: 'You have the latest version.',
@@ -11,7 +10,7 @@ const MESSAGES: Record<UpdateCheck, string> = {
   unavailable: 'Updates are checked automatically each time you open the app.',
 }
 
-/** The About box on Settings -> Help and about: version, Check for updates, the What's new list and the credits. */
+/** The About box on Settings -> Help and about: version, Check for updates, and the What's new list. */
 export function AboutSection() {
   const [checking, setChecking] = useState(false)
   const [result, setResult] = useState<UpdateCheck | null>(null)
@@ -28,7 +27,6 @@ export function AboutSection() {
         <p className="note small" role="status" aria-live="polite">{result ? MESSAGES[result] : ''}</p>
       </div>
       <Changelog />
-      <Credits />
     </>
   )
 }

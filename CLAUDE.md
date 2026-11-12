@@ -80,7 +80,7 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
 - **Tools tab** (`components/ToolsView.tsx`, `lib/labels.ts` TOOL_LIST): Dictionary (`lib/dictionary.ts`) and Camera (`components/CameraTool.tsx`,
   `lib/ocr/`). The Camera tool reads photos on the phone with Tesseract.js, vendored (not an npm dependency) in `app/public/ocr/<version>/`
   by `node app/scripts/vendor-ocr.mjs`, and looks words up in the book words first, then CC-CEDICT (CC BY-SA 4.0: attribution, with every other credit,
-  in Settings -> Help and about -> About -> Credits and licences, `lib/credits.ts`; the adapted file `app/public/cedict/cedict-<date>.txt` stays CC BY-SA, see its README) made by `node app/scripts/build-cedict.mjs`.
+  in Settings -> Help and about -> Credits, `lib/credits.ts`; the adapted file `app/public/cedict/cedict-<date>.txt` stays CC BY-SA, see its README) made by `node app/scripts/build-cedict.mjs`.
   Both folders are kept out of the precache (`vite.config.ts` globIgnores) and cached on first use by `sw.ts` (`tools-media-v1`, not a
   `tct-` cache, so app updates keep it). Bumping either: update `OCR_VERSION` / `CEDICT_FILE` and delete the old files.
   The Camera marks each character on the photo (`lib/ocr/layout.ts`: keeps only Chinese words read with confidence >= 55

@@ -32,7 +32,7 @@ const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'int
 export const CORE = [
   'app/src/App.tsx', 'app/src/main.tsx', 'app/src/sw.ts', 'app/src/lib/db.ts', 'app/src/lib/settings.ts', 'app/src/lib/sync/**',
   'app/src/index.css', 'app/index.html', 'app/vite.config.ts', 'app/tsconfig*.json', 'app/package.json', 'app/package-lock.json',
-  'e2e/smoke.mjs', 'e2e/lib/harness.mjs', 'e2e/lib/server.mjs', 'e2e/lib/coverage.mjs', 'e2e/package.json', 'e2e/package-lock.json',
+  'e2e/smoke.mjs', 'e2e/lib/harness.mjs', 'e2e/lib/server.mjs', 'e2e/lib/coverage.mjs', 'e2e/lib/fitAudit.mjs', 'e2e/package.json', 'e2e/package-lock.json',
   'package.json', 'package-lock.json',
 ]
 
