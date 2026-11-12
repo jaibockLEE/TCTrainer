@@ -110,7 +110,7 @@ export function slidesFor(o: { focus: readonly string[]; hasContinue: boolean; h
 }
 
 /** Rows shown on the "Practice a previous lesson" slide. */
-export const PRACTICE_ROWS = 4
+export const PRACTICE_ROWS = 3
 export interface PracticeRow { entry: LessonIndexEntry; pct: number }
 
 /**

@@ -103,8 +103,6 @@
 .cam-fix textarea { font: inherit; font-size: 1.2rem; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
 
 /* One screen per tool (App adds .fit on the Tools tab): the page never scrolls; long content scrolls inside .tool-scroll. */
-.app.fit { height: 100dvh; min-height: 0; }
-.app.fit > main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .app.fit > main > .tool-page { flex: 1 1 auto; min-height: 0; margin-bottom: 8px; }
 .tool-page { display: flex; flex-direction: column; padding: 12px; overflow: hidden; }
 .tool-page > * { flex: none; }

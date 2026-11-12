@@ -31,7 +31,7 @@ describe('Study tab carousel model', () => {
     const idx = [e(1, 1), e(1, 2), e(2, 1), e(2, 2), e(2, 3), e(3, 1)]
     const pct: Record<string, number> = { '1-1': 80, '1-2': 20, '2-1': 20, '2-2': 5, '2-3': 99, '3-1': 0 }
     const r = practiceRows(idx, (x) => x.id !== '3-1', (x) => pct[x.id]!)
-    expect(r.rows.map((x) => x.entry.id)).toEqual(['2-2', '1-2', '2-1', '1-1'])
+    expect(r.rows.map((x) => x.entry.id)).toEqual(['2-2', '1-2', '2-1'])
     expect(r.total).toBe(5)
     expect(practiceRows(idx, () => false, () => 0)).toEqual({ rows: [], total: 0 })
     expect(practiceRows(idx, () => true, (x) => pct[x.id]!, 2).rows.map((x) => x.entry.id)).toEqual(['3-1', '2-2'])

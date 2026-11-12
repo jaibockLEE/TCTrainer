@@ -98,6 +98,15 @@ export const HANDWRITING = {
   addMark: (m: string) => `Add ${m}`,
 } as const
 
+/** The Study tab's three parts (components/Home.tsx), each one screen. */
+export type StudyTab = 'today' | 'practice' | 'lessons'
+export const STUDY_TABS: Record<StudyTab, string> & { label: string } = {
+  label: 'Study',
+  today: 'Today',
+  practice: 'Practice',
+  lessons: 'Lessons',
+}
+
 export const TOOLS = {
   back: 'Back to Tools',
   backShort: 'Tools',

@@ -146,9 +146,28 @@ export const nap = (page, fastMs, slowMs) => wait(page.__fast ? fastMs : slowMs)
 
 export const text = (page, sel) => page.$eval(sel, (e) => e.innerText.replace(/\n+/g, ' | ')).catch(() => null)
 export const exists = (page, sel) => page.$(sel).then((e) => !!e)
+/**
+ * Study is split into sub-tabs (Today, Practice, Lessons; components/Home.tsx): opens the named one ('today', 'practice',
+ * 'lessons'), as a person would by tapping it. No-op when Study is not on screen or that part is already open.
+ */
+export async function studyTab(page, name) {
+  await page.evaluate((n) => {
+    const tab = document.getElementById(`study-tab-${n}`)
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click()
+  }, name)
+  await page.waitForFunction((n) => { const p = document.getElementById(`study-panel-${n}`); return !p || !p.hidden }, { timeout: 3000 }, name).catch(() => {})
+}
+
+/** When an element is on a Study sub-tab that is not open, opens that tab first. */
+async function revealOnStudy(page, el) {
+  const panel = await el.evaluate((e) => { const p = e.closest('.study-panel'); return p && p.hidden ? p.id.replace('study-panel-', '') : null })
+  if (panel) await studyTab(page, panel)
+}
+
 export async function clickText(page, t, sel = 'button') {
   for (const el of await page.$$(sel)) {
     if (!(await el.evaluate((e) => e.textContent)).includes(t)) continue
+    await revealOnStudy(page, el)
     // Centre it first: puppeteer only scrolls "if needed", which can leave the button right under the
     // sticky lesson top bar (.gl-top) or footer, so the click would land on that bar instead.
     await el.evaluate((e) => e.scrollIntoView({ block: 'center', inline: 'nearest' }))
@@ -254,6 +273,7 @@ export async function dbDump(page) {
 export async function openLessonPage(page, book, lesson, base = env.base) {
   await page.goto(base + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
   await page.waitForSelector('details.book')
+  await studyTab(page, 'lessons')
   await page.evaluate((book, lesson) => {
     const d = [...document.querySelectorAll('details.book')].find((x) => x.querySelector('.book-name')?.textContent.trim() === `Book ${book}`)
     d.open = true

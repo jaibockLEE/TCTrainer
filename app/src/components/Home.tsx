@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { State } from 'ts-fsrs'
 import { db, type StudyCard } from '../lib/db'
 import { updateSettings, useSettings } from '../lib/settings'
@@ -18,9 +18,14 @@ import { StudyCarousel } from './StudyCarousel'
 import { XpBar } from './XpBar'
 import { prefersReducedMotion } from './xpView'
 import { SETTINGS_FOCUS_KEY } from './settingsFocus'
-import { dueLabel, HEADINGS, HELP, lessonRowLabel, lessonRowName, TERMS, weakLabel } from '../lib/labels'
+import { dueLabel, HEADINGS, HELP, lessonRowLabel, lessonRowName, STUDY_TABS, TERMS, weakLabel, type StudyTab } from '../lib/labels'
 import { studySections, studyStage, type StudyStage } from './studyModel'
+import { useFit } from '../lib/useFit'
 import './home-guided.css'
+
+// The Study sub-tab (Today, Practice, Lessons) is kept while the app is open: coming back from a lesson page or a session
+// returns to the same part.
+let lastTab: StudyTab = 'today'
 
 /** Stability (days) after which a word counts as mastered. */
 const MASTERED_DAYS = 21
@@ -112,14 +117,38 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
     if (add.length) setOpenBooks((o) => new Set([...o, ...add]))
   }, [settings.activeLessons, openBooks, manualBooks, keysOfBook])
 
+  // One screen: three sub-tabs, each panel scrolls by itself when its content is longer than the screen. Practice shows
+  // once the learner has something to practise (studySections), like the practice section did before.
+  const [tab, setTabState] = useState<StudyTab>(lastTab)
+  const tabs: StudyTab[] = sections.practiceBySkill ? ['today', 'practice', 'lessons'] : ['today', 'lessons']
+  const current: StudyTab = tabs.includes(tab) ? tab : 'today'
+  const setTab = (t: StudyTab) => { lastTab = t; setTabState(t) }
+  const tabRefs = useRef<Partial<Record<StudyTab, HTMLButtonElement | null>>>({})
+  // Today and Practice shrink a level at a time to fit the screen; the Lessons list scrolls (shrinking it gains nothing).
+  const homeRef = useRef<HTMLElement>(null)
+  useFit(homeRef, (root) => root.querySelector<HTMLElement>(':scope > #study-panel-today:not([hidden]), :scope > #study-panel-practice:not([hidden])'))
+  const onTabKey = (e: ReactKeyboardEvent) => {
+    const i = tabs.indexOf(current)
+    const next = e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length] : e.key === 'ArrowLeft' ? tabs[(i - 1 + tabs.length) % tabs.length]
+      : e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : null
+    if (!next) return
+    e.preventDefault()
+    setTab(next)
+    tabRefs.current[next]?.focus()
+  }
+
   /** "See all" on the strip's practice slide: the book list is where every finished lesson has its Guided button. */
   const lessonsPanel = useRef<HTMLDivElement>(null)
   const seeAllLessons = () => {
-    const el = lessonsPanel.current
-    if (!el) return
-    el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
-    el.focus({ preventScroll: true })
+    setTab('lessons')
+    requestAnimationFrame(() => {
+      const el = lessonsPanel.current
+      if (!el) return
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
+      el.focus({ preventScroll: true })
+    })
   }
+  const panel = (t: StudyTab) => ({ role: 'tabpanel', id: `study-panel-${t}`, 'aria-labelledby': `study-tab-${t}`, hidden: current !== t, className: 'study-panel fit-scroll' } as const)
 
   const setLessons = (keys: string[], on: boolean) => {
     const rest = settings.activeLessons.filter((k) => !keys.includes(k))
@@ -127,8 +156,19 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
   }
 
   return (
-    <section className="home" data-ready={progress ? 'true' : undefined}>
-      {/* One XP box (level ring and the week) leads the page; then the strip (this week's focus, where you left off, lessons to practice), the due/weak words, the exercises and the book list. */}
+    <section className="home study-fit" ref={homeRef} data-ready={progress ? 'true' : undefined} data-tab={current}>
+      <div className="study-tabs" role="tablist" aria-label={STUDY_TABS.label} onKeyDown={onTabKey}>
+        {tabs.map((t) => (
+          <button
+            key={t} type="button" role="tab" id={`study-tab-${t}`} aria-controls={`study-panel-${t}`} aria-selected={current === t}
+            tabIndex={current === t ? 0 : -1} className={`study-tab${current === t ? ' on' : ''}`} ref={(el) => { tabRefs.current[t] = el }}
+            onClick={() => setTab(t)}
+          >{STUDY_TABS[t]}</button>
+        ))}
+      </div>
+
+      {/* Today: the XP box (level ring and the week), the strip (this week's focus, where you left off, lessons to practice) and the due/weak words. */}
+      <div {...panel('today')}>
       <XpBar onOpenProgress={onOpenProgress} />
       <StudyCarousel index={guidedIndex} progress={lessonProgress} active={settings.activeLessons} onGuided={onGuided} onSeeAll={seeAllLessons}
         onChangeGoal={onOpenSettings && (() => { try { sessionStorage.setItem(SETTINGS_FOCUS_KEY, 'daily-goal') } catch { /* it just opens Settings at the top */ } onOpenSettings() })} />
@@ -145,6 +185,10 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
         </div>
         {leeches > 0 && <p className="note">{leeches} card{leeches === 1 ? ' is' : 's are'} in your weak words that you keep missing.</p>}
       </section>}
+      </div>
+
+      {/* Practice: the exercises by skill. */}
+      <div {...panel('practice')}>
       {sections.practiceBySkill && <div className="today panel" role="group" aria-labelledby="home-practice-h">
         <h2 id="home-practice-h">{HEADINGS.practiceBySkill}</h2>
         <ul className="exercise-list">
@@ -185,7 +229,10 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
           )}
         </ul>
       </div>}
+      </div>
 
+      {/* Lessons: the book list. */}
+      <div {...panel('lessons')}>
       <div className="panel" ref={lessonsPanel} id="home-lessons" tabIndex={-1}>
         <h2>{HEADINGS.lessons}</h2>
         <p className="note">{HELP.lessons}</p>
@@ -262,6 +309,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
             </details>
           )
         })}
+      </div>
       </div>
     </section>
   )

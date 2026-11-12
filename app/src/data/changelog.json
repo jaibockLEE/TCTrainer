@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-11-12",
+    "title": "Study in three parts",
+    "items": [
+      "The Study tab now has three parts: Today, Practice and Lessons.",
+      "Today shows your XP, your lessons for the week and the words due for review.",
+      "Practice lists the practice types, and Lessons lists every book and lesson.",
+      "Each part fits on one screen, and Study remembers the part you used last.",
+      "The \"Practice a previous lesson\" card now shows three lessons, with See all for the rest."
+    ]
+  },
+  {
+    "date": "2026-11-12",
     "title": "Lessons and practice fit your screen",
     "items": [
       "Guided lessons, practice and sentence building now fit on one screen.",

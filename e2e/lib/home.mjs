@@ -1,6 +1,6 @@
 // Home screen entry to guided lessons, and guided-lesson time counting toward the day.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, clickText, dbDump, env, errors, exists, newPage, seedReturning, text, wait } from './harness.mjs'
+import { ARTIFACTS, check, clickText, dbDump, env, errors, exists, newPage, seedReturning, text, wait, studyTab } from './harness.mjs'
 import { installFake } from './board.mjs'
 import { goalSlide } from './homegoal.mjs'
 import { homeLayout } from './homelayout.mjs'
@@ -17,43 +17,69 @@ export async function homeGuided() {
   check('the continue slide names the lesson and has a progress hint', /Book \d+ · Lesson \d+/.test(label ?? '') && /of \d+ in Book \d+, \d+ completed overall/.test(label ?? ''), label ?? '')
   check('the continue slide has a Continue/Start button', await exists(page, '.carousel-continue'))
   check('lesson list rows have a Start / Do again button', await exists(page, '.lesson-guided'))
-  // A brand-new user (no finished lesson, no reviewed card) sees only the Start-lesson action and the lesson list: no empty gaps, no hidden-but-focusable leftovers.
-  const fresh = await page.evaluate(() => {
-    const home = document.querySelector('.home')
-    const kids = [...home.children].filter((k) => k.getBoundingClientRect().height > 0)
-    const gaps = kids.slice(1).map((k, i) => Math.round(k.getBoundingClientRect().top - kids[i].getBoundingClientRect().bottom))
+  // Study is three sub-tabs (Today | Practice | Lessons), each one screen. A brand-new user (no finished lesson, no reviewed
+  // card) has no Practice tab yet: Today holds the XP box and the strip, Lessons the book list; no empty gaps, no hidden-but-focusable leftovers.
+  const tabsOf = () => page.evaluate(() => ({
+    tabs: [...document.querySelectorAll('.study-tabs [role="tab"]')].map((b) => b.textContent),
+    selected: document.querySelector('.study-tabs [aria-selected="true"]')?.textContent,
+    wired: [...document.querySelectorAll('.study-tabs [role="tab"]')].every((b) => document.getElementById(b.getAttribute('aria-controls'))?.getAttribute('aria-labelledby') === b.id),
+  }))
+  const kidsOf = (id) => page.evaluate((id) => {
+    const kids = [...document.getElementById(id).children].filter((k) => k.getBoundingClientRect().height > 0)
     return {
       kids: kids.map((k) => (String(k.className).match(/xp-card|carousel|review-panel|today/) ?? ['panel'])[0]),
-      h2: [...home.querySelectorAll('h2')].filter((h) => !h.closest('.carousel')).map((h) => h.textContent),
-      start: document.querySelector('.carousel-continue')?.textContent?.trim(),
-      noReview: !document.querySelector('.review-panel, .today, .exercise, .exercise-list, #home-review-h, #home-practice-h'),
-      gaps,
+      gaps: kids.slice(1).map((k, i) => Math.round(k.getBoundingClientRect().top - kids[i].getBoundingClientRect().bottom)),
     }
-  })
-  check('brand-new user: only the XP box, the strip and the lesson list (no Review, no Practice by skill), headed Lessons', JSON.stringify(fresh.kids) === '["xp-card","carousel","panel"]' && fresh.noReview && fresh.h2.join('|') === 'Lessons' && /^(Start|Continue)/.test(fresh.start ?? ''), JSON.stringify(fresh))
-  check('brand-new user: no empty gap between the cards (same spacing everywhere)', fresh.gaps.length === 2 && fresh.gaps.every((g) => g >= 0 && g <= 24), JSON.stringify(fresh.gaps))
+  }, id)
+  let tabs = await tabsOf()
+  check('Study has sub-tabs; a brand-new user sees Today and Lessons (no Practice yet), Today open, each tab wired to its panel', tabs.tabs.join('|') === 'Today|Lessons' && tabs.selected === 'Today' && tabs.wired, JSON.stringify(tabs))
+  const fresh = await kidsOf('study-panel-today')
+  const freshExtra = await page.evaluate(() => ({
+    start: document.querySelector('.carousel-continue')?.textContent?.trim(),
+    noReview: !document.querySelector('.review-panel, .today, .exercise, .exercise-list, #home-review-h, #home-practice-h'),
+    lessonsHead: [...document.querySelectorAll('#study-panel-lessons h2')].map((h) => h.textContent).join('|'),
+  }))
+  check('brand-new user: Today is the XP box and the strip (no Review, no Practice by skill); Lessons is headed Lessons', JSON.stringify(fresh.kids) === '["xp-card","carousel"]' && freshExtra.noReview && freshExtra.lessonsHead === 'Lessons' && /^(Start|Continue)/.test(freshExtra.start ?? ''), JSON.stringify({ fresh, freshExtra }))
+  check('brand-new user: no empty gap between the cards (same spacing everywhere)', fresh.gaps.length === 1 && fresh.gaps.every((g) => g >= 0 && g <= 24), JSON.stringify(fresh.gaps))
+  check('Study fits one screen: the page does not scroll', await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1))
   await seedReturning(page)
   const practice = await page.evaluate(() => [...document.querySelectorAll('.review-panel button')].map((b) => b.textContent ?? ''))
   check('the review controls offer Review N due words (or Nothing due) and Practice weak words', practice.some((t) => /^(Review \d+ due words?|Nothing due)$/.test(t.trim())) && practice.some((t) => /^Practice weak words/.test(t.trim())), practice.join(' | '))
+  tabs = await tabsOf()
+  check('returning user: the sub-tabs are Today, Practice and Lessons', tabs.tabs.join('|') === 'Today|Practice|Lessons' && tabs.wired, JSON.stringify(tabs))
+  const today = await kidsOf('study-panel-today')
   const order = await page.evaluate(() => {
-    const home = document.querySelector('.home'); const kids = [...home.children]
     const strip = document.querySelector('.carousel'); const rev = document.querySelector('.review-panel'); const ex = document.querySelector('.today')
-    const sr = strip.getBoundingClientRect(); const rr = rev.getBoundingClientRect(); const er = ex.getBoundingClientRect()
+    const sr = strip.getBoundingClientRect(); const rr = rev.getBoundingClientRect()
     return {
-      groups: kids.map((k) => (k.className.match(/xp-card|carousel|review-panel|today/) ?? ['panel'])[0]).join(','),
-      heads: [...home.querySelectorAll('h2')].filter((h) => !h.closest('.carousel')).map((h) => h.textContent).join('|'),
-      labelled: [...home.querySelectorAll('.review-panel, .today')].every((g) => g.getAttribute('aria-labelledby') && document.getElementById(g.getAttribute('aria-labelledby'))?.textContent),
-      sibs: kids.map((k) => (k.className.match(/xp-card|carousel|review-panel|today|panel/) ?? [''])[0]).slice(0, 4),
-      adjacent: strip.nextElementSibling === rev && rev.nextElementSibling === ex,
-      stacked: sr.bottom <= rr.top + 1 && rr.bottom <= er.top + 1,
+      adjacent: strip.nextElementSibling === rev,
+      stacked: sr.bottom <= rr.top + 1,
       inExercises: !!ex.querySelector('.practice-options, button.secondary.wide'),
+      exOnPractice: !!ex.closest('#study-panel-practice'),
       btns: [...rev.querySelectorAll('button')].map((b) => Math.round(b.getBoundingClientRect().height)),
       exName: ex.querySelector('h2')?.textContent,
+      heads: ['today', 'practice', 'lessons'].map((t) => [...document.querySelectorAll(`#study-panel-${t} h2`)].filter((h) => !h.closest('.carousel')).map((h) => h.textContent).join('+')).join('|'),
+      labelled: [...document.querySelectorAll('.review-panel, .today')].every((g) => g.getAttribute('aria-labelledby') && document.getElementById(g.getAttribute('aria-labelledby'))?.textContent),
     }
   })
-  check('Due words / Weak words controls sit right below the strip and above the Exercises section (not inside it)', order.adjacent && order.stacked && !order.inExercises && order.btns.length === 2 && order.btns.every((h) => h >= 43.5) && order.exName === 'Practice by skill', JSON.stringify(order))
-  check('returning user: XP box, strip, Review, Practice by skill, Lessons in that order, one h2 each, groups named by their headings', order.groups === 'xp-card,carousel,review-panel,today,panel' && order.heads === 'Review|Practice by skill|Lessons' && order.labelled, JSON.stringify(order))
-  check('the level/XP bar is the first thing on Home, once', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1))
+  check('Today: XP box, strip, then the Due words / Weak words controls right below the strip', JSON.stringify(today.kids) === '["xp-card","carousel","review-panel"]' && order.adjacent && order.stacked && order.btns.length === 2 && order.btns.every((h) => h >= 43.5), JSON.stringify({ today, order }))
+  check('Practice: the exercises by skill (not the review controls); one h2 per group, groups named by their headings', order.exOnPractice && !order.inExercises && order.exName === 'Practice by skill' && order.heads === 'Review|Practice by skill|Lessons' && order.labelled, JSON.stringify(order))
+  check('the level/XP bar is the first thing on Today, once', await page.evaluate(() => document.getElementById('study-panel-today')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1))
+  // Arrow keys move between the tabs (and open them); the part shown is kept when you come back to Study.
+  await page.focus('#study-tab-today')
+  await page.keyboard.press('ArrowRight')
+  check('Study tabs: the right arrow opens and focuses Practice', await page.evaluate(() => document.activeElement?.id === 'study-tab-practice' && !document.getElementById('study-panel-practice').hidden && document.getElementById('study-panel-today').hidden))
+  await page.keyboard.press('End')
+  check('Study tabs: End opens Lessons, whose list scrolls inside (the page does not)', await page.evaluate(() => {
+    const p = document.getElementById('study-panel-lessons')
+    return document.activeElement?.id === 'study-tab-lessons' && !p.hidden && document.documentElement.scrollHeight <= window.innerHeight + 1
+  }))
+  await page.evaluate(() => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === 'Progress')?.click() })
+  await page.waitForSelector('.progress-view', { timeout: 5000 }).catch(() => {})
+  await page.evaluate(() => { [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === 'Study')?.click() })
+  await page.waitForSelector('.home[data-ready]', { timeout: 5000 })
+  check('Study tabs: the open part is kept after visiting another tab', await page.evaluate(() => document.querySelector('.study-tabs [aria-selected="true"]')?.textContent === 'Lessons'))
+  await studyTab(page, 'today')
   check('no horizontal overflow at 390px', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
   check('Today\'s goal is a slide in the strip (not a separate card on Home): one "Today\'s goal" heading, inside the carousel', await page.evaluate(() => !document.querySelector('.daily-goal') && [...document.querySelectorAll('.home h2, .home h3')].filter((h) => /Today.s goal/.test(h.textContent)).every((h) => !!h.closest('.carousel [data-slide="goal"]')) && document.querySelectorAll('.car-slide[data-slide="goal"] h2').length === 1))
   check('the level is a number in a ring (progressbar) in the one XP box, with the weekly bar to its right', await page.evaluate(() => {
@@ -191,7 +217,7 @@ async function carouselChecks() {
     all: document.querySelector('.practice-all')?.textContent,
   }))
   check('focus + finished lessons: four slides in the order focus, continue, goal, practice, with four dots', three.kinds.join() === 'focus,continue,goal,practice' && three.dots === 4, JSON.stringify(three))
-  check('practice slide: at most 4 rows, each with a 44px Practice button and a mastery percent, plus "See all 6 finished lessons"', three.rows.length === 4 && three.rows.every((r) => r.go >= 43.5 && /^Practice/.test(r.t) && /^\d+%$/.test(r.pct)) && /See all 6/.test(three.all ?? ''), JSON.stringify(three))
+  check('practice slide: at most 3 rows, each with a 44px Practice button and a mastery percent, plus "See all 6 finished lessons"', three.rows.length === 3 && three.rows.every((r) => r.go >= 43.5 && /^Practice/.test(r.t) && /^\d+%$/.test(r.pct)) && /See all 6/.test(three.all ?? ''), JSON.stringify(three))
   await t.click('.car-arrow[aria-label="Next card"]')
   await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(2)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
   await t.click('.car-arrow[aria-label="Next card"]')
@@ -209,8 +235,8 @@ async function carouselChecks() {
   await t.waitForFunction(() => document.querySelector('.car-dot:nth-child(4)')?.getAttribute('aria-current') === 'true', { timeout: 4000 })
   await t.click('.practice-all')
   await t.waitForFunction(() => { const r = document.querySelector('#home-lessons').getBoundingClientRect(); return r.top < 120 }, { timeout: 4000 }).catch(() => {})
-  check('"See all" brings the lesson list into view', await t.evaluate(() => document.querySelector('#home-lessons').getBoundingClientRect().top < 160))
-  await t.evaluate(() => window.scrollTo(0, 0))
+  check('"See all" opens the Lessons tab with the lesson list in view', await t.evaluate(() => document.querySelector('.study-tabs [aria-selected="true"]')?.textContent === 'Lessons' && document.querySelector('#home-lessons').getBoundingClientRect().top < 200))
+  await studyTab(t, 'today')
   await t.click('.practice-list li:first-child .practice-go')
   await t.waitForSelector('.guided-app', { timeout: 10000 }).catch(() => {})
   check('Practice on a finished lesson starts that guided lesson again', await exists(t, '.guided-app'))
@@ -300,7 +326,7 @@ async function nextInSequence() {
   await seedLessons(page, [['1-1', 500], ['1-2', 400], ['2-1', 20], ['2-2', 10]])
   check('B2L2 finished, only Book 1 ticked: Home suggests Book 2 Lesson 3', (await suggested(page)) === 'Book 2 · Lesson 3', await text(page, '.continue-slide'))
   const strip = await page.evaluate(() => ({ slides: document.querySelector('.carousel')?.getAttribute('data-slides'), kinds: [...document.querySelectorAll('.car-slide')].map((e) => e.getAttribute('data-slide')), dots: document.querySelectorAll('.car-dot').length, rows: [...document.querySelectorAll('.practice-list li')].map((li) => li.getAttribute('data-lesson')) }))
-  check('with finished lessons the strip has continue, goal, then practice slides (3 dots)', strip.slides === '3' && strip.kinds.join() === 'continue,goal,practice' && strip.dots === 3 && strip.rows.length === 4, JSON.stringify(strip))
+  check('with finished lessons the strip has continue, goal, then practice slides (3 dots)', strip.slides === '3' && strip.kinds.join() === 'continue,goal,practice' && strip.dots === 3 && strip.rows.length === 3, JSON.stringify(strip))
   await seedLessons(page, [['1-1', 500], ['1-2', 400], ['2-3', 20], ['2-4', 10]])
   check('latest completed is B2L4: suggests Book 2 Lesson 5 (not the ticked Book 1)', (await suggested(page)) === 'Book 2 · Lesson 5')
   await seedLessons(page, [['1-9', 20], ['1-10', 10]])
