@@ -8,7 +8,7 @@
 //
 // This proves the resource handling in Chrome. It cannot prove anything about iOS Safari itself.
 import puppeteer from 'puppeteer'
-import { check, clickText, env, errors, exists, guidedUp, nap, newPage, openLessonPage, playRun, seedReturning, wait } from './harness.mjs'
+import { ARTIFACTS, check, clickText, env, errors, exists, guidedUp, nap, newPage, openLessonPage, playRun, seedReturning, wait } from './harness.mjs'
 
 const ATTEMPTS = 10
 
@@ -178,6 +178,7 @@ export async function mic() {
       live: document.querySelector('.card .sp-score[role=status] .sp-sr')?.textContent ?? '', next: document.querySelector('.next-area .show')?.textContent.trim() ?? '',
       yesNo: !!document.querySelector('.answer-yes'),
     }))
+    await page.screenshot({ path: `${ARTIFACTS}/mic-speaking-result.png` })
     if (sx.head) {
       check('Speaking exercise (tones only): score "Score N · band" with "Tones N" and a spoken version', /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(sx.head) && /^Tones \d{1,3}$/.test(sx.parts) && /^Score \d{1,3} out of 100\./.test(sx.live), JSON.stringify(sx))
       check('Speaking exercise: the Next button reads "Keep going →" only for partial credit, otherwise "Next →"',

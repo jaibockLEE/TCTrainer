@@ -1,6 +1,7 @@
 // Shell chrome for a guided lesson: top bar (exit, progress, hearts), exit confirm,
 // and the feedback sheet that follows each graded answer.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useFit } from '../../lib/useFit'
 import { playWord, stopAudio } from '../../lib/audio'
 import { speakCorrectAnswer } from '../../lib/lesson/answerAudio'
 import { getSettings } from '../../lib/settings'
@@ -56,6 +57,7 @@ export function StepFrame({ progress, mistakes, maxHearts, showHearts, answered,
     if (stepKey === undefined) return
     try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) } catch { window.scrollTo(0, 0) }
     const b = body.current
+    if (b) b.scrollTop = 0
     const active = document.activeElement
     if (!b || (active && active !== document.body && b.contains(active))) return
     const h = b.querySelector<HTMLElement>('h1, h2, h3, [role="heading"]')
@@ -63,6 +65,10 @@ export function StepFrame({ progress, mistakes, maxHearts, showHearts, answered,
     if (!h.hasAttribute('tabindex')) h.tabIndex = -1
     h.focus({ preventScroll: true })
   }, [stepKey])
+
+  // One screen: the body takes the space between the top bar and the footer; when its content is taller, text and spacing
+  // step down a size level (lib/fit.ts, CSS --k in lesson.css) until it fits; past the last level the body scrolls by itself.
+  useFit(body)
 
   // Escape opens the confirm (when it is already open the dialog handles it).
   useEffect(() => {

@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-11-12",
+    "title": "Lessons and practice fit your screen",
+    "items": [
+      "Guided lessons, practice and sentence building now fit on one screen.",
+      "The Check and Continue buttons always stay in view at the bottom.",
+      "On smaller phones, text and spacing shrink a little so each question fits without scrolling.",
+      "Long reading, like a whole dialogue or a list of new words, scrolls in its own space above the buttons.",
+      "The lesson summary keeps your score and the Done button in view."
+    ]
+  },
+  {
+    "date": "2026-11-12",
     "title": "Cleaner camera reading",
     "items": [
       "The Camera tool now marks only Chinese characters in your photo.",

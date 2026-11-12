@@ -73,6 +73,9 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
         <li><strong>{duration(summary.durationMs)}</strong><span>time</span></li>
       </ul>
 
+      {/* The details scroll by themselves; the title, the numbers and Done stay on screen. */}
+      <div className="fit-scroll gl-summary-body">
+
       {showXp && <div className="panel">
         <h2>XP</h2>
         <dl className="gl-xp">
@@ -139,6 +142,7 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
       )}
 
       {recap && !completion && <GoalRecap progress={recap} />}
+      </div>
       <div className="done-actions">
         <button ref={done} type="button" className="primary" onClick={onDone}>Done</button>
       </div>

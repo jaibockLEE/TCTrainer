@@ -17,6 +17,7 @@ import { StreakChip } from './components/StreakChip'
 import { useSettingsHistory } from './components/useSettingsHistory'
 import { TeachersView } from './components/TeachersView'
 import { ToolsView } from './components/ToolsView'
+import { FitMain } from './components/FitMain'
 import type { StudyCard } from './lib/db'
 import type { Exercise } from './lib/exercises'
 import { TABS, type SettingsPage, type ToolId } from './lib/labels'
@@ -120,19 +121,19 @@ function AppMain() {
 
   if (view.name === 'sentences') {
     return (
-      <main className="app guided-app">
+      <FitMain className="app guided-app" area="sentences">
         <AppStatus />
         <SentenceBuild onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
-      </main>
+      </FitMain>
     )
   }
 
   if (view.name === 'review') {
     return (
-      <main className="app">
+      <FitMain className="app practice-app" area="practice">
         <AppStatus />
         <Review title={view.title} cards={view.cards} exercise={view.options.exercise} onMore={view.options.onMore} onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
-      </main>
+      </FitMain>
     )
   }
 

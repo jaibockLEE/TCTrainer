@@ -28,8 +28,11 @@ export async function attachFitAudit(page, artifacts) {
         const head = [...document.querySelectorAll('.gl-body h2, .gl-body h3, .review-title, main h2, main h3')].find((x) => !x.closest('dialog'))
         const sub = document.querySelector('.gl-body > * > *')
         const h = `${(head?.textContent ?? '').trim().slice(0, 30)}${sub ? ` [${[...sub.classList].slice(0, 2).join('.')}]` : ''}`
-        const over = Math.round(document.documentElement.scrollHeight - window.innerHeight)
-        window.__fitReport?.(`${window.innerWidth}x${window.innerHeight} | ${tab} | ${cls} | ${h}`, over)
+        // The page's own overflow, or that of a one-screen area that scrolls by itself (its content did not fit).
+        const page = document.documentElement.scrollHeight - window.innerHeight
+        const inner = Math.max(0, ...[...document.querySelectorAll('.gl-body, .tool-scroll, .fit-scroll, .review > .card')].map((e) => e.scrollHeight - e.clientHeight))
+        const fit = document.querySelector('[data-fit]')?.getAttribute('data-fit')
+        window.__fitReport?.(`${window.innerWidth}x${window.innerHeight} | ${tab} | ${cls} | ${h}${fit ? ` fit=${fit}` : ''}${inner > 1 ? ' (inner)' : ''}`, Math.round(Math.max(page, inner)))
       } catch { /* page going away */ }
     }, 500)
   })
