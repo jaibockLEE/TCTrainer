@@ -27,11 +27,33 @@ export const TABS = {
 } as const
 
 /** The Tools tab and its tools. Add a row to TOOL_LIST (and a case in components/ToolsView.tsx) for each new tool. */
-export type ToolId = 'dictionary' | 'camera'
+export type ToolId = 'dictionary' | 'camera' | 'handwriting'
 export const TOOL_LIST: { id: ToolId; title: string; sub: string; icon: string }[] = [
   { id: 'dictionary', title: 'Dictionary', sub: 'Every word in the books. Search by hanzi, pinyin or English.', icon: '字' },
-  { id: 'camera', title: 'Camera', sub: 'Take a photo of Chinese text and read it word by word.', icon: '📷' },
+  { id: 'camera', title: 'Camera', sub: 'Take a photo of Chinese text, then brush over it to read and translate it.', icon: '📷' },
+  { id: 'handwriting', title: 'Handwriting', sub: 'Write characters with your finger and see their pinyin and meaning.', icon: '✍️' },
 ]
+
+/** Text read out word by word (components/ReadOut.tsx), shared by Camera and Handwriting. AI-written wording, to be proofread by the owner. */
+export const READ_OUT = {
+  bookOnly: 'Only words from the books have meanings right now. Connect to the internet once to get the full dictionary.',
+  showLegend: 'Show',
+  pinyin: 'Pinyin',
+  english: 'English',
+  translationLabel: 'English translation',
+  translating: 'Translating...',
+  machine: 'Machine translation. It can be wrong, so check the words too.',
+  failed: {
+    offline: 'Translation needs the internet. The words still work: tap one to see its meaning.',
+    busy: 'Too many translations at once. Please wait a minute and try again.',
+    unavailable: "Translation isn't available right now. Tap a word to see its meaning.",
+    tooLong: 'That is too much text to translate at once. Choose a shorter part.',
+  },
+  tapHint: 'Tap a word to see its pinyin and meaning. Words with a red outline are in your books.',
+  unknown: 'This character is not in the dictionary. It may have been misread.',
+  inBooks: (where: string) => `In your books: ${where}`,
+  closeWord: 'Close',
+} as const
 
 /** The Camera tool (components/CameraTool.tsx). AI-written wording, to be proofread by the owner. */
 export const CAMERA = {
@@ -41,28 +63,43 @@ export const CAMERA = {
   choose: 'Choose a photo',
   firstTime: 'The first time, TC Trainer downloads the reader and a dictionary (about 7 MB). After that it works without internet.',
   photoAlt: 'Your photo',
-  dragHint: 'To read only part of the photo, drag a box around it.',
-  readPart: 'Read this part',
-  readAll: 'Read the whole photo',
+  brushHint: 'Brush your finger over the text you want. Tap a line to choose just that line.',
+  selectAll: 'Choose all the text',
+  chosen: (n: number) => `${n} ${n === 1 ? 'character' : 'characters'} chosen`,
   loading: (p?: number) => (p === undefined ? 'Getting the reader ready...' : `Getting the reader ready... ${Math.round(p * 100)}%`),
   reading: (p?: number) => (p === undefined ? 'Reading the text...' : `Reading the text... ${Math.round(p * 100)}%`),
   failed: "Couldn't read this photo. Please try again.",
   offlineFirst: 'The reader needs the internet the first time. Connect and try again.',
   notImage: "That file isn't a photo. Please choose a picture.",
   nothing: 'No Chinese characters were found. Try a closer photo, with the text straight and well lit.',
-  bookOnly: 'Only words from the books have meanings right now. Connect to the internet once to get the full dictionary.',
-  showLegend: 'Show',
-  pinyin: 'Pinyin',
-  english: 'English',
-  tapHint: 'Tap a word to see its pinyin and meaning. Words with a red outline are in your books.',
-  unknownShort: 'not found',
-  unknown: 'This character is not in the dictionary. The reader may have misread it.',
-  inBooks: (where: string) => `In your books: ${where}`,
-  closeWord: 'Close',
   fixSummary: 'Fix the text',
-  fixLabel: 'Text from the photo',
-  fixHint: 'If a character was misread, correct it here. The words above update as you type.',
-  readerCredit: 'Text reading by Tesseract (Apache 2.0 licence).',
+  fixLabel: 'Chosen text',
+  fixHint: 'If a character was misread, correct it here. The words and translation update as you type.',
+  readerCredit: 'Text reading by Tesseract (Apache 2.0 licence). Translation by Cloudflare Workers AI: only the chosen text is sent, never the photo.',
+} as const
+
+/** The Handwriting tool (components/HandwritingTool.tsx). AI-written wording, to be proofread by the owner. */
+export const HANDWRITING = {
+  title: 'Handwriting',
+  lead: 'Write a character in the square, then tap it in the list above the square. Keep adding characters to write words and sentences.',
+  firstTime: 'The first time, TC Trainer downloads the character shapes (about 1 MB). After that it works without internet.',
+  loading: 'Getting the character shapes ready...',
+  offlineFirst: 'Handwriting needs the internet the first time. Connect and try again.',
+  failed: "Couldn't load the character shapes. Please try again.",
+  retry: 'Try again',
+  empty: 'Your characters appear here.',
+  yourText: 'Your text',
+  pad: 'Writing square. Draw one character with your finger or mouse.',
+  candidates: 'Closest characters',
+  candidatesHint: 'Draw a character and the closest matches appear here.',
+  add: (ch: string) => `Add ${ch}`,
+  undoStroke: 'Undo stroke',
+  clearPad: 'Clear square',
+  deleteLast: 'Delete last character',
+  clearAll: 'Clear all',
+  punctuation: 'Punctuation',
+  addMark: (m: string) => `Add ${m}`,
+  credit: 'Character shapes from Make Me a Hanzi (Arphic Public License). Translation by Cloudflare Workers AI: only your text is sent.',
 } as const
 
 export const TOOLS = {

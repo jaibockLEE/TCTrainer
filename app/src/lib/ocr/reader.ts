@@ -2,7 +2,9 @@
 // Worker. The files are vendored in public/ocr/<OCR_VERSION>/ (app/scripts/vendor-ocr.mjs), loaded only when the tool reads
 // its first photo, and kept by the service worker (cache "tools-media-v1") so later reads work offline. Photos never leave
 // the device.
+import { HANDWRITING_FILE } from '../handwriting/data'
 import { CEDICT_FILE } from './cedict'
+import { layoutChars, type OcrBlock, type OcrChar } from './layout'
 
 export const OCR_VERSION = '7.0.0'
 /** The tool's own runtime cache in the service worker (src/sw.ts); not a "tct-" cache, so app updates keep it. */
@@ -18,7 +20,7 @@ export interface ReadProgress {
 }
 
 interface TesseractWorker {
-  recognize(image: HTMLCanvasElement): Promise<{ data: { text: string } }>
+  recognize(image: HTMLCanvasElement, options: Record<string, unknown>, output: Record<string, boolean>): Promise<{ data: { text: string; blocks?: OcrBlock[] | null } }>
   terminate(): Promise<unknown>
 }
 interface TesseractLib {
@@ -52,15 +54,15 @@ function start(): Promise<TesseractWorker> {
   })().catch((e) => { worker = null; throw e }))
 }
 
-/** Reads the text in an image (a canvas). The first call downloads and starts the reader. */
-export async function readText(image: HTMLCanvasElement, onProgress?: (p: ReadProgress) => void): Promise<string> {
+/** Reads the text in an image (a canvas): the text and each character with its box. The first call downloads and starts the reader. */
+export async function readText(image: HTMLCanvasElement, onProgress?: (p: ReadProgress) => void): Promise<{ text: string; chars: OcrChar[] }> {
   listener = onProgress ?? null
   onProgress?.({ stage: 'load' })
   try {
     const w = await start()
     onProgress?.({ stage: 'read', progress: 0 })
-    const { data } = await w.recognize(image)
-    return data.text
+    const { data } = await w.recognize(image, {}, { text: true, blocks: true })
+    return { text: data.text, chars: layoutChars(data.blocks, image.width, image.height) }
   } finally {
     listener = null
   }
@@ -73,14 +75,14 @@ export function closeReader() {
   void w?.then((x) => x.terminate()).catch(() => {})
 }
 
-/** Removes files of older reader versions or dictionaries from the tool cache (the service worker only adds). */
+/** Removes files of older reader versions, dictionaries or handwriting shapes from the tool cache (the service worker only adds). */
 export async function pruneToolCache() {
   if (typeof caches === 'undefined') return
   try {
     const cache = await caches.open(TOOLS_CACHE)
     for (const req of await cache.keys()) {
       const path = new URL(req.url).pathname
-      const current = path.includes(`/ocr/${OCR_VERSION}/`) || path.endsWith(`/cedict/${CEDICT_FILE}`)
+      const current = path.includes(`/ocr/${OCR_VERSION}/`) || path.endsWith(`/cedict/${CEDICT_FILE}`) || path.endsWith(`/handwriting/${HANDWRITING_FILE}`)
       if (!current) await cache.delete(req)
     }
   } catch { /* storage unavailable: nothing to tidy */ }

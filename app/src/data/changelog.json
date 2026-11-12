@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-11-11",
+    "title": "Write characters by hand",
+    "items": [
+      "A new Handwriting tool in the Tools tab lets you write characters with your finger.",
+      "After each stroke the closest characters appear above the square. Tap the right one to add it.",
+      "Keep adding characters to write whole words and sentences, with punctuation too.",
+      "Turn on Pinyin or English to see the pinyin and a translation of what you wrote.",
+      "The handwriting works on your phone and works offline after the first use."
+    ]
+  },
+  {
+    "date": "2026-11-11",
+    "title": "Easier choosing in the Camera tool",
+    "items": [
+      "Brush your finger over the text in your photo to choose it, like a highlighter.",
+      "Tap a line to choose just that line, or choose all the text again with one button.",
+      "English now shows a translation of the whole chosen text instead of word by word.",
+      "Tap any word to see its own meaning, as before.",
+      "Only the chosen text is sent for translation, never your photo."
+    ]
+  },
+  {
     "date": "2026-11-09",
     "title": "Stroke order when you ask for it",
     "items": [

@@ -1,6 +1,6 @@
-// Tools tab and the Dictionary tool: the tab and its list, search (hanzi, pinyin with/without tones, English), the "Search in"
-// field, book chips and the lesson picker, the four sorts, Show more, playing a word, the phone's Back button, the search
-// surviving a tab switch, 320px layout and light/dark screenshots.
+// Tools tab: the Dictionary (search by hanzi, pinyin with/without tones, English; "Search in", book chips, the lesson picker,
+// the four sorts, Show more, playing a word, Back, 320px and dark), the Camera (photo read on the device, brush or tap to
+// choose, whole-text translation through a stand-in for /api/translate) and Handwriting (write, pick, read back, translate).
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { APP, ARTIFACTS, ROOT, check, env, newPage, wait } from './harness.mjs'
@@ -184,25 +184,58 @@ export async function tools() {
 }
 
 const FIX = (name) => resolve(ROOT, 'fixtures/ocr', name)
-const words = (page) => page.$$eval('.cam-word', (bs) => bs.map((b) => ({ text: b.dataset.word, book: b.classList.contains('book'), py: b.querySelector('.cam-py')?.textContent ?? null, en: b.querySelector('.cam-en')?.textContent ?? null })))
-const upload = async (page, file) => { const input = await page.$('input[data-camera="choose"]'); await input.uploadFile(FIX(file)) }
+const words = (page) => page.$$eval('.cam-word', (bs) => bs.map((b) => ({ text: b.dataset.word, book: b.classList.contains('book'), py: b.querySelector('.cam-py')?.textContent ?? null })))
+/** Chooses a photo and waits until reading has started (so the previous photo's result is never mistaken for this one's). */
+const upload = async (page, file) => {
+  const input = await page.$('input[data-camera="choose"]')
+  await input.uploadFile(FIX(file))
+  await page.waitForSelector('.cam-progress', { timeout: 5000 }).catch(() => {})
+}
 const doneReading = (page) => page.waitForFunction(() => !document.querySelector('.cam-progress') && (document.querySelector('.cam-word') || document.querySelector('[data-camera="none"]') || document.querySelector('.cam-error')), { timeout: 90000 }).then(() => true, () => false)
+const sw2 = (page, label) => page.evaluate((l) => { [...document.querySelectorAll('.cam-switch')].find((s) => s.textContent.trim() === l)?.querySelector('input').click() }, label)
 
-/** The Camera tool: a printed photo is read on the device, split into words, hanzi only until the switches are on. */
+/**
+ * A stand-in for /api/translate (the e2e server has no Worker): answers "EN:" + the text, records what was sent in
+ * window.__translations, and answers 429 while window.__translateFail is set.
+ */
+const fakeTranslate = (page) => page.evaluateOnNewDocument(() => {
+  window.__translations = []
+  const real = window.fetch.bind(window)
+  window.fetch = async (input, init) => {
+    const url = typeof input === 'string' ? input : input.url
+    if (!url.endsWith('/api/translate')) return real(input, init)
+    if (init?.headers?.['X-TCT'] !== '1') return new Response('{"error":"forbidden"}', { status: 403 })
+    const { text } = JSON.parse(init.body)
+    window.__translations.push(text)
+    if (window.__translateFail) return new Response('{"error":"rate_limited"}', { status: 429, headers: { 'Content-Type': 'application/json' } })
+    return new Response(JSON.stringify({ english: `EN:${text}` }), { headers: { 'Content-Type': 'application/json' } })
+  }
+})
+const translation = (page) => page.waitForFunction(() => {
+  const t = document.querySelector('.cam-translation')
+  return t && t.dataset.translation !== 'loading' && t.innerText
+}, { timeout: 5000 }).then((h) => h.jsonValue(), () => null)
+
+/** The centre of an element on screen. */
+const centre = (page, sel) => page.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })
+
+/** The Camera tool: a printed photo is read on the device and each character marked; brush or tap to choose the text. */
 async function camera() {
-  console.log('\n== Tools: Camera (read hanzi from a photo) ==')
+  console.log('\n== Tools: Camera (read hanzi from a photo, choose, translate) ==')
   const ctx = await env.browser.createBrowserContext()
   try {
     const page = await newPage(ctx, { tag: 'CAM' })
+    await fakeTranslate(page)
     await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
     await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
-    // The reader and dictionary are not part of the app download.
+    // The reader, dictionary and handwriting shapes are not part of the app download.
     const sw = await page.evaluate(() => fetch('/sw.js').then((r) => r.text()))
-    check('camera: the reader and dictionary are not precached with the app', !/ocr\/|cedict\//.test(sw))
+    check('camera: the reader, dictionary and handwriting shapes are not precached with the app', !/ocr\/|cedict\/|handwriting\//.test(sw))
     await page.evaluate(() => navigator.serviceWorker?.ready)
 
     await tab(page, 'Tools')
     await page.waitForSelector('[data-tool="camera"]', { timeout: 8000 })
+    check('tools: the list has Dictionary, Camera and Handwriting', JSON.stringify(await page.$$eval('[data-tool]', (bs) => bs.map((b) => b.dataset.tool))) === '["dictionary","camera","handwriting"]')
     await tap(page, '[data-tool="camera"]')
     await page.waitForSelector('.camera-tool', { timeout: 8000 })
     check('camera: the heading has focus', await page.evaluate(() => document.activeElement?.tagName === 'H2' && document.activeElement.textContent === 'Camera'))
@@ -212,20 +245,61 @@ async function camera() {
     const read = await doneReading(page)
     let w = await words(page)
     check('camera: the photo is read and split into words', read && ['今天', '天氣', '老師'].every((t) => w.some((x) => x.text === t)), JSON.stringify(w.map((x) => x.text)))
-    check('camera: by default only the hanzi show (no pinyin, no English)', w.length > 0 && w.every((x) => x.py === null && x.en === null))
+    const marks = await page.$$eval('.cam-char', (cs) => ({ all: cs.length, on: cs.filter((c) => c.classList.contains('on')).length, lines: new Set(cs.map((c) => c.dataset.line)).size }))
+    check('camera: every character read is marked on the photo, all chosen at first, on two lines', marks.all >= 12 && marks.on === marks.all && marks.lines === 2, JSON.stringify(marks))
+    check('camera: by default only the hanzi show (no pinyin, no translation)', w.length > 0 && w.every((x) => x.py === null) && !(await page.$('.cam-translation')))
     check('camera: book words are marked', w.find((x) => x.text === '老師')?.book === true)
     await snap(page, 'camera-hanzi')
 
-    // The switches reveal pinyin, then English, for every word.
-    const sw2 = (label) => page.evaluate((l) => { [...document.querySelectorAll('.cam-switch')].find((s) => s.textContent.trim() === l)?.querySelector('input').click() }, label)
-    await sw2('Pinyin'); await wait(150)
+    // Pinyin under every word; English is one translation of the whole chosen text, not word by word.
+    await sw2(page, 'Pinyin'); await wait(150)
     w = await words(page)
-    check('camera: the Pinyin switch shows pinyin under every word', w.every((x) => x.py !== null && x.en === null) && /lǎo\s?shī/.test(w.find((x) => x.text === '老師')?.py ?? ''), JSON.stringify(w.slice(0, 4)))
-    await sw2('English'); await wait(150)
-    w = await words(page)
-    check('camera: the English switch adds English', w.every((x) => x.en !== null) && /teacher/.test(w.find((x) => x.text === '老師')?.en ?? ''), JSON.stringify(w.slice(0, 4)))
+    check('camera: the Pinyin switch shows pinyin under every word', w.every((x) => x.py !== null) && /lǎo\s?shī/.test(w.find((x) => x.text === '老師')?.py ?? ''), JSON.stringify(w.slice(0, 4)))
+    await sw2(page, 'English')
+    let tr = await translation(page)
+    const sent = await page.evaluate(() => window.__translations)
+    check('camera: the English switch translates the whole chosen text in one piece', /EN:今天天氣很好.*老師/.test(tr ?? '') && sent.length === 1 && /今天天氣很好.*老師/.test(sent[0]), `${tr} | ${JSON.stringify(sent)}`)
+    check('camera: the translation is labelled as machine translation', /Machine translation/.test(tr ?? ''))
+    check('camera: no per-word English under the words', !(await page.$('.cam-word .cam-en')))
     await snap(page, 'camera-all')
-    await sw2('Pinyin'); await sw2('English'); await wait(150)
+
+    // Brush across the first line: only it is chosen, and only it is translated.
+    await page.evaluate(() => document.querySelector('.cam-photo').scrollIntoView({ block: 'center' }))
+    await wait(100)
+    const line0 = await page.$$eval('.cam-char[data-line="0"]', (cs) => cs.map((c) => +c.dataset.i))
+    const a = await centre(page, `.cam-char[data-i="${line0[0]}"]`)
+    const b = await centre(page, `.cam-char[data-i="${line0[line0.length - 1]}"]`)
+    await page.mouse.move(a.x, a.y)
+    await page.mouse.down()
+    await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 6 })
+    await page.mouse.move(b.x, b.y, { steps: 6 })
+    await page.mouse.up()
+    await wait(150)
+    w = await words(page)
+    const on0 = await page.$$eval('.cam-char.on', (cs) => cs.map((c) => c.dataset.line))
+    check('camera: brushing over the first line chooses just that line', on0.length === line0.length && on0.every((l) => l === '0') && w.some((x) => x.text === '天氣') && !w.some((x) => x.text === '老師'), `${JSON.stringify(on0)} ${JSON.stringify(w.map((x) => x.text))}`)
+    check('camera: the count says how many characters are chosen', (await page.$eval('[data-camera="count"]', (e) => e.textContent)) === `${line0.length} characters chosen`)
+    tr = await translation(page)
+    check('camera: the translation follows the choice', /EN:今天天氣很好/.test(tr ?? '') && !/老師/.test(tr ?? ''), tr)
+
+    // Brushing part of a line: from the first character touched to the last.
+    const c1 = await centre(page, `.cam-char[data-i="${line0[2]}"]`)
+    const c2 = await centre(page, `.cam-char[data-i="${line0[3]}"]`)
+    await page.mouse.move(c1.x, c1.y); await page.mouse.down(); await page.mouse.move(c2.x, c2.y, { steps: 5 }); await page.mouse.up()
+    await wait(150)
+    check('camera: brushing two characters chooses those two', (await page.$$eval('.cam-char.on', (cs) => cs.map((c) => +c.dataset.i))).join() === `${line0[2]},${line0[3]}`)
+
+    // A tap on the second line chooses that whole line.
+    const line1 = await page.$$eval('.cam-char[data-line="1"]', (cs) => cs.map((c) => +c.dataset.i))
+    const t1 = await centre(page, `.cam-char[data-i="${line1[1]}"]`)
+    await page.mouse.click(t1.x, t1.y)
+    await wait(150)
+    w = await words(page)
+    check('camera: tapping a line chooses that line', w.some((x) => x.text === '老師') && !w.some((x) => x.text === '天氣'), JSON.stringify(w.map((x) => x.text)))
+    await tap(page, '[data-camera="all"]')
+    await wait(150)
+    check('camera: "Choose all the text" chooses everything again', (await page.$$eval('.cam-char.on', (cs) => cs.length)) === marks.all && !(await page.$('[data-camera="all"]')))
+    await sw2(page, 'Pinyin'); await sw2(page, 'English'); await wait(150)
 
     // Tap a word: its readings and meaning, and where the books teach it.
     await tap(page, '.cam-word[data-word="老師"]')
@@ -240,7 +314,7 @@ async function camera() {
     const cedict = await page.$eval('.cam-detail', (d) => d.innerText)
     check('camera: a word outside the books gets its meaning from the dictionary', /weather/i.test(cedict), cedict)
 
-    // Fixing the text re-splits it.
+    // Fixing the text re-splits it; a refused translation says why.
     await page.evaluate(() => { document.querySelector('.cam-fix').open = true })
     await page.$eval('.cam-fix textarea', (t) => { t.focus(); t.select() })
     await page.keyboard.press('Backspace')
@@ -248,24 +322,12 @@ async function camera() {
     await wait(150)
     w = await words(page)
     check('camera: correcting the text updates the words', w.length === 1 && w[0].text === '學生', JSON.stringify(w))
-
-    // Drag a box: only that part is read.
-    const box = await page.$eval('.cam-photo', (d) => { const r = d.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } })
-    await page.evaluate(() => document.querySelector('.cam-photo').scrollIntoView({ block: 'center' }))
-    const b2 = await page.$eval('.cam-photo', (d) => { const r = d.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } })
-    await page.mouse.move(b2.x + 2, b2.y + b2.h * 0.36)
-    await page.mouse.down()
-    await page.mouse.move(b2.x + b2.w * 0.5, b2.y + b2.h * 0.6, { steps: 5 })
-    await page.mouse.move(b2.x + b2.w * 0.75, b2.y + b2.h * 0.8, { steps: 5 })
-    await page.mouse.up()
-    const part = await page.waitForSelector('[data-camera="read-part"]', { timeout: 3000 }).then(() => true, () => false)
-    check('camera: dragging on the photo offers "Read this part"', part, JSON.stringify(box))
-    if (part) {
-      await tap(page, '[data-camera="read-part"]')
-      await doneReading(page)
-      w = await words(page)
-      check('camera: only the chosen part (the second line) is read', w.some((x) => x.text === '老師') && !w.some((x) => x.text === '天氣' || x.text === '今天'), JSON.stringify(w.map((x) => x.text)))
-    }
+    await page.evaluate(() => { window.__translateFail = true })
+    await sw2(page, 'English')
+    tr = await translation(page)
+    check('camera: a refused translation says so plainly', /Too many translations/.test(tr ?? ''), tr)
+    await page.evaluate(() => { window.__translateFail = false })
+    await sw2(page, 'English')
 
     // Kept on the device for offline use.
     const cached = await page.evaluate(async () => (await (await caches.open('tools-media-v1')).keys()).map((r) => new URL(r.url).pathname))
@@ -278,6 +340,7 @@ async function camera() {
 
     // 320px, dark.
     const small = await newPage(ctx, { tag: 'CAM320', width: 320, height: 640, scheme: 'dark' })
+    await fakeTranslate(small)
     await small.goto(env.base + '/', { waitUntil: 'networkidle0' })
     await small.waitForSelector('.home[data-ready]', { timeout: 15000 })
     await tab(small, 'Tools')
@@ -287,10 +350,123 @@ async function camera() {
     await upload(small, 'sign.png')
     await doneReading(small)
     await small.evaluate(() => [...document.querySelectorAll('.cam-switch input')].forEach((i) => i.click()))
-    await wait(200)
-    check('camera 320px: no horizontal scroll with pinyin and English on', await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    await translation(small)
+    check('camera 320px: no horizontal scroll with pinyin and the translation on', await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
     check('camera 320px: buttons and word cards are at least 44px', await small.$$eval('.cam-file, .cam-word, .cam-switch, .tools-back', (els) => els.every((x) => x.getBoundingClientRect().height >= 44)))
+    check('camera 320px: the photo fits the screen', await small.$eval('.cam-photo', (p) => p.getBoundingClientRect().right <= window.innerWidth + 0.5 && p.getBoundingClientRect().height <= window.innerHeight * 0.61))
     await snap(small, 'camera-dark-320')
+    await small.close()
+    await page.close()
+  } finally {
+    await ctx.close()
+  }
+  await handwriting()
+}
+
+const MEDIANS = (ch) => JSON.parse(readFileSync(resolve(APP, 'node_modules/hanzi-writer-data', `${ch}.json`), 'utf8')).medians
+/** Writes a character in the square with the mouse, stroke by stroke, along its real stroke centre lines. */
+async function writeChar(page, ch) {
+  await page.evaluate(() => document.querySelector('.hw-pad').scrollIntoView({ block: 'center' }))
+  await wait(80)
+  const r = await page.$eval('.hw-pad', (c) => { const b = c.getBoundingClientRect(); return { x: b.left, y: b.top, s: b.width } })
+  const at = ([x, y]) => ({ x: r.x + 8 + (x / 1024) * (r.s - 16), y: r.y + 8 + ((900 - y) / 1024) * (r.s - 16) })
+  for (const stroke of MEDIANS(ch)) {
+    const [p0, ...rest] = stroke.map(at)
+    await page.mouse.move(p0.x, p0.y)
+    await page.mouse.down()
+    for (const p of rest) await page.mouse.move(p.x, p.y, { steps: 3 })
+    await page.mouse.up()
+  }
+  await wait(100)
+}
+const candidates = (page) => page.$$eval('.hw-candidate', (bs) => bs.map((b) => b.dataset.candidate))
+
+/** The Handwriting tool: write characters in the square, pick them from the closest matches, read the text back. */
+async function handwriting() {
+  console.log('\n== Tools: Handwriting ==')
+  const ctx = await env.browser.createBrowserContext()
+  try {
+    const page = await newPage(ctx, { tag: 'HW' })
+    await fakeTranslate(page)
+    await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    await page.evaluate(() => navigator.serviceWorker?.ready)
+    await tab(page, 'Tools')
+    await page.waitForSelector('[data-tool="handwriting"]', { timeout: 8000 })
+    await tap(page, '[data-tool="handwriting"]')
+    await page.waitForSelector('.handwriting-tool', { timeout: 8000 })
+    check('handwriting: the heading has focus', await page.evaluate(() => document.activeElement?.tagName === 'H2' && document.activeElement.textContent === 'Handwriting'))
+    const ready = await page.waitForSelector('.hw-pad:not(.off)', { timeout: 20000 }).then(() => true, () => false)
+    check('handwriting: the writing square gets ready', ready)
+    check('handwriting: the text starts empty', !!(await page.$('[data-hw="empty"]')))
+    const pad = await page.$eval('.hw-pad', (c) => { const b = c.getBoundingClientRect(); return { w: b.width, h: b.height, below: b.top > document.querySelector('.hw-text').getBoundingClientRect().bottom } })
+    check('handwriting: the square is square and sits below the text', Math.abs(pad.w - pad.h) < 1 && pad.w >= 180 && pad.below, JSON.stringify(pad))
+
+    // Write 你: the closest characters appear above the square.
+    await writeChar(page, '你')
+    let cand = await candidates(page)
+    check('handwriting: writing 你 lists it among the closest characters', cand.slice(0, 3).includes('你'), JSON.stringify(cand))
+    await snap(page, 'handwriting-candidates')
+    await page.$eval('[data-candidate="你"]', (b) => b.click())
+    await wait(100)
+    check('handwriting: picking a character adds it and clears the square', (await page.$$eval('.cam-word', (bs) => bs.map((b) => b.dataset.word))).join() === '你' && (await candidates(page)).length === 0)
+
+    // Undo a stroke and clear the square.
+    await writeChar(page, '好')
+    cand = await candidates(page)
+    check('handwriting: writing 好 lists it among the closest characters', cand.slice(0, 3).includes('好'), JSON.stringify(cand))
+    await tap(page, '[data-hw="undo"]')
+    await wait(80)
+    const afterUndo = await candidates(page)
+    check('handwriting: Undo stroke takes back the last stroke', JSON.stringify(afterUndo) !== JSON.stringify(cand) && afterUndo.length > 0)
+    await tap(page, '[data-hw="clear"]')
+    await wait(80)
+    check('handwriting: Clear square empties it', (await candidates(page)).length === 0 && (await page.$eval('[data-hw="undo"]', (x) => x.disabled)))
+    await writeChar(page, '好')
+    await page.$eval('[data-candidate="好"]', (x) => x.click())
+    await wait(100)
+    let w = await words(page)
+    check('handwriting: two characters make a word (你好)', w.length === 1 && w[0].text === '你好', JSON.stringify(w))
+
+    // Punctuation, pinyin and the translation of the whole text.
+    await page.evaluate(() => [...document.querySelectorAll('.hw-mark')].find((x) => x.textContent === '。')?.click())
+    await sw2(page, 'Pinyin'); await wait(100)
+    w = await words(page)
+    check('handwriting: the Pinyin switch shows the pinyin', /nǐ\s?hǎo/.test(w[0]?.py ?? ''), JSON.stringify(w))
+    await sw2(page, 'English')
+    const tr = await translation(page)
+    check('handwriting: the English switch translates what was written', /EN:你好。/.test(tr ?? ''), tr)
+    await snap(page, 'handwriting-text')
+
+    // Delete the last character, then leave and come back: the text is kept.
+    await tap(page, '[data-hw="delete"]')
+    await wait(80)
+    check('handwriting: Delete removes the last character', !(await page.$$eval('.cam-other', (s) => s.map((x) => x.textContent).join(''))).includes('。'))
+    await tap(page, '.tools-back')
+    await page.waitForSelector('[data-tool="handwriting"]', { timeout: 5000 })
+    await tap(page, '[data-tool="handwriting"]')
+    await page.waitForSelector('.hw-pad:not(.off)', { timeout: 10000 })
+    w = await words(page)
+    check('handwriting: the text is kept when you leave and come back', w.length === 1 && w[0].text === '你好', JSON.stringify(w))
+    await tap(page, '[data-hw="clear-all"]')
+    await wait(80)
+    check('handwriting: Clear all empties the text', !!(await page.$('[data-hw="empty"]')))
+    const cached = await page.evaluate(async () => (await (await caches.open('tools-media-v1')).keys()).map((r) => new URL(r.url).pathname))
+    check('handwriting: the character shapes are kept on the device', cached.some((p) => /handwriting\/strokes-/.test(p)), JSON.stringify(cached))
+
+    // 320px, dark: the square fits, controls are big enough.
+    const small = await newPage(ctx, { tag: 'HW320', width: 320, height: 640, scheme: 'dark' })
+    await small.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await small.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    await tab(small, 'Tools')
+    await small.waitForSelector('[data-tool="handwriting"]')
+    await tap(small, '[data-tool="handwriting"]')
+    await small.waitForSelector('.hw-pad:not(.off)', { timeout: 20000 })
+    await writeChar(small, '人')
+    check('handwriting 320px: writing 人 finds it', (await candidates(small)).slice(0, 3).includes('人'), JSON.stringify(await candidates(small)))
+    check('handwriting 320px: no horizontal scroll', await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    check('handwriting 320px: buttons are at least 44px', await small.$$eval('.handwriting-tool button', (els) => els.every((x) => x.getBoundingClientRect().height >= 44)))
+    await snap(small, 'handwriting-dark-320')
     await small.close()
     await page.close()
   } finally {

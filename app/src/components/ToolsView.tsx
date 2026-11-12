@@ -1,6 +1,7 @@
 import { TOOL_LIST, type ToolId } from '../lib/labels'
 import { CameraTool } from './CameraTool'
 import { Dictionary } from './Dictionary'
+import { HandwritingTool } from './HandwritingTool'
 import './settings.css'
 import './tools.css'
 
@@ -11,6 +12,7 @@ import './tools.css'
 export function ToolsView({ tool, onTool }: { tool?: ToolId; onTool: (tool?: ToolId) => void }) {
   if (tool === 'dictionary') return <Dictionary onBack={() => onTool(undefined)} />
   if (tool === 'camera') return <CameraTool onBack={() => onTool(undefined)} />
+  if (tool === 'handwriting') return <HandwritingTool onBack={() => onTool(undefined)} />
   return (
     <section className="tools panel" aria-labelledby="tools-h">
       <h2 id="tools-h">Tools</h2>

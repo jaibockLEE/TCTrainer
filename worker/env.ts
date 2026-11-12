@@ -39,6 +39,10 @@ export interface Env {
   DAILY_SEND_LIMIT?: string
   /** '1' lets learners choose a custom leaderboard nickname (validated, blocklisted); otherwise nicknames are generated. */
   ALLOW_CUSTOM_NAMES?: string
+  /** Workers AI: runs the translation model for /api/translate (worker/translate.ts). Absent = translation answers 503. */
+  AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> }
+  /** Rate limit for /api/translate, keyed by the caller's address (wrangler.jsonc ratelimits). Absent = no per-address limit. */
+  TRANSLATE_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> }
   /** Tests only: a controllable clock (ms). */
   TEST_NOW?: () => number
   /** Tests only: an injected database used in place of DB. */

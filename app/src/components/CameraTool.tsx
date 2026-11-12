@@ -1,65 +1,56 @@
-import { useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { playWord, speakText } from '../lib/audio'
+import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { CAMERA, TOOLS } from '../lib/labels'
 import { CEDICT_CREDIT, loadLexicon } from '../lib/ocr/cedict'
+import { charAt, lineRange, textOf, type OcrChar } from '../lib/ocr/layout'
 import { closeReader, photoCanvas, pruneToolCache, readText, type ReadProgress } from '../lib/ocr/reader'
-import { cleanOcrText, hanziCount, segment, type Lexicon, type Token } from '../lib/ocr/words'
-import { placeLabel } from '../lib/dictionary'
-import { Reading } from './Reading'
+import { cleanOcrText, hanziCount, type Lexicon } from '../lib/ocr/words'
+import { ReadOut } from './ReadOut'
 import './tools.css'
 
-type Box = { x: number; y: number; w: number; h: number }
 type Phase = { kind: 'start' } | { kind: 'reading'; progress: ReadProgress } | { kind: 'done' } | { kind: 'error'; message: string }
-
-// Kept while the app is open: the reveal switches start off (hanzi only) each time the app starts.
-let shown = { pinyin: false, english: false }
-
-/** The first sense, short enough for a word card ("good; fine"). */
-const short = (english: string) => {
-  const first = english.split(/;\s*/).slice(0, 2).join('; ')
-  return first.length > 40 ? `${first.slice(0, 38)}…` : first
-}
+/** The chosen characters, first and last index (inclusive) in reading order. */
+type Range = { from: number; to: number }
 
 /**
- * The Camera tool: take or choose a photo of printed Chinese; the phone reads the characters (lib/ocr/reader.ts) and splits
- * them into words (lib/ocr/words.ts) looked up in the book words and CC-CEDICT. Only the hanzi show at first; switches reveal
- * pinyin and English for every word, and tapping a word shows its readings and meanings. Dragging on the photo reads just
- * that part. The recognised text can be corrected by hand.
+ * The Camera tool: take or choose a photo of printed Chinese; the phone reads the characters (lib/ocr/reader.ts) and marks
+ * each one on the photo. Like Google Translate's camera, brush a finger over the text to choose it (everything from the first
+ * character touched to the last), or tap a line; everything is chosen at first. The chosen text is read out word by word
+ * (ReadOut: pinyin switch, whole-text English translation, tap a word for its meanings) and can be corrected by hand.
  */
 export function CameraTool({ onBack }: { onBack: () => void }) {
   const ids = useId()
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const detailRef = useRef<HTMLHeadingElement>(null)
   const photoRef = useRef<HTMLDivElement>(null)
-  const [photo, setPhoto] = useState<{ url: string; bitmap: ImageBitmap | HTMLImageElement } | null>(null)
+  const [photo, setPhoto] = useState<{ url: string; bitmap: ImageBitmap | HTMLImageElement; aspect: number } | null>(null)
   const [phase, setPhase] = useState<Phase>({ kind: 'start' })
-  const [text, setText] = useState('')
+  const [chars, setChars] = useState<OcrChar[]>([])
+  const [range, setRange] = useState<Range | null>(null)
+  /** The range being brushed: highlighted live, applied when the finger lifts (so the page below does not jump meanwhile). */
+  const [live, setLive] = useState<Range | null>(null)
+  /** Hand-corrected text for the current choice (null = as read). */
+  const [edited, setEdited] = useState<string | null>(null)
   const [lex, setLex] = useState<{ lex: Lexicon; full: boolean } | null>(null)
-  const [show, setShow] = useState(shown)
-  const [picked, setPicked] = useState<{ line: number; index: number } | null>(null)
-  const [box, setBox] = useState<Box | null>(null)
-  const drag = useRef<{ x: number; y: number } | null>(null)
+  const brush = useRef<{ start: number; moved: boolean; x: number; y: number; range: Range | null } | null>(null)
   const runId = useRef(0)
 
   useEffect(() => { headingRef.current?.focus({ preventScroll: true }); void pruneToolCache(); return () => closeReader() }, [])
-  useEffect(() => { shown = show }, [show])
   useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.url) }, [photo])
-  useEffect(() => { if (picked) detailRef.current?.focus({ preventScroll: false }) }, [picked])
 
-  const lines = useMemo(() => (lex ? text.split('\n').filter((l) => l.trim()).map((l) => segment(l, lex.lex)) : []), [text, lex])
+  const read = textOf(chars, range?.from ?? 0, range?.to ?? chars.length - 1)
+  const text = edited ?? cleanOcrText(read)
+  const choose = (r: Range | null) => { setRange(r); setEdited(null) }
 
-  async function read(source: ImageBitmap | HTMLImageElement, crop?: Box) {
+  async function readPhoto(source: ImageBitmap | HTMLImageElement) {
     const id = ++runId.current
-    setPicked(null)
     setPhase({ kind: 'reading', progress: { stage: 'load' } })
     try {
-      const [raw, dict] = await Promise.all([
-        photoCanvas(source, crop).then((canvas) => readText(canvas, (p) => { if (runId.current === id) setPhase({ kind: 'reading', progress: p }) })),
+      const [result, dict] = await Promise.all([
+        photoCanvas(source).then((canvas) => readText(canvas, (p) => { if (runId.current === id) setPhase({ kind: 'reading', progress: p }) })),
         loadLexicon(),
       ])
       if (runId.current !== id) return
       setLex(dict)
-      setText(cleanOcrText(raw))
+      setChars(result.chars)
       setPhase({ kind: 'done' })
     } catch {
       if (runId.current !== id) return
@@ -69,8 +60,9 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
 
   async function onFile(file: File | undefined) {
     if (!file) return
-    setBox(null)
-    setText('')
+    setPhase({ kind: 'reading', progress: { stage: 'load' } })
+    setChars([])
+    choose(null)
     const url = URL.createObjectURL(file)
     let bitmap: ImageBitmap | HTMLImageElement
     try {
@@ -80,22 +72,47 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
         .catch(() => { setPhase({ kind: 'error', message: CAMERA.notImage }); return null as unknown as HTMLImageElement })
       if (!bitmap) return
     }
-    setPhoto({ url, bitmap })
-    void read(bitmap)
+    const w = 'naturalWidth' in bitmap ? bitmap.naturalWidth : bitmap.width
+    const h = 'naturalHeight' in bitmap ? bitmap.naturalHeight : bitmap.height
+    setPhoto({ url, bitmap, aspect: h / Math.max(1, w) })
+    void readPhoto(bitmap)
   }
 
-  // Drag on the photo to choose the part to read (fractions of the shown photo, so any display size works).
-  const at = (e: ReactPointerEvent) => {
+  // Brushing: the photo's displayed box, the finger as fractions of it, and the character it means.
+  const hit = (e: ReactPointerEvent) => {
     const r = photoRef.current!.getBoundingClientRect()
-    return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) }
+    return charAt(chars, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r.height / Math.max(1, r.width))
   }
-  const onDown = (e: ReactPointerEvent) => { if (phase.kind === 'reading') return; (e.target as Element).setPointerCapture?.(e.pointerId); drag.current = at(e); setBox(null) }
+  const onDown = (e: ReactPointerEvent) => {
+    if (phase.kind !== 'done' || !chars.length) return
+    const i = hit(e)
+    brush.current = { start: i, moved: false, x: e.clientX, y: e.clientY, range: null }
+    if (i < 0) return
+    ;(e.currentTarget as Element).setPointerCapture?.(e.pointerId)
+  }
   const onMove = (e: ReactPointerEvent) => {
-    if (!drag.current) return
-    const p = at(e), s = drag.current
-    setBox({ x: Math.min(s.x, p.x), y: Math.min(s.y, p.y), w: Math.abs(p.x - s.x), h: Math.abs(p.y - s.y) })
+    const b = brush.current
+    if (!b) return
+    if (!b.moved && Math.hypot(e.clientX - b.x, e.clientY - b.y) < 8) return
+    b.moved = true
+    const i = hit(e)
+    if (i < 0) return
+    if (b.start < 0) b.start = i
+    b.range = { from: Math.min(b.start, i), to: Math.max(b.start, i) }
+    setLive(b.range)
   }
-  const onUp = () => { drag.current = null; setBox((b) => (b && b.w > 0.03 && b.h > 0.02 ? b : null)) }
+  const onUp = () => {
+    const b = brush.current
+    brush.current = null
+    // Read from the ref: the last move's render may not have happened yet.
+    if (b?.range) { choose(b.range); setLive(null); return }
+    setLive(null)
+    // A tap (no brushing) on a character chooses its whole line.
+    if (b && !b.moved && b.start >= 0) {
+      const lr = lineRange(chars, chars[b.start].line)
+      if (lr) choose({ from: lr[0], to: lr[1] })
+    }
+  }
 
   const progressLabel = phase.kind === 'reading'
     ? phase.progress.stage === 'load'
@@ -103,7 +120,9 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
       : CAMERA.reading(phase.progress.progress)
     : ''
   const pct = phase.kind === 'reading' && phase.progress.progress !== undefined ? Math.round(phase.progress.progress * 100) : undefined
-  const pickedToken: Token | undefined = picked ? lines[picked.line]?.filter((t) => t.hanzi)[picked.index] : undefined
+  const shownRange = live ?? range
+  const from = shownRange?.from ?? 0, to = shownRange?.to ?? chars.length - 1
+  const chosenCount = chars.length ? to - from + 1 : 0
 
   return (
     <section className="camera-tool panel" aria-labelledby={`${ids}-h`}>
@@ -124,22 +143,30 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
       {!photo && <p className="note">{CAMERA.firstTime}</p>}
 
       {photo && (
-        <>
+        <div className={`cam-photo-wrap${phase.kind === 'done' && chars.length ? ' selectable' : ''}`}>
           <div
-            className="cam-photo" ref={photoRef}
-            onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+            className="cam-photo" ref={photoRef} style={{ aspectRatio: `1 / ${photo.aspect}`, width: `min(100%, ${(60 / photo.aspect).toFixed(2)}vh)` }}
+            onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { brush.current = null; setLive(null) }}
           >
             <img src={photo.url} alt={CAMERA.photoAlt} draggable={false} />
-            {box && <div className="cam-box" style={{ left: `${box.x * 100}%`, top: `${box.y * 100}%`, width: `${box.w * 100}%`, height: `${box.h * 100}%` }} aria-hidden="true" />}
+            {phase.kind === 'done' && chars.map((c, i) => (
+              <span
+                key={i} aria-hidden="true" data-i={i} data-line={c.line}
+                className={`cam-char${i >= from && i <= to ? ' on' : ''}`}
+                style={{ left: `${c.box.x * 100}%`, top: `${c.box.y * 100}%`, width: `${c.box.w * 100}%`, height: `${c.box.h * 100}%` }}
+              />
+            ))}
           </div>
-          <p className="note">{CAMERA.dragHint}</p>
-          {box && phase.kind !== 'reading' && (
-            <div className="cam-actions">
-              <button type="button" className="primary" data-camera="read-part" onClick={() => void read(photo.bitmap, box)}>{CAMERA.readPart}</button>
-              <button type="button" className="secondary" onClick={() => { setBox(null); void read(photo.bitmap) }}>{CAMERA.readAll}</button>
-            </div>
-          )}
-        </>
+        </div>
+      )}
+      {phase.kind === 'done' && chars.length > 0 && (
+        <div className="cam-choose">
+          <p className="note">{CAMERA.brushHint}</p>
+          <div className="cam-actions">
+            <span className="cam-count" data-camera="count">{CAMERA.chosen(chosenCount)}</span>
+            {range && <button type="button" className="secondary" data-camera="all" onClick={() => choose(null)}>{CAMERA.selectAll}</button>}
+          </div>
+        </div>
       )}
 
       <div role="status" aria-live="polite" className="cam-status">
@@ -152,71 +179,16 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
           </div>
         )}
         {phase.kind === 'error' && <p className="cam-error">{phase.message}</p>}
-        {phase.kind === 'done' && hanziCount(text) === 0 && <p className="cam-error" data-camera="none">{CAMERA.nothing}</p>}
+        {phase.kind === 'done' && hanziCount(read) === 0 && edited === null && <p className="cam-error" data-camera="none">{CAMERA.nothing}</p>}
       </div>
 
-      {phase.kind === 'done' && lex && (
+      {phase.kind === 'done' && lex && (chars.length > 0 || edited !== null) && (
         <>
-          {!lex.full && <p className="note">{CAMERA.bookOnly}</p>}
-          <fieldset className="cam-switches">
-            <legend className="dict-label">{CAMERA.showLegend}</legend>
-            <label className="cam-switch"><input type="checkbox" role="switch" checked={show.pinyin} onChange={(e) => setShow((s) => ({ ...s, pinyin: e.target.checked }))} /> {CAMERA.pinyin}</label>
-            <label className="cam-switch"><input type="checkbox" role="switch" checked={show.english} onChange={(e) => setShow((s) => ({ ...s, english: e.target.checked }))} /> {CAMERA.english}</label>
-          </fieldset>
-          <p className="note">{CAMERA.tapHint}</p>
-
-          <div className="cam-lines" lang="zh-TW">
-            {lines.map((tokens, li) => {
-              let hi = -1
-              return (
-                <p className="cam-line" key={li}>
-                  {tokens.map((t, ti) => {
-                    if (!t.hanzi) return <span className="cam-other" key={ti}>{t.text}</span>
-                    const index = ++hi
-                    const s = t.senses?.[0]
-                    const on = picked?.line === li && picked.index === index
-                    return (
-                      <button
-                        type="button" key={ti} className={`cam-word${s ? '' : ' unknown'}${s?.word ? ' book' : ''}${on ? ' on' : ''}`}
-                        aria-expanded={on} data-word={t.text}
-                        onClick={() => setPicked(on ? null : { line: li, index })}
-                      >
-                        <span className="cam-hanzi">{t.text}</span>
-                        {show.pinyin && <span className="cam-py" lang="zh-Latn-pinyin">{s ? <Reading pinyin={s.pinyin} /> : '?'}</span>}
-                        {show.english && <span className="cam-en" lang="en">{s ? short(s.english) : CAMERA.unknownShort}</span>}
-                      </button>
-                    )
-                  })}
-                </p>
-              )
-            })}
-          </div>
-
-          {pickedToken && (
-            <div className="cam-detail" aria-labelledby={`${ids}-d`}>
-              <div className="cam-detail-head">
-                <h3 id={`${ids}-d`} tabIndex={-1} ref={detailRef} lang="zh-TW">{pickedToken.text}</h3>
-                <button type="button" className="play small" aria-label={`Play ${pickedToken.text}`} onClick={() => { const w = pickedToken.senses?.[0]?.word; if (w) void playWord(w); else speakText(pickedToken.text) }}>▶</button>
-              </div>
-              {pickedToken.senses?.length ? (
-                <ul className="cam-senses">
-                  {pickedToken.senses.slice(0, 6).map((s, i) => (
-                    <li key={i}>
-                      <Reading pinyin={s.pinyin} />
-                      <span className="cam-sense-en" lang="en">{s.english}</span>
-                      {s.word && <span className="cam-book">{CAMERA.inBooks(placeLabel({ book: s.word.book, lesson: s.word.lesson }))}</span>}
-                    </li>
-                  ))}
-                </ul>
-              ) : <p className="note">{CAMERA.unknown}</p>}
-              <button type="button" className="secondary" onClick={() => setPicked(null)}>{CAMERA.closeWord}</button>
-            </div>
-          )}
-
+          <ReadOut text={text} lex={lex.lex} full={lex.full} tag="camera" />
           <details className="cam-fix">
             <summary>{CAMERA.fixSummary}</summary>
             <label className="dict-label" htmlFor={`${ids}-text`}>{CAMERA.fixLabel}</label>
-            <textarea id={`${ids}-text`} lang="zh-TW" rows={4} value={text} onChange={(e) => { setPicked(null); setText(e.target.value) }} />
+            <textarea id={`${ids}-text`} lang="zh-TW" rows={4} value={text} onChange={(e) => setEdited(e.target.value)} />
             <p className="note">{CAMERA.fixHint}</p>
           </details>
         </>

@@ -17,3 +17,5 @@ export const CSRF_HEADER = 'X-TCT'
 export const CSRF_HEADER_VALUE = '1'
 /** Bumped when the synced page format changes incompatibly; older clients get 426. */
 export const SYNC_SCHEMA = 1
+/** The longest text (in characters) the Camera and Handwriting tools send for translation. */
+export const TRANSLATE_MAX_CHARS = 300

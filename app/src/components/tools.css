@@ -4,9 +4,9 @@
   background: var(--accent-bg); color: var(--accent-text); font-size: 1.4rem;
 }
 .tools-back { min-height: 44px; margin-bottom: 8px; }
-.dictionary h2, .camera-tool h2 { margin-top: 4px; font-size: 1.25rem; }
-.dictionary h2:focus, .camera-tool h2:focus { outline: none; }
-.dictionary h2:focus-visible, .camera-tool h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dictionary h2, .camera-tool h2, .handwriting-tool h2 { margin-top: 4px; font-size: 1.25rem; }
+.dictionary h2:focus, .camera-tool h2:focus, .handwriting-tool h2:focus { outline: none; }
+.dictionary h2:focus-visible, .camera-tool h2:focus-visible, .handwriting-tool h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .dict-controls { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 8px; min-width: 0; }
 .dict-label { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 6px; display: block; }
@@ -46,9 +46,20 @@
 .cam-file { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; flex: 1 1 140px; cursor: pointer; text-align: center; }
 .cam-file input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; font-size: 0; }
 .cam-file:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
-.cam-photo { position: relative; margin: 12px 0 4px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); touch-action: none; user-select: none; -webkit-user-select: none; }
-.cam-photo img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; background: var(--surface-2); pointer-events: none; }
-.cam-box { position: absolute; border: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); border-radius: 4px; }
+/* The photo keeps its shape (inline aspect-ratio, at most 60% of the screen high) so the character boxes line up with it. */
+.cam-photo-wrap { margin: 12px 0 4px; }
+.cam-photo { position: relative; margin: 0 auto; max-width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); user-select: none; -webkit-user-select: none; background: var(--surface-2); }
+.cam-photo-wrap.selectable .cam-photo { touch-action: none; cursor: text; }
+.cam-photo img { display: block; width: 100%; height: 100%; pointer-events: none; }
+/* Every character read is lightly marked; the chosen ones are highlighted, like a text selection. */
+.cam-char { position: absolute; border-radius: 3px; background: rgb(255 255 255 / 0.18); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); pointer-events: none; }
+.cam-char.on { background: color-mix(in srgb, var(--accent) 38%, transparent); box-shadow: 0 0 0 2px var(--accent); }
+.cam-choose .note { margin: 4px 0; }
+.cam-count { flex: 1 1 140px; align-self: center; font-weight: 600; }
+.cam-translation { margin: 4px 0 8px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.cam-translation .note, .cam-translation .cam-error { margin: 4px 0 0; }
+.cam-translation-text { font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
+.cam-machine { font-size: 0.8rem; }
 .cam-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .cam-actions button { min-height: 44px; flex: 1 1 140px; }
 .cam-status:empty { display: none; }
@@ -75,7 +86,6 @@
 .cam-word.on .reading, .cam-word.on .reading span { color: inherit; }
 .cam-hanzi { font-size: 1.6rem; line-height: 1.2; }
 .cam-py { font-size: 0.85rem; }
-.cam-en { font-size: 0.75rem; color: inherit; opacity: 0.85; max-width: 9em; text-align: center; overflow-wrap: anywhere; }
 .cam-other { align-self: center; font-size: 1.3rem; color: var(--muted); padding: 0 2px; overflow-wrap: anywhere; }
 .cam-detail { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 8px 0 12px; background: var(--surface); }
 .cam-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -93,3 +103,23 @@
 .cam-fix textarea { font: inherit; font-size: 1.2rem; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
 .cam-credit { font-size: 0.75rem; margin-top: 16px; overflow-wrap: anywhere; }
 .cam-credit a { color: var(--accent); }
+
+/* Handwriting tool (HandwritingTool.tsx): the text at the top, the writing square at the bottom. */
+.hw-text { border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin: 12px 0; background: var(--surface); min-width: 0; }
+.hw-empty { margin: 8px 0; }
+.hw-edit, .hw-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.hw-edit button, .hw-tools button { min-height: 44px; flex: 1 1 130px; }
+.hw-retry { min-height: 44px; }
+.hw-pad-area { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin-top: 8px; }
+.hw-candidates { display: flex; flex-wrap: wrap; gap: 6px; min-height: 52px; align-items: center; }
+.hw-candidate {
+  min-width: 48px; min-height: 48px; padding: 0 6px; font-size: 1.6rem; line-height: 1; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; cursor: pointer;
+}
+.hw-candidate.first { border-color: var(--accent); border-width: 2px; }
+.hw-cand-hint { margin: 0; }
+.hw-box { display: flex; justify-content: center; width: 100%; }
+.hw-pad { display: block; border: 2px solid var(--border); border-radius: 12px; background: var(--surface-2); touch-action: none; cursor: crosshair; }
+.hw-pad.off { opacity: 0.5; cursor: default; }
+.hw-marks { display: flex; gap: 8px; }
+.hw-mark { min-width: 48px; min-height: 44px; font-size: 1.3rem; flex: 1 1 0; }

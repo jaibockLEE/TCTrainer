@@ -21,9 +21,9 @@ const INDEX = '/__tct-index__'
 /** Books saved for offline use (audio and stroke data). Shared with src/lib/books.ts. */
 const MEDIA = 'books-media-v1'
 const MEDIA_INDEX = '/__media-index__'
-/** The Camera tool's reader and dictionary: cached on first use, kept across app updates (lib/ocr/reader.ts prunes old versions). */
+/** The Camera and Handwriting tools' reader, dictionary and character shapes: cached on first use, kept across app updates (lib/ocr/reader.ts prunes old versions). */
 const TOOLS_MEDIA = 'tools-media-v1'
-const isToolFile = (path: string) => /\/(ocr|cedict)\//.test(path)
+const isToolFile = (path: string) => /\/(ocr|cedict|handwriting)\//.test(path)
 const isBookFile = (url: string) => /\/(audio\/[^/]+\.mp3|hanzi\/[^/]+\.json|lessons\/[^/]+\.json)$/.test(url)
 
 /** Short hash of the file list, so each version gets its own cache. */

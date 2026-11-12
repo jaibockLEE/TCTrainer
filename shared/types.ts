@@ -73,6 +73,11 @@ export interface ConfigResponse {
   leaderboard: boolean
 }
 
+/** POST /api/translate answer: a machine translation of the text sent. */
+export interface TranslateResponse {
+  english: string
+}
+
 export interface ApiError {
   error: ErrorCode
   message?: string

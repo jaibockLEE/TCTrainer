@@ -57,7 +57,7 @@ export default defineConfig({
         // Never precache the Help videos, captions, posters or PDFs (public/help/): they are big, optional and fetched on demand.
         // Nor the Camera tool's reader and dictionary (public/ocr/, public/cedict/): ~7 MB, fetched only by people who use it and
         // then kept by the service worker's own cache (src/sw.ts, tools-media-v1).
-        globIgnores: ['help/**', 'ocr/**', 'cedict/**'],
+        globIgnores: ['help/**', 'ocr/**', 'cedict/**', 'handwriting/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // A classic script, which every browser accepts as a service worker.
         rollupFormat: 'iife',

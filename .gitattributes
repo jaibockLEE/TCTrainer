@@ -12,3 +12,4 @@ app/public/ocr/** binary
 app/public/cedict/*.txt binary
 *.wasm binary
 *.gz binary
+app/public/handwriting/*.txt binary

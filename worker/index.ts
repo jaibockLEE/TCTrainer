@@ -2,6 +2,7 @@
 // everything else is static files from app/dist.
 //   /api/push/*            opt-in reminder notifications (worker/push.ts)
 //   /api/config            which optional features are on
+//   /api/translate         machine translation for the Camera and Handwriting tools (worker/translate.ts)
 //   /api/{auth,sync,account}/*, /api/board*   accounts, sync, leaderboard: dark unless the
 //                          flag is '1' AND the D1 database is bound (otherwise 404)
 import type { ConfigResponse } from '../shared'
@@ -19,6 +20,7 @@ import './board/register'
 import { boardRoutes } from './routes/board'
 import { syncRoutes } from './routes/sync'
 import { teacherRoutes } from './routes/teacher'
+import { handleTranslate } from './translate'
 import type { RouteHandler } from './routes/types'
 
 export { PushStore } from './push'
@@ -50,6 +52,8 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
     const config: ConfigResponse = { accounts: accountsEnabled(env), leaderboard: leaderboardEnabled(env) }
     return json(config)
   }
+
+  if (path === '/api/translate') return handleTranslate(request, env, ctx)
 
   const account = isAccountPath(path)
   const board = isBoardPath(path)
