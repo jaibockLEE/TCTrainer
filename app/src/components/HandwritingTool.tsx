@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState, type PointerEvent as R
 import { loadShapes } from '../lib/handwriting/data'
 import { recognise, type Point, type Shape } from '../lib/handwriting/match'
 import { HANDWRITING } from '../lib/labels'
-import { CEDICT_CREDIT, loadLexicon } from '../lib/ocr/cedict'
+import { loadLexicon } from '../lib/ocr/cedict'
 import { pruneToolCache } from '../lib/ocr/reader'
 import type { Lexicon } from '../lib/ocr/words'
 import { css } from './exercises/hanziWriter'
@@ -133,13 +133,9 @@ export function HandwritingTool({ onBack }: { onBack: () => void }) {
           ? <ReadOut text={text} lex={load.lex} full={load.full} tag="handwriting" compact />
           : (
             <div className="hw-empty" data-hw="empty">
-              <p className="note">{HANDWRITING.empty} {HANDWRITING.lead}</p>
               {load.kind === 'loading' && <p className="note">{HANDWRITING.firstTime}</p>}
             </div>
           )}
-        <p className="note cam-credit">
-          {HANDWRITING.credit} {CEDICT_CREDIT.text} <a href={CEDICT_CREDIT.link} target="_blank" rel="noreferrer">CC-CEDICT</a>, <a href={CEDICT_CREDIT.license} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.
-        </p>
       </div>
 
       <div role="status" aria-live="polite" className="cam-status">

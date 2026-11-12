@@ -8,9 +8,36 @@ export interface Box { x: number; y: number; w: number; h: number }
 export interface OcrChar { text: string; box: Box; line: number }
 
 interface BBox { x0: number; y0: number; x1: number; y1: number }
+/** One word as the reader gives it (confidence 0..100). */
+export interface OcrWord { text?: string; confidence?: number; bbox?: BBox; symbols?: { text: string; bbox: BBox }[] }
 /** The part of Tesseract's `blocks` output we use. */
 export interface OcrBlock {
-  paragraphs?: { lines?: { words?: { bbox?: BBox; symbols?: { text: string; bbox: BBox }[] }[] }[] }[]
+  paragraphs?: { lines?: { words?: OcrWord[] }[] }[]
+}
+
+/** The least confidence (0..100) for a Chinese word to count: real words read at 70-96, ghosts of shadows and lines at 0-40. */
+export const MIN_HANZI_CONFIDENCE = 55
+/** Punctuation next to kept Chinese words needs less. */
+export const MIN_MARK_CONFIDENCE = 35
+const HANZI = /[㐀-鿿豈-﫿]/
+/** Sentence punctuation only (full-width or Latin): stray symbols such as | = # are more often shadows or page lines. */
+const MARK_ONLY = /^[，。、？！：；「」『』（）《》〈〉…—‧·?!,.:;()]+$/
+const wordText = (w: OcrWord) => (w.text ?? (w.symbols ?? []).map((s) => s.text).join('')).trim()
+
+/**
+ * The words of a line worth showing: Chinese words read with enough confidence, and punctuation read fairly surely. Latin
+ * text (pinyin, English, labels like "A:") and low-confidence guesses (shadows, page edges and lines read as characters) are
+ * left out. A line without any kept Chinese word is dropped entirely (returns []).
+ */
+export function keptWords(words: OcrWord[]): OcrWord[] {
+  const kept = words.filter((w) => {
+    const text = wordText(w)
+    if (!text) return false
+    const conf = w.confidence ?? 100
+    if (HANZI.test(text)) return conf >= MIN_HANZI_CONFIDENCE
+    return MARK_ONLY.test(text) && conf >= MIN_MARK_CONFIDENCE
+  })
+  return kept.some((w) => HANZI.test(wordText(w))) ? kept : []
 }
 
 /** How wide a character is next to a hanzi (printed hanzi and full-width marks are all the same width). */
@@ -69,7 +96,7 @@ function shareOut(box: BBox, chars: { text: string }[]): { text: string; bbox: B
   })
 }
 
-/** The characters of every line, in reading order, with boxes relative to an image of `width` x `height` pixels. */
+/** The kept characters (keptWords) of every line, in reading order, with boxes relative to an image of `width` x `height` pixels. */
 export function layoutChars(blocks: OcrBlock[] | null | undefined, width: number, height: number): OcrChar[] {
   const out: OcrChar[] = []
   let line = 0
@@ -77,7 +104,7 @@ export function layoutChars(blocks: OcrBlock[] | null | undefined, width: number
     for (const p of b.paragraphs ?? []) {
       for (const l of p.lines ?? []) {
         let any = false
-        for (const s of lineBoxes(l.words ?? [])) {
+        for (const s of lineBoxes(keptWords(l.words ?? []))) {
           out.push({ text: s.text, line, box: { x: s.bbox.x0 / width, y: s.bbox.y0 / height, w: (s.bbox.x1 - s.bbox.x0) / width, h: (s.bbox.y1 - s.bbox.y0) / height } })
           any = true
         }

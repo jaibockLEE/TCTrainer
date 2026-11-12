@@ -101,8 +101,6 @@
 .cam-fix { margin: 8px 0; }
 .cam-fix summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 .cam-fix textarea { font: inherit; font-size: 1.2rem; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
-.cam-credit { font-size: 0.75rem; margin-top: 16px; overflow-wrap: anywhere; }
-.cam-credit a { color: var(--accent); }
 
 /* One screen per tool (App adds .fit on the Tools tab): the page never scrolls; long content scrolls inside .tool-scroll. */
 .app.fit { height: 100dvh; min-height: 0; }
@@ -163,7 +161,6 @@
 .hw-edit { float: right; display: flex; gap: 6px; margin: 0 0 4px 8px; }
 .hw-icon { min-width: 44px; min-height: 44px; padding: 0 6px; font-size: 1.2rem; line-height: 1; }
 .hw-empty .note { margin: 4px 0; }
-.hw-text .cam-credit { clear: both; margin: 8px 0 0; }
 .hw-error { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .hw-retry { min-height: 44px; }
 .hw-candidates { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; min-height: 52px; align-items: center; padding: 2px; }

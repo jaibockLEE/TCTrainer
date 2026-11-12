@@ -3,7 +3,7 @@
 // choose, whole-text translation through a stand-in for /api/translate) and Handwriting (write, pick, read back, translate).
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { APP, ARTIFACTS, ROOT, check, env, newPage, wait } from './harness.mjs'
+import { APP, ARTIFACTS, ROOT, check, env, newPage, openSettings, wait } from './harness.mjs'
 
 const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
 const unique = (ws) => new Set(ws.map((w) => w.repeatOf ?? w.id)).size
@@ -379,6 +379,20 @@ async function camera() {
     const cached = await page.evaluate(async () => (await (await caches.open('tools-media-v1')).keys()).map((r) => new URL(r.url).pathname))
     check('camera: the reader and dictionary are kept on the device after first use', cached.some((p) => /cedict\/cedict-/.test(p)) && cached.some((p) => /chi_tra/.test(p)) && cached.some((p) => /\.wasm$/.test(p)), JSON.stringify(cached))
 
+    // A photo of a textbook page (shadow, tilt, blur; Chinese lines with pinyin and English under them): only the Chinese is
+    // marked, not the pinyin, the English or the shadows (which the reader guesses at with low confidence).
+    await upload(page, 'textbook.jpg')
+    await doneReading(page)
+    const tb = await page.evaluate(() => ({
+      marks: document.querySelectorAll('.cam-char').length,
+      text: document.querySelector('.cam-fix textarea')?.value ?? '',
+      words: [...document.querySelectorAll('.cam-word')].map((b) => b.dataset.word),
+    }))
+    check('camera: on a textbook photo only Chinese is marked (no pinyin, English or shadow guesses)', tb.marks >= 35 && tb.marks <= 60 && !/[A-Za-z]/.test(tb.text), `${tb.marks} marks: ${JSON.stringify(tb.text)}`)
+    check('camera: the textbook lines are read', ['臺灣', '生日', '今年'].every((x) => tb.words.includes(x)) && tb.words.some((x) => x.startsWith('星期')), JSON.stringify(tb.words))
+    await snap(page, 'camera-textbook')
+    check('camera: no credits or licence text on the tool page (they are in Settings)', !/CC-CEDICT|licen[cs]e|Tesseract/i.test(await page.$eval('.camera-tool', (e) => e.innerText)))
+
     // A photo with no Chinese gets a plain message.
     await upload(page, 'latin.png')
     await doneReading(page)
@@ -445,7 +459,7 @@ async function handwriting() {
     check('handwriting: the heading has focus', await page.evaluate(() => document.activeElement?.tagName === 'H2' && document.activeElement.textContent === 'Handwriting'))
     const ready = await page.waitForSelector('.hw-pad:not(.off)', { timeout: 20000 }).then(() => true, () => false)
     check('handwriting: the writing square gets ready', ready)
-    check('handwriting: the text starts empty', !!(await page.$('[data-hw="empty"]')))
+    check('handwriting: the text starts empty, without tutorial text or credits', !!(await page.$('[data-hw="empty"]')) && (await page.$eval('[data-hw="empty"]', (e) => e.innerText.trim())) === '' && !/CC-CEDICT|licen[cs]e|Hanzi/i.test(await page.$eval('.handwriting-tool', (e) => e.innerText)))
     const pad = await page.$eval('.hw-pad', (c) => { const b = c.getBoundingClientRect(); return { w: b.width, h: b.height, below: b.top > document.querySelector('.hw-text').getBoundingClientRect().bottom } })
     check('handwriting: the square is square and sits below the text', Math.abs(pad.w - pad.h) < 1 && pad.w >= 180 && pad.below, JSON.stringify(pad))
     check('handwriting: text, square and buttons fit one screen', await fitsScreen(page))
@@ -501,6 +515,16 @@ async function handwriting() {
     check('handwriting: Clear all empties the text', !!(await page.$('[data-hw="empty"]')))
     const cached = await page.evaluate(async () => (await (await caches.open('tools-media-v1')).keys()).map((r) => new URL(r.url).pathname))
     check('handwriting: the character shapes are kept on the device', cached.some((p) => /handwriting\/strokes-/.test(p)), JSON.stringify(cached))
+
+    // The credits and licences moved to Settings -> Help and about -> About.
+    await openSettings(page, 'Help and about')
+    await page.waitForSelector('details.credits', { timeout: 5000 })
+    await page.$eval('details.credits', (d) => { d.open = true })
+    const credits = await page.$eval('details.credits', (d) => ({ text: d.innerText, links: [...d.querySelectorAll('a')].map((a) => a.getAttribute('href')) }))
+    check('credits: Help and about lists the dictionary, text reader, stroke data and translation with their licences',
+      ['CC-CEDICT', 'MDBG', 'Attribution-ShareAlike 4.0', 'Tesseract', 'Apache License 2.0', 'Make Me a Hanzi', 'Arphic Public License', 'Hanzi Writer', 'M2M100'].every((s) => credits.text.includes(s))
+        && credits.links.includes('https://cc-cedict.org/wiki/') && credits.links.includes('https://creativecommons.org/licenses/by-sa/4.0/'), credits.text.slice(0, 300))
+    check('credits: the Arphic licence text opens', await page.evaluate(() => fetch('/hanzi/LICENSE-ARPHIC.txt').then((r) => r.ok)))
 
     // 320px, dark: the square fits, controls are big enough.
     const small = await newPage(ctx, { tag: 'HW320', width: 320, height: 640, scheme: 'dark' })

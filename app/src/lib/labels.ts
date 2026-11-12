@@ -75,19 +75,16 @@ export const CAMERA = {
   fixSummary: 'Fix the text',
   fixLabel: 'Chosen text',
   fixHint: 'If a character was misread, correct it here. The words and translation update as you type.',
-  readerCredit: 'Text reading by Tesseract (Apache 2.0 licence). Translation by Cloudflare Workers AI: only the chosen text is sent, never the photo.',
 } as const
 
 /** The Handwriting tool (components/HandwritingTool.tsx). AI-written wording, to be proofread by the owner. */
 export const HANDWRITING = {
   title: 'Handwriting',
-  lead: 'Write a character in the square, then tap it in the list above the square. Keep adding characters to write words and sentences.',
   firstTime: 'The first time, TC Trainer downloads the character shapes (about 1 MB). After that it works without internet.',
   loading: 'Getting the character shapes ready...',
   offlineFirst: 'Handwriting needs the internet the first time. Connect and try again.',
   failed: "Couldn't load the character shapes. Please try again.",
   retry: 'Try again',
-  empty: 'Your characters appear here.',
   yourText: 'Your text',
   pad: 'Writing square. Draw one character with your finger or mouse.',
   candidates: 'Closest characters',
@@ -99,7 +96,6 @@ export const HANDWRITING = {
   clearAll: 'Clear all',
   punctuation: 'Punctuation',
   addMark: (m: string) => `Add ${m}`,
-  credit: 'Character shapes from Make Me a Hanzi (Arphic Public License). Translation by Cloudflare Workers AI: only your text is sent.',
 } as const
 
 export const TOOLS = {

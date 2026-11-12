@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { charAt, layoutChars, lineRange, textOf, wordBoxes, lineBoxes, type OcrBlock } from './layout'
+import { charAt, layoutChars, lineRange, textOf, wordBoxes, lineBoxes, keptWords, type OcrBlock } from './layout'
 
 const sym = (text: string, x0: number, y0: number) => ({ text, bbox: { x0, y0, x1: x0 + 40, y1: y0 + 40 } })
 // Two lines on a 400 x 200 image: 今天好 at y 20, 老師 at y 120, with an empty symbol and a space word.
@@ -31,6 +31,32 @@ describe('wordBoxes', () => {
   })
   it('skips blank symbols', () => {
     expect(wordBoxes(undefined, [{ text: ' ', bbox: bb(0, 10) }])).toEqual([])
+  })
+})
+
+describe('keptWords', () => {
+  const w = (text: string, confidence: number) => ({ text, confidence, symbols: [...text].map((c) => ({ text: c, bbox: { x0: 0, y0: 0, x1: 10, y1: 10 } })) })
+  const texts = (ws: { text?: string }[]) => ws.map((x) => x.text)
+  it('keeps confident Chinese words and the punctuation beside them, not labels, pinyin or English', () => {
+    // As read from a textbook photo: "1) A: 家 文 ... 嗎 ?"
+    expect(texts(keptWords([w('1)', 84), w('A:', 84), w('家', 95), w('臺灣', 96), w('嗎', 72), w('?', 46)]))).toEqual(['家', '臺灣', '嗎', '?'])
+  })
+  it('drops low-confidence guesses (shadows and page lines read as characters) and stray symbols', () => {
+    expect(texts(keptWords([w('飼', 0), w('家', 96), w('=', 85), w('|', 60), w('廚', 30), w('。', 93)]))).toEqual(['家', '。'])
+  })
+  it('drops a line with no confident Chinese at all', () => {
+    expect(keptWords([w('Jiawen', 91), w('xia', 77), w('ma?', 92)])).toEqual([])
+    expect(keptWords([w('。', 88), w('窗', 0), w('臺', 40), w('汐', 0)])).toEqual([])
+  })
+  it('layoutChars only marks the kept characters', () => {
+    const bb = (x0: number) => ({ x0, y0: 0, x1: x0 + 40, y1: 40 })
+    const chars = layoutChars([{ paragraphs: [{ lines: [
+      { words: [{ text: 'A:', confidence: 90, bbox: bb(0), symbols: [{ text: 'A', bbox: bb(0) }, { text: ':', bbox: bb(20) }] }, { text: '你好', confidence: 95, bbox: { x0: 50, y0: 0, x1: 130, y1: 40 }, symbols: [{ text: '你', bbox: bb(50) }, { text: '好', bbox: bb(90) }] }] },
+      { words: [{ text: 'nihao', confidence: 95, bbox: bb(0), symbols: [{ text: 'n', bbox: bb(0) }] }] },
+      { words: [{ text: '人', confidence: 9, bbox: bb(0), symbols: [{ text: '人', bbox: bb(0) }] }] },
+    ] }] }], 400, 100)
+    expect(chars.map((c) => c.text).join('')).toBe('你好')
+    expect(chars[0].box.x).toBeCloseTo(50 / 400)
   })
 })
 

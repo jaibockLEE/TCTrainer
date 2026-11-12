@@ -79,12 +79,13 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   tiny placeholders from `e2e/fixtures/help/` instead of real media. Details: `guides/README.md`.
 - **Tools tab** (`components/ToolsView.tsx`, `lib/labels.ts` TOOL_LIST): Dictionary (`lib/dictionary.ts`) and Camera (`components/CameraTool.tsx`,
   `lib/ocr/`). The Camera tool reads photos on the phone with Tesseract.js, vendored (not an npm dependency) in `app/public/ocr/<version>/`
-  by `node app/scripts/vendor-ocr.mjs`, and looks words up in the book words first, then CC-CEDICT (CC BY-SA 4.0: attribution on the
-  tool page; the adapted file `app/public/cedict/cedict-<date>.txt` stays CC BY-SA, see its README) made by `node app/scripts/build-cedict.mjs`.
+  by `node app/scripts/vendor-ocr.mjs`, and looks words up in the book words first, then CC-CEDICT (CC BY-SA 4.0: attribution, with every other credit,
+  in Settings -> Help and about -> About -> Credits and licences, `lib/credits.ts`; the adapted file `app/public/cedict/cedict-<date>.txt` stays CC BY-SA, see its README) made by `node app/scripts/build-cedict.mjs`.
   Both folders are kept out of the precache (`vite.config.ts` globIgnores) and cached on first use by `sw.ts` (`tools-media-v1`, not a
   `tct-` cache, so app updates keep it). Bumping either: update `OCR_VERSION` / `CEDICT_FILE` and delete the old files.
-  The Camera marks each character on the photo (`lib/ocr/layout.ts`, which tidies Tesseract's unreliable CJK boxes) for
-  brush/tap selection. **Handwriting** (`components/HandwritingTool.tsx`, `lib/handwriting/`) recognises characters on the
+  The Camera marks each character on the photo (`lib/ocr/layout.ts`: keeps only Chinese words read with confidence >= 55
+  plus nearby punctuation, so pinyin/English and shadow guesses are dropped; tidies Tesseract's unreliable CJK boxes) for
+  brush/tap selection; `e2e/fixtures/ocr/textbook.jpg` is a photo-like textbook page for it. **Handwriting** (`components/HandwritingTool.tsx`, `lib/handwriting/`) recognises characters on the
   device by comparing strokes with stroke centre lines from hanzi-writer-data (Arphic licence): `app/public/handwriting/strokes-<version>.txt`
   made by `node app/scripts/build-handwriting.mjs` (bump `HANDWRITING_FILE`), cached like the above. Both tools show text through
   `components/ReadOut.tsx`, whose English switch calls **`POST /api/translate`** (`worker/translate.ts`: Workers AI binding `AI`,

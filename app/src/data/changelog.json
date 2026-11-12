@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-11-12",
+    "title": "Cleaner camera reading",
+    "items": [
+      "The Camera tool now marks only Chinese characters in your photo.",
+      "Pinyin, English and shadows on the page are no longer read as stray characters.",
+      "The Handwriting box starts empty, without instructions.",
+      "Credits and licences for the dictionary, text reader, stroke data and translation are now in Settings, under Help and about."
+    ]
+  },
+  {
+    "date": "2026-11-12",
     "title": "Tools fit on one screen",
     "items": [
       "The Dictionary, Camera and Handwriting tools now fit on one screen without scrolling the page.",

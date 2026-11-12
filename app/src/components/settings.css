@@ -28,3 +28,7 @@
 .changelog-entry ul { margin: 0; padding-left: 20px; }
 .changelog-entry li { margin: 3px 0; overflow-wrap: anywhere; }
 .changelog-older { margin: 4px 14px 12px; }
+.credits-list { list-style: none; margin: 0; padding: 0 14px 4px; }
+.credit { padding: 10px 0; border-top: 1px solid var(--border); min-width: 0; overflow-wrap: anywhere; }
+.credit p { margin: 2px 0; }
+.credit a { color: var(--accent); }

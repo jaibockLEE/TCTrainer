@@ -6,11 +6,7 @@ import { bookLexicon, mergeLexicons, parseCedict, type Lexicon } from './words'
 /** The converted file in public/cedict/ (a new export gets a new name, so a cached old one is never mistaken for it). */
 export const CEDICT_FILE = 'cedict-2026-11-09.txt'
 
-export const CEDICT_CREDIT = {
-  text: 'English and pinyin for words outside the books come from CC-CEDICT, published by MDBG, under the Creative Commons Attribution-ShareAlike 4.0 licence.',
-  link: 'https://cc-cedict.org/wiki/',
-  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-}
+// Its attribution is in lib/credits.ts (Settings -> Help and about -> About -> Credits and licences).
 
 let loading: Promise<Lexicon> | null = null
 

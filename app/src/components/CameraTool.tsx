@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { CAMERA } from '../lib/labels'
-import { CEDICT_CREDIT, loadLexicon } from '../lib/ocr/cedict'
+import { loadLexicon } from '../lib/ocr/cedict'
 import { charAt, lineRange, textOf, type OcrChar } from '../lib/ocr/layout'
 import { closeReader, photoCanvas, pruneToolCache, readText, type ReadProgress } from '../lib/ocr/reader'
 import { cleanOcrText, hanziCount, type Lexicon } from '../lib/ocr/words'
@@ -199,9 +199,6 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
         </>
       )}
 
-      <p className="note cam-credit">
-        {CEDICT_CREDIT.text} <a href={CEDICT_CREDIT.link} target="_blank" rel="noreferrer">CC-CEDICT</a>, <a href={CEDICT_CREDIT.license} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. {CAMERA.readerCredit}
-      </p>
       </div>
     </section>
   )
