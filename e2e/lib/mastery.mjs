@@ -3,7 +3,7 @@
 // Seeds the app's own IndexedDB (`mastery` and `cards`), then reloads.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { APP, ARTIFACTS, check, env, exists, newPage, openLessonPage, openSettings, text, wait } from './harness.mjs'
+import { APP, ARTIFACTS, check, env, exists, newPage, openLessonPage, openSettings, text, wait, studyTab } from './harness.mjs'
 
 const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
 const study = (book, lesson) => WORDS.filter((w) => w.book === book && w.lesson === lesson && !w.repeatOf)
@@ -95,6 +95,7 @@ export async function mastery() {
   check('Home lesson row 4-4 shows 100% with the Mastered state', /100%/.test(r44?.text ?? '') && /Mastered/.test(r44?.mini ?? ''), JSON.stringify(r44))
   check('Home lesson row 1-1 shows a small percent for two started words', /^\d+%$/.test(r11?.text ?? '') && Number.parseInt(r11.text) < 10, JSON.stringify(r11))
   // The bar in a lesson row is the same size for every row, with or without a mastery percent or badge and with either Guided label.
+  await studyTab(page, 'lessons')
   const bars = await page.evaluate(() => {
     document.querySelectorAll('details.book').forEach((d) => { d.open = true })
     return [...document.querySelectorAll('.lesson-list li')].map((li) => {
@@ -104,6 +105,7 @@ export async function mastery() {
   })
   const widths = new Set(bars.map((b) => b.w)), heights = new Set(bars.map((b) => b.h))
   check('lesson-row bars have the same width and height in every row, whatever badge the row shows', bars.length > 20 && widths.size === 1 && heights.size === 1 && [...widths][0] > 40 && bars.some((b) => b.mini) && bars.some((b) => !b.mini), JSON.stringify([...widths]) + JSON.stringify([...heights]) + ` rows=${bars.length}`)
+  await studyTab(page, 'today')
   check('lesson-row bars are the same size with the "Do again" label too', new Set(bars.filter((b) => /Do again/.test(b.guided)).map((b) => b.w)).size <= 1)
   const where = (await text(page, '.continue-slide .continue-where')) ?? ''
   const suggest = (await text(page, '[data-testid="mastery-suggestion"]')) ?? ''

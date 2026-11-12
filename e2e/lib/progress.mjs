@@ -142,7 +142,7 @@ export async function progress() {
   await goHome(page)
   const card = await text(page, '.xp-card')
   check('Home XP box shows "This week 300 / 500 XP"', /This week 300 \/ 500 XP/.test(card ?? ''), card ?? '')
-  check('the XP box leads Home and holds both the ring and the weekly bar (one copy)', await page.evaluate(() => document.querySelector('.home')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1 && !!document.querySelector('.xp-card .xp-ring') && !document.querySelector('.weekly-card')))
+  check('the XP box leads Home and holds both the ring and the weekly bar (one copy)', await page.evaluate(() => document.querySelector('#study-panel-today')?.firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.xp-card').length === 1 && !!document.querySelector('.xp-card .xp-ring') && !document.querySelector('.weekly-card')))
   check('weekly part has a progressbar with a spoken value', /300 of 500 XP this week/.test((await page.$eval('.xp-week [role="progressbar"]', (e) => e.getAttribute('aria-valuetext')).catch(() => '')) ?? ''))
   await snap(page, 'home-weekly-light-390')
   await openSettings(page, 'Daily goal and reminders')
