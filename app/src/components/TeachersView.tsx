@@ -27,8 +27,10 @@ export function TeachersView({ onBack, onOpenFriends, onOpenHelp, onOpenGuide }:
 
   return (
     <section className="teachers panel" aria-labelledby="teachers-h">
-      <button type="button" className="secondary help-back teachers-back" onClick={onBack}>‹ {T.back}</button>
-      <h2 id="teachers-h" tabIndex={-1} ref={headRef}>{T.pageTitle}</h2>
+      <div className="page-head">
+        <button type="button" className="secondary help-back teachers-back" onClick={onBack}>‹ {T.back}</button>
+        <h2 id="teachers-h" tabIndex={-1} ref={headRef}>{T.pageTitle}</h2>
+      </div>
       <p>{T.pageLead}</p>
 
       <h3>{T.canDoHeading}</h3>

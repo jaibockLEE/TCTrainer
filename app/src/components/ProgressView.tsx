@@ -149,8 +149,10 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
   const showGoal = showWeekly && !!weekly
 
   return (
-    <section className="progress-view" aria-label="Progress">
+    <section className="progress-view pv-fit" aria-label="Progress">
       <XpBar showLifetime />
+      {/* One screen: the XP box stays; everything else scrolls in its own box. */}
+      <div className="fit-scroll pv-scroll">
       {weekly && <Bests bests={weekly.bests} />}
       {showMastery && <MasterySection />}
       {showGoal && weekly && (
@@ -166,6 +168,7 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
       {showGoal && weekly && <Compare totals={totals} thisWeek={thisWeek} expectedByNow={weekly.compare.expectedByNow} state={weekly.compare.state} dayIndex={weekly.compare.dayIndex} />}
       {weekly && totals.length > 0 && <History weeks={totals} goal={showWeekly ? goal : null} />}
       {showGoal && weekly?.recap && <p className="panel pv-panel pv-recap" data-testid="pv-recap">{recapText(weekly.recap)}</p>}
+      </div>
     </section>
   )
 }

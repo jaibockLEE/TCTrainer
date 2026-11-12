@@ -630,6 +630,10 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .app.fit > main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 
 /* Study: Today | Practice | Lessons (components/Home.tsx). */
+.app.fit > main > .progress-view.pv-fit { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-bottom: 4px; }
+.pv-fit > * { flex: none; }
+.pv-fit > .pv-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -4px; padding: 0 4px; }
+.pv-fit > .pv-scroll > :last-child { margin-bottom: 0; }
 .app.fit > main > .home.study-fit { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-bottom: 8px; }
 .study-fit > .study-tabs { flex: none; display: flex; gap: 4px; padding: 4px; margin: 0 0 8px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
 .study-tab { flex: 1 1 0; min-height: 44px; border: none; border-radius: 9px; background: none; color: var(--muted); font-weight: 600; padding: 0 6px; }
@@ -661,3 +665,20 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 /* One-screen tab pages: a slimmer brand row and bottom margin leave the room to the content. */
 .app.fit .top h1 { margin: 10px 0 6px; }
 .app.fit > main > .home.study-fit { margin-bottom: 4px; }
+
+/* Every tab page is one screen (.app.fit is on the whole tab shell): its main section is the scroll box, so the header and
+   the tab bar never move; Back and the page heading (.page-head, the lesson page's .lesson-head, the Settings title) stay at
+   the top of the box while the rest scrolls under them. Study, Progress and the tools have their own layouts above. */
+.app.fit > main > section:not(.tool-page, .study-fit, .pv-fit) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 4px; }
+.app.fit > main > section.panel:not(.tool-page):has(> .page-head, > h2:first-child) { padding-top: 0; }
+.app.fit > main > section > .page-head, .app.fit > main > section.lesson > .lesson-head, .app.fit > main > section.settings-home > h2 {
+  position: sticky; top: 0; z-index: 4; background: var(--surface); margin: 0 -16px 8px; padding: 12px 16px 8px;
+}
+.app.fit > main > section.lesson > .lesson-head { background: var(--bg); margin: 0 0 8px; padding: 8px 0; }
+.page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.page-head > button { margin: 0; }
+.page-head > h2 { margin: 0; flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+/* A Settings page sits in a wrapper (Escape handling): the wrapper passes the one-screen space on to the page. */
+.app.fit > main > .settings-wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.app.fit > main > .settings-wrap > section { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 4px; padding-top: 0; }
+.app.fit > main > .settings-wrap > section > .page-head { position: sticky; top: 0; z-index: 4; background: var(--surface); margin: 0 -16px 8px; padding: 12px 16px 8px; }

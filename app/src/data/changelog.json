@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-11-12",
+    "title": "Every screen stays in place",
+    "items": [
+      "Progress, Friends, Settings and Help now fit on one screen too.",
+      "The top of the app and the tab bar never scroll away.",
+      "On Progress your XP box stays at the top while the charts scroll below it.",
+      "On Settings and Help pages, Back and the page title stay at the top while you scroll."
+    ]
+  },
+  {
+    "date": "2026-11-12",
     "title": "Study in three parts",
     "items": [
       "The Study tab now has three parts: Today, Practice and Lessons.",

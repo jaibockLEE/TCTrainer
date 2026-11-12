@@ -24,8 +24,10 @@ export function SettingsPageShell({ page, onBack, children }: { page: SettingsPa
   useEffect(() => { head.current?.focus({ preventScroll: true }) }, [])
   return (
     <section className={`settings settings-page panel settings-page-${page}`} aria-labelledby="settings-page-h" data-page={page}>
-      <button type="button" className="secondary settings-back" onClick={onBack}><span aria-hidden="true">‹ </span>Back to Settings</button>
-      <h2 id="settings-page-h" tabIndex={-1} ref={head}>{settingsTitle(page)}</h2>
+      <div className="page-head">
+        <button type="button" className="secondary settings-back" onClick={onBack}><span aria-hidden="true">‹ </span>Back to Settings</button>
+        <h2 id="settings-page-h" tabIndex={-1} ref={head}>{settingsTitle(page)}</h2>
+      </div>
       {children}
     </section>
   )

@@ -85,7 +85,7 @@ export function SettingsView({ page, onPage, onOpenHelp, onOpenTeachers }: Props
     back()
   }
   return (
-    <div onKeyDown={onKeyDown}>
+    <div className="settings-wrap" onKeyDown={onKeyDown}>
       <SettingsPageShell page={page} onBack={back} key={page}>
         {page === 'account' && <AccountPage />}
         {page === 'goals' && <GoalsPage />}

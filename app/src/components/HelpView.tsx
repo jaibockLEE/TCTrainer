@@ -20,8 +20,10 @@ function GuidePage({ g, next, online, onBack, onNext }: { g: HelpGuide; next?: H
   useEffect(() => { setVideoFailed(false); headingRef.current?.focus({ preventScroll: true }) }, [g.id])
   return (
     <section className="help help-guide-page panel" aria-labelledby="help-guide-h">
-      <button type="button" className="secondary help-back" onClick={onBack}>‹ Back to Help</button>
-      <h2 id="help-guide-h" tabIndex={-1} ref={headingRef}>{g.title}</h2>
+      <div className="page-head">
+        <button type="button" className="secondary help-back" onClick={onBack}>‹ Back to Help</button>
+        <h2 id="help-guide-h" tabIndex={-1} ref={headingRef}>{g.title}</h2>
+      </div>
       <p className="help-meta">{meta(g)}</p>
       <p>{g.summary}</p>
       {g.video && online && !videoFailed && (
@@ -93,8 +95,10 @@ export function HelpView({ guideId, onGuide, onBack, onOpenTeachers }: { guideId
 
   return (
     <section className="help panel" aria-labelledby="help-h">
-      {onBack && <button type="button" className="secondary help-back" onClick={onBack}>‹ Back</button>}
-      <h2 id="help-h" tabIndex={-1} ref={headingRef}>Help and guides</h2>
+      <div className="page-head">
+        {onBack && <button type="button" className="secondary help-back" onClick={onBack}>‹ Back</button>}
+        <h2 id="help-h" tabIndex={-1} ref={headingRef}>Help and guides</h2>
+      </div>
       <p>Short videos with a voice and big captions, and the same steps in writing. Tap a guide to open it.</p>
       {state === undefined && <p className="note" role="status">Loading the guides…</p>}
       {state === null && <p className="note" role="status">The guides could not be loaded. Check your internet connection and open Help again. You can also read them at tctrainer.app.</p>}
