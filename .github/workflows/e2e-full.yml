@@ -1,9 +1,8 @@
 name: E2E (every lesson)
 
 # Runs the guided-lesson browser test against all 50 lessons (~40 min), too slow for every PR.
+# Started by hand only: the weekly schedule is off to save Actions minutes (locally: cd e2e && npm run smoke:full).
 on:
-  schedule:
-    - cron: '0 9 * * 1'   # Mondays 09:00 UTC
   workflow_dispatch:
 
 permissions:

@@ -5,16 +5,25 @@ See `app/README.md` for the app, `research/` for design notes.
 
 ## Shipping rule (standing instruction from the owner)
 
-After making changes, run the tests and, when they pass, **push to `main` automatically**.
+After making changes, run the tests and, when they pass, **push to `main` and deploy automatically**.
 Do not ask first. If anything fails, fix it (use coding agents for non-trivial bugs), re-run,
 and loop until green, then push. Use the `ship` skill (`/ship`), which encodes the loop.
+**Everything runs locally** (since 2026-11-11, to save GitHub Actions minutes): commit, then `npm run ship` tests every suite,
+pushes and deploys. GitHub Actions no longer runs on push (a self-hosted runner may be set up later).
 Only interrupt the owner for things only they can do or decide: credentials/permissions,
 proofreading of AI-written lesson content, real-device/microphone checks, licensing.
 
 - `npm run check` (repo root) = Worker typecheck + tests, app lint + unit tests + lesson validation + build. On success it
   writes a stamp (`.git/tct-check-stamp`, a tree hash of the exact working-directory content); `.githooks/pre-push` skips
   re-running check only when every pushed commit's tree equals a stamped tree, otherwise it runs it. `scripts/check.mjs`.
-- **Local gate = `npm run gate`**: `check`, then only the browser suites the change can affect
+- **Release = `npm run ship`** (`scripts/ship.mjs`, ~30 min; run it in the background): refuses uncommitted changes, a branch
+  other than main or one behind origin/main; checks `wrangler` is signed in to Cloudflare first (owner runs `npx wrangler login`
+  once, or sets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`); then `check` + EVERY suite with coverage (`suite-map generate`,
+  which refreshes the local suite map), `git push origin main`, guide media from release `guides-latest` into `app/dist/help`,
+  removes `.map` files and `npx wrangler deploy` of that tested `app/dist`. `npm run ship -- --no-deploy` stops after pushing.
+  Nothing is pushed or deployed unless every test passed. Tests now run only on Windows (no Linux CI), so keep line endings
+  and fonts in mind.
+- **Local gate = `npm run gate`** (quick feedback while working, before `ship`): `check`, then only the browser suites the change can affect
   (`scripts/affected-suites.mjs`, changed paths vs `origin/main` + uncommitted files; `node scripts/affected-suites.mjs --explain`
   shows why). Selection: **core files** (`CORE`: App/main, db, sync, settings, sw, index.css/html, build and e2e plumbing,
   package files) run ALL; app source (`app/src`, `shared`) uses the **suite map** when one is usable: the suites that really
@@ -26,21 +35,20 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   Add a rule in `scripts/affected-suites.mjs` for non-source files (CSS, lesson JSON, e2e libs) when adding a feature/suite.
 - **Suite map** (`scripts/suite-map.mjs`, format in `scripts/coverage-map.mjs`): which app source files each e2e suite runs,
   recorded by `e2e/lib/coverage.mjs` (V8 function coverage mapped through hidden source maps; module top-level code does not
-  count). CI records it on every push (build with `TCT_SOURCEMAP=1`, `E2E_COVERAGE` per e2e group) and the `suite-map` job
-  publishes it to the GitHub release `suite-map-latest` only when every suite passed; the deploy job deletes the `.map` files
-  so the site never serves them. The gate downloads it with `gh` into `.git/tct-suite-map.json` (refreshed every 6 h) and
-  ignores it when missing or older than 7 days. `npm run suite-map -- show | fetch | generate` (generate = local full run with
+  count). `npm run ship` records it locally into `.git/tct-suite-map.json` (build with `TCT_SOURCEMAP=1`, `E2E_COVERAGE`)
+  and deletes the `.map` files before deploying so the site never serves them. A CI run (manual now) publishes it to the GitHub
+  release `suite-map-latest`; the gate refreshes from there every 6 h but keeps a newer local map, and ignores a map missing
+  or older than 7 days (then the hand-written rules apply). `npm run suite-map -- show | fetch | generate` (generate = local full run with
   coverage, ~30 min).
-- **GitHub Actions** (`.github/workflows/ci.yml`) runs the full suite in parallel: `check` and `build` (app/dist artifact)
+- **GitHub Actions** (`.github/workflows/ci.yml`): **manual only** now (Actions -> CI -> Run workflow; on main it also deploys).
+  `e2e-full.yml` (every lesson) is manual too. When run, CI runs the full suite in parallel: `check` and `build` (app/dist artifact)
   concurrently, then `e2e` as a 5-group matrix on that artifact, then `deploy` (main pushes only, needs check + e2e).
   The matrix must list every suite exactly once (`scripts/ci-matrix.test.mjs`).
 - Never push red, never `--no-verify`, never weaken or delete a test to get green. If a failure
   persists after several fix rounds, or needs a human, stop and report.
-- After pushing, confirm the GitHub Actions run for that commit is green
-  (`gh run list --repo jaibockLEE/TCTrainer --limit 3`) and fix forward if not.
-- Deploys come from the Actions `deploy` job (`npx wrangler deploy` of the already-tested `app/dist`), only after every
-  test passed; it needs repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and skips with a notice without them.
-  Cloudflare Workers Builds (deploys on push without tests) must be disconnected once that works. CI never applies D1
+- Do not start GitHub Actions runs (they cost the owner minutes) unless the owner asks.
+- Deploys come from `npm run ship` on this PC (a manual Actions run on main can also deploy, with repo secrets
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`). Neither applies D1
   migrations: run `npx wrangler d1 migrations apply tctrainer --remote` by hand when `worker/migrations/` changes.
   **Migration `0008_teacher_requests.sql` (teacher access requests) must be applied manually BEFORE deploying** the code that
   uses it: without it `/api/teacher/request` and `/api/admin/teacher-requests` answer 503 (the rest of the app is unaffected;
@@ -75,6 +83,13 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   tool page; the adapted file `app/public/cedict/cedict-<date>.txt` stays CC BY-SA, see its README) made by `node app/scripts/build-cedict.mjs`.
   Both folders are kept out of the precache (`vite.config.ts` globIgnores) and cached on first use by `sw.ts` (`tools-media-v1`, not a
   `tct-` cache, so app updates keep it). Bumping either: update `OCR_VERSION` / `CEDICT_FILE` and delete the old files.
+  The Camera marks each character on the photo (`lib/ocr/layout.ts`, which tidies Tesseract's unreliable CJK boxes) for
+  brush/tap selection. **Handwriting** (`components/HandwritingTool.tsx`, `lib/handwriting/`) recognises characters on the
+  device by comparing strokes with stroke centre lines from hanzi-writer-data (Arphic licence): `app/public/handwriting/strokes-<version>.txt`
+  made by `node app/scripts/build-handwriting.mjs` (bump `HANDWRITING_FILE`), cached like the above. Both tools show text through
+  `components/ReadOut.tsx`, whose English switch calls **`POST /api/translate`** (`worker/translate.ts`: Workers AI binding `AI`,
+  model m2m100, per-address rate limit binding `TRANSLATE_LIMIT`, edge cache 30 days; without the binding it answers 503 and
+  the app says translation is unavailable). Only text is sent. e2e fakes the endpoint in the page (`fakeTranslate` in `e2e/lib/tools.mjs`).
 - Don't add heavy dependencies to the root or `app/` `package.json` (Cloudflare installs the root;
   Chromium/puppeteer lives only in `e2e/`).
 

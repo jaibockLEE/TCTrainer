@@ -10,7 +10,7 @@
 // loadSuiteMap(), which refreshes it at most every few hours and returns null when it cannot be trusted (missing, too old,
 // another format): the gate then falls back to the hand-written rules (and to ALL suites for anything they do not cover).
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -57,8 +57,15 @@ export function fetchMap() {
     const r = spawnSync(gh, ['release', 'download', MAP_RELEASE, '--repo', slug, '--pattern', MAP_ASSET, '--dir', tmp, '--clobber'], { encoding: 'utf8', timeout: 60_000 })
     if (r.status !== 0) return `gh release download failed: ${(r.stderr || r.error?.message || '').trim().split('\n')[0]}`
     const file = join(tmp, MAP_ASSET)
-    JSON.parse(readFileSync(file, 'utf8')) // never cache garbage
+    const got = JSON.parse(readFileSync(file, 'utf8')) // never cache garbage
     const dest = cachePath()
+    // A map made locally (`npm run ship` / `generate`) is usually newer than the published one: keep it, just mark it fresh.
+    if (existsSync(dest)) {
+      try {
+        const mine = JSON.parse(readFileSync(dest, 'utf8'))
+        if (String(mine.generatedAt ?? '') >= String(got.generatedAt ?? '')) { const now = new Date(); utimesSync(dest, now, now); return null }
+      } catch { /* unreadable local copy: replace it */ }
+    }
     mkdirSync(dirname(dest), { recursive: true })
     writeFileSync(dest, readFileSync(file))
     return null

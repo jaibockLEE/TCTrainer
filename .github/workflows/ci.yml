@@ -9,10 +9,12 @@ name: CI
 # app/dist that e2e tested (the artifact), not a rebuild. D1 migrations are NOT applied here: the owner runs
 #   npx wrangler d1 migrations apply tctrainer --remote
 # by hand when a change adds a file under worker/migrations/.
+#
+# NOT run on push any more (to save Actions minutes): tests and deploys run locally with `npm run ship` (scripts/ship.mjs).
+# Start this workflow by hand (Actions -> CI -> Run workflow) when wanted; on main it then also deploys. To run it on every
+# push again (e.g. on a self-hosted runner), restore `pull_request:` and `push: branches: [main]` below.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 # Read-only token; nothing here needs to write to the repo.
 permissions:
@@ -152,7 +154,7 @@ jobs:
   suite-map:
     name: Publish suite map
     needs: [e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -195,7 +197,7 @@ jobs:
   deploy:
     name: Deploy to Cloudflare
     needs: [check, build, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
