@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-11-12",
+    "title": "Tools fit on one screen",
+    "items": [
+      "The Dictionary, Camera and Handwriting tools now fit on one screen without scrolling the page.",
+      "Long lists, like dictionary results or the words from a photo, scroll in their own box.",
+      "Dictionary filters and sorting now open from a Filters button next to the search box.",
+      "The Filters button shows how many filters are on.",
+      "In Handwriting, the writing square grows to fill the space your screen has."
+    ]
+  },
+  {
     "date": "2026-11-11",
     "title": "Write characters by hand",
     "items": [

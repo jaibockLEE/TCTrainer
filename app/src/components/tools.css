@@ -104,22 +104,80 @@
 .cam-credit { font-size: 0.75rem; margin-top: 16px; overflow-wrap: anywhere; }
 .cam-credit a { color: var(--accent); }
 
-/* Handwriting tool (HandwritingTool.tsx): the text at the top, the writing square at the bottom. */
-.hw-text { border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin: 12px 0; background: var(--surface); min-width: 0; }
-.hw-empty { margin: 8px 0; }
-.hw-edit, .hw-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-.hw-edit button, .hw-tools button { min-height: 44px; flex: 1 1 130px; }
+/* One screen per tool (App adds .fit on the Tools tab): the page never scrolls; long content scrolls inside .tool-scroll. */
+.app.fit { height: 100dvh; min-height: 0; }
+.app.fit > main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.app.fit > main > .tool-page { flex: 1 1 auto; min-height: 0; margin-bottom: 8px; }
+.tool-page { display: flex; flex-direction: column; padding: 12px; overflow: hidden; }
+.tool-page > * { flex: none; }
+.tool-page > .tool-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -6px; padding: 0 6px; }
+.tool-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.tool-head .tools-back { margin: 0; padding: 8px 12px; }
+.tool-page .tool-head h2 { margin: 0; }
+.link-btn { background: none; border: none; color: var(--accent); font-weight: 600; min-height: 44px; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Dictionary: search row with the Filters button; the filters slide in from the right. */
+.tool-page .dict-controls { margin: 0; }
+.tool-page .dict-search-row { margin: 0; display: flex; gap: 8px; }
+.tool-page .dict-search { flex: 1 1 auto; min-width: 0; width: auto; }
+.dict-filter-btn {
+  position: relative; flex: none; width: 48px; min-height: 48px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); display: grid; place-items: center; padding: 0;
+}
+.dict-filter-btn.on { background: var(--accent-bg); border-color: var(--accent-bg); color: var(--accent-text); }
+.dict-badge {
+  position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; display: grid; place-items: center;
+}
+.dict-count-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.tool-page .dict-count { margin: 0; }
+.tool-page .dict-clear { margin: 0; flex: none; }
+.dict-scroll .dict-list { margin: 0 0 8px; }
+.dict-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); z-index: 60; }
+.dict-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(340px, 88vw); z-index: 61; display: flex; flex-direction: column;
+  background: var(--surface); border-left: 1px solid var(--border); box-shadow: -8px 0 24px rgb(0 0 0 / 0.25);
+  padding: calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  animation: dict-in 0.2s ease-out;
+}
+@keyframes dict-in { from { transform: translateX(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dict-drawer { animation: none; } }
+.dict-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dict-drawer-head h3 { margin: 0; font-size: 1.15rem; }
+.dict-drawer-head h3:focus { outline: none; }
+.dict-drawer-head h3:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dict-done, .dict-reset { min-height: 44px; }
+.dict-drawer-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 2px; }
+.dict-drawer-count { color: var(--muted); margin: 0; }
+
+/* Camera on one screen: the photo at most PHOTO_DVH high (CameraTool.tsx), the words scroll below it. */
+.tool-page .cam-pick { margin: 0 0 8px; }
+.tool-page .cam-file { min-height: 44px; }
+.cam-intro .note { margin: 4px 0; }
+.tool-page .cam-photo-wrap { margin: 0 0 4px; }
+.cam-choose { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.cam-hint { margin-top: 0; }
+
+/* Handwriting tool (HandwritingTool.tsx): the text at the top (scrolls by itself), the writing square fills the rest. */
+.tool-page > .hw-text { flex: 0 1 auto; min-height: 72px; max-height: 32%; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin: 0 0 6px; background: var(--surface); min-width: 0; }
+.hw-edit { float: right; display: flex; gap: 6px; margin: 0 0 4px 8px; }
+.hw-icon { min-width: 44px; min-height: 44px; padding: 0 6px; font-size: 1.2rem; line-height: 1; }
+.hw-empty .note { margin: 4px 0; }
+.hw-text .cam-credit { clear: both; margin: 8px 0 0; }
+.hw-error { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .hw-retry { min-height: 44px; }
-.hw-pad-area { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin-top: 8px; }
-.hw-candidates { display: flex; flex-wrap: wrap; gap: 6px; min-height: 52px; align-items: center; }
+.hw-candidates { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; min-height: 52px; align-items: center; padding: 2px; }
 .hw-candidate {
-  min-width: 48px; min-height: 48px; padding: 0 6px; font-size: 1.6rem; line-height: 1; border-radius: 10px;
+  flex: none; min-width: 48px; min-height: 48px; padding: 0 6px; font-size: 1.6rem; line-height: 1; border-radius: 10px;
   border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; cursor: pointer;
 }
 .hw-candidate.first { border-color: var(--accent); border-width: 2px; }
-.hw-cand-hint { margin: 0; }
-.hw-box { display: flex; justify-content: center; width: 100%; }
+.hw-cand-hint { margin: 0; font-size: 0.85rem; }
+.tool-page > .hw-box { flex: 1 1 0; min-height: 120px; display: flex; align-items: center; justify-content: center; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .hw-pad { display: block; border: 2px solid var(--border); border-radius: 12px; background: var(--surface-2); touch-action: none; cursor: crosshair; }
 .hw-pad.off { opacity: 0.5; cursor: default; }
-.hw-marks { display: flex; gap: 8px; }
-.hw-mark { min-width: 48px; min-height: 44px; font-size: 1.3rem; flex: 1 1 0; }
+.hw-tools { display: flex; gap: 4px; margin-top: 6px; }
+.hw-tools button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; font-size: 1.25rem; }
+.hw-sep { flex: 0 0 4px; }
+@media (max-height: 700px) { .tool-page > .hw-text { max-height: 24%; min-height: 64px; } }
+.hw-text .cam-switches { margin-top: 0; }

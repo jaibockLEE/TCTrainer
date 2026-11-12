@@ -1,11 +1,15 @@
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { CAMERA, TOOLS } from '../lib/labels'
+import { CAMERA } from '../lib/labels'
 import { CEDICT_CREDIT, loadLexicon } from '../lib/ocr/cedict'
 import { charAt, lineRange, textOf, type OcrChar } from '../lib/ocr/layout'
 import { closeReader, photoCanvas, pruneToolCache, readText, type ReadProgress } from '../lib/ocr/reader'
 import { cleanOcrText, hanziCount, type Lexicon } from '../lib/ocr/words'
 import { ReadOut } from './ReadOut'
+import { ToolHead } from './ToolHead'
 import './tools.css'
+
+/** The photo's greatest height, in % of the screen height (the words below it get the rest of the screen). */
+const PHOTO_DVH = 30
 
 type Phase = { kind: 'start' } | { kind: 'reading'; progress: ReadProgress } | { kind: 'done' } | { kind: 'error'; message: string }
 /** The chosen characters, first and last index (inclusive) in reading order. */
@@ -19,7 +23,6 @@ type Range = { from: number; to: number }
  */
 export function CameraTool({ onBack }: { onBack: () => void }) {
   const ids = useId()
-  const headingRef = useRef<HTMLHeadingElement>(null)
   const photoRef = useRef<HTMLDivElement>(null)
   const [photo, setPhoto] = useState<{ url: string; bitmap: ImageBitmap | HTMLImageElement; aspect: number } | null>(null)
   const [phase, setPhase] = useState<Phase>({ kind: 'start' })
@@ -33,7 +36,7 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
   const brush = useRef<{ start: number; moved: boolean; x: number; y: number; range: Range | null } | null>(null)
   const runId = useRef(0)
 
-  useEffect(() => { headingRef.current?.focus({ preventScroll: true }); void pruneToolCache(); return () => closeReader() }, [])
+  useEffect(() => { void pruneToolCache(); return () => closeReader() }, [])
   useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.url) }, [photo])
 
   const read = textOf(chars, range?.from ?? 0, range?.to ?? chars.length - 1)
@@ -125,10 +128,8 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
   const chosenCount = chars.length ? to - from + 1 : 0
 
   return (
-    <section className="camera-tool panel" aria-labelledby={`${ids}-h`}>
-      <button type="button" className="secondary tools-back" onClick={onBack}>‹ {TOOLS.back}</button>
-      <h2 id={`${ids}-h`} tabIndex={-1} ref={headingRef}>{CAMERA.title}</h2>
-      <p className="note">{CAMERA.lead}</p>
+    <section className="camera-tool panel tool-page" aria-labelledby={`${ids}-h`}>
+      <ToolHead id={`${ids}-h`} title={CAMERA.title} onBack={onBack} />
 
       <div className="cam-pick">
         <label className="primary cam-file">
@@ -140,12 +141,17 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
           {CAMERA.choose}
         </label>
       </div>
-      {!photo && <p className="note">{CAMERA.firstTime}</p>}
+      {!photo && (
+        <div className="cam-intro">
+          <p className="note">{CAMERA.lead}</p>
+          <p className="note">{CAMERA.firstTime}</p>
+        </div>
+      )}
 
       {photo && (
         <div className={`cam-photo-wrap${phase.kind === 'done' && chars.length ? ' selectable' : ''}`}>
           <div
-            className="cam-photo" ref={photoRef} style={{ aspectRatio: `1 / ${photo.aspect}`, width: `min(100%, ${(60 / photo.aspect).toFixed(2)}vh)` }}
+            className="cam-photo" ref={photoRef} style={{ aspectRatio: `1 / ${photo.aspect}`, width: `min(100%, ${(PHOTO_DVH / photo.aspect).toFixed(2)}dvh)` }}
             onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { brush.current = null; setLive(null) }}
           >
             <img src={photo.url} alt={CAMERA.photoAlt} draggable={false} />
@@ -161,11 +167,8 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
       )}
       {phase.kind === 'done' && chars.length > 0 && (
         <div className="cam-choose">
-          <p className="note">{CAMERA.brushHint}</p>
-          <div className="cam-actions">
-            <span className="cam-count" data-camera="count">{CAMERA.chosen(chosenCount)}</span>
-            {range && <button type="button" className="secondary" data-camera="all" onClick={() => choose(null)}>{CAMERA.selectAll}</button>}
-          </div>
+          <span className="cam-count" data-camera="count">{CAMERA.chosen(chosenCount)}</span>
+          {range && <button type="button" className="link-btn" data-camera="all" onClick={() => choose(null)}>{CAMERA.selectAll}</button>}
         </div>
       )}
 
@@ -182,6 +185,8 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
         {phase.kind === 'done' && hanziCount(read) === 0 && edited === null && <p className="cam-error" data-camera="none">{CAMERA.nothing}</p>}
       </div>
 
+      <div className="tool-scroll">
+      {phase.kind === 'done' && chars.length > 0 && <p className="note cam-hint">{CAMERA.brushHint}</p>}
       {phase.kind === 'done' && lex && (chars.length > 0 || edited !== null) && (
         <>
           <ReadOut text={text} lex={lex.lex} full={lex.full} tag="camera" />
@@ -197,6 +202,7 @@ export function CameraTool({ onBack }: { onBack: () => void }) {
       <p className="note cam-credit">
         {CEDICT_CREDIT.text} <a href={CEDICT_CREDIT.link} target="_blank" rel="noreferrer">CC-CEDICT</a>, <a href={CEDICT_CREDIT.license} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. {CAMERA.readerCredit}
       </p>
+      </div>
     </section>
   )
 }

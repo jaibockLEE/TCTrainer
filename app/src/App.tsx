@@ -137,7 +137,7 @@ function AppMain() {
   }
 
   return (
-    <div className="app">
+    <div className={`app${view.name === 'tools' && view.tool ? ' fit' : ''}`}>
       <AppStatus />
       <MoveNotice />
       <InviteNotice />

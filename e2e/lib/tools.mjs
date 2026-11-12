@@ -23,14 +23,36 @@ const rows = (page) => page.$$eval('.dict-list li', (ls) => ls.map((l) => ({
 const count = (page) => page.$eval('.dict-count', (e) => e.textContent)
 const toneless = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '')
 
+/** The Filters panel (search in, books, lesson, sort): opened with the funnel button next to the search box. */
+const filtersOpen = (page) => page.evaluate(() => !!document.querySelector('.dict-drawer'))
+async function openFilters(page) {
+  if (await filtersOpen(page)) return
+  await tap(page, '.dict-filter-btn')
+  await page.waitForSelector('.dict-drawer', { timeout: 3000 })
+}
+async function closeFilters(page) {
+  if (!(await filtersOpen(page))) return
+  await tap(page, '.dict-done')
+  await page.waitForFunction(() => !document.querySelector('.dict-drawer'), { timeout: 3000 })
+}
+/** True when the page does not scroll and the tool ends above the tab bar (the whole tool on one screen). */
+const fitsScreen = (page) => page.evaluate(() => {
+  const tabs = document.querySelector('nav.tabs').getBoundingClientRect()
+  const tool = document.querySelector('.tool-page').getBoundingClientRect()
+  return document.documentElement.scrollHeight <= window.innerHeight + 1 && tool.bottom <= tabs.top + 1 && tool.top >= 0
+})
+
 async function type(page, text) {
+  await closeFilters(page)
   await page.$eval('.dict-search', (e) => { e.focus(); e.select() })
   await page.keyboard.press('Backspace')
   if (text) await page.type('.dict-search', text)
   await wait(150)
 }
-const pick = (page, label) => page.evaluate((l) => { [...document.querySelectorAll('.dict-chip')].find((c) => c.textContent.trim() === l)?.click() }, label)
-const selectBy = (page, labelText, value) => page.evaluate((labelText, value) => {
+const pick = async (page, label) => { await openFilters(page); await pickNow(page, label) }
+const pickNow = (page, label) => page.evaluate((l) => { [...document.querySelectorAll('.dict-chip')].find((c) => c.textContent.trim() === l)?.click() }, label)
+const selectBy = async (page, labelText, value) => { await openFilters(page); await selectNow(page, labelText, value) }
+const selectNow = (page, labelText, value) => page.evaluate((labelText, value) => {
   const lab = [...document.querySelectorAll('.dict-select label')].find((l) => l.textContent === labelText)
   const sel = document.getElementById(lab.htmlFor)
   const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set
@@ -74,6 +96,23 @@ export async function tools() {
     check('dictionary: Show more adds 50 rows', (await rows(page)).length === 100)
     await snap(page, 'all')
 
+    // One screen: the page does not scroll; the results scroll inside their own area. Filters are hidden in a side panel.
+    check('dictionary: fits one screen (the page does not scroll, the list scrolls inside)', await fitsScreen(page) && await page.$eval('.dict-scroll', (e) => e.scrollHeight > e.clientHeight))
+    check('dictionary: the filters are tucked away until the Filters button is tapped', !(await page.$('.dict-chip')) && (await page.$eval('.dict-filter-btn', (b) => b.getAttribute('aria-label'))) === 'Filters')
+    await openFilters(page)
+    check('filters: the panel opens from the side, as a dialog with its heading focused', await page.evaluate(() => {
+      const d = document.querySelector('.dict-drawer'); const r = d.getBoundingClientRect()
+      return d.getAttribute('role') === 'dialog' && d.getAttribute('aria-modal') === 'true' && document.activeElement?.textContent === 'Filters' && Math.abs(r.right - window.innerWidth) < 1 && r.height >= window.innerHeight - 1
+    }))
+    await snap(page, 'filters')
+    await page.keyboard.press('Escape')
+    await wait(100)
+    check('filters: Escape closes the panel and focus goes back to the Filters button', !(await filtersOpen(page)) && await page.evaluate(() => document.activeElement?.classList.contains('dict-filter-btn')))
+    await openFilters(page)
+    await page.$eval('.dict-backdrop', (b) => b.click())
+    await wait(100)
+    check('filters: tapping outside the panel closes it', !(await filtersOpen(page)))
+
     // Search: hanzi, pinyin (with and without tones, tone numbers), English.
     await type(page, '好')
     let r = await rows(page)
@@ -110,6 +149,9 @@ export async function tools() {
     check('book filter: every row is in Book 2', r.every((x) => /ook 2,/.test(x.places)), JSON.stringify(r.slice(0, 3)))
     const hasLesson = await page.evaluate(() => [...document.querySelectorAll('.dict-select label')].some((l) => l.textContent === 'Lesson'))
     check('book filter: one book shows the lesson picker', hasLesson)
+    check('filters: the panel shows the word count as you choose', (await page.$eval('.dict-drawer-count', (e) => e.textContent)).startsWith(`${b2.toLocaleString('en')} words`))
+    await closeFilters(page)
+    check('filters: the Filters button shows how many filters are on', (await page.$eval('.dict-filter-btn', (b) => b.getAttribute('aria-label'))) === 'Filters, 1 on' && (await page.$eval('.dict-badge', (b) => b.textContent)) === '1')
     await selectBy(page, 'Lesson', 3)
     await wait(150)
     const b2l3 = unique(WORDS.filter((w) => w.book === 2 && w.lesson === 3))
@@ -169,11 +211,14 @@ export async function tools() {
     await small.goto(env.base + '/', { waitUntil: 'networkidle0' })
     await small.waitForSelector('.home[data-ready]', { timeout: 15000 })
     await openDictionary(small)
+    check('320px: the Dictionary fits one screen', await fitsScreen(small))
     await pick(small, 'Book 1')
     await wait(150)
     check('320px: no horizontal scroll on the Dictionary', await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
-    const chipsOk = await small.$$eval('.dict-chip, .dict-search, .dict-select select, .tools-back', (els) => els.every((e) => { const b = e.getBoundingClientRect(); return b.height >= 44 && b.right <= window.innerWidth + 0.5 }))
-    check('320px: every control is at least 44px tall and on screen', chipsOk)
+    const chipsOk = await small.$$eval('.dict-chip, .dict-search, .dict-select select, .tools-back, .dict-filter-btn, .dict-done', (els) => els.every((e) => { const b = e.getBoundingClientRect(); return b.height >= 44 && b.right <= window.innerWidth + 0.5 }))
+    check('320px: every control (filters panel open) is at least 44px tall and on screen', chipsOk)
+    await snap(small, 'dark-320-filters')
+    await closeFilters(small)
     await snap(small, 'dark-320')
     await small.close()
     await page.close()
@@ -249,6 +294,7 @@ async function camera() {
     check('camera: every character read is marked on the photo, all chosen at first, on two lines', marks.all >= 12 && marks.on === marks.all && marks.lines === 2, JSON.stringify(marks))
     check('camera: by default only the hanzi show (no pinyin, no translation)', w.length > 0 && w.every((x) => x.py === null) && !(await page.$('.cam-translation')))
     check('camera: book words are marked', w.find((x) => x.text === '老師')?.book === true)
+    check('camera: photo and words fit one screen (the words scroll inside)', await fitsScreen(page))
     await snap(page, 'camera-hanzi')
 
     // Pinyin under every word; English is one translation of the whole chosen text, not word by word.
@@ -353,7 +399,8 @@ async function camera() {
     await translation(small)
     check('camera 320px: no horizontal scroll with pinyin and the translation on', await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
     check('camera 320px: buttons and word cards are at least 44px', await small.$$eval('.cam-file, .cam-word, .cam-switch, .tools-back', (els) => els.every((x) => x.getBoundingClientRect().height >= 44)))
-    check('camera 320px: the photo fits the screen', await small.$eval('.cam-photo', (p) => p.getBoundingClientRect().right <= window.innerWidth + 0.5 && p.getBoundingClientRect().height <= window.innerHeight * 0.61))
+    check('camera 320px: the photo fits the screen', await small.$eval('.cam-photo', (p) => p.getBoundingClientRect().right <= window.innerWidth + 0.5 && p.getBoundingClientRect().height <= window.innerHeight * 0.31))
+    check('camera 320px: everything fits one screen', await fitsScreen(small))
     await snap(small, 'camera-dark-320')
     await small.close()
     await page.close()
@@ -401,6 +448,7 @@ async function handwriting() {
     check('handwriting: the text starts empty', !!(await page.$('[data-hw="empty"]')))
     const pad = await page.$eval('.hw-pad', (c) => { const b = c.getBoundingClientRect(); return { w: b.width, h: b.height, below: b.top > document.querySelector('.hw-text').getBoundingClientRect().bottom } })
     check('handwriting: the square is square and sits below the text', Math.abs(pad.w - pad.h) < 1 && pad.w >= 180 && pad.below, JSON.stringify(pad))
+    check('handwriting: text, square and buttons fit one screen', await fitsScreen(page))
 
     // Write 你: the closest characters appear above the square.
     await writeChar(page, '你')
@@ -465,6 +513,7 @@ async function handwriting() {
     await writeChar(small, '人')
     check('handwriting 320px: writing 人 finds it', (await candidates(small)).slice(0, 3).includes('人'), JSON.stringify(await candidates(small)))
     check('handwriting 320px: no horizontal scroll', await small.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    check('handwriting 320px: everything fits one screen, with a usable square', await fitsScreen(small) && (await small.$eval('.hw-pad', (c) => c.getBoundingClientRect().width)) >= 150)
     check('handwriting 320px: buttons are at least 44px', await small.$$eval('.handwriting-tool button', (els) => els.every((x) => x.getBoundingClientRect().height >= 44)))
     await snap(small, 'handwriting-dark-320')
     await small.close()

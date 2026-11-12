@@ -104,6 +104,7 @@ export const HANDWRITING = {
 
 export const TOOLS = {
   back: 'Back to Tools',
+  backShort: 'Tools',
   dictionary: 'Dictionary',
   dictionaryLead: 'Every word from the books. Tap ▶ to hear a word.',
   search: 'Search',
@@ -115,7 +116,11 @@ export const TOOLS = {
   allLessons: 'All lessons',
   sort: 'Sort by',
   closestFirst: 'Closest matches first',
-  clear: 'Clear search and filters',
+  clear: 'Clear all',
+  filters: 'Filters',
+  filtersLabel: (on: number) => (on ? `Filters, ${on} on` : 'Filters'),
+  done: 'Done',
+  clearFilters: 'Clear filters',
   noMatch: 'No words match. Try fewer letters, or search in All.',
   showMore: (next: number, left: number) => `Show ${next} more (${left} left)`,
 } as const

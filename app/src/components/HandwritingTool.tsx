@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { loadShapes } from '../lib/handwriting/data'
 import { recognise, type Point, type Shape } from '../lib/handwriting/match'
-import { HANDWRITING, TOOLS } from '../lib/labels'
+import { HANDWRITING } from '../lib/labels'
 import { CEDICT_CREDIT, loadLexicon } from '../lib/ocr/cedict'
 import { pruneToolCache } from '../lib/ocr/reader'
 import type { Lexicon } from '../lib/ocr/words'
 import { css } from './exercises/hanziWriter'
 import { ReadOut } from './ReadOut'
+import { ToolHead } from './ToolHead'
 import './tools.css'
 
 // The written text is kept while the app is open, so leaving the tool and coming back keeps it.
@@ -22,7 +23,6 @@ type Load = { kind: 'loading' } | { kind: 'ready'; shapes: Shape[]; lex: Lexicon
  */
 export function HandwritingTool({ onBack }: { onBack: () => void }) {
   const ids = useId()
-  const headingRef = useRef<HTMLHeadingElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [load, setLoad] = useState<Load>({ kind: 'loading' })
@@ -40,13 +40,13 @@ export function HandwritingTool({ onBack }: { onBack: () => void }) {
       () => setLoad({ kind: 'error', message: navigator.onLine ? HANDWRITING.failed : HANDWRITING.offlineFirst }),
     )
   }, [])
-  useEffect(() => { headingRef.current?.focus({ preventScroll: true }); void pruneToolCache(); start() }, [start])
+  useEffect(() => { void pruneToolCache(); start() }, [start])
 
-  // The square: as wide as the panel, at most 340 px, and never taller than about 45% of the screen.
+  // The square fills the space left for it on the screen (its box grows with the screen), up to 400 px.
   useEffect(() => {
     const el = boxRef.current
     if (!el) return
-    const fit = () => setSize(Math.max(180, Math.min(el.clientWidth, 340, Math.round(window.innerHeight * 0.45))))
+    const fit = () => setSize(Math.max(120, Math.floor(Math.min(el.clientWidth, el.clientHeight, 400))))
     fit()
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null
     ro?.observe(el)
@@ -121,59 +121,57 @@ export function HandwritingTool({ onBack }: { onBack: () => void }) {
   const add = (piece: string) => { setText((t) => t + piece); update([]) }
 
   return (
-    <section className="handwriting-tool panel" aria-labelledby={`${ids}-h`}>
-      <button type="button" className="secondary tools-back" onClick={onBack}>‹ {TOOLS.back}</button>
-      <h2 id={`${ids}-h`} tabIndex={-1} ref={headingRef}>{HANDWRITING.title}</h2>
-      <p className="note">{HANDWRITING.lead}</p>
+    <section className="handwriting-tool panel tool-page" aria-labelledby={`${ids}-h`}>
+      <ToolHead id={`${ids}-h`} title={HANDWRITING.title} onBack={onBack} />
 
       <div className="hw-text" aria-label={HANDWRITING.yourText} role="group">
-        {load.kind === 'ready' && text
-          ? <ReadOut text={text} lex={load.lex} full={load.full} tag="handwriting" />
-          : <p className="note hw-empty" data-hw="empty">{HANDWRITING.empty}</p>}
         <div className="hw-edit">
-          <button type="button" className="secondary" data-hw="delete" disabled={!text} onClick={() => setText((t) => [...t].slice(0, -1).join(''))}>⌫ {HANDWRITING.deleteLast}</button>
-          <button type="button" className="secondary" data-hw="clear-all" disabled={!text} onClick={() => setText('')}>{HANDWRITING.clearAll}</button>
+          <button type="button" className="secondary hw-icon" data-hw="delete" aria-label={HANDWRITING.deleteLast} title={HANDWRITING.deleteLast} disabled={!text} onClick={() => setText((t) => [...t].slice(0, -1).join(''))}>⌫</button>
+          <button type="button" className="secondary hw-icon" data-hw="clear-all" aria-label={HANDWRITING.clearAll} title={HANDWRITING.clearAll} disabled={!text} onClick={() => setText('')}>✕</button>
         </div>
+        {load.kind === 'ready' && text
+          ? <ReadOut text={text} lex={load.lex} full={load.full} tag="handwriting" compact />
+          : (
+            <div className="hw-empty" data-hw="empty">
+              <p className="note">{HANDWRITING.empty} {HANDWRITING.lead}</p>
+              {load.kind === 'loading' && <p className="note">{HANDWRITING.firstTime}</p>}
+            </div>
+          )}
+        <p className="note cam-credit">
+          {HANDWRITING.credit} {CEDICT_CREDIT.text} <a href={CEDICT_CREDIT.link} target="_blank" rel="noreferrer">CC-CEDICT</a>, <a href={CEDICT_CREDIT.license} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.
+        </p>
       </div>
 
       <div role="status" aria-live="polite" className="cam-status">
         {load.kind === 'loading' && <p className="note">{HANDWRITING.loading}</p>}
         {load.kind === 'error' && (
-          <div>
+          <div className="hw-error">
             <p className="cam-error">{load.message}</p>
             <button type="button" className="secondary hw-retry" onClick={() => { setLoad({ kind: 'loading' }); start() }}>{HANDWRITING.retry}</button>
           </div>
         )}
       </div>
-      {load.kind === 'loading' && <p className="note">{HANDWRITING.firstTime}</p>}
 
-      <div className="hw-pad-area">
-        <div className="hw-candidates" role="group" aria-label={HANDWRITING.candidates} lang="zh-TW">
-          {candidates.length
-            ? candidates.map((ch, i) => (
-              <button type="button" key={`${ch}-${i}`} className={`hw-candidate${i === 0 ? ' first' : ''}`} aria-label={HANDWRITING.add(ch)} data-candidate={ch} onClick={() => add(ch)}>{ch}</button>
-            ))
-            : <span className="note hw-cand-hint">{HANDWRITING.candidatesHint}</span>}
-        </div>
-        <div className="hw-box" ref={boxRef}>
-          <canvas
-            ref={canvasRef} className={`hw-pad${ready ? '' : ' off'}`} role="img" aria-label={HANDWRITING.pad} data-hw="pad"
-            style={{ width: size, height: size }}
-            onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-          />
-        </div>
-        <div className="hw-tools">
-          <button type="button" className="secondary" data-hw="undo" disabled={!strokes.length} onClick={() => update(strokes.slice(0, -1))}>{HANDWRITING.undoStroke}</button>
-          <button type="button" className="secondary" data-hw="clear" disabled={!strokes.length} onClick={() => update([])}>{HANDWRITING.clearPad}</button>
-        </div>
-        <div className="hw-marks" role="group" aria-label={HANDWRITING.punctuation} lang="zh-TW">
-          {MARKS.map((m) => <button type="button" key={m} className="secondary hw-mark" aria-label={HANDWRITING.addMark(m)} onClick={() => setText((t) => t + m)}>{m}</button>)}
-        </div>
+      <div className="hw-candidates" role="group" aria-label={HANDWRITING.candidates} lang="zh-TW">
+        {candidates.length
+          ? candidates.map((ch, i) => (
+            <button type="button" key={`${ch}-${i}`} className={`hw-candidate${i === 0 ? ' first' : ''}`} aria-label={HANDWRITING.add(ch)} data-candidate={ch} onClick={() => add(ch)}>{ch}</button>
+          ))
+          : <span className="note hw-cand-hint">{HANDWRITING.candidatesHint}</span>}
       </div>
-
-      <p className="note cam-credit">
-        {HANDWRITING.credit} {CEDICT_CREDIT.text} <a href={CEDICT_CREDIT.link} target="_blank" rel="noreferrer">CC-CEDICT</a>, <a href={CEDICT_CREDIT.license} target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.
-      </p>
+      <div className="hw-box" ref={boxRef}>
+        <canvas
+          ref={canvasRef} className={`hw-pad${ready ? '' : ' off'}`} role="img" aria-label={HANDWRITING.pad} data-hw="pad"
+          style={{ width: size, height: size }}
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+        />
+      </div>
+      <div className="hw-tools" lang="zh-TW">
+        <button type="button" className="secondary hw-icon" data-hw="undo" aria-label={HANDWRITING.undoStroke} title={HANDWRITING.undoStroke} disabled={!strokes.length} onClick={() => update(strokes.slice(0, -1))}>↶</button>
+        <button type="button" className="secondary hw-icon" data-hw="clear" aria-label={HANDWRITING.clearPad} title={HANDWRITING.clearPad} disabled={!strokes.length} onClick={() => update([])}>⌧</button>
+        <span className="hw-sep" aria-hidden="true" />
+        {MARKS.map((m) => <button type="button" key={m} className="secondary hw-mark" aria-label={HANDWRITING.addMark(m)} onClick={() => setText((t) => t + m)}>{m}</button>)}
+      </div>
     </section>
   )
 }

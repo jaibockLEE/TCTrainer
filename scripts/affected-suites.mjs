@@ -102,6 +102,7 @@ export const RULES = [
   ['app/scripts/build-cedict.mjs', []],
   ['app/src/components/HandwritingTool*', ['tools']],
   ['app/src/components/ReadOut*', ['tools']],
+  ['app/src/components/ToolHead*', ['tools']],
   ['app/src/lib/handwriting/**', ['tools']],
   ['app/src/lib/translate*', ['tools']],
   ['app/public/handwriting/**', ['tools']],

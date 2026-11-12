@@ -16,9 +16,9 @@ type Translation = { kind: 'idle' | 'loading' } | { kind: 'done'; english: strin
 /**
  * Chinese text read out word by word (the Camera and Handwriting tools): each line split into dictionary words, hanzi only at
  * first. The Pinyin switch shows pinyin under every word; the English switch shows a machine translation of the whole text
- * (sent to /api/translate, only when switched on). Tapping a word opens its readings, meanings and where the books teach it.
+ * (sent to /api/translate, only when switched on). `compact` hides the "Show" label visually (Handwriting's small text box). Tapping a word opens its readings, meanings and where the books teach it.
  */
-export function ReadOut({ text, lex, full, tag }: { text: string; lex: Lexicon; full: boolean; tag: string }) {
+export function ReadOut({ text, lex, full, tag, compact = false }: { text: string; lex: Lexicon; full: boolean; tag: string; compact?: boolean }) {
   const ids = useId()
   const detailRef = useRef<HTMLHeadingElement>(null)
   const [show, setShow] = useState(shown)
@@ -51,7 +51,7 @@ export function ReadOut({ text, lex, full, tag }: { text: string; lex: Lexicon; 
     <div className="read-out" data-readout={tag}>
       {!full && <p className="note">{READ_OUT.bookOnly}</p>}
       <fieldset className="cam-switches">
-        <legend className="dict-label">{READ_OUT.showLegend}</legend>
+        <legend className={compact ? 'sr-only' : 'dict-label'}>{READ_OUT.showLegend}</legend>
         <label className="cam-switch"><input type="checkbox" role="switch" checked={show.pinyin} onChange={(e) => setShow((s) => ({ ...s, pinyin: e.target.checked }))} /> {READ_OUT.pinyin}</label>
         <label className="cam-switch"><input type="checkbox" role="switch" checked={show.english} onChange={(e) => setShow((s) => ({ ...s, english: e.target.checked }))} /> {READ_OUT.english}</label>
       </fieldset>
