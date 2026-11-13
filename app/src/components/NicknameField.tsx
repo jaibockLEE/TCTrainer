@@ -16,7 +16,8 @@ export function NicknameField({ id, label, value, onChange, emoji, help, inputRe
   help?: string
   inputRef?: Ref<HTMLInputElement>
 }) {
-  const problem = nicknameProblem(value)
+  // An empty box is not an error yet: the help text asks the learner to choose a nickname.
+  const problem = value.trim() ? nicknameProblem(value) : ''
   return (
     <div className="lb-field">
       <label htmlFor={id}>{label}{emoji ? <> <span aria-hidden="true">{emoji}</span></> : null}</label>

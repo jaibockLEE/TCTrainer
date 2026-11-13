@@ -1174,7 +1174,7 @@ export async function boardGroupAdmins() {
         const i = document.querySelector('#lb-join-nick'); const l = document.querySelector('label[for="lb-join-nick"]')
         return { value: i?.value, label: l?.textContent, h: i?.getBoundingClientRect().height, notice: document.querySelector('.lb-join-notice')?.textContent.trim() }
       })
-      check(`join form (${w}px, ${scheme}): "Your nickname" with the emoji, prefilled with the suggestion, 44px, notice kept`, st.value === 'Brave Otter' && /Your nickname/.test(st.label) && /🦦/.test(st.label) && st.h >= 43.5 && st.notice === NOTICE_JOIN, JSON.stringify(st))
+      check(`join form (${w}px, ${scheme}): "Your nickname" with the emoji, empty (nothing made up), 44px, notice kept`, st.value === '' && /Your nickname/.test(st.label) && /🦦/.test(st.label) && st.h >= 43.5 && st.notice === NOTICE_JOIN, JSON.stringify(st))
       await p.type('.lb-code', 'abcd2345')
       await p.$eval('#lb-join-nick', (i) => { i.focus(); i.select() })
       await p.type('#lb-join-nick', 'a')

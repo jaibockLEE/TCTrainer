@@ -48,6 +48,9 @@ export function nameProblem(s: string, max: number): string {
   return ''
 }
 
+/** The nickname field's starting text: the learner's own nickname, never the made-up one (they pick their own). */
+export const ownNickStart = (p: { nickname: string; customNickname?: boolean } | undefined): string => (p?.customNickname ? p.nickname : '')
+
 /** What to send as the avatar when joining: only an offered emoji that differs from the current one. */
 export function joinAvatar(me: BoardMe | null, draft: string | null): string | undefined {
   if (!me || draft === null || draft === me.profile.avatar || !AVATARS.includes(draft)) return undefined
@@ -85,13 +88,14 @@ export const NICKNAME_MAX = 20
 export const nicknameProblem = (s: string): string => nameProblem(s, NICKNAME_MAX)
 
 /**
- * What to send as the nickname when joining: nothing when custom names are off or the learner kept the made-up one
- * (so it stays "made up for you"), else the cleaned text.
+ * What to send as the nickname when joining: nothing when custom names are off or the learner kept the nickname they
+ * chose earlier, else the cleaned text.
  */
 export function joinNickname(me: BoardMe | null, draft: string | null): string | undefined {
   if (!me?.profile.customNamesAllowed || draft === null) return undefined
   const v = cleanName(draft)
-  if (!v || v === me.profile.nickname) return undefined
+  // A learner who has not chosen a nickname yet always sends theirs (the made-up one is never kept for a group).
+  if (!v || (me.profile.customNickname && v === me.profile.nickname)) return undefined
   return v
 }
 

@@ -118,13 +118,13 @@ export async function invite() {
     const { page, fake } = await open(ctx, `#join=${CODE}`, { customNames: true })
     await page.waitForSelector('.lb-invite', { timeout: 10000 })
     const f = '#lb-invite-nick'
-    check('nickname field: labelled "Your nickname" with the emoji, prefilled with the suggestion, editable', await page.evaluate((f) => {
+    check('nickname field: labelled "Your nickname" with the emoji, empty (nothing made up), editable', await page.evaluate((f) => {
       const i = document.querySelector(f); const l = document.querySelector(`label[for="${f.slice(1)}"]`)
-      return !!i && i.value === 'Brave Otter' && !i.readOnly && !i.disabled && /Your nickname/.test(l?.textContent ?? '') && /🦦/.test(l?.textContent ?? '')
+      return !!i && i.value === '' && !i.readOnly && !i.disabled && /Your nickname/.test(l?.textContent ?? '') && /🦦/.test(l?.textContent ?? '')
     }, f))
-    check('nickname field: described by its help text, valid at first, 44px, join allowed', await page.evaluate((f) => {
+    check('nickname field: described by its help text, calm while empty, 44px, join disabled until a nickname is typed', await page.evaluate((f) => {
       const i = document.querySelector(f); const d = document.getElementById(i.getAttribute('aria-describedby'))
-      return !!d && i.getAttribute('aria-invalid') === 'false' && i.getBoundingClientRect().height >= 43.5 && !document.querySelector('.lb-invite button.primary').disabled
+      return !!d && i.getAttribute('aria-invalid') === 'false' && i.getBoundingClientRect().height >= 43.5 && document.querySelector('.lb-invite button.primary').disabled
     }, f))
     check('card: still says plainly that members see nickname, emoji, weekly XP and rank; email never shown', (await page.$eval('.lb-invite .lb-join-notice', (e) => e.textContent.trim())) === NOTICE)
     await page.$eval(f, (i) => { i.focus(); i.select() })
@@ -154,12 +154,14 @@ export async function invite() {
     await page.browserContext().close()
   }
   {
-    // keeping the suggestion untouched sends no nickname at all
+    // a nickname is required: nothing is made up for the learner
     const { page, fake } = await open(ctx, `#join=${CODE}`, { customNames: true })
     await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    check('untouched: Join is disabled and no join was sent', await page.evaluate(() => document.querySelector('.lb-invite button.primary').disabled) && !fake.calls.some((x) => x.path === '/api/board/join'))
+    await page.type('#lb-invite-nick', 'Kai Lee')
     await press(page, 'Join this group', '.lb-invite button')
     await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
-    check('untouched suggestion: join sends just the code', Object.keys(fake.calls.find((x) => x.path === '/api/board/join').body).join() === 'code' && fake.profile.custom === null)
+    check('typed nickname: join sends it with the code', fake.calls.find((x) => x.path === '/api/board/join').body.nickname === 'Kai Lee' && fake.profile.custom === 'Kai Lee')
     await page.browserContext().close()
   }
 
@@ -189,17 +191,14 @@ export async function invite() {
     check('emoji picker: choosing shows in the toggle, the field label and the notice', await page.evaluate(() => /🐯/.test(document.querySelector('.lb-avatar-toggle').textContent) && /🐯/.test(document.querySelector('label[for=lb-invite-nick]').textContent) && /Brave Otter 🐯/.test(document.querySelector('.lb-join-notice').textContent)))
     await page.keyboard.press('Escape')
     check('emoji picker: Escape closes it and focus returns to the toggle', await page.evaluate(() => !document.querySelector('.lb-invite [role=radiogroup]') && document.activeElement === document.querySelector('.lb-avatar-toggle')))
-    await page.click('.lb-invite .lb-shuffle button')
-    check('New suggestion: a new valid nickname and emoji pair, shown in the notice', await page.evaluate(() => {
-      const v = document.querySelector('#lb-invite-nick').value; const a = document.querySelector('.lb-avatar-current').textContent
-      return v.length >= 4 && document.querySelector('#lb-invite-nick').getAttribute('aria-invalid') === 'false' && document.querySelector('.lb-join-notice').textContent.includes(`${v} ${a}`)
-    }))
+    check('no "New suggestion" button: nicknames are never made up', !(await page.$('.lb-invite .lb-shuffle')))
+    await page.type('#lb-invite-nick', 'Kai Lee')
     await page.click('.lb-invite .lb-avatar-toggle')
     await page.click('.lb-invite [role=radio][aria-label=tiger]')
     await press(page, 'Join this group', '.lb-invite button')
     await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
     const j = fake.calls.filter((x) => x.path === '/api/board/join').pop()
-    check('join body carries the chosen avatar (and the shuffled nickname); the profile has it', j.body.avatar === '🐯' && typeof j.body.nickname === 'string' && fake.profile.avatar === '🐯', JSON.stringify(j.body))
+    check('join body carries the chosen avatar (and the typed nickname); the profile has it', j.body.avatar === '🐯' && typeof j.body.nickname === 'string' && fake.profile.avatar === '🐯', JSON.stringify(j.body))
     await page.browserContext().close()
   }
   {
@@ -221,7 +220,7 @@ export async function invite() {
     // custom names off: the picker is still offered, and an unchanged emoji sends no avatar
     const { page, fake } = await open(ctx, `#join=${CODE}`, {})
     await page.waitForSelector('.lb-invite', { timeout: 10000 })
-    check('custom names off: no nickname field, but the emoji picker and New suggestion are there', !(await page.$('#lb-invite-nick')) && !!(await page.$('.lb-invite .lb-avatar-toggle')) && !!(await page.$('.lb-invite .lb-shuffle button')))
+    check('custom names off: no nickname field, but the emoji picker is there', !(await page.$('#lb-invite-nick')) && !!(await page.$('.lb-invite .lb-avatar-toggle')) && !(await page.$('.lb-invite .lb-shuffle')))
     await press(page, 'Join this group', '.lb-invite button')
     await page.waitForFunction(() => /You joined Class 3B/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
     check('untouched emoji: join sends only the code', Object.keys(fake.calls.find((x) => x.path === '/api/board/join').body).join() === 'code')

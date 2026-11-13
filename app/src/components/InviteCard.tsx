@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { clearPendingInvite, usePendingInvite } from '../lib/invite'
 import { joinWithCode, type BoardFailure, type BoardState } from '../lib/leaderboard'
-import { cleanName, failureCopy, joinAvatar, joinNickname, joinNotice, nicknameProblem, showCode } from './leaderboardModel'
+import { ownNickStart, cleanName, failureCopy, joinAvatar, joinNickname, joinNotice, nicknameProblem, showCode } from './leaderboardModel'
 import { JoinIdentity } from './JoinIdentity'
 import './leaderboard.css'
 
@@ -41,7 +41,7 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
 
   const p = s.me?.profile
   const choose = !!p?.customNamesAllowed
-  const nick = draft ?? p?.nickname ?? ''
+  const nick = draft ?? ownNickStart(p)
   const problem = choose ? nicknameProblem(nick) : ''
   const shownNick = choose ? cleanName(nick) || p?.nickname : p?.nickname
   const avatar = avDraft ?? p?.avatar ?? ''

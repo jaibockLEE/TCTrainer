@@ -2,7 +2,7 @@
 // smallest data-fit level (0 = full size) at which its content fits, and CSS turns the level into a size factor --k.
 
 /** How many smaller levels there are after full size (lesson.css: 1 = 0.86, 2 = 0.74, 3 = 0.64). */
-export const FIT_LEVELS = 3
+export const FIT_LEVELS = 5
 
 /** True when the element's content is taller than the element (it would scroll). */
 export const overflows = (el: HTMLElement) => el.scrollHeight > el.clientHeight + 1

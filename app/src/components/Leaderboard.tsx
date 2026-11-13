@@ -5,7 +5,7 @@ import {
   type BoardGroup, type BoardMe, type BoardRow, type BoardState, type BoardView, type ManagedGroup,
 } from '../lib/leaderboard'
 import {
-  CODE_LENGTH, asOfText, canAddGroup, canAdmin, cleanName, codeComplete, daysText, failureCopy, joinAvatar, joinNickname, joinNotice, membersLine, nameProblem, nicknameProblem,
+  CODE_LENGTH, asOfText, canAddGroup, canAdmin, cleanName, codeComplete, daysText, failureCopy, joinAvatar, joinNickname, joinNotice, ownNickStart, membersLine, nameProblem, nicknameProblem,
   normaliseCode, rankText, roleLabel, routeAtLevel, routeDepth, routeUp, screenFor, segmentRows, showCode, weekHeadline,
   type AdminSub, type FriendsRoute,
 } from './leaderboardModel'
@@ -78,7 +78,7 @@ function JoinForm({ s, say, headId }: { s: BoardState; say: (m: string) => void;
   const nickRef = useRef<HTMLInputElement>(null)
   const p = s.me?.profile
   const choose = !!p?.customNamesAllowed
-  const nick = draft ?? p?.nickname ?? ''
+  const nick = draft ?? ownNickStart(p)
   const avatar = avDraft ?? p?.avatar ?? ''
   const problem = choose ? nicknameProblem(nick) : ''
   const submit = async (e: React.FormEvent) => {

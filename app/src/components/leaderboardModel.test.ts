@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { AVATARS, AVATAR_NAMES } from '@shared'
 import type { BoardMe, BoardRow } from '../lib/leaderboard'
 import {
-  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, avatarKeyTarget, joinAvatar, suggestPair, joinNickname, joinNotice, nicknameProblem, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
+  addDays, agoText, asOfText, canAddGroup, cleanName, canAdmin, codeComplete, currentWeekUtc, failureCopy, avatarKeyTarget, joinAvatar, ownNickStart, suggestPair, joinNickname, joinNotice, nicknameProblem, memberActions, membersLine, nameProblem, normaliseCode, pickManaged,
   rankText, roleLabel, screenFor, segmentRows, showCode, showFriendsTab, weekChoices, weekHeadline,
 } from './leaderboardModel'
 
@@ -167,11 +167,17 @@ describe('group admin tools', () => {
     const me = (customNamesAllowed: boolean, nickname = 'Quick Panda', customNickname = false) =>
       ({ profile: { nickname, defaultNickname: 'Quick Panda', customNickname, avatar: '🐼', customNamesAllowed } }) as unknown as BoardMe
     expect(joinNickname(me(true), null)).toBeUndefined()
-    expect(joinNickname(me(true), 'Quick Panda')).toBeUndefined()
+    expect(joinNickname(me(true), 'Quick Panda')).toBe('Quick Panda') // the made-up name is not kept for a group
+    expect(joinNickname(me(true, 'Lucky Ann', true), 'Lucky Ann')).toBeUndefined() // their own earlier choice is
     expect(joinNickname(me(true), '  Lucky   Ann ')).toBe('Lucky Ann')
     expect(joinNickname(me(false), 'Lucky Ann')).toBeUndefined()
     expect(joinNickname(me(true), '   ')).toBeUndefined()
     expect(joinNickname(null, 'Lucky Ann')).toBeUndefined()
+  })
+  it('the nickname field starts empty unless the learner already chose one', () => {
+    expect(ownNickStart({ nickname: 'Quick Panda', customNickname: false })).toBe('')
+    expect(ownNickStart({ nickname: 'Lucky Ann', customNickname: true })).toBe('Lucky Ann')
+    expect(ownNickStart(undefined)).toBe('')
   })
   it('emoji picker keys: arrows wrap, Home/End jump, other keys are left alone', () => {
     expect(avatarKeyTarget('ArrowRight', 0, 24)).toBe(1)

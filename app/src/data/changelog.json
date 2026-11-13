@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-11-12",
+    "title": "Choose your own nickname",
+    "items": [
+      "When you join a group you now type your own nickname instead of getting a made-up one.",
+      "Today on the Study tab now fits on one screen on small phones too.",
+      "Pages that already fit on one screen no longer bounce or scroll when you swipe."
+    ]
+  },
+  {
+    "date": "2026-11-12",
     "title": "Every screen stays in place",
     "items": [
       "Progress, Friends, Settings and Help now fit on one screen too.",

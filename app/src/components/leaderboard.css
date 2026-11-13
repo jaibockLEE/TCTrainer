@@ -129,7 +129,6 @@
 .lb-avatar-opt.is-on { border-color: var(--accent); background: var(--surface-2); }
 .lb-avatar-opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .lb-avatar-tick { position: absolute; right: 2px; bottom: 0; font-size: 0.7rem; font-weight: 700; }
-.lb-shuffle { margin: 4px 0; }
 .lb-rename { margin: 8px 0 0; min-width: 0; }
 .lb-rename .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .lb-nick-problem { color: var(--again); font-weight: 600; }
