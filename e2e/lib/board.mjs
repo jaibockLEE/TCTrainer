@@ -722,6 +722,7 @@ export async function board() {
       await toJoinForm(p)
       check(`join form fits inside the viewport, 44px targets (${w}px, ${scheme})`, await p.$$eval('.lb-join-notice, .lb button, .lb input.lb-code', (els) => els.filter((e) => e.offsetParent).every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth + 0.5 && (e.matches('.lb-join-notice') || r.height >= 43.5) })))
       await p.type('.lb-code', 'abcd2345')
+      if (await p.$('#lb-join-nick')) await p.type('#lb-join-nick', 'Kai Lee')
       await click(p, 'Join group')
       await p.waitForSelector('table.lb-table')
       check(`no horizontal overflow, board (${w}px, ${scheme})`, await noOverflow(p))
@@ -754,6 +755,7 @@ export async function board() {
       check(`plain user (${w}px): calm copy tells them to ask for a code`, /Ask your teacher or group admin for a code/.test(t ?? ''))
       check(`plain user (${w}px): no horizontal overflow`, await noOverflow(p))
       await p.type('.lb-code', 'abcd2345')
+      if (await p.$('#lb-join-nick')) await p.type('#lb-join-nick', 'Kai Lee')
       await click(p, 'Join group')
       await p.waitForSelector('table.lb-table')
       await click(p, 'Friends settings')
@@ -865,6 +867,7 @@ async function joinClass(p) {
   await p.waitForSelector('section.lb #lb-step-h')
   await toJoinForm(p)
   await p.type('.lb-code', 'abcd2345')
+      if (await p.$('#lb-join-nick')) await p.type('#lb-join-nick', 'Kai Lee')
   await click(p, 'Join group')
   await p.waitForSelector('table.lb-table', { timeout: 6000 })
 }

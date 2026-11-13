@@ -55,7 +55,7 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
     if (res.ok) { clearPendingInvite(); say(`You joined ${res.data.name}.`); return }
     // A refused nickname must not throw the invite away: the link is fine, the name needs another try.
     if (res.kind === 'bad_request' && (sent || sentAv)) {
-      setErr(sent ? 'That nickname cannot be used. Please try another one.' : 'That emoji cannot be used. Please pick another one.')
+      setErr(sent && sentAv ? 'That nickname or emoji cannot be used. Please try another.' : sent ? 'That nickname cannot be used. Please try another one.' : 'That emoji cannot be used. Please pick another one.')
       if (sent) nickRef.current?.focus()
       return
     }

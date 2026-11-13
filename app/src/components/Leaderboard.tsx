@@ -90,7 +90,7 @@ function JoinForm({ s, say, headId }: { s: BoardState; say: (m: string) => void;
     const res = await joinWithCode(code, sent, sentAv)
     if (res.ok) { say(`You joined ${res.data.name}.`); setCode(''); setDraft(null); setAvDraft(null) }
     else if (res.kind === 'bad_request' && (sent || sentAv)) {
-      setErr(sent ? 'That nickname cannot be used. Please try another one.' : 'That emoji cannot be used. Please pick another one.')
+      setErr(sent && sentAv ? 'That nickname or emoji cannot be used. Please try another.' : sent ? 'That nickname cannot be used. Please try another one.' : 'That emoji cannot be used. Please pick another one.')
       if (sent) nickRef.current?.focus()
     }
     else setErr(failureCopy(res.kind))

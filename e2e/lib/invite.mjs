@@ -207,6 +207,7 @@ export async function invite() {
     await page.waitForSelector('.lb-invite', { timeout: 10000 })
     await page.click('.lb-invite .lb-avatar-toggle')
     await page.click('.lb-invite [role=radio][aria-label=tiger]')
+    await page.type('#lb-invite-nick', 'Kai Lee')
     await press(page, 'Join this group', '.lb-invite button')
     await page.waitForFunction(() => /emoji cannot be used/.test(document.querySelector('.lb-invite')?.innerText ?? ''), { timeout: 8000 })
     check('server refuses the emoji: nothing joined, the invite and the picker stay', fake.groups.length === 0 && (await stored(page)) !== null && !!(await page.$('.lb-invite [role=radiogroup]')))
