@@ -1,30 +1,37 @@
 import { describe, expect, it } from 'vitest'
 import type { BoardData, FocusSettings } from '../lib/leaderboard'
 import type { LessonIndexEntry } from '../lib/lesson/load'
-import { booksOf, canSaveFocus, draftFromSettings, entryFor, focusLessonsOf, focusOn, focusSupportLine, lessonLabel, lessonLabelPlain, savedMessage, slideAt, practiceRows, slidesFor, toggleChapter, upcomingNote } from './focusModel'
+import { booksOf, canSaveFocus, draftFromSettings, entryFor, focusGroupsOf, focusOn, focusSupportLine, lessonLabel, lessonLabelPlain, savedMessage, slideAt, practiceRows, slidesFor, toggleChapter, upcomingNote } from './focusModel'
 
 describe('Study tab carousel model', () => {
-  const g = (enabled: boolean, lessons: string[]) => ({ focus: { enabled, lessons } })
-  it('merges the focus of switched-on groups without repeats, in lesson order', () => {
-    expect(focusLessonsOf([g(true, ['2-4', '2-3']), g(false, ['9-9']), g(true, ['2-3', '1-1', 'bogus'])])).toEqual(['1-1', '2-3', '2-4'])
-    expect(focusLessonsOf(null)).toEqual([])
-    expect(focusLessonsOf([])).toEqual([])
+  const g = (id: string, enabled: boolean, lessons: string[]) => ({ id, name: 'Class ' + id, focus: { enabled, lessons } })
+  it('gives each switched-on group its own card with its own lessons in lesson order', () => {
+    expect(focusGroupsOf([g('a', true, ['2-4', '2-3']), g('b', false, ['9-9']), g('c', true, ['2-3', '1-1', 'bogus', '2-3'])])).toEqual([
+      { id: 'a', name: 'Class a', lessons: ['2-3', '2-4'] },
+      { id: 'c', name: 'Class c', lessons: ['1-1', '2-3'] },
+    ])
+    expect(focusGroupsOf([g('a', true, ['bogus'])])).toEqual([])
+    expect(focusGroupsOf(null)).toEqual([])
+    expect(focusGroupsOf([])).toEqual([])
+  })
+  it('puts one focus slide per group first', () => {
+    expect(slidesFor({ focus: [{ id: 'a' }, { id: 'b' }], hasContinue: true })).toEqual(['focus:a', 'focus:b', 'continue', 'goal'])
   })
   it('shows the focus slide first when there is one, and only the continue slide when there is no focus', () => {
-    expect(slidesFor({ focus: ['2-3'], hasContinue: true })).toEqual(['focus', 'continue', 'goal'])
+    expect(slidesFor({ focus: [{ id: 'a' }], hasContinue: true })).toEqual(['focus:a', 'continue', 'goal'])
     expect(slidesFor({ focus: [], hasContinue: true })).toEqual(['continue', 'goal'])
     expect(slidesFor({ focus: [], hasContinue: false })).toEqual(['goal'])
   })
   it('puts the practice slide last, and only when a lesson is finished', () => {
-    expect(slidesFor({ focus: ['2-3'], hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'goal', 'practice'])
+    expect(slidesFor({ focus: [{ id: 'a' }], hasContinue: true, hasPractice: true })).toEqual(['focus:a', 'continue', 'goal', 'practice'])
     expect(slidesFor({ focus: [], hasContinue: true, hasPractice: true })).toEqual(['continue', 'goal', 'practice'])
-    expect(slidesFor({ focus: ['2-3'], hasContinue: true, hasPractice: false })).toEqual(['focus', 'continue', 'goal'])
+    expect(slidesFor({ focus: [{ id: 'a' }], hasContinue: true, hasPractice: false })).toEqual(['focus:a', 'continue', 'goal'])
   })
   it('always has the goal slide, between continue and practice, whatever else is missing', () => {
     expect(slidesFor({ focus: [], hasContinue: false, hasPractice: false })).toEqual(['goal'])
     expect(slidesFor({ focus: [], hasContinue: false, hasPractice: true })).toEqual(['goal', 'practice'])
-    expect(slidesFor({ focus: ['1-1'], hasContinue: false })).toEqual(['focus', 'goal'])
-    expect(slidesFor({ focus: ['1-1'], hasContinue: true, hasPractice: true })).toEqual(['focus', 'continue', 'goal', 'practice'])
+    expect(slidesFor({ focus: [{ id: 'a' }], hasContinue: false })).toEqual(['focus:a', 'goal'])
+    expect(slidesFor({ focus: [{ id: 'a' }], hasContinue: true, hasPractice: true })).toEqual(['focus:a', 'continue', 'goal', 'practice'])
   })
   it('orders finished lessons by lowest mastery, caps the rows and counts them all', () => {
     const e = (book: number, lesson: number) => ({ id: `${book}-${lesson}`, book, lesson, title: { zh: '', pinyin: '', en: '' } }) as LessonIndexEntry

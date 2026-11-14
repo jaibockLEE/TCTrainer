@@ -87,22 +87,26 @@ export const focusOn = (g: { focus?: { enabled: boolean } } | undefined): boolea
 
 // ---- the Study tab carousel ---------------------------------------------------------------------------
 
-/** The lessons to practice this week across all of a learner's groups: switched-on groups only, no repeats, in book/lesson order. */
-export function focusLessonsOf(groups: readonly { focus: { enabled: boolean; lessons: string[] } }[] | null | undefined): string[] {
-  const seen = new Set<string>()
+export interface GroupFocusCard { id: string; name: string; lessons: string[] }
+
+/** One card per group of the learner's that has its weekly lessons switched on: that group's lessons (valid ids, book/lesson order). Groups keep their own order. */
+export function focusGroupsOf(groups: readonly { id: string; name: string; focus: { enabled: boolean; lessons: string[] } }[] | null | undefined): GroupFocusCard[] {
+  const out: GroupFocusCard[] = []
   for (const g of groups ?? []) {
     if (!g.focus.enabled) continue
-    for (const id of g.focus.lessons) if (parseLessonId(id)) seen.add(id)
+    const lessons = [...new Set(g.focus.lessons.filter((id) => parseLessonId(id)))].sort(compareLessonIds).slice(0, MAX_FOCUS_LESSONS)
+    if (lessons.length) out.push({ id: g.id, name: g.name, lessons })
   }
-  return [...seen].sort(compareLessonIds).slice(0, MAX_FOCUS_LESSONS)
+  return out
 }
 
-export type SlideId = 'focus' | 'continue' | 'goal' | 'practice'
+/** A slide: 'focus:<group id>' (one per group), or one of the fixed ones. */
+export type SlideId = `focus:${string}` | 'continue' | 'goal' | 'practice'
+export const isFocusSlide = (s: SlideId): s is `focus:${string}` => s.startsWith('focus:')
 
-/** Which slides the carousel shows, in order: the focus (when there is one), "pick up where you left off", then "practice a previous lesson" (only when a lesson is finished). */
-export function slidesFor(o: { focus: readonly string[]; hasContinue: boolean; hasPractice?: boolean }): SlideId[] {
-  const out: SlideId[] = []
-  if (o.focus.length > 0) out.push('focus')
+/** Which slides the carousel shows, in order: one focus card per group that has one, "pick up where you left off", today's goal, then "practice a previous lesson" (only when a lesson is finished). */
+export function slidesFor(o: { focus: readonly { id: string }[]; hasContinue: boolean; hasPractice?: boolean }): SlideId[] {
+  const out: SlideId[] = o.focus.map((g) => `focus:${g.id}` as const)
   if (o.hasContinue) out.push('continue')
   out.push('goal')
   if (o.hasPractice) out.push('practice')

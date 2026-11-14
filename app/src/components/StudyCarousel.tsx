@@ -11,7 +11,7 @@ import { useSettings } from '../lib/settings'
 import { lessonKey } from '../lib/vocab'
 import { FocusCard } from './Focus'
 import { GoalSlide } from './GoalSlide'
-import { focusLessonsOf, practiceRows, slideAt, slidesFor, type SlideId } from './focusModel'
+import { focusGroupsOf, type GroupFocusCard, isFocusSlide, practiceRows, slideAt, slidesFor, type SlideId } from './focusModel'
 import { chooseSuggestion, formatPct, lessonMasteryView } from './masteryView'
 import { showFriendsTab } from './leaderboardModel'
 import { prefersReducedMotion } from './xpView'
@@ -30,10 +30,10 @@ interface Props {
 }
 
 /**
- * The weekly focus of the learner's groups. Only fetched when the Friends feature is on and the learner is signed in;
+ * The weekly focus of each of the learner's groups (one card per group). Only fetched when the Friends feature is on and the learner is signed in;
  * the last answer is read from the cache first, so it shows offline and never holds up the page.
  */
-function useWeeklyFocus(): string[] {
+function useWeeklyFocus(): GroupFocusCard[] {
   const auth = useAuth()
   const on = showFriendsTab(auth.config.leaderboard, auth.status)
   const lb = useLeaderboard()
@@ -43,7 +43,7 @@ function useWeeklyFocus(): string[] {
     void refreshBoard().catch(() => {})
   }, [on])
   const me = on ? lb.me ?? cached : null
-  return focusLessonsOf(me?.groups)
+  return useMemo(() => focusGroupsOf(me?.groups), [me])
 }
 
 /**
@@ -108,9 +108,9 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
       >
         {/* Slides that are not showing are inert: out of the tab order and the accessibility tree (arrows, dots and the arrow keys move between them). */}
         {slides.map((s, i) => (
-          <div key={s} className="car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} data-slide={s} inert={count > 1 && i !== at}>
-            {s === 'focus' ? (
-              <FocusCard slide lessons={focus} index={index} onGuided={onGuided} />
+          <div key={s} className="car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} data-slide={isFocusSlide(s) ? 'focus' : s} inert={count > 1 && i !== at}>
+            {isFocusSlide(s) ? (
+              <FocusCard slide groupId={s.slice(6)} groupName={focus.find((g) => g.id === s.slice(6))?.name} lessons={focus.find((g) => g.id === s.slice(6))?.lessons ?? []} index={index} onGuided={onGuided} />
             ) : s === 'goal' ? (
               <GoalSlide dailyGoal={dailyGoal} onChangeGoal={onChangeGoal} />
             ) : s === 'practice' ? (

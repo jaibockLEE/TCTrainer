@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-11-14",
+    "title": "A weekly lessons card for each group",
+    "items": [
+      "If you are in more than one group, each group's weekly lessons now get their own card on the Study page.",
+      "Each card says which group the lessons are from."
+    ]
+  },
+  {
+    "date": "2026-11-14",
     "title": "Clearer speaking results",
     "items": [
       "If your device's speech model hears only noise, you now see \"No Chinese words were recognised\" instead of strange letters."

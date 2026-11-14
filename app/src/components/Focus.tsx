@@ -25,6 +25,9 @@ interface FocusCardProps {
   /** A group whose focus to show, or `lessons` directly (the Study tab merges the focus of all of the learner's groups). */
   group?: BoardGroup
   lessons?: string[]
+  /** Study tab slide: which group this card is for (unique heading id) and its name. */
+  groupId?: string
+  groupName?: string
   /** The guided-lesson index when the caller already has it (saves a second load). */
   index?: LessonIndexEntry[]
   onGuided: (book: number, lesson: number) => void
@@ -33,13 +36,15 @@ interface FocusCardProps {
 }
 
 /** "This week's lessons": the lessons the group is working on, each with a way straight into its guided lesson. */
-export function FocusCard({ group, lessons: given, index: givenIndex, onGuided, slide = false }: FocusCardProps) {
+export function FocusCard({ group, lessons: given, groupId, groupName, index: givenIndex, onGuided, slide = false }: FocusCardProps) {
   const index = useLessonIndex(givenIndex)
   const lessons = given ?? group?.focus.lessons ?? []
+  const hid = slide ? `home-focus-h-${groupId ?? 'x'}` : 'lb-focus-h'
+  const who = groupName ? `${groupName} is` : 'Your group is'
   return (
-    <section className={slide ? 'focus-slide-card' : 'lb-card lb-focus'} aria-labelledby={slide ? 'home-focus-h' : 'lb-focus-h'}>
-      {slide ? <h2 id="home-focus-h" className="focus-slide-h">{WEEKLY.thisWeeksLessons}</h2> : <h3 id="lb-focus-h">{WEEKLY.thisWeeksLessons}</h3>}
-      <p className="note small">{lessons.length === 1 ? 'Your group is working on this lesson.' : 'Your group is working on these lessons.'}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
+    <section className={slide ? 'focus-slide-card' : 'lb-card lb-focus'} aria-labelledby={hid}>
+      {slide ? <h2 id={hid} className="focus-slide-h">{WEEKLY.thisWeeksLessons}</h2> : <h3 id={hid}>{WEEKLY.thisWeeksLessons}</h3>}
+      <p className="note small">{lessons.length === 1 ? `${who} working on this lesson.` : `${who} working on these lessons.`}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
       <ul className="lb-focus-list">
         {lessons.map((id) => {
           const entry = entryFor(index, id)
