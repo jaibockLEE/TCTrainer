@@ -38,7 +38,7 @@ export function SpeechResult({ words, verdict, score }: { words: SpeechMatch | n
           <SpokenChars match={words} />
           <p className="sp-key" aria-hidden="true"><span>✓ heard</span><span>≈ sounded like it</span><span>✗ not heard</span></p>
           <p className="sp-heard-text">
-            {words.recognized ? <>Heard: <span lang="zh-TW">{words.recognized}</span></> : 'No words were recognised.'}
+            {/[\p{Script=Han}\d]/u.test(words.recognized) ? <>Heard: <span lang="zh-TW">{words.recognized}</span></> : 'No Chinese words were recognised.'}
           </p>
         </>
       )}

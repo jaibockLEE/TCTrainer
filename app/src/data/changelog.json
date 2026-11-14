@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-11-14",
+    "title": "Clearer speaking results",
+    "items": [
+      "If your device's speech model hears only noise, you now see \"No Chinese words were recognised\" instead of strange letters."
+    ]
+  },
+  {
     "date": "2026-11-12",
     "title": "Choose your own nickname",
     "items": [
