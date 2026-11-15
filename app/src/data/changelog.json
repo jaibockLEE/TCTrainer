@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-11-15",
+    "title": "Feedback, and TC Trainer in Chinese",
+    "items": [
+      "Tap Feedback at the top of the Study page to tell us what works, what doesn't, or what you'd like.",
+      "You can now switch the app's menus to Traditional Chinese (Taiwan) in Settings, under Display.",
+      "Some screens are still in English while the rest is being translated. Lesson content stays as it is in the books.",
+      "The Help page has an English and 中文 switch for the guides. The Chinese guides are coming soon."
+    ]
+  },
+  {
+    "date": "2026-11-15",
     "title": "Zoom in on camera photos",
     "items": [
       "In the Camera tool you can now zoom in on your photo by pinching or with the + and − buttons.",

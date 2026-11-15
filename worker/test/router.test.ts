@@ -122,7 +122,7 @@ describe('migrations', () => {
     db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_%' ESCAPE '\\' ORDER BY name").all().map((r) => String(r.name))
 
   it('create every table', () => {
-    expect(tables(sqliteDb().sqlite)).toEqual(['admin_grants', 'group_focus', 'groups', 'memberships', 'otp', 'pages', 'profiles', 'rate', 'reports', 'sessions', 'teacher_requests', 'user_lesson_weeks', 'users', 'weekly_scores'])
+    expect(tables(sqliteDb().sqlite)).toEqual(['admin_grants', 'feedback', 'group_focus', 'groups', 'memberships', 'otp', 'pages', 'profiles', 'rate', 'reports', 'sessions', 'teacher_requests', 'user_lesson_weeks', 'users', 'weekly_scores'])
   })
 
   it('can be run twice safely', () => {
@@ -130,7 +130,7 @@ describe('migrations', () => {
     const files = readdirSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations')).filter((f) => f.endsWith('.sql')).sort()
     expect(applyMigrations(sqlite)).toEqual(files)
     expect(applyMigrations(sqlite)).toEqual([])
-    expect(tables(sqlite)).toHaveLength(14)
+    expect(tables(sqlite)).toHaveLength(15)
   })
 
   it('support the Db interface (insert, first, all, batch, cascade)', async () => {

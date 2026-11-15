@@ -32,6 +32,18 @@ export interface HelpManifest { site: string; guides: HelpGuide[]; booklets: Hel
 export const HELP_MANIFEST_URL = '/help/guides.json'
 const CACHE_KEY = 'tctrainer.help.v1'
 
+/** The guides come in English and in Mandarin as used in Taiwan (guides/README.md: `npm run guides -- --lang=zh-TW`). */
+export type HelpLang = 'en' | 'zh-TW'
+/** Each language has its own manifest; the English one keeps its old address. */
+export const helpManifestUrl = (lang: HelpLang): string => (lang === 'en' ? HELP_MANIFEST_URL : `/help/guides.${lang}.json`)
+const cacheKeyFor = (lang: HelpLang) => (lang === 'en' ? CACHE_KEY : `${CACHE_KEY}.${lang}`)
+const LANG_KEY = 'tctrainer.help.lang'
+/** The guide language last chosen on the Help page, else the app's own language. */
+export function savedHelpLang(appLang: HelpLang): HelpLang {
+  try { const v = localStorage.getItem(LANG_KEY); return v === 'en' || v === 'zh-TW' ? v : appLang } catch { return appLang }
+}
+export function saveHelpLang(lang: HelpLang): void { try { localStorage.setItem(LANG_KEY, lang) } catch { /* storage unavailable */ } }
+
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const str = (v: unknown, max = 600): string | null => (typeof v === 'string' && v.trim() !== '' && v.length <= max ? v : null)
 /** Same-site help files only: no other host, no protocol tricks, no path climbing. */
@@ -100,9 +112,10 @@ export function formatDuration(seconds: number): string {
 }
 
 /** Fetches the manifest; the last good copy is kept so the text steps still show offline. */
-export async function loadHelpManifest(fetchFn: typeof fetch = fetch): Promise<{ manifest: HelpManifest; cached: boolean } | null> {
+export async function loadHelpManifest(fetchFn: typeof fetch = fetch, lang: HelpLang = 'en'): Promise<{ manifest: HelpManifest; cached: boolean } | null> {
+  const CACHE_KEY = cacheKeyFor(lang)
   try {
-    const res = await fetchFn(HELP_MANIFEST_URL, { cache: 'no-cache' })
+    const res = await fetchFn(helpManifestUrl(lang), { cache: 'no-cache' })
     if (res.ok) {
       const manifest = parseHelpManifest(await res.json())
       if (manifest) {

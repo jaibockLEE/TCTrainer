@@ -1,0 +1,666 @@
+{
+  "version": 1,
+  "lang": "zh-TW",
+  "site": "https://tctrainer.app",
+  "guides": [
+    {
+      "id": "install",
+      "title": "安裝到 iPhone 或 Android 手機",
+      "audience": "both",
+      "audienceLabel": "給學習者和老師",
+      "for": "everyone",
+      "summary": "把 TC Trainer 圖示放到主畫面，就能像其他 App 一樣打開。圖片是示意圖。",
+      "illustrative": true,
+      "pdf": "/help/zh-TW/pdf/install.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "iPhone：打開 Safari，前往 tctrainer.app。",
+          "detail": "請用 Safari，就是藍色指南針的圖示。iPhone 上的其他瀏覽器可能沒有「加入主畫面」。"
+        },
+        {
+          "n": 2,
+          "text": "iPhone：點畫面下方的「分享」按鈕。",
+          "detail": "它是一個方框，上面有一個往上的箭頭。"
+        },
+        {
+          "n": 3,
+          "text": "iPhone：往下滑清單，點「加入主畫面」。",
+          "detail": "如果看不到，用手指把清單往上滑。"
+        },
+        {
+          "n": 4,
+          "text": "iPhone：點右上角的「新增」。",
+          "detail": "名稱可以保留 TC Trainer。"
+        },
+        {
+          "n": 5,
+          "text": "iPhone：在主畫面找到 TC 圖示，點一下。",
+          "detail": "以後都從這個圖示打開 TC Trainer。"
+        },
+        {
+          "n": 6,
+          "text": "Android：打開 Chrome，前往 tctrainer.app，點右上角的三個點。",
+          "detail": "有些手機的三個點在畫面下方。"
+        },
+        {
+          "n": 7,
+          "text": "Android：點「安裝應用程式」或「加到主畫面」。",
+          "detail": "每支手機的文字可能不一樣。兩個都會把圖示放到主畫面。"
+        },
+        {
+          "n": 8,
+          "text": "Android：點「安裝」。"
+        },
+        {
+          "n": 9,
+          "text": "Android：點主畫面上的 TC 圖示，打開 App。",
+          "detail": "圖示可能要等一下才會出現。請看看主畫面的最後一頁。"
+        }
+      ]
+    },
+    {
+      "id": "first-lesson",
+      "title": "你的第一課",
+      "audience": "learner",
+      "audienceLabel": "給學習者",
+      "for": "everyone",
+      "summary": "聽一聽、點選答案、保住愛心，上完一課就能得到 XP。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/first-lesson.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "打開 TC Trainer，在「從這裡開始」卡片上點「開始」。",
+          "detail": "這張卡片在「學習」頁的「今天」裡。「開始」會幫你打開下一課。"
+        },
+        {
+          "n": 2,
+          "text": "這張卡片說明你要學什麼。點「Continue」。",
+          "detail": "上面的五顆愛心是你的生命。只有答錯時才會少一顆。"
+        },
+        {
+          "n": 3,
+          "text": "點「Play all」聽整段對話。",
+          "detail": "先聽就好。每一句下面有英文。現在不用每個字都懂。"
+        },
+        {
+          "n": 4,
+          "text": "「Continue」變成深紅色時，點它。",
+          "detail": "聽完一次之前，「Continue」都是灰色的。"
+        },
+        {
+          "n": 5,
+          "text": "點每個新單字聽發音，再點「Continue」。",
+          "detail": "聽完每個字就大聲唸出來。點烏龜可以聽慢速版。"
+        },
+        {
+          "n": 6,
+          "text": "有題目了！先聽，再點意思。這次故意選錯。",
+          "detail": "點喇叭可以再聽一次。選你覺得對的英文意思。"
+        },
+        {
+          "n": 7,
+          "text": "答錯會少一顆愛心，App 會顯示正確答案。點「Continue」。",
+          "detail": "每次作答後，不管對錯，App 都會再唸一次這個字。這個字之後還會出現，別擔心。"
+        },
+        {
+          "n": 8,
+          "text": "下一題。點正確的答案。",
+          "detail": "答對時畫面會變綠色，還能得到 XP。"
+        },
+        {
+          "n": 9,
+          "text": "綠色表示答對了。再聽一次這個字，然後點「Continue」。"
+        },
+        {
+          "n": 10,
+          "text": "繼續做到最後。一課大約 10 分鐘。",
+          "detail": "隨時可以點上面的 X 停下來。App 會記得你做到哪裡。"
+        },
+        {
+          "n": 11,
+          "text": "做得好！這裡顯示你的 XP。點「Done」。",
+          "detail": "XP 是練習得到的點數，會填滿「學習」頁上的等級條。"
+        }
+      ]
+    },
+    {
+      "id": "daily-routine",
+      "title": "每天的習慣：複習到期單字、目標和連續天數",
+      "audience": "learner",
+      "audienceLabel": "給學習者",
+      "for": "everyone",
+      "summary": "每天幾分鐘：複習到期的單字，達成目標，保持連續天數。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/daily-routine.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "火焰是你的連續天數：連續達成目標的天數。",
+          "detail": "它在「學習」頁的最上面。每天來一下就能保持下去。"
+        },
+        {
+          "n": 2,
+          "text": "「學習」會先打開「今天」。這裡顯示你的等級和本週 XP。",
+          "detail": "「學習」上面有三個部分：「今天」、「練習」和「課程」。每個部分都在一個畫面裡。"
+        },
+        {
+          "n": 3,
+          "text": "把卡片列往左滑，可以看更多卡片。也可以點箭頭。",
+          "detail": "卡片列有你上次學的課、今天的目標和可以練習的課程。你加入的每個群組，都會多一張每週課程卡片。"
+        },
+        {
+          "n": 4,
+          "text": "「今天的目標」有三個部分。全部完成才能保持連續天數。",
+          "detail": "三個部分是：複習到期的單字、做一次口說、書寫或課程，以及答完每天的題數。"
+        },
+        {
+          "n": 5,
+          "text": "在「複習」下面，點「複習 12 個到期單字」。這些字可以再練習了。",
+          "detail": "數字是還在等你的單字數。顯示「沒有要複習的字」時，今天就完成了。"
+        },
+        {
+          "n": 6,
+          "text": "先想想答案，再點「Show answer」。"
+        },
+        {
+          "n": 7,
+          "text": "答對了就點「Knew it」，沒答對就點「Not yet」。",
+          "detail": "請誠實回答。App 會讓難的字早一點再出現。"
+        },
+        {
+          "n": 8,
+          "text": "想先停下來，就點 X。你的答案都會儲存。"
+        },
+        {
+          "n": 9,
+          "text": "「練習易錯字」可以多練你常答錯的字。"
+        }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "title": "登入，在每台裝置上保留你的進度",
+      "audience": "both",
+      "audienceLabel": "給學習者和老師",
+      "for": "everyone",
+      "summary": "用你的 Email 儲存進度，在第二支手機或電腦上也能打開。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/sign-in.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "點「設定」。",
+          "detail": "帳號不是必要的。沒有帳號也能用 App。"
+        },
+        {
+          "n": 2,
+          "text": "點「帳號」。"
+        },
+        {
+          "n": 3,
+          "text": "點「Email address」欄位，輸入你的 Email。",
+          "detail": "請用你自己的 Email。我們只用它寄登入碼給你。"
+        },
+        {
+          "n": 4,
+          "text": "勾選「I am 13 or older」，表示你滿 13 歲。",
+          "detail": "帳號只給 13 歲以上的人使用。"
+        },
+        {
+          "n": 5,
+          "text": "點「Send code」。"
+        },
+        {
+          "n": 6,
+          "text": "打開你的 Email，找到 6 個數字，輸入在這裡。",
+          "detail": "信是 TC Trainer 寄的。如果找不到，請看看垃圾郵件。登入碼過一下子就會失效。6 個數字都輸入後，就登入了。"
+        },
+        {
+          "n": 7,
+          "text": "你已經登入了。你的進度現在會存到帳號裡。"
+        },
+        {
+          "n": 8,
+          "text": "「Sync now」會儲存進度，並取得其他裝置上的進度。",
+          "detail": "有網路時它也會自動同步。只有想馬上同步時才需要點「Sync now」。"
+        },
+        {
+          "n": 9,
+          "text": "在第二台裝置打開 TC Trainer，點「設定」、「帳號」，用同一個 Email 登入。",
+          "detail": "你的課程、單字和連續天數都會帶過來。每台裝置都用同一個 Email。"
+        }
+      ]
+    },
+    {
+      "id": "friends",
+      "title": "朋友和你的班級群組",
+      "audience": "both",
+      "audienceLabel": "給學習者和老師",
+      "for": "everyone",
+      "summary": "用代碼加入班級群組，輸入自己的暱稱、選一個表情符號，看每週排行榜和 Focus 排名。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/friends.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "先登入，再點「朋友」。",
+          "detail": "登入後才會看到「朋友」分頁。請看登入的教學。"
+        },
+        {
+          "n": 2,
+          "text": "輸入老師給你的 8 個字元群組代碼。",
+          "detail": "大小寫和空格都沒關係。如果老師傳了邀請連結，直接點連結就好。"
+        },
+        {
+          "n": 3,
+          "text": "輸入你自己想的暱稱。不要用真實姓名。",
+          "detail": "這個欄位一開始是空的，暱稱由你決定。群組裡的人會看到你的暱稱、表情符號、每週 XP 和排名，但看不到你的 Email。"
+        },
+        {
+          "n": 4,
+          "text": "點「Change」選你的表情符號。"
+        },
+        {
+          "n": 5,
+          "text": "點「Join group」。"
+        },
+        {
+          "n": 6,
+          "text": "這是排行榜。標著「(You)」的那一行就是你。",
+          "detail": "每週 XP 每個星期一重新計算。這是一起學習的好夥伴，不是比賽。"
+        },
+        {
+          "n": 7,
+          "text": "點「Steady learners」，看誰練習的天數最多。"
+        },
+        {
+          "n": 8,
+          "text": "點「Focus」。它只算老師選的本週課程得到的 XP。",
+          "detail": "本週課程也會以卡片顯示在「學習」頁。加入好幾個群組時，每個群組都有自己的卡片。"
+        }
+      ]
+    },
+    {
+      "id": "teacher-group",
+      "title": "老師：建立和管理群組",
+      "audience": "teacher",
+      "audienceLabel": "給老師和群組管理員",
+      "for": "teachers",
+      "summary": "建立群組、分享邀請連結、設定本週課程，以及幫成員改名、設為管理員或移除成員。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/teacher-group.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "用老師帳號登入，點「朋友」。",
+          "detail": "只有老師才看得到「Create a group」和「Admin tools」。如果看不到，請在「朋友」分頁點「Ask for teacher access」。App 的負責人會幫你的 Email 開啟班級工具。"
+        },
+        {
+          "n": 2,
+          "text": "在「建立群組」下面輸入名稱，例如 Class 3B。",
+          "detail": "學生會看到這個名稱。最多 30 個字母、數字或空格。"
+        },
+        {
+          "n": 3,
+          "text": "點「Create group」。"
+        },
+        {
+          "n": 4,
+          "text": "點「Share invite link」，把連結傳給學生。",
+          "detail": "學生點連結、登入，一點就能加入。如果有人不能用連結，「Copy code」可以複製 8 個字元的代碼。"
+        },
+        {
+          "n": 5,
+          "text": "點「Done」。之後隨時可以在「Admin tools」找到邀請。"
+        },
+        {
+          "n": 6,
+          "text": "點排行榜下面的「Admin tools」。",
+          "detail": "「Admin tools」裡有「Members」、「Weekly lessons」和「Invite link and code」，各自是一頁。"
+        },
+        {
+          "n": 7,
+          "text": "點「Weekly lessons」，再勾選「讓這個群組看到每週課程」。",
+          "detail": "本週課程告訴學生這週要練習哪幾課，會以卡片顯示在每個學生的「學習」頁。"
+        },
+        {
+          "n": 8,
+          "text": "選本週課程。點要練習的課，最多 5 課。"
+        },
+        {
+          "n": 9,
+          "text": "點「儲存課程」。也可以先選「This week」或「Next week」。"
+        },
+        {
+          "n": 10,
+          "text": "點「Back to Admin tools」，再點「Members」。成員名單會自動載入。"
+        },
+        {
+          "n": 11,
+          "text": "點一個名字，看可以做什麼：改名、設為管理員或移除。",
+          "detail": "不適合的暱稱可以改掉。不該在群組裡的人可以移除。「Invite link and code」裡的「Rotate code」會讓舊代碼和連結失效。"
+        },
+        {
+          "n": 12,
+          "text": "點「Make admin」，讓另一位老師幫忙管理這個群組。",
+          "detail": "管理員可以分享邀請連結、設定本週課程和管理成員。你還是群組的擁有者。點「Remove admin」可以取消。"
+        }
+      ]
+    },
+    {
+      "id": "speaking-writing",
+      "title": "練習口說和書寫",
+      "audience": "learner",
+      "audienceLabel": "給學習者",
+      "for": "everyone",
+      "summary": "對著麥克風說一個字、檢查聲調，再用手指描寫中文字。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/speaking-writing.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "在「學習」頁，點上面的「練習」。",
+          "detail": "「練習」裡有依技能分的練習：拼音、意思、口說、書寫、字卡和句子。"
+        },
+        {
+          "n": 2,
+          "text": "點「口說」。"
+        },
+        {
+          "n": 3,
+          "text": "大聲唸出這個字。點「Record」。",
+          "detail": "第一次使用時，手機會問能不能用麥克風，請點「允許」。如果不小心點了「不允許」，請打開手機的「設定」，找到瀏覽器或 TC Trainer，把麥克風打開。"
+        },
+        {
+          "n": 4,
+          "text": "現在說。你說完它會自己停下來。",
+          "detail": "手機拿近一點，說清楚。也可以點「Stop」。"
+        },
+        {
+          "n": 5,
+          "text": "App 會顯示你說得怎麼樣。點「Model」聽正確發音，再點「Try again」。",
+          "detail": "App 會檢查你的聲調（一聲、二聲、三聲、四聲），每次作答後也會再唸一次這個字。如果它聽不到，請大聲一點、靠近麥克風。"
+        },
+        {
+          "n": 6,
+          "text": "想停下來時，點 X。"
+        },
+        {
+          "n": 7,
+          "text": "要練習寫字，就點「練習」裡的「書寫」。"
+        },
+        {
+          "n": 8,
+          "text": "照著灰色的提示，用手指依順序寫每一筆。",
+          "detail": "筆順是從上到下、從左到右。寫完後，結果會顯示每個字哪幾筆寫錯了。"
+        },
+        {
+          "n": 9,
+          "text": "卡住的話，點「Show me the strokes」。",
+          "detail": "它會一筆一筆播放這個字的寫法。"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "疑難排解：聲音、更新、新網址、備份",
+      "audience": "both",
+      "audienceLabel": "給學習者和老師",
+      "for": "everyone",
+      "summary": "沒有聲音？App 怎麼更新、新網址 tctrainer.app，以及怎麼備份和還原你的進度。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/troubleshooting.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "iPhone 沒有聲音？看看左側的小開關。",
+          "detail": "如果看得到橘色，手機就是靜音。把開關撥過去，讓橘色藏起來。也按一下側邊的音量加大鍵。"
+        },
+        {
+          "n": 2,
+          "text": "還是沒聲音？打開 App 裡的「設定」。"
+        },
+        {
+          "n": 3,
+          "text": "點「聲音與語音」。"
+        },
+        {
+          "n": 4,
+          "text": "取消勾選「讓其他 App 的聲音繼續播放」。",
+          "detail": "勾選時，iPhone 靜音的話 TC Trainer 也會沒聲音。取消勾選後，靜音時 App 也能播放聲音。"
+        },
+        {
+          "n": 5,
+          "text": "也確認「音效」有勾選。",
+          "detail": "同一頁還有「作答後唸出單字或句子」，它會把每個答案唸出來。"
+        },
+        {
+          "n": 6,
+          "text": "App 會自動更新。要馬上檢查，在「說明與關於」點「Check for updates」。",
+          "detail": "你沒在上課時，新版本會自動安裝。畫面會短暫顯示更新中，然後 App 重新開啟。這裡也有你的版本號碼。"
+        },
+        {
+          "n": 7,
+          "text": "App 有新網址了：tctrainer.app",
+          "detail": "如果你用的是舊網址（結尾是 workers.dev），會看到一則通知。請改開 tctrainer.app，再登入一次。帳號會把你的進度帶回來。"
+        },
+        {
+          "n": 8,
+          "text": "沒有帳號？先備份。在「設定」點「你的資料」，再點「Download a backup」。",
+          "detail": "備份是一個檔案，裡面有你的進度和設定。請好好保存，例如存在「檔案」App，或寄給自己。"
+        },
+        {
+          "n": 9,
+          "text": "在新網址點「Restore from a backup」，選你的檔案。",
+          "detail": "App 會請你確認，點「Replace my progress」。這會取代那支手機上的進度。"
+        }
+      ]
+    },
+    {
+      "id": "request-teacher-access",
+      "title": "怎麼申請老師權限",
+      "audience": "teacher",
+      "audienceLabel": "給老師和群組管理員",
+      "for": "everyone",
+      "summary": "登入後，附上一段簡短的說明向負責人申請老師權限，看看通過後會發生什麼。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/request-teacher-access.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "打開 TC Trainer，點「學習」頁上面的「說明」。",
+          "detail": "第一次打開 App 時，也可以在歡迎畫面點「Teaching a class?」。"
+        },
+        {
+          "n": 2,
+          "text": "點「Teaching a class? How to create a group」。",
+          "detail": "這會打開「For teachers」頁，上面列出老師可以做的事。"
+        },
+        {
+          "n": 3,
+          "text": "點「Sign in as a teacher」。",
+          "detail": "老師權限是跟著帳號的，所以要先用 Email 登入。"
+        },
+        {
+          "n": 4,
+          "text": "輸入你的 Email，再勾選「I am 13 or older」。",
+          "detail": "請用你自己的學校或工作 Email。我們只用它寄登入碼給你。"
+        },
+        {
+          "n": 5,
+          "text": "點「Send code」，再輸入 Email 裡的 6 個數字。",
+          "detail": "信是 TC Trainer 寄的。如果找不到，請看看垃圾郵件。"
+        },
+        {
+          "n": 6,
+          "text": "點「Go to Friends」。"
+        },
+        {
+          "n": 7,
+          "text": "點「Ask for teacher access」。",
+          "detail": "它在「朋友」分頁最下面的「Are you a teacher?」裡。"
+        },
+        {
+          "n": 8,
+          "text": "給負責人寫一段簡短的說明，寫上你的學校和班級。",
+          "detail": "說明可以不寫。只有負責人看得到你的 Email 和這段說明。"
+        },
+        {
+          "n": 9,
+          "text": "點「Send request」。"
+        },
+        {
+          "n": 10,
+          "text": "你的申請正在等待中，負責人很快就會看。",
+          "detail": "你可以繼續使用 App。隨時點「Check again」，看負責人決定了沒有。"
+        },
+        {
+          "n": 11,
+          "text": "負責人通過後，「朋友」分頁會出現「建立群組」和「Admin tools」。",
+          "detail": "接著就可以建立群組、分享邀請連結。下一步請看老師手冊。"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "工具：字典、相機和手寫",
+      "audience": "learner",
+      "audienceLabel": "給學習者",
+      "for": "everyone",
+      "summary": "查課本裡的任何單字、從照片讀出中文，或用手指寫字來找到它。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/tools.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "點下面的「工具」。",
+          "detail": "「工具」裡有三個小幫手：字典、相機和手寫。"
+        },
+        {
+          "n": 2,
+          "text": "點「字典」。課本裡的每個單字都在這裡。"
+        },
+        {
+          "n": 3,
+          "text": "可以用漢字、拼音或英文搜尋。這裡輸入 teacher。",
+          "detail": "最接近的結果排在前面。點單字旁邊的播放鍵可以聽發音。「篩選」可以選課本和課。"
+        },
+        {
+          "n": 4,
+          "text": "回到「工具」，點「相機」。",
+          "detail": "相機可以讀印刷的中文，例如菜單、招牌或課本。照片不會離開你的手機。"
+        },
+        {
+          "n": 5,
+          "text": "點「拍照」或「選擇照片」。這裡選一頁課本。",
+          "detail": "第一次使用時，App 會下載讀字工具和字典，大約 7 MB。之後不用網路也能用。"
+        },
+        {
+          "n": 6,
+          "text": "讀到的每個字都會標出來。點一行，就只選那一行。",
+          "detail": "也可以用手指刷過你要的字。單字會出現在照片下面，點一個就能看它的意思。"
+        },
+        {
+          "n": 7,
+          "text": "打開「拼音」，每個單字下面就會出現拼音。"
+        },
+        {
+          "n": 8,
+          "text": "點「+」放大，也可以用兩指縮放。",
+          "detail": "點「−」可以縮小。放大時可以拖動照片。"
+        },
+        {
+          "n": 9,
+          "text": "有字沒讀到？放大那裡，點「重新讀這一部分」。",
+          "detail": "App 會再讀一次放大的部分，只會補上或修正字，其他的不會變。"
+        },
+        {
+          "n": 10,
+          "text": "回到「工具」，點「手寫」。用手指寫一個字。",
+          "detail": "第一次使用時，App 會下載字形資料，大約 1 MB。"
+        },
+        {
+          "n": 11,
+          "text": "在「最接近的字」裡點正確的那個字。再點一下就能看拼音和意思。",
+          "detail": "「復原一筆」可以收回最後一筆。接著寫下一個字，就能組成詞。"
+        }
+      ]
+    },
+    {
+      "id": "language-feedback",
+      "title": "App 語言和意見回饋",
+      "audience": "both",
+      "audienceLabel": "給學習者和老師",
+      "for": "everyone",
+      "summary": "用英文或繁體中文使用 App、選擇教學的語言，並傳意見給我們。",
+      "illustrative": false,
+      "pdf": "/help/zh-TW/pdf/language-feedback.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "點「設定」。"
+        },
+        {
+          "n": 2,
+          "text": "點「顯示與語言」。",
+          "detail": "「顯示與語言」裡有發音標示、聲調顏色和介面語言。"
+        },
+        {
+          "n": 3,
+          "text": "在「介面語言」選「English」或「繁體中文」。App 會用那個語言重新開啟。",
+          "detail": "選單和按鈕會換成那個語言，課程內容和課本一樣，不會改變。有些畫面還是英文。"
+        },
+        {
+          "n": 4,
+          "text": "要看教學，打開「說明與關於」，再點「說明與教學」。",
+          "detail": "也可以點「學習」頁上面的「說明」。"
+        },
+        {
+          "n": 5,
+          "text": "在這裡選「English」或「中文」。教學、影片和 PDF 都有兩種語言。",
+          "detail": "這裡只會改變教學的語言。App 的語言在「設定」的「顯示與語言」裡。"
+        },
+        {
+          "n": 6,
+          "text": "發現問題或有想法嗎？點「學習」。"
+        },
+        {
+          "n": 7,
+          "text": "點上面「說明」旁邊的「Feedback」。",
+          "detail": "不管有沒有登入都可以用。"
+        },
+        {
+          "n": 8,
+          "text": "選擇它是關於什麼，例如「An idea」。",
+          "detail": "可以選「Something isn’t working」、「An idea」、「Lesson content」或「Other」。"
+        },
+        {
+          "n": 9,
+          "text": "輸入你的意見。請不要寫 Email 等個人資料。"
+        },
+        {
+          "n": 10,
+          "text": "點「Send」。謝謝你幫忙讓 App 變得更好！"
+        }
+      ]
+    }
+  ],
+  "booklets": [
+    {
+      "id": "learner-guide",
+      "title": "學習者手冊",
+      "for": "everyone",
+      "summary": "所有學習者教學，合成一本可以列印的手冊。",
+      "pdf": "/help/zh-TW/pdf/learner-guide.pdf"
+    },
+    {
+      "id": "teacher-guide",
+      "title": "老師手冊",
+      "for": "teachers",
+      "summary": "老師或群組管理員需要的一切，合成一本可以列印的手冊。",
+      "pdf": "/help/zh-TW/pdf/teacher-guide.pdf"
+    }
+  ]
+}

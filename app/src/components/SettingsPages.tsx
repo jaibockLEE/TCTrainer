@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { LANG, tr, UI_LANGS, type UiLang } from '../lib/i18n'
 import { chineseVoices, speakText } from '../lib/audio'
 import { BackupError, downloadBackup, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
 import { useAuth } from '../lib/auth'
@@ -25,7 +26,7 @@ export function SettingsPageShell({ page, onBack, children }: { page: SettingsPa
   return (
     <section className={`settings settings-page panel settings-page-${page}`} aria-labelledby="settings-page-h" data-page={page}>
       <div className="page-head">
-        <button type="button" className="secondary settings-back" onClick={onBack}><span aria-hidden="true">‹ </span>Back to Settings</button>
+        <button type="button" className="secondary settings-back" onClick={onBack}><span aria-hidden="true">‹ </span>{tr("Back to Settings", "返回設定")}</button>
         <h2 id="settings-page-h" tabIndex={-1} ref={head}>{settingsTitle(page)}</h2>
       </div>
       {children}
@@ -50,20 +51,20 @@ export function GoalsPage() {
   return (
     <>
       <fieldset>
-        <legend><h3 className="legend-h">Daily goal</h3></legend>
+        <legend><h3 className="legend-h">{tr("Daily goal", "每日目標")}</h3></legend>
         <label className="row">
-          Daily goal
+          {tr("Daily goal", "每日目標")}
           <select id="settings-daily-goal" value={s.dailyGoal ?? DEFAULT_GOAL} onChange={(e) => updateSettings({ dailyGoal: Number(e.target.value) })}>
-            {DAILY_GOALS.map((g) => <option key={g} value={g}>{g} answers a day</option>)}
+            {DAILY_GOALS.map((g) => <option key={g} value={g}>{tr(`${g} answers a day`, `每天 ${g} 題`)}</option>)}
           </select>
         </label>
         <p className="note small">
-          A day is complete, and counts toward your streak, when you've done the reviews that are due
-          (or {REVIEW_CAP} of them), Speaking or Writing practice, and your daily number of answers.
+          {tr(`A day is complete, and counts toward your streak, when you've done the reviews that are due (or ${REVIEW_CAP} of them), Speaking or Writing practice, and your daily number of answers.`,
+            `做完今天到期的複習（或 ${REVIEW_CAP} 個）、口說或書寫練習，以及每天的題數，這一天就完成了，也會算進你的連續天數。`)}
         </p>
       </fieldset>
       <fieldset>
-        <legend><h3 className="legend-h">Weekly goal</h3></legend>
+        <legend><h3 className="legend-h">{tr("Weekly goal", "每週目標")}</h3></legend>
         <WeeklyGoalSettings />
       </fieldset>
       <NotificationSettings />
@@ -76,20 +77,20 @@ export function LessonsPage() {
   return (
     <>
       <fieldset>
-        <legend><h3 className="legend-h">Lessons</h3></legend>
+        <legend><h3 className="legend-h">{tr("Lessons", "課程")}</h3></legend>
         <label className="row">
-          New words per day
+          {tr("New words per day", "每天的新單字")}
           <input
             type="number" min={0} max={100} value={s.newPerDay}
             onChange={(e) => updateSettings({ newPerDay: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })}
           />
         </label>
-        <Check checked={s.lessonHearts} onChange={(v) => updateSettings({ lessonHearts: v })}>Hearts in lessons</Check>
-        <Check checked={s.writeInLessons} onChange={(v) => updateSettings({ writeInLessons: v })}>Writing practice in lessons</Check>
-        <Check checked={s.digitShortcuts} onChange={(v) => updateSettings({ digitShortcuts: v })}>Number keys answer questions (1, 2, 3…)</Check>
+        <Check checked={s.lessonHearts} onChange={(v) => updateSettings({ lessonHearts: v })}>{tr("Hearts in lessons", "課程中使用愛心")}</Check>
+        <Check checked={s.writeInLessons} onChange={(v) => updateSettings({ writeInLessons: v })}>{tr("Writing practice in lessons", "課程中練習寫字")}</Check>
+        <Check checked={s.digitShortcuts} onChange={(v) => updateSettings({ digitShortcuts: v })}>{tr("Number keys answer questions (1, 2, 3…)", "用數字鍵作答（1、2、3…）")}</Check>
       </fieldset>
       <fieldset>
-        <legend><h3 className="legend-h">Offline books</h3></legend>
+        <legend><h3 className="legend-h">{tr("Offline books", "離線課本")}</h3></legend>
         <OfflineBooksSettings />
       </fieldset>
     </>
@@ -109,61 +110,58 @@ export function SoundPage() {
   return (
     <>
       <fieldset>
-        <legend><h3 className="legend-h">Sound</h3></legend>
-        <Check checked={s.autoplay} onChange={(v) => updateSettings({ autoplay: v })}>Play audio when the answer is shown</Check>
-        <Check checked={s.soundEffects} onChange={(v) => updateSettings({ soundEffects: v })}>Sound effects</Check>
-        <Check checked={s.speakCorrect} onChange={(v) => updateSettings({ speakCorrect: v })}>Say the word or sentence after you answer</Check>
-        <Check checked={s.mixAudio} onChange={(v) => updateSettings({ mixAudio: v })}>Let other apps' audio keep playing</Check>
+        <legend><h3 className="legend-h">{tr("Sound", "聲音")}</h3></legend>
+        <Check checked={s.autoplay} onChange={(v) => updateSettings({ autoplay: v })}>{tr("Play audio when the answer is shown", "顯示答案時播放聲音")}</Check>
+        <Check checked={s.soundEffects} onChange={(v) => updateSettings({ soundEffects: v })}>{tr("Sound effects", "音效")}</Check>
+        <Check checked={s.speakCorrect} onChange={(v) => updateSettings({ speakCorrect: v })}>{tr("Say the word or sentence after you answer", "作答後唸出單字或句子")}</Check>
+        <Check checked={s.mixAudio} onChange={(v) => updateSettings({ mixAudio: v })}>{tr("Let other apps' audio keep playing", "讓其他 App 的聲音繼續播放")}</Check>
         <p className="note small">
-          Music or a podcast keeps going while this app makes sound. On an iPhone this audio then follows the
-          silent switch: with the switch on silent, this app is quiet too. Turn this off to play even when the phone is on silent.
+          {tr("Music or a podcast keeps going while this app makes sound. On an iPhone this audio then follows the silent switch: with the switch on silent, this app is quiet too. Turn this off to play even when the phone is on silent.", "這個 App 發出聲音時，音樂或 Podcast 會繼續播放。在 iPhone 上，聲音會跟著靜音開關：開啟靜音時，這個 App 也會安靜。關掉這個選項，手機靜音時也會播放。")}
         </p>
       </fieldset>
 
       <fieldset>
-        <legend><h3 className="legend-h">Voice</h3></legend>
+        <legend><h3 className="legend-h">{tr("Voice", "語音")}</h3></legend>
         {voices.length ? (
           <label className="row">
             <select aria-label="Voice" value={s.voiceURI ?? ''} onChange={(e) => updateSettings({ voiceURI: e.target.value || null })}>
-              <option value="">Automatic (prefers Taiwan)</option>
+              <option value="">{tr("Automatic (prefers Taiwan)", "自動（優先使用台灣語音）")}</option>
               {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}
             </select>
-            <button className="secondary" onClick={() => speakText('你好，歡迎來臺灣。')}>Test</button>
+            <button className="secondary" onClick={() => speakText('你好，歡迎來臺灣。')}>{tr("Test", "試聽")}</button>
           </label>
         ) : (
-          <p className="note">No Chinese voice found on this device. Words with recorded audio will still play.</p>
+          <p className="note">{tr("No Chinese voice found on this device. Words with recorded audio will still play.", "這台裝置上沒有中文語音。有錄音的單字還是可以播放。")}</p>
         )}
       </fieldset>
 
       <fieldset>
-        <legend><h3 className="legend-h">Tone checking (Speaking)</h3></legend>
+        <legend><h3 className="legend-h">{tr("Tone checking (Speaking)", "聲調檢查（口說）")}</h3></legend>
         {([
-          ['relaxed', 'Relaxed', 'Accepts tones that are close'],
-          ['normal', 'Normal', 'Recommended'],
-          ['strict', 'Strict', 'Only clear, accurate tones pass'],
+          ['relaxed', tr('Relaxed', '寬鬆'), tr('Accepts tones that are close', '接近的聲調也算對')],
+          ['normal', tr('Normal', '一般'), tr('Recommended', '建議')],
+          ['strict', tr('Strict', '嚴格'), tr('Only clear, accurate tones pass', '只有清楚、正確的聲調才算對')],
         ] as [Strictness, string, string][]).map(([value, label, help]) => (
           <label key={value} className="radio">
             <input type="radio" name="strictness" checked={s.toneStrictness === value} onChange={() => updateSettings({ toneStrictness: value })} />
             {label} <small className="muted">{help}</small>
           </label>
         ))}
-        <Check checked={s.speakSentences} onChange={(v) => updateSettings({ speakSentences: v })}>Include full sentences in Speaking practice</Check>
+        <Check checked={s.speakSentences} onChange={(v) => updateSettings({ speakSentences: v })}>{tr("Include full sentences in Speaking practice", "口說練習加入完整句子")}</Check>
         <Check checked={s.voiceWordCheck} onChange={(v) => updateSettings({ voiceWordCheck: v })}>
-          Check words by voice (iPhone asks for speech-recognition permission and may play a sound)
+          {tr("Check words by voice (iPhone asks for speech-recognition permission and may play a sound)", "用語音檢查單字（iPhone 會要求語音辨識權限，可能會發出聲音）")}
         </Check>
         <p className="note small">
-          Your browser's speech recognition checks that you said the right words, on top of the tone check.
-          On an iPhone, starting it can play the system dictation sound, and in a home-screen app it is
-          often unavailable, so it is off there by default; you can also turn it on with one tap on a speaking screen. With it off, your tones are still checked from the recording.
+          {tr("Your browser's speech recognition checks that you said the right words, on top of the tone check. On an iPhone, starting it can play the system dictation sound, and in a home-screen app it is often unavailable, so it is off there by default; you can also turn it on with one tap on a speaking screen. With it off, your tones are still checked from the recording.", "除了聲調檢查，瀏覽器的語音辨識也會檢查你說的字對不對。在 iPhone 上，開始辨識時可能會播放系統的聽寫聲音，而且在主畫面 App 裡常常無法使用，所以預設是關閉的；你也可以在口說畫面上點一下打開。關閉時，還是會從錄音檢查你的聲調。")}
         </p>
         <p className="note">
           {calibration >= CALIBRATION_RECORDINGS
-            ? `Tuned to your voice from ${calibration} recordings.`
-            : `Learning your voice: ${calibration}/${CALIBRATION_RECORDINGS} recordings so far.`}
-          {' '}If someone else uses this device, reset it so the tone check learns their voice.
+            ? tr(`Tuned to your voice from ${calibration} recordings.`, `已根據 ${calibration} 段錄音調整成你的聲音。`)
+            : tr(`Learning your voice: ${calibration}/${CALIBRATION_RECORDINGS} recordings so far.`, `正在學習你的聲音：目前 ${calibration}/${CALIBRATION_RECORDINGS} 段錄音。`)}
+          {' '}{tr("If someone else uses this device, reset it so the tone check learns their voice.", "如果別人也用這台裝置，請重設，讓聲調檢查學習他的聲音。")}
         </p>
         <button className="secondary" disabled={!calibration} onClick={() => { resetVoiceProfile(); setCalibration(0) }}>
-          Reset voice calibration
+          {tr("Reset voice calibration", "重設聲音校準")}
         </button>
       </fieldset>
     </>
@@ -175,28 +173,45 @@ export function DisplayPage() {
   return (
     <>
       <fieldset>
-        <legend><h3 className="legend-h">Pronunciation guide</h3></legend>
+        <legend><h3 className="legend-h">{tr("Pronunciation guide", "發音標示")}</h3></legend>
         {(['pinyin', 'zhuyin', 'both'] as ReadingMode[]).map((r) => (
           <label key={r} className="radio">
             <input type="radio" name="reading" checked={s.reading === r} onChange={() => updateSettings({ reading: r })} />
-            {r === 'both' ? 'Pinyin + Zhuyin' : r === 'zhuyin' ? 'Zhuyin (ㄅㄆㄇ)' : 'Pinyin'}
+            {r === 'both' ? tr('Pinyin + Zhuyin', '拼音＋注音') : r === 'zhuyin' ? tr('Zhuyin (ㄅㄆㄇ)', '注音（ㄅㄆㄇ）') : tr('Pinyin', '拼音')}
           </label>
         ))}
-        <Check checked={s.toneColors} onChange={(v) => updateSettings({ toneColors: v })}>Color syllables by tone</Check>
+        <Check checked={s.toneColors} onChange={(v) => updateSettings({ toneColors: v })}>{tr("Color syllables by tone", "依聲調為音節上色")}</Check>
         <div className="sample">
           <span lang="zh-TW">媽麻馬罵嗎</span>
           <Reading pinyin="mā má mǎ mà ma" />
         </div>
       </fieldset>
       <fieldset>
-        <legend><h3 className="legend-h">Progress</h3></legend>
-        <Check checked={s.showXp} onChange={(v) => updateSettings({ showXp: v })}>Show XP and levels</Check>
-        <Check checked={s.showWeekly} disabled={!s.showXp} onChange={(v) => updateSettings({ showWeekly: v })}>Show weekly goal</Check>
-        <Check checked={s.showMastery} onChange={(v) => updateSettings({ showMastery: v })}>Show mastery</Check>
+        <legend><h3 className="legend-h">{tr("Progress", "進度")}</h3></legend>
+        <Check checked={s.showXp} onChange={(v) => updateSettings({ showXp: v })}>{tr("Show XP and levels", "顯示 XP 和等級")}</Check>
+        <Check checked={s.showWeekly} disabled={!s.showXp} onChange={(v) => updateSettings({ showWeekly: v })}>{tr("Show weekly goal", "顯示每週目標")}</Check>
+        <Check checked={s.showMastery} onChange={(v) => updateSettings({ showMastery: v })}>{tr("Show mastery", "顯示熟練度")}</Check>
       </fieldset>
-      <p className="note small">The colors follow your phone or computer's light or dark setting.</p>
+      <fieldset>
+        <legend><h3 className="legend-h" lang="en">App language · <span lang="zh-TW">介面語言</span></h3></legend>
+        {UI_LANGS.map((l) => (
+          <label key={l.id} className="radio" lang={l.id === 'en' ? 'en' : 'zh-TW'}>
+            <input type="radio" name="ui-lang" checked={(s.uiLang ?? 'en') === l.id} data-ui-lang={l.id} onChange={() => switchUiLang(l.id)} />
+            {l.label}
+          </label>
+        ))}
+        <p className="note small">{tr('Menus and buttons switch language and the app restarts. Lesson content stays as it is in the books. The Chinese wording is new, so some screens are still in English.', '選單和按鈕會換成這個語言，App 會重新開啟。課程內容和課本一樣，不會改變。中文介面剛開始翻譯，有些畫面還是英文。')}</p>
+      </fieldset>
+      <p className="note small">{tr("The colors follow your phone or computer's light or dark setting.", '顏色會跟著手機或電腦的淺色或深色設定。')}</p>
     </>
   )
+}
+
+/** Saves the interface language and restarts the app in it (labels are chosen when the app starts). */
+function switchUiLang(lang: UiLang) {
+  if (lang === LANG) { updateSettings({ uiLang: lang }); return }
+  updateSettings({ uiLang: lang })
+  window.location.reload()
 }
 
 /** Backup, restore and reset. The two confirmations scroll into view and take focus (accessibility fixes A02). */
@@ -322,7 +337,7 @@ export function HelpPage({ onOpenHelp, onOpenTeachers, accountsOn }: { onOpenHel
         {onOpenHelp && (
           <li>
             <button type="button" className="settings-row" onClick={onOpenHelp}>
-              <span className="settings-row-text"><span className="settings-row-title">Help and guides</span><span className="settings-row-sub">Short videos and step-by-step guides</span></span>
+              <span className="settings-row-text"><span className="settings-row-title">{tr("Help and guides", "說明與教學")}</span><span className="settings-row-sub">{tr("Short videos and step-by-step guides", "短影片和一步一步的教學")}</span></span>
               <span className="settings-chev" aria-hidden="true">›</span>
             </button>
           </li>
@@ -330,14 +345,14 @@ export function HelpPage({ onOpenHelp, onOpenTeachers, accountsOn }: { onOpenHel
         {onOpenTeachers && accountsOn && (
           <li>
             <button type="button" className="settings-row" onClick={onOpenTeachers}>
-              <span className="settings-row-text"><span className="settings-row-title">For teachers</span><span className="settings-row-sub">How to create a class group and get teacher access</span></span>
+              <span className="settings-row-text"><span className="settings-row-title">{tr("For teachers", "給老師")}</span><span className="settings-row-sub">{tr("How to create a class group and get teacher access", "如何建立班級群組和取得老師權限")}</span></span>
               <span className="settings-chev" aria-hidden="true">›</span>
             </button>
           </li>
         )}
         <li>
           <ReplayIntro className="settings-row">
-            <span className="settings-row-text"><span className="settings-row-title">Replay the intro</span><span className="settings-row-sub">See the three welcome screens again</span></span>
+            <span className="settings-row-text"><span className="settings-row-title">{tr("Replay the intro", "重看介紹")}</span><span className="settings-row-sub">{tr("See the three welcome screens again", "再看一次三個歡迎畫面")}</span></span>
             <span className="settings-chev" aria-hidden="true">›</span>
           </ReplayIntro>
         </li>

@@ -23,7 +23,7 @@ import { pathToFileURL } from 'node:url'
 import { importGraph, loadSuiteMap } from './suite-map.mjs'
 
 /** Every suite `e2e/smoke.mjs --only=` accepts that belongs to the default CI set (`coverage` = every lesson, nightly only). */
-export const ALL_SUITES = ['canary', 'lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'update', 'account', 'board', 'invite', 'teacher', 'help', 'settings', 'tools', 'mic', 'dexie', 'offline', 'a11y']
+export const ALL_SUITES = ['canary', 'lesson', 'home', 'xp', 'progress', 'mastery', 'write', 'sentences', 'landing', 'intro', 'move', 'update', 'account', 'board', 'invite', 'teacher', 'help', 'feedback', 'settings', 'tools', 'mic', 'dexie', 'offline', 'a11y']
 /** Opt-in suites (never in the CI matrix or a default run): only the local gate picks them, by rule. realworker = the real Worker under `wrangler dev` (~75 s). */
 export const OPT_SUITES = ['realworker']
 const STYLE = ['home', 'sentences', 'xp', 'progress', 'mastery', 'landing', 'intro', 'move', 'a11y']
@@ -74,6 +74,11 @@ export const RULES = [
   ['app/src/components/Invite*', ['board', 'invite', 'home']],
   ['guides/**', []], // the guide generator is run by hand, never by CI
   ['app/public/help/**', ['help']],
+  ['app/src/components/Feedback*', ['feedback', 'board']],
+  ['app/src/components/feedback.css', ['feedback', 'board']],
+  ['app/src/lib/feedback*', ['feedback', 'board']],
+  ['app/src/lib/i18n*', ['settings', 'feedback', 'help', 'home', 'tools']],
+  ['e2e/lib/feedback.mjs', ['feedback']],
   ['app/src/components/Onboarding*', ['intro', 'landing', 'invite', 'help', 'home', 'teacher']],
   ['app/src/components/Landing*', ['intro', 'landing', 'invite', 'home', 'teacher']],
   ['app/src/lib/intro*', ['intro', 'landing', 'invite']],

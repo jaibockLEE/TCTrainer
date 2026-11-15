@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "lang": "en",
   "site": "https://tctrainer.app",
   "guides": [
     {
@@ -15,7 +16,7 @@
         {
           "n": 1,
           "text": "iPhone: open Safari and go to tctrainer.app.",
-          "detail": "Use Safari, the blue compass icon. Other browsers on an iPhone cannot add the icon."
+          "detail": "Use Safari, the blue compass icon. Other browsers on an iPhone may not offer Add to Home Screen."
         },
         {
           "n": 2,
@@ -77,8 +78,8 @@
       "steps": [
         {
           "n": 1,
-          "text": "Open TC Trainer. Tap Start.",
-          "detail": "The Start button on the Study page begins the next lesson for you."
+          "text": "Open TC Trainer. On the Start here card, tap Start.",
+          "detail": "The card is on the Study page, under Today. Start begins the next lesson for you."
         },
         {
           "n": 2,
@@ -108,7 +109,7 @@
         {
           "n": 7,
           "text": "A wrong answer costs one heart. The app shows the right answer. Tap Continue.",
-          "detail": "You lose one heart for a wrong answer. Do not worry: you can keep going, and the word comes back later."
+          "detail": "After every answer, right or wrong, the app says the word again. The word comes back later, so do not worry."
         },
         {
           "n": 8,
@@ -117,7 +118,7 @@
         },
         {
           "n": 9,
-          "text": "Green means correct. Tap Continue."
+          "text": "Green means correct. Listen to the word once more, then tap Continue."
         },
         {
           "n": 10,
@@ -155,12 +156,13 @@
         },
         {
           "n": 2,
-          "text": "This shows your level and the XP you earned this week."
+          "text": "Study opens on Today. This box shows your level and your XP this week.",
+          "detail": "Study has three parts at the top: Today, Practice and Lessons. Each one fits on one screen."
         },
         {
           "n": 3,
           "text": "Swipe the strip left to see more cards. You can also tap the arrow.",
-          "detail": "The strip has the lesson you were doing, your goal for today, and lessons to practise."
+          "detail": "The strip has the lesson you were doing, your goal for today, and lessons to practise. Each group you are in adds a card with its weekly lessons."
         },
         {
           "n": 4,
@@ -169,8 +171,8 @@
         },
         {
           "n": 5,
-          "text": "Tap the Review button (it shows how many words are due). These words are ready to be practised again.",
-          "detail": "The number in brackets is how many are waiting. When it says Nothing due, you are done for today."
+          "text": "Under Review, tap Review 12 due words. These words are ready to practise again.",
+          "detail": "The number is how many words are waiting. When it says Nothing due, you are done for today."
         },
         {
           "n": 6,
@@ -247,7 +249,7 @@
         },
         {
           "n": 9,
-          "text": "On your second phone or computer: open TC Trainer, tap Settings, then Account, and sign in with the same email.",
+          "text": "On a second phone or computer, open TC Trainer, tap Settings, then Account. Sign in with the same email.",
           "detail": "Your lessons, words and streak come across. Use the same email on every device."
         }
       ]
@@ -258,7 +260,7 @@
       "audience": "both",
       "audienceLabel": "For learners and teachers",
       "for": "everyone",
-      "summary": "Join your class group with a code, pick a nickname and emoji, and see the weekly board and the Focus ranking.",
+      "summary": "Join your class group with a code, type your own nickname, pick an emoji, and see the weekly board and the Focus ranking.",
       "illustrative": false,
       "video": {
         "src": "/help/friends.mp4",
@@ -281,8 +283,8 @@
         },
         {
           "n": 3,
-          "text": "Choose a nickname. Never use your real name.",
-          "detail": "Other people in the group see your nickname and emoji, your weekly XP and your rank. They never see your email."
+          "text": "Type a nickname of your own. Never use your real name.",
+          "detail": "The box starts empty: you choose the nickname. Others in the group see your nickname and emoji, your weekly XP and your rank. They never see your email."
         },
         {
           "n": 4,
@@ -304,7 +306,7 @@
         {
           "n": 8,
           "text": "Tap Focus. It ranks XP from this week’s lessons, the ones your teacher picked.",
-          "detail": "Your teacher chooses this week’s lessons. They also show on your Study page."
+          "detail": "This week’s lessons also show as a card on your Study page. In several groups, each group gets its own card."
         }
       ]
     },
@@ -356,7 +358,7 @@
         {
           "n": 7,
           "text": "Tap Weekly lessons, then tick Show weekly lessons to this group.",
-          "detail": "This week’s lessons tell learners which lessons to practise this week."
+          "detail": "This week’s lessons tell learners which lessons to practise this week. They show as a card on each learner’s Study page."
         },
         {
           "n": 8,
@@ -373,7 +375,7 @@
         {
           "n": 11,
           "text": "Tap a name to see what you can do: rename, make admin, or remove.",
-          "detail": "Rename a nickname that is not suitable. Remove someone who should not be in the group. Rotate code stops the old code and link from working."
+          "detail": "Rename a nickname that is not suitable. Remove someone who should not be in the group. Rotate code, under Invite link and code, stops the old code and link from working."
         },
         {
           "n": 12,
@@ -401,39 +403,45 @@
       "steps": [
         {
           "n": 1,
-          "text": "On the Study page, tap Speaking."
+          "text": "On the Study page, tap Practice at the top.",
+          "detail": "Practice has the drills by skill: Pinyin, Meaning, Speaking, Writing, Flashcards and Sentences."
         },
         {
           "n": 2,
+          "text": "Tap Speaking."
+        },
+        {
+          "n": 3,
           "text": "Say this word out loud. Tap Record.",
           "detail": "The first time, your phone asks to use the microphone. Tap Allow. If you tapped Do not allow by mistake, open your phone Settings, find the browser or TC Trainer, and turn Microphone on."
         },
         {
-          "n": 3,
+          "n": 4,
           "text": "Speak now. It stops by itself when you finish.",
           "detail": "Hold the phone close and speak clearly. You can also tap Stop."
         },
         {
-          "n": 4,
-          "text": "The app shows how you did. Tap Model to hear the right word, then tap Try again.",
-          "detail": "The app checks your tones (high, rising, dipping, falling). If it could not hear you, speak a little louder and closer to the microphone."
-        },
-        {
           "n": 5,
-          "text": "Tap the X when you want to stop."
+          "text": "The app shows how you did. Tap Model to hear the right word, then tap Try again.",
+          "detail": "The app checks your tones (high, rising, dipping, falling) and says the word again after every answer. If it could not hear you, speak a little louder and closer to the microphone."
         },
         {
           "n": 6,
-          "text": "For writing, tap Writing."
+          "text": "Tap the X when you want to stop."
         },
         {
           "n": 7,
-          "text": "Follow the grey guide. Draw each stroke with your finger, in order.",
-          "detail": "Tap Show me the strokes to watch how the character is written. The strokes go from top to bottom and from left to right."
+          "text": "For writing, tap Writing under Practice."
         },
         {
           "n": 8,
-          "text": "Tap Show me the strokes if you are stuck."
+          "text": "Follow the grey guide. Draw each stroke with your finger, in order.",
+          "detail": "The strokes go from top to bottom and from left to right. When you finish, the result shows which strokes of each character were wrong."
+        },
+        {
+          "n": 9,
+          "text": "Tap Show me the strokes if you are stuck.",
+          "detail": "It plays how the character is written, stroke by stroke."
         }
       ]
     },
@@ -443,7 +451,7 @@
       "audience": "both",
       "audienceLabel": "For learners and teachers",
       "for": "everyone",
-      "summary": "No sound? How to update the app, the new address tctrainer.app, and how to back up and restore your progress.",
+      "summary": "No sound? How the app updates, the new address tctrainer.app, and how to back up and restore your progress.",
       "illustrative": false,
       "video": {
         "src": "/help/troubleshooting.mp4",
@@ -474,12 +482,13 @@
         },
         {
           "n": 5,
-          "text": "Also check that Sound effects is ticked."
+          "text": "Also check that Sound effects is ticked.",
+          "detail": "Say the word or sentence after you answer is on the same page. It reads every answer out loud."
         },
         {
           "n": 6,
-          "text": "To get the newest version, close the app completely and open it again.",
-          "detail": "The app also updates by itself when you are not in a lesson, or tap Check for updates under Help and about. Your version number is in Settings, under Help and about."
+          "text": "The app updates by itself. To check now, open Help and about and tap Check for updates.",
+          "detail": "New versions install when you are not in a lesson. A short Updating screen shows, then the app restarts. Your version number is shown here too."
         },
         {
           "n": 7,
@@ -517,7 +526,7 @@
       "steps": [
         {
           "n": 1,
-          "text": "Open TC Trainer and tap Help.",
+          "text": "Open TC Trainer and tap Help at the top of the Study page.",
           "detail": "You can also tap Teaching a class? on the welcome screen the first time you open the app."
         },
         {
@@ -567,6 +576,129 @@
           "n": 11,
           "text": "When the owner approves, the Friends tab shows Create a group and Admin tools.",
           "detail": "Then you can create a group and share the invite link. See the Teacher guide for the next steps."
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Tools: dictionary, camera and handwriting",
+      "audience": "learner",
+      "audienceLabel": "For learners",
+      "for": "everyone",
+      "summary": "Look up any word from the books, read Chinese from a photo, and write a character with your finger to find it.",
+      "illustrative": false,
+      "pdf": "/help/pdf/tools.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Tap Tools at the bottom.",
+          "detail": "Tools has three helpers: Dictionary, Camera and Handwriting."
+        },
+        {
+          "n": 2,
+          "text": "Tap Dictionary. It has every word from the books."
+        },
+        {
+          "n": 3,
+          "text": "Search by characters, pinyin or English. Here we type teacher.",
+          "detail": "The closest matches come first. Tap the play button next to a word to hear it. Filters lets you choose books and lessons."
+        },
+        {
+          "n": 4,
+          "text": "Back on Tools, tap Camera.",
+          "detail": "The Camera reads printed Chinese, like a menu, a sign or a book page. The photo never leaves your phone."
+        },
+        {
+          "n": 5,
+          "text": "Tap Take a photo, or Choose a photo. Here we choose a page from a book.",
+          "detail": "The first time, the app downloads the reader and a dictionary, about 7 MB. After that it works without internet."
+        },
+        {
+          "n": 6,
+          "text": "Every character read is marked. Tap a line to choose just that line.",
+          "detail": "You can also brush your finger over the words you want. The words appear under the photo: tap one to see its meaning."
+        },
+        {
+          "n": 7,
+          "text": "Turn on Pinyin to see the pinyin under every word."
+        },
+        {
+          "n": 8,
+          "text": "Tap plus to zoom in. You can also pinch with two fingers.",
+          "detail": "Minus zooms out again. When zoomed in, drag the photo to move around."
+        },
+        {
+          "n": 9,
+          "text": "Characters missing? Zoom in on them and tap Read this part again.",
+          "detail": "The app reads the enlarged part once more. It only adds or corrects characters; the rest stays as it was."
+        },
+        {
+          "n": 10,
+          "text": "Back on Tools, tap Handwriting. Draw one character with your finger.",
+          "detail": "The first time, the app downloads the character shapes, about 1 MB."
+        },
+        {
+          "n": 11,
+          "text": "Tap the right one under Closest characters. Its pinyin and meaning are one tap away.",
+          "detail": "Undo stroke takes back the last stroke. Write the next character to make a word."
+        }
+      ]
+    },
+    {
+      "id": "language-feedback",
+      "title": "App language and feedback",
+      "audience": "both",
+      "audienceLabel": "For learners and teachers",
+      "for": "everyone",
+      "summary": "Use the app in English or Traditional Chinese, choose the language of these guides, and send us your feedback.",
+      "illustrative": false,
+      "pdf": "/help/pdf/language-feedback.pdf",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Tap Settings."
+        },
+        {
+          "n": 2,
+          "text": "Tap Display.",
+          "detail": "Display and language has the pronunciation guide, tone colors and the app language."
+        },
+        {
+          "n": 3,
+          "text": "Under App language, choose English or 繁體中文. The app restarts in that language.",
+          "detail": "Menus and buttons change language. Lesson content stays as it is in the books. Some screens are still in English."
+        },
+        {
+          "n": 4,
+          "text": "For these guides, open Help and about, then tap Help and guides.",
+          "detail": "You can also tap Help at the top of the Study page."
+        },
+        {
+          "n": 5,
+          "text": "Choose English or 中文 here. The guides, videos and PDFs come in both.",
+          "detail": "This only changes the guides. The app language is in Settings, under Display."
+        },
+        {
+          "n": 6,
+          "text": "Found a problem or have an idea? Tap Study."
+        },
+        {
+          "n": 7,
+          "text": "Tap Feedback at the top, next to Help.",
+          "detail": "It works whether you are signed in or not."
+        },
+        {
+          "n": 8,
+          "text": "Choose what it is about, for example An idea.",
+          "detail": "The choices are Something isn’t working, An idea, Lesson content and Other."
+        },
+        {
+          "n": 9,
+          "text": "Type your message. Please leave out personal details like your email."
+        },
+        {
+          "n": 10,
+          "text": "Tap Send. Thank you for helping to make the app better!"
         }
       ]
     }

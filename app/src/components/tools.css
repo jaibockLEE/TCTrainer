@@ -161,7 +161,8 @@
 .tool-page .cam-file { min-height: 44px; }
 .cam-intro .note { margin: 4px 0; }
 .tool-page .cam-photo-wrap { margin: 0 0 4px; }
-.cam-choose { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.cam-choose { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-height: 44px; }
+.cam-choose .cam-count { flex: 1 1 auto; white-space: nowrap; }
 .cam-hint { margin-top: 0; }
 
 /* Handwriting tool (HandwritingTool.tsx): the text at the top (scrolls by itself), the writing square fills the rest. */

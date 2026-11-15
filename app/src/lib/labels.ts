@@ -18,24 +18,32 @@
 // Retired words (kept out of visible text by labels.test.ts): Guided (as the learner-facing lesson mode),
 // Quiz, Exercise(s), Practice more, Review due words, Practice all N words, Weekly focus (now "weekly lessons").
 
-export const TABS = {
+import { L, tr } from './i18n'
+
+export const TABS = L({
   study: 'Study',
   progress: 'Progress',
   friends: 'Friends',
   tools: 'Tools',
   settings: 'Settings',
-} as const
+} as const, {
+  study: '學習',
+  progress: '進度',
+  friends: '朋友',
+  tools: '工具',
+  settings: '設定',
+})
 
 /** The Tools tab and its tools. Add a row to TOOL_LIST (and a case in components/ToolsView.tsx) for each new tool. */
 export type ToolId = 'dictionary' | 'camera' | 'handwriting'
 export const TOOL_LIST: { id: ToolId; title: string; sub: string; icon: string }[] = [
-  { id: 'dictionary', title: 'Dictionary', sub: 'Every word in the books. Search by hanzi, pinyin or English.', icon: '字' },
-  { id: 'camera', title: 'Camera', sub: 'Take a photo of Chinese text, then brush over it to read and translate it.', icon: '📷' },
-  { id: 'handwriting', title: 'Handwriting', sub: 'Write characters with your finger and see their pinyin and meaning.', icon: '✍️' },
+  { id: 'dictionary', title: tr('Dictionary', '字典'), sub: tr('Every word in the books. Search by hanzi, pinyin or English.', '課本裡的所有單字。可以用漢字、拼音或英文搜尋。'), icon: '字' },
+  { id: 'camera', title: tr('Camera', '相機'), sub: tr('Take a photo of Chinese text, then brush over it to read and translate it.', '拍下中文文字，再用手指刷過文字來閱讀和翻譯。'), icon: '📷' },
+  { id: 'handwriting', title: tr('Handwriting', '手寫'), sub: tr('Write characters with your finger and see their pinyin and meaning.', '用手指寫字，看它的拼音和意思。'), icon: '✍️' },
 ]
 
 /** Text read out word by word (components/ReadOut.tsx), shared by Camera and Handwriting. AI-written wording, to be proofread by the owner. */
-export const READ_OUT = {
+export const READ_OUT = L({
   bookOnly: 'Only words from the books have meanings right now. Connect to the internet once to get the full dictionary.',
   showLegend: 'Show',
   pinyin: 'Pinyin',
@@ -53,10 +61,28 @@ export const READ_OUT = {
   unknown: 'This character is not in the dictionary. It may have been misread.',
   inBooks: (where: string) => `In your books: ${where}`,
   closeWord: 'Close',
-} as const
+} as const, {
+  bookOnly: '目前只有課本裡的單字有意思。連上網路一次，就能取得完整的字典。',
+  showLegend: '顯示',
+  pinyin: '拼音',
+  english: '英文',
+  translationLabel: '英文翻譯',
+  translating: '翻譯中...',
+  machine: '這是機器翻譯，可能會有錯，也請看看單字。',
+  failed: {
+    offline: '翻譯需要網路。單字還是可以用：點一下就能看到意思。',
+    busy: '同時翻譯太多了。請等一分鐘再試一次。',
+    unavailable: '現在無法翻譯。點一下單字可以看到意思。',
+    tooLong: '一次要翻譯的文字太多了。請選短一點的部分。',
+  },
+  tapHint: '點一下單字，看它的拼音和意思。有紅框的單字在你的課本裡。',
+  unknown: '這個字不在字典裡，可能是讀錯了。',
+  inBooks: (where: string) => `在你的課本裡：${where}`,
+  closeWord: '關閉',
+})
 
 /** The Camera tool (components/CameraTool.tsx). AI-written wording, to be proofread by the owner. */
-export const CAMERA = {
+export const CAMERA = L({
   title: 'Camera',
   lead: 'Take a photo of printed Chinese, like a menu, a sign or a page. Your phone reads the characters. The photo never leaves your phone.',
   take: 'Take a photo',
@@ -82,10 +108,36 @@ export const CAMERA = {
   fixSummary: 'Fix the text',
   fixLabel: 'Chosen text',
   fixHint: 'If a character was misread, correct it here. The words and translation update as you type.',
-} as const
+} as const, {
+  title: '相機',
+  lead: '拍下印刷的中文，例如菜單、招牌或課本。手機會讀出上面的字。照片不會離開你的手機。',
+  take: '拍照',
+  choose: '選擇照片',
+  firstTime: '第一次使用時，TC Trainer 會下載讀字工具和字典（大約 7 MB）。之後不用網路也能用。',
+  photoAlt: '你的照片',
+  brushHint: '用手指刷過你要的文字。點一行就只選那一行。',
+  selectAll: '選擇全部文字',
+  chosen: (n: number) => `已選 ${n} 個字`,
+  loading: (p?: number) => (p === undefined ? '正在準備讀字工具...' : `正在準備讀字工具... ${Math.round(p * 100)}%`),
+  reading: (p?: number) => (p === undefined ? '正在讀取文字...' : `正在讀取文字... ${Math.round(p * 100)}%`),
+  failed: '無法讀取這張照片，請再試一次。',
+  offlineFirst: '第一次使用讀字工具需要網路。請連上網路再試一次。',
+  notImage: '這個檔案不是照片，請選一張圖片。',
+  nothing: '沒有找到中文字。請拍近一點，讓文字擺正、光線充足。',
+  zoomGroup: '縮放',
+  zoomIn: '放大',
+  zoomOut: '縮小',
+  zoomHint: '用兩指縮放，或按 + 和 −。有字沒讀到？放大那個地方，再點「重新讀這一部分」。',
+  readAgain: '重新讀這一部分',
+  readingAgain: '正在重新讀這一部分...',
+  readAgainDone: (more: number) => (more > 0 ? `多找到 ${more} 個字。` : '已重新讀取，那裡沒有找到更多的字。'),
+  fixSummary: '修改文字',
+  fixLabel: '選取的文字',
+  fixHint: '如果有字讀錯了，可以在這裡修改。單字和翻譯會跟著更新。',
+})
 
 /** The Handwriting tool (components/HandwritingTool.tsx). AI-written wording, to be proofread by the owner. */
-export const HANDWRITING = {
+export const HANDWRITING = L({
   title: 'Handwriting',
   firstTime: 'The first time, TC Trainer downloads the character shapes (about 1 MB). After that it works without internet.',
   loading: 'Getting the character shapes ready...',
@@ -103,18 +155,41 @@ export const HANDWRITING = {
   clearAll: 'Clear all',
   punctuation: 'Punctuation',
   addMark: (m: string) => `Add ${m}`,
-} as const
+} as const, {
+  title: '手寫',
+  firstTime: '第一次使用時，TC Trainer 會下載字形資料（大約 1 MB）。之後不用網路也能用。',
+  loading: '正在準備字形資料...',
+  offlineFirst: '第一次使用手寫需要網路。請連上網路再試一次。',
+  failed: '無法載入字形資料，請再試一次。',
+  retry: '再試一次',
+  yourText: '你的文字',
+  pad: '寫字格。用手指或滑鼠寫一個字。',
+  candidates: '最接近的字',
+  candidatesHint: '寫一個字，最接近的字會出現在這裡。',
+  add: (ch: string) => `加入 ${ch}`,
+  undoStroke: '復原一筆',
+  clearPad: '清除寫字格',
+  deleteLast: '刪除最後一個字',
+  clearAll: '全部清除',
+  punctuation: '標點符號',
+  addMark: (m: string) => `加入 ${m}`,
+})
 
 /** The Study tab's three parts (components/Home.tsx), each one screen. */
 export type StudyTab = 'today' | 'practice' | 'lessons'
-export const STUDY_TABS: Record<StudyTab, string> & { label: string } = {
+export const STUDY_TABS: Record<StudyTab, string> & { label: string } = tr({
   label: 'Study',
   today: 'Today',
   practice: 'Practice',
   lessons: 'Lessons',
-}
+}, {
+  label: '學習',
+  today: '今天',
+  practice: '練習',
+  lessons: '課程',
+})
 
-export const TOOLS = {
+export const TOOLS = L({
   back: 'Back to Tools',
   backShort: 'Tools',
   dictionary: 'Dictionary',
@@ -135,9 +210,30 @@ export const TOOLS = {
   clearFilters: 'Clear filters',
   noMatch: 'No words match. Try fewer letters, or search in All.',
   showMore: (next: number, left: number) => `Show ${next} more (${left} left)`,
-} as const
+} as const, {
+  back: '返回工具',
+  backShort: '工具',
+  dictionary: '字典',
+  dictionaryLead: '課本裡的所有單字。點 ▶ 聽發音。',
+  search: '搜尋',
+  searchHint: '例如 好、hao 或 good',
+  searchIn: '搜尋範圍',
+  books: '課本',
+  allBooks: '所有課本',
+  lesson: '課',
+  allLessons: '所有課',
+  sort: '排序方式',
+  closestFirst: '最接近的在前面',
+  clear: '全部清除',
+  filters: '篩選',
+  filtersLabel: (on: number) => (on ? `篩選（已開 ${on} 個）` : '篩選'),
+  done: '完成',
+  clearFilters: '清除篩選',
+  noMatch: '沒有符合的單字。試試少打幾個字母，或在「全部」裡搜尋。',
+  showMore: (next: number, left: number) => `再顯示 ${next} 個（還有 ${left} 個）`,
+})
 
-export const TERMS = {
+export const TERMS = L({
   lesson: 'Lesson',
   lessons: 'Lessons',
   review: 'Review',
@@ -146,19 +242,34 @@ export const TERMS = {
   practiceBySkill: 'Practice by skill',
   caughtUp: 'Caught up',
   group: 'Group',
-} as const
+} as const, {
+  lesson: '課程',
+  lessons: '課程',
+  review: '複習',
+  weakWords: '易錯字',
+  practice: '練習',
+  practiceBySkill: '依技能練習',
+  caughtUp: '都完成了',
+  group: '群組',
+})
 
 /** The weekly lessons a teacher chooses for a group (UI redesign plan, section 4: "This week's lessons", not "weekly focus"). */
-export const WEEKLY = {
+export const WEEKLY = L({
   thisWeeksLessons: "This week's lessons",
   tool: 'Weekly lessons',
   save: 'Save lessons',
   saved: 'Lessons saved.',
   showToGroup: 'Show weekly lessons to this group',
-} as const
+} as const, {
+  thisWeeksLessons: '本週課程',
+  tool: '每週課程',
+  save: '儲存課程',
+  saved: '課程已儲存。',
+  showToGroup: '讓這個群組看到每週課程',
+})
 
 /** The teacher's "Your groups" view on the Friends tab (UI redesign plan, section 4.2c). */
-export const TEACHER = {
+export const TEACHER = L({
   heading: 'Your groups',
   createGroup: 'Create a group',
   shareInvite: 'Share invite link',
@@ -168,7 +279,17 @@ export const TEACHER = {
   joinWithCode: 'Join with a code',
   joinDifferent: 'Join a different group with a code',
   steps: ['Create a group', 'Share the invite link', "Choose this week's lessons"],
-} as const
+} as const, {
+  heading: '你的群組',
+  createGroup: '建立群組',
+  shareInvite: '分享邀請連結',
+  manageGroup: '管理群組',
+  chooseLessons: '選擇課程',
+  hideChecklist: '隱藏',
+  joinWithCode: '用代碼加入',
+  joinDifferent: '用代碼加入其他群組',
+  steps: ['建立群組', '分享邀請連結', '選擇本週課程'],
+})
 
 /**
  * Teacher access (UI redesign plan, section 4.2a/b): the signed-out "For teachers" page, the Friends "Are you a teacher?" card
@@ -249,16 +370,23 @@ export const TEACHER_ACCESS = {
 } as const
 
 /** The six skill drills. `Exercise` ids in lib/exercises.ts stay `pinyin | meaning | speaking | writing | flashcards`; Sentences (tap the words into order) is its own drill, see SENTENCE_DRILL. */
-export const SKILL_DRILLS = {
+export const SKILL_DRILLS = L({
   pinyin: 'Pinyin',
   meaning: 'Meaning',
   speaking: 'Speaking',
   writing: 'Writing',
   flashcards: 'Flashcards',
   sentences: 'Sentences',
-} as const
+} as const, {
+  pinyin: '拼音',
+  meaning: '意思',
+  speaking: '口說',
+  writing: '書寫',
+  flashcards: '字卡',
+  sentences: '句子',
+})
 
-export const BUTTONS = {
+export const BUTTONS = L({
   startLesson: 'Start lesson',
   start: 'Start',
   continue: 'Continue',
@@ -266,52 +394,63 @@ export const BUTTONS = {
   startOver: 'Start over',
   practiceThisLesson: 'Practice this lesson',
   nothingDue: 'Nothing due',
-} as const
+} as const, {
+  startLesson: '開始上課',
+  start: '開始',
+  continue: '繼續',
+  doAgain: '再做一次',
+  startOver: '重新開始',
+  practiceThisLesson: '練習這一課',
+  nothingDue: '沒有要複習的字',
+})
 
 /** Headings and card titles that name a screen part. */
 export const HEADINGS = {
-  lessonCard: 'Lesson',
-  lessonPageH1: 'Lesson',
+  lessonCard: tr('Lesson', '課程'),
+  lessonPageH1: tr('Lesson', '課程'),
   review: TERMS.review,
   practiceBySkill: TERMS.practiceBySkill,
   lessons: TERMS.lessons,
-  practicePrevious: 'Practice a previous lesson',
-  practiceTheseWords: 'Practice these words',
+  practicePrevious: tr('Practice a previous lesson', '練習之前的課程'),
+  practiceTheseWords: tr('Practice these words', '練習這些單字'),
 } as const
 
 /** "1 due word" / "12 due words". */
 export const plural = (n: number, one: string, many: string = `${one}s`): string => (n === 1 ? one : many)
 
 /** Review button text: "Review 12 due words" (BUTTONS.nothingDue when n is 0). */
-export const dueLabel = (n: number): string => (n > 0 ? `Review ${n} due ${plural(n, 'word')}` : BUTTONS.nothingDue)
+export const dueLabel = (n: number): string => (n > 0 ? tr(`Review ${n} due ${plural(n, 'word')}`, `複習 ${n} 個到期單字`) : BUTTONS.nothingDue)
 
 /** Weak-words button text: "Practice 4 weak words" ("Practice weak words" when there are none). */
-export const weakLabel = (n: number): string => (n > 0 ? `Practice ${n} weak ${plural(n, 'word')}` : 'Practice weak words')
+export const weakLabel = (n: number): string => (n > 0 ? tr(`Practice ${n} weak ${plural(n, 'word')}`, `練習 ${n} 個易錯字`) : tr('Practice weak words', '練習易錯字'))
 
 /** Lesson-row button: Start, or Do again once the lesson is finished. */
 export const lessonRowLabel = (finished: boolean): string => (finished ? BUTTONS.doAgain : BUTTONS.start)
 
 /** Screen-reader name of a lesson button, starting with its visible text (WCAG 2.5.3). */
-export const lessonRowName = (visible: string, book: number, lesson: number): string => `${visible}, Book ${book} lesson ${lesson}`
+export const lessonRowName = (visible: string, book: number, lesson: number): string => tr(`${visible}, Book ${book} lesson ${lesson}`, `${visible}，第 ${book} 冊第 ${lesson} 課`)
 
 /** "1 lesson" / "5 lessons". */
-export const lessonCount = (n: number): string => `${n} ${plural(n, 'lesson')}`
+export const lessonCount = (n: number): string => tr(`${n} ${plural(n, 'lesson')}`, `${n} 課`)
 
 /** One-sentence helper text under the group headings on the Study screen. */
-export const HELP = {
+export const HELP = L({
   review: 'Due words are scheduled for today. Weak words are the ones you often miss.',
   lessons: 'Words from ticked lessons are used in Review and Practice. Tap a lesson to see its words.',
-} as const
+} as const, {
+  review: '到期單字是今天要複習的字。易錯字是你常答錯的字。',
+  lessons: '勾選的課程裡的單字會用在複習和練習。點一課可以看它的單字。',
+})
 
 /** The seven Settings pages (UI redesign plan, section 2.2): ids are stable (deep links, history state), titles are what people read. */
 export const SETTINGS_PAGES = [
-  { id: 'account', title: 'Account' },
-  { id: 'goals', title: 'Daily goal and reminders' },
-  { id: 'lessons', title: 'Lessons and books' },
-  { id: 'sound', title: 'Sound and speech' },
-  { id: 'display', title: 'Display' },
-  { id: 'data', title: 'Your data' },
-  { id: 'help', title: 'Help and about' },
+  { id: 'account', title: tr('Account', '帳號') },
+  { id: 'goals', title: tr('Daily goal and reminders', '每日目標與提醒') },
+  { id: 'lessons', title: tr('Lessons and books', '課程與課本') },
+  { id: 'sound', title: tr('Sound and speech', '聲音與語音') },
+  { id: 'display', title: tr('Display', '顯示與語言') },
+  { id: 'data', title: tr('Your data', '你的資料') },
+  { id: 'help', title: tr('Help and about', '說明與關於') },
 ] as const
 
 export type SettingsPage = (typeof SETTINGS_PAGES)[number]['id']

@@ -2,7 +2,7 @@
 // from scratch, are NOT screenshots of Safari or Chrome, and every picture carries an "Illustration" ribbon. The browser menus
 // differ a little between phone models and versions, so the text next to each picture says what to look for.
 import { resolve } from 'node:path'
-import { SHOTS } from './env.mjs'
+import { outFor } from './lang.mjs'
 import { VIEWPORT } from './stage.mjs'
 
 const CSS = `
@@ -69,7 +69,9 @@ export const MOCKS = {
 }
 
 /** Renders every step of an illustrated storyboard: step.mock names a picture in MOCKS (or is raw HTML). */
-export async function renderMock(browser, sb) {
+export async function renderMock(browser, sb, lang = 'en') {
+  const SHOTS = outFor(lang).shots
+  const ribbon = lang === 'zh-TW' ? '示意圖 · 你的手機看起來可能有點不一樣' : 'ILLUSTRATION · YOUR PHONE MAY LOOK A LITTLE DIFFERENT'
   const page = await browser.newPage()
   await page.setViewport(VIEWPORT)
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
@@ -77,7 +79,7 @@ export async function renderMock(browser, sb) {
     if (!st.shot) continue
     const body = MOCKS[st.mock] ?? st.mock
     if (!body) throw new Error(`${sb.id}: unknown mock "${st.mock}"`)
-    await page.setContent(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>${CSS}</style><body><div class="ribbon">ILLUSTRATION · YOUR PHONE MAY LOOK A LITTLE DIFFERENT</div>${body}</body>`)
+    await page.setContent(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>${CSS}</style><body><div class="ribbon">${ribbon}</div>${body}</body>`)
     await page.screenshot({ path: resolve(SHOTS, `${sb.id}-${st.shot}.jpg`), type: 'jpeg', quality: 88 })
   }
   await page.close()

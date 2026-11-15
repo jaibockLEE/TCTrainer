@@ -1,4 +1,4 @@
-import { TOOL_LIST, type ToolId } from '../lib/labels'
+import { TABS, TOOL_LIST, type ToolId } from '../lib/labels'
 import { CameraTool } from './CameraTool'
 import { Dictionary } from './Dictionary'
 import { HandwritingTool } from './HandwritingTool'
@@ -15,7 +15,7 @@ export function ToolsView({ tool, onTool }: { tool?: ToolId; onTool: (tool?: Too
   if (tool === 'handwriting') return <HandwritingTool onBack={() => onTool(undefined)} />
   return (
     <section className="tools panel" aria-labelledby="tools-h">
-      <h2 id="tools-h">Tools</h2>
+      <h2 id="tools-h">{TABS.tools}</h2>
       <ul className="settings-rows">
         {TOOL_LIST.map((t) => (
           <li key={t.id}>

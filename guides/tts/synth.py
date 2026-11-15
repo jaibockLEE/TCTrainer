@@ -14,7 +14,8 @@ def main():
         k = Kokoro(model_dir + '/kokoro-v1.0.onnx', model_dir + '/voices-v1.0.bin')
         if voice not in k.get_voices():
             sys.exit('unknown Kokoro voice %r. Available: %s' % (voice, ', '.join(sorted(k.get_voices()))))
-        lang = 'en-gb' if voice.startswith('b') else 'en-us'
+        # English voices pick their accent from the voice name; other languages say theirs (e.g. 'cmn' for Mandarin voices zf_*/zm_*).
+        lang = job.get('lang') or ('en-gb' if voice.startswith('b') else 'en-us')
         for it in job['items']:
             samples, rate = k.create(it['text'], voice=voice, speed=speed, lang=lang)
             sf.write(it['out'], samples, rate, subtype='PCM_16')

@@ -45,8 +45,12 @@
   // Optional email sign-in, sync and the leaderboard. Tables come from worker/migrations (apply with
   // "wrangler d1 migrations apply tctrainer --remote"). Secrets AUTH_SECRET and EMAIL_API_KEY live in Cloudflare, not here.
   // Workers AI: the translation model behind /api/translate (worker/translate.ts), plus a per-address limit on it.
+  // FEEDBACK_LIMIT: per-address limit on POST /api/feedback (worker/feedback.ts; daily caps are kept in D1 on top).
   "ai": { "binding": "AI" },
-  "ratelimits": [{ "name": "TRANSLATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }],
+  "ratelimits": [
+    { "name": "TRANSLATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "FEEDBACK_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+  ],
   "d1_databases": [
     { "binding": "DB", "database_name": "tctrainer", "database_id": "df981a1e-62e6-4a8f-8a2b-1fad9e41db8b", "migrations_dir": "worker/migrations" }
   ],

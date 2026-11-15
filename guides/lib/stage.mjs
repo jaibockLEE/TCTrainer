@@ -25,9 +25,12 @@ function finder(target) {
 }
 void finder
 
+/** English Settings page titles -> page ids (app/src/lib/labels.ts SETTINGS_PAGES). */
+const SETTINGS_IDS = { 'Account': 'account', 'Daily goal and reminders': 'goals', 'Lessons and books': 'lessons', 'Sound and speech': 'sound', 'Display': 'display', 'Your data': 'data', 'Help and about': 'help' }
+
 /**
  * @param {import('puppeteer').Browser} browser
- * @param {{ base: string, mode: 'video'|'shots', fake?: object|null, settings?: object, landing?: boolean, seed?: (page: import('puppeteer').Page) => Promise<void>, speed?: number }} o
+ * @param {{ base: string, mode: 'video'|'shots', fake?: object|null, settings?: object, landing?: boolean, lang?: string, seed?: (page: import('puppeteer').Page) => Promise<void>, speed?: number }} o
  */
 export async function openStage(browser, o) {
   const ctx = await browser.createBrowserContext()
@@ -76,6 +79,8 @@ function makeHelpers(s, o) {
     /** Pause so a viewer can read; skipped (almost) when only taking screenshots. */
     hold: (ms) => sleep(s.video ? ms * speed : Math.min(ms, 120)),
     async handle(target, timeout = 10000) {
+      // A target by visible text may carry its Chinese label (`zh`): used when the app runs in Chinese (guides/lib/lang.mjs).
+      if (o.lang === 'zh-TW' && target && typeof target === 'object' && !Array.isArray(target) && target.zh) target = { ...target, text: target.zh }
       const t0 = Date.now()
       for (;;) {
         const hd = await page.evaluateHandle(finder(target), { target })
@@ -97,6 +102,13 @@ function makeHelpers(s, o) {
     async reveal(target, at = 0.4) {
       const el = await h.handle(target, 40000)
       await el.evaluate((e, at) => {
+        // Pages fit one screen and scroll inside a box (main > section): scroll every scrollable ancestor, then the window.
+        for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+          const cs = getComputedStyle(p)
+          if (!/(auto|scroll)/.test(cs.overflowY) || p.scrollHeight <= p.clientHeight + 1) continue
+          const pr = p.getBoundingClientRect(), r = e.getBoundingClientRect()
+          p.scrollTop += r.top + r.height / 2 - (pr.top + pr.height * at)
+        }
         const r = e.getBoundingClientRect()
         window.scrollBy(0, r.top + r.height / 2 - innerHeight * at)
       }, at)
@@ -139,25 +151,29 @@ function makeHelpers(s, o) {
     tab: (name) => h.tap({ text: name, sel: 'nav.tabs button', exact: true }),
     /** A full-screen drawn picture over the app (for things the page cannot show, e.g. the silent switch). Always labelled as an illustration. */
     async showCard(html) {
-      await page.evaluate((html) => {
+      await page.evaluate((html, label) => {
         document.getElementById('g-card')?.remove()
         const c = document.createElement('div'); c.id = 'g-card'
         c.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#f4f1ea;font:16px/1.3 system-ui,sans-serif;color:#1c1a17;overflow:hidden'
-        c.innerHTML = '<div style="background:#101828;color:#fff;text-align:center;font:700 14px/1 system-ui;padding:8px 0;letter-spacing:.06em">ILLUSTRATION</div>' + html
+        c.innerHTML = '<div style="background:#101828;color:#fff;text-align:center;font:700 14px/1 system-ui;padding:8px 0;letter-spacing:.06em">' + label + '</div>' + html
         document.documentElement.append(c)
-      }, html)
+      }, html, o.lang === 'zh-TW' ? '示意圖' : 'ILLUSTRATION')
       await sleep(s.video ? 400 : 120)
     },
     async hideCard() { await page.evaluate(() => document.getElementById('g-card')?.remove()); await sleep(s.video ? 300 : 80) },
-    /** Unrecorded shortcut: from anywhere in Settings, opens the page with this title (Settings is a list of pages). No dot, no ring. */
+    /**
+     * Unrecorded shortcut: from anywhere in Settings, opens a Settings page (Settings is a list of pages). No dot, no ring.
+     * `title` is the English page title (or the page id); the row is found by its id, so it works in the Chinese interface too.
+     */
     async settingsTo(title) {
+      const id = SETTINGS_IDS[title] ?? title
       await page.evaluate(() => {
         const back = document.querySelector('.settings-back')
-        if (back) back.click(); else [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === 'Settings')?.click()
+        if (back) back.click(); else document.querySelector('nav.tabs button:last-child')?.click()
       })
       await page.waitForSelector('.settings-home', { visible: true, timeout: 10000 })
-      await page.evaluate((t) => { [...document.querySelectorAll('.settings-row')].find((r) => r.querySelector('.settings-row-title')?.textContent === t)?.click() }, title)
-      await page.waitForFunction((t) => document.querySelector('#settings-page-h')?.textContent === t, { timeout: 10000 }, title)
+      await page.evaluate((id) => document.querySelector(`[data-settings-row="${id}"]`)?.click(), id)
+      await page.waitForFunction((id) => document.querySelector('.settings-page')?.dataset.page === id, { timeout: 10000 }, id)
       await sleep(s.video ? 400 : 120)
     },
     async scrollTop() { await page.evaluate(() => window.scrollTo(0, 0)); await sleep(150) },

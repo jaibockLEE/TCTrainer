@@ -1,0 +1,33 @@
+/* Send feedback (FeedbackView.tsx) and the owner's inbox (FeedbackInbox.tsx). */
+.top-row .help-link + .feedback-link { margin-left: 0; }
+.top-row .feedback-link { padding: 0 8px; }
+.feedback-form { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.feedback-field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; margin: 8px 0; min-width: 0; }
+.feedback-field select, .feedback-field textarea {
+  font: inherit; font-weight: 400; padding: 8px; min-height: 44px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); max-width: 100%; box-sizing: border-box; width: 100%;
+}
+.feedback-field textarea { resize: vertical; min-height: 7.5em; }
+.feedback-field textarea[aria-invalid='true'] { border-color: var(--again); }
+.feedback-count { font-weight: 400; margin: 0; }
+.feedback-error { color: var(--again); margin: 4px 0; }
+.feedback-result { font-size: 1.05rem; }
+.feedback-result:focus { outline: none; }
+.feedback-sent { font-weight: 600; }
+.feedback-btn { min-height: 44px; min-width: 44px; }
+.feedback-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.fb-inbox { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 8px; }
+.fb-inbox-toggle { min-height: 44px; }
+.fb-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 8px 0; }
+.fb-controls label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.fb-controls input { width: 22px; height: 22px; accent-color: var(--accent); }
+.fb-list { list-style: none; margin: 8px 0; padding: 0; }
+.fb-list > li { padding: 10px 0; border-top: 1px solid var(--border); min-width: 0; }
+.fb-list > li:first-child { border-top: none; }
+.fb-item-unread .fb-meta { font-weight: 600; }
+.fb-meta { margin: 0 0 4px; overflow-wrap: anywhere; }
+.fb-message { margin: 4px 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.fb-tech { margin: 0 0 6px; overflow-wrap: anywhere; }
+.fb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.fb-actions button { min-height: 44px; }

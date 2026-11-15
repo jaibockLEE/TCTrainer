@@ -72,6 +72,24 @@ any code), then `npm run guides:publish`.
   checked against the SHA-256 sums in `tts/models.json`. Offline or a bad checksum gives a clear error that names `--no-tts`.
 * The wording of all captions is AI-written and **has not been proofread** by the owner; the voice reads it exactly.
 
+## Languages (English and Mandarin as used in Taiwan)
+
+`npm run guides -- --lang=zh-TW` makes the Chinese set: the app is recorded with its interface in 繁體中文 (settings `uiLang`), and
+the output goes to `app/public/help/zh-TW/` (media, `pdf/`) with its own manifest `app/public/help/guides.zh-TW.json` (committed,
+like `guides.json`). The Help page has an English | 中文 switch; Chinese falls back to English when the Chinese manifest is missing.
+
+* Text: each storyboard has `zh: { title, summary }` and every step `zh: { caption, detail? }`; a tap/highlight found by visible
+  text carries `zh: '<Chinese label>'` when the app shows that label in Chinese (`lib/lang.mjs` `localize` throws if any Chinese
+  text is missing). Labels the app has not translated yet stay English and are quoted 「like this」 in the Chinese captions.
+* Generator words (step label, PDF texts, booklet titles, audiences): `TEXT` in `lib/lang.mjs`.
+* Narration: `languages["zh-TW"]` in `tts.config.json` (Kokoro Mandarin voice `zf_xiaobei`, `kokoroLang: "cmn"`). Kokoro has no
+  Taiwan-accented voice; listen before publishing.
+* Publishing: `npm run guides:publish` uploads the files of every generated language (asset names flatten folders with `--`,
+  e.g. `zh-TW--pdf--tools.pdf`; `scripts/ship.mjs` and the CI deploy job turn every `--` back into a folder).
+* Regenerating only screenshots/PDFs (`--no-video`) keeps the video entries of a language only when its mp4 files are present
+  locally: download the release first (`gh release download guides-latest` into a temporary folder, then move `a--b` to `a/b`).
+* All Chinese copy is AI-written and has not been proofread by the owner.
+
 ## How it works
 
 * `generate.mjs` starts the e2e static server (`e2e/lib/server.mjs`) on `app/dist`, launches Chrome, runs each storyboard, then writes the manifest and PDFs.

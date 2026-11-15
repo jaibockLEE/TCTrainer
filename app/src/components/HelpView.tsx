@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { formatDuration, loadHelpManifest, visibleTo, type HelpGuide, type HelpManifest } from '../lib/helpGuides'
+import { LANG, tr } from '../lib/i18n'
+import { formatDuration, loadHelpManifest, saveHelpLang, savedHelpLang, visibleTo, type HelpGuide, type HelpLang, type HelpManifest } from '../lib/helpGuides'
 import { useTeacherStatus } from '../lib/useIsTeacher'
 import { ReplayIntro, useOnline } from './ReplayIntro'
 import { useAuth } from '../lib/auth'
@@ -10,10 +11,24 @@ import './help.css'
 /** "For learners · Video 1 min 20 s" / "For teachers · Steps and pictures". */
 const meta = (g: HelpGuide): string => {
   const dur = g.video ? formatDuration(g.video.seconds) : ''
-  return `${g.audienceLabel}${dur ? ` · Video ${dur}` : g.video ? ' · Video' : ' · Steps and pictures'}`
+  return `${g.audienceLabel}${dur ? tr(` · Video ${dur}`, ` · 影片 ${dur}`) : g.video ? tr(' · Video', ' · 影片') : tr(' · Steps and pictures', ' · 步驟和圖片')}`
 }
 
-function GuidePage({ g, next, online, onBack, onNext }: { g: HelpGuide; next?: HelpGuide; online: boolean; onBack: () => void; onNext: (id: string) => void }) {
+/** The language attribute for guide text in `lang` (screen readers read Chinese guides with a Chinese voice). */
+const langAttr = (lang: HelpLang) => (lang === 'en' ? 'en' : 'zh-Hant-TW')
+
+/** English | 中文: which language the guides (text, captions, narration, PDFs) are in. Each button names its language in itself. */
+function GuideLangSwitch({ lang, onLang }: { lang: HelpLang; onLang: (l: HelpLang) => void }) {
+  return (
+    <div className="help-lang" role="group" aria-label={tr('Guide language', '教學語言')}>
+      {([['en', 'English', 'en'], ['zh-TW', '中文', 'zh-Hant-TW']] as const).map(([id, label, attr]) => (
+        <button key={id} type="button" lang={attr} className={`help-lang-btn${lang === id ? ' on' : ''}`} aria-pressed={lang === id} data-help-lang={id} onClick={() => onLang(id)}>{label}</button>
+      ))}
+    </div>
+  )
+}
+
+function GuidePage({ g, lang, next, online, onBack, onNext }: { g: HelpGuide; lang: HelpLang; next?: HelpGuide; online: boolean; onBack: () => void; onNext: (id: string) => void }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
   // The video (or its poster) may be missing from the server; then the page shows the written steps and the PDF.
   const [videoFailed, setVideoFailed] = useState(false)
@@ -21,29 +36,29 @@ function GuidePage({ g, next, online, onBack, onNext }: { g: HelpGuide; next?: H
   return (
     <section className="help help-guide-page panel" aria-labelledby="help-guide-h">
       <div className="page-head">
-        <button type="button" className="secondary help-back" onClick={onBack}>‹ Back to Help</button>
-        <h2 id="help-guide-h" tabIndex={-1} ref={headingRef}>{g.title}</h2>
+        <button type="button" className="secondary help-back" onClick={onBack}>{tr("‹ Back to Help", "‹ 返回說明")}</button>
+        <h2 id="help-guide-h" tabIndex={-1} ref={headingRef} lang={langAttr(lang)}>{g.title}</h2>
       </div>
       <p className="help-meta">{meta(g)}</p>
-      <p>{g.summary}</p>
+      <p lang={langAttr(lang)}>{g.summary}</p>
       {g.video && online && !videoFailed && (
-        <video key={g.id} className="help-video" controls preload="none" playsInline poster={g.video.poster} aria-label={`Video: ${g.title}. It has captions and no sound is needed.`}>
+        <video key={g.id} className="help-video" controls preload="none" playsInline poster={g.video.poster} aria-label={tr(`Video: ${g.title}. It has captions and no sound is needed.`, `影片：${g.title}。有字幕，不開聲音也能看。`)}>
           <source src={g.video.src} type="video/mp4" onError={() => setVideoFailed(true)} />
-          <track kind="captions" src={g.video.captions} srcLang="en" label="English captions" default />
-          Your browser cannot play this video. Use the steps below, or download the PDF.
+          <track kind="captions" src={g.video.captions} srcLang={langAttr(lang)} label={lang === 'en' ? 'English captions' : '中文字幕'} default />
+          {tr("Your browser cannot play this video. Use the steps below, or download the PDF.", "你的瀏覽器無法播放這部影片。請看下面的步驟，或下載 PDF。")}
         </video>
       )}
-      {g.video && !online && <p className="note help-offline">The video needs an internet connection. The steps below work without one.</p>}
-      {g.video && online && videoFailed && <p className="note help-offline">The video could not be loaded right now. The steps below have the same information.</p>}
-      {g.illustrative && <p className="note">The pictures in this guide are drawings, so your phone may look a little different.</p>}
-      <a className="help-pdf" href={g.pdf} download>Download PDF</a>
-      <h3>Steps</h3>
-      <ol className="help-steps">
+      {g.video && !online && <p className="note help-offline">{tr("The video needs an internet connection. The steps below work without one.", "影片需要網路。下面的步驟不用網路也能看。")}</p>}
+      {g.video && online && videoFailed && <p className="note help-offline">{tr("The video could not be loaded right now. The steps below have the same information.", "現在無法載入影片。下面的步驟有一樣的內容。")}</p>}
+      {g.illustrative && <p className="note">{tr("The pictures in this guide are drawings, so your phone may look a little different.", "這份教學裡的圖片是畫的，所以你的手機看起來可能有點不一樣。")}</p>}
+      <a className="help-pdf" href={g.pdf} download>{tr("Download PDF", "下載 PDF")}</a>
+      <h3>{tr("Steps", "步驟")}</h3>
+      <ol className="help-steps" lang={langAttr(lang)}>
         {g.steps.map((s) => (
           <li key={s.n}><span className="help-step-text">{s.text}</span>{s.detail && <span className="help-step-detail">{s.detail}</span>}</li>
         ))}
       </ol>
-      {next && <button type="button" className="secondary help-next" onClick={() => onNext(next.id)}>Next guide: {next.title} ›</button>}
+      {next && <button type="button" className="secondary help-next" onClick={() => onNext(next.id)}>{tr('Next guide: ', '下一個教學：')}{next.title} ›</button>}
     </section>
   )
 }
@@ -61,16 +76,28 @@ function GuidePage({ g, next, online, onBack, onNext }: { g: HelpGuide; next?: H
  * A deep link or history entry to a guide the person may not see falls back to the list.
  */
 export function HelpView({ guideId, onGuide, onBack, onOpenTeachers }: { guideId?: string; onGuide?: (id: string | undefined) => void; onBack?: () => void; onOpenTeachers?: () => void }) {
-  const [state, setState] = useState<{ manifest: HelpManifest; cached: boolean } | null | undefined>(undefined)
+  // `loaded` remembers which language it was loaded for, so a switch never shows the other language's list for a moment.
+  const [loaded, setLoaded] = useState<{ for: HelpLang; value: { manifest: HelpManifest; cached: boolean; fallback?: boolean } | null } | undefined>(undefined)
+  // The guides' language: what was last chosen here, else the app's language. Chinese guides that are not published yet fall back to English.
+  const [lang, setLangState] = useState<HelpLang>(() => savedHelpLang(LANG))
+  const setLang = (l: HelpLang) => { saveHelpLang(l); setLangState(l) }
   const online = useOnline()
   const auth = useAuth()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const lastOpened = useRef<string | null>(null)
   useEffect(() => {
     let live = true
-    loadHelpManifest().then((r) => { if (live) setState(r) })
+    void (async () => {
+      const r = await loadHelpManifest(fetch, lang)
+      if (!live) return
+      if (r || lang === 'en') { setLoaded({ for: lang, value: r }); return }
+      const en = await loadHelpManifest(fetch, 'en')
+      if (live) setLoaded({ for: lang, value: en ? { ...en, fallback: true } : null })
+    })()
     return () => { live = false }
-  }, [])
+  }, [lang])
+  const state = loaded && loaded.for === lang ? loaded.value : undefined
+  const shownLang: HelpLang = state?.fallback ? 'en' : lang
   const { isTeacher, known } = useTeacherStatus()
   const guides = visibleTo(state?.manifest.guides ?? [], isTeacher)
   const booklets = visibleTo(state?.manifest.booklets ?? [], isTeacher)
@@ -90,22 +117,24 @@ export function HelpView({ guideId, onGuide, onBack, onOpenTeachers }: { guideId
   }, [open])
 
   if (open && onGuide) {
-    return <GuidePage g={open} next={guides[index + 1]} online={online} onBack={() => onGuide(undefined)} onNext={(id) => { window.scrollTo(0, 0); onGuide(id) }} />
+    return <GuidePage g={open} lang={shownLang} next={guides[index + 1]} online={online} onBack={() => onGuide(undefined)} onNext={(id) => { window.scrollTo(0, 0); onGuide(id) }} />
   }
 
   return (
     <section className="help panel" aria-labelledby="help-h">
       <div className="page-head">
-        {onBack && <button type="button" className="secondary help-back" onClick={onBack}>‹ Back</button>}
-        <h2 id="help-h" tabIndex={-1} ref={headingRef}>Help and guides</h2>
+        {onBack && <button type="button" className="secondary help-back" onClick={onBack}>{tr("‹ Back", "‹ 返回")}</button>}
+        <h2 id="help-h" tabIndex={-1} ref={headingRef}>{tr("Help and guides", "說明與教學")}</h2>
+        <GuideLangSwitch lang={lang} onLang={setLang} />
       </div>
-      <p>Short videos with a voice and big captions, and the same steps in writing. Tap a guide to open it.</p>
-      {state === undefined && <p className="note" role="status">Loading the guides…</p>}
-      {state === null && <p className="note" role="status">The guides could not be loaded. Check your internet connection and open Help again. You can also read them at tctrainer.app.</p>}
+      {state?.fallback && <p className="note" role="status" lang="zh-Hant-TW">中文教學還在準備中，先顯示英文版。</p>}
+      <p>{tr("Short videos with a voice and big captions, and the same steps in writing. Tap a guide to open it.", "有語音和大字幕的短影片，以及一樣的文字步驟。點一個教學打開它。")}</p>
+      {state === undefined && <p className="note" role="status">{tr("Loading the guides…", "正在載入教學…")}</p>}
+      {state === null && <p className="note" role="status">{tr("The guides could not be loaded. Check your internet connection and open Help again. You can also read them at tctrainer.app.", "無法載入教學。請檢查網路連線，再打開說明一次。你也可以在 tctrainer.app 閱讀。")}</p>}
       {state && (
         <>
-          {state.cached && !online && <p className="note" role="status">You are offline. The steps are saved on this device; videos and PDFs need internet.</p>}
-          <ul className="settings-rows help-list">
+          {state.cached && !online && <p className="note" role="status">{tr("You are offline. The steps are saved on this device; videos and PDFs need internet.", "你現在離線。步驟已存在這台裝置上；影片和 PDF 需要網路。")}</p>}
+          <ul className="settings-rows help-list" lang={langAttr(shownLang)}>
             {booklets.map((b) => (
               <li key={b.id}>
                 <a className="settings-row help-row" href={b.pdf} download aria-label={`${b.title} (PDF)`}>
@@ -124,7 +153,7 @@ export function HelpView({ guideId, onGuide, onBack, onOpenTeachers }: { guideId
                     <span className="settings-row-title">{g.title}</span>
                     <span className="settings-row-sub">{meta(g)}</span>
                   </span>
-                  <span className="help-hint" aria-hidden="true">{g.video ? 'Video' : 'PDF'}</span>
+                  <span className="help-hint" aria-hidden="true">{g.video ? tr('Video', '影片') : 'PDF'}</span>
                   <span className="settings-chev" aria-hidden="true">›</span>
                 </button>
               </li>

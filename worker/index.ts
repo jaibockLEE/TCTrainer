@@ -3,12 +3,15 @@
 //   /api/push/*            opt-in reminder notifications (worker/push.ts)
 //   /api/config            which optional features are on
 //   /api/translate         machine translation for the Camera and Handwriting tools (worker/translate.ts)
+//   /api/feedback          learners' feedback, signed in or not (worker/feedback.ts; needs only D1). The owner reads it
+//                          through /api/admin/feedback (an account route, super admin only)
 //   /api/{auth,sync,account}/*, /api/board*   accounts, sync, leaderboard: dark unless the
 //                          flag is '1' AND the D1 database is bound (otherwise 404)
 import type { ConfigResponse } from '../shared'
 import { withPendingCookie } from './auth/session'
 import { getDb } from './db'
 import type { Env } from './env'
+import { feedbackAdminRoutes, handleFeedback } from './feedback'
 import { csrfCheck, errorResponse, json } from './http'
 import { moveNow, moveResponse } from './moveRedirect'
 import { handlePush, runScheduled } from './push'
@@ -31,7 +34,7 @@ export const accountsEnabled = (env: Env) => env.FEATURE_ACCOUNTS === '1' && has
 /** The leaderboard needs accounts, so it is off whenever accounts are. */
 export const leaderboardEnabled = (env: Env) => accountsEnabled(env) && env.FEATURE_LEADERBOARD === '1'
 
-const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes, adminRoutes, teacherRoutes]
+const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes, adminRoutes, teacherRoutes, feedbackAdminRoutes]
 const isAccountPath = (p: string) => /^\/api\/(auth|sync|account|admin|teacher)(\/|$)/.test(p)
 const isBoardPath = (p: string) => p === '/api/board' || p.startsWith('/api/board/')
 
@@ -54,6 +57,7 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
   }
 
   if (path === '/api/translate') return handleTranslate(request, env, ctx)
+  if (path === '/api/feedback') return handleFeedback(request, env)
 
   const account = isAccountPath(path)
   const board = isBoardPath(path)

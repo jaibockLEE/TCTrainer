@@ -101,7 +101,7 @@ jobs:
           - { name: write, suites: 'write,landing,intro,move' }                     # ~10m
           - { name: xp-home, suites: 'xp,home,sentences,a11y,tools' }                  # ~7m
           - { name: mic-data, suites: 'mic,dexie,offline,invite,settings,update,canary' }                 # ~5.5m
-          - { name: board-account, suites: 'board,account,progress,mastery,help,teacher' }      # ~7m
+          - { name: board-account, suites: 'board,account,progress,mastery,help,teacher,feedback' }      # ~7m
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -266,8 +266,8 @@ jobs:
             echo "::notice title=Guide media missing::release guides-latest could not be downloaded (not published yet?). Deploying without the guide videos and PDFs; run npm run guides:publish."
             exit 0
           fi
-          # Asset names are flat (pdf--x.pdf); put the PDFs back under pdf/.
-          for f in app/dist/help/pdf--*; do [ -e "$f" ] && mv "$f" "app/dist/help/pdf/${f##*/pdf--}"; done
+          # Asset names are flat: every `--` was a folder (pdf--x.pdf -> pdf/x.pdf, zh-TW--pdf--x.pdf -> zh-TW/pdf/x.pdf).
+          for f in app/dist/help/*--*; do [ -e "$f" ] || continue; to="app/dist/help/$(basename "$f" | sed 's#--#/#g')"; mkdir -p "$(dirname "$to")"; mv "$f" "$to"; done
           echo "### Guide media: $(ls app/dist/help | wc -l) files from release guides-latest" >> "$GITHUB_STEP_SUMMARY"
       - name: Deploy (wrangler uses the downloaded app/dist, no rebuild)
         if: steps.gate.outputs.deploy == 'true'

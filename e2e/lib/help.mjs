@@ -5,9 +5,9 @@
 // The generated media (mp4, vtt, posters, PDFs) is NOT in git or in the CI build (it is a release asset copied in at deploy), so this
 // suite answers every /help/* media request from the tiny placeholders in e2e/fixtures/help. It tests the page, not the media; the
 // manifest (app/public/help/guides.json) is the real one.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { ARTIFACTS, DIST, ROOT, check, env, errors, newPage, openSettings, setScheme, wait } from './harness.mjs'
+import { ARTIFACTS, DIST, ROOT, check, env, errors, nap, newPage, openSettings, setScheme, wait } from './harness.mjs'
 import { installFake } from './board.mjs'
 
 const manifest = () => JSON.parse(readFileSync(resolve(DIST, 'help/guides.json'), 'utf8'))
@@ -73,6 +73,25 @@ export async function help() {
   check('the Study "Help" button opens the Help list', await page.$eval('section.help h2', (h) => h.textContent === 'Help and guides'))
   check('the tab bar stays and Settings is the highlighted tab on the Help page', await page.evaluate(() => document.querySelector('nav.tabs button.active')?.textContent === 'Settings'))
   check('focus is on the Help heading', await page.evaluate(() => document.activeElement?.id === 'help-h'))
+
+  // ---- English | 中文 next to the heading: the guides' language (Chinese guides fall back to English until they are published) ----
+  {
+    const sw = await page.$$eval('.help-lang button', (bs) => bs.map((b) => ({ text: b.textContent, pressed: b.getAttribute('aria-pressed'), h: b.getBoundingClientRect().height, lang: b.lang })))
+    check('Help has an English | 中文 switch next to the heading, English pressed, 44px', sw.length === 2 && sw[0].text === 'English' && sw[0].pressed === 'true' && sw[1].text === '中文' && sw[1].lang === 'zh-Hant-TW' && sw.every((b) => b.h >= 43.5) && await page.$eval('.help-lang', (e) => e.parentElement.classList.contains('page-head') && e.getAttribute('role') === 'group'), JSON.stringify(sw))
+    const errBefore = errors.length
+    const zhManifest = existsSync(resolve(DIST, 'help/guides.zh-TW.json')) ? JSON.parse(readFileSync(resolve(DIST, 'help/guides.zh-TW.json'), 'utf8')) : null
+    await page.click('.help-lang button[data-help-lang="zh-TW"]')
+    await page.waitForFunction(() => document.querySelector('.help-lang button[data-help-lang="zh-TW"]')?.getAttribute('aria-pressed') === 'true' && document.querySelector('.help-list li'), { timeout: 8000 })
+    await nap(page, 150, 300)
+    const zh = await page.evaluate(() => ({ titles: [...document.querySelectorAll('.help-list .settings-row-title')].map((t) => t.textContent), note: document.querySelector('section.help p[role=status][lang]')?.textContent ?? '', lang: document.querySelector('.help-list')?.getAttribute('lang') }))
+    if (zhManifest) check('中文 shows the Chinese guides (lang zh-Hant-TW)', zh.lang === 'zh-Hant-TW' && zhManifest.guides.some((g) => zh.titles.includes(g.title)), JSON.stringify(zh))
+    else check('中文 before the Chinese guides are published: a calm note and the English guides', /中文教學還在準備中/.test(zh.note) && zh.lang === 'en' && zh.titles.length > 0, JSON.stringify(zh))
+    await page.click('.help-lang button[data-help-lang="en"]')
+    await page.waitForFunction(() => document.querySelector('.help-lang button[data-help-lang="en"]')?.getAttribute('aria-pressed') === 'true' && document.querySelector('.help-list')?.getAttribute('lang') === 'en', { timeout: 8000 })
+    check('English switches back to the English guides', true)
+    // Before the Chinese guides are published, asking for them is a 404 the browser logs: expected here.
+    if (!zhManifest) for (let i = errors.length - 1; i >= errBefore; i--) if (/status of 404/.test(errors[i])) errors.splice(i, 1)
+  }
 
   // ---- the list ---------------------------------------------------------------------------------------------
   const rows = await page.evaluate(() => [...document.querySelectorAll('.help-list li')].map((li) => {

@@ -2,10 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { htmlLang } from './lib/i18n'
 import { startBooks } from './lib/books'
 import { startInvites } from './lib/invite'
 import { startPwa } from './lib/pwa'
 import { startSyncTracking } from './lib/sync'
+
+// The interface language (Settings -> Display) is chosen when the app starts.
+document.documentElement.lang = htmlLang()
 
 // A group invite link (#join=CODE) is read and removed from the address bar before anything renders.
 startInvites()

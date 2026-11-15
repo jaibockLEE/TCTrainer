@@ -49,6 +49,8 @@ export interface Settings {
   mixAudio: boolean
   /** Check spoken words with the browser's speech recognition. Off by default in an iPhone home-screen app, where it plays a system sound. */
   voiceWordCheck: boolean
+  /** Interface language (lib/i18n.ts): read when the app starts, so changing it reloads the app. */
+  uiLang: 'en' | 'zh-TW'
   /**
    * Account sync bookkeeping for the preferences that follow the learner (lesson ticks, daily and weekly goal, new
    * words per day, writing practice): when each was last changed. Written by updateSettings, never by the UI.
@@ -73,6 +75,7 @@ const DEFAULTS: Settings = {
   writeInLessons: true,
   soundEffects: true,
   speakCorrect: true,
+  uiLang: 'en',
   speakSentences: true,
   showXp: true,
   weeklyXpGoal: null,

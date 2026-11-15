@@ -31,3 +31,8 @@ a.help-row { text-decoration: none; box-sizing: border-box; }
 .help-settings { min-height: 44px; }
 @media (max-width: 340px) { .help-steps li { padding-left: 40px; } }
 .help-teachers { min-height: 44px; margin: 0 8px 8px 0; }
+
+/* English | 中文 switch next to the Help heading (which language the guides are in). */
+.help-lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); margin-left: auto; }
+.help-lang-btn { min-height: 44px; min-width: 64px; padding: 0 12px; border: none; border-radius: 8px; background: none; color: var(--muted); font-weight: 600; }
+.help-lang-btn.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); }

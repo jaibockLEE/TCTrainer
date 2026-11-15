@@ -265,6 +265,32 @@ export async function settings() {
     await page.close()
   }
 
+  // ---- App language: Display -> 繁體中文 restarts the app in Chinese (menus), and back to English ------------------------
+  {
+    const { page } = await boot(ctx)
+    await openSettings(page, 'Display')
+    const langs = await page.$$eval('input[name="ui-lang"]', (is) => is.map((i) => ({ id: i.dataset.uiLang, on: i.checked, label: i.closest('label')?.textContent?.trim() })))
+    check('Display has an App language choice, English chosen at first', langs.length === 2 && langs[0].on && langs[0].label === 'English' && /繁體中文/.test(langs[1].label ?? ''), JSON.stringify(langs))
+    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('input[data-ui-lang="zh-TW"]')])
+    await page.waitForSelector('nav.tabs', { timeout: 10000 })
+    const zh = await page.evaluate(() => ({
+      lang: document.documentElement.lang, tabs: [...document.querySelectorAll('nav.tabs button')].map((b) => b.textContent),
+      study: [...document.querySelectorAll('.study-tab')].map((b) => b.textContent),
+    }))
+    check('choosing 繁體中文 restarts the app with Chinese tabs and <html lang="zh-Hant-TW">', zh.lang === 'zh-Hant-TW' && JSON.stringify(zh.tabs) === JSON.stringify(['學習', '進度', '工具', '設定']) && zh.study[0] === '今天', JSON.stringify(zh))
+    await page.click('nav.tabs button:last-child')
+    await page.waitForSelector('.settings-home', { timeout: 5000 })
+    const zhRows = await rowsOf(page)
+    check('the Settings list is in Chinese, the Display row names the language', (await page.$eval('#settings-h', (e) => e.textContent)) === '設定' && zhRows.some((r) => r.title === '顯示與語言' && /繁體中文/.test(r.sub ?? '')), JSON.stringify(zhRows.map((r) => [r.title, r.sub])))
+    await page.click('[data-settings-row="display"]')
+    await page.waitForSelector('input[data-ui-lang="en"]', { timeout: 5000 })
+    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('input[data-ui-lang="en"]')])
+    await page.waitForSelector('nav.tabs', { timeout: 10000 })
+    const en = await page.evaluate(() => ({ lang: document.documentElement.lang, tabs: [...document.querySelectorAll('nav.tabs button')].map((b) => b.textContent) }))
+    check('choosing English restarts the app in English again', en.lang === 'en' && en.tabs[0] === 'Study' && en.tabs.at(-1) === 'Settings', JSON.stringify(en))
+    await page.close()
+  }
+
   // ---- layout: 320 / 390, light / dark, 200% text; targets, overflow, headings ------------------------------------------------
   for (const [width, scheme, zoom] of [[320, 'light', false], [390, 'light', false], [320, 'dark', false], [390, 'dark', false], [390, 'light', true], [320, 'light', true]]) {
     const { page } = await boot(ctx, { width, scheme, signedIn: true })

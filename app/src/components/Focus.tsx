@@ -1,5 +1,6 @@
 // The weekly lessons (internally "focus"): a card for learners (this week's lessons + "Practice this lesson") and the admin tool that sets them.
 import { useEffect, useMemo, useState } from 'react'
+import { tr } from '../lib/i18n'
 import { getFocusSettings, saveGroupFocus, type BoardGroup, type BoardState, type FocusSettings } from '../lib/leaderboard'
 import { loadLessonIndex, type LessonIndexEntry } from '../lib/lesson/load'
 import {
@@ -7,7 +8,7 @@ import {
   upcomingNote, type FocusDraft,
 } from './focusModel'
 import { failureCopy } from './leaderboardModel'
-import { WEEKLY } from '../lib/labels'
+import { BUTTONS, WEEKLY } from '../lib/labels'
 
 /** The guided-lesson index, loaded once (an empty list until then or when it cannot be fetched). */
 function useLessonIndex(given?: LessonIndexEntry[]): LessonIndexEntry[] {
@@ -40,11 +41,11 @@ export function FocusCard({ group, lessons: given, groupId, groupName, index: gi
   const index = useLessonIndex(givenIndex)
   const lessons = given ?? group?.focus.lessons ?? []
   const hid = slide ? `home-focus-h-${groupId ?? 'x'}` : 'lb-focus-h'
-  const who = groupName ? `${groupName} is` : 'Your group is'
+  const who = groupName ? tr(`${groupName} is`, groupName) : tr('Your group is', '你的群組')
   return (
     <section className={slide ? 'focus-slide-card' : 'lb-card lb-focus'} aria-labelledby={hid}>
       {slide ? <h2 id={hid} className="focus-slide-h">{WEEKLY.thisWeeksLessons}</h2> : <h3 id={hid}>{WEEKLY.thisWeeksLessons}</h3>}
-      <p className="note small">{lessons.length === 1 ? `${who} working on this lesson.` : `${who} working on these lessons.`}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
+      <p className="note small">{lessons.length === 1 ? tr(`${who} working on this lesson.`, `${who}正在學這一課。`) : tr(`${who} working on these lessons.`, `${who}正在學這些課程。`)}{slide ? '' : ` ${FOCUS_EXPLAINER}`}</p>
       <ul className="lb-focus-list">
         {lessons.map((id) => {
           const entry = entryFor(index, id)
@@ -58,7 +59,7 @@ export function FocusCard({ group, lessons: given, groupId, groupName, index: gi
                 <button
                   type="button" className="primary lb-practise" onClick={() => onGuided(entry.book, entry.lesson)}
                   aria-label={`Practice this lesson: ${lessonLabelPlain(id)}`}
-                >Practice this lesson</button>
+                >{BUTTONS.practiceThisLesson}</button>
               )}
             </li>
           )

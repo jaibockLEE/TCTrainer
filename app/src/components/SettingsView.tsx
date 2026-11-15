@@ -1,6 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { useAuth } from '../lib/auth'
-import type { SettingsPage } from '../lib/labels'
+import { TABS, type SettingsPage } from '../lib/labels'
 import { useSettings } from '../lib/settings'
 import { settingsSummaries, settingsTarget, visibleSettingsPages } from '../lib/settingsSummaries'
 import { SETTINGS_FOCUS_KEY } from './settingsFocus'
@@ -58,7 +58,7 @@ export function SettingsView({ page, onPage, onOpenHelp, onOpenTeachers }: Props
     const rows = visibleSettingsPages(summaries)
     return (
       <section className="settings settings-home panel" aria-labelledby="settings-h">
-        <h2 id="settings-h">Settings</h2>
+        <h2 id="settings-h">{TABS.settings}</h2>
         <ul className="settings-rows">
           {rows.map((r) => (
             <li key={r.id}>

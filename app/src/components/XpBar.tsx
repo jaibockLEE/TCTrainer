@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { tr } from '../lib/i18n'
 import { lastShown } from '../lib/barMemory'
 import { useSettings } from '../lib/settings'
 import { levelFor, useLifetimeXp, useWeekly } from '../lib/xp'
@@ -23,7 +24,7 @@ function LevelRing({ xp }: { xp: number }) {
   }, [target])
   return (
     <div
-      className="xp-ring" role="progressbar" aria-label="Progress to the next level"
+      className="xp-ring" role="progressbar" aria-label={tr('Progress to the next level', '升到下一級的進度')}
       aria-valuemin={0} aria-valuemax={m.max} aria-valuenow={m.now} aria-valuetext={m.valueText}
     >
       <svg viewBox="0 0 72 72" aria-hidden="true" focusable="false">
@@ -73,7 +74,7 @@ export function XpBar({ onOpenProgress, showLifetime = false }: { onOpenProgress
   const m = xpBarModel(xp, levelFor(xp))
   const tier = m.heading.split(' · ')[1] ?? ''
   return (
-    <section className="panel xp-card" aria-label="Level and weekly XP">
+    <section className="panel xp-card" aria-label={tr('Level and weekly XP', '等級和本週 XP')}>
       <div className="xp-box">
         <LevelRing xp={xp} />
         <div className="xp-side">
@@ -81,7 +82,7 @@ export function XpBar({ onOpenProgress, showLifetime = false }: { onOpenProgress
           <p className="xp-detail"><strong>{tier}</strong> · {m.detail}</p>
         </div>
       </div>
-      {showLifetime && <p className="pv-total">Lifetime XP <strong>{formatXp(xp)}</strong></p>}
+      {showLifetime && <p className="pv-total">{tr("Lifetime XP", "累計 XP")} <strong>{formatXp(xp)}</strong></p>}
     </section>
   )
 }

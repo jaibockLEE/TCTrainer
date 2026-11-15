@@ -53,6 +53,8 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   **Migration `0008_teacher_requests.sql` (teacher access requests) must be applied manually BEFORE deploying** the code that
   uses it: without it `/api/teacher/request` and `/api/admin/teacher-requests` answer 503 (the rest of the app is unaffected;
   the Friends "Are you a teacher?" card simply stays hidden).
+  **Migration `0009_feedback.sql` (user feedback) must likewise be applied BEFORE deploying** the feedback code: without it
+  `/api/feedback` and `/api/admin/feedback` answer 503 and the app says "Feedback isn't available right now".
 - **Changelog rule**: every user-visible change adds or extends an entry in `app/src/data/changelog.json` (newest first,
   `{ date: 'YYYY-MM-DD', title, items: [...] }`, plain friendly words for learners and teachers, one short sentence per item, no
   jargon or internal names) **in the same commit**. It shows under Settings -> Help and about -> About -> "What's new". A unit test
@@ -91,6 +93,18 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   `components/ReadOut.tsx`, whose English switch calls **`POST /api/translate`** (`worker/translate.ts`: Workers AI binding `AI`,
   model m2m100, per-address rate limit binding `TRANSLATE_LIMIT`, edge cache 30 days; without the binding it answers 503 and
   the app says translation is unavailable). Only text is sent. e2e fakes the endpoint in the page (`fakeTranslate` in `e2e/lib/tools.mjs`).
+- **Feedback** (Study home header "Feedback" -> `components/FeedbackView.tsx`, `lib/feedback.ts`; owner's inbox in Super admin
+  tools, `components/FeedbackInbox.tsx`): `POST /api/feedback` (`worker/feedback.ts`, needs only D1, works signed out) with CSRF
+  check, JSON-only, 8 KB body cap, strict schema and text cleaning shared with the app (`shared/feedback.ts`), honeypot
+  `website`, rate limit binding `FEEDBACK_LIMIT` (fails closed) plus daily caps in D1 (per HMAC'd address key, per account,
+  global). Never logs or renders the message as HTML; the account comes only from the session. Kept 365 days (retention job).
+  `/api/admin/feedback` (list, `/:id/read`, DELETE `/:id`) is super admin only, enforced on the server.
+- **Interface language** (`lib/i18n.ts`, plan and status in `research/localization.md`): Settings -> Display -> App language
+  (English / 繁體中文（台灣）, setting `uiLang`). Read once at start-up; switching reloads. `L(en, zh)` wraps label objects in
+  `lib/labels.ts` (TypeScript checks the Chinese keys), `tr(en, zh)` for one-off strings. Keep the English text byte-identical when
+  wrapping (e2e runs in English); add Chinese checks to the screen's suite. Lesson content is not translated. All Chinese copy
+  is AI-written and not proofread. Help guides have their own language: `guides.json` + `guides.zh-TW.json` (English | 中文
+  switch on the Help page; Chinese falls back to English until generated with `npm run guides -- --lang=zh-TW`).
 - Don't add heavy dependencies to the root or `app/` `package.json` (Cloudflare installs the root;
   Chromium/puppeteer lives only in `e2e/`).
 

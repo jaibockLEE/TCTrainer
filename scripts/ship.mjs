@@ -11,7 +11,7 @@
 // deployed unless every test passed. D1 migrations are still applied by hand (see CLAUDE.md).
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..')
@@ -76,8 +76,13 @@ if (ghBin) {
   mkdirSync(join(help, 'pdf'), { recursive: true })
   const r = spawnSync(ghBin, ['release', 'download', 'guides-latest', '--dir', help, '--pattern', '*', '--clobber'], { cwd: ROOT, stdio: 'inherit' })
   if (r.status === 0) {
-    // Asset names are flat (pdf--x.pdf); put the PDFs back under pdf/.
-    for (const f of readdirSync(help)) if (f.startsWith('pdf--')) renameSync(join(help, f), join(help, 'pdf', f.slice(5)))
+    // Asset names are flat: every `--` was a folder (pdf--x.pdf is pdf/x.pdf, zh-TW--pdf--x.pdf is zh-TW/pdf/x.pdf).
+    for (const f of readdirSync(help)) {
+      if (!f.includes('--')) continue
+      const to = join(help, ...f.split('--'))
+      mkdirSync(dirname(to), { recursive: true })
+      renameSync(join(help, f), to)
+    }
   } else console.log('ship: the guide videos and PDFs could not be downloaded; deploying without them (the Help page shows the written steps).')
 } else console.log('ship: GitHub CLI not found; deploying without the guide videos and PDFs.')
 const maps = []

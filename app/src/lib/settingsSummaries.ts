@@ -1,11 +1,12 @@
 import type { AuthState } from './auth'
 import { DEFAULT_GOAL } from './goal'
+import { tr, UI_LANGS } from './i18n'
 import { SETTINGS_PAGES, type SettingsPage } from './labels'
 import type { Settings } from './settings'
 
 type AuthLike = Pick<AuthState, 'status' | 'email'> & { config: Pick<AuthState['config'], 'accounts'> }
 
-const onOff = (b: boolean): string => (b ? 'on' : 'off')
+const onOff = (b: boolean): string => (b ? tr('on', '開') : tr('off', '關'))
 
 /**
  * One short live line per Settings page, shown on the Settings list (UI redesign plan, section 2.4/2.6).
@@ -14,19 +15,22 @@ const onOff = (b: boolean): string => (b ? 'on' : 'off')
  */
 export function settingsSummaries(s: Settings, auth: AuthLike): Record<SettingsPage, string | null> {
   const account = !auth.config.accounts ? null
-    : auth.status === 'loading' ? 'Checking your account…'
-    : auth.status === 'signed-in' ? `Signed in as ${auth.email ?? 'your account'}`
-    : auth.status === 'expired' ? 'Signed out. Sign in again to keep syncing'
-    : 'Not signed in'
-  const reading = s.reading === 'both' ? 'Pinyin + Zhuyin' : s.reading === 'zhuyin' ? 'Zhuyin' : 'Pinyin'
+    : auth.status === 'loading' ? tr('Checking your account…', '正在確認帳號…')
+    : auth.status === 'signed-in' ? tr(`Signed in as ${auth.email ?? 'your account'}`, `已登入：${auth.email ?? '你的帳號'}`)
+    : auth.status === 'expired' ? tr('Signed out. Sign in again to keep syncing', '已登出。請再登入一次以繼續同步')
+    : tr('Not signed in', '尚未登入')
+  const reading = s.reading === 'both' ? tr('Pinyin + Zhuyin', '拼音＋注音') : s.reading === 'zhuyin' ? tr('Zhuyin', '注音') : tr('Pinyin', '拼音')
+  // The language is named only when it is not English, so the English summary stays as it was.
+  const lang = s.uiLang === 'zh-TW' ? ` · ${UI_LANGS.find((l) => l.id === 'zh-TW')!.label}` : ''
   return {
     account,
-    goals: `Goal: ${s.dailyGoal ?? DEFAULT_GOAL} answers a day · Reminders ${s.notifications ? `on at ${s.reminderTime}` : 'off'}`,
-    lessons: `${s.newPerDay} new words a day · Hearts ${onOff(s.lessonHearts)}`,
-    sound: `Sound ${onOff(s.soundEffects)} · Speech check ${onOff(s.voiceWordCheck)}`,
-    display: `${reading} · Tone colors ${onOff(s.toneColors)}`,
-    data: 'Backup, restore and reset',
-    help: 'Guides, the intro and version',
+    goals: tr(`Goal: ${s.dailyGoal ?? DEFAULT_GOAL} answers a day · Reminders ${s.notifications ? `on at ${s.reminderTime}` : 'off'}`,
+      `目標：每天 ${s.dailyGoal ?? DEFAULT_GOAL} 題 · 提醒${s.notifications ? `：${s.reminderTime}` : '關'}`),
+    lessons: tr(`${s.newPerDay} new words a day · Hearts ${onOff(s.lessonHearts)}`, `每天 ${s.newPerDay} 個新單字 · 愛心${onOff(s.lessonHearts)}`),
+    sound: tr(`Sound ${onOff(s.soundEffects)} · Speech check ${onOff(s.voiceWordCheck)}`, `音效${onOff(s.soundEffects)} · 語音檢查${onOff(s.voiceWordCheck)}`),
+    display: tr(`${reading} · Tone colors ${onOff(s.toneColors)}`, `${reading} · 聲調顏色${onOff(s.toneColors)}`) + lang,
+    data: tr('Backup, restore and reset', '備份、還原和重設'),
+    help: tr('Guides, the intro and version', '教學、介紹和版本'),
   }
 }
 

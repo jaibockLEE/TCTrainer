@@ -3,6 +3,7 @@ import { adminFailureCopy } from '../lib/admins'
 import { ageText, listUsers, pageCount, sinceText, type UserInfo, type UserPage, type UserSort } from '../lib/adminUsers'
 import { SUPER } from '../lib/labels'
 import { PageShell } from './AdminTools'
+import { FeedbackInbox } from './FeedbackInbox'
 import { Problem } from './lbParts'
 import { roleLabel } from './leaderboardModel'
 import './leaderboard.css'
@@ -104,6 +105,7 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
           <button type="button" className="secondary" disabled={page >= pages || loading} onClick={() => setPage(page + 1)}>{SUPER.next}</button>
         </nav>
       )}
+      <FeedbackInbox />
     </PageShell>
   )
 }

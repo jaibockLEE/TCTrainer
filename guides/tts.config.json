@@ -7,27 +7,136 @@
   "pauseAfterSeconds": 0.9,
   "audioBitrateKbps": 72,
   "pronunciations": [
-    ["tctrainer.app", "T C Trainer dot app"],
-    ["TC Trainer", "T C Trainer"],
-    ["TCTrainer", "T C Trainer"],
-    ["PDFs", "P D Fs"],
-    ["PDF", "P D F"],
-    ["XP", "X P"],
-    ["iPhone", "eye phone"],
-    ["iPad", "eye pad"],
-    ["iOS", "eye O S"],
-    ["Wi-Fi", "why fy"],
-    ["WiFi", "why fy"],
-    ["OK", "okay"],
-    ["URL", "U R L"],
-    ["QR", "Q R"],
-    ["ABCD2345", "A B C D, 2 3 4 5"],
-    ["13+", "13 or older"],
-    ["e.g.", "for example"],
-    ["i.e.", "that is"],
-    ["etc.", "and so on"],
-    ["vs.", "versus"],
-    ["Pinyin", "Pin yin"],
-    ["pinyin", "pin yin"]
-  ]
+    [
+      "tctrainer.app",
+      "T C Trainer dot app"
+    ],
+    [
+      "TC Trainer",
+      "T C Trainer"
+    ],
+    [
+      "TCTrainer",
+      "T C Trainer"
+    ],
+    [
+      "PDFs",
+      "P D Fs"
+    ],
+    [
+      "PDF",
+      "P D F"
+    ],
+    [
+      "XP",
+      "X P"
+    ],
+    [
+      "iPhone",
+      "eye phone"
+    ],
+    [
+      "iPad",
+      "eye pad"
+    ],
+    [
+      "iOS",
+      "eye O S"
+    ],
+    [
+      "Wi-Fi",
+      "why fy"
+    ],
+    [
+      "WiFi",
+      "why fy"
+    ],
+    [
+      "OK",
+      "okay"
+    ],
+    [
+      "URL",
+      "U R L"
+    ],
+    [
+      "QR",
+      "Q R"
+    ],
+    [
+      "ABCD2345",
+      "A B C D, 2 3 4 5"
+    ],
+    [
+      "13+",
+      "13 or older"
+    ],
+    [
+      "e.g.",
+      "for example"
+    ],
+    [
+      "i.e.",
+      "that is"
+    ],
+    [
+      "etc.",
+      "and so on"
+    ],
+    [
+      "vs.",
+      "versus"
+    ],
+    [
+      "Pinyin",
+      "Pin yin"
+    ],
+    [
+      "pinyin",
+      "pin yin"
+    ]
+  ],
+  "languages": {
+    "zh-TW": {
+      "_comment": "Mandarin narration for the 繁體中文 guides (npm run guides -- --lang=zh-TW). Kokoro's Mandarin voices (zf_* female, zm_* male) speak standard Mandarin; there is no Taiwan-accented Kokoro voice. Not yet listened to by the owner.",
+      "engine": "kokoro",
+      "voice": "zf_xiaobei",
+      "kokoroLang": "cmn",
+      "speed": 1,
+      "pronunciations": [
+        [
+          "TC Trainer",
+          "T C Trainer"
+        ],
+        [
+          "tctrainer.app",
+          "T C Trainer 點 app"
+        ],
+        [
+          "XP",
+          "X P"
+        ],
+        [
+          "PDF",
+          "P D F"
+        ],
+        [
+          "iPhone",
+          "iPhone"
+        ],
+        [
+          "App",
+          "App"
+        ],
+        [
+          "Email",
+          "Email"
+        ],
+        [
+          "ABCD2345",
+          "A B C D 2 3 4 5"
+        ]
+      ]
+    }
+  }
 }

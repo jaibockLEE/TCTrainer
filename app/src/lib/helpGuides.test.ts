@@ -112,3 +112,27 @@ describe('help request flag', () => {
     expect(takeHelpRequest()).toBe(false)
   })
 })
+
+describe('guide language', () => {
+  it('has one manifest per language, English at its old address', async () => {
+    const { helpManifestUrl } = await import('./helpGuides')
+    expect(helpManifestUrl('en')).toBe('/help/guides.json')
+    expect(helpManifestUrl('zh-TW')).toBe('/help/guides.zh-TW.json')
+  })
+  it('remembers the chosen language, else follows the app', async () => {
+    const { saveHelpLang, savedHelpLang } = await import('./helpGuides')
+    const store = new Map<string, string>()
+    vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) })
+    expect(savedHelpLang('zh-TW')).toBe('zh-TW')
+    saveHelpLang('en')
+    expect(savedHelpLang('zh-TW')).toBe('en')
+    vi.unstubAllGlobals()
+  })
+  it('loads and caches each language separately', async () => {
+    const urls: string[] = []
+    const fetchFn = (async (u: string) => { urls.push(u); return new Response(JSON.stringify({ guides: [{ id: 'a', title: 'T', audience: 'learner', summary: 'S', pdf: '/help/zh-TW/pdf/a.pdf', steps: [{ text: '點一下' }] }], booklets: [] })) }) as unknown as typeof fetch
+    const r = await loadHelpManifest(fetchFn, 'zh-TW')
+    expect(urls).toEqual(['/help/guides.zh-TW.json'])
+    expect(r?.manifest.guides[0].pdf).toBe('/help/zh-TW/pdf/a.pdf')
+  })
+})

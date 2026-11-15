@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
 import { HelpView } from './components/HelpView'
+import { FeedbackView } from './components/FeedbackView'
 import { InviteNotice } from './components/InviteCard'
 import { LandingGate } from './components/Landing'
 import { Leaderboard } from './components/Leaderboard'
@@ -32,6 +33,7 @@ import { takeTeachersRequest } from './lib/teacher'
 import { useSyncBoot } from './lib/syncBoot'
 import { routeFor } from './lib/autoUpdate'
 import { setUpdateRoute } from './lib/updateSafety'
+import { tr } from './lib/i18n'
 
 const GuidedLesson = lazy(() => import('./components/lesson/GuidedLesson'))
 
@@ -52,6 +54,7 @@ type View =
   | { name: 'tools'; tool?: ToolId }
   | { name: 'help'; back: View; guide?: string }
   | { name: 'teachers'; back: View }
+  | { name: 'feedback'; back: View }
 
 /**
  * Counts active time in the guided-lesson view toward today's goal: saves it
@@ -145,7 +148,8 @@ function AppMain() {
       <NotificationPrompt />
       <header className="top top-row">
         <h1><span className="brand-mark">TC</span> Trainer</h1>
-        {view.name === 'home' && <button type="button" className="pv-link help-link" onClick={() => setView((back) => ({ name: 'help', back }))}>Help</button>}
+        {view.name === 'home' && <button type="button" className="pv-link help-link" onClick={() => setView((back) => ({ name: 'help', back }))}>{tr('Help', '說明')}</button>}
+        {view.name === 'home' && <button type="button" className="pv-link help-link feedback-link" onClick={() => setView((back) => ({ name: 'feedback', back }))}>{tr('Feedback', '意見')}</button>}
         {(view.name === 'home' || (view.name === 'friends' && !friends)) && <StreakChip key={homeKey} />}
       </header>
       <main>
@@ -159,10 +163,11 @@ function AppMain() {
         {view.name === 'friends' && friends && <Leaderboard navToken={view} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onOpenTeachers={() => setView((back) => ({ name: 'help', back, guide: REQUEST_GUIDE_ID }))} />}
         {view.name === 'tools' && <ToolsView tool={view.tool} onTool={(tool) => setView({ name: 'tools', tool })} />}
         {view.name === 'settings' && <SettingsView page={view.page} onPage={(page) => setView({ name: 'settings', page })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
+        {view.name === 'feedback' && <FeedbackView onBack={() => setView(view.back)} />}
         {view.name === 'help' && <HelpView guideId={view.guide} onGuide={(guide) => setView({ name: 'help', back: view.back, guide })} onBack={() => setView(view.back)}onOpenTeachers={() => setView((back) => ({ name: 'teachers', back }))} />}
         {view.name === 'teachers' && <TeachersView onBack={() => setView(view.back)} onOpenFriends={() => setView({ name: 'friends' })} onOpenHelp={() => setView((back) => ({ name: 'help', back }))} onOpenGuide={(guide) => setView((back) => ({ name: 'help', back, guide }))} />}
       </main>
-      <nav className={`tabs${friends ? ' tabs-5' : ''}`} aria-label="Main">
+      <nav className={`tabs${friends ? ' tabs-5' : ''}`} aria-label={tr('Main', '主選單')}>
         <button className={studyActive ? 'active' : ''} aria-current={studyActive ? 'page' : undefined} onClick={() => setView({ name: 'home' })}>{TABS.study}</button>
         <button className={view.name === 'progress' ? 'active' : ''} aria-current={view.name === 'progress' ? 'page' : undefined} onClick={() => setView({ name: 'progress' })}>{TABS.progress}</button>
         {friends && <button className={view.name === 'friends' ? 'active' : ''} aria-current={view.name === 'friends' ? 'page' : undefined} onClick={() => setView({ name: 'friends' })}>{TABS.friends}</button>}

@@ -30,9 +30,14 @@ export function ttsDir() {
   return resolve(roots[0], '.work/tts')
 }
 
-export function loadTtsConfig() {
-  const c = JSON.parse(readFileSync(CONFIG, 'utf8'))
+/** The narration settings for a guide language: the top level is English; `languages[lang]` overrides it (e.g. zh-TW). */
+export function loadTtsConfig(lang = 'en') {
+  const top = JSON.parse(readFileSync(CONFIG, 'utf8'))
+  const c = lang === 'en' ? top : { ...top, ...(top.languages?.[lang] ?? {}) }
+  if (lang !== 'en' && !top.languages?.[lang]) throw new TtsError(`guides/tts.config.json: no narration settings for ${lang} (add languages.${lang})`)
   const cfg = {
+    lang,
+    kokoroLang: c.kokoroLang,
     engine: process.env.TTS_ENGINE || c.engine,
     voice: process.env.TTS_VOICE || c.voice,
     speed: Number(process.env.TTS_SPEED || c.speed),
@@ -55,7 +60,7 @@ export function speakable(text, pronunciations = []) {
     t = t.replace(new RegExp(`(^|[^A-Za-z0-9])${esc}(?![A-Za-z0-9])`, 'g'), (_m, pre) => pre + to)
   }
   t = t.replace(/✕|✖/g, 'X').replace(/…/g, '...').replace(/[–—]/g, ', ')
-  if (!/[.!?]$/.test(t)) t += '.'
+  if (!/[.!?。！？]$/.test(t)) t += /[㐀-鿿]/.test(t) ? '。' : '.'
   return t
 }
 
@@ -157,7 +162,7 @@ export async function synthesize(cfg, texts) {
     const modelDir = await ensureModels(cfg)
     const py = ensureRuntime(cfg)
     const jobFile = resolve(WORK, 'tts-job.json')
-    writeFileSync(jobFile, JSON.stringify({ engine: cfg.engine, modelDir, voice: cfg.voice, speed: cfg.speed, items: todo.map((c) => ({ text: c.text, out: c.wav })) }))
+    writeFileSync(jobFile, JSON.stringify({ engine: cfg.engine, modelDir, voice: cfg.voice, speed: cfg.speed, lang: cfg.kokoroLang, items: todo.map((c) => ({ text: c.text, out: c.wav })) }))
     const r = spawnSync(py, [SYNTH, jobFile], { encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } })
     if (r.status !== 0) throw new TtsError(`speech synthesis failed (${cfg.engine}/${cfg.voice}):\n${(r.stderr || r.stdout || '').trim().split('\n').slice(-8).join('\n')}`)
   }

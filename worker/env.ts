@@ -43,6 +43,8 @@ export interface Env {
   AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> }
   /** Rate limit for /api/translate, keyed by the caller's address (wrangler.jsonc ratelimits). Absent = no per-address limit. */
   TRANSLATE_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> }
+  /** Rate limit for POST /api/feedback, keyed by the caller's address (wrangler.jsonc ratelimits). Absent = only the daily caps in D1. */
+  FEEDBACK_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> }
   /** Tests only: a controllable clock (ms). */
   TEST_NOW?: () => number
   /** Tests only: an injected database used in place of DB. */

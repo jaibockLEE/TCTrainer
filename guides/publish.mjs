@@ -14,7 +14,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { OUT, ROOT, WORK } from './lib/env.mjs'
-import { TAG, expectedAssets } from './lib/assets.mjs'
+import { TAG, expectedAssets, manifests } from './lib/assets.mjs'
 
 const ACCOUNT = process.env.GUIDES_GH_ACCOUNT || 'jaibockLEE'
 const REPO = process.env.GUIDES_REPO || 'jaibockLEE/TCTrainer'
@@ -31,7 +31,8 @@ if (args.includes('--generate')) {
 }
 const manifestFile = resolve(OUT, 'guides.json')
 if (!existsSync(manifestFile)) fail(`${manifestFile} is missing. Run \`npm run guides\` first.`)
-const assets = expectedAssets(JSON.parse(readFileSync(manifestFile, 'utf8')))
+// Every generated language (guides.json, guides.zh-TW.json): assets of a language not generated here would be deleted as stale.
+const assets = expectedAssets(manifests())
 const missing = assets.filter((a) => !existsSync(a.file))
 if (missing.length) fail(`these files are listed in guides.json but are not on disk (run \`npm run guides\`):\n  ${missing.map((a) => a.name).join('\n  ')}`)
 console.log(`${assets.length} files, ${mb(assets.reduce((n, a) => n + statSync(a.file).size, 0))} in total:`)

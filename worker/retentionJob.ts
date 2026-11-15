@@ -6,7 +6,7 @@ import { makeSender } from './email'
 import { inactivityWarningEmail } from './email/templates'
 import type { EmailSender } from './email/types'
 import type { Env } from './env'
-import { DEFAULT_BATCH, DELETE_AFTER_MS, GRACE_MS, WARN_AFTER_MS, planRetention, type RetentionRow } from './retention'
+import { DEFAULT_BATCH, DELETE_AFTER_MS, FEEDBACK_KEEP_MS, GRACE_MS, WARN_AFTER_MS, planRetention, type RetentionRow } from './retention'
 
 /** Cron expression for the daily run (keep in sync with wrangler.jsonc). */
 export const RETENTION_CRON = '17 3 * * *'
@@ -71,6 +71,12 @@ export async function runRetention(env: Env, sender?: EmailSender, batch = DEFAU
 
   out.pruned = (await db.prepare('DELETE FROM weekly_scores WHERE updated < ?').bind(plan.pruneScoresBefore).run()).changes
   await pruneLessonWeeks(db, plan.pruneScoresBefore)
+  try {
+    await db.prepare('DELETE FROM feedback WHERE created_at < ?').bind(now - FEEDBACK_KEEP_MS).run()
+  } catch (e) {
+    // The feedback table may not exist yet (migration 0009): never let that stop the rest of the job.
+    await logEvent('retention-feedback', e instanceof Error ? e.name : 'error')
+  }
   return out
 }
 

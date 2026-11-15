@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { tr } from '../lib/i18n'
 import { today } from '../lib/db'
 import { dailyProgress, overallFraction, type DailyProgress } from '../lib/goal'
 import { GOAL_ANSWERS } from '../lib/progress'
@@ -39,9 +40,9 @@ export function GoalSlide({ dailyGoal, onChangeGoal }: Props) {
   const date = today()
   return (
     <section className={`focus-slide-card goal-slide${status?.complete ? ' complete' : ''}`} aria-labelledby="home-goal-h" data-complete={status ? String(status.complete) : undefined}>
-      <h2 id="home-goal-h" className="focus-slide-h">Today's goal</h2>
+      <h2 id="home-goal-h" className="focus-slide-h">{tr("Today's goal", "今天的目標")}</h2>
       {!status ? (
-        <p className="note small">Loading…</p>
+        <p className="note small">{tr("Loading…", "載入中…")}</p>
       ) : (
         <>
           <p className="goal-summary" role="status" data-testid="goal-summary">
@@ -49,18 +50,18 @@ export function GoalSlide({ dailyGoal, onChangeGoal }: Props) {
             <strong>{goalSummary(status).title}</strong> <span className="note small">{goalSummary(status).line}</span>
           </p>
           <AnimatedBar id={`${date}:overall`} value={overallFraction(status)} className="overall" />
-          <ul className="goal-steps goal-steps-compact" aria-label="Parts of today's goal">
+          <ul className="goal-steps goal-steps-compact" aria-label={tr("Parts of today's goal", '今天目標的各部分')}>
             {goalStepRows(status, GOAL_ANSWERS).map((r) => (
               <li key={r.id} className={`goal-step${r.done ? ' done' : ''}`} data-step={r.id} data-done={String(r.done)}>
                 <span className="goal-check" aria-hidden="true">{r.done ? '✓' : ''}</span>
                 <span className="goal-step-text">
-                  <span className="goal-step-label">{r.label}<span className="guided-sr">{r.done ? ', done' : ', not done yet'}</span></span>
+                  <span className="goal-step-label">{r.label}<span className="guided-sr">{r.done ? tr(', done', '，已完成') : tr(', not done yet', '，還沒完成')}</span></span>
                   <span className="goal-step-detail">{r.detail}</span>
                 </span>
               </li>
             ))}
           </ul>
-          {onChangeGoal && <button type="button" className="goal-change" onClick={onChangeGoal}>Change goal</button>}
+          {onChangeGoal && <button type="button" className="goal-change" onClick={onChangeGoal}>{tr("Change goal", "更改目標")}</button>}
         </>
       )}
     </section>

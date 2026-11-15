@@ -58,6 +58,7 @@ try {
     ['invite', async () => (await import('./lib/invite.mjs')).invite()],
     ['teacher', async () => (await import('./lib/teacher.mjs')).teacher()],
     ['help', async () => (await import('./lib/help.mjs')).help()],
+    ['feedback', async () => (await import('./lib/feedback.mjs')).feedback()],
     ['settings', async () => (await import('./lib/settings.mjs')).settings()],
     ['tools', async () => (await import('./lib/tools.mjs')).tools()],
     ['mic', async () => (await import('./lib/mic.mjs')).mic()],

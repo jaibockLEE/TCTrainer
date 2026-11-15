@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { tr } from '../lib/i18n'
 import { useAuth } from '../lib/auth'
 import type { LessonProgress } from '../lib/db'
 import { cachedMe, refreshBoard, useLeaderboard, type BoardMe } from '../lib/leaderboard'
@@ -92,7 +93,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
   const offline = typeof navigator !== 'undefined' && !navigator.onLine
 
   return (
-    <section className="carousel" aria-roledescription="carousel" aria-label="This week, where you left off, today's goal, and lessons to practice" data-slides={count}>
+    <section className="carousel" aria-roledescription="carousel" aria-label={tr("This week, where you left off, today's goal, and lessons to practice", '本週、上次學到哪裡、今天的目標和要練習的課程')} data-slides={count}>
       <div
         className="car-track" ref={track} tabIndex={count > 1 ? 0 : undefined}
         onScroll={(e) => {
@@ -115,33 +116,33 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
               <GoalSlide dailyGoal={dailyGoal} onChangeGoal={onChangeGoal} />
             ) : s === 'practice' ? (
               <section className="focus-slide-card practice-slide" aria-labelledby="home-practice-h">
-                <h2 id="home-practice-h" className="focus-slide-h">Practice a previous lesson</h2>
+                <h2 id="home-practice-h" className="focus-slide-h">{tr("Practice a previous lesson", "練習之前的課程")}</h2>
                 <ul className="practice-list">
                   {practice.rows.map(({ entry: e, pct }) => (
                     <li key={e.id} data-lesson={e.id}>
                       <span className="practice-text">
-                        <strong>Book {e.book} · Lesson {e.lesson}</strong>
+                        <strong>{tr(`Book ${e.book} · Lesson ${e.lesson}`, `第 ${e.book} 冊 · 第 ${e.lesson} 課`)}</strong>
                         <small><span lang="zh-TW">{e.title.zh}</span> · {e.title.en}</small>
                       </span>
-                      {showMastery && <span className="practice-pct" aria-label={`Mastery ${Math.round(pct)} percent`}>{formatPct(pct)}</span>}
+                      {showMastery && <span className="practice-pct" aria-label={tr(`Mastery ${Math.round(pct)} percent`, `熟練度 ${Math.round(pct)}%`)}>{formatPct(pct)}</span>}
                       <button type="button" className="secondary practice-go" onClick={() => onGuided(e.book, e.lesson)}>
-                        Practice<span className="guided-sr"> lesson: Book {e.book} lesson {e.lesson}, {e.title.en}</span>
+                        {tr('Practice', '練習')}<span className="guided-sr"> lesson: Book {e.book} lesson {e.lesson}, {e.title.en}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
                 {practice.total > practice.rows.length && onSeeAll && (
-                  <button type="button" className="practice-all" onClick={onSeeAll}>See all {practice.total} finished lessons</button>
+                  <button type="button" className="practice-all" onClick={onSeeAll}>{tr(`See all ${practice.total} finished lessons`, `查看全部 ${practice.total} 課已完成的課程`)}</button>
                 )}
               </section>
             ) : entry && next && (
               <section className="focus-slide-card continue-slide" aria-labelledby="home-continue-h">
-                <h2 id="home-continue-h" className="focus-slide-h">{next.resume || next.completed > 0 ? 'Pick up where you left off' : 'Start here'}</h2>
-                <p className="continue-where"><strong>Book {entry.book} · Lesson {entry.lesson}</strong></p>
+                <h2 id="home-continue-h" className="focus-slide-h">{next.resume || next.completed > 0 ? tr('Pick up where you left off', '從上次的地方繼續') : tr('Start here', '從這裡開始')}</h2>
+                <p className="continue-where"><strong>{tr(`Book ${entry.book} · Lesson ${entry.lesson}`, `第 ${entry.book} 冊 · 第 ${entry.lesson} 課`)}</strong></p>
                 <p className="note small continue-title"><span lang="zh-TW">{entry.title.zh}</span> · {entry.title.en}</p>
                 <p className="note small continue-hint">
-                  {next.allDone ? 'All lessons completed. Practice the one you know least. ' : ''}
-                  Lesson {next.position} of {next.inBook} in Book {entry.book}, {next.completed} completed overall
+                  {next.allDone ? tr('All lessons completed. Practice the one you know least. ', '所有課程都完成了。練習你最不熟的那一課。') : ''}
+                  {tr(`Lesson ${next.position} of ${next.inBook} in Book ${entry.book}, ${next.completed} completed overall`, `第 ${entry.book} 冊共 ${next.inBook} 課的第 ${next.position} 課，總共完成 ${next.completed} 課`)}
                 </p>
                 <button
                   type="button" className="primary carousel-continue"
@@ -150,7 +151,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                     onGuided(entry.book, entry.lesson)
                   }}
                 >
-                  {next.resume ? resumeLabel(next.resume) : next.allDone ? BUTTONS.doAgain : next.completed > 0 ? 'Continue' : 'Start'}
+                  {next.resume ? resumeLabel(next.resume) : next.allDone ? BUTTONS.doAgain : next.completed > 0 ? BUTTONS.continue : BUTTONS.start}
                   <span className="guided-sr"> lesson: Book {entry.book} lesson {entry.lesson}, {entry.title.en}</span>
                 </button>
                 {next.resume && (
@@ -162,7 +163,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                       onGuided(entry.book, entry.lesson)
                     }}
                   >
-                    Start over<span className="guided-sr"> lesson: Book {entry.book} lesson {entry.lesson}</span>
+                    {BUTTONS.startOver}<span className="guided-sr"> lesson: Book {entry.book} lesson {entry.lesson}</span>
                   </button>
                 )}
                 {suggestion && (
@@ -170,7 +171,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                     <button type="button" onClick={() => onGuided(suggestion.book, suggestion.lesson)}>{suggestion.text}</button>
                   </p>
                 )}
-                {offline && <p className="note small">Needs a connection unless the book is saved offline.</p>}
+                {offline && <p className="note small">{tr("Needs a connection unless the book is saved offline.", "需要網路，除非這本課本已存成離線。")}</p>}
               </section>
             )}
           </div>
@@ -178,15 +179,15 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
       </div>
       {count > 1 && (
         <div className="car-nav">
-          <button type="button" className="car-arrow" onClick={() => goTo(at - 1)} disabled={at === 0} aria-label="Previous card"><span aria-hidden="true">‹</span></button>
+          <button type="button" className="car-arrow" onClick={() => goTo(at - 1)} disabled={at === 0} aria-label={tr('Previous card', '上一張卡片')}><span aria-hidden="true">‹</span></button>
           <div className="car-dots">
             {slides.map((s, i) => (
-              <button key={s} type="button" className="car-dot" aria-label={`Show card ${i + 1} of ${count}`} aria-current={i === at ? 'true' : undefined} onClick={() => goTo(i)}>
+              <button key={s} type="button" className="car-dot" aria-label={tr(`Show card ${i + 1} of ${count}`, `顯示第 ${i + 1} 張卡片，共 ${count} 張`)} aria-current={i === at ? 'true' : undefined} onClick={() => goTo(i)}>
                 <i aria-hidden="true" />
               </button>
             ))}
           </div>
-          <button type="button" className="car-arrow" onClick={() => goTo(at + 1)} disabled={at === count - 1} aria-label="Next card"><span aria-hidden="true">›</span></button>
+          <button type="button" className="car-arrow" onClick={() => goTo(at + 1)} disabled={at === count - 1} aria-label={tr('Next card', '下一張卡片')}><span aria-hidden="true">›</span></button>
         </div>
       )}
     </section>
