@@ -82,7 +82,7 @@ like `guides.json`). The Help page has an English | 中文 switch; Chinese falls
   text carries `zh: '<Chinese label>'` when the app shows that label in Chinese (`lib/lang.mjs` `localize` throws if any Chinese
   text is missing). Labels the app has not translated yet stay English and are quoted 「like this」 in the Chinese captions.
 * Generator words (step label, PDF texts, booklet titles, audiences): `TEXT` in `lib/lang.mjs`.
-* Narration: `languages["zh-TW"]` in `tts.config.json` (Kokoro Mandarin voice `zf_xiaobei`, `kokoroLang: "cmn"`). Kokoro has no
+* Narration: `languages["zh-TW"]` in `tts.config.json` (Kokoro Mandarin voice `zf_xiaoxiao`, `kokoroLang: "cmn"`; Chinese is turned into tone-marked phonemes with misaki[zh], English words in a sentence with the English phonemizer, see `tts/synth.py`). Kokoro has no
   Taiwan-accented voice; listen before publishing.
 * Publishing: `npm run guides:publish` uploads the files of every generated language (asset names flatten folders with `--`,
   e.g. `zh-TW--pdf--tools.pdf`; `scripts/ship.mjs` and the CI deploy job turn every `--` back into a folder).

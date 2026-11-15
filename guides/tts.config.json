@@ -98,9 +98,9 @@
   ],
   "languages": {
     "zh-TW": {
-      "_comment": "Mandarin narration for the 繁體中文 guides (npm run guides -- --lang=zh-TW). Kokoro's Mandarin voices (zf_* female, zm_* male) speak standard Mandarin; there is no Taiwan-accented Kokoro voice. Not yet listened to by the owner.",
+      "_comment": "Mandarin narration for the 繁體中文 guides (npm run guides -- --lang=zh-TW). Kokoro's Mandarin voices (zf_* female, zm_* male) speak standard Mandarin; there is no Taiwan-accented Kokoro voice. Chinese goes through misaki phonemes (tones), English words inside a sentence through English phonemes (tts/synth.py). zf_xiaoxiao was the clearest of the two female voices in a speech-recognition check (2026-11-15). Not yet listened to by the owner.",
       "engine": "kokoro",
-      "voice": "zf_xiaobei",
+      "voice": "zf_xiaoxiao",
       "kokoroLang": "cmn",
       "speed": 1,
       "pronunciations": [

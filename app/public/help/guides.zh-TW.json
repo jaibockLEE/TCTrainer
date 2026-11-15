@@ -67,6 +67,13 @@
       "for": "everyone",
       "summary": "聽一聽、點選答案、保住愛心，上完一課就能得到 XP。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/first-lesson.mp4",
+        "captions": "/help/zh-TW/first-lesson.vtt",
+        "poster": "/help/zh-TW/first-lesson-poster.jpg",
+        "seconds": 46,
+        "bytes": 1974471
+      },
       "pdf": "/help/zh-TW/pdf/first-lesson.pdf",
       "steps": [
         {
@@ -133,6 +140,13 @@
       "for": "everyone",
       "summary": "每天幾分鐘：複習到期的單字，達成目標，保持連續天數。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/daily-routine.mp4",
+        "captions": "/help/zh-TW/daily-routine.vtt",
+        "poster": "/help/zh-TW/daily-routine-poster.jpg",
+        "seconds": 46,
+        "bytes": 808487
+      },
       "pdf": "/help/zh-TW/pdf/daily-routine.pdf",
       "steps": [
         {
@@ -187,6 +201,13 @@
       "for": "everyone",
       "summary": "用你的 Email 儲存進度，在第二支手機或電腦上也能打開。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/sign-in.mp4",
+        "captions": "/help/zh-TW/sign-in.vtt",
+        "poster": "/help/zh-TW/sign-in-poster.jpg",
+        "seconds": 40,
+        "bytes": 731332
+      },
       "pdf": "/help/zh-TW/pdf/sign-in.pdf",
       "steps": [
         {
@@ -241,6 +262,13 @@
       "for": "everyone",
       "summary": "用代碼加入班級群組，輸入自己的暱稱、選一個表情符號，看每週排行榜和 Focus 排名。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/friends.mp4",
+        "captions": "/help/zh-TW/friends.vtt",
+        "poster": "/help/zh-TW/friends-poster.jpg",
+        "seconds": 35,
+        "bytes": 817488
+      },
       "pdf": "/help/zh-TW/pdf/friends.pdf",
       "steps": [
         {
@@ -290,6 +318,13 @@
       "for": "teachers",
       "summary": "建立群組、分享邀請連結、設定本週課程，以及幫成員改名、設為管理員或移除成員。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/teacher-group.mp4",
+        "captions": "/help/zh-TW/teacher-group.vtt",
+        "poster": "/help/zh-TW/teacher-group-poster.jpg",
+        "seconds": 55,
+        "bytes": 1311158
+      },
       "pdf": "/help/zh-TW/pdf/teacher-group.pdf",
       "steps": [
         {
@@ -357,6 +392,13 @@
       "for": "everyone",
       "summary": "對著麥克風說一個字、檢查聲調，再用手指描寫中文字。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/speaking-writing.mp4",
+        "captions": "/help/zh-TW/speaking-writing.vtt",
+        "poster": "/help/zh-TW/speaking-writing-poster.jpg",
+        "seconds": 47,
+        "bytes": 756849
+      },
       "pdf": "/help/zh-TW/pdf/speaking-writing.pdf",
       "steps": [
         {
@@ -411,6 +453,13 @@
       "for": "everyone",
       "summary": "沒有聲音？App 怎麼更新、新網址 tctrainer.app，以及怎麼備份和還原你的進度。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/troubleshooting.mp4",
+        "captions": "/help/zh-TW/troubleshooting.vtt",
+        "poster": "/help/zh-TW/troubleshooting-poster.jpg",
+        "seconds": 42,
+        "bytes": 815218
+      },
       "pdf": "/help/zh-TW/pdf/troubleshooting.pdf",
       "steps": [
         {
@@ -466,6 +515,13 @@
       "for": "everyone",
       "summary": "登入後，附上一段簡短的說明向負責人申請老師權限，看看通過後會發生什麼。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/request-teacher-access.mp4",
+        "captions": "/help/zh-TW/request-teacher-access.vtt",
+        "poster": "/help/zh-TW/request-teacher-access-poster.jpg",
+        "seconds": 49,
+        "bytes": 1273663
+      },
       "pdf": "/help/zh-TW/pdf/request-teacher-access.pdf",
       "steps": [
         {
@@ -531,6 +587,13 @@
       "for": "everyone",
       "summary": "查課本裡的任何單字、從照片讀出中文，或用手指寫字來找到它。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/tools.mp4",
+        "captions": "/help/zh-TW/tools.vtt",
+        "poster": "/help/zh-TW/tools-poster.jpg",
+        "seconds": 54,
+        "bytes": 1100972
+      },
       "pdf": "/help/zh-TW/pdf/tools.pdf",
       "steps": [
         {
@@ -596,6 +659,13 @@
       "for": "everyone",
       "summary": "用英文或繁體中文使用 App、選擇教學的語言，並傳意見給我們。",
       "illustrative": false,
+      "video": {
+        "src": "/help/zh-TW/language-feedback.mp4",
+        "captions": "/help/zh-TW/language-feedback.vtt",
+        "poster": "/help/zh-TW/language-feedback-poster.jpg",
+        "seconds": 47,
+        "bytes": 905031
+      },
       "pdf": "/help/zh-TW/pdf/language-feedback.pdf",
       "steps": [
         {

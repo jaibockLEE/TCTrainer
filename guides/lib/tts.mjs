@@ -13,8 +13,8 @@ import { GUIDES, ROOT, WORK } from './env.mjs'
 const CONFIG = resolve(GUIDES, 'tts.config.json')
 const MODELS = resolve(GUIDES, 'tts/models.json')
 const SYNTH = resolve(GUIDES, 'tts/synth.py')
-const CACHE_VERSION = 1
-const PACKAGES = { kokoro: ['kokoro-onnx==0.4.7', 'soundfile'], piper: ['piper-tts==1.8.0'] }
+const CACHE_VERSION = 2 // 2: Mandarin through misaki phonemes
+const PACKAGES = { kokoro: ['kokoro-onnx==0.4.7', 'soundfile', 'misaki[zh]==0.9.4'], piper: ['piper-tts==1.8.0'] }
 
 export class TtsError extends Error {}
 

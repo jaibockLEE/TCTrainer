@@ -71,8 +71,8 @@
         "src": "/help/first-lesson.mp4",
         "captions": "/help/first-lesson.vtt",
         "poster": "/help/first-lesson-poster.jpg",
-        "seconds": 45,
-        "bytes": 1898691
+        "seconds": 48,
+        "bytes": 2019559
       },
       "pdf": "/help/pdf/first-lesson.pdf",
       "steps": [
@@ -144,8 +144,8 @@
         "src": "/help/daily-routine.mp4",
         "captions": "/help/daily-routine.vtt",
         "poster": "/help/daily-routine-poster.jpg",
-        "seconds": 45,
-        "bytes": 942550
+        "seconds": 46,
+        "bytes": 808743
       },
       "pdf": "/help/pdf/daily-routine.pdf",
       "steps": [
@@ -206,7 +206,7 @@
         "captions": "/help/sign-in.vtt",
         "poster": "/help/sign-in-poster.jpg",
         "seconds": 41,
-        "bytes": 834219
+        "bytes": 755975
       },
       "pdf": "/help/pdf/sign-in.pdf",
       "steps": [
@@ -267,7 +267,7 @@
         "captions": "/help/friends.vtt",
         "poster": "/help/friends-poster.jpg",
         "seconds": 35,
-        "bytes": 974895
+        "bytes": 850803
       },
       "pdf": "/help/pdf/friends.pdf",
       "steps": [
@@ -323,7 +323,7 @@
         "captions": "/help/teacher-group.vtt",
         "poster": "/help/teacher-group-poster.jpg",
         "seconds": 56,
-        "bytes": 1382678
+        "bytes": 1309143
       },
       "pdf": "/help/pdf/teacher-group.pdf",
       "steps": [
@@ -396,8 +396,8 @@
         "src": "/help/speaking-writing.mp4",
         "captions": "/help/speaking-writing.vtt",
         "poster": "/help/speaking-writing-poster.jpg",
-        "seconds": 43,
-        "bytes": 784860
+        "seconds": 47,
+        "bytes": 756074
       },
       "pdf": "/help/pdf/speaking-writing.pdf",
       "steps": [
@@ -457,8 +457,8 @@
         "src": "/help/troubleshooting.mp4",
         "captions": "/help/troubleshooting.vtt",
         "poster": "/help/troubleshooting-poster.jpg",
-        "seconds": 42,
-        "bytes": 908661
+        "seconds": 44,
+        "bytes": 887505
       },
       "pdf": "/help/pdf/troubleshooting.pdf",
       "steps": [
@@ -519,8 +519,8 @@
         "src": "/help/request-teacher-access.mp4",
         "captions": "/help/request-teacher-access.vtt",
         "poster": "/help/request-teacher-access-poster.jpg",
-        "seconds": 48,
-        "bytes": 1371561
+        "seconds": 49,
+        "bytes": 1280188
       },
       "pdf": "/help/pdf/request-teacher-access.pdf",
       "steps": [
@@ -587,6 +587,13 @@
       "for": "everyone",
       "summary": "Look up any word from the books, read Chinese from a photo, and write a character with your finger to find it.",
       "illustrative": false,
+      "video": {
+        "src": "/help/tools.mp4",
+        "captions": "/help/tools.vtt",
+        "poster": "/help/tools-poster.jpg",
+        "seconds": 55,
+        "bytes": 1156227
+      },
       "pdf": "/help/pdf/tools.pdf",
       "steps": [
         {
@@ -652,6 +659,13 @@
       "for": "everyone",
       "summary": "Use the app in English or Traditional Chinese, choose the language of these guides, and send us your feedback.",
       "illustrative": false,
+      "video": {
+        "src": "/help/language-feedback.mp4",
+        "captions": "/help/language-feedback.vtt",
+        "poster": "/help/language-feedback-poster.jpg",
+        "seconds": 48,
+        "bytes": 939498
+      },
       "pdf": "/help/pdf/language-feedback.pdf",
       "steps": [
         {
