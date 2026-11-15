@@ -8,7 +8,8 @@ import { writtenForm } from '../../lib/vocab'
 import { recordStandaloneCharEvidence } from '../../lib/writeEvidence'
 import { Reading } from '../Reading'
 import { createWriter, loadStrokes, writerSize } from './hanziWriter'
-import { hiddenCharLabel, revealChar, type WriteView } from './writeReveal'
+import { hiddenCharLabel, mistakesText, perCharMistakes, revealChar, type WriteView } from './writeReveal'
+import { useSettings } from '../../lib/settings'
 import { AnswerButtons, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
 
 type Info = Record<string, { profile?: WritingProfile; strokes?: number }>
@@ -149,6 +150,18 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   useVerdictSound(done ? grade : undefined)
   const mistakes = first.reduce((n, r) => n + r.mistakes, 0)
   const anyHelped = first.some((r) => r.helped)
+  const perChar = perCharMistakes(results)
+
+  // Once the word is written, say it (after the verdict chime), like every other exercise.
+  const { autoplay } = useSettings()
+  const saidFor = useRef(-1)
+  useEffect(() => {
+    if (!done || saidFor.current === rep) return
+    saidFor.current = rep
+    if (!autoplay) return
+    const t = setTimeout(() => { playWord(word)?.catch?.(() => {}) }, 450)
+    return () => clearTimeout(t)
+  }, [done, rep, autoplay, word])
 
   const reason = (c: string): string => {
     if (modes[c] === 'guided') return chosen[c] ? 'You chose the guide. That is always a good way to practice.' : 'The guide is on while this character settles in.'
@@ -212,8 +225,16 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
               <p className={`verdict ${grade === Rating.Again ? 'wrong' : 'right'}`}>
                 {anyHelped ? 'You used the stroke demo. This word will come back soon.'
                   : mistakes === 0 ? 'Perfect strokes!'
-                    : `${mistakes} stroke mistake${mistakes === 1 ? '' : 's'}.`}
+                    : perChar.length === 1 ? `${mistakes} stroke mistake${mistakes === 1 ? '' : 's'}.`
+                      : 'Stroke mistakes:'}
               </p>
+            )}
+            {grade !== undefined && perChar.length > 1 && (anyHelped || mistakes > 0) && (
+              <ul className="write-mistakes" aria-label="Stroke mistakes for each character">
+                {perChar.map((r, i) => (
+                  <li key={i} data-mistakes={r.mistakes}><span lang="zh-TW">{r.char}</span> {mistakesText(r.mistakes, r.helped)}</li>
+                ))}
+              </ul>
             )}
             {Object.entries(outcomes).map(([c, o]) => (
               o === 'blind-retry'

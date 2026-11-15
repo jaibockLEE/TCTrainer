@@ -1,7 +1,7 @@
 // What the Writing exercise may show of the characters while the learner is recalling them.
 // A character in a blank square must never be visible anywhere on screen (or in a screen-reader label)
 // until it has been written; guided characters are always shown.
-// Exports: WriteView, revealChar, charLabel.
+// Exports: WriteView, revealChar, charLabel, mistakesText, perCharMistakes.
 
 export interface WriteView {
   chars: string[]
@@ -26,4 +26,12 @@ export const hiddenCharLabel = (i: number) => `Character ${i + 1}`
 /** The character itself when it may be shown, otherwise a neutral label. */
 export function charLabel(v: WriteView, i: number): string {
   return revealChar(v, i) ? v.chars[i] : hiddenCharLabel(i)
+}
+
+/** "perfect", "1 mistake", "3 mistakes" or "used the demo": one character's result, for the result list. */
+export const mistakesText = (n: number, helped = false): string => (helped ? 'used the demo' : n === 0 ? 'perfect' : `${n} mistake${n === 1 ? '' : 's'}`)
+
+/** The first pass's mistakes for each written character, in writing order (a repeated character keeps each of its writes). */
+export function perCharMistakes(results: readonly { char: string; mistakes: number; rep: number; helped?: boolean }[]): { char: string; mistakes: number; helped: boolean }[] {
+  return results.filter((r) => r.rep === 0).map((r) => ({ char: r.char, mistakes: Math.max(0, Math.round(r.mistakes)), helped: !!r.helped }))
 }

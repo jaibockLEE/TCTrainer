@@ -5,7 +5,7 @@ vi.mock('../settings', () => ({ getSettings: () => ({ speakCorrect: true }) }))
 vi.mock('../vocab', () => ({ WORDS_BY_ID: new Map() }))
 
 import { playWord } from '../audio'
-import { answerSpeech, speakCorrectAnswer } from './answerAudio'
+import { answerSpeech, speakAnswer } from './answerAudio'
 import type { ClipPlayer } from './clips'
 import type { ExerciseStep } from './steps'
 import type { LessonFile } from './types'
@@ -34,48 +34,48 @@ const steps = {
 } as unknown as Record<string, ExerciseStep>
 
 describe('answerSpeech', () => {
-  it('says the word for text-prompt vocab, nothing for audio prompts', () => {
+  it('says the word for vocab, also when the question was its audio', () => {
     expect(answerSpeech(steps.vocabText, lesson)).toEqual({ kind: 'word', wordId: 'w1' })
-    expect(answerSpeech(steps.vocabAudio, lesson)).toBeNull()
+    expect(answerSpeech(steps.vocabAudio, lesson)).toEqual({ kind: 'word', wordId: 'w1' })
   })
-  it('says the line for cloze, word-order, translate-choice, preferring the lesson clip', () => {
+  it('says the line for cloze, word-order, translate-choice, listen-pick and speak-line, preferring the lesson clip', () => {
     expect(answerSpeech(steps.cloze, lesson)).toEqual({ kind: 'line', ref: clip, text: 'line tts' })
     expect(answerSpeech(steps.clozeNoLine, lesson)).toEqual({ kind: 'line', ref: undefined, text: 'own' })
     expect(answerSpeech(steps.order, lesson)).toEqual({ kind: 'line', ref: clip, text: 'line tts' })
     expect(answerSpeech(steps.orderNoClip, lesson)).toEqual({ kind: 'line', ref: undefined, text: '你好' })
     expect(answerSpeech(steps.translate, lesson)).toEqual({ kind: 'line', ref: clip, text: 'line tts' })
+    expect(answerSpeech(steps.listen, lesson)).toEqual({ kind: 'line', ref: clip, text: 'line tts' })
+    expect(answerSpeech(steps.speak, lesson)).toEqual({ kind: 'line', ref: clip, text: 'line tts' })
   })
-  it('is silent for listen-pick, comprehension, speak-line and match-pairs', () => {
-    for (const k of ['listen', 'comp', 'speak', 'pairs']) expect(answerSpeech(steps[k], lesson)).toBeNull()
+  it('is silent for comprehension and match-pairs', () => {
+    for (const k of ['comp', 'pairs']) expect(answerSpeech(steps[k], lesson)).toBeNull()
   })
 })
 
-describe('speakCorrectAnswer', () => {
+describe('speakAnswer', () => {
   const play = vi.fn(async () => 'clip' as const)
   const player = { play, stop: vi.fn() } as unknown as ClipPlayer
   beforeEach(() => { vi.clearAllMocks() })
 
-  it('plays the word exactly once for a correct vocab answer', () => {
-    speakCorrectAnswer(steps.vocabText, true, lesson, player, true, getWord)
+  it('plays the word exactly once after a vocab answer', () => {
+    speakAnswer(steps.vocabText, lesson, player, true, getWord)
     expect(playWord).toHaveBeenCalledTimes(1)
     expect(playWord).toHaveBeenCalledWith(word)
     expect(play).not.toHaveBeenCalled()
   })
   it('plays the line through the clip player', () => {
-    speakCorrectAnswer(steps.cloze, true, lesson, player, true, getWord)
+    speakAnswer(steps.cloze, lesson, player, true, getWord)
     expect(play).toHaveBeenCalledWith(clip, 'line tts')
     expect(playWord).not.toHaveBeenCalled()
   })
-  it('plays nothing for a wrong answer or when the setting is off', () => {
-    speakCorrectAnswer(steps.vocabText, false, lesson, player, true, getWord)
-    speakCorrectAnswer(steps.cloze, false, lesson, player, true, getWord)
-    speakCorrectAnswer(steps.vocabText, true, lesson, player, false, getWord)
-    speakCorrectAnswer(steps.cloze, true, lesson, player, false, getWord)
+  it('plays nothing when the setting is off', () => {
+    speakAnswer(steps.vocabText, lesson, player, false, getWord)
+    speakAnswer(steps.cloze, lesson, player, false, getWord)
     expect(playWord).not.toHaveBeenCalled()
     expect(play).not.toHaveBeenCalled()
   })
   it('plays nothing for silent step types', () => {
-    for (const k of ['listen', 'comp', 'speak', 'pairs', 'vocabAudio']) speakCorrectAnswer(steps[k], true, lesson, player, true, getWord)
+    for (const k of ['comp', 'pairs']) speakAnswer(steps[k], lesson, player, true, getWord)
     expect(playWord).not.toHaveBeenCalled()
     expect(play).not.toHaveBeenCalled()
   })

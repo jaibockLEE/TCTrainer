@@ -344,6 +344,9 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 .write-box svg { display: block; }
 .write-status { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; font-size: 0.8rem; }
 .write-status [lang] { font-size: 1rem; }
+.write-mistakes { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; }
+.write-mistakes [lang] { font-size: 1.25rem; }
+.write-mistakes li[data-mistakes]:not([data-mistakes="0"]) { color: var(--again); }
 
 /* Tone chart */
 .tone-chart { margin: 0; align-self: stretch; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 6px; }

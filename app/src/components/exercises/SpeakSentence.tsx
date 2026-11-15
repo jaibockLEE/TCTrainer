@@ -4,6 +4,7 @@ import { gradeSpeakLine, type SpeakResponse, type Verdict } from '../../lib/less
 import type { ExerciseStep } from '../../lib/lesson/steps'
 import type { SentenceItem } from '../../lib/sentences'
 import { SpeakLine } from '../lesson/steps/SpeakLine'
+import { speakAnswer } from '../../lib/lesson/answerAudio'
 import { ContinueButton } from './common'
 
 type Step = Extract<ExerciseStep, { type: 'speak-line' }>
@@ -38,6 +39,12 @@ export function SpeakSentence({ item, onFinish, onSkip }: {
   }, [lesson])
 
   const answer = (r: unknown) => setVerdict(gradeSpeakLine(step, r as SpeakResponse))
+  // Once graded, say the line again (after the verdict), like every other exercise.
+  useEffect(() => {
+    if (!verdict || !player) return
+    const t = setTimeout(() => speakAnswer(step, lesson, player), 450)
+    return () => { clearTimeout(t); player.stop() }
+  }, [verdict, player, step, lesson])
 
   return (
     <>

@@ -1,5 +1,5 @@
-// "Say the answer after a correct answer": decides what the guided lesson speaks when the
-// learner gets a step right, and plays it. The decision (`answerSpeech`) is pure.
+// "Say the word or sentence after you answer": decides what the guided lesson speaks once the
+// learner has answered a step (right or wrong), and plays it. The decision (`answerSpeech`) is pure.
 import { playWord } from '../audio'
 import { getSettings } from '../settings'
 import { WORDS_BY_ID, type Word } from '../vocab'
@@ -20,17 +20,16 @@ function lineOf(lesson: LessonFile, lineId: string | undefined) {
 }
 
 /**
- * What to say once `step` was answered correctly, or null for nothing.
+ * What to say once `step` was answered (right or wrong), or null for nothing.
  * - match-pairs: nothing here (each pair is spoken as it is made).
- * - listen-pick: nothing (the line was the prompt). speak-line: nothing (the learner just spoke).
- * - comprehension: nothing (the answer is English text about the dialogue).
- * - vocab-choice: the word, unless an audio mode already played it as the question.
- * - cloze / word-order / translate-choice: the line, via its recorded clip when there is one.
+ * - comprehension: nothing (the answer is English text about a whole dialogue).
+ * - vocab-choice: the word (also when the question was the word's audio: it is said again).
+ * - cloze / word-order / translate-choice / listen-pick / speak-line: the line, via its recorded clip when there is one.
  */
 export function answerSpeech(step: ExerciseStep, lesson: LessonFile): AnswerSpeech | null {
   switch (step.type) {
     case 'vocab-choice':
-      return step.mode.startsWith('audio-') ? null : { kind: 'word', wordId: step.wordId }
+      return { kind: 'word', wordId: step.wordId }
     case 'cloze': {
       const line = lineOf(lesson, step.lineId)
       return { kind: 'line', ref: step.audio ?? line?.audio, text: step.tts ?? line?.tts ?? segsText(step.segs) }
@@ -44,21 +43,29 @@ export function answerSpeech(step: ExerciseStep, lesson: LessonFile): AnswerSpee
       const line = lineOf(lesson, step.lineId)
       return { kind: 'line', ref: line?.audio, text: line?.tts ?? step.hanzi }
     }
+    case 'listen-pick': {
+      const line = lineOf(lesson, step.lineId)
+      if (!line) return null
+      return { kind: 'line', ref: step.audio ?? line.audio, text: step.tts ?? line.tts ?? line.hanzi }
+    }
+    case 'speak-line': {
+      const line = lineOf(lesson, step.lineId)
+      return { kind: 'line', ref: step.audio ?? line?.audio, text: step.tts ?? line?.tts ?? step.hanzi }
+    }
     default:
       return null
   }
 }
 
-/** Plays `answerSpeech` for a correct verdict when the setting is on. Never throws. */
-export function speakCorrectAnswer(
+/** Plays `answerSpeech` after any answer when the setting is on. Never throws. */
+export function speakAnswer(
   step: ExerciseStep,
-  correct: boolean,
   lesson: LessonFile,
   player: ClipPlayer,
   enabled: boolean = getSettings().speakCorrect,
   getWord: (id: string) => Word | undefined = (id) => WORDS_BY_ID.get(id),
 ): void {
-  if (!enabled || !correct) return
+  if (!enabled) return
   const say = answerSpeech(step, lesson)
   if (!say) return
   try {

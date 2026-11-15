@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { charLabel, revealChar, type WriteView } from './writeReveal'
+import { charLabel, revealChar, type WriteView, mistakesText, perCharMistakes } from './writeReveal'
 
 const view = (over: Partial<WriteView>): WriteView => ({ chars: ['媽', '媽'], modes: { 媽: 'blank' }, index: 0, done: false, ...over })
 
@@ -36,5 +36,16 @@ describe('charLabel', () => {
   })
   it('returns the hanzi when shown', () => {
     expect(charLabel(view({ chars: ['帽'], modes: { 帽: 'guided' } }), 0)).toBe('帽')
+  })
+})
+
+describe('per-character mistakes', () => {
+  it('lists the first pass per character, in order, with plain words', () => {
+    const rows = perCharMistakes([
+      { char: '紅', mistakes: 0, rep: 0 }, { char: '燒', mistakes: 0, rep: 0 }, { char: '魚', mistakes: 2, rep: 0 }, { char: '魚', mistakes: 5, rep: 1 },
+    ])
+    expect(rows.map((r) => `${r.char} ${mistakesText(r.mistakes, r.helped)}`)).toEqual(['紅 perfect', '燒 perfect', '魚 2 mistakes'])
+    expect(mistakesText(1)).toBe('1 mistake')
+    expect(mistakesText(6, true)).toBe('used the demo')
   })
 })

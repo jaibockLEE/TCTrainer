@@ -29,8 +29,9 @@ export function Flashcard({ card, word, onGrade }: ExerciseProps) {
     if (revealed) return
     setRevealed(true)
     setThinkMs(Date.now() - shownAt)
-    if (autoplay && card.skill !== 'listening') playWord(word)
-  }, [revealed, autoplay, card.skill, word, shownAt])
+    // Every answer says the word again once it is shown (listening cards too, where the word was the question).
+    if (autoplay) playWord(word)
+  }, [revealed, autoplay, word, shownAt])
 
   // The revealed answer is announced politely and focus moves onto it (the "Show answer" button it replaces is gone).
   const cardEl = useRef<HTMLDivElement>(null)

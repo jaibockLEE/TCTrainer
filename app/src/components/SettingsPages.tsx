@@ -112,7 +112,7 @@ export function SoundPage() {
         <legend><h3 className="legend-h">Sound</h3></legend>
         <Check checked={s.autoplay} onChange={(v) => updateSettings({ autoplay: v })}>Play audio when the answer is shown</Check>
         <Check checked={s.soundEffects} onChange={(v) => updateSettings({ soundEffects: v })}>Sound effects</Check>
-        <Check checked={s.speakCorrect} onChange={(v) => updateSettings({ speakCorrect: v })}>Say the answer after a correct answer</Check>
+        <Check checked={s.speakCorrect} onChange={(v) => updateSettings({ speakCorrect: v })}>Say the word or sentence after you answer</Check>
         <Check checked={s.mixAudio} onChange={(v) => updateSettings({ mixAudio: v })}>Let other apps' audio keep playing</Check>
         <p className="note small">
           Music or a podcast keeps going while this app makes sound. On an iPhone this audio then follows the

@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-11-14",
+    "title": "Hear every answer, see every character",
+    "items": [
+      "After every answer in lessons and practice, the app says the word or sentence again, whether you were right or not.",
+      "Writing results now show the stroke mistakes for each character, so you can see which one needs work.",
+      "The setting is now called \"Say the word or sentence after you answer\"."
+    ]
+  },
+  {
+    "date": "2026-11-14",
     "title": "A weekly lessons card for each group",
     "items": [
       "If you are in more than one group, each group's weekly lessons now get their own card on the Study page.",

@@ -69,7 +69,7 @@ async function dialogueChecks(page, lessonJson, netAudio) {
   check('Stop clears playback', !(await exists(page, '.gl-line.gl-active')) && (await text(page, '.gl-playall'))?.includes('Play all'))
 }
 
-// "Say the answer after a correct answer": word playback counts per answered step (log.said).
+// "Say the word or sentence after you answer": word playback counts per answered step (log.said).
 function sayChecks(said, on) {
   const rows = (said ?? [])
   const pick = (f) => rows.filter(f)
@@ -80,7 +80,7 @@ function sayChecks(said, on) {
     const ok = text.filter((s) => s.how === 'correct')
     const bad = text.filter((s) => s.how === 'wrong')
     if (ok.length) check('speakCorrect on: correct vocab-choice plays the word exactly once', ok.every((s) => s.delta === 1), fmt(ok))
-    if (bad.length) check('speakCorrect on: wrong vocab-choice plays nothing', bad.every((s) => s.delta === 0), fmt(bad))
+    if (bad.length) check('speakCorrect on: wrong vocab-choice also plays the word exactly once', bad.every((s) => s.delta === 1), fmt(bad))
     if (pairs.length) check('speakCorrect on: match-pairs plays one word per correct pair, none for wrong pairings', pairs.every((s) => s.delta === s.pairs), fmt(pairs))
     check('speakCorrect on: checked at least one vocab-choice or match-pairs step', text.length + pairs.length > 0)
   } else {

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useFit } from '../../lib/useFit'
 import { playWord, stopAudio } from '../../lib/audio'
-import { speakCorrectAnswer } from '../../lib/lesson/answerAudio'
+import { speakAnswer } from '../../lib/lesson/answerAudio'
 import { getSettings } from '../../lib/settings'
 import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
@@ -176,10 +176,10 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Correct answer: after the short chime, say the word / sentence. Leaving the sheet
+  // After the short chime, say the word / sentence (right or wrong answer). Leaving the sheet
   // (Continue, Escape, a new step) cancels it and silences anything still playing.
   useEffect(() => {
-    const t = setTimeout(() => speakCorrectAnswer(step, verdict.correct, lesson, player), CHIME_MS)
+    const t = setTimeout(() => speakAnswer(step, lesson, player), CHIME_MS)
     return () => { clearTimeout(t); player.stop(); stopAudio() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

@@ -21,7 +21,7 @@ const CHECKLIST = {
   'Daily goal and reminders': ['Daily goal', 'Weekly goal', 'Gentle', 'Custom', 'Reminders'],
   'Lessons and books': ['New words per day', 'Hearts in lessons', 'Writing practice in lessons', 'Number keys answer questions', 'Offline books'],
   'Sound and speech': [
-    'Play audio when the answer is shown', 'Sound effects', 'Say the answer after a correct answer', "Let other apps' audio keep playing",
+    'Play audio when the answer is shown', 'Sound effects', 'Say the word or sentence after you answer', "Let other apps' audio keep playing",
     'Voice', 'Tone checking (Speaking)', 'Relaxed', 'Normal', 'Strict', 'Include full sentences in Speaking practice', 'Check words by voice', 'Reset voice calibration',
   ],
   'Display': ['Pronunciation guide', 'Pinyin', 'Zhuyin', 'Pinyin + Zhuyin', 'Color syllables by tone', 'Show XP and levels', 'Show weekly goal', 'Show mastery'],

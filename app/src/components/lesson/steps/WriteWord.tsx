@@ -10,7 +10,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { playWord, stopAudio } from '../../../lib/audio'
 import type { WriteCharResult } from '../../../lib/lesson/runner'
 import type { WriteStep } from '../../../lib/lesson/steps'
-import { useSettings } from '../../../lib/settings'
+import { getSettings, useSettings } from '../../../lib/settings'
+import { repMistakes } from '../../../lib/lesson/writeScore'
 import { WORDS_BY_ID } from '../../../lib/vocab'
 import { Reading } from '../../Reading'
 import { createWriter, css, loadStrokes, mixHex, writerSize } from '../../exercises/hanziWriter'
@@ -258,23 +259,33 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
 }
 
 const unassistedOf = (r: WriteCharResult) => r.reps.filter((x) => !x.assisted).length
+const mistakesOf = (r: WriteCharResult) => r.reps.reduce((n, x) => n + repMistakes(x), 0)
+const mistakesLine = (r: WriteCharResult) => { const m = mistakesOf(r); return m === 0 ? 'no stroke mistakes' : `${m} stroke mistake${m === 1 ? '' : 's'}` }
 
 /** Shown after the last rep: calm, no right/wrong. `results` are the word's characters, in order. */
 export function WriteSheet({ results, onContinue }: { results: WriteCharResult[]; onContinue: () => void }) {
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => { button.current?.focus({ preventScroll: true }) }, [])
+  // Say the word once the sheet shows (the lesson's "say the word after you answer" setting).
+  useEffect(() => {
+    const w = WORDS_BY_ID.get(results[0]?.wordId ?? '')
+    if (!w || !getSettings().speakCorrect) return
+    const t = setTimeout(() => { playWord(w)?.catch?.(() => {}) }, 300)
+    return () => { clearTimeout(t); stopAudio() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const all = results.every((r) => r.qualified)
   const one = results.length === 1 ? results[0] : null
   return (
     <div className="gl-sheet gl-sheet-write" role="group" aria-label={one ? 'Character done' : 'Word done'} data-qualified={all ? 'true' : 'false'}>
       <p className="gl-sheet-title"><span lang="zh-TW">{results.map((r) => r.char).join('')}</span> done</p>
       {one
-        ? <p className="gl-sheet-note">Character done: {unassistedOf(one)} of {one.reps.length} reps unassisted</p>
+        ? <p className="gl-sheet-note">Character done: {unassistedOf(one)} of {one.reps.length} reps unassisted, {mistakesLine(one)}</p>
         : (
           <ul className="gl-sheet-note wr-results">
             {results.map((r) => (
               <li key={r.char} data-qualified={r.qualified ? 'true' : 'false'}>
-                <span lang="zh-TW">{r.char}</span>: {unassistedOf(r)} of {r.reps.length} reps unassisted · {r.qualified ? 'Qualified' : 'Keep practising'}
+                <span lang="zh-TW">{r.char}</span>: {unassistedOf(r)} of {r.reps.length} reps unassisted, {mistakesLine(r)} · {r.qualified ? 'Qualified' : 'Keep practising'}
               </li>
             ))}
           </ul>

@@ -553,7 +553,7 @@ export async function write() {
   await playH('write-h2').catch((e) => { if (!String(e.message).includes('STOP-H')) check('suite H (second half) ran', false, e?.stack?.split('\n').slice(0, 6).join(' | ')) })
   check('H: the word resumes at "rep 2 of 5" on its second character 下 (the first is shown as written)', /Write 一下 · rep 2 of 5/.test(obsH.resumed?.header ?? '') && obsH.resumed.char === '下' && obsH.resumed.ci === '1' && obsH.resumed.slots === 'done,now', JSON.stringify(obsH.resumed))
   check('H: the resumed writes continue in order 下, 一, 下, ... to the end (7 more writes)', JSON.stringify(obsH.seen?.writes) === JSON.stringify(Array.from({ length: 7 }, (_, j) => { const k = j + 3; return { rep: Math.floor(k / 2) + 1, ci: k % 2, char: WORD_TARGETS[k % 2] } })), JSON.stringify(obsH.seen?.writes))
-  check('H: Show me on 下 in rep 3 marked only that write assisted: sheet 一 5 of 5, 下 4 of 5, both Qualified', /一: 5 of 5 reps unassisted · Qualified/.test(obsH.info?.text ?? '') && /下: 4 of 5 reps unassisted · Qualified/.test(obsH.info.text) && obsH.seen.helped.join() === '5', obsH.info?.text)
+  check('H: Show me on 下 in rep 3 marked only that write assisted: sheet 一 5 of 5, 下 4 of 5, both Qualified', /一: 5 of 5 reps unassisted, [^·]*stroke mistakes? · Qualified/.test(obsH.info?.text ?? '') && /下: 4 of 5 reps unassisted, [^·]*stroke mistakes? · Qualified/.test(obsH.info.text) && obsH.seen.helped.join() === '5', obsH.info?.text)
   await page.waitForSelector('.gl-summary', { timeout: 8000 }).catch(() => {})
   await summaryReady(page, /Writing: \d+ of/)
   const rowH1 = await readStore(page, 'mastery', 'c:一')
