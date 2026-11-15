@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-11-15",
+    "title": "Zoom in on camera photos",
+    "items": [
+      "In the Camera tool you can now zoom in on your photo by pinching or with the + and − buttons.",
+      "When zoomed in, drag from an empty spot to move around the photo.",
+      "If some characters were missed, zoom in on them and tap \"Read this part again\" to read that part more closely."
+    ]
+  },
+  {
     "date": "2026-11-14",
     "title": "Hear every answer, see every character",
     "items": [

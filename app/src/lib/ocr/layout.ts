@@ -152,3 +152,49 @@ export function charAt(chars: OcrChar[], x: number, y: number, aspect: number): 
   }
   return bestD <= reach ? best : -1
 }
+
+const centreIn = (b: Box, a: Box) => {
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2
+  return cx >= a.x && cx <= a.x + a.w && cy >= a.y && cy <= a.y + a.h
+}
+/** How much two boxes overlap, as a share of the smaller one (0..1). */
+const overlap = (a: Box, b: Box) => {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)
+  return w <= 0 || h <= 0 ? 0 : (w * h) / Math.max(1e-9, Math.min(a.w * a.h, b.w * b.h))
+}
+
+/**
+ * Adds the characters from reading part of the photo again (`fresh`, boxes as fractions of `crop`, the part read) to the
+ * old ones. Only fresh characters centred in `keep` (the part on screen, inside `crop`; default all of it) count, so ones
+ * cut by the edge of what was read are not used. An old character there is replaced only when a fresh one covers it, so
+ * reading again can add and correct characters but never loses one. Lines are rebuilt (pieces of a line on both sides
+ * of the edge join up when their middles sit on the same height), top to bottom and left to right within a line.
+ */
+export function mergeRead(old: OcrChar[], fresh: OcrChar[], crop: Box, keep: Box = crop): OcrChar[] {
+  const mapped = fresh
+    .map((c) => ({ ...c, box: { x: crop.x + c.box.x * crop.w, y: crop.y + c.box.y * crop.h, w: c.box.w * crop.w, h: c.box.h * crop.h } }))
+    .filter((c) => centreIn(c.box, keep))
+  const inside = (b: Box) => centreIn(b, keep) && mapped.some((f) => overlap(f.box, b) > 0.3)
+  type Group = { chars: OcrChar[]; top: number; bottom: number }
+  const groupsOf = (cs: OcrChar[]) => {
+    const by = new Map<number, OcrChar[]>()
+    for (const c of cs) by.set(c.line, [...(by.get(c.line) ?? []), c])
+    return [...by.values()].map((chars): Group => ({ chars, top: Math.min(...chars.map((c) => c.box.y)), bottom: Math.max(...chars.map((c) => c.box.y + c.box.h)) }))
+  }
+  const groups = [...groupsOf(old.filter((c) => !inside(c.box))), ...groupsOf(mapped)].sort((a, b) => (a.top + a.bottom) - (b.top + b.bottom))
+  const lines: Group[] = []
+  for (const g of groups) {
+    const mid = (g.top + g.bottom) / 2
+    const same = lines.find((l) => mid >= l.top && mid <= l.bottom && (l.top + l.bottom) / 2 >= g.top && (l.top + l.bottom) / 2 <= g.bottom)
+    if (same) { same.chars.push(...g.chars); same.top = Math.min(same.top, g.top); same.bottom = Math.max(same.bottom, g.bottom) }
+    else lines.push({ ...g, chars: [...g.chars] })
+  }
+  return lines.flatMap((l, line) => [...l.chars].sort((a, b) => a.box.x - b.box.x).map((c) => ({ ...c, line })))
+}
+
+/** The part of the photo a scrolled, zoomed view shows, as fractions of the photo (clamped to it). */
+export function visiblePart(view: { scrollLeft: number; scrollTop: number; clientWidth: number; clientHeight: number }, content: { width: number; height: number }): Box {
+  const W = Math.max(1, content.width), H = Math.max(1, content.height)
+  const x = Math.min(1, Math.max(0, view.scrollLeft / W)), y = Math.min(1, Math.max(0, view.scrollTop / H))
+  return { x, y, w: Math.min(1 - x, view.clientWidth / W), h: Math.min(1 - y, view.clientHeight / H) }
+}

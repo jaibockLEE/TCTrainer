@@ -391,6 +391,42 @@ async function camera() {
     check('camera: on a textbook photo only Chinese is marked (no pinyin, English or shadow guesses)', tb.marks >= 35 && tb.marks <= 60 && !/[A-Za-z]/.test(tb.text), `${tb.marks} marks: ${JSON.stringify(tb.text)}`)
     check('camera: the textbook lines are read', ['臺灣', '生日', '今年'].every((x) => tb.words.includes(x)) && tb.words.some((x) => x.startsWith('星期')), JSON.stringify(tb.words))
     await snap(page, 'camera-textbook')
+    // Zoom: the + button enlarges the photo inside its box, a drag from outside the text moves it, and "Read this part
+    // again" reads only the part on screen and keeps the rest.
+    const hanzi = (s) => (s.match(/\p{Script=Han}/gu) ?? []).length
+    const zoomOf = () => page.$eval('[data-camera="view"]', (v) => ({ z: +v.dataset.zoom, wide: v.querySelector('.cam-photo').offsetWidth / v.clientWidth, sl: v.scrollLeft, st: v.scrollTop }))
+    check('camera: no "Read this part again" before zooming in', !(await page.$('[data-camera="again"]')))
+    await tap(page, '[data-camera="zoom-in"]')
+    await tap(page, '[data-camera="zoom-in"]')
+    const z1 = await zoomOf()
+    check('camera: + zooms the photo inside its box (2.25x), centred', Math.abs(z1.z - 2.25) < 0.01 && Math.abs(z1.wide - 2.25) < 0.05 && z1.sl > 0 && z1.st > 0, JSON.stringify(z1))
+    const zoomBtns = await page.$$eval('.cam-zoom-btn', (bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return r.width >= 43.5 && r.height >= 43.5 && !!b.getAttribute('aria-label') }))
+    check('camera: the zoom buttons are 44px and named', zoomBtns.length === 2 && zoomBtns.every(Boolean))
+    // A two-finger pinch (synthetic pointers): spreading the fingers from 40 to 80 px doubles the zoom.
+    const pz = await page.evaluate(() => {
+      const el = document.querySelector('.cam-photo'); const r = el.getBoundingClientRect()
+      const v = document.querySelector('[data-camera="view"]').getBoundingClientRect()
+      const cx = v.left + v.width / 2, cy = v.top + v.height / 2
+      const ev = (type, id, x) => el.dispatchEvent(new PointerEvent(type, { pointerId: id, clientX: x, clientY: cy, bubbles: true, isPrimary: id === 11, pointerType: 'touch' }))
+      ev('pointerdown', 11, cx - 20); ev('pointerdown', 12, cx + 20); ev('pointermove', 12, cx + 60); ev('pointerup', 12, cx + 60); ev('pointerup', 11, cx - 20)
+      return r.width
+    })
+    await page.waitForFunction(() => +document.querySelector('[data-camera="view"]').dataset.zoom > 4, { timeout: 3000 }).catch(() => {})
+    const z2 = await zoomOf()
+    check('camera: pinching out zooms in (2.25x to about 4.5x)', z2.z > 4.3 && z2.z < 4.7, JSON.stringify({ ...z2, pz }))
+    await tap(page, '[data-camera="zoom-out"]')
+    await tap(page, '[data-camera="zoom-out"]')
+    const marksBefore = await page.$$eval('.cam-char', (cs) => cs.length)
+    await tap(page, '[data-camera="again"]')
+    await page.waitForSelector('[data-camera="again-note"]', { timeout: 60000 }).catch(() => {})
+    const ag = await page.evaluate(() => ({
+      marks: document.querySelectorAll('.cam-char').length, note: document.querySelector('[data-camera="again-note"]')?.textContent ?? '',
+      text: document.querySelector('.cam-fix textarea')?.value ?? '', words: [...document.querySelectorAll('.cam-word')].map((b) => b.dataset.word),
+    }))
+    check('camera: "Read this part again" reads the part on screen and keeps the rest of the page', /Read again|Found \d+ more/.test(ag.note) && hanzi(ag.text) >= hanzi(tb.text) && !/[A-Za-z]/.test(ag.text) && ['臺灣', '生日', '今年'].filter((x) => ag.words.includes(x)).length >= 2, JSON.stringify({ marksBefore, ...ag }))
+    await snap(page, 'camera-zoomed')
+    while ((await zoomOf()).z > 1) await tap(page, '[data-camera="zoom-out"]')
+    check('camera: zooming back out shows the whole photo again', (await zoomOf()).wide < 1.01 && !(await page.$('[data-camera="again"]')))
     check('camera: no credits or licence text on the tool page (they are in Settings)', !/CC-CEDICT|licen[cs]e|Tesseract/i.test(await page.$eval('.camera-tool', (e) => e.innerText)))
 
     // A photo with no Chinese gets a plain message.

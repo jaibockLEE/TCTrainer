@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { charAt, layoutChars, lineRange, textOf, wordBoxes, lineBoxes, keptWords, type OcrBlock } from './layout'
+import { charAt, mergeRead, visiblePart, layoutChars, lineRange, textOf, wordBoxes, lineBoxes, keptWords, type OcrBlock } from './layout'
 
 const sym = (text: string, x0: number, y0: number) => ({ text, bbox: { x0, y0, x1: x0 + 40, y1: y0 + 40 } })
 // Two lines on a 400 x 200 image: 今天好 at y 20, 老師 at y 120, with an empty symbol and a space word.
@@ -110,5 +110,44 @@ describe('layoutChars', () => {
     expect(charAt(chars, 30 / 400, 175 / 200, aspect)).toBe(3) // just under 老
     expect(charAt(chars, 380 / 400, 100 / 200, aspect)).toBe(-1) // empty corner
     expect(charAt([], 0.5, 0.5, 1)).toBe(-1)
+  })
+})
+
+describe('mergeRead', () => {
+  const ch = (text: string, x: number, y: number, line: number) => ({ text, line, box: { x, y, w: 0.1, h: 0.1 } })
+  it('replaces the characters inside the part read again, joins split lines and keeps reading order', () => {
+    // Old: line 0 今天好 (好 misread as 女 and 天 missing), line 1 老師.
+    const old = [ch('今', 0.1, 0.1, 0), ch('女', 0.5, 0.1, 0), ch('老', 0.1, 0.6, 1), ch('師', 0.3, 0.6, 1)]
+    // Read again: the right half of the top (x 0.25..0.75, y 0..0.5), fresh boxes in fractions of that part.
+    const crop = { x: 0.25, y: 0, w: 0.5, h: 0.5 }
+    const fresh = [ch('天', 0.1, 0.2, 0), ch('好', 0.5, 0.2, 0)]
+    const got = mergeRead(old, fresh, crop)
+    expect(textOf(got)).toBe('今天好\n老師')
+    expect(got.map((c) => c.line)).toEqual([0, 0, 0, 1, 1])
+    expect(got[1].box.x).toBeCloseTo(0.3)
+    expect(got[1].box.w).toBeCloseTo(0.05)
+  })
+  it('adds a line found only in the part read again, in its place', () => {
+    const old = [ch('一', 0.1, 0.1, 0), ch('三', 0.1, 0.8, 1)]
+    const got = mergeRead(old, [ch('二', 0.1, 0.4, 0)], { x: 0, y: 0.3, w: 1, h: 0.3 })
+    expect(textOf(got)).toBe('一\n二\n三')
+  })
+})
+
+describe('mergeRead keeps what the new read did not find', () => {
+  const ch = (text: string, x: number, y: number, line: number) => ({ text, line, box: { x, y, w: 0.1, h: 0.1 } })
+  it('an old character with nothing read over it stays; fresh ones outside the part on screen are not used', () => {
+    const old = [ch('今', 0.1, 0.1, 0), ch('年', 0.3, 0.1, 0)]
+    // Read 0..1 wide, but only 0.2..1 was on screen: the fresh 今 (cut by the screen edge) is ignored, 年 is kept, 好 added.
+    const fresh = [ch('今', 0.1, 0.1, 0), ch('好', 0.5, 0.1, 0)]
+    const got = mergeRead(old, fresh, { x: 0, y: 0, w: 1, h: 1 }, { x: 0.2, y: 0, w: 0.8, h: 1 })
+    expect(textOf(got)).toBe('今年好')
+  })
+})
+
+describe('visiblePart', () => {
+  it('turns the scroll position into a part of the photo', () => {
+    expect(visiblePart({ scrollLeft: 100, scrollTop: 50, clientWidth: 200, clientHeight: 100 }, { width: 400, height: 200 })).toEqual({ x: 0.25, y: 0.25, w: 0.5, h: 0.5 })
+    expect(visiblePart({ scrollLeft: 0, scrollTop: 0, clientWidth: 400, clientHeight: 200 }, { width: 400, height: 200 })).toEqual({ x: 0, y: 0, w: 1, h: 1 })
   })
 })

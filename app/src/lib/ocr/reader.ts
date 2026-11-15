@@ -55,6 +55,20 @@ function start(): Promise<TesseractWorker> {
 }
 
 /** Reads the text in an image (a canvas): the text and each character with its box. The first call downloads and starts the reader. */
+/** Printed characters read best at about this height in pixels (much smaller and strokes merge; 3x larger reads worse too). */
+export const GOOD_CHAR_PX = 44
+
+/**
+ * The scale to draw a part of the photo at so its characters come out about GOOD_CHAR_PX high: from the median height of
+ * the characters read so far (fractions of the photo, `photoHeight` pixels), between 1x and 3x. Undefined when none were read.
+ */
+export function rereadScale(charHeights: number[], photoHeight: number): number | undefined {
+  if (!charHeights.length) return undefined
+  const sorted = [...charHeights].sort((a, b) => a - b)
+  const px = sorted[sorted.length >> 1] * photoHeight
+  return px > 0 ? Math.min(3, Math.max(1, GOOD_CHAR_PX / px)) : undefined
+}
+
 export async function readText(image: HTMLCanvasElement, onProgress?: (p: ReadProgress) => void): Promise<{ text: string; chars: OcrChar[] }> {
   listener = onProgress ?? null
   onProgress?.({ stage: 'load' })
@@ -90,16 +104,16 @@ export async function pruneToolCache() {
 
 /**
  * The photo as a canvas, at most `max` pixels on its long side (big phone photos are slow to read and no more accurate),
- * optionally cropped to `crop` (fractions 0..1 of the photo). EXIF orientation is applied.
+ * optionally cropped to `crop` (fractions 0..1 of the photo) and drawn at `scale` (still within `max`). EXIF orientation is applied.
  */
-export async function photoCanvas(source: ImageBitmap | HTMLImageElement, crop?: { x: number; y: number; w: number; h: number }, max = 2000): Promise<HTMLCanvasElement> {
+export async function photoCanvas(source: ImageBitmap | HTMLImageElement, crop?: { x: number; y: number; w: number; h: number }, max = 2000, scaleTo?: number): Promise<HTMLCanvasElement> {
   const W = 'naturalWidth' in source ? source.naturalWidth : source.width
   const H = 'naturalHeight' in source ? source.naturalHeight : source.height
   const c = crop ?? { x: 0, y: 0, w: 1, h: 1 }
   const sx = c.x * W, sy = c.y * H, sw = Math.max(1, c.w * W), sh = Math.max(1, c.h * H)
   // A small crop is enlarged until its short side is about 240 px (at most 3x): tiny characters read badly, but very large
   // ones (3x of normal print) read worse too (老師 came out as 老帥 in testing).
-  const scale = Math.min(max / Math.max(sw, sh), crop ? Math.min(3, Math.max(1, 240 / Math.min(sw, sh))) : 1)
+  const scale = Math.min(max / Math.max(sw, sh), scaleTo ?? (crop ? Math.min(3, Math.max(1, 240 / Math.min(sw, sh))) : 1))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(sw * scale)
   canvas.height = Math.round(sh * scale)

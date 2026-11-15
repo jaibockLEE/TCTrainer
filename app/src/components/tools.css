@@ -49,7 +49,17 @@
 /* The photo keeps its shape (inline aspect-ratio, at most 60% of the screen high) so the character boxes line up with it. */
 .cam-photo-wrap { margin: 12px 0 4px; }
 .cam-photo { position: relative; margin: 0 auto; max-width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); user-select: none; -webkit-user-select: none; background: var(--surface-2); }
-.cam-photo-wrap.selectable .cam-photo { touch-action: none; cursor: text; }
+.cam-photo-wrap.selectable .cam-photo { cursor: text; }
+/* The view keeps the photo's whole-photo size; zoomed in, the photo grows inside it and the view scrolls (pinch, drag or scroll bars). */
+.cam-view { position: relative; margin: 0 auto; max-width: 100%; overflow: auto; overscroll-behavior: contain; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); }
+.cam-view > .cam-photo { margin: 0; max-width: none; border: none; border-radius: 0; touch-action: none; }
+.cam-photo-wrap.zoomed .cam-photo { cursor: grab; }
+.cam-photo-wrap.zoomed.selectable .cam-photo { cursor: text; }
+.cam-zoom { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.cam-zoom-btn { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.3rem; line-height: 1; }
+.cam-zoom-level { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.cam-again { width: 100%; min-height: 44px; margin: 0 0 4px; }
+.cam-again-note { margin: 4px 0; }
 .cam-photo img { display: block; width: 100%; height: 100%; pointer-events: none; }
 /* Every character read is lightly marked; the chosen ones are highlighted, like a text selection. */
 .cam-char { position: absolute; border-radius: 3px; background: rgb(255 255 255 / 0.18); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); pointer-events: none; }
