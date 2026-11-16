@@ -1,5 +1,6 @@
 // Owner-only client for GET /api/admin/users (the "Super admin tools" page). Read-only. Same conventions as admins.ts.
 import { type AdminFailure, type AdminResult, mapAdminFailure } from './admins'
+import { PEOPLE } from './l10n/friends'
 
 export type Standing = 'listed' | 'listed_no_score' | 'listed_no_profile' | 'listed_flagged'
 export type OverallStatus = 'listed' | 'no_group'
@@ -69,13 +70,13 @@ export async function listUsers(query: string, sort: UserSort, page: number): Pr
 
 /** "3 days ago", "today", for the last-active line; `now` is injectable for tests. */
 export function sinceText(ms: number, now: number): string {
-  if (!ms) return 'never'
+  if (!ms) return PEOPLE.never
   const d = Math.floor((now - ms) / 86_400_000)
-  if (d <= 0) return 'today'
-  if (d === 1) return 'yesterday'
-  if (d < 60) return `${d} days ago`
-  return `${Math.floor(d / 30)} months ago`
+  if (d <= 0) return PEOPLE.today
+  if (d === 1) return PEOPLE.yesterday
+  if (d < 60) return PEOPLE.daysAgo(d)
+  return PEOPLE.monthsAgo(Math.floor(d / 30))
 }
-export const ageText = (days: number): string => (days < 1 ? 'less than a day' : days === 1 ? '1 day' : days < 60 ? `${days} days` : `${Math.floor(days / 30)} months`)
+export const ageText = (days: number): string => (days < 1 ? PEOPLE.lessThanDay : days === 1 ? PEOPLE.oneDay : days < 60 ? PEOPLE.days(days) : PEOPLE.months(Math.floor(days / 30)))
 /** Pages for a total, at least 1. */
 export const pageCount = (total: number, size: number): number => Math.max(1, Math.ceil(total / Math.max(1, size)))

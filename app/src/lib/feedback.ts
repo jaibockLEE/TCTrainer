@@ -3,6 +3,7 @@
 // server, never by us), the X-TCT header on every non-GET, a timeout, and results that never throw.
 // Only the category, the cleaned message, the build id and the interface language are sent: no other device details.
 import { tr } from './i18n'
+import { INBOX } from './l10n/friends'
 import {
   CSRF_HEADER, CSRF_HEADER_VALUE, checkFeedbackMessage, cleanFeedback, feedbackLength, FEEDBACK_MAX_CHARS, FEEDBACK_MIN_CHARS,
   isFeedbackCategory, validAppVersion, validLang, type FeedbackCategory,
@@ -104,12 +105,12 @@ export type InboxResult<T> = { ok: true; data: T } | { ok: false; kind: InboxFai
 
 export function inboxFailureCopy(kind: InboxFailure): string {
   switch (kind) {
-    case 'network': return "Couldn't reach the server. Check your connection and try again."
-    case 'forbidden': return 'Only the owner can read feedback.'
-    case 'unauthorised': return 'Your session ended. Sign in again.'
-    case 'unavailable': return "Feedback isn't available right now."
-    case 'not_found': return 'That feedback is no longer there.'
-    default: return 'Something went wrong. Please try again.'
+    case 'network': return INBOX.failNetwork
+    case 'forbidden': return INBOX.failForbidden
+    case 'unauthorised': return INBOX.failSession
+    case 'unavailable': return INBOX.failUnavailable
+    case 'not_found': return INBOX.failGone
+    default: return INBOX.failOther
   }
 }
 

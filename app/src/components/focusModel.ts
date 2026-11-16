@@ -3,6 +3,7 @@ import { MAX_FOCUS_LESSONS, compareLessonIds, parseLessonId } from '@shared/focu
 import type { BoardData, FocusSettings } from '../lib/leaderboard'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { WEEKLY } from '../lib/labels'
+import { FOCUS, LB_MODEL } from '../lib/l10n/friends'
 import { addDays, currentWeekUtc, isCurrentWeek, shortDate, xpText } from './leaderboardModel'
 
 export { MAX_FOCUS_LESSONS }
@@ -10,13 +11,13 @@ export { MAX_FOCUS_LESSONS }
 /** "Book 2 · Lesson 3" for a lesson id ("2-3"). Anything unexpected is shown as it is. */
 export function lessonLabel(id: string): string {
   const p = parseLessonId(id)
-  return p ? `Book ${p.book} · Lesson ${p.lesson}` : id
+  return p ? FOCUS.lessonLabel(p.book, p.lesson) : id
 }
 
 /** The same label spoken plainly for screen readers (no middle dot). */
 export function lessonLabelPlain(id: string): string {
   const p = parseLessonId(id)
-  return p ? `Book ${p.book} lesson ${p.lesson}` : id
+  return p ? FOCUS.lessonLabelPlain(p.book, p.lesson) : id
 }
 
 /** The guided-lesson entry for a lesson id, when the app has one. */
@@ -53,10 +54,10 @@ export function canSaveFocus(draft: FocusDraft, saved: FocusSettings | null): bo
 
 /** The calm line shown after a save. */
 export function savedMessage(group: string, draft: FocusDraft, now: number): string {
-  if (!draft.enabled) return `Weekly lessons are off for ${group}. Past weeks keep their lessons.`
+  if (!draft.enabled) return FOCUS.offFor(group)
   const n = draft.lessons.length
-  const when = draft.from === 'next' ? `from next week (${shortDate(addDays(currentWeekUtc(now), 7))})` : 'this week'
-  return `${WEEKLY.saved} ${group} will see ${n === 1 ? 'this lesson' : `these ${n} lessons`} ${when}.`
+  const when = draft.from === 'next' ? FOCUS.fromNextWeek(shortDate(addDays(currentWeekUtc(now), 7))) : FOCUS.thisWeekLower
+  return FOCUS.savedFor(WEEKLY.saved, group, n, when)
 }
 
 /** A note about a change that is saved but not started yet. */
@@ -64,23 +65,23 @@ export function upcomingNote(s: FocusSettings | null): string {
   const u = s?.upcoming
   if (!u) return ''
   const when = shortDate(u.from)
-  if (!u.enabled) return `Saved: the weekly lessons switch off on ${when}.`
-  return `Saved: from ${when} the weekly lessons are ${u.lessons.map(lessonLabel).join(', ')}.`
+  if (!u.enabled) return FOCUS.upcomingOff(when)
+  return FOCUS.upcoming(when, u.lessons.map(lessonLabel).join(FOCUS.listSep))
 }
 
 /** The supportive line above a focus table. Never mentions losing, falling or time left. */
 export function focusSupportLine(board: BoardData, now: number): string {
   const xp = board.me.xp
   if (!isCurrentWeek(board.week, now)) {
-    const label = board.week === addDays(currentWeekUtc(now), -7) ? 'Last week' : `In the week of ${shortDate(board.week)}`
-    return `${label} you earned ${xpText(xp)} in the focus lessons.`
+    const label = board.week === addDays(currentWeekUtc(now), -7) ? LB_MODEL.lastWeek : FOCUS.inWeekOf(shortDate(board.week))
+    return FOCUS.earnedPast(label, xpText(xp))
   }
-  if (xp === 0) return 'Practice a focus lesson and your focus XP starts here.'
-  return `This week you have earned ${xpText(xp)} in the focus lessons.`
+  if (xp === 0) return FOCUS.startHere
+  return FOCUS.earnedNow(xpText(xp))
 }
 
 /** What the focus board counts, said once, plainly. */
-export const FOCUS_EXPLAINER = 'Focus ranks the XP you earn this week in the focus lessons only. Reviews of words from those lessons count too.'
+export const FOCUS_EXPLAINER = FOCUS.explainer
 
 /** True when the focus view should be on offer for a group. */
 export const focusOn = (g: { focus?: { enabled: boolean } } | undefined): boolean => g?.focus?.enabled === true

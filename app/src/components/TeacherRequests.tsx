@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { TEACHER_ACCESS as T } from '../lib/labels'
+import { PUNCT, TEACHERS } from '../lib/l10n/friends'
 import { approveRequest, declineRequest, decideFailureCopy, formatWhen, listTeacherRequests, type TeacherRequest } from '../lib/teacher'
 import './teachers.css'
 
@@ -52,7 +53,7 @@ export function TeacherRequests({ say, onApproved }: { say: (s: string) => void;
   const count = list === null ? '' : T.listCount(list.length)
   return (
     <section className="acct-requests" aria-labelledby="req-h">
-      <h4 id="req-h" tabIndex={-1} ref={headRef}>{T.listHeading}{count && <> <span className="req-count">({count})</span></>}</h4>
+      <h4 id="req-h" tabIndex={-1} ref={headRef}>{T.listHeading}{count && <> <span className="req-count">{PUNCT.open}{count}{PUNCT.close}</span></>}</h4>
       <p className="note">{T.listNote}</p>
       <p className="note" role="status" aria-live="polite">{msg}</p>
       {err && <p className="acct-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
@@ -61,7 +62,7 @@ export function TeacherRequests({ say, onApproved }: { say: (s: string) => void;
           {list.map((r) => (
             <li key={r.id}>
               <div className="req-who">
-                <strong>{r.nickname || 'New teacher'}</strong>
+                <strong>{r.nickname || TEACHERS.newTeacher}</strong>
                 <span className="req-email">{r.email}</span>
                 <p className="req-note">{r.note || T.noNote}</p>
                 <span className="req-when">{formatWhen(r.created)}</span>

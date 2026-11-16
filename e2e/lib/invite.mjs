@@ -4,18 +4,19 @@
 // a wrong/rotated code -> friendly message and the invite is forgotten; Friends off -> calm notice; layout at 320/390 light/dark.
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, env, errors, newPage, wait } from './harness.mjs'
-import { installFake } from './board.mjs'
+import { FAKE_NAMES, englishLeft, installFake, zhInterface } from './board.mjs'
 
 const TAG = 'IV'
 const KEY = 'tctrainer.invite'
 const CODE = 'ABCD2345' // the fake's "Class 3B"
 
-async function open(_unused, hash, fakeOpts = {}, pageOpts = {}, { landing = 'skipped' } = {}) {
+async function open(_unused, hash, fakeOpts = {}, pageOpts = {}, { landing = 'skipped', zh = false } = {}) {
   const ctx = await env.browser.createBrowserContext() // a fresh browser profile each time: no leftover sign-in marker
   const page = await newPage(ctx, { tag: TAG, ...pageOpts })
   await page.setBypassServiceWorker(true)
   await page.setRequestInterception(true)
   if (landing) await page.evaluateOnNewDocument((v) => { try { if (!sessionStorage.getItem('__seeded')) { localStorage.setItem('tctrainer.landing', v); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}'); sessionStorage.setItem('__seeded', '1') } } catch { /* ignore */ } }, landing)
+  if (zh) await zhInterface(page)
   const fake = installFake(page, fakeOpts)
   await page.goto(env.base + '/' + hash, { waitUntil: 'networkidle0' })
   return { page, fake }
@@ -249,6 +250,48 @@ export async function invite() {
     check('Friends off: notice buttons are 44px', await sizesOk(page, '.lb-invite-note button'))
     await press(page, 'Dismiss', '.lb-invite-note button')
     check('Friends off: Dismiss clears the invite', !(await page.$('.lb-invite-note')) && (await stored(page)) === null)
+    await page.browserContext().close()
+  }
+
+  // ---- the Chinese interface (繁體中文) at 320px: the join card, the emoji picker, a dead link and the notice ------------------------
+  {
+    const { page, fake } = await open(ctx, `#join=${CODE}`, { customNames: true }, { width: 320 }, { zh: true })
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    await page.click('.lb-invite .lb-avatar-toggle')
+    await page.waitForSelector('.lb-invite [role=radiogroup]')
+    const zc = await page.evaluate(() => ({
+      h: document.querySelector('#lb-invite-h')?.textContent, join: document.querySelector('.lb-invite button.primary')?.textContent,
+      label: document.querySelector('label[for=lb-invite-nick]')?.textContent, toggle: document.querySelector('.lb-avatar-toggle')?.textContent,
+      otter: document.querySelector('.lb-invite [role=radio][aria-checked=true]')?.getAttribute('aria-label'), notice: document.querySelector('.lb-join-notice')?.textContent,
+    }))
+    check('中文 join card: 有人邀請你加入群組, 加入這個群組, 你的暱稱, the emoji named in Chinese (水獺), the notice in Chinese',
+      zc.h === '有人邀請你加入群組' && zc.join === '加入這個群組' && /你的暱稱/.test(zc.label ?? '') && /表情符號：水獺。關閉/.test(zc.toggle ?? '') && zc.otter === '水獺' && /^群組成員會看到你的暱稱/.test(zc.notice ?? ''), JSON.stringify(zc))
+    const words = await page.evaluate(englishLeft, { sel: '.lb-invite', names: FAKE_NAMES })
+    check('中文 join card: no English interface text left', words.length === 0, words.join(', '))
+    check('中文 join card (320px): fits', await fits(page))
+    await page.screenshot({ path: resolve(ARTIFACTS, 'invite-card-zh-320.png'), fullPage: true }).catch(() => {})
+    await page.type('#lb-invite-nick', 'x')
+    check('中文 a too-short nickname: the problem text is Chinese', await page.evaluate(() => document.getElementById(document.querySelector('#lb-invite-nick').getAttribute('aria-describedby'))?.textContent === '至少要 2 個字。'))
+    await page.type('#lb-invite-nick', 'iao Mei')
+    await page.click('.lb-invite button.primary')
+    await page.waitForFunction(() => /你已加入「Class 3B」。/.test(document.querySelector('.lb-notice')?.innerText ?? ''), { timeout: 8000 })
+    check('中文 joined: announced as 你已加入「Class 3B」。', fake.groups.length === 1)
+    await page.browserContext().close()
+  }
+  {
+    const { page } = await open(ctx, '#join=ZZZZ2222', {}, { width: 320 }, { zh: true })
+    await page.waitForSelector('.lb-invite', { timeout: 10000 })
+    await page.click('.lb-invite button.primary')
+    await page.waitForFunction(() => /失效/.test(document.querySelector('.lb-invite')?.innerText ?? ''), { timeout: 8000 })
+    const words = await page.evaluate(englishLeft, { sel: '.lb-invite', names: FAKE_NAMES })
+    check('中文 a dead invite link: a calm Chinese message and 好, no English left', words.length === 0 && (await page.$eval('.lb-invite button', (b) => b.textContent)) === '好', words.join(', '))
+    await page.browserContext().close()
+  }
+  {
+    const { page } = await open(ctx, `#join=${CODE}`, { leaderboard: false }, { width: 320 }, { zh: true })
+    await page.waitForSelector('.lb-invite-note', { timeout: 8000 })
+    const words = await page.evaluate(englishLeft, { sel: '.lb-invite-note', names: FAKE_NAMES })
+    check('中文 Friends off: the invite notice and 關閉 are Chinese', words.length === 0 && (await page.$eval('.lb-invite-note button', (b) => b.textContent)) === '關閉', words.join(', '))
     await page.browserContext().close()
   }
 

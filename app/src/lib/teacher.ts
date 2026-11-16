@@ -3,6 +3,7 @@
 // same-origin cookie, X-TCT header on writes, a timeout, and a result that never throws.
 import { CSRF_HEADER, CSRF_HEADER_VALUE } from '@shared'
 import { TEACHER_ACCESS } from './labels'
+import { dateLocale } from './l10n/friends'
 
 export type RequestStatus = 'none' | 'pending' | 'declined' | 'approved'
 export interface MyRequest { status: RequestStatus; created?: number; note?: string }
@@ -118,7 +119,7 @@ export function cardState(canCreateGroups: boolean, mine: MyRequest | null): Car
 /** "3 Nov 2026" in the reader's language; empty for a missing date. */
 export function formatWhen(ms: number): string {
   if (!ms) return ''
-  try { return new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) } catch { return '' }
+  try { return new Date(ms).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' }) } catch { return '' }
 }
 
 // ---- the intro's "Teaching a class?" link opens the For teachers page once the app shows ---------------------------------

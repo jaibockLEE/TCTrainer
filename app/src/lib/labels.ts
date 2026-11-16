@@ -295,7 +295,7 @@ export const TEACHER = L({
  * Teacher access (UI redesign plan, section 4.2a/b): the signed-out "For teachers" page, the Friends "Are you a teacher?" card
  * and the owner's request list. All AI-written wording, to be proofread by the owner.
  */
-export const TEACHER_ACCESS = {
+export const TEACHER_ACCESS = L({
   // The "For teachers" page.
   pageTitle: 'For teachers',
   pageLead: 'Run a class group: see who practised this week and choose the lessons you want everyone to do.',
@@ -367,7 +367,75 @@ export const TEACHER_ACCESS = {
   actionFailed: "Couldn't save that. Please try again.",
   alreadyDecided: 'That request was already handled. The list is updated.',
   adminsFull: 'You have reached the most admins you can have.',
-} as const
+} as const, {
+  pageTitle: '給老師',
+  pageLead: '經營一個班級群組：看看這週誰練習了，並選擇你希望大家做的課程。',
+  canDoHeading: '你可以做什麼',
+  canDo: [
+    '建立班級群組。',
+    '分享邀請連結。學生點一下就能加入。',
+    '為群組選擇本週課程。',
+  ],
+  stepsHeading: '如何開始',
+  steps: [
+    { title: '登入', detail: '用你的電子郵件登入，我們會寄驗證碼給你。' },
+    { title: '申請老師權限', detail: '擁有者會為你的電子郵件開啟班級工具。' },
+    { title: '建立群組並分享連結', detail: '學生點一下就能加入，不需要知道你的電子郵件。' },
+  ],
+  privacy: '學生只會看到暱稱、表情符號和每週點數，絕對看不到電子郵件。',
+  signInButton: '以老師身分登入',
+  signedInLead: '你已經登入。下一步在「朋友」分頁。',
+  openFriends: '前往朋友',
+  noFriends: '「朋友」分頁現在無法使用，請稍後再試。',
+  accountsOff: '老師群組需要帳號，但帳號功能目前沒有開啟。',
+  alreadyTeacher: '你已經有老師權限。你的群組在「朋友」分頁。',
+  guideLink: '老師指南（PDF）',
+  requestGuideLink: '影片指南：如何申請老師權限',
+  helpLink: '說明與指南',
+  back: '返回',
+  introLink: '你在教課嗎？了解如何建立群組',
+  helpRow: '你在教課嗎？如何建立群組',
+  friendsLink: '老師權限怎麼運作',
+  cardHeading: '你是老師嗎？',
+  cardIntro: '班級工具由 TC Trainer 擁有者為你的電子郵件開啟。',
+  signedInAs: (email: string) => `已登入：${email}`,
+  ask: '申請老師權限',
+  noteLabel: '給擁有者的留言（選填）',
+  noteHint: '例如你的學校和班級。最多 300 個字。',
+  noteCount: (n: number) => `${n} / 300 個字`,
+  send: '送出申請',
+  cancel: '取消',
+  sending: '傳送中...',
+  sent: '你的申請已送出。',
+  pending: '你的申請已送出，擁有者很快會查看。核准後，這個分頁會自動更新。',
+  pendingNote: '你的留言：',
+  checkAgain: '再檢查一次',
+  stillWaiting: '還在等擁有者處理。',
+  declinedShort: '申請沒有通過。',
+  approvedShort: '老師權限已開啟。',
+  declined: '擁有者沒有為這個帳號開啟班級工具。如果你覺得有誤，可以再申請一次。',
+  askAgain: '再申請一次',
+  approved: '老師權限已開啟，你的群組工具準備好了。',
+  showTools: '顯示我的群組工具',
+  noteBad: '留言請使用文字、數字和簡單的標點符號，並少於 300 個字。',
+  rate: '你今天已經申請好幾次了，請明天再試。',
+  failed: '發生錯誤，請再試一次。',
+  network: '連不上伺服器，請檢查網路連線後再試一次。',
+  listHeading: '老師權限申請',
+  listCount: (n: number) => (n === 0 ? '沒有待處理的申請' : `${n} 個申請待處理`),
+  listEmpty: '目前沒有人在等待。新的申請會出現在這裡。',
+  listLoading: '正在載入申請...',
+  listNote: '申請老師權限的人。核准後他們會成為管理員，可以建立群組。你看得到他們完整的電子郵件和留言，其他人都看不到。',
+  approve: '核准',
+  decline: '拒絕',
+  noNote: '沒有留言。',
+  approvedMsg: (who: string) => `${who} 現在是管理員了。`,
+  declinedMsg: (who: string) => `已拒絕 ${who} 的申請。`,
+  listFailed: '無法載入申請，請再試一次。',
+  actionFailed: '無法儲存，請再試一次。',
+  alreadyDecided: '這個申請已經處理過了，清單已更新。',
+  adminsFull: '管理員人數已達上限。',
+})
 
 /** The six skill drills. `Exercise` ids in lib/exercises.ts stay `pinyin | meaning | speaking | writing | flashcards`; Sentences (tap the words into order) is its own drill, see SENTENCE_DRILL. */
 export const SKILL_DRILLS = L({
@@ -459,7 +527,7 @@ export type SettingsPage = (typeof SETTINGS_PAGES)[number]['id']
 export const settingsTitle = (page: SettingsPage): string => SETTINGS_PAGES.find((p) => p.id === page)!.title
 
 /** Friends admin pages: "Admin tools" and its sub-pages, and the owner's "Super admin tools". Calm, plain wording; AI-written, to be proofread by the owner. */
-export const ADMIN = {
+export const ADMIN = L({
   tools: 'Admin tools',
   toolsSub: 'Members, weekly lessons and the invite link',
   backToFriends: 'Back to Friends',
@@ -486,9 +554,36 @@ export const ADMIN = {
   noGroups: 'No groups yet.',
   loadingGroups: 'Loading groups...',
   superNote: 'You can see and manage every group, including ones you are not in.',
-} as const
+} as const, {
+  tools: '管理工具',
+  toolsSub: '成員、每週課程和邀請連結',
+  backToFriends: '返回朋友',
+  backToTools: '返回管理工具',
+  groupLabel: '群組',
+  members: '成員',
+  weekly: '每週課程',
+  weeklySub: '選擇你的群組要練習的課程',
+  invite: '邀請連結和代碼',
+  inviteSub: '分享或複製連結，或產生新代碼',
+  loadingMembers: '正在載入成員...',
+  membersLoaded: (n: number) => `${n} 位成員。`,
+  membersFailed: '無法載入成員。',
+  retry: '再試一次',
+  noMembers: '這個群組還沒有人。',
+  underReview: '分數審核中',
+  gettingStarted: '開始使用',
+  hideStarted: '隱藏',
+  startedCreate: '使用下方的「建立群組」。',
+  loadingInvite: '正在載入邀請連結...',
+  rotateCode: '更換代碼',
+  rotated: '已產生新代碼。舊的代碼和連結不能再用了。',
+  noLink: '這個群組是在有邀請連結之前建立的。更換一次代碼，就能取得可以分享的連結。',
+  noGroups: '還沒有群組。',
+  loadingGroups: '正在載入群組...',
+  superNote: '你可以查看和管理每個群組，包括你沒有加入的群組。',
+})
 
-export const SUPER = {
+export const SUPER = L({
   tools: 'Super admin tools',
   toolsSub: 'Everyone who has registered, read-only',
   back: 'Back to Friends',
@@ -514,7 +609,33 @@ export const SUPER = {
     no_group: 'Not in any group',
   },
   request: { pending: 'Teacher access: waiting', approved: 'Teacher access: approved', declined: 'Teacher access: declined' },
-} as const
+} as const, {
+  tools: '超級管理工具',
+  toolsSub: '所有註冊的人，唯讀',
+  back: '返回朋友',
+  search: '用電子郵件或暱稱搜尋',
+  sort: '排序方式',
+  sortNewest: '最新的在前',
+  sortActive: '最近活動',
+  loading: '正在載入使用者...',
+  failed: '無法載入使用者。',
+  retry: '再試一次',
+  none: '沒有符合搜尋的人。',
+  prev: '上一頁',
+  next: '下一頁',
+  privacy: '只有你看得到這一頁。電子郵件絕不會顯示給其他人。',
+  standing: {
+    listed: '在排行榜上',
+    listed_no_score: '在排行榜上，本週 0 XP（還沒有分數）',
+    listed_no_profile: '在排行榜上，使用系統產生的暱稱（還沒有個人資料）',
+    listed_flagged: '在排行榜上。本週分數審核中。',
+  },
+  overall: {
+    listed: '在排行榜上',
+    no_group: '沒有加入任何群組',
+  },
+  request: { pending: '老師權限：等待中', approved: '老師權限：已核准', declined: '老師權限：已拒絕' },
+})
 
 /**
  * "So close!": a nearly right answer gets one more try before it counts (lib/lesson/grade.ts Verdict.almost), in lessons

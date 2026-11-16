@@ -9,6 +9,7 @@ import {
 } from './focusModel'
 import { failureCopy } from './leaderboardModel'
 import { BUTTONS, WEEKLY } from '../lib/labels'
+import { FOCUS as F } from '../lib/l10n/friends'
 
 /** The guided-lesson index, loaded once (an empty list until then or when it cannot be fetched). */
 function useLessonIndex(given?: LessonIndexEntry[]): LessonIndexEntry[] {
@@ -101,16 +102,16 @@ export function FocusAdmin({ s, group, say, bare = false }: { s: BoardState; gro
     if (res.ok) {
       setSaved(res.data); setDraft(draftFromSettings(res.data)); setErr(''); setLimit(false)
       say(savedMessage(group.name, draft, Date.now()))
-    } else setErr(res.kind === 'forbidden' ? "You can't change the weekly lessons of this group." : res.kind === 'bad_request' ? `Pick between 1 and ${MAX_FOCUS_LESSONS} lessons.` : failureCopy(res.kind))
+    } else setErr(res.kind === 'forbidden' ? F.cantChange : res.kind === 'bad_request' ? F.pickRange(MAX_FOCUS_LESSONS) : failureCopy(res.kind))
   }
   const idp = `focus-${group.id.slice(0, 8)}`
 
   return (
     <div className="lb-focus-admin">
       {!bare && <h3 className="lb-weekly-h" id={`lb-weekly-h-${group.id}`} tabIndex={-1}>{WEEKLY.tool}</h3>}
-      <p className="note small">Choose the lessons your group should practice. Members see them on their Study page, with a Focus ranking in Friends of the XP earned in those lessons. Only XP earned after learners update the app counts.</p>
+      <p className="note small">{F.intro}</p>
       {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
-      {!saved && !err && <p className="note">Loading...</p>}
+      {!saved && !err && <p className="note">{F.loading}</p>}
       {saved && (
         <>
           <label className="lb-check">
@@ -120,26 +121,26 @@ export function FocusAdmin({ s, group, say, bare = false }: { s: BoardState; gro
           {draft.enabled && (
             <>
               <fieldset className="lb-focus-set">
-                <legend>Lessons ({draft.lessons.length} of {MAX_FOCUS_LESSONS})</legend>
+                <legend>{F.lessonsCount(draft.lessons.length, MAX_FOCUS_LESSONS)}</legend>
                 {draft.lessons.length === 0
-                  ? <p className="note small">Pick at least one lesson.</p>
+                  ? <p className="note small">{F.pickOne}</p>
                   : (
-                    <ul className="lb-chips" aria-label="Chosen lessons">
+                    <ul className="lb-chips" aria-label={F.chosen}>
                       {draft.lessons.map((id) => (
                         <li key={id}>
                           <span>{lessonLabel(id)}</span>
-                          <button type="button" className="lb-chip-x" aria-label={`Remove ${lessonLabelPlain(id)}`} onClick={() => pick(id)}><span aria-hidden="true">×</span></button>
+                          <button type="button" className="lb-chip-x" aria-label={F.removeAria(lessonLabelPlain(id))} onClick={() => pick(id)}><span aria-hidden="true">×</span></button>
                         </li>
                       ))}
                     </ul>
                   )}
-                {limit && <p className="note small" role="status">That is the most you can pick ({MAX_FOCUS_LESSONS}). Remove one to choose another.</p>}
+                {limit && <p className="note small" role="status">{F.limit(MAX_FOCUS_LESSONS)}</p>}
                 {books.length > 0 && (
                   <>
                     <label className="lb-field lb-select">
-                      <span>Book</span>
+                      <span>{F.book}</span>
                       <select value={shownBook ?? ''} onChange={(e) => setBook(Number(e.target.value))}>
-                        {books.map((b) => <option key={b.book} value={b.book}>Book {b.book}</option>)}
+                        {books.map((b) => <option key={b.book} value={b.book}>{F.bookN(b.book)}</option>)}
                       </select>
                     </label>
                     <ul className="lb-pick">
@@ -147,7 +148,7 @@ export function FocusAdmin({ s, group, say, bare = false }: { s: BoardState; gro
                         <li key={l.id}>
                           <label className="lb-check">
                             <input type="checkbox" checked={draft.lessons.includes(l.id)} onChange={() => pick(l.id)} />
-                            <span>Lesson {l.lesson} <span className="note small">{l.title.en}</span></span>
+                            <span>{F.lessonN(l.lesson)} <span className="note small">{l.title.en}</span></span>
                           </label>
                         </li>
                       ))}
@@ -158,20 +159,20 @@ export function FocusAdmin({ s, group, say, bare = false }: { s: BoardState; gro
             </>
           )}
           <fieldset className="lb-focus-set">
-            <legend>Starts</legend>
-            <div className="lb-seg" role="radiogroup" aria-label="When the change starts">
-              {([['now', 'This week'], ['next', 'Next week']] as const).map(([v, label]) => (
+            <legend>{F.starts}</legend>
+            <div className="lb-seg" role="radiogroup" aria-label={F.startsAria}>
+              {([['now', F.thisWeek], ['next', F.nextWeek]] as const).map(([v, label]) => (
                 <label key={v} className="lb-seg-opt" data-on={draft.from === v || undefined}>
                   <input type="radio" name={`${idp}-from`} value={v} checked={draft.from === v} onChange={() => setDraft({ ...draft, from: v })} />
                   <span>{label}</span>
                 </label>
               ))}
             </div>
-            <p className="note small">The lessons stay until you change them. Past weeks keep the lessons they had.</p>
+            <p className="note small">{F.stays}</p>
           </fieldset>
           {upcomingNote(saved) && <p className="note small">{upcomingNote(saved)}</p>}
           <div className="buttons">
-            <button type="button" className="primary" disabled={s.busy || !canSaveFocus(draft, saved)} onClick={save}>{s.busy ? 'Saving...' : WEEKLY.save}</button>
+            <button type="button" className="primary" disabled={s.busy || !canSaveFocus(draft, saved)} onClick={save}>{s.busy ? F.saving : WEEKLY.save}</button>
           </div>
         </>
       )}

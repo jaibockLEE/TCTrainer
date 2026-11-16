@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { TEACHER_ACCESS as T } from '../lib/labels'
+import { PUNCT } from '../lib/l10n/friends'
 import { askFailureCopy, cardState, getMyRequest, MAX_NOTE, sendRequest, type MyRequest } from '../lib/teacher'
 import './teachers.css'
 
@@ -94,7 +95,7 @@ export function TeacherAccessCard({ canCreateGroups, onApproved, onOpenInfo }: {
           <label className="ta-field">
             <span>{T.noteLabel}</span>
             <textarea ref={noteRef} value={note} maxLength={MAX_NOTE} rows={3} onChange={(e) => { setNote(e.target.value); setErr('') }} aria-describedby="ta-note-help" />
-            <span id="ta-note-help" className="note">{T.noteHint} {T.noteCount(note.length)}.</span>
+            <span id="ta-note-help" className="note">{T.noteHint} {T.noteCount(note.length)}{PUNCT.stop}</span>
           </label>
           {err && <p className="ta-error" role="alert">{err}</p>}
           <div className="buttons">

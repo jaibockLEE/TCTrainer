@@ -1,5 +1,6 @@
 // Pure logic behind the first-run "Getting started" card inside Admin tools. No React, no network.
 import { TEACHER } from '../lib/labels'
+import { ADMIN_PAGES as A } from '../lib/l10n/friends'
 
 export type StepId = 'create' | 'share' | 'lessons'
 
@@ -37,13 +38,13 @@ export function checklistState(i: ChecklistInput): ChecklistState {
   const order: StepId[] = ['create', 'share', 'lessons']
   const firstOpen = order.find((id) => !done[id])
   const status: Record<StepId, string> = {
-    create: created ? `Done: ${i.groupName}` : 'Name it, for example Class 3B.',
-    share: done.share ? 'Done: you shared the invite link.' : 'Send it in your class chat. Students join with one tap.',
-    lessons: done.lessons ? "Done: this week's lessons are set." : 'Optional. Students see them at the top of Study.',
+    create: created ? A.stepDone(i.groupName ?? '') : A.stepCreate,
+    share: done.share ? A.stepShared : A.stepShare,
+    lessons: done.lessons ? A.stepLessonsDone : A.stepLessons,
   }
   const steps = order.map((id, n): ChecklistStep => ({ id, title: TEACHER.steps[n]!, done: done[id], current: id === firstOpen, status: status[id] }))
   const doneCount = steps.filter((s) => s.done).length
-  return { steps, doneCount, allDone: doneCount === steps.length, progress: `${doneCount} of ${steps.length} steps done` }
+  return { steps, doneCount, allDone: doneCount === steps.length, progress: A.progress(doneCount, steps.length) }
 }
 
 /** The checklist shows until all three steps are done or the person hides it. */

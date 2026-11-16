@@ -2,6 +2,7 @@ import type { Ref } from 'react'
 import type { BoardProfile } from '../lib/leaderboard'
 import { AvatarPicker } from './AvatarPicker'
 import { NicknameField } from './NicknameField'
+import { INVITE } from '../lib/l10n/friends'
 import './leaderboard.css'
 
 /**
@@ -21,8 +22,8 @@ export function JoinIdentity({ id, profile, nick, avatar, onNick, onAvatar, nick
     <>
       {profile.customNamesAllowed && (
         <NicknameField
-          id={`${id}-nick`} label="Your nickname" emoji={avatar} value={nick} inputRef={nickRef} onChange={onNick}
-          help="Choose your own nickname (2 to 20 letters or numbers). Never use your real name. You can change it later in Settings."
+          id={`${id}-nick`} label={INVITE.nickLabel} emoji={avatar} value={nick} inputRef={nickRef} onChange={onNick}
+          help={INVITE.nickHelp}
         />
       )}
       <AvatarPicker id={`${id}-avatar`} value={avatar} onChange={onAvatar} />

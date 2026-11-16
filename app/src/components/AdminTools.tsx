@@ -4,6 +4,7 @@ import {
   type BoardGroup, type BoardMe, type BoardState, type ManagedGroup, type Member,
 } from '../lib/leaderboard'
 import { ADMIN, TEACHER } from '../lib/labels'
+import { ADMIN_PAGES as A, BOARD, CODE, PUNCT } from '../lib/l10n/friends'
 import { FocusAdmin } from './Focus'
 import { Confirm, CodePanel, Problem, focusSoon } from './lbParts'
 import { NicknameField } from './NicknameField'
@@ -106,7 +107,7 @@ export function AdminTools(p: ToolsProps) {
   if (sub && asGroup) {
     return (
       <PageShell key={sub} id="lb-admin-sub-h" title={SUB_TITLE[sub]} back={ADMIN.backToTools} onBack={onBack}>
-        <p className="note lb-admin-group">{ADMIN.groupLabel}: <strong>{asGroup.name}</strong></p>
+        <p className="note lb-admin-group">{ADMIN.groupLabel}{PUNCT.colon}<strong>{asGroup.name}</strong></p>
         {sub === 'members' && <MembersPage key={asGroup.id} s={s} group={asGroup} memberCap={me.limits.memberCap} say={say} onChanged={p.reload} />}
         {sub === 'lessons' && <FocusAdmin key={asGroup.id} s={s} group={asGroup} say={say} bare />}
         {sub === 'invite' && <InvitePage key={asGroup.id} group={asGroup} say={say} onShared={() => p.onShared(asGroup.id)} />}
@@ -119,7 +120,7 @@ export function AdminTools(p: ToolsProps) {
       {me.role === 'super' && <p className="note">{ADMIN.superNote}</p>}
       <Problem>{groupsErr}</Problem>
       {groups === null && !groupsErr && <p className="note" role="status">{ADMIN.loadingGroups}</p>}
-      {groups !== null && groups.length === 0 && <p className="note">{ADMIN.noGroups}{p.createSlot ? ' Create the first one below.' : ''}</p>}
+      {groups !== null && groups.length === 0 && <p className="note">{ADMIN.noGroups}{p.createSlot ? A.createFirst : ''}</p>}
       {groups !== null && groups.length > 1 && (
         <label className="lb-field lb-select">
           <span>{ADMIN.groupLabel}</span>
@@ -131,7 +132,7 @@ export function AdminTools(p: ToolsProps) {
       <GettingStarted groups={groups} me={me} sharedIds={p.sharedIds} onStep={(g, sub) => { setPicked(g); onOpen(sub) }} />
       {asGroup && groups!.length === 1 && <p className="lb-admin-group"><strong>{asGroup.name}</strong></p>}
       {asGroup && (
-        <ul className="settings-rows lb-admin-rows" aria-label={`Tools for ${asGroup.name}`}>
+        <ul className="settings-rows lb-admin-rows" aria-label={A.toolsFor(asGroup.name)}>
           <PageRow rowId="members" title={ADMIN.members} sub={placesLine(asGroup.memberCount, me.limits.memberCap)} onOpen={() => onOpen('members')} />
           <PageRow rowId="lessons" title={ADMIN.weekly} sub={ADMIN.weeklySub} onOpen={() => onOpen('lessons')} />
           <PageRow rowId="invite" title={ADMIN.invite} sub={ADMIN.inviteSub} onOpen={() => onOpen('invite')} />
@@ -163,8 +164,8 @@ function GettingStarted({ groups, me, sharedIds, onStep }: { groups: ManagedGrou
   return (
     <section className="lb-card lb-started" aria-labelledby="lb-started-h">
       <h3 id="lb-started-h">{ADMIN.gettingStarted}</h3>
-      <p className="note lb-chk-progress" role="status" aria-live="polite">{state.progress}.</p>
-      <ol className="lb-chk" aria-label="Set-up steps">
+      <p className="note lb-chk-progress" role="status" aria-live="polite">{state.progress}{PUNCT.stop}</p>
+      <ol className="lb-chk" aria-label={A.setupSteps}>
         {state.steps.map((step, n) => (
           <li key={step.id} className={`lb-chk-item${step.done ? ' lb-chk-done' : ''}${step.current ? ' lb-chk-now' : ''}`} aria-current={step.current ? 'step' : undefined}>
             <span className="lb-chk-n" aria-hidden="true">{step.done ? '✓' : n + 1}</span>
@@ -228,11 +229,11 @@ function MembersPage({ s, group, memberCap, say, onChanged }: { s: BoardState; g
     setRenameErr('')
     const res = await renameGroupMember(group.id, m.key, cleanName(renameText))
     if (res.ok) {
-      say(`${m.nickname} is now called ${res.data.nickname}.`)
+      say(A.renamed(m.nickname, res.data.nickname))
       await load()
       collapse(m)
     } else {
-      setRenameErr(res.kind === 'bad_request' ? 'That nickname cannot be used. Please try another one.' : failureCopy(res.kind))
+      setRenameErr(res.kind === 'bad_request' ? BOARD.badNick : failureCopy(res.kind))
       renameRef.current?.focus()
     }
   }
@@ -240,21 +241,21 @@ function MembersPage({ s, group, memberCap, say, onChanged }: { s: BoardState; g
     if (action === 'remove') {
       const res = await removeGroupMember(group.id, m.key)
       setRemoving(null)
-      if (res.ok) { say(`${m.nickname} was removed from the group.`); setOpen(null); await load(); onChanged(); focusSoon(listRef.current) } else setErr(failureCopy(res.kind))
+      if (res.ok) { say(A.removed(m.nickname)); setOpen(null); await load(); onChanged(); focusSoon(listRef.current) } else setErr(failureCopy(res.kind))
       return
     }
     const res = action === 'clear-report' ? await clearMemberReport(group.id, m.key) : await setGroupMemberRole(group.id, m.key, action === 'make-admin' ? 'admin' : 'member')
     if (!res.ok) { setErr(failureCopy(res.kind)); return }
-    say(action === 'clear-report' ? `Report cleared for ${m.nickname}.` : action === 'make-admin' ? `${m.nickname} is now an admin of ${group.name}.` : `${m.nickname} is no longer an admin of ${group.name}.`)
+    say(action === 'clear-report' ? A.reportCleared(m.nickname) : action === 'make-admin' ? A.madeAdmin(m.nickname, group.name) : A.unmadeAdmin(m.nickname, group.name))
     await load()
     collapse(m)
   }
   const label = (a: MemberAction, m: Member) =>
-    a === 'remove' ? 'Remove from group' : a === 'rename' ? 'Rename' : a === 'make-admin' ? 'Make admin' : a === 'remove-admin' ? 'Remove admin' : `Report cleared for ${m.nickname}`
+    a === 'remove' ? A.actRemove : a === 'rename' ? A.actRename : a === 'make-admin' ? A.actMakeAdmin : a === 'remove-admin' ? A.actRemoveAdmin : A.actClear(m.nickname)
 
   return (
     <div className="lb-owner lb-members-page">
-      <p className="note">{placesLine(members?.length ?? group.memberCount, memberCap)}.</p>
+      <p className="note">{placesLine(members?.length ?? group.memberCount, memberCap)}{PUNCT.stop}</p>
       {/* One polite live region for the whole page: loading, loaded, failed. */}
       <p className="visually-hidden" role="status" aria-live="polite">
         {loading ? ADMIN.loadingMembers : loadErr ? ADMIN.membersFailed : members ? ADMIN.membersLoaded(members.length) : ''}
@@ -269,15 +270,15 @@ function MembersPage({ s, group, memberCap, say, onChanged }: { s: BoardState; g
       <Problem>{err}</Problem>
       {members && members.length === 0 && <p className="note">{ADMIN.noMembers}</p>}
       {members && members.length > 0 && (
-        <ul className="lb-members-list" ref={listRef} tabIndex={-1} aria-label={`Members of ${group.name}`}>
+        <ul className="lb-members-list" ref={listRef} tabIndex={-1} aria-label={A.membersOf(group.name)}>
           {members.map((m) => {
             const actions = memberActions(m, canRename)
             const tags = (
               <>
                 <span aria-hidden="true">{m.avatar}</span> <strong>{m.nickname}</strong>
-                {m.isMe && <span className="lb-you"> (You)</span>}
+                {m.isMe && <span className="lb-you">{BOARD.you}</span>}
                 {m.role !== 'member' && <span className="lb-tag">{roleLabel(m.role)}</span>}
-                {m.reported && <span className="lb-tag">Reported</span>}
+                {m.reported && <span className="lb-tag">{A.reported}</span>}
                 {m.underReview && <span className="lb-tag">{ADMIN.underReview}</span>}
               </>
             )
@@ -293,7 +294,7 @@ function MembersPage({ s, group, memberCap, say, onChanged }: { s: BoardState; g
                   <span className="lb-m-caret" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
                 </button>
                 {isOpen && (
-                  <div className="lb-m-panel" id={`lb-mpanel-${m.key}`} role="group" aria-label={`Manage ${m.nickname}`} ref={panelRef}>
+                  <div className="lb-m-panel" id={`lb-mpanel-${m.key}`} role="group" aria-label={A.manage(m.nickname)} ref={panelRef}>
                     <div className="buttons">
                       {actions.map((a) => (
                         <button
@@ -304,20 +305,20 @@ function MembersPage({ s, group, memberCap, say, onChanged }: { s: BoardState; g
                       ))}
                     </div>
                     {renaming === m.key && (
-                      <form className="lb-rename" aria-label={`Rename ${m.nickname}`} onSubmit={(e) => { e.preventDefault(); void saveRename(m) }}>
+                      <form className="lb-rename" aria-label={A.renameAria(m.nickname)} onSubmit={(e) => { e.preventDefault(); void saveRename(m) }}>
                         <NicknameField
-                          id={`lb-rename-${m.key}`} label="New nickname" emoji={m.avatar} value={renameText} inputRef={renameRef}
+                          id={`lb-rename-${m.key}`} label={A.newNickname} emoji={m.avatar} value={renameText} inputRef={renameRef}
                           onChange={(v) => { setRenameText(v); setRenameErr('') }}
-                          help="Everyone in their groups will see this. They can change it again themselves."
+                          help={A.renameHelp}
                         />
                         <Problem>{renameErr}</Problem>
                         <div className="buttons">
-                          <button type="submit" className="primary" disabled={s.busy || !!nicknameProblem(renameText)}>Save</button>
-                          <button type="button" className="secondary" onClick={() => cancelRename(m)}>Cancel</button>
+                          <button type="submit" className="primary" disabled={s.busy || !!nicknameProblem(renameText)}>{BOARD.save}</button>
+                          <button type="button" className="secondary" onClick={() => cancelRename(m)}>{CODE.cancel}</button>
                         </div>
                       </form>
                     )}
-                    {removing === m.key && <Confirm text={`Remove ${m.nickname} from ${group.name}?`} yes="Remove" danger busy={s.busy} onYes={() => void run(m, 'remove')} onNo={() => setRemoving(null)} />}
+                    {removing === m.key && <Confirm text={A.removeConfirm(m.nickname, group.name)} yes={A.remove} danger busy={s.busy} onYes={() => void run(m, 'remove')} onNo={() => setRemoving(null)} />}
                   </div>
                 )}
               </li>
@@ -365,12 +366,12 @@ function InvitePage({ group, say, onShared }: { group: BoardGroup; say: (m: stri
       {state === 'loading' && <p className="note" aria-hidden="true">{ADMIN.loadingInvite}</p>}
       {state === 'error' && <div><Problem>{err}</Problem><div className="buttons"><button type="button" className="secondary" onClick={() => void load()}>{ADMIN.retry}</button></div></div>}
       {state === 'none' && <p className="note" role="status">{ADMIN.noLink}</p>}
-      {state === 'ready' && code && <CodePanel embedded title={`Invite link for ${group.name}`} code={code} onShared={onShared} />}
+      {state === 'ready' && code && <CodePanel embedded title={A.inviteFor(group.name)} code={code} onShared={onShared} />}
       {state !== 'error' && <Problem>{err}</Problem>}
       {state !== 'loading' && (
         <div className="buttons"><button type="button" className="secondary" onClick={() => setRotate(true)}>{ADMIN.rotateCode}</button></div>
       )}
-      {rotate && <Confirm text="Make a new join code? The old code stops working. People already in the group stay in." yes="Make a new code" busy={busy} onYes={doRotate} onNo={() => setRotate(false)} />}
+      {rotate && <Confirm text={A.rotateConfirm} yes={A.rotateYes} busy={busy} onYes={doRotate} onNo={() => setRotate(false)} />}
     </div>
   )
 }

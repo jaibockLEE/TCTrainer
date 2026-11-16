@@ -4,14 +4,15 @@ import { clearPendingInvite, usePendingInvite } from '../lib/invite'
 import { joinWithCode, type BoardFailure, type BoardState } from '../lib/leaderboard'
 import { ownNickStart, cleanName, failureCopy, joinAvatar, joinNickname, joinNotice, nicknameProblem, showCode } from './leaderboardModel'
 import { JoinIdentity } from './JoinIdentity'
+import { BOARD, INVITE as I } from '../lib/l10n/friends'
 import './leaderboard.css'
 
 /** Failures that mean this link cannot work, so it is forgotten (a network or rate problem keeps it for another try). */
 const FINAL: BoardFailure[] = ['bad_code', 'full', 'limit', 'off', 'forbidden', 'bad_request']
 
 const closedCopy = (kind: BoardFailure): string =>
-  kind === 'bad_code' ? 'This invite link is no longer valid. It may have been replaced. Ask for a new link.'
-    : kind === 'off' ? "Friends groups aren't switched on right now, so the invite could not be used."
+  kind === 'bad_code' ? I.noLongerValid
+    : kind === 'off' ? I.groupsOff
     : failureCopy(kind)
 
 /**
@@ -33,7 +34,7 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
     return (
       <div className="lb-card lb-invite" role="alert">
         <p>{closed}</p>
-        <div className="buttons"><button type="button" className="secondary" onClick={() => setClosed('')}>OK</button></div>
+        <div className="buttons"><button type="button" className="secondary" onClick={() => setClosed('')}>{I.ok}</button></div>
       </div>
     )
   }
@@ -52,10 +53,10 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
     const sent = joinNickname(s.me, draft)
     const sentAv = joinAvatar(s.me, avDraft)
     const res = await joinWithCode(code, sent, sentAv)
-    if (res.ok) { clearPendingInvite(); say(`You joined ${res.data.name}.`); return }
+    if (res.ok) { clearPendingInvite(); say(BOARD.joined(res.data.name)); return }
     // A refused nickname must not throw the invite away: the link is fine, the name needs another try.
     if (res.kind === 'bad_request' && (sent || sentAv)) {
-      setErr(sent && sentAv ? 'That nickname or emoji cannot be used. Please try another.' : sent ? 'That nickname cannot be used. Please try another one.' : 'That emoji cannot be used. Please pick another one.')
+      setErr(sent && sentAv ? BOARD.badNickAndEmoji : sent ? BOARD.badNick : BOARD.badEmoji)
       if (sent) nickRef.current?.focus()
       return
     }
@@ -63,16 +64,16 @@ export function InviteCard({ s, say }: { s: BoardState; say: (m: string) => void
   }
   return (
     <div className="lb-card lb-invite" role="group" aria-labelledby="lb-invite-h">
-      <h2 id="lb-invite-h" tabIndex={-1} ref={headRef}>You've been invited to join a group</h2>
-      <p>Invite code: <span className="lb-invite-code">{showCode(code)}</span></p>
+      <h2 id="lb-invite-h" tabIndex={-1} ref={headRef}>{I.heading}</h2>
+      <p>{I.code}<span className="lb-invite-code">{showCode(code)}</span></p>
       {p && <JoinIdentity id="lb-invite" profile={p} nick={nick} avatar={avatar} nickRef={nickRef} onNick={(v) => { setDraft(v); setErr('') }} onAvatar={(a) => { setAvDraft(a); setErr('') }} />}
       <p className="lb-join-notice">{joinNotice(shownNick, avatar)}</p>
       {err && <p className="lb-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       <div className="buttons">
-        <button type="button" className="primary" disabled={s.busy || !!problem} onClick={join}>{s.busy ? 'Joining...' : 'Join this group'}</button>
-        <button type="button" className="secondary" disabled={s.busy} onClick={() => { clearPendingInvite(); setErr('') }}>Not now</button>
+        <button type="button" className="primary" disabled={s.busy || !!problem} onClick={join}>{s.busy ? BOARD.joining : I.join}</button>
+        <button type="button" className="secondary" disabled={s.busy} onClick={() => { clearPendingInvite(); setErr('') }}>{I.notNow}</button>
       </div>
-      <p className="note small">Signed in on the app already? Open Settings → Account to sign in there too.</p>
+      <p className="note small">{I.otherDevice}</p>
     </div>
   )
 }
@@ -87,14 +88,14 @@ export function InviteNotice() {
   if (!code || auth.status === 'loading') return null
   const signedIn = auth.status === 'signed-in'
   let text = ''
-  if (!auth.config.accounts) text = "You've been invited to join a group, but accounts aren't available right now. Try the link again later."
-  else if (signedIn && !auth.config.leaderboard) text = "You've been invited to join a group, but Friends isn't switched on right now. Try the link again later."
-  else if (!signedIn) text = "You've been invited to join a group. Sign in under Settings, Account, and you can join from the Friends tab."
+  if (!auth.config.accounts) text = I.noAccounts
+  else if (signedIn && !auth.config.leaderboard) text = I.friendsOff
+  else if (!signedIn) text = I.signIn
   if (!text) return null
   return (
     <div className="lb-card lb-invite lb-invite-note" role="status">
       <p>{text}</p>
-      <div className="buttons"><button type="button" className="secondary" onClick={clearPendingInvite}>Dismiss</button></div>
+      <div className="buttons"><button type="button" className="secondary" onClick={clearPendingInvite}>{I.dismiss}</button></div>
     </div>
   )
 }

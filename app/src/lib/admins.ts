@@ -1,6 +1,7 @@
 // Owner-only client for /api/admin/admins: who may create Friends groups. Same conventions as leaderboard.ts
 // (same-origin cookie, X-TCT header on non-GET, timeout, a result that never throws).
 import { CSRF_HEADER, CSRF_HEADER_VALUE } from '@shared'
+import { ADMINS } from './l10n/friends'
 
 export interface AdminEntry { email: string; signedUp: boolean; since: number }
 export interface AdminList { superAdmin: string; admins: AdminEntry[]; limit: number }
@@ -9,12 +10,12 @@ export type AdminResult<T> = { ok: true; data: T } | { ok: false; kind: AdminFai
 
 export function adminFailureCopy(kind: AdminFailure): string {
   switch (kind) {
-    case 'network': return "Couldn't reach the server. Check your connection and try again."
-    case 'forbidden': return 'Only the owner can change who is an admin.'
-    case 'unauthorised': return 'Your session ended. Sign in again.'
-    case 'bad_request': return 'That email address does not look right.'
-    case 'full': return 'That is the most admins you can have.'
-    default: return 'Something went wrong. Please try again.'
+    case 'network': return ADMINS.failNetwork
+    case 'forbidden': return ADMINS.failForbidden
+    case 'unauthorised': return ADMINS.failSession
+    case 'bad_request': return ADMINS.failEmail
+    case 'full': return ADMINS.failFull
+    default: return ADMINS.failOther
   }
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { addAdmin, adminFailureCopy, listAdmins, removeAdmin, type AdminEntry } from '../lib/admins'
 import { isEmail } from './accountModel'
 import { TeacherRequests } from './TeacherRequests'
+import { ADMINS as T } from '../lib/l10n/friends'
 
 /** Owner only (the Account panel shows it when the server says the role is "super"). */
 export function AdminsSection({ say }: { say: (s: string) => void }) {
@@ -32,7 +33,7 @@ export function AdminsSection({ say }: { say: (s: string) => void }) {
     const res = await addAdmin(email.trim())
     setBusy(false)
     if (res.ok) {
-      say(res.data.signedUp === false ? `${email.trim().toLowerCase()} is invited. They become an admin when they first sign in.` : `${email.trim().toLowerCase()} is now an admin.`)
+      say(res.data.signedUp === false ? T.invited(email.trim().toLowerCase()) : T.nowAdmin(email.trim().toLowerCase()))
       setEmail('')
       await load()
     } else setErr(adminFailureCopy(res.kind))
@@ -42,38 +43,38 @@ export function AdminsSection({ say }: { say: (s: string) => void }) {
     const res = await removeAdmin(a.email)
     setBusy(false)
     setRemoving(null)
-    if (res.ok) { say(`${a.email} is no longer an admin.`); await load() } else setErr(adminFailureCopy(res.kind))
+    if (res.ok) { say(T.noLonger(a.email)); await load() } else setErr(adminFailureCopy(res.kind))
   }
 
   return (
     <div className="acct-admins">
-      <h4>Admins</h4>
-      <p className="note">Admins can create Friends groups. Everyone else joins with a code. An invite to an address that has not signed up yet works the first time that address signs in.</p>
+      <h4>{T.heading}</h4>
+      <p className="note">{T.lead}</p>
       <TeacherRequests say={say} onApproved={() => { void load() }} />
       {err && <p className="acct-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       <form className="acct-admin-form" onSubmit={add}>
         <label className="acct-field">
-          <span>Admin's email</span>
+          <span>{T.email}</span>
           <input type="email" inputMode="email" autoComplete="off" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => { setEmail(e.target.value); setErr('') }} />
         </label>
-        <div className="buttons"><button type="submit" className="primary" disabled={!valid || busy}>Make admin</button></div>
+        <div className="buttons"><button type="submit" className="primary" disabled={!valid || busy}>{T.make}</button></div>
       </form>
-      {admins === null ? <p className="note">Loading admins...</p> : admins.length === 0 ? <p className="note">No admins yet. Only you can create groups.</p> : (
+      {admins === null ? <p className="note">{T.loading}</p> : admins.length === 0 ? <p className="note">{T.none}</p> : (
         <ul className="acct-devices">
           {admins.map((a) => (
             <li key={a.email}>
               <div className="acct-admin-who">
                 <strong>{a.email}</strong>
-                {!a.signedUp && <span className="note small"> Invited, not signed in yet</span>}
-                {removing === a.email && <div className="note small">Remove this admin? Groups they made stay as they are.</div>}
+                {!a.signedUp && <span className="note small">{T.invitedTag}</span>}
+                {removing === a.email && <div className="note small">{T.removeConfirm}</div>}
               </div>
               {removing === a.email ? (
                 <div className="buttons">
-                  <button type="button" className="secondary" onClick={() => setRemoving(null)}>Cancel</button>
-                  <button type="button" className="danger" disabled={busy} onClick={() => remove(a)}>Remove</button>
+                  <button type="button" className="secondary" onClick={() => setRemoving(null)}>{T.cancel}</button>
+                  <button type="button" className="danger" disabled={busy} onClick={() => remove(a)}>{T.remove}</button>
                 </div>
               ) : (
-                <button type="button" className="secondary" disabled={busy} onClick={() => setRemoving(a.email)} aria-label={`Remove admin ${a.email}`}>Remove</button>
+                <button type="button" className="secondary" disabled={busy} onClick={() => setRemoving(a.email)} aria-label={T.removeAria(a.email)}>{T.remove}</button>
               )}
             </li>
           ))}

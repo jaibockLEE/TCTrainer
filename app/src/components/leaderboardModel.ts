@@ -1,6 +1,7 @@
 // Pure logic behind the Friends screen (no React, no network), so it can be unit-tested.
 import { ADJECTIVES, ANIMALS, AVATARS, isProfane } from '@shared'
 import type { BoardData, BoardFailure, BoardMe, BoardRow, BoardView } from '../lib/leaderboard'
+import { LB_FAIL, LB_MODEL as M } from '../lib/l10n/friends'
 
 export const CODE_LENGTH = 8
 export const TOP_N = 10
@@ -11,17 +12,17 @@ const DAY = 86_400_000
 export function failureCopy(kind: BoardFailure | null): string {
   switch (kind) {
     case null: return ''
-    case 'network': return "Couldn't reach the server. Check your connection and try again."
-    case 'rate': return 'Too many tries, wait a little and try again.'
-    case 'unavailable': return "Friends isn't available right now. Please try again later."
-    case 'unauthorised': return 'Your session ended. Sign in again to use Friends.'
-    case 'bad_code': return 'That code did not work. Check it and try again.'
-    case 'full': return 'That group is full.'
-    case 'limit': return 'You are already in as many groups as you can be in.'
-    case 'off': return "Friends isn't switched on."
-    case 'forbidden': return "You can't do that in this group."
-    case 'bad_request': return 'That was not accepted. Try a different name.'
-    default: return 'Something went wrong. Please try again.'
+    case 'network': return LB_FAIL.network
+    case 'rate': return LB_FAIL.rate
+    case 'unavailable': return LB_FAIL.unavailable
+    case 'unauthorised': return LB_FAIL.unauthorised
+    case 'bad_code': return LB_FAIL.bad_code
+    case 'full': return LB_FAIL.full
+    case 'limit': return LB_FAIL.limit
+    case 'off': return LB_FAIL.off
+    case 'forbidden': return LB_FAIL.forbidden
+    case 'bad_request': return LB_FAIL.bad_request
+    default: return LB_FAIL.other
   }
 }
 
@@ -40,11 +41,11 @@ export function cleanName(s: string): string {
 export function nameProblem(s: string, max: number): string {
   const v = cleanName(s)
   const n = Array.from(v).length
-  if (n < 2) return 'Use at least 2 characters.'
-  if (n > max) return `Use ${max} characters or fewer.`
-  if (!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ]*$/u.test(v)) return 'Use letters, numbers and spaces only.'
+  if (n < 2) return M.nameShort
+  if (n > max) return M.nameLong(max)
+  if (!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ]*$/u.test(v)) return M.nameChars
   // The same word checker the Worker uses (authoritative there); it also catches staff-like words on the server.
-  if (isProfane(v)) return 'Please pick a different name.'
+  if (isProfane(v)) return M.nameRude
   return ''
 }
 
@@ -114,21 +115,20 @@ export function currentWeekUtc(now: number): string {
 export function addDays(date: string, n: number): string {
   return ymd(new Date(Date.parse(date + 'T00:00:00Z') + n * DAY))
 }
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-/** "27 Oct" */
+/** "27 Oct" ("10月27日" in Chinese) */
 export function shortDate(date: string): string {
   const d = new Date(Date.parse(date + 'T00:00:00Z'))
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`
+  return M.shortDate(d.getUTCDate(), d.getUTCMonth())
 }
 
 export interface WeekChoice { start: string | null; label: string }
 /** This week, last week, then earlier weeks up to 8 back. `start: null` means "the server's current week". */
 export function weekChoices(now: number): WeekChoice[] {
   const cur = currentWeekUtc(now)
-  const out: WeekChoice[] = [{ start: null, label: 'This week' }]
+  const out: WeekChoice[] = [{ start: null, label: M.thisWeek }]
   for (let i = 1; i <= WEEKS_BACK; i++) {
     const start = addDays(cur, -7 * i)
-    out.push({ start, label: i === 1 ? 'Last week' : `Week of ${shortDate(start)}` })
+    out.push({ start, label: i === 1 ? M.lastWeek : M.weekOf(shortDate(start)) })
   }
   return out
 }
@@ -141,18 +141,18 @@ export function isCurrentWeek(week: string | null, now: number): boolean {
 /** "just now", "5 minutes ago", "3 hours ago", "yesterday", "4 days ago". */
 export function agoText(at: number, now: number): string {
   const s = Math.max(0, Math.floor((now - at) / 1000))
-  if (s < 60) return 'just now'
+  if (s < 60) return M.justNow
   const m = Math.floor(s / 60)
-  if (m < 60) return `${m} minute${m === 1 ? '' : 's'} ago`
+  if (m < 60) return M.minutesAgo(m)
   const h = Math.floor(m / 60)
-  if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`
+  if (h < 24) return M.hoursAgo(h)
   const d = Math.floor(h / 24)
-  return d === 1 ? 'yesterday' : `${d} days ago`
+  return d === 1 ? M.yesterday : M.daysAgo(d)
 }
 /** The "as of" label under the table; offline it reads "Last updated 3 hours ago". */
 export function asOfText(generatedAt: number, now: number, offline: boolean): string {
   if (!generatedAt) return ''
-  return offline ? `Last updated ${agoText(generatedAt, now)}` : `As of ${agoText(generatedAt, now)}`
+  return offline ? M.lastUpdated(agoText(generatedAt, now)) : M.asOf(agoText(generatedAt, now))
 }
 
 // ---- board rows ---------------------------------------------------------------------------------
@@ -179,13 +179,13 @@ export function segmentRows(rows: BoardRow[]): Segment[] {
 
 /** Rank as text, only when the server sent one. */
 export const rankText = (r: { rank?: number }): string => (r.rank === undefined ? '' : String(r.rank))
-export const daysText = (n: number) => `${n} of 7`
+export const daysText = (n: number) => M.daysOf7(n)
 export const metricOf = (r: BoardRow, view: BoardView) => (view === 'steady' ? r.activeDays : r.xp)
 export const xpText = (n: number) => `${n.toLocaleString('en-US')} XP`
 
 export function weekHeadline(week: string, now: number): string {
-  if (isCurrentWeek(week, now)) return 'This week'
-  return week === addDays(currentWeekUtc(now), -7) ? 'Last week' : `Week of ${shortDate(week)}`
+  if (isCurrentWeek(week, now)) return M.thisWeek
+  return week === addDays(currentWeekUtc(now), -7) ? M.lastWeek : M.weekOf(shortDate(week))
 }
 
 /** Rows sorted for display are already ordered by the server; this only confirms there is something to draw. */
@@ -212,11 +212,11 @@ export function showFriendsTab(leaderboardFlag: boolean, status: string): boolea
 /** Said plainly before a join (no tick box): who sees what. The email is never shown. */
 export function joinNotice(nickname = '', avatar = ''): string {
   const who = [nickname, avatar].filter(Boolean).join(' ')
-  return `Members of this group will see your nickname${who ? ` (${who})` : ''}, emoji and weekly XP and rank. Your email is never shown.`
+  return M.joinNotice(who)
 }
 
 /** "5 members" */
-export const membersLine = (memberCount: number): string => `${memberCount} ${memberCount === 1 ? 'member' : 'members'}`
+export const membersLine = (memberCount: number): string => M.members(memberCount)
 
 // ---- group admin tools -----------------------------------------------------------------------------
 
@@ -235,7 +235,7 @@ export function memberActions(m: { role: 'owner' | 'admin' | 'member'; isMe: boo
   if (!m.isMe) out.push('remove')
   return out
 }
-export const roleLabel = (r: 'owner' | 'admin' | 'member'): string => (r === 'owner' ? 'Owner' : r === 'admin' ? 'Admin' : 'Member')
+export const roleLabel = (r: 'owner' | 'admin' | 'member'): string => (r === 'owner' ? M.owner : r === 'admin' ? M.admin : M.member)
 
 /** Groups the signed-in person administers: any group they can manage (the super admin: all, via the admin listing). */
 export const canAdmin = (me: BoardMe): boolean => me.role === 'admin' || me.role === 'super' || me.groups.some((g) => g.canManage)
@@ -258,4 +258,4 @@ export const routeAtLevel = (r: FriendsRoute, level: number): FriendsRoute =>
 export const routeUp = (r: FriendsRoute): FriendsRoute => routeAtLevel(r, routeDepth(r) - 1)
 
 /** "7 of 60 places used" for the Members row. */
-export const placesLine = (used: number, cap: number): string => `${used} of ${cap} places used`
+export const placesLine = (used: number, cap: number): string => M.places(used, cap)

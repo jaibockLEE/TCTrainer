@@ -8,7 +8,7 @@ import { resolve } from 'node:path'
 import { ARTIFACTS, check, env, errors, newPage, openSettings, wait } from './harness.mjs'
 import { headingOutline, scanContrast, smallTargets } from './a11y.mjs'
 import { checkFits } from './overflow.mjs'
-import { installFake } from './board.mjs'
+import { FAKE_NAMES, englishLeft, installFake, zhInterface } from './board.mjs'
 import { installFake as installAccountFake } from './account.mjs'
 
 const TAG = 'TEACH'
@@ -36,11 +36,12 @@ const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `teacher
 const friendsTab = (page) => waitFor(page, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === 'Friends'))
 const focusIs = async (page, sel) => { await wait(120); return page.evaluate((sel) => document.activeElement === document.querySelector(sel), sel) }
 
-async function open(page, opts, { intro = false } = {}) {
+async function open(page, opts, { intro = false, zh = false } = {}) {
   await page.setBypassServiceWorker(true)
   await page.setRequestInterception(true)
   // These tests are about teacher access, not the first-launch screen (see intro.mjs).
   if (!intro) await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
+  if (zh) await zhInterface(page)
   const s = installFake(page, opts)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   return s
@@ -391,6 +392,66 @@ export async function teacher() {
     const small = await p.evaluate(smallTargets, 44, 'main.landing')
     check('intro choice screen (320): every control is at least 44px', small.length === 0, small.join(' | '))
     await p.close(); await ictx.close()
+  }
+
+  // ---- the Chinese interface (繁體中文) at 320px: the card in each state, For teachers, the owner's list ------------------------------
+  {
+    const names = [...FAKE_NAMES, ...SEEDED.map((r) => r.note).filter(Boolean)]
+    const left = (p, sel) => p.evaluate(englishLeft, { sel, names })
+    const zh = async (p, label, sel) => {
+      const words = await left(p, sel)
+      check(`中文 ${label}: no English interface text left`, words.length === 0, words.join(', '))
+      await checkFits(check, `中文 ${label} (320px): no sideways scroll`, p)
+    }
+    const zctx = await env.browser.createBrowserContext()
+    const p = await newPage(zctx, { tag: TAG, width: 320 })
+    await open(p, { role: 'user' }, { zh: true })
+    await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === '朋友'))
+    await tab(p, '朋友')
+    await p.waitForSelector('section.ta-card', { timeout: 6000 })
+    check('中文 card: 你是老師嗎？ and 申請老師權限', (await p.$eval('.ta-card h2', (e) => e.textContent)) === '你是老師嗎？' && (await p.$eval('.ta-card button.secondary', (e) => e.textContent)) === '申請老師權限')
+    await zh(p, 'Friends for a learner (Find your group, the teacher card)', 'section.lb')
+    await snap(p, 'zh-card-none-320')
+    await tap(p, '.ta-card button.secondary')
+    await p.waitForSelector('.ta-card textarea')
+    check('中文 note form: the count reads "0 / 300 個字。"', /0 \/ 300 個字。/.test((await textOf(p, '#ta-note-help')) ?? ''))
+    await zh(p, 'teacher card, note form', '.ta-card')
+    await p.type('.ta-card textarea', 'I teach Class 3B')
+    await tap(p, '.ta-card button[type=submit]')
+    await p.waitForSelector('.ta-card[data-state="pending"]', { timeout: 6000 })
+    await zh(p, 'teacher card, request sent', '.ta-card')
+    await snap(p, 'zh-card-pending-320')
+    await p.close()
+
+    const q = await newPage(zctx, { tag: TAG, width: 320 })
+    await open(q, { role: 'user', signedIn: false }, { zh: true })
+    await q.waitForSelector('nav.tabs')
+    await tap(q, 'button.help-link:not(.feedback-link)')
+    await q.waitForSelector('section.help .help-teachers', { timeout: 8000 })
+    await tap(q, 'section.help .help-teachers')
+    await q.waitForSelector('section.teachers')
+    check('中文 For teachers: the heading is 給老師', (await q.$eval('#teachers-h', (e) => e.textContent)) === '給老師')
+    await zh(q, 'For teachers (signed out)', 'section.teachers')
+    await snap(q, 'zh-page-320')
+    await tap(q, 'section.teachers .teachers-signin button.primary')
+    await q.waitForSelector('section.teachers input[type=email]')
+    check('中文 For teachers sign-in: 用電子郵件登入', (await q.$eval('section.teachers .teachers-signin h3', (e) => e.textContent)) === '用電子郵件登入')
+    await q.close()
+
+    const r = await newPage(zctx, { tag: TAG, width: 320 })
+    await open(r, { role: 'super', requests: SEEDED }, { zh: true })
+    await tab(r, '設定')
+    await r.waitForSelector('.settings-home', { timeout: 8000 })
+    await r.evaluate(() => [...document.querySelectorAll('.settings-row')].find((x) => x.querySelector('.settings-row-title')?.textContent === '帳號')?.click())
+    await waitText(r, /2 個申請待處理/, '.acct-requests')
+    check('中文 owner list: approve / decline buttons are 核准 / 拒絕 with the person in their name', JSON.stringify(await r.$$eval('.acct-requests button', (bs) => bs.map((b) => b.getAttribute('aria-label')))) === JSON.stringify(['核准, Quick Panda, amy.chen@school.example', '拒絕, Quick Panda, amy.chen@school.example', '核准, Calm Otter, bob.li@college.example', '拒絕, Calm Otter, bob.li@college.example']))
+    await zh(r, 'owner: Admins and Teacher requests', '.acct-admins')
+    await click(r, '核准, Quick Panda, amy.chen@school.example', '.acct-requests button')
+    await waitText(r, /1 個申請待處理/, '.acct-requests')
+    check('中文 approve: announced as "Quick Panda 現在是管理員了。"', /Quick Panda 現在是管理員了。/.test((await textOf(r, '.acct-requests [role=status]')) ?? ''))
+    await snap(r, 'zh-owner-320')
+    await r.close()
+    await zctx.close()
   }
 
   await ctx.close()

@@ -16,6 +16,7 @@ import { CodePanel, Confirm, Problem, focusSoon } from './lbParts'
 import { ADMIN, SUPER } from '../lib/labels'
 import { FOCUS_EXPLAINER, focusOn } from './focusModel'
 import { TEACHER } from '../lib/labels'
+import { BOARD as B } from '../lib/l10n/friends'
 import { markShared, readShared } from './teacherModel'
 import { InviteCard } from './InviteCard'
 import { TeacherAccessCard } from './TeacherAccessCard'
@@ -30,22 +31,22 @@ function ProfileFields({ me, draft, onChange, idPrefix }: { me: BoardMe; draft: 
   return (
     <div className="lb-profile">
       <p>
-        Your nickname: <strong>{cleanName(draft.nickname) && p.customNamesAllowed ? cleanName(draft.nickname) : p.defaultNickname}</strong>
-        <span className="note small"> {p.customNamesAllowed ? '' : '(made up for you)'}</span>
+        {B.yourNickname}<strong>{cleanName(draft.nickname) && p.customNamesAllowed ? cleanName(draft.nickname) : p.defaultNickname}</strong>
+        <span className="note small"> {p.customNamesAllowed ? '' : B.madeUp}</span>
       </p>
       {p.customNamesAllowed && (
         <label className="lb-field">
-          <span>Your own nickname (optional)</span>
+          <span>{B.ownNickname}</span>
           <input
             value={draft.nickname} onChange={(e) => onChange({ ...draft, nickname: e.target.value })} maxLength={40} autoComplete="off"
             spellCheck={false} aria-invalid={!!problem} aria-describedby={`${idPrefix}-nick-help`}
           />
-          <span id={`${idPrefix}-nick-help`} className="note small">{problem || 'Never use your real name. 2 to 20 letters or numbers. Leave it empty to keep the made-up one.'}</span>
+          <span id={`${idPrefix}-nick-help`} className="note small">{problem || B.ownNicknameHelp}</span>
         </label>
       )}
       <fieldset className="lb-emoji-set">
-        <legend>Your emoji</legend>
-        <div className="lb-emoji-grid" role="radiogroup" aria-label="Your emoji">
+        <legend>{B.yourEmoji}</legend>
+        <div className="lb-emoji-grid" role="radiogroup" aria-label={B.yourEmoji}>
           {me.avatars.map((a) => (
             <label key={a} className="lb-emoji">
               <input type="radio" name={`${idPrefix}-avatar`} value={a} checked={draft.avatar === a} onChange={() => onChange({ ...draft, avatar: a })} />
@@ -88,9 +89,9 @@ function JoinForm({ s, say, headId }: { s: BoardState; say: (m: string) => void;
     const sent = joinNickname(s.me, draft)
     const sentAv = joinAvatar(s.me, avDraft)
     const res = await joinWithCode(code, sent, sentAv)
-    if (res.ok) { say(`You joined ${res.data.name}.`); setCode(''); setDraft(null); setAvDraft(null) }
+    if (res.ok) { say(B.joined(res.data.name)); setCode(''); setDraft(null); setAvDraft(null) }
     else if (res.kind === 'bad_request' && (sent || sentAv)) {
-      setErr(sent && sentAv ? 'That nickname or emoji cannot be used. Please try another.' : sent ? 'That nickname cannot be used. Please try another one.' : 'That emoji cannot be used. Please pick another one.')
+      setErr(sent && sentAv ? B.badNickAndEmoji : sent ? B.badNick : B.badEmoji)
       if (sent) nickRef.current?.focus()
     }
     else setErr(failureCopy(res.kind))
@@ -99,7 +100,7 @@ function JoinForm({ s, say, headId }: { s: BoardState; say: (m: string) => void;
     <form className="lb-card lb-form" onSubmit={submit}>
       <h2 id={headId} tabIndex={headId ? -1 : undefined}>{TEACHER.joinWithCode}</h2>
       <label className="lb-field">
-        <span>Group code ({CODE_LENGTH} characters)</span>
+        <span>{B.groupCode(CODE_LENGTH)}</span>
         <input
           className="lb-code" value={showCode(code)} autoComplete="off" autoCapitalize="characters" spellCheck={false}
           aria-describedby="lb-join-help"
@@ -111,12 +112,12 @@ function JoinForm({ s, say, headId }: { s: BoardState; say: (m: string) => void;
           }}
         />
       </label>
-      <p id="lb-join-help" className="note small">Ask your teacher or group admin for the code. Capitals and spaces do not matter.</p>
+      <p id="lb-join-help" className="note small">{B.codeHelp}</p>
       {p && <JoinIdentity id="lb-join" profile={p} nick={nick} avatar={avatar} nickRef={nickRef} onNick={(v) => { setDraft(v); setErr('') }} onAvatar={(a) => { setAvDraft(a); setErr('') }} />}
       <p className="lb-join-notice">{joinNotice((choose ? cleanName(nick) : '') || p?.nickname, avatar)}</p>
       <Problem>{err}</Problem>
       <div className="buttons">
-        <button ref={btn} type="submit" className="primary" disabled={!codeComplete(code) || s.busy || !!problem}>{s.busy ? 'Joining...' : 'Join group'}</button>
+        <button ref={btn} type="submit" className="primary" disabled={!codeComplete(code) || s.busy || !!problem}>{s.busy ? B.joining : B.joinGroup}</button>
       </div>
     </form>
   )
@@ -131,19 +132,19 @@ function CreateForm({ s, onCreated, inline = false }: { s: BoardState; onCreated
     if (s.busy || !name.trim() || problem) return
     setErr('')
     const res = await createNewGroup(cleanName(name))
-    if (res.ok) { onCreated(res.data.code, res.data.group.name, res.data.group.id); setName('') } else setErr(res.kind === 'forbidden' ? 'Only group admins can create groups. Ask your teacher for a code and join with it.' : failureCopy(res.kind))
+    if (res.ok) { onCreated(res.data.code, res.data.group.name, res.data.group.id); setName('') } else setErr(res.kind === 'forbidden' ? B.onlyAdminsCreate : failureCopy(res.kind))
   }
   return (
     <form className={inline ? 'lb-form lb-form-inline' : 'lb-card lb-form'} onSubmit={submit}>
       {!inline && <h2>{TEACHER.createGroup}</h2>}
       <label className="lb-field">
-        <span>Group name</span>
+        <span>{B.groupName}</span>
         <input value={name} onChange={(e) => { setName(e.target.value); setErr('') }} maxLength={60} autoComplete="off" aria-invalid={!!problem} aria-describedby="lb-create-help" />
       </label>
-      <p id="lb-create-help" className="note small">{problem || "For example “Class 3B”. Up to 30 letters, numbers or spaces. Members see this name."}</p>
+      <p id="lb-create-help" className="note small">{problem || B.groupNameHelp}</p>
       <Problem>{err}</Problem>
       <div className="buttons">
-        <button type="submit" className="primary" disabled={s.busy || !name.trim() || !!problem}>{s.busy ? 'Creating...' : 'Create group'}</button>
+        <button type="submit" className="primary" disabled={s.busy || !name.trim() || !!problem}>{s.busy ? B.creating : B.createGroup}</button>
       </div>
     </form>
   )
@@ -152,11 +153,11 @@ function CreateForm({ s, onCreated, inline = false }: { s: BoardState; onCreated
 function GroupsEntry({ s, me, say, onCreated, onBack }: { s: BoardState; me: BoardMe; say: (m: string) => void; onCreated: (code: string, name: string, id: string) => void; onBack?: () => void }) {
   return (
     <>
-      <h2 id="lb-step-h" tabIndex={-1}>{onBack ? 'Add another group' : 'Find your group'}</h2>
-      {!onBack && <p>{me.canCreateGroups ? 'Join a group with a code, or start one and share its code.' : 'Ask your teacher or group admin for a code, then join with it below.'}</p>}
+      <h2 id="lb-step-h" tabIndex={-1}>{onBack ? B.addAnother : B.findGroup}</h2>
+      {!onBack && <p>{me.canCreateGroups ? B.findLeadCreate : B.findLead}</p>}
       <JoinForm s={s} say={say} />
       {me.canCreateGroups && <CreateForm s={s} onCreated={onCreated} />}
-      {onBack && <div className="buttons"><button type="button" className="secondary" onClick={onBack}>Back</button></div>}
+      {onBack && <div className="buttons"><button type="button" className="secondary" onClick={onBack}>{B.back}</button></div>}
     </>
   )
 }
@@ -173,27 +174,27 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
   const doReport = async (r: BoardRow) => {
     const res = await reportNickname(group.id, r.key)
     setReporting(null)
-    say(res.ok ? 'Thanks. The group owner can take a look at that nickname.' : failureCopy(res.kind))
+    say(res.ok ? B.reportThanks : failureCopy(res.kind))
   }
   const segs = segmentRows(board.rows)
-  const caption = `${steady ? 'Days practiced' : focus ? 'Focus XP' : 'Weekly XP'} in ${group.name}, ${weekHeadline(board.week, now).toLowerCase()}`
+  const caption = B.caption(steady ? 'days' : focus ? 'focus' : 'xp', group.name, weekHeadline(board.week, now))
   return (
     <div className="lb-table-wrap">
       <table className="lb-table">
         <caption className="visually-hidden">{caption}</caption>
         <thead>
           <tr>
-            {anyRank && <th scope="col" className="lb-rank">Rank</th>}
-            <th scope="col">Learner</th>
-            <th scope="col" className={`lb-num${steady ? '' : ' lb-main'}`}>XP</th>
-            {!focus && <th scope="col" className={`lb-num${steady ? ' lb-main' : ''}`}>Days</th>}
-            <th scope="col" className="lb-act"><span className="visually-hidden">Actions</span></th>
+            {anyRank && <th scope="col" className="lb-rank">{B.rank}</th>}
+            <th scope="col">{B.learner}</th>
+            <th scope="col" className={`lb-num${steady ? '' : ' lb-main'}`}>{B.xp}</th>
+            {!focus && <th scope="col" className={`lb-num${steady ? ' lb-main' : ''}`}>{B.days}</th>}
+            <th scope="col" className="lb-act"><span className="visually-hidden">{B.actions}</span></th>
           </tr>
         </thead>
         <tbody>
           {segs.map((seg, i) => {
             if (seg.type === 'gap') {
-              return <tr key={`gap${i}`} className="lb-gap"><td colSpan={cols}>and the learners next to you</td></tr>
+              return <tr key={`gap${i}`} className="lb-gap"><td colSpan={cols}>{B.nextToYou}</td></tr>
             }
             const r = seg.row
             return (
@@ -203,13 +204,13 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
                   <th scope="row">
                     <span className="lb-avatar" aria-hidden="true">{r.avatar}</span>
                     <span className="lb-name">{r.nickname}</span>
-                    {r.isMe && <span className="lb-you"> (You)</span>}
+                    {r.isMe && <span className="lb-you">{B.you}</span>}
                   </th>
                   <td className={`lb-num${steady ? '' : ' lb-main'}`}>{r.xp.toLocaleString('en-US')}</td>
                   {!focus && <td className={`lb-num${steady ? ' lb-main' : ''}`}>{daysText(r.activeDays)}</td>}
                   <td className="lb-act">
                     {!r.isMe && (
-                      <button type="button" className="lb-report" aria-label={`Report the nickname ${r.nickname}`} aria-expanded={reporting === r.key} onClick={() => setReporting(reporting === r.key ? null : r.key)}>
+                      <button type="button" className="lb-report" aria-label={B.reportAria(r.nickname)} aria-expanded={reporting === r.key} onClick={() => setReporting(reporting === r.key ? null : r.key)}>
                         <span aria-hidden="true">⚑</span>
                       </button>
                     )}
@@ -219,8 +220,8 @@ function BoardTable({ s, group, now, say }: { s: BoardState; group: BoardGroup; 
                   <tr className="lb-confirm-row">
                     <td colSpan={cols}>
                       <Confirm
-                        text={`Report the nickname “${r.nickname}” to the group owner? They will see it was reported and can take a look.`}
-                        yes="Report nickname" busy={s.busy} onYes={() => doReport(r)} onNo={() => setReporting(null)}
+                        text={B.reportConfirm(r.nickname)}
+                        yes={B.reportYes} busy={s.busy} onYes={() => doReport(r)} onNo={() => setReporting(null)}
                       />
                     </td>
                   </tr>
@@ -243,10 +244,10 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
   const offline = s.stale || (s.error === 'network' && !!board)
   const refresh = async () => {
     // Always a real fetch (not throttled, not from the HTTP cache). The result is announced in the aria-live notice.
-    say('Updating...')
+    say(B.updating)
     await refreshBoard({ force: true })
     const st = getBoardState()
-    say(st.error === 'network' ? 'Could not reach the server. Showing the last board saved on this device.' : st.error ? failureCopy(st.error) : 'Updated.')
+    say(st.error === 'network' ? B.offlineRefresh : st.error ? failureCopy(st.error) : B.updated)
   }
   const setView = (view: BoardView) => select({ view })
   const hasFocus = focusOn(group)
@@ -259,12 +260,12 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
   return (
     <>
       <div className="lb-top">
-        <h2 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : 'Your groups'}</h2>
-        <button type="button" className="secondary lb-gear" onClick={openSettings}>Friends settings</button>
+        <h2 id="lb-step-h" tabIndex={-1}>{me.groups.length === 1 ? group.name : B.yourGroups}</h2>
+        <button type="button" className="secondary lb-gear" onClick={openSettings}>{B.friendsSettings}</button>
       </div>
       {me.groups.length > 1 && (
         <label className="lb-field lb-select">
-          <span>Group</span>
+          <span>{ADMIN.groupLabel}</span>
           <select value={group.id} onChange={(e) => select({ group: e.target.value })}>
             {me.groups.map((g) => <option key={g.id} value={g.id}>{g.name} ({g.memberCount})</option>)}
           </select>
@@ -273,10 +274,10 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
       <p className="note lb-members">{membersLine(board && board.group.id === group.id && board.rows.length > 0 ? board.rows.length : group.memberCount)}</p>
 
       <div className="lb-controls">
-        <div className="lb-seg" role="group" aria-label="What to rank by">
-          <button type="button" aria-pressed={s.sel.view === 'xp'} onClick={() => setView('xp')}>Weekly XP</button>
-          <button type="button" aria-pressed={s.sel.view === 'steady'} onClick={() => setView('steady')}>Steady learners</button>
-          {hasFocus && <button type="button" aria-pressed={s.sel.view === 'focus'} onClick={() => setView('focus')}>Focus</button>}
+        <div className="lb-seg" role="group" aria-label={B.rankBy}>
+          <button type="button" aria-pressed={s.sel.view === 'xp'} onClick={() => setView('xp')}>{B.viewXp}</button>
+          <button type="button" aria-pressed={s.sel.view === 'steady'} onClick={() => setView('steady')}>{B.viewSteady}</button>
+          {hasFocus && <button type="button" aria-pressed={s.sel.view === 'focus'} onClick={() => setView('focus')}>{B.viewFocus}</button>}
         </div>
       </div>
       {s.sel.view === 'focus' && hasFocus && <p className="note small">{FOCUS_EXPLAINER}</p>}
@@ -284,22 +285,22 @@ function BoardScreen({ s, me, now, say, openSettings }: { s: BoardState; me: Boa
       {board ? (
         board.rows.length > 0
           ? <BoardTable s={s} group={group} now={now} say={say} />
-          : <p className="lb-empty">Nobody is on this board yet.</p>
+          : <p className="lb-empty">{B.emptyBoard}</p>
       ) : s.loading ? (
-        <p className="note">Loading the board...</p>
+        <p className="note">{B.loadingBoard}</p>
       ) : (
-        <p className="lb-empty">{s.error ? failureCopy(s.error) : 'No board to show yet.'}</p>
+        <p className="lb-empty">{s.error ? failureCopy(s.error) : B.noBoard}</p>
       )}
 
       <div className="lb-foot">
         <p className="note lb-asof" data-offline={offline || undefined}>
-          {offline && 'Offline. Showing the last board saved on this device. '}
+          {offline && B.offline}
           {board ? asOfText(board.generatedAt, now, offline) : ''}
         </p>
-        <button type="button" className="secondary" disabled={s.loading} onClick={refresh}>{s.loading ? 'Updating...' : 'Refresh'}</button>
+        <button type="button" className="secondary" disabled={s.loading} onClick={refresh}>{s.loading ? B.updating : B.refresh}</button>
       </div>
       {s.error && board && s.error !== 'network' && <Problem>{failureCopy(s.error)}</Problem>}
-      <p className="note small lb-honest">Scores come from each learner's own practice record. This is for friendly company, not a contest.</p>
+      <p className="note small lb-honest">{B.honest}</p>
     </>
   )
 }
@@ -332,7 +333,7 @@ function useManagedGroups(enabled: boolean, refreshKey: string) {
  */
 function AdminEntry({ me, onAdmin, onSuper }: { me: BoardMe; onAdmin: () => void; onSuper: () => void }) {
   return (
-    <section className="lb-card lb-manage" aria-label="Tools for admins">
+    <section className="lb-card lb-manage" aria-label={B.adminTools}>
       <ul className="settings-rows">
         <PageRow rowId="admin-tools" title={ADMIN.tools} sub={ADMIN.toolsSub} onOpen={onAdmin} />
         {me.role === 'super' && <PageRow rowId="super-tools" title={SUPER.tools} sub={SUPER.toolsSub} onOpen={onSuper} />}
@@ -351,53 +352,53 @@ function Settings({ s, me, say, onBack, onAdd }: {
   const p = me.profile
   const save = async () => {
     const res = await saveProfile(patchFrom(me, draft))
-    if (res.ok) { say('Saved.'); setErr('') } else setErr(failureCopy(res.kind))
+    if (res.ok) { say(B.saved); setErr('') } else setErr(failureCopy(res.kind))
   }
   const leave = async (g: BoardGroup) => {
     const res = await leaveGroup(g.id)
     setLeaving(null)
-    if (res.ok) { say(`You left ${g.name}.`); onBack() } else setErr(failureCopy(res.kind))
+    if (res.ok) { say(B.left(g.name)); onBack() } else setErr(failureCopy(res.kind))
   }
   const wipe = async () => {
     const res = await deleteMyData()
     setDeleting(false)
-    if (res.ok) { say('Your leaderboard data was deleted. Your progress and sync are unchanged.'); onBack() } else setErr(failureCopy(res.kind))
+    if (res.ok) { say(B.deleted); onBack() } else setErr(failureCopy(res.kind))
   }
   const unchanged = draft.avatar === p.avatar && cleanName(draft.nickname) === (p.customNickname ? p.nickname : '')
   return (
     <div className="lb-settings">
       <div className="lb-top">
-        <h2 id="lb-step-h" tabIndex={-1}>Friends settings</h2>
-        <button type="button" className="secondary lb-gear" onClick={onBack}>Back to board</button>
+        <h2 id="lb-step-h" tabIndex={-1}>{B.friendsSettings}</h2>
+        <button type="button" className="secondary lb-gear" onClick={onBack}>{B.backToBoard}</button>
       </div>
       <Problem>{err}</Problem>
 
       <div className="lb-card">
-        <h3>Nickname and emoji</h3>
+        <h3>{B.nickAndEmoji}</h3>
         <ProfileFields me={me} draft={draft} onChange={setDraft} idPrefix="set" />
-        <div className="buttons"><button type="button" className="primary" disabled={s.busy || unchanged || draftInvalid(me, draft)} onClick={save}>Save</button></div>
+        <div className="buttons"><button type="button" className="primary" disabled={s.busy || unchanged || draftInvalid(me, draft)} onClick={save}>{B.save}</button></div>
       </div>
 
       <div className="lb-card">
-        <h3>Your groups</h3>
+        <h3>{B.yourGroups}</h3>
         {me.groups.map((g) => (
           <div key={g.id} className="lb-group">
             <p><strong>{g.name}</strong> <span className="lb-tag">{roleLabel(g.role)}</span></p>
             <div className="buttons">
-              <button type="button" className="secondary" onClick={() => setLeaving(g.id)} aria-label={`Leave group, ${g.name}`}>Leave group</button>
+              <button type="button" className="secondary" onClick={() => setLeaving(g.id)} aria-label={B.leaveAria(g.name)}>{B.leave}</button>
             </div>
-            {leaving === g.id && <Confirm text={`Leave ${g.name}? You can join again with a code. Your progress is not affected.`} yes="Leave group" danger busy={s.busy} onYes={() => leave(g)} onNo={() => setLeaving(null)} />}
+            {leaving === g.id && <Confirm text={B.leaveConfirm(g.name)} yes={B.leave} danger busy={s.busy} onYes={() => leave(g)} onNo={() => setLeaving(null)} />}
           </div>
         ))}
-        {canAddGroup(me) && <div className="buttons"><button type="button" className="secondary" onClick={onAdd}>{me.canCreateGroups ? 'Join or create another group' : 'Join another group'}</button></div>}
+        {canAddGroup(me) && <div className="buttons"><button type="button" className="secondary" onClick={onAdd}>{me.canCreateGroups ? B.joinOrCreate : B.joinAnother}</button></div>}
       </div>
 
       <div className="lb-card">
-        <h3>Delete my leaderboard data</h3>
-        <p>This removes your nickname, emoji and weekly scores and takes you out of every group. Your progress and sync are not affected.</p>
+        <h3>{B.deleteData}</h3>
+        <p>{B.deleteLead}</p>
         {deleting
-          ? <Confirm text="Delete my leaderboard data for good? You can join a group again later." yes="Delete my leaderboard data" danger busy={s.busy} onYes={wipe} onNo={() => setDeleting(false)} />
-          : <div className="buttons"><button type="button" className="danger" onClick={() => setDeleting(true)}>Delete my leaderboard data</button></div>}
+          ? <Confirm text={B.deleteConfirm} yes={B.deleteData} danger busy={s.busy} onYes={wipe} onNo={() => setDeleting(false)} />
+          : <div className="buttons"><button type="button" className="danger" onClick={() => setDeleting(true)}>{B.deleteData}</button></div>}
       </div>
     </div>
   )
@@ -463,7 +464,7 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
 
   const say = (m: string) => setNotice(m)
   const now = useNow(`${s.boardAt}|${s.error}|${s.loading}`)
-  const onCreated = (code: string, name: string, id: string) => { void managed.reload(); setPicked(id); setRoute(null); setShown({ code, title: `${name} is ready`, groupId: id }); setMode('main') }
+  const onCreated = (code: string, name: string, id: string) => { void managed.reload(); setPicked(id); setRoute(null); setShown({ code, title: B.ready(name), groupId: id }); setMode('main') }
   const markSharedFor = (groupId: string) => setSharedIds(markShared(groupId))
   const onShared = () => { if (shown?.groupId) markSharedFor(shown.groupId) }
   const openAdmin = (groupId: string | null, sub: AdminSub | null) => { if (groupId) setPicked(groupId); setNotice(''); setRoute({ kind: 'admin', sub }) }
@@ -472,11 +473,11 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
 
   let body: ReactNode
   if (shown) {
-    body = <CodePanel title={shown.title} code={shown.code} onShared={onShared} onDone={() => { setShown(null); setNotice('Done. You can show the invite link again from Admin tools.'); setMode('main') }} />
+    body = <CodePanel title={shown.title} code={shown.code} onShared={onShared} onDone={() => { setShown(null); setNotice(B.doneNotice); setMode('main') }} />
   } else if (!me) {
     body = screen === 'loading'
-      ? <p className="note">Loading Friends...</p>
-      : <div className="lb-card"><Problem>{failureCopy(s.error ?? 'other')}</Problem><div className="buttons"><button type="button" className="secondary" onClick={() => void refreshBoard({ force: true })}>Try again</button></div></div>
+      ? <p className="note">{B.loadingFriends}</p>
+      : <div className="lb-card"><Problem>{failureCopy(s.error ?? 'other')}</Problem><div className="buttons"><button type="button" className="secondary" onClick={() => void refreshBoard({ force: true })}>{B.tryAgain}</button></div></div>
   } else if (route?.kind === 'admin') {
     body = (
       <AdminTools
@@ -503,7 +504,7 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
   const ownerOnly = me && me.role === 'super' && !route && mode === 'main' && !shown && !showTools
 
   return (
-    <section className="lb" aria-label="Friends" data-screen={effective}>
+    <section className="lb" aria-label={B.friends} data-screen={effective}>
       <p className="note lb-notice" role="status" aria-live="polite">{notice}</p>
       {!shown && !route && <InviteCard s={s} say={say} />}
       {body}

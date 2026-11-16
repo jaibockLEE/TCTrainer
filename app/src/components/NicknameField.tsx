@@ -1,5 +1,6 @@
 import type { Ref } from 'react'
 import { NICKNAME_MAX, nicknameProblem } from './leaderboardModel'
+import { INVITE } from '../lib/l10n/friends'
 import './leaderboard.css'
 
 /**
@@ -26,7 +27,7 @@ export function NicknameField({ id, label, value, onChange, emoji, help, inputRe
         aria-invalid={!!problem} aria-describedby={`${id}-help`} data-testid={id}
       />
       <span id={`${id}-help`} className={problem ? 'note small lb-nick-problem' : 'note small'}>
-        {problem || help || `2 to ${NICKNAME_MAX} letters or numbers.`}
+        {problem || help || INVITE.nickDefaultHelp(NICKNAME_MAX)}
       </span>
     </div>
   )

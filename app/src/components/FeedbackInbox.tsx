@@ -4,11 +4,12 @@ import {
 } from '../lib/feedback'
 import { pageCount } from '../lib/adminUsers'
 import { Problem } from './lbParts'
+import { INBOX as I, dateLocale } from '../lib/l10n/friends'
 import './feedback.css'
 
 const fmtWhen = (ms: number): string => {
-  if (!ms) return 'unknown date'
-  try { return new Date(ms).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) } catch { return 'unknown date' }
+  if (!ms) return I.unknownDate
+  try { return new Date(ms).toLocaleString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) } catch { return I.unknownDate }
 }
 
 /**
@@ -62,50 +63,50 @@ export function FeedbackInbox() {
 
   const total = data?.total ?? 0
   const pages = pageCount(total, data?.pageSize ?? 50)
-  const status = loading ? 'Loading feedback...' : err ? '' : !data ? '' : total === 0 ? (unreadOnly ? 'No unread feedback.' : 'No feedback yet.') : `${total} ${unreadOnly ? 'unread' : 'in total'}, ${data.unread} unread.`
+  const status = loading ? I.loading : err ? '' : !data ? '' : total === 0 ? (unreadOnly ? I.noUnread : I.none) : I.status(total, unreadOnly, data.unread)
 
   return (
     <section className="fb-inbox" aria-labelledby={`${ids}-h`}>
-      <h3 id={`${ids}-h`} className="lb-person-h">Feedback</h3>
+      <h3 id={`${ids}-h`} className="lb-person-h">{I.heading}</h3>
       <button type="button" className="secondary fb-inbox-toggle" aria-expanded={open} aria-controls={`${ids}-body`} onClick={() => setOpen(!open)}>
-        {open ? 'Hide feedback' : 'Show feedback'}
+        {open ? I.hide : I.show}
       </button>
       {open && (
         <div id={`${ids}-body`}>
-          <p className="note">Written by learners. Treat it as plain text: it has not been checked.</p>
+          <p className="note">{I.plain}</p>
           <div className="fb-controls">
-            <label><input type="checkbox" checked={unreadOnly} onChange={(e) => { setUnreadOnly(e.target.checked); setPage(1) }} /> Unread only</label>
-            <button type="button" className="secondary" disabled={loading} onClick={() => setTick((n) => n + 1)}>Refresh</button>
+            <label><input type="checkbox" checked={unreadOnly} onChange={(e) => { setUnreadOnly(e.target.checked); setPage(1) }} /> {I.unreadOnly}</label>
+            <button type="button" className="secondary" disabled={loading} onClick={() => setTick((n) => n + 1)}>{I.refresh}</button>
           </div>
           <p className="note" role="status" aria-live="polite">{status}</p>
           {err && !loading && (
             <div>
               <Problem>{err}</Problem>
-              <div className="buttons"><button type="button" className="secondary" onClick={() => setTick((n) => n + 1)}>Try again</button></div>
+              <div className="buttons"><button type="button" className="secondary" onClick={() => setTick((n) => n + 1)}>{I.tryAgain}</button></div>
             </div>
           )}
           {data && data.items.length > 0 && (
-            <ul className="fb-list" aria-label="Feedback messages" aria-busy={loading}>
+            <ul className="fb-list" aria-label={I.list} aria-busy={loading}>
               {data.items.map((f) => (
                 <li key={f.id} className={f.read ? 'fb-item' : 'fb-item fb-item-unread'}>
                   <p className="fb-meta">
-                    {fmtWhen(f.created)} · {FEEDBACK_CATEGORY_LABELS[f.category]} · {f.signedIn ? 'Signed in' : 'Signed out'}{f.read ? '' : ' · Unread'}
+                    {fmtWhen(f.created)} · {FEEDBACK_CATEGORY_LABELS[f.category]} · {f.signedIn ? I.signedIn : I.signedOut}{f.read ? '' : I.unreadTag}
                   </p>
                   <p className="fb-message">{f.message}</p>
                   {(f.appVersion || f.lang || f.userAgent) && (
                     <p className="note small fb-tech">
-                      {[f.appVersion && `Version ${f.appVersion}`, f.lang && `Language ${f.lang}`, f.userAgent].filter(Boolean).join(' · ')}
+                      {[f.appVersion && I.version(f.appVersion), f.lang && I.language(f.lang), f.userAgent].filter(Boolean).join(' · ')}
                     </p>
                   )}
                   <div className="fb-actions">
-                    <button type="button" className="secondary" disabled={busy === f.id} onClick={() => void toggleRead(f)}>{f.read ? 'Mark as unread' : 'Mark as read'}</button>
+                    <button type="button" className="secondary" disabled={busy === f.id} onClick={() => void toggleRead(f)}>{f.read ? I.markUnread : I.markRead}</button>
                     {confirmDelete === f.id ? (
                       <>
-                        <button type="button" className="danger" disabled={busy === f.id} onClick={() => void remove(f)}>Yes, delete</button>
-                        <button type="button" className="secondary" disabled={busy === f.id} onClick={() => setConfirmDelete(null)}>Keep</button>
+                        <button type="button" className="danger" disabled={busy === f.id} onClick={() => void remove(f)}>{I.yesDelete}</button>
+                        <button type="button" className="secondary" disabled={busy === f.id} onClick={() => setConfirmDelete(null)}>{I.keep}</button>
                       </>
                     ) : (
-                      <button type="button" className="secondary" disabled={busy === f.id} onClick={() => setConfirmDelete(f.id)}>Delete</button>
+                      <button type="button" className="secondary" disabled={busy === f.id} onClick={() => setConfirmDelete(f.id)}>{I.delete}</button>
                     )}
                   </div>
                 </li>
@@ -113,10 +114,10 @@ export function FeedbackInbox() {
             </ul>
           )}
           {data && total > 0 && pages > 1 && (
-            <nav className="lb-pager" aria-label="Feedback pages">
-              <button type="button" className="secondary" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)}>Previous page</button>
-              <span className="note" aria-current="page">Page {page} of {pages}</span>
-              <button type="button" className="secondary" disabled={page >= pages || loading} onClick={() => setPage(page + 1)}>Next page</button>
+            <nav className="lb-pager" aria-label={I.pages}>
+              <button type="button" className="secondary" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)}>{I.prev}</button>
+              <span className="note" aria-current="page">{I.page(page, pages)}</span>
+              <button type="button" className="secondary" disabled={page >= pages || loading} onClick={() => setPage(page + 1)}>{I.next}</button>
             </nav>
           )}
         </div>

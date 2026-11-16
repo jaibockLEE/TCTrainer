@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { adminFailureCopy } from '../lib/admins'
 import { ageText, listUsers, pageCount, sinceText, type UserInfo, type UserPage, type UserSort } from '../lib/adminUsers'
 import { SUPER } from '../lib/labels'
+import { PEOPLE as P, PUNCT, dateLocale } from '../lib/l10n/friends'
 import { PageShell } from './AdminTools'
 import { FeedbackInbox } from './FeedbackInbox'
 import { Problem } from './lbParts'
@@ -9,10 +10,10 @@ import { roleLabel } from './leaderboardModel'
 import './leaderboard.css'
 
 const fmtDate = (ms: number): string => {
-  if (!ms) return 'unknown'
-  try { return new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) } catch { return 'unknown' }
+  if (!ms) return P.unknown
+  try { return new Date(ms).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' }) } catch { return P.unknown }
 }
-const globalRole = (r: UserInfo['role']) => (r === 'super' ? 'Super admin' : r === 'admin' ? 'Admin' : 'User')
+const globalRole = (r: UserInfo['role']) => (r === 'super' ? P.superAdmin : r === 'admin' ? P.admin : P.user)
 
 /**
  * The owner's read-only list of everyone who has registered: search by email or nickname, sort by newest or last active,
@@ -42,7 +43,7 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
     void listUsers(query, sort, page).then((res) => {
       if (!live) return
       setNow(Date.now())
-      if (res.ok) { setData(res.data); setOpen(null) } else setErr(res.kind === 'forbidden' ? 'Only the owner can open this page.' : adminFailureCopy(res.kind))
+      if (res.ok) { setData(res.data); setOpen(null) } else setErr(res.kind === 'forbidden' ? P.ownerOnly : adminFailureCopy(res.kind))
       setLoading(false)
     })
     return () => { live = false }
@@ -53,7 +54,7 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
   const pages = pageCount(total, size)
   const first = total === 0 ? 0 : (page - 1) * size + 1
   const last = Math.min(total, page * size)
-  const status = loading ? SUPER.loading : err ? SUPER.failed : total === 0 ? SUPER.none : `Showing ${first} to ${last} of ${total} people.`
+  const status = loading ? SUPER.loading : err ? SUPER.failed : total === 0 ? SUPER.none : P.showing(first, last, total)
 
   return (
     <PageShell id="lb-super-h" title={SUPER.tools} back={SUPER.back} onBack={onBack}>
@@ -79,7 +80,7 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
         </div>
       )}
       {data && data.users.length > 0 && (
-        <ul className="lb-people" aria-label="Registered people" aria-busy={loading}>
+        <ul className="lb-people" aria-label={P.list} aria-busy={loading}>
           {data.users.map((u) => {
             const isOpen = open === u.id
             return (
@@ -88,7 +89,7 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
                   <span className="lb-m-name">
                     <span aria-hidden="true">{u.avatar}</span> <strong>{u.nickname}</strong>
                     <span className="lb-person-mail">{u.email}</span>
-                    <span className="note small lb-person-line">{globalRole(u.role)}. Last active {sinceText(u.lastActive, now || u.lastActive)}. {SUPER.overall[u.boardStatus]}.</span>
+                    <span className="note small lb-person-line">{P.line(globalRole(u.role), sinceText(u.lastActive, now || u.lastActive), SUPER.overall[u.boardStatus])}</span>
                   </span>
                   <span className="lb-m-caret" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
                 </button>
@@ -99,9 +100,9 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
         </ul>
       )}
       {data && total > 0 && (
-        <nav className="lb-pager" aria-label="Pages">
+        <nav className="lb-pager" aria-label={P.pages}>
           <button type="button" className="secondary" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)}>{SUPER.prev}</button>
-          <span className="note" aria-current="page">Page {page} of {pages}</span>
+          <span className="note" aria-current="page">{P.page(page, pages)}</span>
           <button type="button" className="secondary" disabled={page >= pages || loading} onClick={() => setPage(page + 1)}>{SUPER.next}</button>
         </nav>
       )}
@@ -112,26 +113,26 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
 
 function PersonDetail({ u, now }: { u: UserInfo; now: number }) {
   return (
-    <div className="lb-m-panel lb-person-detail" id={`lb-pd-${u.id}`} role="group" aria-label={`Details for ${u.nickname}`}>
+    <div className="lb-m-panel lb-person-detail" id={`lb-pd-${u.id}`} role="group" aria-label={P.details(u.nickname)}>
       <dl className="lb-dl">
-        <div><dt>Nickname</dt><dd>{u.nickname}</dd></div>
-        <div><dt>Email</dt><dd className="lb-person-mail-full">{u.email}</dd></div>
-        <div><dt>Registered</dt><dd>{fmtDate(u.created)} ({ageText(u.accountAgeDays)} ago)</dd></div>
-        <div><dt>Last active</dt><dd>{fmtDate(u.lastActive)} ({sinceText(u.lastActive, now)})</dd></div>
-        <div><dt>Devices signed in</dt><dd>{u.deviceCount}</dd></div>
-        <div><dt>Role</dt><dd>{globalRole(u.role)}</dd></div>
-        <div><dt>Board</dt><dd>{SUPER.overall[u.boardStatus]}</dd></div>
-        {u.teacherRequest && <div><dt>Teacher access</dt><dd>{SUPER.request[u.teacherRequest.status].replace('Teacher access: ', '')} (asked {fmtDate(u.teacherRequest.created)})</dd></div>}
+        <div><dt>{P.nickname}</dt><dd>{u.nickname}</dd></div>
+        <div><dt>{P.email}</dt><dd className="lb-person-mail-full">{u.email}</dd></div>
+        <div><dt>{P.registered}</dt><dd>{fmtDate(u.created)} {P.ago(ageText(u.accountAgeDays))}</dd></div>
+        <div><dt>{P.lastActive}</dt><dd>{fmtDate(u.lastActive)} {PUNCT.open}{sinceText(u.lastActive, now)}{PUNCT.close}</dd></div>
+        <div><dt>{P.devices}</dt><dd>{u.deviceCount}</dd></div>
+        <div><dt>{P.role}</dt><dd>{globalRole(u.role)}</dd></div>
+        <div><dt>{P.board}</dt><dd>{SUPER.overall[u.boardStatus]}</dd></div>
+        {u.teacherRequest && <div><dt>{P.teacherAccess}</dt><dd>{SUPER.request[u.teacherRequest.status].replace(P.requestPrefix, '')} {P.asked(fmtDate(u.teacherRequest.created))}</dd></div>}
       </dl>
-      <h3 className="lb-person-h">Groups</h3>
+      <h3 className="lb-person-h">{P.groups}</h3>
       {u.groups.length === 0
-        ? <p className="note small">Not in any group.</p>
+        ? <p className="note small">{P.noGroups}</p>
         : (
           <ul className="lb-person-groups">
             {u.groups.map((g) => (
               <li key={g.id}>
                 <strong>{g.name}</strong> <span className="lb-tag">{roleLabel(g.role)}</span>
-                <span className="note small lb-person-line">{g.memberCount} {g.memberCount === 1 ? 'member' : 'members'}. {SUPER.standing[g.standing]}.</span>
+                <span className="note small lb-person-line">{P.groupLine(g.memberCount, SUPER.standing[g.standing])}</span>
               </li>
             ))}
           </ul>

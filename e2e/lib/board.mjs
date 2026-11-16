@@ -207,6 +207,15 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
       }
       if (m === 'DELETE') { s.admins = s.admins.filter((a) => a.email !== email); return reply(req, 200, { ok: true }) }
     }
+    // The owner's feedback inbox (worker/routes/feedback.ts): read-only here, two messages (one unread).
+    if (p === '/api/admin/feedback' && m === 'GET') {
+      if (s.role !== 'super') return reply(req, 403, { error: 'forbidden' })
+      const items = [
+        { id: 'fb-1', created: Date.now() - 3_600_000, category: 'idea', message: 'Please add more listening practice.', signedIn: true, userAgent: 'Mozilla/5.0 (Test)', appVersion: 'abc1234', lang: 'en', read: false },
+        { id: 'fb-2', created: Date.now() - 86_400_000, category: 'bug', message: 'The audio stopped once.', signedIn: false, userAgent: '', appVersion: '', lang: 'zh-TW', read: true },
+      ]
+      return reply(req, 200, { items, page: 1, pageSize: 50, total: items.length, unread: 1 })
+    }
     if (!p.startsWith('/api/board')) return reply(req, 404, { error: 'not_found' })
     if (!s.leaderboard) return reply(req, 404, { error: 'not_found' })
     if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
@@ -381,9 +390,34 @@ async function open(page, opts) {
   await page.setRequestInterception(true)
   // These tests are about Friends/Settings, not the first-launch screen (see landing.mjs).
   await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
+  if (opts?.uiLang) await zhInterface(page)
   const s = installFake(page, opts)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   return s
+}
+
+/** Starts the app in the Chinese interface (Settings > Language: 繁體中文). Call before the first goto. */
+export const zhInterface = (page) => page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.settings', JSON.stringify({ uiLang: 'zh-TW' })) } catch { /* ignore */ } })
+
+/** What the fake server's people and groups are called: user content, never translated. */
+export const FAKE_NAMES = [
+  ...OTHERS.map((o) => o[0]), 'Brave Otter', 'Ana Teacher', 'Ben Learner', 'Cy Flagged', 'Di Solo', 'Class 3B', 'Class 9Z', 'Study Club', 'Quick Panda', 'Calm Otter', 'I teach Class 3B',
+]
+
+/**
+ * Runs in the page: the English words (3+ letters) left in a screen of the Chinese interface, visible text plus aria-labels,
+ * after taking out what is never translated (user names and group names, emails, typed text, lesson titles and English
+ * meanings, the feedback messages and their technical line, "TC Trainer", "XP", "QR", "PDF").
+ */
+export function englishLeft({ sel, names }) {
+  const root = document.querySelector(sel)
+  if (!root) return [`<no ${sel}>`]
+  const c = root.cloneNode(true)
+  c.querySelectorAll('input, textarea, select option, svg, .lb-person-mail, .lb-person-mail-full, .req-email, .lb-invite-code, .lb-pick .note, .lb-focus-name .note, .fb-tech, .fb-message').forEach((e) => e.remove())
+  let text = c.textContent + ' ' + [root, ...root.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label') ?? '').join(' ')
+  for (const n of [...names].sort((a, b) => b.length - a.length)) text = text.split(n).join(' ')
+  text = text.replace(/\S+@\S+/g, ' ').replace(/Learner \d+/g, ' ').replace(/TC Trainer|XP|QR|PDF|App/g, ' ')
+  return [...new Set(text.match(/[A-Za-z]{3,}/g) ?? [])]
 }
 
 export async function board() {
@@ -1636,6 +1670,108 @@ export async function boardAdminPages() {
       await snap(p, `super-people-${scheme}-${w}`)
       await lctx.close()
     }
+  }
+
+  // ---- the Chinese interface (繁體中文) at 320px: no English left on any Friends, admin or super admin screen ------------------
+  {
+    const zctx = await env.browser.createBrowserContext()
+    const p = await newPage(zctx, { tag: TAG, width: 320 })
+    const f = await open(p, { role: 'super', joined: true, ownClass: true, customNames: true, focus: ['1-1', '1-2'], uiLang: 'zh-TW' })
+    f.groups[0].members[0].reported = true
+    const left = (sel) => p.evaluate(englishLeft, { sel, names: FAKE_NAMES })
+    const zhCheck = async (name, sel = 'section.lb') => {
+      const words = await left(sel)
+      check(`中文 ${name}: no English interface text left`, words.length === 0, words.join(', '))
+      check(`中文 ${name} (320px): no horizontal overflow`, await noOverflow(p))
+    }
+    const back = () => p.evaluate(() => document.querySelector('.lb-page > button.settings-back')?.click())
+    await waitFor(p, () => [...document.querySelectorAll('nav.tabs button')].some((b) => b.textContent === '朋友'))
+    await p.evaluate(() => [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === '朋友')?.click())
+    await p.waitForSelector('table.lb-table', { timeout: 8000 })
+    await waitFor(p, () => /更新時間/.test(document.querySelector('.lb-asof')?.textContent ?? ''))
+    const zb = await p.evaluate(() => ({
+      gear: document.querySelector('.lb-gear')?.textContent,
+      views: [...document.querySelectorAll('.lb-seg button')].map((b) => b.textContent),
+      head: [...document.querySelectorAll('table.lb-table thead th')].map((t) => t.textContent),
+      you: document.querySelector('.lb-me .lb-you')?.textContent,
+      days: document.querySelector('.lb-me td.lb-num:not(.lb-main)')?.textContent ?? document.querySelectorAll('.lb-me td.lb-num')[1]?.textContent,
+      members: document.querySelector('.lb-members')?.textContent,
+      asof: document.querySelector('.lb-asof')?.textContent?.trim(),
+      refresh: document.querySelector('.lb-foot button')?.textContent,
+      rows: [...document.querySelectorAll('[data-admin-row]')].map((r) => r.querySelector('.settings-row-title')?.textContent + ' / ' + r.querySelector('.settings-row-sub')?.textContent),
+    }))
+    check('中文 board: 朋友設定, 每週 XP / 穩定學習 / 本週課程, 排名 學習者 XP 天數, （你）, "7 天中 N 天", "15 位成員", "更新時間：剛剛", 重新整理, the admin rows',
+      zb.gear === '朋友設定' && JSON.stringify(zb.views) === '["每週 XP","穩定學習","本週課程"]' && JSON.stringify(zb.head.slice(0, 4)) === '["排名","學習者","XP","天數"]' && zb.you === '（你）' &&
+      /^7 天中 \d 天$/.test(zb.days ?? '') && zb.members === '15 位成員' && zb.asof === '更新時間：剛剛' && zb.refresh === '重新整理' &&
+      JSON.stringify(zb.rows) === '["管理工具 / 成員、每週課程和邀請連結","超級管理工具 / 所有註冊的人，唯讀"]', JSON.stringify(zb))
+    await zhCheck('Friends board')
+    await snap(p, 'zh-board-320')
+    await p.evaluate(() => [...document.querySelectorAll('.lb-seg button')][2]?.click())
+    await waitFor(p, () => /排行只計算/.test(document.querySelector('section.lb')?.innerText ?? '') && !!document.querySelector('table.lb-table'))
+    await zhCheck('Focus view with its explainer')
+    await p.evaluate(() => document.querySelector('.lb-gear')?.click())
+    await p.waitForSelector('.lb-settings', { timeout: 6000 })
+    await p.evaluate(() => document.querySelector('.lb-group button')?.click())
+    await zhCheck('Friends settings (leave group confirmation open)')
+    await snap(p, 'zh-settings-320')
+    await p.evaluate(() => document.querySelector('.lb-settings .lb-gear')?.click())
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+
+    await openAdmin(p)
+    await zhCheck('Admin tools list', '.lb-page')
+    await snap(p, 'zh-admin-list-320')
+    await openRow(p, 'members')
+    await waitFor(p, () => document.querySelectorAll('.lb-members-list li').length > 1)
+    await memberRow(p, 'Calm Panda')
+    await waitFor(p, () => !!document.querySelector('.lb-m-panel'))
+    await p.evaluate(() => document.querySelector('.lb-m-panel button[id^="lb-mact-rename-"]')?.click())
+    await waitFor(p, () => !!document.querySelector('.lb-rename'))
+    check('中文 Members: places line, tags and the rename form are in Chinese', await p.evaluate(() => /已使用 15 \/ 60 個名額。/.test(document.querySelector('.lb-members-page')?.innerText ?? '') && [...document.querySelectorAll('.lb-tag')].some((t) => t.textContent === '被檢舉') && /新暱稱/.test(document.querySelector('.lb-rename')?.innerText ?? '')))
+    await zhCheck('Members (a row expanded, renaming)', '.lb-page')
+    await snap(p, 'zh-admin-members-320')
+    await back()
+    await p.waitForSelector('#lb-admin-h', { timeout: 6000 })
+    await openRow(p, 'invite')
+    await p.waitForSelector('.lb-code-panel', { timeout: 6000 })
+    await p.evaluate(() => document.querySelector('[data-qr-toggle]')?.click())
+    await waitFor(p, () => !!document.querySelector('.lb-qr-img') || /QR/.test(document.querySelector('.lb-qr [role=status]')?.textContent ?? ''))
+    await p.evaluate(() => [...document.querySelectorAll('.lb-invite-page > .buttons button')].pop()?.click())
+    await waitFor(p, () => !!document.querySelector('.lb-invite-page .lb-confirm'))
+    await zhCheck('Invite link and code (QR code shown, rotate confirmation open)', '.lb-page')
+    await snap(p, 'zh-admin-invite-320')
+    await back()
+    await p.waitForSelector('#lb-admin-h', { timeout: 6000 })
+    await openRow(p, 'lessons')
+    await waitFor(p, () => !!document.querySelector('.lb-focus-admin .lb-pick li'), undefined, 8000)
+    check('中文 Weekly lessons: chips say 第 1 冊 · 第 1 課', await p.evaluate(() => [...document.querySelectorAll('.lb-chips li span')].some((s) => s.textContent === '第 1 冊 · 第 1 課')))
+    await zhCheck('Weekly lessons', '.lb-page')
+    await back()
+    await p.waitForSelector('#lb-admin-h', { timeout: 6000 })
+    await back()
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+
+    await openRow(p, 'super-tools')
+    await p.waitForSelector('#lb-super-h', { timeout: 6000 })
+    await waitFor(p, () => document.querySelectorAll('.lb-people > li').length === 50)
+    await p.evaluate(() => [...document.querySelectorAll('.lb-person')].find((b) => /Ben Learner/.test(b.textContent))?.click())
+    await waitFor(p, () => !!document.querySelector('.lb-person-detail'))
+    await p.evaluate(() => document.querySelector('.fb-inbox-toggle')?.click())
+    await waitFor(p, () => document.querySelectorAll('.fb-list li').length === 2)
+    const zs = await p.evaluate(() => ({ status: document.querySelector('.lb-super-status')?.textContent, pager: document.querySelector('.lb-pager [aria-current=page]')?.textContent, fb: document.querySelector('.fb-inbox [role=status]')?.textContent }))
+    check('中文 Super admin tools: "顯示第 1 到 50 位，共 61 位。", "第 1 頁，共 2 頁" and the inbox count', zs.status === '顯示第 1 到 50 位，共 61 位。' && zs.pager === '第 1 頁，共 2 頁' && zs.fb === '共 2 則，1 則未讀。', JSON.stringify(zs))
+    await zhCheck('Super admin tools (a person expanded, feedback inbox open)', '.lb-page')
+    await snap(p, 'zh-super-320')
+    await back()
+    await p.waitForSelector('table.lb-table', { timeout: 6000 })
+
+    // Settings > Account: the owner's Admins section and teacher requests
+    await p.evaluate(() => [...document.querySelectorAll('nav.tabs button')].find((b) => b.textContent === '設定')?.click())
+    await p.waitForSelector('.settings-home', { timeout: 8000 })
+    await p.evaluate(() => [...document.querySelectorAll('.settings-row')].find((r) => r.querySelector('.settings-row-title')?.textContent === '帳號')?.click())
+    await p.waitForSelector('.acct-admins', { timeout: 8000 })
+    await waitFor(p, () => !!document.querySelector('.acct-admins .acct-devices') && !!document.querySelector('.acct-requests p.note'))
+    await zhCheck('Settings > Account: Admins and Teacher requests', '.acct-admins')
+    await zctx.close()
   }
 
   for (let i = errors.length - 1; i >= errors0; i--) {

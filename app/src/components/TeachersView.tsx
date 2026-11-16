@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { TEACHER_ACCESS as T } from '../lib/labels'
+import { TEACHERS } from '../lib/l10n/friends'
 import { REQUEST_GUIDE_ID } from '../lib/helpGuides'
 import { useIsTeacher } from '../lib/useIsTeacher'
 import { SignIn } from './AccountPanel'
@@ -56,8 +57,8 @@ export function TeachersView({ onBack, onOpenFriends, onOpenHelp, onOpenGuide }:
       )}
       {canSignIn && signing && (
         <div className="teachers-signin account">
-          <h3 tabIndex={-1} ref={formHead}>Sign in with email</h3>
-          <p className="note">We only use your email to send you a sign-in code. Accounts are for ages 13 and up; we will ask you to confirm that when you sign in.</p>
+          <h3 tabIndex={-1} ref={formHead}>{TEACHERS.signInHeading}</h3>
+          <p className="note">{TEACHERS.signInNote}</p>
           <SignIn onDone={() => setSigning(false)} />
         </div>
       )}

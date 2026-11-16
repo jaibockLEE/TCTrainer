@@ -1,9 +1,12 @@
 import { useRef, useState } from 'react'
 import { AVATARS, AVATAR_NAMES } from '@shared'
+import { isZh } from '../lib/i18n'
+import { AVATAR_NAMES_ZH, INVITE } from '../lib/l10n/friends'
 import { avatarKeyTarget } from './leaderboardModel'
 import './leaderboard.css'
 
-const nameOf = (a: string) => AVATAR_NAMES[AVATARS.indexOf(a)] ?? 'emoji'
+const NAMES = isZh ? AVATAR_NAMES_ZH : AVATAR_NAMES
+const nameOf = (a: string) => NAMES[AVATARS.indexOf(a)] ?? INVITE.emoji
 
 /**
  * A compact emoji picker: a button showing the current emoji that expands to a radio group (one 44px option per
@@ -25,11 +28,11 @@ export function AvatarPicker({ id, value, onChange }: { id: string; value: strin
         onClick={() => setOpen(!open)}
       >
         <span aria-hidden="true" className="lb-avatar-current">{value}</span>
-        <span>Emoji: {nameOf(value)}. {open ? 'Close' : 'Change'}</span>
+        <span>{INVITE.emojiToggle(nameOf(value), open)}</span>
       </button>
       {open && (
         <div
-          id={`${id}-grid`} ref={groupRef} className="lb-avatar-grid" role="radiogroup" aria-label="Choose your emoji"
+          id={`${id}-grid`} ref={groupRef} className="lb-avatar-grid" role="radiogroup" aria-label={INVITE.chooseEmoji}
           onKeyDown={(e) => {
             if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); toggleRef.current?.focus(); return }
             const to = avatarKeyTarget(e.key, idx, AVATARS.length)
