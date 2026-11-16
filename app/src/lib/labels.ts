@@ -442,13 +442,14 @@ export const HELP = L({
   lessons: '勾選的課程裡的單字會用在複習和練習。點一課可以看它的單字。',
 })
 
-/** The seven Settings pages (UI redesign plan, section 2.2): ids are stable (deep links, history state), titles are what people read. */
+/** The eight Settings pages (UI redesign plan, section 2.2): ids are stable (deep links, history state), titles are what people read. */
 export const SETTINGS_PAGES = [
   { id: 'account', title: tr('Account', '帳號') },
   { id: 'goals', title: tr('Daily goal and reminders', '每日目標與提醒') },
   { id: 'lessons', title: tr('Lessons and books', '課程與課本') },
   { id: 'sound', title: tr('Sound and speech', '聲音與語音') },
-  { id: 'display', title: tr('Display', '顯示與語言') },
+  { id: 'display', title: tr('Display', '顯示') },
+  { id: 'language', title: tr('Language', '語言') },
   { id: 'data', title: tr('Your data', '你的資料') },
   { id: 'help', title: tr('Help and about', '說明與關於') },
 ] as const

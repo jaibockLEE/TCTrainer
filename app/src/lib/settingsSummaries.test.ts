@@ -31,9 +31,9 @@ describe('settingsSummaries', () => {
     expect(settingsSummaries(base, { config: { accounts: true }, status: 'expired' }).account).toMatch(/Sign in again/)
     expect(settingsSummaries(base, { config: { accounts: false }, status: 'signed-out' }).account).toBeNull()
   })
-  it('lists all seven pages in order, hiding Account when accounts are off', () => {
+  it('lists all eight pages in order, hiding Account when accounts are off', () => {
     const rows = visibleSettingsPages(settingsSummaries(base, out))
-    expect(rows.map((r) => r.title)).toEqual(['Account', 'Daily goal and reminders', 'Lessons and books', 'Sound and speech', 'Display', 'Your data', 'Help and about'])
+    expect(rows.map((r) => r.title)).toEqual(['Account', 'Daily goal and reminders', 'Lessons and books', 'Sound and speech', 'Display', 'Language', 'Your data', 'Help and about'])
     expect(rows.every((r) => r.summary.length > 0)).toBe(true)
     expect(visibleSettingsPages(settingsSummaries(base, { config: { accounts: false }, status: 'signed-out' })).map((r) => r.id)).toEqual(SETTINGS_PAGES.map((p) => p.id).slice(1))
   })

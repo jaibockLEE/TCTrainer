@@ -192,18 +192,25 @@ export function DisplayPage() {
         <Check checked={s.showWeekly} disabled={!s.showXp} onChange={(v) => updateSettings({ showWeekly: v })}>{tr("Show weekly goal", "顯示每週目標")}</Check>
         <Check checked={s.showMastery} onChange={(v) => updateSettings({ showMastery: v })}>{tr("Show mastery", "顯示熟練度")}</Check>
       </fieldset>
-      <fieldset>
-        <legend><h3 className="legend-h" lang="en">App language · <span lang="zh-TW">介面語言</span></h3></legend>
-        {UI_LANGS.map((l) => (
-          <label key={l.id} className="radio" lang={l.id === 'en' ? 'en' : 'zh-TW'}>
-            <input type="radio" name="ui-lang" checked={(s.uiLang ?? 'en') === l.id} data-ui-lang={l.id} onChange={() => switchUiLang(l.id)} />
-            {l.label}
-          </label>
-        ))}
-        <p className="note small">{tr('Menus and buttons switch language and the app restarts. Lesson content stays as it is in the books. The Chinese wording is new, so some screens are still in English.', '選單和按鈕會換成這個語言，App 會重新開啟。課程內容和課本一樣，不會改變。中文介面剛開始翻譯，有些畫面還是英文。')}</p>
-      </fieldset>
       <p className="note small">{tr("The colors follow your phone or computer's light or dark setting.", '顏色會跟著手機或電腦的淺色或深色設定。')}</p>
     </>
+  )
+}
+
+/** The interface language, a Settings page of its own (between Display and Your data). Each choice is written in its own language. */
+export function LanguagePage() {
+  const s = useSettings()
+  return (
+    <fieldset>
+      <legend><h3 className="legend-h" lang="en">App language · <span lang="zh-TW">介面語言</span></h3></legend>
+      {UI_LANGS.map((l) => (
+        <label key={l.id} className="radio" lang={l.id === 'en' ? 'en' : 'zh-TW'}>
+          <input type="radio" name="ui-lang" checked={(s.uiLang ?? 'en') === l.id} data-ui-lang={l.id} onChange={() => switchUiLang(l.id)} />
+          {l.label}
+        </label>
+      ))}
+      <p className="note small">{tr('Menus and buttons switch language and the app restarts. Lesson content stays as it is in the books. The Chinese wording is new, so some screens are still in English.', '選單和按鈕會換成這個語言，App 會重新開啟。課程內容和課本一樣，不會改變。中文介面剛開始翻譯，有些畫面還是英文。')}</p>
+    </fieldset>
   )
 }
 

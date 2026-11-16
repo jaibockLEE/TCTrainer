@@ -1,4 +1,4 @@
-// Settings: a list of seven groups with a live one-line summary each, one short page per group (own heading, Back to the list,
+// Settings: a list of eight groups with a live one-line summary each, one short page per group (own heading, Back to the list,
 // Escape / browser Back / tab tap all return), every control that used to sit on the one long page is still reachable (checklist),
 // the deep links (Change goal, weekly goal, account, backup, help) land on the right page, the Replay-the-intro row, confirmation
 // dialogs keep their focus behaviour, and the layout holds at 320/390 in light and dark and at 200% text. Accounts use the fake server
@@ -10,7 +10,7 @@ import { headingOutline, smallTargets } from './a11y.mjs'
 import { checkFits } from './overflow.mjs'
 
 const TAG = 'SET'
-const GROUPS = ['Account', 'Daily goal and reminders', 'Lessons and books', 'Sound and speech', 'Display', 'Your data', 'Help and about']
+const GROUPS = ['Account', 'Daily goal and reminders', 'Lessons and books', 'Sound and speech', 'Display', 'Language', 'Your data', 'Help and about']
 
 /**
  * Every control label of the old single page, and the page it moved to. A label must be found on that page (and nowhere else).
@@ -25,6 +25,7 @@ const CHECKLIST = {
     'Voice', 'Tone checking (Speaking)', 'Relaxed', 'Normal', 'Strict', 'Include full sentences in Speaking practice', 'Check words by voice', 'Reset voice calibration',
   ],
   'Display': ['Pronunciation guide', 'Pinyin', 'Zhuyin', 'Pinyin + Zhuyin', 'Color syllables by tone', 'Show XP and levels', 'Show weekly goal', 'Show mastery'],
+  'Language': ['App language', 'English', '繁體中文（台灣）'],
   'Your data': ['Download a backup', 'Restore from a backup', 'Reset progress'],
   'Help and about': ['Help and guides', 'Replay the intro', 'Version'],
 }
@@ -71,13 +72,13 @@ export async function settings() {
     const { page } = await boot(ctx)
     await openSettings(page)
     const rows = await rowsOf(page)
-    check('the list shows the seven groups in order', JSON.stringify(rows.map((r) => r.title)) === JSON.stringify(GROUPS), JSON.stringify(rows.map((r) => r.title)))
+    check('the list shows the eight groups in order', JSON.stringify(rows.map((r) => r.title)) === JSON.stringify(GROUPS), JSON.stringify(rows.map((r) => r.title)))
     const sub = Object.fromEntries(rows.map((r) => [r.title, r.sub]))
-    check('each row has a live one-line summary of its current state', rows.length === 7 && rows.every((r) => (r.sub ?? '').length > 3), JSON.stringify(sub))
+    check('each row has a live one-line summary of its current state', rows.length === 8 && rows.every((r) => (r.sub ?? '').length > 3), JSON.stringify(sub))
     check('summaries: Not signed in / Goal: 20 answers a day · Reminders off / Sound on · Speech check on / Pinyin',
       sub['Account'] === 'Not signed in' && sub['Daily goal and reminders'] === 'Goal: 20 answers a day · Reminders off' && /^Sound on · Speech check (on|off)$/.test(sub['Sound and speech']) && /^Pinyin · Tone colors on$/.test(sub['Display']) && /^10 new words a day · Hearts on$/.test(sub['Lessons and books']), JSON.stringify(sub))
     check('rows are real buttons in a list, 64px or taller, described by their summary, chevron hidden from screen readers',
-      rows.every((r) => r.h >= 64 && r.describedBy === r.subId) && (await page.$$eval('ul.settings-rows > li > button.settings-row', (b) => b.length)) === 7 && (await page.$$eval('.settings-chev', (c) => c.every((x) => x.getAttribute('aria-hidden') === 'true'))))
+      rows.every((r) => r.h >= 64 && r.describedBy === r.subId) && (await page.$$eval('ul.settings-rows > li > button.settings-row', (b) => b.length)) === 8 && (await page.$$eval('.settings-chev', (c) => c.every((x) => x.getAttribute('aria-hidden') === 'true'))))
     const ho = await page.evaluate(headingOutline)
     check('list: one h1 (the app title), h2 Settings, no skipped levels', ho.h1 === 1 && ho.jumps.length === 0 && ho.titles.includes('Settings'), JSON.stringify(ho))
     check('list: Settings is the current tab', (await page.$eval('nav.tabs [aria-current="page"]', (b) => b.textContent)) === 'Settings')
@@ -111,7 +112,7 @@ export async function settings() {
     const { page } = await boot(ctx, { accounts: false })
     await openSettings(page)
     const titles = (await rowsOf(page)).map((r) => r.title)
-    check('accounts off on the server: no Account row (six rows)', JSON.stringify(titles) === JSON.stringify(GROUPS.slice(1)), JSON.stringify(titles))
+    check('accounts off on the server: no Account row (seven rows)', JSON.stringify(titles) === JSON.stringify(GROUPS.slice(1)), JSON.stringify(titles))
     await page.close()
   }
 
@@ -268,9 +269,9 @@ export async function settings() {
   // ---- App language: Display -> 繁體中文 restarts the app in Chinese (menus), and back to English ------------------------
   {
     const { page } = await boot(ctx)
-    await openSettings(page, 'Display')
+    await openSettings(page, 'Language')
     const langs = await page.$$eval('input[name="ui-lang"]', (is) => is.map((i) => ({ id: i.dataset.uiLang, on: i.checked, label: i.closest('label')?.textContent?.trim() })))
-    check('Display has an App language choice, English chosen at first', langs.length === 2 && langs[0].on && langs[0].label === 'English' && /繁體中文/.test(langs[1].label ?? ''), JSON.stringify(langs))
+    check('Language (its own Settings page, between Display and Your data) has the App language choice, English chosen at first', langs.length === 2 && langs[0].on && langs[0].label === 'English' && /繁體中文/.test(langs[1].label ?? ''), JSON.stringify(langs))
     await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('input[data-ui-lang="zh-TW"]')])
     await page.waitForSelector('nav.tabs', { timeout: 10000 })
     const zh = await page.evaluate(() => ({
@@ -281,8 +282,8 @@ export async function settings() {
     await page.click('nav.tabs button:last-child')
     await page.waitForSelector('.settings-home', { timeout: 5000 })
     const zhRows = await rowsOf(page)
-    check('the Settings list is in Chinese, the Display row names the language', (await page.$eval('#settings-h', (e) => e.textContent)) === '設定' && zhRows.some((r) => r.title === '顯示與語言' && /繁體中文/.test(r.sub ?? '')), JSON.stringify(zhRows.map((r) => [r.title, r.sub])))
-    await page.click('[data-settings-row="display"]')
+    check('the Settings list is in Chinese, with 語言 between 顯示 and 你的資料 naming the language', (await page.$eval('#settings-h', (e) => e.textContent)) === '設定' && zhRows.findIndex((r) => r.title === '語言') === zhRows.findIndex((r) => r.title === '顯示') + 1 && zhRows.some((r) => r.title === '語言' && /繁體中文/.test(r.sub ?? '')) && zhRows[zhRows.findIndex((r) => r.title === '語言') + 1]?.title === '你的資料', JSON.stringify(zhRows.map((r) => [r.title, r.sub])))
+    await page.click('[data-settings-row="language"]')
     await page.waitForSelector('input[data-ui-lang="en"]', { timeout: 5000 })
     await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('input[data-ui-lang="en"]')])
     await page.waitForSelector('nav.tabs', { timeout: 10000 })

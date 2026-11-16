@@ -26,7 +26,7 @@ function finder(target) {
 void finder
 
 /** English Settings page titles -> page ids (app/src/lib/labels.ts SETTINGS_PAGES). */
-const SETTINGS_IDS = { 'Account': 'account', 'Daily goal and reminders': 'goals', 'Lessons and books': 'lessons', 'Sound and speech': 'sound', 'Display': 'display', 'Your data': 'data', 'Help and about': 'help' }
+const SETTINGS_IDS = { 'Account': 'account', 'Daily goal and reminders': 'goals', 'Lessons and books': 'lessons', 'Sound and speech': 'sound', 'Display': 'display', 'Language': 'language', 'Your data': 'data', 'Help and about': 'help' }
 
 /**
  * @param {import('puppeteer').Browser} browser

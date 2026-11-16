@@ -28,7 +28,8 @@ describe('i18n', () => {
     expect(labels.STUDY_TABS.today).toBe('今天')
     expect(labels.dueLabel(3)).toBe('複習 3 個到期單字')
     expect(labels.CAMERA.chosen(2)).toBe('已選 2 個字')
-    expect(labels.settingsTitle('display')).toBe('顯示與語言')
+    expect(labels.settingsTitle('display')).toBe('顯示')
+    expect(labels.settingsTitle('language')).toBe('語言')
     // Every string in the Chinese labels is non-empty (nothing was left blank).
     const walk = (v: unknown): string[] => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(walk) : []
     for (const k of ['TABS', 'CAMERA', 'HANDWRITING', 'TOOLS', 'TERMS', 'READ_OUT', 'BUTTONS', 'HELP', 'WEEKLY', 'TEACHER', 'SKILL_DRILLS'] as const) {

@@ -4,7 +4,7 @@ import { TABS, type SettingsPage } from '../lib/labels'
 import { useSettings } from '../lib/settings'
 import { settingsSummaries, settingsTarget, visibleSettingsPages } from '../lib/settingsSummaries'
 import { SETTINGS_FOCUS_KEY } from './settingsFocus'
-import { AccountPage, DataPage, DisplayPage, GoalsPage, HelpPage, LessonsPage, SettingsPageShell, SoundPage } from './SettingsPages'
+import { AccountPage, DataPage, DisplayPage, GoalsPage, HelpPage, LanguagePage, LessonsPage, SettingsPageShell, SoundPage } from './SettingsPages'
 import './progress.css'
 import './settings.css'
 
@@ -92,6 +92,7 @@ export function SettingsView({ page, onPage, onOpenHelp, onOpenTeachers }: Props
         {page === 'lessons' && <LessonsPage />}
         {page === 'sound' && <SoundPage />}
         {page === 'display' && <DisplayPage />}
+        {page === 'language' && <LanguagePage />}
         {page === 'data' && <DataPage />}
         {page === 'help' && <HelpPage onOpenHelp={onOpenHelp} onOpenTeachers={onOpenTeachers} accountsOn={auth.config.accounts} />}
       </SettingsPageShell>

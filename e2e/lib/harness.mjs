@@ -178,7 +178,7 @@ export async function clickText(page, t, sel = 'button') {
 }
 /**
  * Opens Settings from the tab bar and, with a group, that group's page ('Account', 'Daily goal and reminders', 'Lessons and books',
- * 'Sound and speech', 'Display', 'Your data', 'Help and about'). Without a group it ends on the list. Safe from anywhere, including from
+ * 'Sound and speech', 'Display', 'Language', 'Your data', 'Help and about'). Without a group it ends on the list. Safe from anywhere, including from
  * inside a Settings page (the tab returns to the list first).
  */
 export async function openSettings(page, group) {

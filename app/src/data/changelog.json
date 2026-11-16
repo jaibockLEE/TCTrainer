@@ -1,10 +1,11 @@
 [
   {
     "date": "2026-11-15",
-    "title": "Invite with a QR code",
+    "title": "Invite with a QR code, and a Language page",
     "items": [
       "Group admins can show the invite link as a QR code. People in the room scan it with their phone camera to join.",
-      "You can also save the QR code as a picture to print or put on a slide."
+      "You can also save the QR code as a picture to print or put on a slide.",
+      "The app language now has its own place in Settings, called Language, right after Display."
     ]
   },
   {

@@ -1,4 +1,4 @@
-// App language (Settings -> Display), the guides' language switch on the Help page, and Send feedback (the Feedback link at the top
+// App language (Settings -> Language), the guides' language switch on the Help page, and Send feedback (the Feedback link at the top
 // of Study). Nothing here is tapped that would reload the app (the language choice) or need the server (Send).
 // The Feedback page is not translated yet: in the Chinese guide its words keep their English labels (named in 「」).
 export default {
@@ -19,10 +19,10 @@ export default {
       shot: 'settings', tap: { text: 'Settings', sel: 'nav.tabs button', exact: true, zh: '設定' },
     },
     {
-      caption: 'Tap Display.',
-      detail: 'Display and language has the pronunciation guide, tone colors and the app language.',
-      zh: { caption: '點「顯示與語言」。', detail: '「顯示與語言」裡有發音標示、聲調顏色和介面語言。' },
-      shot: 'display', tap: '[data-settings-row="display"]',
+      caption: 'Tap Language.',
+      detail: 'Language is its own page in Settings, between Display and Your data.',
+      zh: { caption: '點「語言」。', detail: '「語言」在「設定」裡，位在「顯示」和「你的資料」中間。' },
+      shot: 'display', tap: '[data-settings-row="language"]',
     },
     {
       caption: 'Under App language, choose English or 繁體中文. The app restarts in that language.',
@@ -46,8 +46,8 @@ export default {
     {
       caption: 'Choose English or 中文 here. The guides, videos and PDFs come in both.',
       say: 'Choose English or Chinese here. The guides, videos and PDFs come in both.',
-      detail: 'This only changes the guides. The app language is in Settings, under Display.',
-      zh: { caption: '在這裡選「English」或「中文」。教學、影片和 PDF 都有兩種語言。', detail: '這裡只會改變教學的語言。App 的語言在「設定」的「顯示與語言」裡。' },
+      detail: 'This only changes the guides. The app language is in Settings, under Language.',
+      zh: { caption: '在這裡選「English」或「中文」。教學、影片和 PDF 都有兩種語言。', detail: '這裡只會改變教學的語言。App 的語言在「設定」的「語言」裡。' },
       shot: 'guide-language', highlight: '.help-lang',
       before: (h) => h.waitFor('.help-lang'),
     },
