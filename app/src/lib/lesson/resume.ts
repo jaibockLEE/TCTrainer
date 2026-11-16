@@ -6,7 +6,6 @@
 // snapshots cannot be read any more; otherwise make parseSnapshot/restoreState fill a default for the new field.
 // Light on purpose (types only from the runner): the lesson page and the Home panel import it.
 import { useEffect, useState } from 'react'
-import { tr } from '../i18n'
 import { db, type LessonRunRow } from '../db'
 import type { RunState } from './runner'
 import type { PlanStep, WriteRep } from './steps'
