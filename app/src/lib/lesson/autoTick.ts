@@ -1,4 +1,5 @@
 // After a flawless guided lesson, the next lesson in sequence joins the study list (the ticked lessons). Pure.
+import { LESSON_SUMMARY } from '../l10n/lesson'
 import { lessonKey } from '../vocab'
 import type { LessonIndexEntry } from './load'
 import { sortIndex } from './next'
@@ -36,4 +37,4 @@ export function lessonToAutoTick(
 
 /** "Lesson 3", or "Book 2 lesson 1" when the lesson is in another book than the one just finished. */
 export const tickedLabel = (next: Pick<LessonIndexEntry, 'book' | 'lesson'>, doneBook: number): string =>
-  next.book === doneBook ? `Lesson ${next.lesson}` : `Book ${next.book} lesson ${next.lesson}`
+  next.book === doneBook ? LESSON_SUMMARY.lesson(next.lesson) : LESSON_SUMMARY.bookLesson(next.book, next.lesson)

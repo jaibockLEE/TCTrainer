@@ -142,6 +142,7 @@ export const RULES = [
   ['e2e/lib/lesson.mjs', ['lesson']],
   ['e2e/lib/pinyinpick.mjs', ['lesson']], // run by the lesson suite
   ['e2e/lib/hearts.mjs', ['lesson']], // run by the lesson suite
+  ['e2e/lib/lessonzh.mjs', ['lesson']], // run by the lesson suite (the lesson in Chinese)
   ['e2e/lib/practicesfx.mjs', ['lesson']], // run by the lesson suite
   ['e2e/lib/home.mjs', ['home']],
   ['e2e/lib/xp.mjs', ['xp']],

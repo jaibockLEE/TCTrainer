@@ -52,6 +52,7 @@ import { Reading } from '../../Reading'
 import { MarkedReading } from '../MarkedReading'
 import type { TileStatus } from '../../../lib/lesson/tiles'
 import { isPunctTile, MISSING_LABEL, PUNCT_TILE_LABEL, TILE_LABEL } from '../../../lib/lesson/tiles'
+import { LESSON_STEP as T } from '../../../lib/l10n/lesson'
 import './steps.css'
 
 export type { StepResponse, Verdict }
@@ -224,7 +225,7 @@ export function SegLine({ segs, blank, fill, fillState, showReading = true, read
       <p className="st-sentence" lang="zh-TW">
         {segs.map((s, i) =>
           i === blank
-            ? <span key={i} className={`st-blank ${fill ? `st-${fillState ?? 'selected'}` : ''}`} role="img" aria-label={fill ?? 'blank'}>{fill ?? '   '}</span>
+            ? <span key={i} className={`st-blank ${fill ? `st-${fillState ?? 'selected'}` : ''}`} role="img" aria-label={fill ?? T.blank}>{fill ?? '   '}</span>
             : <span key={i}>{s.h}</span>,
         )}
       </p>
@@ -239,7 +240,7 @@ export function Prompt({ children, focusRef }: { children: ReactNode; focusRef: 
 }
 
 /** Round play button. */
-export function PlayButton({ onClick, label = 'Play audio', busy = false, large = false, slow = false }: {
+export function PlayButton({ onClick, label = T.playAudio, busy = false, large = false, slow = false }: {
   onClick: () => void
   label?: string
   busy?: boolean
@@ -257,8 +258,8 @@ export function PlayButton({ onClick, label = 'Play audio', busy = false, large 
 export function ClipControls({ clip }: { clip: ReturnType<typeof useClip> }) {
   return (
     <div className="st-clip-controls">
-      <PlayButton large busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label={clip.replays === 0 ? 'Play audio' : 'Replay audio'} />
-      <PlayButton busy={clip.playing === 'slow'} slow onClick={() => clip.replay(true)} label="Play slowly" />
+      <PlayButton large busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label={clip.replays === 0 ? T.playAudio : T.replayAudio} />
+      <PlayButton busy={clip.playing === 'slow'} slow onClick={() => clip.replay(true)} label={T.playSlowly} />
     </div>
   )
 }
@@ -267,7 +268,7 @@ export function ClipControls({ clip }: { clip: ReturnType<typeof useClip> }) {
 export function TextHint({ hint, children }: { hint: ReturnType<typeof useTextHint>; children: ReactNode }) {
   return (
     <div className="st-hint">
-      {hint.available && <button type="button" className="secondary st-hint-btn" onClick={hint.reveal}>Show text</button>}
+      {hint.available && <button type="button" className="secondary st-hint-btn" onClick={hint.reveal}>{T.showText}</button>}
       {hint.shown && <div className="st-transcript" role="note">{children}</div>}
     </div>
   )
@@ -293,8 +294,8 @@ export function OptionButton({ index, state = 'idle', disabled, onClick, childre
     >
       {index !== undefined && <span className="choice-key" aria-hidden="true">{index + 1}</span>}
       <span className="st-option-body">{children}</span>
-      {state === 'right' && <span className="st-mark" role="img" aria-label="correct">✓</span>}
-      {state === 'wrong' && <span className="st-mark" role="img" aria-label="incorrect">✗</span>}
+      {state === 'right' && <span className="st-mark" role="img" aria-label={T.correct}>✓</span>}
+      {state === 'wrong' && <span className="st-mark" role="img" aria-label={T.incorrect}>✗</span>}
     </button>
   )
 }
@@ -348,8 +349,8 @@ export function TileButton({ seg, onClick, disabled, state = 'idle', showReading
   status?: TileStatus
 }) {
   const punct = isPunctTile(seg)
-  const label = status ? `${seg.h}, ${(punct ? PUNCT_TILE_LABEL : TILE_LABEL)[status]}`
-    : missing ? `${seg.h}, ${punct ? 'punctuation mark, ' : ''}${MISSING_LABEL}` : punct ? `${seg.h}, punctuation mark` : seg.h
+  const label = status ? `${seg.h}${T.sep}${(punct ? PUNCT_TILE_LABEL : TILE_LABEL)[status]}`
+    : missing ? `${seg.h}${T.sep}${punct ? `${T.punctuation}${T.sep}` : ''}${MISSING_LABEL}` : punct ? `${seg.h}${T.sep}${T.punctuation}` : seg.h
   return (
     <button
       type="button"

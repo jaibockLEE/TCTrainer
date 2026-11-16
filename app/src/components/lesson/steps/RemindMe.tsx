@@ -4,6 +4,7 @@ import type { ClipPlayer } from '../../../lib/lesson/clips'
 import type { LessonFile } from '../../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../../lib/vocab'
 import { WordCard } from '../WordCard'
+import { LESSON_STEP as T } from '../../../lib/l10n/lesson'
 
 export function useRemind() {
   const [used, setUsed] = useState(false)
@@ -26,11 +27,11 @@ export function RemindMe({ remind, wordIds, lesson, player, graded }: {
     <div className="st-remind">
       {!remind.used && !graded && (
         <button type="button" className="secondary st-hint-btn st-remind-btn" onClick={remind.open}>
-          Remind me <span className="st-remind-sub">(no heart lost, but no XP)</span>
+          {T.remind} <span className="st-remind-sub">{T.remindSub}</span>
         </button>
       )}
       {remind.used && (
-        <div className="st-remind-cards" role="note" aria-label="Word reminder">
+        <div className="st-remind-cards" role="note" aria-label={T.reminder}>
           {words.map((w) => <WordCard key={w.id} word={w} lesson={lesson} player={player} compact={words.length > 1} />)}
         </div>
       )}

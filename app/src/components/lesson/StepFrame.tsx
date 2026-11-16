@@ -9,7 +9,7 @@ import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
 import type { AlmostKind, Verdict } from '../../lib/lesson/grade'
 import { ALMOST, HEADINGS } from '../../lib/labels'
-import { PICK_FAULT_NOTE } from '../../lib/pinyinPick'
+import { LESSON_FRAME as F, LESSON_PICK_FAULT } from '../../lib/l10n/lesson'
 import type { ExerciseStep } from '../../lib/lesson/steps'
 import { answerPinyin } from '../../lib/lesson/tiles'
 import type { LessonFile } from '../../lib/lesson/types'
@@ -83,8 +83,8 @@ export function StepFrame({ progress, mistakes, maxHearts, showHearts, answered,
     <div className="guided">
       <h1 className="sr-only">{HEADINGS.lessonPageH1}</h1>
       <header className="gl-top">
-        <button type="button" className="ghost gl-exit" onClick={() => setOpen(true)} aria-label="Leave lesson">✕</button>
-        <div className="gl-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+        <button type="button" className="ghost gl-exit" onClick={() => setOpen(true)} aria-label={F.leaveLesson}>✕</button>
+        <div className="gl-bar" role="progressbar" aria-label={F.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <span style={{ width: `${pct}%` }} />
         </div>
         {showHearts && <Hearts mistakes={mistakes} max={maxHearts} />}
@@ -93,13 +93,13 @@ export function StepFrame({ progress, mistakes, maxHearts, showHearts, answered,
       <div className="gl-body" ref={body}>{children}</div>
       {footer}
       <dialog ref={dialog} className="gl-dialog" onClose={() => setOpen(false)} aria-labelledby="gl-leave-title">
-        <h2 id="gl-leave-title">Leave this lesson?</h2>
+        <h2 id="gl-leave-title">{F.leaveTitle}</h2>
         <p>{answered
-          ? "Your progress is saved — resume any time. This lesson won't be marked complete until you finish it."
-          : 'You have not answered anything yet.'}</p>
+          ? F.leaveSaved
+          : F.leaveNothing}</p>
         <div className="gl-dialog-actions">
-          <button type="button" className="secondary" autoFocus onClick={() => setOpen(false)}>Keep going</button>
-          <button type="button" className="danger" onClick={() => { setOpen(false); onExit() }}>Leave</button>
+          <button type="button" className="secondary" autoFocus onClick={() => setOpen(false)}>{F.keepGoing}</button>
+          <button type="button" className="danger" onClick={() => { setOpen(false); onExit() }}>{F.leave}</button>
         </div>
       </dialog>
     </div>
@@ -236,29 +236,29 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
   const ok = verdict.correct
   // A speak-line with partial credit: calm wording, no cross, and the score.
   const almost = !ok && verdict.partial === true
-  const title = ok ? 'Correct!' : almost ? 'Almost there' : 'Not quite'
+  const title = ok ? F.correctTitle : almost ? F.almost : F.notQuite
   return (
-    <div className={`gl-sheet ${ok ? 'gl-sheet-right' : 'gl-sheet-wrong'}`} role="group" aria-label={ok ? 'Correct' : almost ? 'Almost there' : 'Not quite'}>
+    <div className={`gl-sheet ${ok ? 'gl-sheet-right' : 'gl-sheet-wrong'}`} role="group" aria-label={ok ? F.correct : almost ? F.almost : F.notQuite}>
       <p className="gl-sheet-title">
         <span aria-hidden="true">{ok ? '✓' : almost ? '≈' : '✗'}</span> {title}
-        {replay && <button type="button" className="gl-mini" onClick={replay} aria-label="Play again">🔊</button>}
+        {replay && <button type="button" className="gl-mini" onClick={replay} aria-label={F.playAgain}>🔊</button>}
       </p>
       {(!ok || step.type === 'word-order') && (
         <p className="gl-sheet-answer">
-          {step.type === 'match-pairs' ? 'Pairs: ' : 'Answer: '}
+          {step.type === 'match-pairs' ? F.pairs : F.answer}
           <strong><Expected step={step} verdict={verdict} lesson={lesson} /></strong>
         </p>
       )}
-      {verdict.nearMiss && <p className="gl-sheet-note">Right words, wrong order.</p>}
-      {verdict.pinyinFault && <p className="gl-sheet-note">{PICK_FAULT_NOTE[verdict.pinyinFault]}</p>}
-      {almost && <p className="gl-sheet-note">Score {verdict.score}. Partial credit, and no heart lost.</p>}
+      {verdict.nearMiss && <p className="gl-sheet-note">{F.nearMiss}</p>}
+      {verdict.pinyinFault && <p className="gl-sheet-note">{LESSON_PICK_FAULT[verdict.pinyinFault]}</p>}
+      {almost && <p className="gl-sheet-note">{F.partial(verdict.score)}</p>}
       {step.type === 'match-pairs' && verdict.mistakes !== undefined && verdict.mistakes > 0 && (
-        <p className="gl-sheet-note">{verdict.mistakes} wrong pairing{verdict.mistakes === 1 ? '' : 's'}.</p>
+        <p className="gl-sheet-note">{F.wrongPairings(verdict.mistakes)}</p>
       )}
-      {step.explain && <p className="gl-sheet-note"><Mixed text={step.explain} /></p>}
-      {!ok && retry && <p className="gl-sheet-note">{step.type === 'vocab-choice' && step.drill ? 'This one will come back next.' : 'This one will come back later.'}</p>}
-      {heartLost && <p className="gl-sheet-note">{heartEvent === 'broken' ? 'Your heart broke.' : 'Your heart cracked.'}</p>}
-      <button ref={button} type="button" className="primary gl-continue" onClick={go}>Continue</button>
+      {step.explain && <p className="gl-sheet-note" data-content=""><Mixed text={step.explain} /></p>}
+      {!ok && retry && <p className="gl-sheet-note">{step.type === 'vocab-choice' && step.drill ? F.backNext : F.backLater}</p>}
+      {heartLost && <p className="gl-sheet-note">{heartEvent === 'broken' ? F.heartBroke : F.heartCracked}</p>}
+      <button ref={button} type="button" className="primary gl-continue" onClick={go}>{F.continue}</button>
     </div>
   )
 }

@@ -7,6 +7,7 @@ import {
 import { hearts } from './hearts.mjs'
 import { practiceSounds } from './practicesfx.mjs'
 import { pinyinPick } from './pinyinpick.mjs'
+import { lessonChinese } from './lessonzh.mjs'
 
 // ---- dialogue + audio checks -----------------------------------------------------
 async function dialogueChecks(page, lessonJson, netAudio) {
@@ -569,6 +570,8 @@ await page.click('.guided-card .primary')
   await practiceSounds(fresh)
   await fresh.close()
   await ctx.close()
+  // The same lesson in 繁體中文: no English interface left (its own fresh context: new words, full hearts).
+  await lessonChinese(browser)
 }
 
 /**

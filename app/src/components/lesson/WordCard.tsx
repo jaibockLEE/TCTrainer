@@ -8,6 +8,7 @@ import type { LessonFile } from '../../lib/lesson/types'
 import { speakableText, type Word } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { Hanzi, Mixed } from './steps/common'
+import { LESSON_TEACH as T } from '../../lib/l10n/lesson'
 
 export function WordCard({ word, lesson, player, heard, onHear, compact = false }: {
   word: Word
@@ -37,22 +38,22 @@ export function WordCard({ word, lesson, player, heard, onHear, compact = false 
   return (
     <div className="gl-word" data-heard={heard ? 'true' : undefined}>
       <div className="gl-word-top">
-        <button type="button" className="gl-word-tap gl-hear" onClick={() => hear(false)} aria-label={`${word.hanzi} ${word.pinyin} ${word.english}. Tap to hear`}>
+        <button type="button" className="gl-word-tap gl-hear" onClick={() => hear(false)} aria-label={T.tapToHear(word.hanzi, word.pinyin, word.english)}>
           <Hanzi text={word.hanzi} className="gl-hanzi-lg" />
           <Reading pinyin={word.pinyin} />
           <span className="gl-english"><Mixed text={word.english} /></span>
         </button>
         <div className="gl-word-audio">
-          <button type="button" className="gl-mini gl-hear-normal" onClick={() => hear(false)} aria-label={`Play ${word.hanzi}`} title="Play">
+          <button type="button" className="gl-mini gl-hear-normal" onClick={() => hear(false)} aria-label={T.playWord(word.hanzi)} title={T.play}>
             <span aria-hidden="true">▶</span>
           </button>
-          <button type="button" className="gl-mini gl-hear-slow" onClick={() => hear(true)} aria-label={`Hear ${word.hanzi} slowly`}>🐢</button>
-          {heard && <span className="gl-heard" role="img" aria-label="heard">✓</span>}
+          <button type="button" className="gl-mini gl-hear-slow" onClick={() => hear(true)} aria-label={T.slowly(word.hanzi)}>🐢</button>
+          {heard && <span className="gl-heard" role="img" aria-label={T.heard}>✓</span>}
         </div>
       </div>
       {note && <p className="gl-tone">{note}</p>}
       {!compact && chars && (
-        <ul className="gl-chars" aria-label="Characters in this word">
+        <ul className="gl-chars" aria-label={T.chars}>
           {chars.map((c, i) => (
             <li key={i}>
               <Hanzi text={c.ch} className="gl-hanzi-md" />
@@ -64,10 +65,10 @@ export function WordCard({ word, lesson, player, heard, onHear, compact = false 
       )}
       {!compact && lines.length > 0 && (
         <div className="gl-uses">
-          <p className="gl-uses-title">In the conversation</p>
+          <p className="gl-uses-title">{T.inConversation}</p>
           {lines.map((u, i) => (
             <div key={u.line.id} className="gl-use">
-              <button type="button" className="play small" onClick={() => playLine(i)} aria-label={`Play line: ${u.line.english}`}>▶</button>
+              <button type="button" className="play small" onClick={() => playLine(i)} aria-label={T.playLine(u.line.english)}>▶</button>
               <div className="gl-use-main">
                 <span className="gl-use-hanzi" lang="zh-TW">
                   {u.parts.map((p, k) => (p.hit ? <mark key={k}>{p.text}</mark> : <span key={k}>{p.text}</span>))}

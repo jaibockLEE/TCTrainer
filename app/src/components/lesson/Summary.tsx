@@ -15,6 +15,7 @@ import { movedUpView, wordsMovedUp } from '../masteryView'
 import { goalLine } from '../progressModel'
 import { Reading } from '../Reading'
 import { CountUp, RunXp } from '../RunXp'
+import { LESSON_SUMMARY as T } from '../../lib/l10n/lesson'
 import '../mastery.css'
 
 const duration = (ms: number) => {
@@ -64,13 +65,13 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
   return (
     <section className="gl-summary" aria-labelledby="gl-sum-title">
       {completion && <Celebration completion={completion} onClose={onCloseCelebration} />}
-      <h1 id="gl-sum-title">{partial ? 'Lesson ended early' : 'Lesson complete!'}</h1>
-      <p className="note">{title}{partial ? ' · This lesson is not marked complete yet. Your progress is saved — resume any time.' : ''}</p>
+      <h1 id="gl-sum-title">{partial ? T.endedEarly : T.complete}</h1>
+      <p className="note">{title}{partial ? T.partialNote : ''}</p>
 
       <ul className={`gl-stats${showXp ? '' : ' two'}`}>
-        <li><strong>{summary.graded ? `${pct}%` : '-'}</strong><span>first try</span></li>
+        <li><strong>{summary.graded ? `${pct}%` : '-'}</strong><span>{T.firstTry}</span></li>
         {showXp && <li><strong>{known ? <CountUp value={gained} /> : '…'}</strong><span>XP</span></li>}
-        <li><strong>{duration(summary.durationMs)}</strong><span>time</span></li>
+        <li><strong>{duration(summary.durationMs)}</strong><span>{T.time}</span></li>
       </ul>
 
       {/* The details scroll by themselves; the title, the numbers and Done stay on screen. */}
@@ -79,32 +80,31 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
       {showXp && <div className="panel">
         <h2>XP</h2>
         <dl className="gl-xp">
-          <div><dt>Answers</dt><dd>{b.answers}</dd></div>
-          {summary.writing.xp > 0 && <div><dt>Writing</dt><dd>+{summary.writing.xp}</dd></div>}
-          {b.completion > 0 && <div><dt>Lesson complete</dt><dd>+{b.completion}</dd></div>}
-          {b.flawless > 0 && <div><dt>Flawless</dt><dd>+{b.flawless}</dd></div>}
-          {b.repeatDiscount !== 0 && <div><dt>Repeat today (half)</dt><dd>{b.repeatDiscount}</dd></div>}
-          {extra > 0 && <div><dt>New words and daily goal</dt><dd>+{extra}</dd></div>}
-          <div className="gl-xp-total"><dt>Total</dt><dd>{gained}</dd></div>
+          <div><dt>{T.answers}</dt><dd>{b.answers}</dd></div>
+          {summary.writing.xp > 0 && <div><dt>{T.writing}</dt><dd>+{summary.writing.xp}</dd></div>}
+          {b.completion > 0 && <div><dt>{T.lessonComplete}</dt><dd>+{b.completion}</dd></div>}
+          {b.flawless > 0 && <div><dt>{T.flawless}</dt><dd>+{b.flawless}</dd></div>}
+          {b.repeatDiscount !== 0 && <div><dt>{T.repeat}</dt><dd>{b.repeatDiscount}</dd></div>}
+          {extra > 0 && <div><dt>{T.extra}</dt><dd>+{extra}</dd></div>}
+          <div className="gl-xp-total"><dt>{T.total}</dt><dd>{gained}</dd></div>
         </dl>
-        {extra < 0 && <p className="note">Bonus XP is paused for today. Extra practice still helps you learn.</p>}
+        {extra < 0 && <p className="note">{T.paused}</p>}
         {known && <RunXp startXp={startXp} endXp={endXp} />}
-        {summary.heartsOff && <p className="note">No bonus XP: you continued without hearts.</p>}
+        {summary.heartsOff && <p className="note">{T.heartsOff}</p>}
       </div>}
       {showXp && showWeekly && weekly && weekly.goal !== null && !weekly.met && (
         <p className="note gl-weekly">{goalLine(weekXp, weekly.goal)}</p>
       )}
       {summary.writing.done + summary.writing.skipped > 0 && (
         <p className="note gl-writing" data-testid="writing-summary">
-          Writing: {summary.writing.done} of {summary.writing.done + summary.writing.skipped} character{summary.writing.done + summary.writing.skipped === 1 ? '' : 's'} practiced
-          {summary.writing.qualified > 0 ? ` (${summary.writing.qualified} qualified)` : ''}
+          {T.writingLine(summary.writing.done, summary.writing.done + summary.writing.skipped, summary.writing.qualified)}
         </p>
       )}
 
       {(summary.heartsEnabled || summary.skipped > 0) && (
         <div className="panel">
-          {summary.heartsEnabled && <p className="note">{summary.heartsLeft} heart{summary.heartsLeft === 1 ? '' : 's'} left{summary.mistakes % 2 === 1 ? ' (one cracked)' : ''}, {summary.triesLeft} {summary.triesLeft === 1 ? 'try' : 'tries'} to spare.</p>}
-          {summary.skipped > 0 && <p className="note">{summary.skipped} speaking step{summary.skipped === 1 ? '' : 's'} skipped.</p>}
+          {summary.heartsEnabled && <p className="note">{T.heartsLeft(summary.heartsLeft, summary.mistakes % 2 === 1, summary.triesLeft)}</p>}
+          {summary.skipped > 0 && <p className="note">{T.skipped(summary.skipped)}</p>}
         </div>
       )}
 
@@ -112,19 +112,19 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
         <div className="panel" data-testid="mastery-moved">
           <h2>{moved.heading}</h2>
           <ul className="gl-moved">
-            {moved.items.map((it) => <li key={it.wordId}><span lang="zh-TW">{it.hanzi}</span> is now {it.text.split(' is now ')[1]}</li>)}
+            {moved.items.map((it) => <li key={it.wordId}>{it.text.startsWith(it.hanzi) ? <><span lang="zh-TW">{it.hanzi}</span>{it.text.slice(it.hanzi.length)}</> : it.text}</li>)}
           </ul>
-          {moved.total > moved.items.length && <p className="note small">and {moved.total - moved.items.length} more</p>}
+          {moved.total > moved.items.length && <p className="note small">{T.more(moved.total - moved.items.length)}</p>}
         </div>
       )}
 
       {missed.length > 0 && (
         <div className="panel">
-          <h2>Review these</h2>
+          <h2>{T.review}</h2>
           <ul className="gl-missed">
             {missed.map((w) => (
               <li key={w.id}>
-                <button type="button" className="play small" onClick={() => playWord(w)} aria-label={`Play ${w.hanzi}`}>▶</button>
+                <button type="button" className="play small" onClick={() => playWord(w)} aria-label={T.play(w.hanzi)}>▶</button>
                 <span className="hanzi-sm" lang="zh-TW">{w.hanzi}</span>
                 <Reading pinyin={w.pinyin} />
                 <span className="gl-english">{w.english}</span>
@@ -136,15 +136,15 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
 
       {autoTicked && (
         <p className="note gl-ticked" data-testid="auto-tick" role="status">
-          {autoTicked.undone ? `${autoTicked.label} removed from your study list.` : `${autoTicked.label} added to your study list.`}
-          {!autoTicked.undone && onUndoTick && <> <button type="button" className="ghost small" onClick={onUndoTick}>Undo</button></>}
+          {autoTicked.undone ? T.removed(autoTicked.label) : T.added(autoTicked.label)}
+          {!autoTicked.undone && onUndoTick && <> <button type="button" className="ghost small" onClick={onUndoTick}>{T.undo}</button></>}
         </p>
       )}
 
       {recap && !completion && <GoalRecap progress={recap} />}
       </div>
       <div className="done-actions">
-        <button ref={done} type="button" className="primary" onClick={onDone}>Done</button>
+        <button ref={done} type="button" className="primary" onClick={onDone}>{T.done}</button>
       </div>
     </section>
   )

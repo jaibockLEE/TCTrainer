@@ -1,6 +1,7 @@
 // Hearts with two states: every heart cracks on its first mistake and breaks on the next, so a run with 5 hearts allows
 // TEN mistakes. Pure helpers over RunState.mistakes (see runner.ts); no DOM, erasable syntax only.
 // Exports: HeartState, heartStates, triesLeft, heartEventFor, heartAnnouncement.
+import { LESSON_ANNOUNCE } from '../l10n/lesson.ts'
 
 export type HeartState = 'full' | 'cracked' | 'broken'
 
@@ -20,5 +21,5 @@ export const heartEventFor = (mistakesAfter: number): 'cracked' | 'broken' => (m
 /** "Heart cracked. 9 tries left." / "Heart broken. 8 tries left." (1 try left reads "1 try left."). */
 export function heartAnnouncement(mistakesAfter: number, max: number): string {
   const left = triesLeft(mistakesAfter, max)
-  return `Heart ${heartEventFor(mistakesAfter)}. ${left} ${left === 1 ? 'try' : 'tries'} left.`
+  return LESSON_ANNOUNCE.heart(heartEventFor(mistakesAfter), left)
 }

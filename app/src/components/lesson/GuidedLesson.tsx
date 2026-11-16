@@ -42,6 +42,7 @@ import { WordOrder } from './steps/WordOrder'
 import { Summary } from './Summary'
 import { Teach } from './Teach'
 import { WriteSheet, WriteWord } from './steps/WriteWord'
+import { LESSON_LOAD as T } from '../../lib/l10n/lesson'
 import './lesson.css'
 
 const STROKE_CHARS: ReadonlySet<string> = new Set(strokeCharList as string[])
@@ -92,7 +93,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
         db.cards.where('state').equals(State.Review).toArray().catch(() => []),
         getMastery(),
       ])
-      if (!file) throw new Error('This lesson is not available.')
+      if (!file) throw new Error(T.notAvailable)
       const sig = lessonBytes(id) ?? 0
       const saved = await loadRun(id, sig).catch(() => null)
       if (saved && choice === undefined) return { status: 'choose', info: saved.info, title: `${file.title.zh} · ${file.title.en}` }
@@ -132,23 +133,23 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
         if (!live) return
         const offline = e instanceof LessonLoadError && e.kind === 'offline'
         const message = offline
-          ? `${e.message} Save Book ${book} offline to use this lesson without a connection.`
-          : e instanceof Error ? e.message : 'The lesson could not be loaded.'
+          ? T.offlineHint(e.message, book)
+          : e instanceof Error ? e.message : T.couldNotLoad
         setLoad({ status: 'error', message })
       },
     )
     return () => { live = false }
   }, [id, book, attempt, choice])
 
-  if (load.status === 'loading') return <p className="note gl-loading" role="status">Loading lesson…</p>
+  if (load.status === 'loading') return <p className="note gl-loading" role="status">{T.loading}</p>
   if (load.status === 'error') {
     return (
       <section className="gl-error" role="alert">
-        <h1>Couldn't open the lesson</h1>
+        <h1>{T.errorTitle}</h1>
         <p>{load.message}</p>
         <div className="done-actions">
-          <button type="button" className="primary" onClick={() => { setLoad({ status: 'loading' }); setAttempt((n) => n + 1) }}>Try again</button>
-          <button type="button" className="secondary" onClick={onDone}>Back</button>
+          <button type="button" className="primary" onClick={() => { setLoad({ status: 'loading' }); setAttempt((n) => n + 1) }}>{T.tryAgain}</button>
+          <button type="button" className="secondary" onClick={onDone}>{T.back}</button>
         </div>
       </section>
     )
@@ -156,12 +157,12 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
   if (load.status === 'choose') {
     return (
       <section className="gl-resume" aria-labelledby="gl-resume-title">
-        <h1 id="gl-resume-title">Pick up where you left off?</h1>
+        <h1 id="gl-resume-title">{T.resumeTitle}</h1>
         <p className="note">{load.title}</p>
         <div className="done-actions">
           <button type="button" className="primary" autoFocus onClick={() => { setLoad({ status: 'loading' }); setChoice('resume') }}>{resumeLabel(load.info)}</button>
-          <button type="button" className="secondary" onClick={() => { setLoad({ status: 'loading' }); setChoice('fresh') }}>Start over</button>
-          <button type="button" className="ghost" onClick={onDone}>Back</button>
+          <button type="button" className="secondary" onClick={() => { setLoad({ status: 'loading' }); setChoice('fresh') }}>{T.startOver}</button>
+          <button type="button" className="ghost" onClick={onDone}>{T.back}</button>
         </div>
       </section>
     )
@@ -510,7 +511,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       />
     ) : exercise.type === 'word-order' ? (
       <div className="gl-footer">
-        <button type="button" className="primary gl-continue" disabled={!check.ready} onClick={check.check}>Check</button>
+        <button type="button" className="primary gl-continue" disabled={!check.ready} onClick={check.check}>{T.check}</button>
       </div>
     ) : null
   )

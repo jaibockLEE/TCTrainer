@@ -25,6 +25,7 @@ import { ToneChart } from '../../ToneChart'
 import {
   findLine, HanziReading, Mixed, PlayButton, Prompt, useClip, useStopwatch, usePromptFocus, type StepProps,
 } from './common'
+import { LESSON_SPEAK as T } from '../../../lib/l10n/lesson'
 import './speak.css'
 
 type Step = Extract<ExerciseStep, { type: 'speak-line' }>
@@ -152,7 +153,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
       if (alive.current) { setMicFails(0); setPhase('recording') }
       else capture.current.cancel()
     } catch (e) {
-      setMicError(micErrorMessage(e, 'Could not use the microphone. Check that this site is allowed to use it, or say the line out loud and tell us how it went.'))
+      setMicError(micErrorMessage(e, T.micFallback))
       setMicFails((n) => n + 1)
       setPhase('ready')
     }
@@ -187,43 +188,43 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   }
 
   const status =
-    phase === 'recording' ? 'Listening. Say the whole line. It stops by itself when you finish.'
-      : phase === 'analyzing' ? (canRecognize ? 'Checking your tones and words.' : 'Checking your tones.')
-        : heard === 'listening' ? 'Listening for the words. Say the whole line now.'
-          : noSpeech ? 'Did not hear anything. Tap Record and try again, closer to the microphone.'
-            : micError ?? (!canRecord ? 'This browser cannot record audio.' : '')
+    phase === 'recording' ? T.listening
+      : phase === 'analyzing' ? (canRecognize ? T.checkingBoth : T.checkingTones)
+        : heard === 'listening' ? T.listeningWords
+          : noSpeech ? T.noSpeech
+            : micError ?? (!canRecord ? T.cannotRecord : '')
 
   return (
     <div className="st sl">
-      <Prompt focusRef={focusRef}>Listen to the line, then say it out loud</Prompt>
+      <Prompt focusRef={focusRef}>{T.prompt}</Prompt>
       <div className="st-stimulus">
         <HanziReading hanzi={step.hanzi} pinyin={step.pinyin} size="lg" />
         <p className="st-english"><Mixed text={step.english} /></p>
       </div>
       <div className="st-clip-controls sl-listen">
-        <PlayButton large busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label={clip.replays === 0 ? 'Listen to the line' : 'Listen to the line again'} />
-        <PlayButton busy={clip.playing === 'slow'} slow onClick={() => clip.replay(true)} label="Listen to the line slowly" />
+        <PlayButton large busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label={clip.replays === 0 ? T.listen : T.listenAgain} />
+        <PlayButton busy={clip.playing === 'slow'} slow onClick={() => clip.replay(true)} label={T.listenSlowly} />
       </div>
 
       <p className="sl-status note" role="status" aria-live="polite">{status}</p>
 
       {!graded && phase === 'ready' && canRecord && !micError && (
-        <button type="button" className="record sl-record" aria-label={attempts ? 'Start recording again' : 'Start recording your voice'} onClick={() => void startRecording()}>
-          <span className="record-dot" aria-hidden="true" /> {attempts ? 'Record again' : 'Record'}
+        <button type="button" className="record sl-record" aria-label={attempts ? T.startAgain : T.start} onClick={() => void startRecording()}>
+          <span className="record-dot" aria-hidden="true" /> {attempts ? T.recordAgain : T.record}
         </button>
       )}
       {!graded && phase === 'ready' && canRecord && micError && (
-        <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>Try the microphone again</button>
+        <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>{T.micAgain}</button>
       )}
       {!graded && phase === 'ready' && canRecord && micError && micFails >= 2 && (
-        <button type="button" className="secondary sl-btn sl-reset-mic" onClick={resetMicrophone}>Reset microphone</button>
+        <button type="button" className="secondary sl-btn sl-reset-mic" onClick={resetMicrophone}>{T.resetMic}</button>
       )}
       {!graded && phase === 'ready' && <WordCheckNotice quietIfUnsupported />}
       {phase === 'recording' && (
         <div className="sl-recording">
           <div className="mic-level" aria-hidden="true"><span style={{ width: `${Math.round(level * 100)}%` }} /></div>
-          <button type="button" className="record recording sl-record" aria-label="Stop recording" onClick={() => void stopRecording()}>
-            <span className="record-dot" aria-hidden="true" /> Stop
+          <button type="button" className="record recording sl-record" aria-label={T.stopRecording} onClick={() => void stopRecording()}>
+            <span className="record-dot" aria-hidden="true" /> {T.stop}
           </button>
         </div>
       )}
@@ -234,39 +235,39 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
             ? (
               <>
                 <ToneChart expected={expected} learner={learner} model={null} />
-                {checked.length === 0 && <p className="note">Neutral tones are not tone-checked. Compare by ear.</p>}
+                {checked.length === 0 && <p className="note">{T.neutral}</p>}
                 {calibration < CALIBRATION_RECORDINGS && (
-                  <p className="note small">Getting to know your voice ({calibration}/{CALIBRATION_RECORDINGS} recordings). Tone checks get more accurate after a few more.</p>
+                  <p className="note small">{T.calibrating(calibration, CALIBRATION_RECORDINGS)}</p>
                 )}
               </>
             )
-            : <p className="note">Could not hear a clear voice in that recording. Try again a little louder.</p>}
+            : <p className="note">{T.unclear}</p>}
 
           <div className="sl-row">
-            {clipUrl && <button type="button" className="secondary sl-btn" onClick={playMine} aria-label="Play your recording">▶ You</button>}
-            {!graded && <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>↺ Try again</button>}
+            {clipUrl && <button type="button" className="secondary sl-btn" onClick={playMine} aria-label={T.playMine}>{T.you}</button>}
+            {!graded && <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>{T.tryAgain}</button>}
           </div>
 
           <SpeechResult words={words} verdict={verdict} score={score} />
 
           {canRecognize && !denied && !graded && (
             <div className="sl-recognize">
-              {heard === 'listening' && <p className="note">Listening for the words. Say the whole line now.</p>}
+              {heard === 'listening' && <p className="note">{T.listeningWords}</p>}
               {heard !== 'listening' && !words && (
                 <>
                   <p className="note small">
-                    {heard && heard.outcome === 'empty' ? 'No words came through that time.'
-                      : heard && heard.outcome === 'separate' ? 'No words were recognised that time.'
-                        : heard && heard.outcome === 'failed' ? 'Your browser could not listen for the words while recording.'
-                          : 'The words were not checked while you were recording.'}
+                    {heard && heard.outcome === 'empty' ? T.empty
+                      : heard && heard.outcome === 'separate' ? T.separate
+                        : heard && heard.outcome === 'failed' ? T.failed
+                          : T.notChecked}
                   </p>
-                  <button type="button" className="link" onClick={() => void checkWords()}>Check the words with speech recognition</button>
+                  <button type="button" className="link" onClick={() => void checkWords()}>{T.checkWords}</button>
                 </>
               )}
               {heard !== 'listening' && words && !words.pass && (
-                <button type="button" className="link" onClick={() => void checkWords()}>Check the words again by saying the line once more</button>
+                <button type="button" className="link" onClick={() => void checkWords()}>{T.checkAgain}</button>
               )}
-              <p className="note small">Speech recognition is done by your browser's online service.</p>
+              <p className="note small">{T.online}</p>
             </div>
           )}
           <WordCheckNotice />
@@ -274,28 +275,28 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
           {!graded && measurable && !score.passed && (
             <p className="note small sl-partial">
               {partial
-                ? 'Try again for a full pass, or keep going: this counts as partial credit and costs no heart.'
-                : 'No credit for this one yet. Try again, or keep going.'}
+                ? T.partial
+                : T.noCredit}
             </p>
           )}
           {!graded && measurable && (
-            <button type="button" className="primary sl-submit" onClick={() => commit({})}>{score.passed ? 'Done' : 'Keep going'}</button>
+            <button type="button" className="primary sl-submit" onClick={() => commit({})}>{score.passed ? T.done : T.keepGoing}</button>
           )}
         </div>
       )}
 
       {needSelfReport && (
-        <div className="sl-self" role="group" aria-label="How did it go?">
-          <p className="note">{phase === 'review' ? 'Nothing could be measured.' : 'Say the line out loud.'} How did it go?</p>
+        <div className="sl-self" role="group" aria-label={T.howDidItGo}>
+          <p className="note">{T.selfNote(phase === 'review')}</p>
           <div className="sl-row">
-            <button type="button" className="secondary sl-btn" onClick={() => commit({ tonesRight: 0, tonesChecked: 0, recognized: undefined, selfReport: false })}>Not yet</button>
-            <button type="button" className="primary sl-btn" onClick={() => commit({ tonesRight: 0, tonesChecked: 0, recognized: undefined, selfReport: true })}>Got it</button>
+            <button type="button" className="secondary sl-btn" onClick={() => commit({ tonesRight: 0, tonesChecked: 0, recognized: undefined, selfReport: false })}>{T.notYet}</button>
+            <button type="button" className="primary sl-btn" onClick={() => commit({ tonesRight: 0, tonesChecked: 0, recognized: undefined, selfReport: true })}>{T.gotIt}</button>
           </div>
         </div>
       )}
 
       {!graded && onSkip && (
-        <button type="button" className="link sl-skip" onClick={onSkip}>Skip this one</button>
+        <button type="button" className="link sl-skip" onClick={onSkip}>{T.skip}</button>
       )}
     </div>
   )

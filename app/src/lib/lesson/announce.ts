@@ -1,6 +1,6 @@
 // What a screen reader hears when a guided-lesson answer is graded (A14). The feedback sheet is a plain group that
 // is read only when the user navigates to it, so the same facts go through the polite live region as well.
-import { PICK_FAULT_NOTE } from '../pinyinPick.ts'
+import { LESSON_ANNOUNCE as A, LESSON_PICK_FAULT } from '../l10n/lesson.ts'
 import { ALMOST } from '../labels.ts'
 import type { AlmostKind, Verdict } from './grade.ts'
 import type { ExerciseStep } from './steps.ts'
@@ -16,16 +16,16 @@ export function almostAnnouncement(kind: AlmostKind): string {
  */
 export function verdictAnnouncement(step: ExerciseStep, verdict: Verdict, heartNote?: string): string {
   if (verdict.needsSelfReport) return ''
-  if (verdict.partial) return `Almost there. Score ${verdict.score}. Partial credit, and no heart lost.`
-  if (verdict.correct) return verdict.score !== undefined ? `Correct. Score ${verdict.score}.` : 'Correct.'
-  const parts = ['Not quite.']
-  if (verdict.pinyinFault) parts.push(PICK_FAULT_NOTE[verdict.pinyinFault])
+  if (verdict.partial) return A.partial(verdict.score)
+  if (verdict.correct) return verdict.score !== undefined ? A.correctScore(verdict.score) : A.correct
+  const parts: string[] = [A.notQuite]
+  if (verdict.pinyinFault) parts.push(LESSON_PICK_FAULT[verdict.pinyinFault])
   if (step.type === 'match-pairs') {
-    if (verdict.mistakes) parts.push(`${verdict.mistakes} wrong pairing${verdict.mistakes === 1 ? '' : 's'}.`)
+    if (verdict.mistakes) parts.push(A.wrongPairings(verdict.mistakes))
   } else if (verdict.expected) {
-    parts.push(`The answer is ${verdict.expected}.`)
+    parts.push(A.answerIs(verdict.expected))
   }
-  if (verdict.nearMiss) parts.push('Right words, wrong order.')
+  if (verdict.nearMiss) parts.push(A.nearMiss)
   if (heartNote) parts.push(heartNote) // e.g. "Heart cracked. 9 tries left."
-  return parts.join(' ')
+  return parts.join(A.join)
 }

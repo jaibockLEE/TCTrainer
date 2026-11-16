@@ -1,14 +1,15 @@
 // Facts shown on a new-word card, derived only from data the app already ships
 // (words.json and the lesson file): tone note, per-character breakdown, dialogue lines that use the word.
 // Pure, no DOM. Exports: toneNote, wordChars, wordLines, highlightParts.
+import { LESSON_TEACH } from '../l10n/lesson.ts'
 import { parsePinyin, type Tone } from '../pinyin.ts'
 import { WORDS, writtenForm, type Word } from '../vocab.ts'
 import type { DialogueLine, LessonFile } from './types.ts'
 
 const CJK = /[㐀-鿿豈-﫿]/
 
-const TONE_NAME: Record<Tone, string> = { 1: 'high and flat', 2: 'rising', 3: 'low dip', 4: 'falling', 5: 'light and short' }
-const TONE_ORD: Record<Tone, string> = { 1: '1st tone', 2: '2nd tone', 3: '3rd tone', 4: '4th tone', 5: 'neutral tone' }
+const TONE_NAME: Record<Tone, string> = LESSON_TEACH.toneName
+const TONE_ORD: Record<Tone, string> = LESSON_TEACH.toneOrd
 
 /** "Tone: rising (2nd tone)" for one syllable; "Tones: rising + light and short (2nd tone + neutral tone)" for more. '' when unreadable. */
 export function toneNote(pinyin: string): string {
@@ -16,7 +17,7 @@ export function toneNote(pinyin: string): string {
   if (!tones.length) return ''
   const names = tones.map((t) => TONE_NAME[t]).join(' + ')
   const ords = tones.map((t) => TONE_ORD[t]).join(' + ')
-  return `${tones.length === 1 ? 'Tone' : 'Tones'}: ${names} (${ords})`
+  return LESSON_TEACH.toneNote(tones.length, names, ords)
 }
 
 export interface CharInfo {

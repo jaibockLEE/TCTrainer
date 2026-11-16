@@ -6,6 +6,7 @@ import { hashSeed, mulberry32, shuffle } from '../../../lib/lesson/rng'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { Reading } from '../../Reading'
 import { RemindMe, useRemind } from './RemindMe'
+import { LESSON_STEP as T } from '../../../lib/l10n/lesson'
 import { Hanzi, Mixed, Prompt, useStopwatch, usePromptFocus, type StepProps } from './common'
 
 type Step = Extract<ExerciseStep, { type: 'match-pairs' }>
@@ -39,7 +40,7 @@ export function MatchPairs({ step, lesson, player, onAnswer, feedback }: StepPro
       const next = new Set(matched).add(leftId)
       setMatched(next)
       speakMatchedWord(leftId)
-      setStatus(`Matched. ${next.size} of ${step.pairs.length}.`)
+      setStatus(T.matched(next.size, step.pairs.length))
       if (next.size === step.pairs.length) {
         done.current = true
         onAnswer({ mistakes, matched: next.size }, { ms: elapsed(), hintsUsed: remind.hintsUsed })
@@ -47,7 +48,7 @@ export function MatchPairs({ step, lesson, player, onAnswer, feedback }: StepPro
     } else {
       const m = mistakes + 1
       setMistakes(m)
-      setStatus(`Not a match. ${m} ${m === 1 ? 'mistake' : 'mistakes'}.`)
+      setStatus(T.notMatch(m))
       setFlash({ left: leftId, right: rightId })
       clearTimeout(flashTimer.current)
       flashTimer.current = setTimeout(() => setFlash(null), 600)
@@ -59,9 +60,9 @@ export function MatchPairs({ step, lesson, player, onAnswer, feedback }: StepPro
 
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>Tap a Chinese word, then tap its {step.rightKind === 'pinyin' ? 'pronunciation' : 'English meaning'}</Prompt>
+      <Prompt focusRef={focusRef}>{T.matchPrompt(step.rightKind === 'pinyin')}</Prompt>
       <div className="st-pairs" style={{ '--pair-rows': step.pairs.length } as CSSProperties}>
-        <div className="st-pair-col" role="group" aria-label="Characters">
+        <div className="st-pair-col" role="group" aria-label={T.characters}>
           {step.pairs.map((p) => (
             <button key={p.id} type="button" className={`st-pair ${cls('left', p.id)}`} lang="zh-TW"
               aria-pressed={sel?.side === 'left' && sel.id === p.id}
@@ -70,7 +71,7 @@ export function MatchPairs({ step, lesson, player, onAnswer, feedback }: StepPro
             </button>
           ))}
         </div>
-        <div className="st-pair-col" role="group" aria-label={step.rightKind === 'pinyin' ? 'Pronunciations' : 'Meanings'}>
+        <div className="st-pair-col" role="group" aria-label={step.rightKind === 'pinyin' ? T.pronunciations : T.meanings}>
           {rights.map((p) => (
             <button key={p.id} type="button" className={`st-pair ${cls('right', p.id)}`}
               aria-pressed={sel?.side === 'right' && sel.id === p.id}
@@ -81,7 +82,7 @@ export function MatchPairs({ step, lesson, player, onAnswer, feedback }: StepPro
         </div>
       </div>
       <RemindMe remind={remind} wordIds={step.pairs.map((p) => p.id)} lesson={lesson} player={player} graded={graded} />
-      <p className="st-mistakes" aria-hidden="true">{mistakes > 0 ? `Mistakes: ${mistakes}` : ' '}</p>
+      <p className="st-mistakes" aria-hidden="true">{mistakes > 0 ? T.mistakes(mistakes) : ' '}</p>
       <p className="sr-only" role="status" aria-live="polite" style={SR_ONLY}>{status}</p>
     </div>
   )

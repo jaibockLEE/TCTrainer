@@ -5,6 +5,7 @@ import { playWord, speakTextAsync } from '../../../lib/audio'
 import { useSettings } from '../../../lib/settings'
 import { speakableText, WORDS_BY_ID } from '../../../lib/vocab'
 import { RemindMe, useRemind } from './RemindMe'
+import { LESSON_STEP as T } from '../../../lib/l10n/lesson'
 import { Reading } from '../../Reading'
 import { PinyinBuild } from '../../PinyinBuild'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
@@ -15,14 +16,7 @@ import {
 type Step = Extract<ExerciseStep, { type: 'vocab-choice' }>
 
 /** One line saying exactly what to do. */
-const INSTRUCTION: Record<Step['mode'], string> = {
-  'hanzi-meaning': 'Tap the English meaning of this word',
-  'hanzi-pinyin': 'Tap how this word is pronounced',
-  'meaning-hanzi': 'Tap the Chinese word that has this meaning',
-  'audio-meaning': 'Listen, then tap the English meaning of the word you hear',
-  'audio-pinyin': 'Listen, then tap how the word you hear is pronounced',
-  'audio-hanzi': 'Listen, then tap the Chinese word you hear',
-}
+const INSTRUCTION: Record<Step['mode'], string> = T.vocab
 
 export function VocabChoice({ step, lesson, player, onAnswer, feedback, autoPlay = true }: StepProps<Step>) {
   const word = WORDS_BY_ID.get(step.wordId)
@@ -64,8 +58,8 @@ export function VocabChoice({ step, lesson, player, onAnswer, feedback, autoPlay
       <div className="st-stimulus">
         {isAudio && (
           <div className="st-clip-controls">
-            <PlayButton large busy={busy === 'normal'} onClick={() => play(false)} label="Play audio" />
-            <PlayButton slow busy={busy === 'slow'} onClick={() => play(true)} label="Play slowly" />
+            <PlayButton large busy={busy === 'normal'} onClick={() => play(false)} label={T.playAudio} />
+            <PlayButton slow busy={busy === 'slow'} onClick={() => play(true)} label={T.playSlowly} />
           </div>
         )}
         {source === 'hanzi' && <Hanzi text={word?.hanzi ?? ''} />}
@@ -81,7 +75,7 @@ export function VocabChoice({ step, lesson, player, onAnswer, feedback, autoPlay
       ) : (
         <ChoiceList
           items={items}
-          label="Answers"
+          label={T.answers}
           graded={feedback !== null}
           rightIndex={rightIndex}
           onChoose={(i) => onAnswer({ picked: step.options[i] }, { ms: elapsed(), hintsUsed: remind.hintsUsed })}

@@ -5,6 +5,7 @@ import type { ClipPlayer } from '../../lib/lesson/clips'
 import type { Dialogue, DialogueLine, LessonFile } from '../../lib/lesson/types'
 import { Reading } from '../Reading'
 import { Hanzi, Mixed } from './steps/common'
+import { LESSON_TEACH as T } from '../../lib/l10n/lesson'
 
 const SLOW = { rate: 0.6 }
 const lineText = (l: DialogueLine) => l.tts ?? l.hanzi
@@ -73,23 +74,23 @@ export function DialoguePlayer({ dialogue, lesson, player, onPlayedAll, again = 
   })
 
   return (
-    <section className="gl-dialogue" aria-label={dialogue.title?.en ?? 'Dialogue'}>
+    <section className="gl-dialogue" aria-label={dialogue.title?.en ?? T.dialogue}>
       {dialogue.title && (
         <h2 className="gl-teach-title"><Hanzi text={dialogue.title.zh} /> <span className="gl-sub">{dialogue.title.en}</span></h2>
       )}
       <p className="gl-lead">
         {again
-          ? 'Listen to the conversation once more. Next you will say a few of these lines yourself.'
-          : 'Listen to the whole conversation first. Do not worry if you do not understand every word: the English is under each line, and you will learn the new words next.'}
+          ? T.leadAgain
+          : T.leadFirst}
       </p>
-      {dialogue.setting && <p className="note gl-setting"><Mixed text={dialogue.setting} /></p>}
+      {dialogue.setting && <p className="note gl-setting" data-content=""><Mixed text={dialogue.setting} /></p>}
       <div className="gl-dialogue-bar">
         <button type="button" className="primary gl-playall" onClick={playingAll ? stop : playAll} aria-pressed={playingAll}>
-          {playingAll ? '■ Stop' : '▶ Play all'}
+          {playingAll ? T.stop : T.playAll}
         </button>
-        <button type="button" className="secondary" aria-pressed={showPinyin} onClick={() => setShowPinyin((v) => !v)}>Pinyin</button>
-        <button type="button" className="secondary" aria-pressed={showEnglish} onClick={() => setShowEnglish((v) => !v)}>English</button>
-        {!hasClips && <span className="gl-badge" title="No recording for this dialogue">Computer voice</span>}
+        <button type="button" className="secondary" aria-pressed={showPinyin} onClick={() => setShowPinyin((v) => !v)}>{T.pinyin}</button>
+        <button type="button" className="secondary" aria-pressed={showEnglish} onClick={() => setShowEnglish((v) => !v)}>{T.english}</button>
+        {!hasClips && <span className="gl-badge" title={T.noRecording}>{T.computerVoice}</span>}
       </div>
       <ol className="gl-lines">
         {dialogue.lines.map((l) => {
@@ -116,15 +117,15 @@ export function DialoguePlayer({ dialogue, lesson, player, onPlayedAll, again = 
                   {en && <span className="gl-english">{l.english}</span>}
                 </button>
                 <span className="gl-line-actions">
-                  <button type="button" className="gl-mini" onClick={() => playLine(l, false)} aria-label={`Play line: ${l.english}`}>🔊</button>
-                  <button type="button" className="gl-mini" onClick={() => playLine(l, true)} aria-label="Play this line slowly">🐢</button>
+                  <button type="button" className="gl-mini" onClick={() => playLine(l, false)} aria-label={T.playLine(l.english)}>🔊</button>
+                  <button type="button" className="gl-mini" onClick={() => playLine(l, true)} aria-label={T.playLineSlowly}>🐢</button>
                 </span>
               </div>
             </li>
           )
         })}
       </ol>
-      <p className="note">{again ? 'Tap a line to see its English.' : 'Use 🔊 to replay a line and 🐢 to hear it slowly.'}</p>
+      <p className="note">{again ? T.tapLine : T.useButtons}</p>
     </section>
   )
 }

@@ -2,25 +2,18 @@
 // Exports: TileStatus, tileFeedback, missingTiles, missingBankKeys, isPunctTile, answerPinyin, TILE_LABEL, MISSING_LABEL.
 import { gradesPunctuation, isPunctText, normalizeZh, normalizeZhPunct } from './grade.ts'
 import type { Seg } from './types.ts'
+import { LESSON_TILES } from '../l10n/lesson.ts'
 
 export type TileStatus = 'right' | 'misplaced' | 'absent'
 
 /** Accessible name of each status (also the legend wording). */
-export const TILE_LABEL: Record<TileStatus, string> = {
-  right: 'right word, right place',
-  misplaced: 'right word, wrong place',
-  absent: 'not in this sentence',
-}
+export const TILE_LABEL: Record<TileStatus, string> = LESSON_TILES.word
 
 /** The same for a punctuation tile (it is a mark, not a word). */
-export const PUNCT_TILE_LABEL: Record<TileStatus, string> = {
-  right: 'punctuation mark, right place',
-  misplaced: 'punctuation mark, wrong place',
-  absent: 'punctuation mark, not in this sentence',
-}
+export const PUNCT_TILE_LABEL: Record<TileStatus, string> = LESSON_TILES.punct
 
 /** Accessible name of a bank word the learner left out of a wrong answer (also the legend wording). */
-export const MISSING_LABEL = 'missing from your answer'
+export const MISSING_LABEL: string = LESSON_TILES.missing
 
 // Tiles are compared the way grading compares answers (gradeWordOrder): punctuation is part of the answer, so a
 // punctuation tile is right, misplaced or absent like a word ("，" and "," are the same mark). In an answer without

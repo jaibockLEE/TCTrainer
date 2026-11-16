@@ -16,6 +16,8 @@ import { WORDS_BY_ID } from '../../../lib/vocab'
 import { Reading } from '../../Reading'
 import { createWriter, css, loadStrokes, mixHex, writerSize } from '../../exercises/hanziWriter'
 import { PlayButton, Prompt, usePromptFocus } from './common'
+import { LESSON_WRITE as T } from '../../../lib/l10n/lesson'
+import { tr } from '../../../lib/i18n'
 import './write.css'
 
 /** Pause after a finished character so the learner sees it whole before the next square starts. */
@@ -99,7 +101,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       if (!live || p.closed) return
       p.closed = true
       setBusy(true); setArmed('')
-      setStatus(`All ${count} strokes done.`)
+      setStatus(T.allDone(count))
       timer = setTimeout(() => { if (live) latest.current.onRep(mistakes, p.assisted) }, REP_PAUSE_MS)
     }
     const startQuiz = (from: number) => {
@@ -116,7 +118,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
         onCorrectStroke: (d) => {
           p.seg = d.totalMistakes
           p.done = count - d.strokesRemaining
-          if (live) setStatus(`Stroke ${p.done} of ${count} correct`)
+          if (live) setStatus(T.strokeCorrect(p.done, count))
         },
         onComplete: ({ totalMistakes }) => complete(p.base + totalMistakes),
       })
@@ -125,7 +127,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       if (!live) return
       setBusy(false)
       w.hideCharacter()
-      setStatus('Now trace it yourself.')
+      setStatus(T.traceNow)
       startQuiz(0)
     }
     ctl.current = {
@@ -136,7 +138,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
         if (help) p.assisted = true
         p.base += p.seg; p.seg = 0; p.done = 0
         if (help) setAssisted(true)
-        setBusy(true); setArmed(''); setStatus('Showing the stroke order.')
+        setBusy(true); setArmed(''); setStatus(T.showing)
         w.cancelQuiz()
         w.animateCharacter({ onComplete: afterDemo })
       },
@@ -150,7 +152,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
           onComplete: () => {
             if (!live) return
             setBusy(false)
-            setStatus(`Stroke ${k + 1} of ${count} shown`)
+            setStatus(T.strokeShown(k + 1, count))
             startQuiz(k + 1)
           },
         })
@@ -158,7 +160,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
     }
 
     // The learner traces straight away; "Show me" plays the stroke order when they want it.
-    if (r === 1) setStatus('Trace the character. Tap Show me to see the stroke order.')
+    if (r === 1) setStatus(T.traceFirst)
     startQuiz(0)
 
     const stopScroll = (e: TouchEvent) => { if (e.cancelable) e.preventDefault() }
@@ -182,19 +184,19 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
   const total = step.reps
   const shown = finished ? total : rep
   const whole = step.chars.join('')
-  const where = n > 1 ? `, character ${at + 1} of ${n}` : ''
-  const label = typeof strokes === 'number' ? `Writing area for ${cur}${where}, ${strokes} strokes` : `Writing area for ${cur}`
+  const where = n > 1 ? T.where(at + 1, n) : ''
+  const label = typeof strokes === 'number' ? T.area(cur, where, strokes) : T.areaPlain(cur)
 
   if (strokes === 'missing') {
     return (
       <div className="st wr">
-        <Prompt focusRef={focusRef}>Write <span lang="zh-TW" className="wr-char">{whole}</span></Prompt>
+        <Prompt focusRef={focusRef}>{T.write} <span lang="zh-TW" className="wr-char">{whole}</span></Prompt>
         <p className="note" role="status">
           {navigator.onLine
-            ? <>No stroke-order data for <span lang="zh-TW">{cur}</span>, so it can't be practiced here.</>
-            : <>Stroke data for <span lang="zh-TW">{cur}</span> isn't saved on this device. Save this book for offline use in Settings.</>}
+            ? tr(<>No stroke-order data for <span lang="zh-TW">{cur}</span>, so it can't be practiced here.</>, <>沒有「<span lang="zh-TW">{cur}</span>」的筆順資料，所以這裡不能練習。</>)
+            : tr(<>Stroke data for <span lang="zh-TW">{cur}</span> isn't saved on this device. Save this book for offline use in Settings.</>, <>這台裝置沒有儲存「<span lang="zh-TW">{cur}</span>」的筆畫資料。請到「設定」把這本書存到裝置上供離線使用。</>)}
         </p>
-        <button type="button" className="primary gl-continue wr-continue" onClick={() => onSkip(false)}>Continue</button>
+        <button type="button" className="primary gl-continue wr-continue" onClick={() => onSkip(false)}>{T.continue}</button>
       </div>
     )
   }
@@ -203,8 +205,8 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
   return (
     <div className="st wr">
       <Prompt focusRef={focusRef}>
-        Write <span lang="zh-TW" className="wr-char">{whole}</span>
-        {' · '}{finished ? 'done' : `rep ${shown} of ${total}`}
+        {T.write} <span lang="zh-TW" className="wr-char">{whole}</span>
+        {' · '}{finished ? T.done : T.rep(shown, total)}
       </Prompt>
       <div className="wr-dots" aria-hidden="true">
         {Array.from({ length: total }, (_, i) => (
@@ -213,7 +215,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       </div>
 
       {n > 1 && (
-        <div className="wr-word" role="img" aria-label={finished ? `Written: ${whole}` : `Character ${at + 1} of ${n}`} data-ci={finished ? n : at}>
+        <div className="wr-word" role="img" aria-label={finished ? T.written(whole) : T.charOf(at + 1, n)} data-ci={finished ? n : at}>
           {step.chars.map((c, i) => {
             const state = finished || i < at ? 'done' : i === at ? 'now' : 'todo'
             return <span key={i} lang="zh-TW" className={`wr-slot ${state}`} data-state={state}>{c}</span>
@@ -227,7 +229,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
             <div className="st-english">{word.english}</div>
             <Reading pinyin={word.pinyin} className="big" />
           </div>
-          <PlayButton onClick={() => { playWord(word).catch(() => {}) }} label={`Play ${word.english}`} />
+          <PlayButton onClick={() => { playWord(word).catch(() => {}) }} label={T.play(word.english)} />
         </div>
       )}
 
@@ -245,13 +247,13 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       <p className="note small wr-status" role="status" aria-live="polite">{status}</p>
 
       <div className="compare wr-actions">
-        <button type="button" className="secondary" disabled={off} onClick={showMe}>Show me</button>
-        <button type="button" className="secondary" disabled={off} onClick={nextStroke}>Show next stroke</button>
+        <button type="button" className="secondary" disabled={off} onClick={showMe}>{T.showMe}</button>
+        <button type="button" className="secondary" disabled={off} onClick={nextStroke}>{T.nextStroke}</button>
       </div>
       {!finished && (
         <div className="wr-skips">
-          <button type="button" className="ghost" onClick={() => onSkip(false)}>I can't write right now</button>
-          {canSkipRest && <button type="button" className="ghost" onClick={() => onSkip(true)}>Skip the rest of the writing</button>}
+          <button type="button" className="ghost" onClick={() => onSkip(false)}>{T.cantWrite}</button>
+          {canSkipRest && <button type="button" className="ghost" onClick={() => onSkip(true)}>{T.skipRest}</button>}
         </div>
       )}
     </div>
@@ -260,7 +262,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
 
 const unassistedOf = (r: WriteCharResult) => r.reps.filter((x) => !x.assisted).length
 const mistakesOf = (r: WriteCharResult) => r.reps.reduce((n, x) => n + repMistakes(x), 0)
-const mistakesLine = (r: WriteCharResult) => { const m = mistakesOf(r); return m === 0 ? 'no stroke mistakes' : `${m} stroke mistake${m === 1 ? '' : 's'}` }
+const mistakesLine = (r: WriteCharResult) => { const m = mistakesOf(r); return m === 0 ? T.noMistakes : T.mistakes(m) }
 
 /** Shown after the last rep: calm, no right/wrong. `results` are the word's characters, in order. */
 export function WriteSheet({ results, onContinue }: { results: WriteCharResult[]; onContinue: () => void }) {
@@ -277,21 +279,21 @@ export function WriteSheet({ results, onContinue }: { results: WriteCharResult[]
   const all = results.every((r) => r.qualified)
   const one = results.length === 1 ? results[0] : null
   return (
-    <div className="gl-sheet gl-sheet-write" role="group" aria-label={one ? 'Character done' : 'Word done'} data-qualified={all ? 'true' : 'false'}>
-      <p className="gl-sheet-title"><span lang="zh-TW">{results.map((r) => r.char).join('')}</span> done</p>
+    <div className="gl-sheet gl-sheet-write" role="group" aria-label={one ? T.charDone : T.wordDone} data-qualified={all ? 'true' : 'false'}>
+      <p className="gl-sheet-title"><span lang="zh-TW">{results.map((r) => r.char).join('')}</span>{T.titleDone}</p>
       {one
-        ? <p className="gl-sheet-note">Character done: {unassistedOf(one)} of {one.reps.length} reps unassisted, {mistakesLine(one)}</p>
+        ? <p className="gl-sheet-note">{T.oneDone(T.reps(unassistedOf(one), one.reps.length, mistakesLine(one)))}</p>
         : (
           <ul className="gl-sheet-note wr-results">
             {results.map((r) => (
               <li key={r.char} data-qualified={r.qualified ? 'true' : 'false'}>
-                <span lang="zh-TW">{r.char}</span>: {unassistedOf(r)} of {r.reps.length} reps unassisted, {mistakesLine(r)} · {r.qualified ? 'Qualified' : 'Keep practising'}
+                <span lang="zh-TW">{r.char}</span>{tr(': ', '：')}{T.reps(unassistedOf(r), r.reps.length, mistakesLine(r))} · {r.qualified ? T.qualified : T.keepPractising}
               </li>
             ))}
           </ul>
         )}
-      {one && <p className="gl-sheet-answer"><strong>{one.qualified ? 'Qualified' : 'Keep practising'}</strong></p>}
-      <button ref={button} type="button" className="primary gl-continue" onClick={onContinue}>Continue</button>
+      {one && <p className="gl-sheet-answer"><strong>{one.qualified ? T.qualified : T.keepPractising}</strong></p>}
+      <button ref={button} type="button" className="primary gl-continue" onClick={onContinue}>{T.continue}</button>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 // Fetches lesson files on demand. Nothing here runs until a lesson screen asks.
 // Exports: LessonIndexEntry, LessonLoadError, loadLessonIndex(), loadLesson(id).
 // The service worker answers from cache when the book is saved offline.
+import { LESSON_LOAD } from '../l10n/lesson'
 import type { LessonFile } from './types'
 import { validateLesson } from './validate'
 
@@ -68,20 +69,20 @@ export async function loadLesson(id: string): Promise<LessonFile | null> {
   try {
     response = await fetch(url(`${encodeURIComponent(id)}.json`))
   } catch {
-    throw new LessonLoadError('offline', "Couldn't reach the lesson. Check your connection.")
+    throw new LessonLoadError('offline', LESSON_LOAD.unreachable)
   }
   // Single-page hosts answer unknown paths with index.html and a 200.
   if (response.status === 404 || (response.ok && (response.headers.get('content-type') ?? '').includes('text/html'))) return null
-  if (!response.ok) throw new LessonLoadError('offline', `Couldn't load the lesson (${response.status}).`)
+  if (!response.ok) throw new LessonLoadError('offline', LESSON_LOAD.status(response.status))
   let json: unknown
   let bytes = 0
   try {
     const text = await response.text()
     bytes = new TextEncoder().encode(text.split(/\r?\n/).join('\n')).length
     json = JSON.parse(text)
-  } catch { throw new LessonLoadError('invalid', 'The lesson file is not valid JSON.') }
+  } catch { throw new LessonLoadError('invalid', LESSON_LOAD.notJson) }
   const result = validateLesson(json)
-  if (!result.ok) throw new LessonLoadError('invalid', `The lesson file is invalid: ${result.errors[0]}`, result.errors)
+  if (!result.ok) throw new LessonLoadError('invalid', LESSON_LOAD.invalid(result.errors[0]), result.errors)
   loaded.set(id, result.lesson)
   sizes.set(id, bytes)
   return result.lesson

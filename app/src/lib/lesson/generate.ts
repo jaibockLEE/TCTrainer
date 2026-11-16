@@ -4,6 +4,7 @@
 // (no segmentation, too few distractors, ...) are skipped rather than faked, so a
 // lesson file with only metadata still yields a vocab-only plan.
 import type { MasteryRecord } from '../db.ts'
+import { LESSON_STEP } from '../l10n/lesson.ts'
 import { displayPinyin } from '../distractors.ts'
 import { wordWeight } from '../mastery.ts'
 import type { Word } from '../vocab.ts'
@@ -381,7 +382,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     const options = shuffle(rng, [me, ...shuffle(rng, names.filter((n) => n !== me)).slice(0, 3)])
     return {
       id: uid(`comprehension:who-${l.id}`), type: 'comprehension', phase: 'dialogue', attempt: 0, dialogueId: d.id,
-      question: `Who said “${l.hanzi}”?`, options: options.map((n) => n.en), answerIndex: options.indexOf(me), lineRefs: [l.id],
+      question: LESSON_STEP.whoSaid(l.hanzi), options: options.map((n) => n.en), answerIndex: options.indexOf(me), lineRefs: [l.id],
     }
   }
 

@@ -3,6 +3,7 @@
 // and is reported as meta.hintsUsed. Response: { index }.
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { showReading } from './reading'
+import { LESSON_STEP as T } from '../../../lib/l10n/lesson'
 import {
   ChoiceList, ClipControls, findLine, HanziReading, Mixed, Prompt, TextHint, useClip, useStopwatch,
   usePromptFocus, useTextHint, type StepProps,
@@ -26,7 +27,7 @@ export function ListenPick({ step, lesson, player, onAnswer, feedback, autoPlay 
   }))
   return (
     <div className="st">
-      <Prompt focusRef={focusRef}>{step.ask === 'line' ? 'Listen, then tap the line you heard' : 'Listen, then tap the English meaning of the line'}</Prompt>
+      <Prompt focusRef={focusRef}>{step.ask === 'line' ? T.listenLine : T.listenMeaning}</Prompt>
       <ClipControls clip={clip} />
       <TextHint hint={hint}>
         <HanziReading hanzi={answer.hanzi} pinyin={reading ? answer.pinyin : undefined} />
@@ -34,7 +35,7 @@ export function ListenPick({ step, lesson, player, onAnswer, feedback, autoPlay 
       </TextHint>
       <ChoiceList
         items={items}
-        label="Answers"
+        label={T.answers}
         graded={feedback !== null}
         rightIndex={step.answerIndex}
         onChoose={(index) => onAnswer({ index }, { ms: elapsed(), hintsUsed: hint.hintsUsed })}

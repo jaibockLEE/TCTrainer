@@ -10,6 +10,7 @@ import { db, type LessonRunRow } from '../db'
 import type { RunState } from './runner'
 import type { PlanStep, WriteRep } from './steps'
 import { writePosition } from './writePos'
+import { LESSON_LOAD } from '../l10n/lesson'
 
 /** Schema version of ResumeSnapshot. A saved run of another version is discarded, never half-read. */
 export const RESUME_VERSION = 1
@@ -161,7 +162,7 @@ export function usable(info: ResumeInfo | undefined | null, sig: number | undefi
   return !!info && info.v === RESUME_VERSION && (sig === undefined || info.sig === sig) && now - info.savedAt <= RESUME_MAX_AGE_MS && info.savedAt <= now + 60_000
 }
 
-export const resumeLabel = (info: Pick<ResumeInfo, 'at' | 'of'>) => (info.of > 0 ? `Resume · step ${info.at} of ${info.of}` : 'Resume')
+export const resumeLabel = (info: Pick<ResumeInfo, 'at' | 'of'>) => (info.of > 0 ? LESSON_LOAD.resumeAt(info.at, info.of) : LESSON_LOAD.resume)
 
 // ---- storage -----------------------------------------------------------------
 

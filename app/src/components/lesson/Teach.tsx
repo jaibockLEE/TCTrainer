@@ -11,6 +11,7 @@ import { DialoguePlayer } from './DialoguePlayer'
 import { MarkedReading } from './MarkedReading'
 import { WordCard } from './WordCard'
 import { findLine, Hanzi, Mixed } from './steps/common'
+import { LESSON_TEACH as T } from '../../lib/l10n/lesson'
 import './grammar.css'
 
 /** Renders **bold** and nothing else. */
@@ -46,14 +47,13 @@ function IntroVocab({ step, lesson, player, onGate }: {
   useEffect(() => { onGate(!(done || timedOut), heard.size, words.length) }, [done, timedOut, heard.size, words.length, onGate])
 
   const n = words.length
-  const source = lesson.dialogues.length ? 'from the conversation you just heard' : 'for this lesson'
   return (
-    <section className="gl-teach" aria-label="New words">
-      <h2 className="gl-teach-title">New {n === 1 ? 'word' : 'words'}</h2>
+    <section className="gl-teach" aria-label={T.newWords}>
+      <h2 className="gl-teach-title">{T.newTitle(n)}</h2>
       <p className="gl-lead">
-        {n === 1 ? 'Here is 1 new word' : `Here are ${n} new words`} {source}. Tap {n === 1 ? 'it' : 'each one'} to hear it, then try saying it aloud.
+        {T.lead(n, lesson.dialogues.length > 0)}
       </p>
-      {step.note && <p className="note"><Mixed text={step.note} /></p>}
+      {step.note && <p className="note" data-content=""><Mixed text={step.note} /></p>}
       <ul className="gl-vocab">
         {words.map((w) => (
           <li key={w.id} className="gl-vocab-card">
@@ -67,11 +67,11 @@ function IntroVocab({ step, lesson, player, onGate }: {
 
 function IntroText({ step, hasDialogue }: { step: Extract<TeachStep, { type: 'intro-text' }>; hasDialogue: boolean }) {
   return (
-    <section className="gl-teach">
-      <h2 className="gl-teach-title"><Mixed text={step.title} /></h2>
+    <section className="gl-teach" data-teach="text">
+      <h2 className="gl-teach-title" data-content=""><Mixed text={step.title} /></h2>
       {step.image && <img className="gl-image" src={`${import.meta.env.BASE_URL}${step.image}`} alt="" />}
-      {step.body.map((p, i) => <p key={i} className="gl-para"><Rich text={p} /></p>)}
-      {hasDialogue && <p className="note gl-next">Next you will hear the whole conversation. Then you will learn its words.</p>}
+      {step.body.map((p, i) => <p key={i} className="gl-para" data-content=""><Rich text={p} /></p>)}
+      {hasDialogue && <p className="note gl-next">{T.nextDialogue}</p>}
     </section>
   )
 }
@@ -106,7 +106,7 @@ function ExampleRow({ ex, lesson, player, hl }: { ex: GrammarExample; lesson: Le
   const play = usePlay(ex, lesson, player)
   return (
     <li className="gl-example">
-      <button type="button" className="play small" onClick={play} aria-label={`Play: ${ex.english}`}>▶</button>
+      <button type="button" className="play small" onClick={play} aria-label={T.playExample(ex.english)}>▶</button>
       <div className="gl-example-main">
         <ExampleText ex={ex} terms={hl.terms} keep={hl.keep} />
       </div>
@@ -121,8 +121,8 @@ function TurnRow({ ex, lesson, player, hl }: { ex: GrammarExample; lesson: Lesso
   return (
     <div className={`gl-turn gl-turn-${who === 'B' ? 'b' : 'a'}`}>
       <span className="gl-turn-side">
-        <span className="gl-who"><span aria-hidden="true">{who}</span><span className="gl-sr">Speaker {who}: </span></span>
-        <button type="button" className="play small" onClick={play} aria-label={`Play ${who}: ${ex.english}`}>▶</button>
+        <span className="gl-who"><span aria-hidden="true">{who}</span><span className="gl-sr">{T.speaker(who)}</span></span>
+        <button type="button" className="play small" onClick={play} aria-label={T.playTurn(who, ex.english)}>▶</button>
       </span>
       <div className="gl-turn-main">
         <ExampleText ex={ex} terms={hl.terms} keep={hl.keep} />
@@ -135,19 +135,19 @@ function IntroGrammar({ note, lesson, player }: { note: GrammarNote; lesson: Les
   useEffect(() => () => player.stop(), [player])
   const hl = useMemo(() => noteHighlighter(note), [note])
   return (
-    <section className="gl-teach" aria-label="Grammar">
+    <section className="gl-teach" aria-label={T.grammar}>
       <h2 className="gl-teach-title">
         {note.title.zh && <><Hanzi text={note.title.zh} />{' '}</>}
         <span className="gl-sub">{note.title.en}</span>
       </h2>
       <p className="gl-pattern"><Mixed text={note.pattern} /></p>
-      {note.explanation.map((p, i) => <p key={i} className="gl-para"><Rich text={p} /></p>)}
+      {note.explanation.map((p, i) => <p key={i} className="gl-para" data-content=""><Rich text={p} /></p>)}
       <ul className="gl-examples">
         {groupExamples(note.examples).map((it, i) => it.kind === 'one'
           ? <ExampleRow key={i} ex={it.ex} lesson={lesson} player={player} hl={hl} />
           : (
               <li key={i} className="gl-exchange">
-                <div className="gl-chat" role="group" aria-label="Example dialogue">
+                <div className="gl-chat" role="group" aria-label={T.exampleDialogue}>
                   {it.exs.map((ex, k) => <TurnRow key={k} ex={ex} lesson={lesson} player={player} hl={hl} />)}
                 </div>
               </li>
@@ -155,8 +155,8 @@ function IntroGrammar({ note, lesson, player }: { note: GrammarNote; lesson: Les
       </ul>
       {note.watchOut && (
         <div className="gl-watch" role="note">
-          <strong><span aria-hidden="true">⚠ </span>Watch out</strong>
-          <p><Rich text={note.watchOut} /></p>
+          <strong><span aria-hidden="true">⚠ </span>{T.watchOut}</strong>
+          <p data-content=""><Rich text={note.watchOut} /></p>
         </div>
       )}
     </section>
@@ -180,8 +180,8 @@ function DialogueCard({ id, again, lesson, player, onContinue }: { id: string; a
     <>
       <DialoguePlayer dialogue={dialogue} lesson={lesson} player={player} onPlayedAll={played} again={again} />
       <Footer>
-        <button type="button" className="primary gl-continue" onClick={onContinue} disabled={!ready}>Continue</button>
-        {!ready && <p className="note gl-gate">Play the whole conversation once to continue.</p>}
+        <button type="button" className="primary gl-continue" onClick={onContinue} disabled={!ready}>{T.continue}</button>
+        {!ready && <p className="note gl-gate">{T.playWhole}</p>}
       </Footer>
     </>
   )
@@ -190,7 +190,7 @@ function DialogueCard({ id, again, lesson, player, onContinue }: { id: string; a
 function ContinueOnly({ onContinue, locked = false, hint }: { onContinue: () => void; locked?: boolean; hint?: string }) {
   return (
     <Footer>
-      <button type="button" className="primary gl-continue" onClick={onContinue} disabled={locked}>Continue</button>
+      <button type="button" className="primary gl-continue" onClick={onContinue} disabled={locked}>{T.continue}</button>
       {locked && hint && <p className="note gl-gate">{hint}</p>}
     </Footer>
   )
@@ -229,7 +229,7 @@ export function Teach({ step, lesson, player, onContinue }: {
     case 'intro-text': body = <IntroText step={step} hasDialogue={lesson.dialogues.length > 0} />; break
     case 'intro-grammar': {
       const note = lesson.grammar.find((g) => g.id === step.grammarId)
-      body = note ? <IntroGrammar note={note} lesson={lesson} player={player} /> : <p className="note">Grammar note not found.</p>
+      body = note ? <IntroGrammar note={note} lesson={lesson} player={player} /> : <p className="note">{T.noGrammar}</p>
       break
     }
     case 'dialogue':
@@ -242,7 +242,7 @@ export function Teach({ step, lesson, player, onContinue }: {
   return (
     <div className="gl-teach-wrap" ref={headRef} tabIndex={-1}>
       {body}
-      <ContinueOnly onContinue={onContinue} locked={locked} hint={`Tap each word to hear it to continue (${gate.heard} of ${gate.total}).`} />
+      <ContinueOnly onContinue={onContinue} locked={locked} hint={T.tapEach(gate.heard, gate.total)} />
     </div>
   )
 }
