@@ -1,6 +1,5 @@
 // App language (Settings -> Language), the guides' language switch on the Help page, and Send feedback (the Feedback link at the top
 // of Study). Nothing here is tapped that would reload the app (the language choice) or need the server (Send).
-// The Feedback page is not translated yet: in the Chinese guide its words keep their English labels (named in 「」).
 export default {
   id: 'language-feedback',
   title: 'App language and feedback',
@@ -28,7 +27,7 @@ export default {
       caption: 'Under App language, choose English or 繁體中文. The app restarts in that language.',
       say: 'Under App language, choose English or Traditional Chinese. The app restarts in that language.',
       detail: 'Menus and buttons change language. Lesson content stays as it is in the books. Some screens are still in English.',
-      zh: { caption: '在「介面語言」選「English」或「繁體中文」。App 會用那個語言重新開啟。', detail: '選單和按鈕會換成那個語言，課程內容和課本一樣，不會改變。有些畫面還是英文。' },
+      zh: { caption: '在「介面語言」選「English」或「繁體中文」。App 會用那個語言重新開啟。', detail: '選單和按鈕會換成那個語言，課程內容和課本一樣，不會改變。' },
       shot: 'language', highlight: 'label.radio:has(input[data-ui-lang="zh-TW"])',
       before: (h) => h.page.waitForFunction(() => {
         const el = document.querySelector('input[data-ui-lang="zh-TW"]')?.closest('fieldset')
@@ -59,13 +58,13 @@ export default {
     {
       caption: 'Tap Feedback at the top, next to Help.',
       detail: 'It works whether you are signed in or not.',
-      zh: { caption: '點上面「說明」旁邊的「Feedback」。', detail: '不管有沒有登入都可以用。' },
+      zh: { caption: '點上面「說明」旁邊的「意見」。', detail: '不管有沒有登入都可以用。' },
       shot: 'feedback', tap: 'header.top .feedback-link',
     },
     {
       caption: 'Choose what it is about, for example An idea.',
       detail: 'The choices are Something isn’t working, An idea, Lesson content and Other.',
-      zh: { caption: '選擇它是關於什麼，例如「An idea」。', detail: '可以選「Something isn’t working」、「An idea」、「Lesson content」或「Other」。' },
+      zh: { caption: '選擇它是關於什麼，例如「一個點子」。', detail: '可以選「有東西不能用」、「一個點子」、「課程內容」或「其他」。' },
       shot: 'category', highlight: '.feedback-form select',
       action: async (h) => { await h.page.select('.feedback-form select', 'idea'); await h.hold(500) },
     },
@@ -77,7 +76,7 @@ export default {
     },
     {
       caption: 'Tap Send. Thank you for helping to make the app better!',
-      zh: { caption: '點「Send」。謝謝你幫忙讓 App 變得更好！' },
+      zh: { caption: '點「送出」。謝謝你幫忙讓 App 變得更好！' },
       shot: 'send', highlight: '.feedback-form button[type="submit"]',
     },
   ],

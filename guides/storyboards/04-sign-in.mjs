@@ -1,6 +1,5 @@
-const EMAIL = { text: 'Email address', sel: 'label.acct-field' }
+const EMAIL = { text: 'Email address', sel: 'label.acct-field', zh: '電子郵件地址' }
 
-// The Account page is not translated yet: in the Chinese guide its buttons keep their English labels (named in 「」).
 export default {
   id: 'sign-in',
   title: 'Sign in to keep your progress on every device',
@@ -27,20 +26,20 @@ export default {
     {
       caption: 'Tap the Email address box and type your email.',
       detail: 'Use your own email. We only use it to send you a sign-in code.',
-      zh: { caption: '點「Email address」欄位，輸入你的 Email。', detail: '請用你自己的 Email。我們只用它寄登入碼給你。' },
+      zh: { caption: '點「電子郵件地址」欄位，輸入你的 Email。', detail: '請用你自己的 Email。我們只用它寄登入碼給你。' },
       shot: 'email', tap: EMAIL,
       action: async (h) => { await h.page.keyboard.type('maria.demo@example.com', { delay: h.video ? 80 : 0 }); await h.hold(400) },
     },
     {
       caption: 'Tick the box: I am 13 or older.',
       detail: 'Accounts are for people aged 13 and over.',
-      zh: { caption: '勾選「I am 13 or older」，表示你滿 13 歲。', detail: '帳號只給 13 歲以上的人使用。' },
-      shot: 'age', tap: { text: 'I am 13 or older', sel: 'label.acct-check' },
+      zh: { caption: '勾選「我已滿 13 歲」。', detail: '帳號只給 13 歲以上的人使用。' },
+      shot: 'age', tap: { text: 'I am 13 or older', sel: 'label.acct-check', zh: '我已滿 13 歲' },
     },
     {
       caption: 'Tap Send code.',
-      zh: { caption: '點「Send code」。' },
-      shot: 'send', tap: { text: 'Send code' },
+      zh: { caption: '點「傳送驗證碼」。' },
+      shot: 'send', tap: { text: 'Send code', zh: '傳送驗證碼' },
     },
     {
       caption: 'Open your email. Find the 6 numbers. Type them here.',
@@ -53,13 +52,13 @@ export default {
       caption: 'You are signed in. Your progress now saves to your account.',
       zh: { caption: '你已經登入了。你的進度現在會存到帳號裡。' },
       shot: 'signedin', highlight: '.account',
-      before: (h) => h.waitText(/Signed in as/),
+      before: (h) => h.waitText(/Signed in as|已登入/),
     },
     {
       caption: 'Sync now saves your progress and fetches progress from your other devices.',
       detail: 'It also happens by itself when you have internet. You only need Sync now if you want it right away.',
-      zh: { caption: '「Sync now」會儲存進度，並取得其他裝置上的進度。', detail: '有網路時它也會自動同步。只有想馬上同步時才需要點「Sync now」。' },
-      shot: 'sync', tap: { text: 'Sync now' },
+      zh: { caption: '「立即同步」會儲存進度，並取得其他裝置上的進度。', detail: '有網路時它也會自動同步。只有想馬上同步時才需要點「立即同步」。' },
+      shot: 'sync', tap: { text: 'Sync now', zh: '立即同步' },
     },
     {
       caption: 'On a second phone or computer, open TC Trainer, tap Settings, then Account. Sign in with the same email.',

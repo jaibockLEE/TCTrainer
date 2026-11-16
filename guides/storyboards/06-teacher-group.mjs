@@ -1,5 +1,4 @@
-// Most Friends and Admin tools screens are not translated yet: in the Chinese guide their buttons keep their English labels
-// (named in 「」). Translated so far: the tab (朋友) and the weekly-lessons words (讓這個群組看到每週課程, 儲存課程).
+// The Chinese guide records Friends and Admin tools in 繁體中文: taps by visible text carry the Chinese label (zh).
 /** Scrolls the first visible `sel` whose text contains one of `texts` (any, when none given) into the middle of its scroll area. */
 const center = (h, sel, texts = []) => h.page.waitForFunction((sel, texts) => {
   const el = [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && (!texts.length || texts.some((t) => e.textContent.includes(t))))
@@ -22,7 +21,7 @@ export default {
     {
       caption: 'Sign in with your teacher account. Tap Friends.',
       detail: 'Only teachers see Create a group and Admin tools. If you do not, tap Ask for teacher access on the Friends tab. The owner turns on class tools for your email.',
-      zh: { caption: '用老師帳號登入，點「朋友」。', detail: '只有老師才看得到「Create a group」和「Admin tools」。如果看不到，請在「朋友」分頁點「Ask for teacher access」。App 的負責人會幫你的 Email 開啟班級工具。' },
+      zh: { caption: '用老師帳號登入，點「朋友」。', detail: '只有老師才看得到「建立群組」和「管理工具」。如果看不到，請在「朋友」分頁點「申請老師權限」。App 的負責人會幫你的 Email 開啟班級工具。' },
       shot: 'tab', tap: { text: 'Friends', sel: 'nav.tabs button', exact: true, zh: '朋友' },
     },
     {
@@ -34,65 +33,65 @@ export default {
     },
     {
       caption: 'Tap Create group.',
-      zh: { caption: '點「Create group」。' },
-      shot: 'create', tap: { text: 'Create group', sel: 'button', exact: true },
+      zh: { caption: '點「建立群組」。' },
+      shot: 'create', tap: { text: 'Create group', sel: 'button', exact: true, zh: '建立群組' },
     },
     {
       caption: 'Tap Share invite link and send it to your learners.',
       detail: 'Learners tap the link, sign in, and join with one tap. Copy code gives the 8-letter code if someone cannot use the link.',
-      zh: { caption: '點「Share invite link」，把連結傳給學生。', detail: '學生點連結、登入，一點就能加入。如果有人不能用連結，「Copy code」可以複製 8 個字元的代碼。' },
-      shot: 'invite', highlight: { text: 'Share invite link' },
-      before: (h) => h.waitText(/is ready/),
+      zh: { caption: '點「分享邀請連結」，把連結傳給學生。', detail: '學生點連結、登入，一點就能加入。如果有人不能用連結，「複製代碼」可以複製 8 個字元的代碼。' },
+      shot: 'invite', highlight: { text: 'Share invite link', zh: '分享邀請連結' },
+      before: (h) => h.waitText(/is ready|建立好了/),
     },
     {
       caption: 'Tap Done. The invite is always in Admin tools later.',
-      zh: { caption: '點「Done」。之後隨時可以在「Admin tools」找到邀請。' },
-      shot: 'done', tap: { text: 'Done', sel: 'button', exact: true },
+      zh: { caption: '點「完成」。之後隨時可以在「管理工具」找到邀請。' },
+      shot: 'done', tap: { text: 'Done', sel: 'button', exact: true, zh: '完成' },
     },
     {
       caption: 'Tap Admin tools under the board.',
       detail: 'Admin tools has Members, Weekly lessons, and Invite link and code, each on its own page.',
-      zh: { caption: '點排行榜下面的「Admin tools」。', detail: '「Admin tools」裡有「Members」、「Weekly lessons」和「Invite link and code」，各自是一頁。' },
+      zh: { caption: '點排行榜下面的「管理工具」。', detail: '「管理工具」裡有「成員」、「每週課程」和「邀請連結和代碼」，各自是一頁。' },
       shot: 'tools', tap: '[data-admin-row="admin-tools"]',
       before: (h) => center(h, '[data-admin-row="admin-tools"]'),
     },
     {
       caption: 'Tap Weekly lessons, then tick Show weekly lessons to this group.',
       detail: 'This week’s lessons tell learners which lessons to practise this week. They show as a card on each learner’s Study page.',
-      zh: { caption: '點「Weekly lessons」，再勾選「讓這個群組看到每週課程」。', detail: '本週課程告訴學生這週要練習哪幾課，會以卡片顯示在每個學生的「學習」頁。' },
+      zh: { caption: '點「每週課程」，再勾選「讓這個群組看到每週課程」。', detail: '本週課程告訴學生這週要練習哪幾課，會以卡片顯示在每個學生的「學習」頁。' },
       shot: 'focus', tap: '[data-admin-row="lessons"]',
       action: async (h) => { await h.tap({ text: 'Show weekly lessons to this group', sel: 'label', zh: '讓這個群組看到每週課程' }) },
     },
     {
       caption: 'Choose this week’s lessons. Tap the lessons to practise. Pick up to 5.',
       zh: { caption: '選本週課程。點要練習的課，最多 5 課。' },
-      shot: 'chapters', tap: { text: 'Lesson 1', sel: 'label' },
-      before: (h) => center(h, 'label', ['Lesson 1']),
-      action: async (h) => { await h.tap({ text: 'Lesson 2', sel: 'label' }) },
+      shot: 'chapters', tap: { text: 'Lesson 1', sel: 'label', zh: '第 1 課' },
+      before: (h) => center(h, 'label', ['Lesson 1', '第 1 課']),
+      action: async (h) => { await h.tap({ text: 'Lesson 2', sel: 'label', zh: '第 2 課' }) },
     },
     {
       caption: 'Tap Save lessons. Choose This week or Next week first if you like.',
-      zh: { caption: '點「儲存課程」。也可以先選「This week」或「Next week」。' },
+      zh: { caption: '點「儲存課程」。也可以先選「本週」或「下週」。' },
       shot: 'save', tap: { text: 'Save lessons', zh: '儲存課程' },
       before: (h) => center(h, 'button', ['Save lessons', '儲存課程']),
     },
     {
       caption: 'Tap Back to Admin tools, then Members. The list of everyone in the group loads by itself.',
-      zh: { caption: '點「Back to Admin tools」，再點「Members」。成員名單會自動載入。' },
-      shot: 'members', tap: { text: 'Back to Admin tools', sel: 'button' },
+      zh: { caption: '點「返回管理工具」，再點「成員」。成員名單會自動載入。' },
+      shot: 'members', tap: { text: 'Back to Admin tools', sel: 'button', zh: '返回管理工具' },
       action: async (h) => { await h.tap('[data-admin-row="members"]') },
     },
     {
       caption: 'Tap a name to see what you can do: rename, make admin, or remove.',
       detail: 'Rename a nickname that is not suitable. Remove someone who should not be in the group. Rotate code, under Invite link and code, stops the old code and link from working.',
-      zh: { caption: '點一個名字，看可以做什麼：改名、設為管理員或移除。', detail: '不適合的暱稱可以改掉。不該在群組裡的人可以移除。「Invite link and code」裡的「Rotate code」會讓舊代碼和連結失效。' },
+      zh: { caption: '點一個名字，看可以做什麼：改名、設為管理員或移除。', detail: '不適合的暱稱可以改掉。不該在群組裡的人可以移除。「邀請連結和代碼」裡的「更換代碼」會讓舊代碼和連結失效。' },
       shot: 'member', tap: { text: 'Calm Panda', sel: '.lb-m-row' },
     },
     {
       caption: 'Tap Make admin to let another teacher help run this group.',
       detail: 'An admin can share the invite link, set this week’s lessons and manage members. You stay the owner. Tap Remove admin to undo it.',
-      zh: { caption: '點「Make admin」，讓另一位老師幫忙管理這個群組。', detail: '管理員可以分享邀請連結、設定本週課程和管理成員。你還是群組的擁有者。點「Remove admin」可以取消。' },
-      shot: 'admin', tap: { text: 'Make admin', sel: 'button' },
+      zh: { caption: '點「設為管理員」，讓另一位老師幫忙管理這個群組。', detail: '管理員可以分享邀請連結、設定本週課程和管理成員。你還是群組的擁有者。點「取消管理員」可以取消。' },
+      shot: 'admin', tap: { text: 'Make admin', sel: 'button', zh: '設為管理員' },
     },
   ],
 }

@@ -1,8 +1,6 @@
 import { seedLearner } from '../lib/seed.mjs'
 import { traceChar } from '../lib/writing.mjs'
 
-// The Speaking and Writing screens are not translated yet: in the Chinese guide their buttons keep their English labels
-// (named in 「」). The Study parts and the skill names are translated (練習, 口說, 書寫).
 const PRACTICE = { text: 'Practice', sel: '.study-tab', exact: true, zh: '練習' }
 
 export default {
@@ -32,22 +30,22 @@ export default {
     {
       caption: 'Say this word out loud. Tap Record.',
       detail: 'The first time, your phone asks to use the microphone. Tap Allow. If you tapped Do not allow by mistake, open your phone Settings, find the browser or TC Trainer, and turn Microphone on.',
-      zh: { caption: '大聲唸出這個字。點「Record」。', detail: '第一次使用時，手機會問能不能用麥克風，請點「允許」。如果不小心點了「不允許」，請打開手機的「設定」，找到瀏覽器或 TC Trainer，把麥克風打開。' },
-      shot: 'record', tap: { text: 'Record' },
+      zh: { caption: '大聲唸出這個字。點「錄音」。', detail: '第一次使用時，手機會問能不能用麥克風，請點「允許」。如果不小心點了「不允許」，請打開手機的「設定」，找到瀏覽器或 TC Trainer，把麥克風打開。' },
+      shot: 'record', tap: { text: 'Record', zh: '錄音' },
     },
     {
       caption: 'Speak now. It stops by itself when you finish.',
       detail: 'Hold the phone close and speak clearly. You can also tap Stop.',
-      zh: { caption: '現在說。你說完它會自己停下來。', detail: '手機拿近一點，說清楚。也可以點「Stop」。' },
-      shot: 'listening', highlight: { text: 'Stop' },
+      zh: { caption: '現在說。你說完它會自己停下來。', detail: '手機拿近一點，說清楚。也可以點「停止」。' },
+      shot: 'listening', highlight: { text: 'Stop', zh: '停止' },
       action: (h) => h.hold(1200),
     },
     {
       caption: 'The app shows how you did. Tap Model to hear the right word, then tap Try again.',
       detail: 'The app checks your tones (high, rising, dipping, falling) and says the word again after every answer. If it could not hear you, speak a little louder and closer to the microphone.',
-      zh: { caption: 'App 會顯示你說得怎麼樣。點「Model」聽正確發音，再點「Try again」。', detail: 'App 會檢查你的聲調（一聲、二聲、三聲、四聲），每次作答後也會再唸一次這個字。如果它聽不到，請大聲一點、靠近麥克風。' },
-      shot: 'result', highlight: { text: 'Model' },
-      before: (h) => h.waitText(/Try again/, 20000),
+      zh: { caption: 'App 會顯示你說得怎麼樣。點「示範」聽正確發音，再點「再試一次」。', detail: 'App 會檢查你的聲調（一聲、二聲、三聲、四聲），每次作答後也會再唸一次這個字。如果它聽不到，請大聲一點、靠近麥克風。' },
+      shot: 'result', highlight: { text: 'Model', zh: '示範' },
+      before: (h) => h.waitText(/Try again|再試一次/, 20000),
     },
     {
       caption: 'Tap the X when you want to stop.',
@@ -55,7 +53,7 @@ export default {
       shot: 'close', tap: { text: '✕', sel: 'button', exact: true },
       action: async (h) => {
         await h.hold(600)
-        for (const label of ['Leave', 'Stop', 'Yes, stop', 'Quit']) if (await h.exists({ text: label })) { await h.tap({ text: label }); break }
+        for (const label of ['Leave', 'Stop', 'Yes, stop', 'Quit', '離開', '停止']) if (await h.exists({ text: label })) { await h.tap({ text: label }); break }
         await h.waitFor('.home .study-tabs')
       },
     },
@@ -78,8 +76,8 @@ export default {
     {
       caption: 'Tap Show me the strokes if you are stuck.',
       detail: 'It plays how the character is written, stroke by stroke.',
-      zh: { caption: '卡住的話，點「Show me the strokes」。', detail: '它會一筆一筆播放這個字的寫法。' },
-      shot: 'hint', tap: { text: 'Show me the strokes' },
+      zh: { caption: '卡住的話，點「示範筆順」。', detail: '它會一筆一筆播放這個字的寫法。' },
+      shot: 'hint', tap: { text: 'Show me the strokes', zh: '示範筆順' },
     },
   ],
 }

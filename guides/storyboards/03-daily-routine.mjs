@@ -1,6 +1,5 @@
 import { seedLearner } from '../lib/seed.mjs'
 
-// The flashcard screens are not translated yet: in the Chinese guide their buttons keep their English labels (named in 「」).
 export default {
   id: 'daily-routine',
   title: 'Daily routine: review due words, goal, streak',
@@ -47,14 +46,14 @@ export default {
     },
     {
       caption: 'Think of the answer first. Then tap Show answer.',
-      zh: { caption: '先想想答案，再點「Show answer」。' },
-      shot: 'think', tap: { text: 'Show answer' },
+      zh: { caption: '先想想答案，再點「顯示答案」。' },
+      shot: 'think', tap: { text: 'Show answer', zh: '顯示答案' },
     },
     {
       caption: 'Tap Knew it if you were right. Tap Not yet if you were not.',
       detail: 'Be honest. The app will show the hard words again sooner.',
-      zh: { caption: '答對了就點「Knew it」，沒答對就點「Not yet」。', detail: '請誠實回答。App 會讓難的字早一點再出現。' },
-      shot: 'knew', tap: { text: 'Knew it' },
+      zh: { caption: '答對了就點「知道」，沒答對就點「還不會」。', detail: '請誠實回答。App 會讓難的字早一點再出現。' },
+      shot: 'knew', tap: { text: 'Knew it', zh: '知道' },
     },
     {
       caption: 'To stop for now, tap the X. Your answers are saved.',
@@ -63,7 +62,7 @@ export default {
       action: async (h) => {
         // a "leave?" question may come up; either way we end on the Study page
         await h.hold(600)
-        for (const label of ['Leave', 'Stop', 'Yes, stop', 'Quit']) if (await h.exists({ text: label })) { await h.tap({ text: label }); break }
+        for (const label of ['Leave', 'Stop', 'Yes, stop', 'Quit', '離開', '停止']) if (await h.exists({ text: label })) { await h.tap({ text: label }); break }
         await h.waitFor('.review-panel')
       },
     },

@@ -23,7 +23,6 @@ const center = (h, sel, texts) => h.page.waitForFunction((sel, texts) => {
   return !!el
 }, { timeout: 20000 }, sel, texts)
 
-// Translated so far: the tab (設定), the Settings page names and the Sound page. About, Your data and backups are still English.
 export default {
   id: 'troubleshooting',
   title: 'Troubleshooting: sound, updates, new address, backup',
@@ -71,12 +70,12 @@ export default {
     {
       caption: 'The app updates by itself. To check now, open Help and about and tap Check for updates.',
       detail: 'New versions install when you are not in a lesson. A short Updating screen shows, then the app restarts. Your version number is shown here too.',
-      zh: { caption: 'App 會自動更新。要馬上檢查，在「說明與關於」點「Check for updates」。', detail: '你沒在上課時，新版本會自動安裝。畫面會短暫顯示更新中，然後 App 重新開啟。這裡也有你的版本號碼。' },
-      shot: 'update', highlight: { text: 'Check for updates', sel: 'button' },
+      zh: { caption: 'App 會自動更新。要馬上檢查，在「說明與關於」點「檢查更新」。', detail: '你沒在上課時，新版本會自動安裝。畫面會短暫顯示更新中，然後 App 重新開啟。這裡也有你的版本號碼。' },
+      shot: 'update', highlight: { text: 'Check for updates', sel: 'button', zh: '檢查更新' },
       before: async (h) => {
         await h.settingsTo('Help and about')
-        await h.page.evaluate(() => { for (const p of document.querySelectorAll('p.note.small')) if (/^Version /.test(p.textContent)) p.textContent = 'Version (your version number)' })
-        await center(h, 'button', ['Check for updates'])
+        await h.page.evaluate(() => { const zh = document.documentElement.lang.startsWith('zh'); for (const p of document.querySelectorAll('p.note.small')) if (/^(Version|版本) /.test(p.textContent)) p.textContent = zh ? '版本（你的版本號碼）' : 'Version (your version number)' })
+        await center(h, 'button', ['Check for updates', '檢查更新'])
       },
     },
     {
@@ -90,15 +89,15 @@ export default {
     {
       caption: 'No account? Back up first. In Settings, tap Your data, then tap Download a backup.',
       detail: 'The backup is a file with your progress and settings. Keep it safe, for example in your Files app or email it to yourself.',
-      zh: { caption: '沒有帳號？先備份。在「設定」點「你的資料」，再點「Download a backup」。', detail: '備份是一個檔案，裡面有你的進度和設定。請好好保存，例如存在「檔案」App，或寄給自己。' },
-      shot: 'backup', highlight: { text: 'Download a backup' },
-      before: async (h) => { await h.hideCard(); await h.settingsTo('Your data'); await center(h, 'button', ['Download a backup']); await h.reveal({ text: 'Download a backup' }, 0.35) },
+      zh: { caption: '沒有帳號？先備份。在「設定」點「你的資料」，再點「下載備份」。', detail: '備份是一個檔案，裡面有你的進度和設定。請好好保存，例如存在「檔案」App，或寄給自己。' },
+      shot: 'backup', highlight: { text: 'Download a backup', zh: '下載備份' },
+      before: async (h) => { await h.hideCard(); await h.settingsTo('Your data'); await center(h, 'button', ['Download a backup', '下載備份']); await h.reveal({ text: 'Download a backup', zh: '下載備份' }, 0.35) },
     },
     {
       caption: 'On the new address, tap Restore from a backup and choose your file.',
       detail: 'The app asks you to confirm. Tap Replace my progress. This replaces the progress on that phone.',
-      zh: { caption: '在新網址點「Restore from a backup」，選你的檔案。', detail: 'App 會請你確認，點「Replace my progress」。這會取代那支手機上的進度。' },
-      shot: 'restore', highlight: { text: 'Restore from a backup', sel: 'label' },
+      zh: { caption: '在新網址點「從備份還原」，選你的檔案。', detail: 'App 會請你確認，點「取代我的進度」。這會取代那支手機上的進度。' },
+      shot: 'restore', highlight: { text: 'Restore from a backup', sel: 'label', zh: '從備份還原' },
     },
   ],
 }

@@ -164,9 +164,12 @@ async function revealOnStudy(page, el) {
   if (panel) await studyTab(page, panel)
 }
 
+/** Clicks the first `sel` whose text contains `t` (a string, or an array of alternatives such as the English and Chinese label). */
 export async function clickText(page, t, sel = 'button') {
+  const ts = Array.isArray(t) ? t : [t]
   for (const el of await page.$$(sel)) {
-    if (!(await el.evaluate((e) => e.textContent)).includes(t)) continue
+    const txt = await el.evaluate((e) => e.textContent)
+    if (!ts.some((x) => txt.includes(x))) continue
     await revealOnStudy(page, el)
     // Centre it first: puppeteer only scrolls "if needed", which can leave the button right under the
     // sticky lesson top bar (.gl-top) or footer, so the click would land on that bar instead.
@@ -347,7 +350,7 @@ export async function buildPick(page, parts, { check = true } = {}) {
   for (const [syl, tone] of parts) {
     const tiles = await page.$$(`.pb-tile:not(:disabled)`)
     let tile = null
-    for (const t of tiles) if ((await t.evaluate((e) => e.getAttribute('aria-label'))) === `syllable ${syl}`) { tile = t; break }
+    for (const t of tiles) { const label = await t.evaluate((e) => e.getAttribute('aria-label')); if (label === `syllable ${syl}` || label === `音節 ${syl}`) { tile = t; break } }
     if (!tile) throw new Error(`no free tile "${syl}"`)
     await tile.evaluate((e) => e.scrollIntoView({ block: 'center' }))
     await tile.click()
@@ -416,7 +419,7 @@ async function act(page, step, how) {
     for (const i of clicks) { await kids[i].evaluate((e) => e.scrollIntoView({ block: 'center' })); await kids[i].click(); await nap(page, 5, 40) }
     if (how === 'wrong' && step.answer.length === 1) throw new Error('cannot miss a 1-tile word-order')
     await nap(page, 20, 80)
-    await clickText(page, 'Check', '.gl-continue')
+    await clickText(page, ['Check', '檢查'], '.gl-continue')
     return
   }
   if (t === 'match-pairs') {
@@ -489,7 +492,7 @@ export async function playRun(page, opts) {
         await page.waitForFunction(() => !document.querySelector('.gl-teach-wrap .gl-continue')?.disabled, { timeout: 15000 })
       }
       const teachSig = await page.$eval('.gl-teach-wrap', (w) => w.innerText.slice(0, 300)).catch(() => '')
-      try { await clickText(page, 'Continue', '.gl-continue') } catch (e) { await shot(page, `${opts.prefix}-FAIL-teach-${kind}`); console.log('teach continue failed', kind, await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 300))); throw e }
+      try { await clickText(page, ['Continue', '繼續'], '.gl-continue') } catch (e) { await shot(page, `${opts.prefix}-FAIL-teach-${kind}`); console.log('teach continue failed', kind, await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 300))); throw e }
       if (page.__fast) await page.waitForFunction((was) => { const w = document.querySelector('.gl-teach-wrap'); return !w || w.innerText.slice(0, 300) !== was }, { timeout: 4000 }, teachSig).catch(() => {})
       else await wait(150)
       continue
@@ -516,7 +519,7 @@ export async function playRun(page, opts) {
       await opts.onSheet?.(page, info, log)
       const sheetEl = await page.$('.gl-sheet')
       if (page.__fast) await wait(Math.max(0, 280 - (Date.now() - sheetSeen)))
-      try { await clickText(page, 'Continue', '.gl-continue') } catch (e) { await shot(page, `${opts.prefix}-FAIL-sheet`); console.log('sheet continue failed', JSON.stringify(info), await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 300))); throw e }
+      try { await clickText(page, ['Continue', '繼續'], '.gl-continue') } catch (e) { await shot(page, `${opts.prefix}-FAIL-sheet`); console.log('sheet continue failed', JSON.stringify(info), await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 300))); throw e }
       if (page.__fast) await page.waitForFunction((el) => !el.isConnected, { timeout: 4000 }, sheetEl).catch(() => {})
       else await wait(150)
       continue
@@ -543,7 +546,7 @@ export async function playRun(page, opts) {
       log.write ??= { seen: 0, skipped: 0 }
       log.write.seen++
       if (opts.onWrite) { await opts.onWrite(page, step, log); continue }
-      await clickText(page, "I can't write right now", 'button')
+      await clickText(page, ["I can't write right now", '現在不方便寫字'], 'button')
       log.write.skipped++
       await nap(page, 40, 150)
       continue
@@ -588,7 +591,7 @@ export async function playRun(page, opts) {
 async function speak(page, how, log, opts) {
   const info = { how, canRecordButton: await exists(page, '.sl-record'), self: false, micMsg: null }
   if (how === 'skip') {
-    await clickText(page, 'Skip this one', 'button')
+    await clickText(page, ['Skip this one', '跳過這題'], 'button')
     await nap(page, 50, 200); log.spoke.push({ ...info, result: 'skipped' }); return
   }
   // Try the microphone (none in headless): must fall back to self-report, not hang or throw.
@@ -600,8 +603,8 @@ async function speak(page, how, log, opts) {
   info.micMsg = await text(page, '.sl-status')
   info.self = await exists(page, '.sl-self')
   if (opts.shots ?? !page.__fast) await shot(page, `${opts.prefix}-step-speak-line-fallback`)
-  if (!info.self) { log.spoke.push({ ...info, result: 'no self-report' }); await clickText(page, 'Skip this one'); return }
-  await clickText(page, how === 'selfreport-no' ? 'Not yet' : 'Got it', '.sl-self button')
+  if (!info.self) { log.spoke.push({ ...info, result: 'no self-report' }); await clickText(page, ['Skip this one', '跳過這題']); return }
+  await clickText(page, how === 'selfreport-no' ? ['Not yet', '還不行'] : ['Got it', '說對了'], '.sl-self button')
   await page.waitForSelector('.gl-sheet', { timeout: 5000 })
   log.answered++
   log.spoke.push({ ...info, result: how })

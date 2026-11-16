@@ -18,7 +18,7 @@ function finder(target) {
     const want = norm(target.text).toLowerCase()
     const pool = [...document.querySelectorAll(target.sel ?? 'button, a, [role=button], [role=tab], summary, label')].filter((e) => visible(e) && !e.disabled && e.getAttribute('aria-disabled') !== 'true')
     const labels = (e) => [norm(e.textContent).toLowerCase(), norm(e.getAttribute('aria-label')).toLowerCase()]
-    let hits = pool.filter((e) => labels(e).some((l) => l === want || l.startsWith(want + ' ')))
+    let hits = pool.filter((e) => labels(e).some((l) => l === want || l.startsWith(want + ' ') || l.startsWith(want + '：')))
     if (!hits.length && !target.exact) hits = pool.filter((e) => labels(e).some((l) => l.includes(want)))
     return hits[target.nth ?? 0] ?? null
   }
@@ -72,6 +72,8 @@ export async function openStage(browser, o) {
 function makeHelpers(s, o) {
   const { page } = s
   const speed = o.speed ?? 1
+  // A target by visible text may carry its Chinese label (`zh`): used when the app runs in Chinese (guides/lib/lang.mjs).
+  const localTarget = (t) => (o.lang === 'zh-TW' && t && typeof t === 'object' && !Array.isArray(t) && t.zh ? { ...t, text: t.zh } : t)
   const h = {
     page,
     fake: s.fake,
@@ -79,8 +81,7 @@ function makeHelpers(s, o) {
     /** Pause so a viewer can read; skipped (almost) when only taking screenshots. */
     hold: (ms) => sleep(s.video ? ms * speed : Math.min(ms, 120)),
     async handle(target, timeout = 10000) {
-      // A target by visible text may carry its Chinese label (`zh`): used when the app runs in Chinese (guides/lib/lang.mjs).
-      if (o.lang === 'zh-TW' && target && typeof target === 'object' && !Array.isArray(target) && target.zh) target = { ...target, text: target.zh }
+      target = localTarget(target)
       const t0 = Date.now()
       for (;;) {
         const hd = await page.evaluateHandle(finder(target), { target })
@@ -91,7 +92,7 @@ function makeHelpers(s, o) {
         await sleep(150)
       }
     },
-    async exists(target) { const hd = await page.evaluateHandle(finder(target), { target }); const ok = !!hd.asElement(); await hd.dispose(); return ok },
+    async exists(target) { target = localTarget(target); const hd = await page.evaluateHandle(finder(target), { target }); const ok = !!hd.asElement(); await hd.dispose(); return ok },
     /** Waits until the page text matches (RegExp or string, case-insensitive) or a selector appears. */
     async waitText(re, timeout = 10000) {
       const src = re instanceof RegExp ? re.source : String(re).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

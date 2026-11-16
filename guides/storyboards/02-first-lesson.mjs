@@ -1,6 +1,6 @@
 import { choice, closeCelebration, playToSummary, reachQuestion } from '../lib/lessonHelpers.mjs'
 
-// The lesson screens are not translated yet: in the Chinese guide their buttons keep their English labels (named in 「」).
+// The Chinese guide records the lesson in 繁體中文: taps by visible text carry the Chinese label (zh), captions quote it in 「」.
 export default {
   id: 'first-lesson',
   title: 'Your first lesson',
@@ -23,26 +23,26 @@ export default {
     {
       caption: 'This card says what you will learn. Tap Continue.',
       detail: 'The five hearts at the top are your lives. You only lose one when you tap a wrong answer.',
-      zh: { caption: '這張卡片說明你要學什麼。點「Continue」。', detail: '上面的五顆愛心是你的生命。只有答錯時才會少一顆。' },
+      zh: { caption: '這張卡片說明你要學什麼。點「繼續」。', detail: '上面的五顆愛心是你的生命。只有答錯時才會少一顆。' },
       shot: 'learn', highlight: '.gl-hearts', tap: '.gl-teach-wrap .gl-continue',
     },
     {
       caption: 'Tap Play all to hear the conversation.',
       detail: 'Listen first. The English is under each line. You do not need to understand every word yet.',
-      zh: { caption: '點「Play all」聽整段對話。', detail: '先聽就好。每一句下面有英文。現在不用每個字都懂。' },
-      shot: 'listen', tap: { text: '▶ Play all' },
+      zh: { caption: '點「全部播放」聽整段對話。', detail: '先聽就好。每一句下面有英文。現在不用每個字都懂。' },
+      shot: 'listen', tap: { text: '▶ Play all', zh: '▶ 全部播放' },
       action: (h) => h.skip(() => h.page.waitForSelector('.gl-teach-wrap .gl-continue:not([disabled])', { timeout: 30000 })),
     },
     {
       caption: 'When Continue is dark red, tap it.',
       detail: 'Continue stays grey until you have listened once.',
-      zh: { caption: '「Continue」變成深紅色時，點它。', detail: '聽完一次之前，「Continue」都是灰色的。' },
+      zh: { caption: '「繼續」變成深紅色時，點它。', detail: '聽完一次之前，「繼續」都是灰色的。' },
       shot: 'continue', tap: '.gl-teach-wrap .gl-continue',
     },
     {
       caption: 'Tap each new word to hear it. Then tap Continue.',
       detail: 'Say each word out loud after you hear it. Tap the turtle for a slow version.',
-      zh: { caption: '點每個新單字聽發音，再點「Continue」。', detail: '聽完每個字就大聲唸出來。點烏龜可以聽慢速版。' },
+      zh: { caption: '點每個新單字聽發音，再點「繼續」。', detail: '聽完每個字就大聲唸出來。點烏龜可以聽慢速版。' },
       shot: 'words',
       tap: '.gl-vocab-card .gl-hear',
       action: (h) => h.skip(() => reachQuestion(h)),
@@ -59,7 +59,7 @@ export default {
     {
       caption: 'A wrong answer costs one heart. The app shows the right answer. Tap Continue.',
       detail: 'After every answer, right or wrong, the app says the word again. The word comes back later, so do not worry.',
-      zh: { caption: '答錯會少一顆愛心，App 會顯示正確答案。點「Continue」。', detail: '每次作答後，不管對錯，App 都會再唸一次這個字。這個字之後還會出現，別擔心。' },
+      zh: { caption: '答錯會少一顆愛心，App 會顯示正確答案。點「繼續」。', detail: '每次作答後，不管對錯，App 都會再唸一次這個字。這個字之後還會出現，別擔心。' },
       shot: 'wrong', highlight: '.gl-hearts', tap: '.gl-sheet .gl-continue',
     },
     {
@@ -72,7 +72,7 @@ export default {
     },
     {
       caption: 'Green means correct. Listen to the word once more, then tap Continue.',
-      zh: { caption: '綠色表示答對了。再聽一次這個字，然後點「Continue」。' },
+      zh: { caption: '綠色表示答對了。再聽一次這個字，然後點「繼續」。' },
       shot: 'correct', tap: '.gl-sheet .gl-continue',
     },
     {
@@ -86,9 +86,9 @@ export default {
     {
       caption: 'Well done! This shows your XP. Tap Done.',
       detail: 'XP are points for practising. They fill your level bar on the Study page.',
-      zh: { caption: '做得好！這裡顯示你的 XP。點「Done」。', detail: 'XP 是練習得到的點數，會填滿「學習」頁上的等級條。' },
+      zh: { caption: '做得好！這裡顯示你的 XP。點「完成」。', detail: 'XP 是練習得到的點數，會填滿「學習」頁上的等級條。' },
       before: (h) => closeCelebration(h),
-      shot: 'done', tap: { text: 'Done', exact: true },
+      shot: 'done', tap: { text: 'Done', exact: true, zh: '完成' },
     },
   ],
 }

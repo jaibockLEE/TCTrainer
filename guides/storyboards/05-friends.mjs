@@ -1,5 +1,3 @@
-// The Friends screens are not translated yet: in the Chinese guide only the tab name is Chinese (朋友); the other buttons keep
-// their English labels (named in 「」).
 export default {
   id: 'friends',
   title: 'Friends and your class group',
@@ -8,7 +6,7 @@ export default {
   summary: 'Join your class group with a code, type your own nickname, pick an emoji, and see the weekly board and the Focus ranking.',
   zh: {
     title: '朋友和你的班級群組',
-    summary: '用代碼加入班級群組，輸入自己的暱稱、選一個表情符號，看每週排行榜和 Focus 排名。',
+    summary: '用代碼加入班級群組，輸入自己的暱稱、選一個表情符號，看每週排行榜和本週課程排名。',
   },
   fake: { leaderboard: true, signedIn: true, customNames: true, role: 'user', focus: ['1-1', '1-2'] },
   steps: [
@@ -34,32 +32,32 @@ export default {
     },
     {
       caption: 'Tap Change to pick your emoji.',
-      zh: { caption: '點「Change」選你的表情符號。' },
-      shot: 'emoji', tap: { text: 'Change' },
-      action: async (h) => { await h.hold(500); if (await h.exists({ text: 'panda' })) await h.tap({ text: 'panda' }) },
+      zh: { caption: '點「更換」選你的表情符號。' },
+      shot: 'emoji', tap: { text: 'Change', zh: '更換' },
+      action: async (h) => { await h.hold(500); const panda = { text: 'panda', zh: '貓熊' }; if (await h.exists(panda)) await h.tap(panda) },
     },
     {
       caption: 'Tap Join group.',
-      zh: { caption: '點「Join group」。' },
-      shot: 'join', tap: { text: 'Join group' },
+      zh: { caption: '點「加入群組」。' },
+      shot: 'join', tap: { text: 'Join group', zh: '加入群組' },
     },
     {
       caption: 'This is the board. You are the row marked (You).',
       detail: 'Weekly XP starts again every Monday. It is friendly company, not a contest.',
-      zh: { caption: '這是排行榜。標著「(You)」的那一行就是你。', detail: '每週 XP 每個星期一重新計算。這是一起學習的好夥伴，不是比賽。' },
+      zh: { caption: '這是排行榜。標著「（你）」的那一行就是你。', detail: '每週 XP 每個星期一重新計算。這是一起學習的好夥伴，不是比賽。' },
       shot: 'board', highlight: 'section.lb table',
-      before: (h) => h.waitText(/You joined/),
+      before: (h) => h.waitText(/You joined|你已加入/),
     },
     {
       caption: 'Tap Steady learners to see who practised on the most days.',
-      zh: { caption: '點「Steady learners」，看誰練習的天數最多。' },
-      shot: 'steady', tap: { text: 'Steady learners' },
+      zh: { caption: '點「穩定學習」，看誰練習的天數最多。' },
+      shot: 'steady', tap: { text: 'Steady learners', zh: '穩定學習' },
     },
     {
       caption: 'Tap Focus. It ranks XP from this week’s lessons, the ones your teacher picked.',
       detail: 'This week’s lessons also show as a card on your Study page. In several groups, each group gets its own card.',
-      zh: { caption: '點「Focus」。它只算老師選的本週課程得到的 XP。', detail: '本週課程也會以卡片顯示在「學習」頁。加入好幾個群組時，每個群組都有自己的卡片。' },
-      shot: 'focus', tap: { text: 'Focus', sel: 'section.lb button', exact: true },
+      zh: { caption: '點「本週課程」。它只算老師選的這幾課得到的 XP。', detail: '本週課程也會以卡片顯示在「學習」頁。加入好幾個群組時，每個群組都有自己的卡片。' },
+      shot: 'focus', tap: { text: 'Focus', sel: 'section.lb button', exact: true, zh: '本週課程' },
     },
   ],
 }
