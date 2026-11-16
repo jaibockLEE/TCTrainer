@@ -1,6 +1,23 @@
 [
   {
     "date": "2026-11-16",
+    "title": "Tidier screens",
+    "items": [
+      "Cards, buttons and boxes now share the same spacing, corners and borders across the app.",
+      "The tab switches on Study, Friends and Help look the same.",
+      "On small phones the app name at the top stays on one line."
+    ],
+    "zh": {
+      "title": "畫面更整齊",
+      "items": [
+        "整個 App 的卡片、按鈕和方框，現在都用一樣的間距、圓角和邊框。",
+        "學習、朋友和說明頁上的切換分頁看起來都一樣了。",
+        "在小螢幕手機上，上方的 App 名稱會保持在同一行。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-16",
     "title": "Smoother dragging and full-width answers",
     "items": [
       "A word you drag now keeps its shape and follows your finger smoothly.",
