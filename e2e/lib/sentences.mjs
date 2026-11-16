@@ -89,6 +89,189 @@ async function placeTiles(page, indexes) {
   }
 }
 
+// ---- drag and drop in the word-order line (WordOrder.tsx, lib/lesson/tileMove.ts) ------------------------------------
+
+/** Texts of the tiles in the answer line, in order. */
+const lineWords = (page) => page.$$eval('.st-answer-row .st-tiles > .st-tile', (els) => els.map((e) => e.querySelector('.st-hanzi')?.textContent ?? ''))
+/** Centre of an element in VISUAL-viewport coordinates (what page.mouse / page.touchscreen use; see tap()). */
+const centreOf = (page, sel) => page.$eval(sel, (e) => { const v = window.visualViewport; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2 - v.offsetLeft, y: r.y + r.height / 2 - v.offsetTop } })
+/** A point in the answer line at gap `i` (0 = before the first placed tile, n = after the last), visual-viewport coordinates. */
+const gapPoint = (page, i) => page.evaluate((i) => {
+  const v = window.visualViewport
+  const ts = [...document.querySelectorAll('.st-answer-row .st-tiles > .st-tile')].map((e) => e.getBoundingClientRect())
+  const r = i < ts.length ? ts[i] : ts[ts.length - 1]
+  const x = i < ts.length ? r.left + 3 : r.right + 6 // just inside the left edge of tile i (left of its centre), or past the last tile
+  return { x: x - v.offsetLeft, y: r.top + r.height / 2 - v.offsetTop }
+}, i)
+const bankSel = (i) => `[aria-label="Word bank"] > :nth-child(${i + 1})`
+const lineSel = (i) => `.st-answer-row .st-tiles > .st-tile:nth-child(${i + 1})`
+
+/**
+ * Presses at `from`, moves in steps to `to` (calling `during` before release) and lets go: with the mouse, or as a touch
+ * (page.touchscreen on a hasTouch page: Chrome turns it into pointer events of type touch).
+ */
+async function dragTo(page, from, to, { touch = false, during } = {}) {
+  const steps = 8
+  if (touch) await page.touchscreen.touchStart(from.x, from.y)
+  else { await page.mouse.move(from.x, from.y); await page.mouse.down() }
+  for (let k = 1; k <= steps; k++) {
+    const x = from.x + ((to.x - from.x) * k) / steps, y = from.y + ((to.y - from.y) * k) / steps
+    if (touch) await page.touchscreen.touchMove(x, y)
+    else await page.mouse.move(x, y)
+    await wait(16)
+  }
+  const seen = during ? await during() : null
+  if (touch) await page.touchscreen.touchEnd()
+  else await page.mouse.up()
+  await wait(150)
+  return seen
+}
+
+/** What a drag in progress looks like: the caret (as a gap between which line tiles), the floating copy, the lifted slot, no layout jump. */
+const dragState = (page) => page.evaluate(() => {
+  const caret = document.querySelector('[data-testid=wo-caret]')
+  const c = caret && !caret.hidden ? caret.getBoundingClientRect() : null
+  const ts = [...document.querySelectorAll('.st-answer-row .st-tiles > .st-tile')].map((e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top } })
+  const row = document.querySelector('.st-answer-row').getBoundingClientRect()
+  const bank = document.querySelector('[aria-label="Word bank"]').getBoundingClientRect()
+  return {
+    caret: c ? { x: c.left + c.width / 2, t: c.top, h: c.height } : null, tiles: ts,
+    float: document.querySelectorAll('.st-wo-float').length, floatOut: !!document.querySelector('.st-wo-float.st-wo-float-out'),
+    lifted: document.querySelectorAll('.st-wo-lifted').length, rowH: row.height, bankTop: bank.top, scrollY: window.scrollY,
+  }
+})
+const layoutNow = (page) => page.evaluate(() => ({ rowH: document.querySelector('.st-answer-row').getBoundingClientRect().height, bankTop: document.querySelector('[aria-label="Word bank"]').getBoundingClientRect().top, scrollY: window.scrollY }))
+const status = (page) => page.$eval('[data-testid=wo-status]', (e) => e.textContent)
+
+/** Opens Practice by skill -> Sentences on a fresh page and moves on until a sentence of 3+ answer tiles with distinct texts. */
+async function openBuild(ctx, { width, scheme, tag, touch = false }) {
+  const page = await newPage(ctx, { width, scheme, tag })
+  if (touch) await page.setViewport({ width, height: 844, isMobile: true, hasTouch: true })
+  const lessons = [env.target.id, ...env.index.filter((l) => l.id !== env.target.id && l.book === env.target.book).map((l) => l.id)].slice(0, 4)
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), { activeLessons: lessons, autoplay: false })
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]')
+  await seedReturning(page)
+  await page.waitForSelector('.exercise-list')
+  await clickText(page, 'Sentences', '.exercise')
+  await page.waitForSelector('.sb .gl-step .st', { timeout: 15000 })
+  for (let k = 0; k < 8; k++) {
+    const s = await readStep(page)
+    const texts = s?.answer.map((a) => a.h) ?? []
+    if (texts.length >= 3 && new Set(texts).size === texts.length) return { page, step: s }
+    await placeTiles(page, answerOrder(s))
+    await tap(page, '.gl-footer .primary')
+    await page.waitForSelector('.gl-sheet', { timeout: 5000 })
+    if (await exists(page, '.gl-sheet-almost')) { await wait(300); await page.click('.gl-sheet-almost .gl-try-again'); continue }
+    await wait(300)
+    await clickText(page, 'Continue', '.gl-sheet .gl-continue')
+    await page.waitForFunction(() => document.querySelector('.sb .gl-step .st, .review-done'), { timeout: 8000 })
+    if (await exists(page, '.review-done')) break
+  }
+  return { page, step: null }
+}
+
+async function dragDrop(ctx) {
+  console.log('\n== Sentences: drag and drop between words, reorder, back to the bank, keyboard moves ==')
+  // ---- mouse, 390 light ---------------------------------------------------------------------------------------------
+  {
+    const { page, step } = await openBuild(ctx, { width: 390, scheme: 'light', tag: 'SB-drag' })
+    check('Sentences drag: found a sentence of 3+ distinct words to drag', !!step)
+    if (step) {
+      const [a0, a1, a2] = answerOrder(step)
+      const w = (i) => step.bank[i].h
+      await placeTiles(page, [a0, a2])
+      check('Sentences drag: taps still add to the end of the line', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a2)]))
+      // A press that barely moves is still a tap.
+      const c = await centreOf(page, lineSel(1))
+      await page.mouse.move(c.x, c.y); await page.mouse.down(); await page.mouse.move(c.x + 2, c.y + 1); await page.mouse.up()
+      await wait(150)
+      check('Sentences drag: a press that moves 2px is still a tap (removes the placed word)', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0)]))
+      await placeTiles(page, [a2])
+      // Bank -> between the two placed words.
+      const before = await layoutNow(page)
+      const mid = await page.evaluate(() => { const v = window.visualViewport; const [p, q] = [...document.querySelectorAll('.st-answer-row .st-tiles > .st-tile')].map((e) => e.getBoundingClientRect()); return { x: (p.right + q.left) / 2 - v.offsetLeft, y: p.top + p.height / 2 - v.offsetTop } })
+      const seen = await dragTo(page, await centreOf(page, bankSel(a1)), mid, { during: async () => { const s = await dragState(page); await snap(page, 'build-light-390-dragging'); return s } })
+      const caretOk = !!seen?.caret && seen.tiles.length === 2 && seen.caret.x >= seen.tiles[0].r - 1 && seen.caret.x <= seen.tiles[1].l + 1 && Math.abs(seen.caret.t - seen.tiles[1].t) < 2 && seen.caret.h > 20
+      check('Sentences drag: while dragging, a caret shows the gap between the two words, a floating copy follows and the tile leaves a placeholder',
+        caretOk && seen.float === 1 && seen.lifted === 1 && !seen.floatOut, JSON.stringify(seen))
+      check('Sentences drag: no layout jump while dragging (line height, bank position and scroll unchanged)',
+        !!seen && seen.rowH === before.rowH && seen.bankTop === before.bankTop && seen.scrollY === before.scrollY, JSON.stringify([before, seen]))
+      const after = await lineWords(page)
+      check('Sentences drag: dropping a bank word between two placed words inserts it there', JSON.stringify(after) === JSON.stringify([w(a0), w(a1), w(a2)]), JSON.stringify(after))
+      check('Sentences drag: the insert is announced', (await status(page)) === `Added ${w(a1)} at place 2 of 3.`, await status(page))
+      const clean = await page.evaluate(() => ({ float: document.querySelectorAll('.st-wo-float').length, lifted: document.querySelectorAll('.st-wo-lifted').length, caret: document.querySelector('[data-testid=wo-caret]').hidden, used: document.querySelectorAll('[aria-label="Word bank"] .st-ghost').length }))
+      check('Sentences drag: after the drop the floating copy and caret are gone and the bank shows the word as used', clean.float === 0 && clean.lifted === 0 && clean.caret && clean.used === 3, JSON.stringify(clean))
+      await snap(page, 'build-light-390-dragged')
+      // Reorder: the last placed word to the start.
+      await dragTo(page, await centreOf(page, lineSel(2)), await gapPoint(page, 0))
+      check('Sentences drag: dragging a placed word to the start reorders the line', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a2), w(a0), w(a1)]), JSON.stringify(await lineWords(page)))
+      check('Sentences drag: the move is announced', (await status(page)) === `Moved ${w(a2)} to place 1 of 3.`, await status(page))
+      // Back to the bank.
+      const out = await dragTo(page, await centreOf(page, lineSel(0)), await centreOf(page, '[aria-label="Word bank"]'), { during: () => dragState(page) })
+      check('Sentences drag: over the bank the floating copy shows it will go back (no caret)', !!out && out.floatOut && !out.caret, JSON.stringify(out))
+      const back = await page.evaluate(() => ({ free: document.querySelectorAll('[aria-label="Word bank"] button.st-tile:not([disabled])').length, all: document.querySelectorAll('[aria-label="Word bank"] > *').length }))
+      check('Sentences drag: dragging a placed word to the bank returns it there', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a1)]) && back.free === back.all - 2, JSON.stringify([await lineWords(page), back]))
+      check('Sentences drag: the removal is announced', (await status(page)) === `Removed ${w(a2)}.`, await status(page))
+      // Keyboard: Alt+arrows move the focused placed word, focus follows it.
+      await page.$eval(lineSel(1), (e) => e.focus())
+      await page.keyboard.down('Alt'); await page.keyboard.press('ArrowLeft'); await page.keyboard.up('Alt')
+      await wait(100)
+      const kb = await page.evaluate(() => ({ focused: document.activeElement?.querySelector('.st-hanzi')?.textContent ?? '', inLine: !!document.activeElement?.closest('.st-answer-row'), url: location.href, desc: document.getElementById(document.activeElement?.getAttribute('aria-describedby') ?? '')?.textContent ?? '' }))
+      check('Sentences keyboard: Alt+Left moves the focused placed word one place left and keeps focus on it (not Back)',
+        JSON.stringify(await lineWords(page)) === JSON.stringify([w(a1), w(a0)]) && kb.focused === w(a1) && kb.inLine && (await exists(page, '.sb .gl-step')), JSON.stringify([await lineWords(page), kb]))
+      check('Sentences keyboard: the move is announced and the tile describes the shortcut', (await status(page)) === `Moved ${w(a1)} to place 1 of 2.` && /Alt/.test(kb.desc), JSON.stringify([await status(page), kb.desc]))
+      await page.keyboard.down('Alt'); await page.keyboard.press('ArrowLeft'); await page.keyboard.up('Alt')
+      await wait(100)
+      check('Sentences keyboard: Alt+Left on the first word says it is already first', (await status(page)) === `${w(a1)} is already first.`, await status(page))
+      await page.keyboard.down('Alt'); await page.keyboard.press('End'); await page.keyboard.up('Alt')
+      await wait(100)
+      check('Sentences keyboard: Alt+End moves it to the end', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a1)]), JSON.stringify(await lineWords(page)))
+      // Grading sees the line order: build the whole answer with one word dragged into the middle, then Check.
+      while ((await lineWords(page)).length) { await tap(page, lineSel(0)); await wait(60) }
+      const order = answerOrder(step)
+      await placeTiles(page, order.filter((_, i) => i !== 1))
+      await dragTo(page, await centreOf(page, bankSel(order[1])), await gapPoint(page, 1))
+      check('Sentences drag: the whole sentence built with a drag reads in answer order', JSON.stringify(await lineWords(page)) === JSON.stringify(step.answer.map((a) => a.h)), JSON.stringify(await lineWords(page)))
+      await tap(page, '.gl-footer .primary')
+      await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
+      check('Sentences drag: a sentence put in order by dragging is graded Correct', /Correct/.test((await text(page, '.gl-sheet-title')) ?? ''), (await text(page, '.gl-sheet-title')) ?? '')
+      const locked = await page.evaluate(() => [...document.querySelectorAll('.st-answer-row .st-tile')].every((b) => b.disabled))
+      const words = await lineWords(page)
+      if (locked) await dragTo(page, await centreOf(page, lineSel(0)), await centreOf(page, '[aria-label="Word bank"]'))
+      check('Sentences drag: after Check the line cannot be dragged', locked && JSON.stringify(await lineWords(page)) === JSON.stringify(words) && !(await exists(page, '.st-wo-float')))
+    }
+    await page.close()
+  }
+  // ---- touch, 320 dark --------------------------------------------------------------------------------------------
+  {
+    const { page, step } = await openBuild(ctx, { width: 320, scheme: 'dark', tag: 'SB-touch', touch: true })
+    check('Sentences touch: found a sentence of 3+ distinct words to drag', !!step)
+    if (step) {
+      const [a0, a1, a2] = answerOrder(step)
+      const w = (i) => step.bank[i].h
+      // A touch tap is still a tap.
+      for (const i of [a0, a2]) { const c = await centreOf(page, bankSel(i)); await page.touchscreen.tap(c.x, c.y); await wait(120) }
+      check('Sentences touch: tapping words adds them to the end', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a2)]), JSON.stringify(await lineWords(page)))
+      const before = await layoutNow(page)
+      const seen = await dragTo(page, await centreOf(page, bankSel(a1)), await gapPoint(page, 1), { touch: true, during: async () => { const s = await dragState(page); await snap(page, 'build-dark-320-touch-dragging'); return s } })
+      check('Sentences touch: a finger drag shows the caret and does not scroll the page',
+        !!seen?.caret && seen.float === 1 && seen.scrollY === before.scrollY && seen.bankTop === before.bankTop, JSON.stringify([before, seen]))
+      check('Sentences touch: a finger drag inserts the word between the two placed words', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a1), w(a2)]), JSON.stringify(await lineWords(page)))
+      await dragTo(page, await centreOf(page, lineSel(0)), await gapPoint(page, 3), { touch: true })
+      check('Sentences touch: a finger drag reorders (first word to the end)', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a1), w(a2), w(a0)]), JSON.stringify(await lineWords(page)))
+      await checkFits(check, 'Sentences touch: the question still fits at 320 after dragging', page)
+      await snap(page, 'build-dark-320-touch-dragged')
+      // Chrome makes no click from a tap that comes right after a finger drag (any page, not this one), so give it a moment.
+      await wait(800)
+      const c = await centreOf(page, lineSel(1)); await page.touchscreen.tap(c.x, c.y); await wait(150)
+      check('Sentences touch: tapping a placed word still removes it', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a1), w(a0)]), JSON.stringify(await lineWords(page)))
+    }
+    await page.close()
+  }
+}
+
 async function open(ctx, { width = 390, scheme = 'light', settings = {}, tag }) {
   const page = await newPage(ctx, { width, scheme, tag })
   await installFakeSpeech(page, { recognizer: true })
@@ -314,6 +497,7 @@ async function sentenceBuild(ctx) {
     await snap(page, `build-${scheme}-${width}`)
     await page.close()
   }
+  await dragDrop(ctx)
   await comboRun()
 
   // Nothing ticked: the row is disabled with a hint.
