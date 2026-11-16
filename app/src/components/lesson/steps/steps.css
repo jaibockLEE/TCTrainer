@@ -92,7 +92,8 @@
 .st-ghost .st-hanzi { visibility: hidden; }
 .st-empty-hint { color: var(--muted); font-size: 0.9rem; align-self: center; }
 /* word-order drag and drop (WordOrder.tsx): tiles take the pointer (no page scroll or text selection while dragging);
-   the lifted tile keeps its slot as a dashed placeholder, a floating copy follows the pointer and a caret marks the gap. */
+   a lifted bank tile keeps its slot as a dashed placeholder, a placed tile being dragged leaves the line (.st-wo-away),
+   a copy that looks like a plain tile follows the pointer, and the line opens a slot (.st-wo-gap) where it will land. */
 .st-wo { position: relative; }
 .st-wo .st-answer-row { position: relative; }
 .st-wo button.st-tile:not(:disabled) { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
@@ -101,23 +102,23 @@
 .st-wo .st-tile.st-wo-lifted { background: var(--surface-2); border-style: dashed; box-shadow: none; }
 .st-wo .st-tile.st-wo-lifted > * { visibility: hidden; }
 .st-wo-float {
-  position: absolute; left: 0; top: 0; z-index: 20; margin: 0; pointer-events: none;
+  position: absolute; left: 0; top: 0; z-index: 50; margin: 0; pointer-events: none;
+  /* Fully opaque, above every tile, placeholder and the line: nothing shows through or is drawn over it. */
+  background: var(--surface); opacity: 1;
   /* Its own compositing layer, moved only by transform: no repaint trails behind it while it follows the finger. */
   will-change: transform; backface-visibility: hidden; contain: layout paint;
-  border-color: var(--accent); box-shadow: 0 6px 16px color-mix(in srgb, var(--text) 25%, transparent);
+  /* Looks like the tile itself (same border, background and size), just lifted a little. */
+  box-shadow: 0 2px 0 var(--border), 0 4px 10px color-mix(in srgb, var(--text) 12%, transparent);
 }
-.st-wo-float.st-wo-float-out { opacity: 0.7; border-style: dashed; }
-.st-wo-caret {
-  position: absolute; left: 0; top: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--accent);
-  pointer-events: none; z-index: 30; /* over the floating copy */
+.st-wo-float.st-wo-float-out { border-style: dashed; } /* will go back to the bank; stays opaque */
+.st-wo .st-tile.st-wo-away { display: none; }
+.st-wo-gap {
+  flex: none; box-sizing: border-box; border-radius: 10px; pointer-events: none;
+  background: var(--surface-2); border: 2px solid var(--surface-2);
 }
-.st-wo-caret[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .st-wo-float { scale: 1.05; transition: opacity 0.1s; }
-}
+.st-wo .st-wo-float { transition: none; } /* no colour fade-in from the tile rules: solid from the first frame */
 @media (forced-colors: active) {
-  .st-wo-caret { background: Highlight; }
-  .st-wo-float { border-color: Highlight; }
+  .st-wo-gap { border: 2px dashed CanvasText; }
 }
 .st-check { min-height: 52px; width: 100%; }
 .st-near-miss { color: var(--hard); font-weight: 600; margin: 0; text-align: center; }

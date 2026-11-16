@@ -1,6 +1,23 @@
 [
   {
     "date": "2026-11-16",
+    "title": "Dragging words feels like it should",
+    "items": [
+      "When you drag a word over your answer, the other words slide apart to make room for it.",
+      "The word you drag looks just like the other words and no longer lets the words behind it show through.",
+      "When you let go, the word slides neatly into its place."
+    ],
+    "zh": {
+      "title": "拖曳詞語更自然",
+      "items": [
+        "把詞語拖到答案上時，其他詞語會往兩邊移開，空出位置給它。",
+        "拖曳中的詞語看起來和其他詞語一樣，後面的詞語也不會再透出來。",
+        "放開手指時，詞語會順順地滑進它的位置。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-16",
     "title": "Tidier screens",
     "items": [
       "Cards, buttons and boxes now share the same spacing, corners and borders across the app.",

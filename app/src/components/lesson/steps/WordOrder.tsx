@@ -5,20 +5,24 @@
 //   - Tap (the accessible baseline, unchanged): tap a bank tile to add it at the END of the line; tap a placed tile to
 //     return it to the bank; Backspace removes the last placed tile. Taps alone can build any order (2.5.7 single-pointer).
 //   - Drag (pointer events: mouse, pen, touch): press a tile and move more than a few px (lib/lesson/tileMove.ts
-//     DRAG_THRESHOLD; less is still a tap). A floating copy follows the pointer (above a finger), the tile's own slot stays as a dashed
-//     placeholder (nothing reflows), and a caret in the answer line marks the gap it will land in. Drop:
+//     DRAG_THRESHOLD; less is still a tap). Like Duolingo: a copy that looks like the tile follows the pointer (above a
+//     finger); a bank tile's own slot stays as an empty placeholder; a placed tile leaves the line at once (the line
+//     closes up). Over the answer line the words slide apart (FLIP, 150 ms) to open a real gap of the tile's size
+//     (`.st-wo-gap`) where it will land; moving along the line moves the gap, leaving the line closes it. Drop:
 //       bank tile over the line   -> inserted at that gap (start, between two words or end);
 //       placed tile over the line -> moved to that gap;
-//       placed tile anywhere else -> back to the bank;  bank tile elsewhere -> nothing.
-//     Escape or a cancelled pointer aborts. Tiles have touch-action: none, so a finger drag does not scroll the page.
+//       placed tile anywhere else -> back to the bank;  bank tile elsewhere -> back to its slot.
+//     The tile then glides from where it was let go into its slot. Escape or a cancelled pointer aborts.
+//     Tiles have touch-action: none, so a finger drag does not scroll the page. No motion under prefers-reduced-motion.
 //   - Keyboard: on a focused placed tile, Alt+Left / Alt+Right moves it one place, Alt+Home / Alt+End to the start / end.
 //     Focus stays on the moved tile. Every move, drag insert and drag removal is announced in a polite status region.
-// The drag runs imperatively (refs + window listeners), so a pointer move does not re-render the step.
+// The pointer is followed imperatively (refs + window listeners; the copy moves by transform). The step re-renders only
+// when the gap moves (`preview` state); the line is rendered from it (placeholder in, a dragged placed tile out).
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { tr } from '../../../lib/i18n'
 import { gradesPunctuation } from '../../../lib/lesson/grade'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
-import { caretBox, gapAt, insertKey, isOver, moveKey, passedThreshold, removeKey, type Box, type Gap } from '../../../lib/lesson/tileMove'
+import { dropAt, gapAt, gapSlot, isOver, moveKey, passedThreshold, removeKey, type Box } from '../../../lib/lesson/tileMove'
 import type { Seg } from '../../../lib/lesson/types'
 import { isPunctTile, missingBankKeys, missingTiles, MISSING_LABEL, tileFeedback } from '../../../lib/lesson/tiles'
 import { showReading } from './reading'
@@ -31,6 +35,8 @@ type Step = Extract<ExerciseStep, { type: 'word-order' }>
 
 /** Slack (px) around the answer line that still counts as dropping on it. */
 const LINE_SLACK = 14
+/** How long tiles slide when the gap opens, moves or closes, and when a dropped tile settles (ms). */
+const SLIDE_MS = 150
 
 interface Drag {
   key: string
@@ -45,10 +51,45 @@ interface Drag {
   tile: HTMLElement
   active: boolean
   float: HTMLElement | null
-  gap: Gap | null
+  /** Gap index in the line WITHOUT the dragged tile, or null when not over the line. */
+  gap: number | null
 }
 
-const toBox = (r: DOMRect): Box => ({ left: r.left, top: r.top, width: r.width, height: r.height })
+/** What the line shows while a drag is on: `fromLine` keeps the key out of the line, `gap` opens a w x h px slot. */
+interface Preview { key: string; fromLine: boolean; gap: number | null; w: number; h: number }
+
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+
+/** An element's layout box in client coordinates, ignoring its own transform (a sliding tile counts where it is going). */
+function layoutBox(el: HTMLElement): Box {
+  const p = el.offsetParent as HTMLElement | null
+  const pr = p?.getBoundingClientRect()
+  return {
+    left: (pr?.left ?? 0) + (p?.clientLeft ?? 0) + el.offsetLeft, top: (pr?.top ?? 0) + (p?.clientTop ?? 0) + el.offsetTop,
+    width: el.offsetWidth, height: el.offsetHeight,
+  }
+}
+
+/** Slides `el` from (dx, dy) px away back into its place (inline styles only, cleared when done). */
+const slides = new WeakMap<HTMLElement, number>()
+function slideFrom(el: HTMLElement, dx: number, dy: number, lift = false) {
+  const n = (slides.get(el) ?? 0) + 1
+  slides.set(el, n)
+  el.style.transition = 'none'
+  el.style.transform = `translate(${dx}px, ${dy}px)`
+  if (lift) el.style.zIndex = '21'
+  void el.offsetWidth // commit the start position before transitioning away from it
+  el.style.transition = `transform ${SLIDE_MS}ms ease-out`
+  el.style.transform = ''
+  const done = () => {
+    el.removeEventListener('transitionend', done)
+    if (slides.get(el) !== n) return // a newer slide took over
+    el.style.transition = ''
+    el.style.zIndex = ''
+  }
+  el.addEventListener('transitionend', done)
+  setTimeout(done, SLIDE_MS + 80)
+}
 
 export function WordOrder({ step, player, onAnswer, feedback, setCheckable, autoPlay = true }: StepProps<Step>) {
   const elapsed = useStopwatch()
@@ -60,8 +101,12 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
   const root = useRef<HTMLDivElement>(null)
   const lineRef = useRef<HTMLDivElement>(null)
   const bankRef = useRef<HTMLDivElement>(null)
-  const caretRef = useRef<HTMLSpanElement>(null)
   const drag = useRef<Drag | null>(null)
+  const [preview, setPreview] = useState<Preview | null>(null)
+  /** Where each line tile was on screen just before a drag changed the line (FLIP "first"), by key. */
+  const flipFrom = useRef<Map<string, DOMRect> | null>(null)
+  /** A dropped tile to glide from the floating copy's rect into its slot (in the line, or back in the bank). */
+  const settle = useRef<{ key: string; to: 'line' | 'bank'; from: DOMRect } | null>(null)
   const suppressClick = useRef(false)
   const focusAfter = useRef<string | null>(null)
   const orderRef = useRef(order)
@@ -91,22 +136,18 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
   }, [graded])
 
   // ---- drag and drop ---------------------------------------------------------------------------------------------
+  /** The rendered line tiles in order: one per placed key (a dragged one included), never the gap placeholder. */
   const lineTiles = (): HTMLElement[] => [...(lineRef.current?.querySelectorAll<HTMLElement>('.st-tiles > .st-tile') ?? [])]
+  const tilesOf = (group: Element): HTMLElement[] => [...group.children].filter((c): c is HTMLElement => c.classList.contains('st-tile'))
 
-  const hideCaret = () => { if (caretRef.current) caretRef.current.hidden = true }
-  const showCaret = (gap: Gap) => {
-    const line = lineRef.current, caret = caretRef.current
-    if (!line || !caret) return
-    const tiles = lineTiles()
-    const space = parseFloat(getComputedStyle(line.querySelector('.st-tiles') ?? line).columnGap) || 8
-    const pad = parseFloat(getComputedStyle(line).paddingLeft) || 8
-    const c = caretBox(tiles.map((t) => toBox(t.getBoundingClientRect())), gap, toBox(line.getBoundingClientRect()), space, pad)
-    // The line's border is outside its padding box, which absolute children are placed in.
-    const left = c.left - line.clientLeft, top = c.top - line.clientTop
-    caret.style.transform = `translate(${left}px, ${top}px)`
-    caret.style.height = `${c.height}px`
-    caret.hidden = false
+  /** Remembers where the line tiles are on screen now, so the next render slides them from there. */
+  const snapshot = () => {
+    if (reducedMotion()) return
+    const o = orderRef.current, m = new Map<string, DOMRect>()
+    lineTiles().forEach((el, i) => { if (o[i] !== undefined && el.offsetParent) m.set(o[i], el.getBoundingClientRect()) })
+    flipFrom.current = m
   }
+  const showPreview = (p: Preview | null) => { snapshot(); setPreview(p) }
 
   // Window listeners need stable identities (to remove them); each forwards to the latest closure in `latest`.
   const latest = useRef<{ onMove: (e: PointerEvent) => void; onUp: (e: PointerEvent) => void; onCancel: () => void; onEsc: (e: KeyboardEvent) => void } | null>(null)
@@ -124,7 +165,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     d.float?.remove()
     d.tile.classList.remove('st-wo-lifted')
     root.current?.classList.remove('st-wo-dragging')
-    if (caretRef.current) caretRef.current.hidden = true
+    if (d.active) setPreview(null)
     window.removeEventListener('pointermove', on.move)
     window.removeEventListener('pointerup', on.up)
     window.removeEventListener('pointercancel', on.cancel)
@@ -132,18 +173,21 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     window.removeEventListener('blur', on.cancel)
   }, [on])
 
-  const commit = (d: Drag) => {
+  /** Applies the drop; returns where the tile ends up. */
+  const commit = (d: Drag): 'line' | 'bank' => {
     const o = orderRef.current
     const h = wordOf(d.key)
+    const to = d.gap !== null ? 'line' : 'bank'
     let next: string[] | null = null
-    if (d.gap) next = d.fromLine ? moveKey(o, d.key, d.gap.index) : insertKey(o, d.key, d.gap.index)
+    if (d.gap !== null) next = dropAt(o, d.key, d.gap)
     else if (d.fromLine) next = removeKey(o, d.key)
-    if (!next || next.join() === o.join()) return
+    if (!next || next.join() === o.join()) return to
     setOrder(next)
     const at = next.indexOf(d.key) + 1
-    if (!d.gap) setSaid(tr(`Removed ${h}.`, `已移除「${h}」。`))
+    if (d.gap === null) setSaid(tr(`Removed ${h}.`, `已移除「${h}」。`))
     else if (d.fromLine) setSaid(tr(`Moved ${h} to place ${at} of ${next.length}.`, `已將「${h}」移到第 ${at} 個位置，共 ${next.length} 個。`))
     else setSaid(tr(`Added ${h} at place ${at} of ${next.length}.`, `已將「${h}」放在第 ${at} 個位置，共 ${next.length} 個。`))
+    return to
   }
 
   const onMove = (e: PointerEvent) => {
@@ -180,22 +224,33 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
       })
       host.appendChild(f)
       d.float = f
-      d.tile.classList.add('st-wo-lifted')
       host.classList.add('st-wo-dragging')
+      if (d.fromLine) {
+        // The placed tile leaves the line; a gap stays open where it was until the pointer moves it.
+        const from = orderRef.current.indexOf(d.key)
+        d.gap = from
+        showPreview({ key: d.key, fromLine: true, gap: from, w: r.width, h: r.height })
+      } else {
+        d.tile.classList.add('st-wo-lifted')
+        setPreview({ key: d.key, fromLine: false, gap: null, w: r.width, h: r.height })
+      }
     }
     e.preventDefault()
     const host = root.current, line = lineRef.current
     if (!host || !line || !d.float) return
     const hr = host.getBoundingClientRect()
     d.float.style.transform = `translate(${e.clientX - hr.left - d.offX}px, ${e.clientY - hr.top - d.offY}px)`
-    if (isOver(toBox(line.getBoundingClientRect()), e.clientX, e.clientY, LINE_SLACK)) {
-      d.gap = gapAt(lineTiles().map((t) => toBox(t.getBoundingClientRect())), e.clientX, e.clientY)
-      showCaret(d.gap)
-    } else {
-      d.gap = null
-      hideCaret()
+    let gap: number | null = null
+    if (isOver(layoutBox(line), e.clientX, e.clientY, LINE_SLACK)) {
+      // Against the line's tiles without the dragged one and without the open gap (tileMove.ts: no flicker).
+      const boxes = lineTiles().filter((t) => t !== d.tile && t.offsetParent).map(layoutBox)
+      gap = gapAt(boxes, e.clientX, e.clientY).index
     }
-    d.float.classList.toggle('st-wo-float-out', d.fromLine && !d.gap)
+    if (gap !== d.gap) {
+      d.gap = gap
+      showPreview({ key: d.key, fromLine: d.fromLine, gap, w: parseFloat(d.float.style.width), h: parseFloat(d.float.style.height) })
+    }
+    d.float.classList.toggle('st-wo-float-out', d.fromLine && gap === null)
   }
   const onUp = (e: PointerEvent) => {
     const d = drag.current
@@ -204,7 +259,12 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
       // The click that may follow this pointerup is part of the drag, not a tap.
       suppressClick.current = true
       setTimeout(() => { suppressClick.current = false }, 0)
-      if (!locked()) commit(d)
+      if (!locked()) {
+        const from = d.float?.getBoundingClientRect()
+        const to = commit(d)
+        snapshot()
+        if (from && !reducedMotion()) settle.current = { key: d.key, to, from }
+      }
     }
     endDrag()
   }
@@ -225,7 +285,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     if (!tile || tile.matches(':disabled')) return
     const group = tile.parentElement
     if (!group) return
-    const idx = [...group.children].indexOf(tile)
+    const idx = tilesOf(group).indexOf(tile)
     let key: string | undefined
     let fromLine = false
     if (lineRef.current?.contains(group)) { key = orderRef.current[idx]; fromLine = true }
@@ -257,7 +317,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     const tile = (e.target as Element).closest<HTMLElement>('button.st-tile')
     if (!tile?.parentElement) return
     const o = orderRef.current
-    const from = [...tile.parentElement.children].indexOf(tile)
+    const from = tilesOf(tile.parentElement).indexOf(tile)
     const key = o[from]
     if (key === undefined) return
     e.preventDefault() // Alt+Left is also the browser's Back
@@ -281,6 +341,31 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     focusAfter.current = null
     if (key !== null) tiles[order.indexOf(key)]?.focus()
   }, [order, hintId, graded])
+
+  // FLIP: after a drag changed the line (the gap opened, moved or closed; the drop), its tiles slide from where they were
+  // (flipFrom) to their new places, and a dropped tile glides from the floating copy into its slot. Taps and keys snap.
+  useLayoutEffect(() => {
+    const first = flipFrom.current, s = settle.current
+    flipFrom.current = null
+    settle.current = null
+    if (!first && !s) return
+    const els = new Map<string, HTMLElement>()
+    lineTiles().forEach((el, i) => { if (order[i] !== undefined && el.offsetParent) els.set(order[i], el) })
+    const slideTo = (el: HTMLElement, was: DOMRect, lift: boolean) => {
+      el.style.transition = 'none'
+      el.style.transform = ''
+      const now = el.getBoundingClientRect()
+      const dx = was.left - now.left, dy = was.top - now.top
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) slideFrom(el, dx, dy, lift)
+      else el.style.transition = ''
+    }
+    if (first) for (const [key, el] of els) { const was = first.get(key); if (was && key !== s?.key) slideTo(el, was, false) }
+    if (s) {
+      const bankGroup = bankRef.current?.querySelector('.st-tiles')
+      const el = s.to === 'line' ? els.get(s.key) : bankGroup ? tilesOf(bankGroup)[Number(s.key)] : undefined
+      if (el) slideTo(el, s.from, true)
+    }
+  }, [order, preview])
 
   const bySeg = (keys: string[]): Seg[] => keys.map((k) => bank[Number(k)].seg)
   const check = () => {
@@ -332,8 +417,9 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
           showReading={reading}
           live
           empty={<span className="st-empty-hint">{tr('Tap or drag the words below', '點選或拖曳下面的詞語')}</span>}
+          away={preview?.fromLine ? preview.key : null}
+          gap={preview && preview.gap !== null ? { at: gapSlot(order, preview.key, preview.gap), width: preview.w, height: preview.h } : null}
         />
-        <span className="st-wo-caret" ref={caretRef} hidden aria-hidden="true" data-testid="wo-caret" />
       </div>
       {!graded && (
         <p className="sr-only" id={hintId}>

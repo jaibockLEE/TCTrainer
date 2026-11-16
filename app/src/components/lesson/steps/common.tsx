@@ -339,9 +339,11 @@ export interface Tile { key: string; seg: Seg; used?: boolean; /** Wordle-style 
 const TILE_MARK: Record<TileStatus, string> = { right: '✓', misplaced: '↔', absent: '✗' }
 
 /** A word tile; a real button, Space/Enter toggles it. With `status` it shows the result (colour + mark + label). */
-export function TileButton({ seg, onClick, disabled, state = 'idle', showReading = true, status, missing }: {
+export function TileButton({ seg, onClick, disabled, state = 'idle', showReading = true, status, missing, away }: {
   seg: Seg
   missing?: boolean
+  /** Being dragged out of its row (word order): hidden, takes no space. */
+  away?: boolean
   showReading?: boolean
   onClick: () => void
   disabled?: boolean
@@ -354,7 +356,7 @@ export function TileButton({ seg, onClick, disabled, state = 'idle', showReading
   return (
     <button
       type="button"
-      className={`st-tile st-${state}${status ? ` st-t-${status}` : ''}${missing ? ' st-t-missing' : ''}${punct ? ' st-tile-punct' : ''}`}
+      className={`st-tile st-${state}${status ? ` st-t-${status}` : ''}${missing ? ' st-t-missing' : ''}${punct ? ' st-tile-punct' : ''}${away ? ' st-wo-away' : ''}`}
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
@@ -370,7 +372,7 @@ export function TileButton({ seg, onClick, disabled, state = 'idle', showReading
 }
 
 /** A wrapping row of tiles. Used tiles keep their slot as an empty placeholder (bank). */
-export function TileBank({ tiles, onTap, disabled, label, state, live, empty, showReading = true }: {
+export function TileBank({ tiles, onTap, disabled, label, state, live, empty, showReading = true, gap, away }: {
   showReading?: boolean
   tiles: Tile[]
   onTap: (key: string) => void
@@ -380,15 +382,22 @@ export function TileBank({ tiles, onTap, disabled, label, state, live, empty, sh
   /** Announce contents politely (answer row). */
   live?: boolean
   empty?: ReactNode
+  /** Word-order drag preview: an empty slot (`.st-wo-gap`, not a tile) of this size, rendered before tiles[at]. */
+  gap?: { at: number; width: number; height: number } | null
+  /** Word-order drag: the key of a tile being dragged out of this row; it stays mounted (it holds the pointer) but takes no space. */
+  away?: string | null
 }) {
+  const slot = gap ? <span key="st-wo-gap" className="st-wo-gap" aria-hidden="true" data-testid="wo-gap" style={{ width: gap.width, height: gap.height }} /> : null
+  const items = tiles.map((t) =>
+    t.used
+      ? <span key={t.key} className="st-tile st-ghost" aria-hidden="true"><Hanzi text={t.seg.h} /></span>
+      : <TileButton key={t.key} seg={t.seg} state={state} status={t.status} missing={t.missing} showReading={showReading} disabled={disabled} onClick={() => onTap(t.key)} away={t.key === away} />,
+  )
+  if (slot && gap) items.splice(Math.max(0, Math.min(items.length, gap.at)), 0, slot)
   return (
     <div className="st-tiles" role="group" aria-label={label} aria-live={live ? 'polite' : undefined}>
-      {tiles.length === 0 && empty}
-      {tiles.map((t) =>
-        t.used
-          ? <span key={t.key} className="st-tile st-ghost" aria-hidden="true"><Hanzi text={t.seg.h} /></span>
-          : <TileButton key={t.key} seg={t.seg} state={state} status={t.status} missing={t.missing} showReading={showReading} disabled={disabled} onClick={() => onTap(t.key)} />,
-      )}
+      {tiles.length === 0 && !gap && empty}
+      {items}
     </div>
   )
 }

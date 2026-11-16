@@ -120,26 +120,82 @@ async function dragTo(page, from, to, { touch = false, during } = {}) {
     else await page.mouse.move(x, y)
     await wait(16)
   }
-  const seen = during ? await during() : null
+  const seen = during ? await during({ move: async (p) => { if (touch) await page.touchscreen.touchMove(p.x, p.y); else await page.mouse.move(p.x, p.y) } }) : null
   if (touch) await page.touchscreen.touchEnd()
   else await page.mouse.up()
-  await wait(150)
+  await wait(300) // the dropped tile glides into place (150 ms)
   return seen
 }
 
-/** What a drag in progress looks like: the caret (as a gap between which line tiles), the floating copy, the lifted slot, no layout jump. */
+/** Hovers (still pressed) over the centre of the open gap placeholder, then lets the slide (150 ms) finish. */
+async function hoverGap(page, move) {
+  const g = await page.evaluate(() => { const v = window.visualViewport; const e = document.querySelector('.st-answer-row .st-wo-gap'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2 - v.offsetLeft, y: r.y + r.height / 2 - v.offsetTop } })
+  if (g) await move(g)
+  await wait(300)
+}
+
+/**
+ * What a drag in progress looks like (Duolingo-style): the line's open gap placeholder (its index among the line's
+ * children and size), the placed tiles' boxes, the floating copy (box and border colour vs a plain tile's), the lifted
+ * bank slot, no layout jump.
+ */
 const dragState = (page) => page.evaluate(() => {
-  const caret = document.querySelector('[data-testid=wo-caret]')
-  const c = caret && !caret.hidden ? caret.getBoundingClientRect() : null
-  const ts = [...document.querySelectorAll('.st-answer-row .st-tiles > .st-tile')].map((e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top } })
+  const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height } }
+  const group = document.querySelector('.st-answer-row .st-tiles')
+  const kids = [...group.children].filter((e) => getComputedStyle(e).display !== 'none')
+  const gapEl = group.querySelector('.st-wo-gap')
+  const ts = kids.filter((e) => e.classList.contains('st-tile')).map(box)
   const row = document.querySelector('.st-answer-row').getBoundingClientRect()
   const bank = document.querySelector('[aria-label="Word bank"]').getBoundingClientRect()
+  const f = document.querySelector('.st-wo-float')
+  const plain = document.querySelector('[aria-label="Word bank"] button.st-tile:not(.st-wo-lifted)')
+  // Is it solid and on top? Its background has alpha 1 (and no element opacity), and the topmost element at its centre is
+  // the copy itself (it ignores the pointer, so let it take hits for this one probe).
+  let floatBg = null, floatOpacity = null, floatOnTop = null
+  if (f) {
+    const cs = getComputedStyle(f)
+    floatBg = cs.backgroundColor
+    floatOpacity = cs.opacity
+    const r = f.getBoundingClientRect()
+    f.style.pointerEvents = 'auto'
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+    f.style.pointerEvents = ''
+    floatOnTop = !!hit && (hit === f || f.contains(hit))
+  }
   return {
-    caret: c ? { x: c.left + c.width / 2, t: c.top, h: c.height } : null, tiles: ts,
+    floatBg, floatOpacity, floatOnTop,
+    gap: gapEl ? { at: kids.indexOf(gapEl), ...box(gapEl) } : null, gaps: document.querySelectorAll('.st-wo-gap').length, tiles: ts,
     float: document.querySelectorAll('.st-wo-float').length, floatOut: !!document.querySelector('.st-wo-float.st-wo-float-out'),
+    floatBox: f ? box(f) : null, floatBorder: f ? getComputedStyle(f).borderTopColor : null, plainBorder: plain ? getComputedStyle(plain).borderTopColor : null,
     lifted: document.querySelectorAll('.st-wo-lifted').length, rowH: row.height, bankTop: bank.top, scrollY: window.scrollY,
+    caret: !!document.querySelector('[data-testid=wo-caret], .st-wo-caret'),
   }
 })
+/** The floating copy is opaque (background alpha 1, not transparent, opacity 1) and the topmost element at its centre. */
+function floatSolid(seen) {
+  if (!seen?.floatBg) return false
+  const m = seen.floatBg.match(/rgba?\(([^)]+)\)/)
+  const parts = m ? m[1].split(/[\s,/]+/).filter(Boolean) : []
+  const alpha = parts.length >= 4 ? Number(parts[3]) : m ? 1 : NaN
+  return alpha === 1 && seen.floatBg !== 'transparent' && Number(seen.floatOpacity) === 1 && seen.floatOnTop === true
+}
+/** True when two boxes overlap by more than a pixel. */
+const overlaps = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1
+/** The placed tiles' boxes right now. */
+const lineBoxes = (page) => page.$$eval('.st-answer-row .st-tiles > .st-tile', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height } }))
+/**
+ * The Duolingo-style hover checks: a gap of about the dragged tile's width at child index `at` between the two
+ * neighbours, which moved apart (vs `before`), the floating copy over no placed tile, plain tile border, no caret.
+ */
+function gapOk(seen, before, at, dragged) {
+  if (!seen?.gap || seen.gaps !== 1 || seen.caret) return false
+  const [p, q] = [seen.tiles[at - 1], seen.tiles[at]]
+  const width = Math.abs(seen.gap.w - dragged.w) <= 2
+  const between = (!p || seen.gap.l >= p.r - 1) && (!q || seen.gap.r <= q.l + 1 || seen.gap.t > p?.t)
+  const moved = before.some((b, i) => { const t = seen.tiles[i]; return t && Math.abs(t.l - b.l) + Math.abs(t.t - b.t) > 4 })
+  const clear = !!seen.floatBox && seen.tiles.every((t) => !overlaps(t, seen.floatBox))
+  return seen.gap.at === at && width && between && moved && clear && seen.floatBorder === seen.plainBorder
+}
 const layoutNow = (page) => page.evaluate(() => ({ rowH: document.querySelector('.st-answer-row').getBoundingClientRect().height, bankTop: document.querySelector('[aria-label="Word bank"]').getBoundingClientRect().top, scrollY: window.scrollY }))
 const status = (page) => page.$eval('[data-testid=wo-status]', (e) => e.textContent)
 
@@ -191,26 +247,32 @@ async function dragDrop(ctx) {
       await placeTiles(page, [a2])
       // Bank -> between the two placed words.
       const before = await layoutNow(page)
+      const placed = await lineBoxes(page)
+      const dragged = await page.$eval(bankSel(a1), (e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height } })
       const mid = await page.evaluate(() => { const v = window.visualViewport; const [p, q] = [...document.querySelectorAll('.st-answer-row .st-tiles > .st-tile')].map((e) => e.getBoundingClientRect()); return { x: (p.right + q.left) / 2 - v.offsetLeft, y: p.top + p.height / 2 - v.offsetTop } })
-      const seen = await dragTo(page, await centreOf(page, bankSel(a1)), mid, { during: async () => { const s = await dragState(page); await snap(page, 'build-light-390-dragging'); return s } })
-      const caretOk = !!seen?.caret && seen.tiles.length === 2 && seen.caret.x >= seen.tiles[0].r - 1 && seen.caret.x <= seen.tiles[1].l + 1 && Math.abs(seen.caret.t - seen.tiles[1].t) < 2 && seen.caret.h > 20
-      check('Sentences drag: while dragging, a caret shows the gap between the two words, a floating copy follows and the tile leaves a placeholder',
-        caretOk && seen.float === 1 && seen.lifted === 1 && !seen.floatOut, JSON.stringify(seen))
+      const seen = await dragTo(page, await centreOf(page, bankSel(a1)), mid, { during: async ({ move }) => { await hoverGap(page, move); const s = await dragState(page); await snap(page, 'build-light-390-dragging'); return s } })
+      check('Sentences drag: hovering between two placed words opens a gap of the word\'s width there (the words move apart), the floating copy covers no word and looks like a plain tile, no caret',
+        gapOk(seen, placed, 1, dragged), JSON.stringify({ placed, dragged, seen }))
+      check('Sentences drag (light): the floating copy is solid (opaque background) and drawn on top of everything', floatSolid(seen), JSON.stringify(seen))
+      check('Sentences drag: a floating copy follows and the bank tile leaves a placeholder', !!seen && seen.float === 1 && seen.lifted === 1 && !seen.floatOut, JSON.stringify(seen))
       check('Sentences drag: no layout jump while dragging (line height, bank position and scroll unchanged)',
         !!seen && seen.rowH === before.rowH && seen.bankTop === before.bankTop && seen.scrollY === before.scrollY, JSON.stringify([before, seen]))
       const after = await lineWords(page)
       check('Sentences drag: dropping a bank word between two placed words inserts it there', JSON.stringify(after) === JSON.stringify([w(a0), w(a1), w(a2)]), JSON.stringify(after))
       check('Sentences drag: the insert is announced', (await status(page)) === `Added ${w(a1)} at place 2 of 3.`, await status(page))
-      const clean = await page.evaluate(() => ({ float: document.querySelectorAll('.st-wo-float').length, lifted: document.querySelectorAll('.st-wo-lifted').length, caret: document.querySelector('[data-testid=wo-caret]').hidden, used: document.querySelectorAll('[aria-label="Word bank"] .st-ghost').length }))
-      check('Sentences drag: after the drop the floating copy and caret are gone and the bank shows the word as used', clean.float === 0 && clean.lifted === 0 && clean.caret && clean.used === 3, JSON.stringify(clean))
+      const clean = await page.evaluate(() => ({ float: document.querySelectorAll('.st-wo-float').length, lifted: document.querySelectorAll('.st-wo-lifted').length, gap: document.querySelectorAll('.st-wo-gap').length, used: document.querySelectorAll('[aria-label="Word bank"] .st-ghost').length, moving: [...document.querySelectorAll('.st-answer-row .st-tile')].filter((e) => e.style.transform).length }))
+      check('Sentences drag: after the drop the floating copy and the gap are gone, the word has settled and the bank shows it as used', clean.float === 0 && clean.lifted === 0 && clean.gap === 0 && clean.moving === 0 && clean.used === 3, JSON.stringify(clean))
       await snap(page, 'build-light-390-dragged')
-      // Reorder: the last placed word to the start.
-      await dragTo(page, await centreOf(page, lineSel(2)), await gapPoint(page, 0))
+      // Reorder: the last placed word to the start. Its slot leaves the line at once; the gap follows the pointer.
+      const reo = await dragTo(page, await centreOf(page, lineSel(2)), await gapPoint(page, 0), { during: async ({ move }) => { await hoverGap(page, move); return dragState(page) } })
+      check('Sentences drag: a placed word being dragged leaves the line and the gap opens at the start',
+        !!reo?.gap && reo.gap.at === 0 && reo.tiles.length === 2 && reo.gaps === 1 && !!reo.floatBox && reo.tiles.every((t) => !overlaps(t, reo.floatBox)), JSON.stringify(reo))
       check('Sentences drag: dragging a placed word to the start reorders the line', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a2), w(a0), w(a1)]), JSON.stringify(await lineWords(page)))
       check('Sentences drag: the move is announced', (await status(page)) === `Moved ${w(a2)} to place 1 of 3.`, await status(page))
       // Back to the bank.
       const out = await dragTo(page, await centreOf(page, lineSel(0)), await centreOf(page, '[aria-label="Word bank"]'), { during: () => dragState(page) })
-      check('Sentences drag: over the bank the floating copy shows it will go back (no caret)', !!out && out.floatOut && !out.caret, JSON.stringify(out))
+      check('Sentences drag: over the bank the floating copy shows it will go back (the line closes up, no gap)', !!out && out.floatOut && !out.gap && out.gaps === 0 && out.tiles.length === 2, JSON.stringify(out))
+      check('Sentences drag: over the bank tiles the floating copy is still solid and on top of them', floatSolid(out), JSON.stringify(out))
       const back = await page.evaluate(() => ({ free: document.querySelectorAll('[aria-label="Word bank"] button.st-tile:not([disabled])').length, all: document.querySelectorAll('[aria-label="Word bank"] > *').length }))
       check('Sentences drag: dragging a placed word to the bank returns it there', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a1)]) && back.free === back.all - 2, JSON.stringify([await lineWords(page), back]))
       check('Sentences drag: the removal is announced', (await status(page)) === `Removed ${w(a2)}.`, await status(page))
@@ -255,9 +317,13 @@ async function dragDrop(ctx) {
       for (const i of [a0, a2]) { const c = await centreOf(page, bankSel(i)); await page.touchscreen.tap(c.x, c.y); await wait(120) }
       check('Sentences touch: tapping words adds them to the end', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a2)]), JSON.stringify(await lineWords(page)))
       const before = await layoutNow(page)
-      const seen = await dragTo(page, await centreOf(page, bankSel(a1)), await gapPoint(page, 1), { touch: true, during: async () => { const s = await dragState(page); await snap(page, 'build-dark-320-touch-dragging'); return s } })
-      check('Sentences touch: a finger drag shows the caret and does not scroll the page',
-        !!seen?.caret && seen.float === 1 && seen.scrollY === before.scrollY && seen.bankTop === before.bankTop, JSON.stringify([before, seen]))
+      const placed = await lineBoxes(page)
+      const dragged = await page.$eval(bankSel(a1), (e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height } })
+      const seen = await dragTo(page, await centreOf(page, bankSel(a1)), await gapPoint(page, 1), { touch: true, during: async ({ move }) => { await hoverGap(page, move); const s = await dragState(page); await snap(page, 'build-dark-320-touch-dragging'); return s } })
+      check('Sentences touch: a finger drag opens a gap between the two words (they move apart), the copy covers no word and looks like a plain tile',
+        gapOk(seen, placed, 1, dragged), JSON.stringify({ placed, dragged, seen }))
+      check('Sentences touch (dark): the floating copy is solid (opaque background) and drawn on top of everything', floatSolid(seen), JSON.stringify(seen))
+      check('Sentences touch: a finger drag does not scroll the page', !!seen && seen.float === 1 && seen.scrollY === before.scrollY && seen.bankTop === before.bankTop, JSON.stringify([before, seen]))
       check('Sentences touch: a finger drag inserts the word between the two placed words', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a1), w(a2)]), JSON.stringify(await lineWords(page)))
       await dragTo(page, await centreOf(page, lineSel(0)), await gapPoint(page, 3), { touch: true })
       check('Sentences touch: a finger drag reorders (first word to the end)', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a1), w(a2), w(a0)]), JSON.stringify(await lineWords(page)))

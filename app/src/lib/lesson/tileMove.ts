@@ -1,14 +1,17 @@
 // Drag-and-drop and keyboard moves for the word-order answer line. Pure, no DOM (rects are plain objects).
-// Exports: Box, Gap, insertKey, moveKey, removeKey, gapAt, gapIndexAt, gapOf, caretBox, isOver, DRAG_THRESHOLD, passedThreshold.
+// Exports: Box, Gap, insertKey, moveKey, removeKey, dropAt, gapSlot, gapAt, gapIndexAt, gapOf, isOver, DRAG_THRESHOLD, passedThreshold.
 //
 // A "gap index" is a position between placed tiles: 0 is before the first tile, n (the number of tiles) after the last.
 // The line wraps onto several rows, so a pointer is first matched to a row (by height), then to a gap in that row
 // (before the first tile whose centre is right of the pointer).
+// While dragging, the line opens a placeholder at the gap. gapAt is given the tiles WITHOUT that placeholder (and
+// without a dragged placed tile), so opening the gap does not change the answer: the tiles after it only move away from
+// the pointer (right, or down to the next row), so the same pointer keeps pointing at the same gap (no flicker).
 
 /** A rectangle in page (client) coordinates, like DOMRect. */
 export interface Box { left: number; top: number; width: number; height: number }
 
-/** A gap plus the tile the caret is drawn against: before tile `anchor`, or after it (end of a row). */
+/** A gap plus the tile it is next to: before tile `anchor`, or after it (end of a row). */
 export interface Gap { index: number; anchor: number; side: 'before' | 'after' }
 
 /** Movement (px) before a press on a tile turns into a drag; less is a tap. Touch fingers wobble more than a mouse. */
@@ -63,18 +66,20 @@ function rows(tiles: readonly Box[]): number[][] {
 
 /**
  * The gap a pointer at (x, y) points to, given the placed tiles' boxes in line order. The row is the first one whose
- * bottom is below y (above the first row = the first row, below the last = the last); the gap is before the first
+ * bottom is below y (above the first row = the first row; below the last row = the end of the line); the gap is before the first
  * tile in that row whose centre is right of x, or after the row's last tile (drawn there, not at the start of the
  * next row). No tiles: gap 0 with anchor -1.
  */
 export function gapAt(tiles: readonly Box[], x: number, y: number): Gap {
   if (tiles.length === 0) return { index: 0, anchor: -1, side: 'before' }
   const rs = rows(tiles)
-  let row = rs[rs.length - 1]
+  let row: number[] | null = null
   for (const r of rs) {
     const bottom = Math.max(...r.map((i) => tiles[i].top + tiles[i].height))
     if (y <= bottom) { row = r; break }
   }
+  // Below every word: the end of the line (also where an opened placeholder that wrapped onto a row of its own is).
+  if (!row) return { index: tiles.length, anchor: tiles.length - 1, side: 'after' }
   for (const i of row) if (x < centreX(tiles[i])) return { index: i, anchor: i, side: 'before' }
   const last = row[row.length - 1]
   return { index: last + 1, anchor: last, side: 'after' }
@@ -91,14 +96,21 @@ export function gapOf(count: number, index: number): Gap {
 }
 
 /**
- * Where to draw the insertion caret for `gap`, relative to `container` (a box with left/top): halfway into the `space`
- * px gap before or after the anchor tile, as tall as it. With no tiles it sits `pad` px into the container.
+ * Drop `key` at gap `index` of the line WITHOUT it (the gap the drag preview shows: a placed tile being dragged has
+ * already left the line). Works for a bank tile (insert) and a placed tile (move).
  */
-export function caretBox(tiles: readonly Box[], gap: Gap, container: Box, space = 8, pad = 8): { left: number; top: number; height: number } {
-  const b = tiles[gap.anchor]
-  if (!b) return { left: pad, top: pad, height: Math.max(0, container.height - 2 * pad) }
-  const x = gap.side === 'before' ? b.left - space / 2 : b.left + b.width + space / 2
-  return { left: x - container.left, top: b.top - container.top, height: b.height }
+export function dropAt(order: readonly string[], key: string, index: number): string[] {
+  return insertKey(removeKey(order, key), key, index)
+}
+
+/**
+ * Where the preview's placeholder goes among the rendered line tiles, which still include a dragged placed tile (hidden):
+ * `gap` counts the line without `key`; the result is the position in `order` to render the placeholder before.
+ */
+export function gapSlot(order: readonly string[], key: string, gap: number): number {
+  const from = order.indexOf(key)
+  const g = clampGap(order.length - (from < 0 ? 0 : 1), gap)
+  return from >= 0 && g >= from ? g + 1 : g
 }
 
 /** True when (x, y) lies inside `box` grown by `slack` px on every side. */
