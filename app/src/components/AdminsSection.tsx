@@ -4,8 +4,12 @@ import { isEmail } from './accountModel'
 import { TeacherRequests } from './TeacherRequests'
 import { ADMINS as T } from '../lib/l10n/friends'
 
-/** Owner only (the Account panel shows it when the server says the role is "super"). */
-export function AdminsSection({ say }: { say: (s: string) => void }) {
+/**
+ * Owner only: the Account panel shows it when the server says the role is "super", and Super admin tools has it as its own
+ * page (where its headings are one level higher, `headingLevel` 3, under the page's h2).
+ */
+export function AdminsSection({ say, headingLevel = 4 }: { say: (s: string) => void; headingLevel?: 3 | 4 }) {
+  const H = headingLevel === 3 ? 'h3' : 'h4'
   const [admins, setAdmins] = useState<AdminEntry[] | null>(null)
   const [email, setEmail] = useState('')
   const [err, setErr] = useState('')
@@ -48,9 +52,9 @@ export function AdminsSection({ say }: { say: (s: string) => void }) {
 
   return (
     <div className="acct-admins">
-      <h4>{T.heading}</h4>
+      <H>{T.heading}</H>
       <p className="note">{T.lead}</p>
-      <TeacherRequests say={say} onApproved={() => { void load() }} />
+      <TeacherRequests say={say} onApproved={() => { void load() }} headingLevel={headingLevel} />
       {err && <p className="acct-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}
       <form className="acct-admin-form" onSubmit={add}>
         <label className="acct-field">

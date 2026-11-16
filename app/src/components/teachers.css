@@ -44,7 +44,7 @@
 
 /* The owner's list inside Admins. */
 .acct-requests { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 12px; min-width: 0; }
-.acct-requests h4 { margin: 0 0 4px; }
+.acct-requests h4, .acct-requests h3 { margin: 0 0 4px; }
 .acct-requests ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .acct-requests li { border-top: 1px solid var(--border); padding: 10px 0; min-width: 0; }
 .acct-requests li:first-child { border-top: none; }

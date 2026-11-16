@@ -66,6 +66,8 @@ describe('Friends texts in Chinese', () => {
     expect(l.ADMIN.tools).toBe('管理工具')
     expect(l.ADMIN.membersLoaded(15)).toBe('15 位成員。')
     expect(l.SUPER.tools).toBe('超級管理工具')
+    expect(l.SUPER.feedbackUnread(0)).toBe('沒有未讀的訊息')
+    expect(l.SUPER.feedbackUnread(3)).toBe('3 則未讀')
     expect(l.TEACHER_ACCESS.listCount(0)).toBe('沒有待處理的申請')
     expect(l.TEACHER_ACCESS.listCount(2)).toBe('2 個申請待處理')
     const walk = (v: unknown): string[] => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(walk) : []

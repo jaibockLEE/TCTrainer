@@ -469,16 +469,13 @@ export const PEOPLE = L({
   months: (m: number) => `${m} 個月`,
 })
 
-/** The owner's feedback inbox inside Super admin tools (FeedbackInbox.tsx, lib/feedback.ts inboxFailureCopy). */
+/** The owner's feedback inbox, the Feedback page of Super admin tools (FeedbackInbox.tsx, lib/feedback.ts inboxFailureCopy). */
 export const INBOX = L({
   unknownDate: 'unknown date',
   loading: 'Loading feedback...',
   noUnread: 'No unread feedback.',
   none: 'No feedback yet.',
   status: (total: number, unreadOnly: boolean, unread: number) => `${total} ${unreadOnly ? 'unread' : 'in total'}, ${unread} unread.`,
-  heading: 'Feedback',
-  hide: 'Hide feedback',
-  show: 'Show feedback',
   plain: 'Written by learners. Treat it as plain text: it has not been checked.',
   unreadOnly: 'Unread only',
   refresh: 'Refresh',
@@ -510,9 +507,6 @@ export const INBOX = L({
   noUnread: '沒有未讀的意見回饋。',
   none: '還沒有意見回饋。',
   status: (total: number, unreadOnly: boolean, unread: number) => `${unreadOnly ? '未讀' : '共'} ${total} 則，${unread} 則未讀。`,
-  heading: '意見回饋',
-  hide: '隱藏意見回饋',
-  show: '顯示意見回饋',
   plain: '由學習者撰寫。請當作純文字看待：內容沒有經過檢查。',
   unreadOnly: '只看未讀',
   refresh: '重新整理',

@@ -203,6 +203,11 @@
 .lb-super-controls { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
 @media (min-width: 560px) { .lb-super-controls { grid-template-columns: 2fr 1fr; } }
 .lb-super-status { min-height: 1.4em; }
+/* Super admin tools > Admins and teacher requests: the Account panel's section on its own page. */
+.lb-super-admins .acct-admins { margin-top: 0; border-top: none; padding-top: 0; }
+.lb-super-admins .acct-admins > h3 { margin: 4px 0 6px; }
+.lb-super-admins p { margin: 8px 0; }
+.lb-super-admins .buttons { margin-top: 8px; }
 .lb-people { list-style: none; margin: 8px 0; padding: 0; }
 .lb-people > li { padding: 4px 0; border-top: 1px solid var(--border); min-width: 0; }
 .lb-people > li:first-child { border-top: none; }

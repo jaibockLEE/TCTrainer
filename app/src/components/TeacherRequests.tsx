@@ -9,7 +9,8 @@ import './teachers.css'
  * date (the owner needs to know who is asking; nobody else sees this). Approve makes them an admin; Decline closes the request.
  * The count and every outcome are announced in a polite live region. Buttons are 44px.
  */
-export function TeacherRequests({ say, onApproved }: { say: (s: string) => void; onApproved?: () => void }) {
+export function TeacherRequests({ say, onApproved, headingLevel = 4 }: { say: (s: string) => void; onApproved?: () => void; headingLevel?: 3 | 4 }) {
+  const H = headingLevel === 3 ? 'h3' : 'h4'
   const [list, setList] = useState<TeacherRequest[] | null>(null)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
@@ -53,7 +54,7 @@ export function TeacherRequests({ say, onApproved }: { say: (s: string) => void;
   const count = list === null ? '' : T.listCount(list.length)
   return (
     <section className="acct-requests" aria-labelledby="req-h">
-      <h4 id="req-h" tabIndex={-1} ref={headRef}>{T.listHeading}{count && <> <span className="req-count">{PUNCT.open}{count}{PUNCT.close}</span></>}</h4>
+      <H id="req-h" tabIndex={-1} ref={headRef}>{T.listHeading}{count && <> <span className="req-count">{PUNCT.open}{count}{PUNCT.close}</span></>}</H>
       <p className="note">{T.listNote}</p>
       <p className="note" role="status" aria-live="polite">{msg}</p>
       {err && <p className="acct-error" role="alert"><span aria-hidden="true">! </span>{err}</p>}

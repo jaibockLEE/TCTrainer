@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react'
 import { adminFailureCopy } from '../lib/admins'
 import { ageText, listUsers, pageCount, sinceText, type UserInfo, type UserPage, type UserSort } from '../lib/adminUsers'
+import { listFeedback } from '../lib/feedback'
 import { SUPER } from '../lib/labels'
 import { PEOPLE as P, PUNCT, dateLocale } from '../lib/l10n/friends'
-import { PageShell } from './AdminTools'
+import { AdminsSection } from './AdminsSection'
+import { PageRow, PageShell, useRowFocusOnReturn } from './AdminTools'
 import { FeedbackInbox } from './FeedbackInbox'
 import { Problem } from './lbParts'
-import { roleLabel } from './leaderboardModel'
+import { roleLabel, type SuperSub } from './leaderboardModel'
+import './settings.css'
+import './account.css'
 import './leaderboard.css'
+
+const SUB_TITLE: Record<SuperSub, string> = { people: SUPER.people, feedback: SUPER.feedback, admins: SUPER.admins }
 
 const fmtDate = (ms: number): string => {
   if (!ms) return P.unknown
@@ -16,10 +22,47 @@ const fmtDate = (ms: number): string => {
 const globalRole = (r: UserInfo['role']) => (r === 'super' ? P.superAdmin : r === 'admin' ? P.admin : P.user)
 
 /**
+ * Super admin tools (the owner only) as pages, like Admin tools: the list page has one row per tool; People, Feedback and
+ * Admins and teacher requests each open their own page. Back from a tool returns to the list with focus on the row it came
+ * from; Back from the list returns to Friends.
+ */
+export function SuperAdminTools({ sub, onOpen, onBack, say }: { sub: SuperSub | null; onOpen: (sub: SuperSub) => void; onBack: () => void; say: (m: string) => void }) {
+  useRowFocusOnReturn(sub)
+  // The Feedback row says how many messages are unread: one small read of the inbox's first page each time the list shows.
+  const [unread, setUnread] = useState<number | null>(null)
+  useEffect(() => {
+    if (sub) return
+    let live = true
+    void listFeedback(1, false).then((res) => { if (live && res.ok) setUnread(res.data.unread) })
+    return () => { live = false }
+  }, [sub])
+
+  if (sub) {
+    return (
+      <PageShell key={sub} id="lb-super-sub-h" title={SUB_TITLE[sub]} back={SUPER.backToTools} onBack={onBack}>
+        {sub === 'people' && <PeoplePage />}
+        {sub === 'feedback' && <FeedbackInbox />}
+        {sub === 'admins' && <div className="lb-super-admins"><AdminsSection say={say} headingLevel={3} /></div>}
+      </PageShell>
+    )
+  }
+  return (
+    <PageShell id="lb-super-h" title={SUPER.tools} back={SUPER.back} onBack={onBack}>
+      <p className="note">{SUPER.privacy}</p>
+      <ul className="settings-rows lb-admin-rows" aria-label={SUPER.tools}>
+        <PageRow rowId="people" title={SUPER.people} sub={SUPER.peopleSub} onOpen={() => onOpen('people')} />
+        <PageRow rowId="feedback" title={SUPER.feedback} sub={unread === null ? SUPER.feedbackSub : SUPER.feedbackUnread(unread)} onOpen={() => onOpen('feedback')} />
+        <PageRow rowId="admins" title={SUPER.admins} sub={SUPER.adminsSub} onOpen={() => onOpen('admins')} />
+      </ul>
+    </PageShell>
+  )
+}
+
+/**
  * The owner's read-only list of everyone who has registered: search by email or nickname, sort by newest or last active,
  * 50 per page (server side), and a detail panel per person. Nothing here changes any data.
  */
-export function SuperAdminTools({ onBack }: { onBack: () => void }) {
+function PeoplePage() {
   const [text, setText] = useState('')
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<UserSort>('newest')
@@ -57,7 +100,7 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
   const status = loading ? SUPER.loading : err ? SUPER.failed : total === 0 ? SUPER.none : P.showing(first, last, total)
 
   return (
-    <PageShell id="lb-super-h" title={SUPER.tools} back={SUPER.back} onBack={onBack}>
+    <div className="lb-super-people">
       <p className="note">{SUPER.privacy}</p>
       <div className="lb-super-controls">
         <label className="lb-field">
@@ -106,8 +149,7 @@ export function SuperAdminTools({ onBack }: { onBack: () => void }) {
           <button type="button" className="secondary" disabled={page >= pages || loading} onClick={() => setPage(page + 1)}>{SUPER.next}</button>
         </nav>
       )}
-      <FeedbackInbox />
-    </PageShell>
+    </div>
   )
 }
 

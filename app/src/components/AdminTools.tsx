@@ -60,6 +60,22 @@ export function PageRow({ title, sub, onOpen, rowId }: { title: string; sub: str
   )
 }
 
+/**
+ * A tools list whose rows open pages: when the page closes (Back, Escape, browser Back), focus returns to the row it was opened
+ * from (after the page's own focus on its heading has settled).
+ */
+export function useRowFocusOnReturn(sub: string | null) {
+  const wasSub = useRef<string | null>(sub)
+  useEffect(() => {
+    if (sub) { wasSub.current = sub; return }
+    if (!wasSub.current) return
+    const id = wasSub.current
+    wasSub.current = null
+    const t = window.setTimeout(() => document.querySelector<HTMLElement>(`[data-admin-row="${id}"]`)?.focus({ preventScroll: true }), 0)
+    return () => window.clearTimeout(t)
+  }, [sub])
+}
+
 interface ToolsProps {
   s: BoardState
   me: BoardMe
@@ -88,17 +104,7 @@ interface ToolsProps {
 export function AdminTools(p: ToolsProps) {
   const { s, me, say, groups, groupsErr, picked, setPicked, sub, onOpen, onBack } = p
   const cur = groups ? pickManaged(groups, picked) : null
-  const lastRow = useRef<AdminSub | null>(null)
-  const wasSub = useRef<AdminSub | null>(sub)
-  // Back to the list: focus the row that was open (after the page's own focus on its heading has settled).
-  useEffect(() => {
-    if (sub) { lastRow.current = sub; wasSub.current = sub; return }
-    if (!wasSub.current) return
-    const id = wasSub.current
-    wasSub.current = null
-    const t = window.setTimeout(() => document.querySelector<HTMLElement>(`[data-admin-row="${id}"]`)?.focus({ preventScroll: true }), 0)
-    return () => window.clearTimeout(t)
-  }, [sub])
+  useRowFocusOnReturn(sub)
 
   const asGroup: BoardGroup | null = cur && {
     id: cur.id, name: cur.name, role: cur.mine ? 'owner' : 'admin', memberCount: cur.memberCount, canManage: true, focus: { enabled: false, lessons: [] },

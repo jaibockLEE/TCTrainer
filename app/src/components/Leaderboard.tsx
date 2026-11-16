@@ -487,7 +487,7 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
       />
     )
   } else if (route?.kind === 'super') {
-    body = <SuperAdminTools onBack={() => setRoute(null)} />
+    body = <SuperAdminTools sub={route.sub} say={say} onOpen={(sub) => setRoute({ kind: 'super', sub })} onBack={() => setRoute(routeUp(route))} />
   } else if (mode === 'settings') {
     body = <Settings s={s} me={me} say={say} onBack={() => setMode('main')} onAdd={() => { setNotice(''); setMode('add') }} />
   } else if (mode === 'add') {
@@ -498,7 +498,7 @@ export function Leaderboard(props: { onGuided?: (book: number, lesson: number) =
     body = <BoardScreen s={s} me={me} now={now} say={say} openSettings={openSettings} />
   }
   const manage = me && showTools && !route && mode === 'main'
-    ? <AdminEntry me={me} onAdmin={() => openAdmin(null, null)} onSuper={() => setRoute({ kind: 'super' })} />
+    ? <AdminEntry me={me} onAdmin={() => openAdmin(null, null)} onSuper={() => { setNotice(''); setRoute({ kind: 'super', sub: null }) }} />
     : null
   // The Super admin entry also shows to the owner when they are not a group admin at all.
   const ownerOnly = me && me.role === 'super' && !route && mode === 'main' && !shown && !showTools

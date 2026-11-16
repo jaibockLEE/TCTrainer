@@ -80,7 +80,7 @@ const press = async (page, label, sel = 'button') => {
   if (!ok) throw new Error(`no enabled "${label}" button in ${sel}`)
 }
 const pressWhenReady = async (page, label, sel) => { await until(`button "${label}"`, () => press(page, label, sel).then(() => true, () => false)) }
-/** Opens a row of the Friends admin pages ('admin-tools', 'super-tools', 'members', 'lessons', 'invite'). */
+/** Opens a row of the Friends admin pages ('admin-tools', 'super-tools', 'members', 'lessons', 'invite', 'people', 'feedback', 'admins'). */
 const pressRow = (page, row) => page.evaluate((row) => { const b = document.querySelector(`[data-admin-row="${row}"]`); if (!b) throw new Error('no row ' + row); b.scrollIntoView({ block: 'center' }); b.click() }, row)
 const textOf = (page, sel) => page.$eval(sel, (e) => e.innerText.replace(/\s+/g, ' ')).catch(() => '')
 const typeInto = async (page, sel, v) => { await page.focus(sel); await page.$eval(sel, (i) => i.select()); await page.keyboard.press('Backspace'); await page.type(sel, v) }
@@ -384,6 +384,8 @@ export async function realworker() {
     await OWNER.page.waitForSelector('[data-admin-row=super-tools]', { timeout: 15_000 })
     await pressRow(OWNER.page, 'super-tools')
     await OWNER.page.waitForSelector('#lb-super-h', { timeout: 10_000 })
+    await pressRow(OWNER.page, 'people')
+    await OWNER.page.waitForSelector('#lb-super-sub-h', { timeout: 10_000 })
     await waitFn(OWNER.page, () => document.querySelectorAll('.lb-people > li').length >= 2, undefined, 20_000)
     await typeInto(OWNER.page, '.lb-super-controls input[type=search]', FRIEND.split('@')[0])
     await waitFn(OWNER.page, () => document.querySelectorAll('.lb-people > li').length === 1, undefined, 20_000)
@@ -391,6 +393,8 @@ export async function realworker() {
     await OWNER.page.waitForSelector('.lb-person-detail', { timeout: 10_000 })
     const pd = await textOf(OWNER.page, '.lb-person-detail')
     check('Super admin tools (real Worker): searching for the friend shows their full email, group, role and "On the board"', pd.includes(FRIEND) && /Real Class/.test(pd) && /2 members/.test(pd) && /On the board/.test(pd) && /Role User/.test(pd), pd)
+    await press(OWNER.page, 'Back to Super admin tools', '.lb-page > button')
+    await OWNER.page.waitForSelector('#lb-super-h', { timeout: 10_000 })
     await press(OWNER.page, 'Back to Friends', '.lb-page > button')
 
     // ---- (f) teacher access: ask in the app, the owner approves in the UI, the learner becomes an admin and creates a group -------------------------------

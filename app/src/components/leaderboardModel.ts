@@ -246,14 +246,19 @@ export const pickManaged = <T extends { id: string }>(groups: readonly T[], want
 
 /** The pages inside a group's Admin tools. */
 export type AdminSub = 'members' | 'lessons' | 'invite'
-/** Which page of the Friends tab is open: nothing (the board), Admin tools (and one of its pages), or Super admin tools. */
-export type FriendsRoute = { kind: 'admin'; sub: AdminSub | null } | { kind: 'super' } | null
+/** The pages inside Super admin tools (the owner only). */
+export type SuperSub = 'people' | 'feedback' | 'admins'
+/** Which page of the Friends tab is open: nothing (the board), Admin tools or Super admin tools (each a list, or one of its pages). */
+export type FriendsRoute = { kind: 'admin'; sub: AdminSub | null } | { kind: 'super'; sub: SuperSub | null } | null
 
-/** History depth of a route: 0 the board, 1 a page, 2 a page opened from Admin tools. */
-export const routeDepth = (r: FriendsRoute): number => (!r ? 0 : r.kind === 'admin' && r.sub ? 2 : 1)
+/** History depth of a route: 0 the board, 1 a tools list, 2 a page opened from a tools list. */
+export const routeDepth = (r: FriendsRoute): number => (!r ? 0 : r.sub ? 2 : 1)
 /** The route after the browser went back to `level`. */
-export const routeAtLevel = (r: FriendsRoute, level: number): FriendsRoute =>
-  level <= 0 ? null : r && r.kind === 'admin' && level === 1 ? { kind: 'admin', sub: null } : r
+export const routeAtLevel = (r: FriendsRoute, level: number): FriendsRoute => {
+  if (level <= 0 || !r) return null
+  if (level === 1 && r.sub) return r.kind === 'admin' ? { kind: 'admin', sub: null } : { kind: 'super', sub: null }
+  return r
+}
 /** The route one level up (the in-app Back button and Escape). */
 export const routeUp = (r: FriendsRoute): FriendsRoute => routeAtLevel(r, routeDepth(r) - 1)
 

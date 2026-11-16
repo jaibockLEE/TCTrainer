@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-11-16",
+    "title": "Owner tools on their own pages",
+    "items": [
+      "For the app owner, Super admin tools is now a short list: People, Feedback, and Admins and teacher requests each open on their own page.",
+      "The Feedback row shows how many messages are still unread."
+    ],
+    "zh": {
+      "title": "擁有者工具各有自己的頁面",
+      "items": [
+        "對應用程式的擁有者來說，超級管理工具現在是一個簡短的清單：使用者、意見回饋、管理員和老師權限申請，各自在自己的頁面打開。",
+        "意見回饋那一列會顯示還有幾則訊息沒讀。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-16",
     "title": "Words slide into place",
     "items": [
       "In sentence building, a word you tap now slides up into your sentence, and slides back down when you tap it again."
