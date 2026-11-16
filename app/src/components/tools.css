@@ -4,7 +4,7 @@
   background: var(--accent-bg); color: var(--accent-text); font-size: 1.4rem;
 }
 .tools-back { min-height: 44px; margin-bottom: 8px; }
-.dictionary h2, .camera-tool h2, .handwriting-tool h2 { margin-top: 4px; font-size: 1.25rem; }
+.dictionary h2, .camera-tool h2, .handwriting-tool h2 { margin-top: 4px; font-size: var(--page-title); }
 .dictionary h2:focus, .camera-tool h2:focus, .handwriting-tool h2:focus { outline: none; }
 .dictionary h2:focus-visible, .camera-tool h2:focus-visible, .handwriting-tool h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -66,7 +66,7 @@
 .cam-char.on { background: color-mix(in srgb, var(--accent) 38%, transparent); box-shadow: 0 0 0 2px var(--accent); }
 .cam-choose .note { margin: 4px 0; }
 .cam-count { flex: 1 1 140px; align-self: center; font-weight: 600; }
-.cam-translation { margin: 4px 0 8px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.cam-translation { margin: 4px 0 8px; padding: 12px; border-radius: var(--radius-row); border: 1px solid var(--border); background: var(--surface); }
 .cam-translation .note, .cam-translation .cam-error { margin: 4px 0 0; }
 .cam-translation-text { font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
 .cam-machine { font-size: 0.8rem; }
@@ -97,7 +97,7 @@
 .cam-hanzi { font-size: 1.6rem; line-height: 1.2; }
 .cam-py { font-size: 0.85rem; }
 .cam-other { align-self: center; font-size: 1.3rem; color: var(--muted); padding: 0 2px; overflow-wrap: anywhere; }
-.cam-detail { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 8px 0 12px; background: var(--surface); }
+.cam-detail { border: 1px solid var(--border); border-radius: var(--radius-row); padding: 12px; margin: 8px 0 12px; background: var(--surface); }
 .cam-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .cam-detail h3 { font-size: 2rem; margin: 0; font-weight: 500; }
 .cam-detail h3:focus { outline: none; }
@@ -110,11 +110,11 @@
 .cam-detail > .secondary { min-height: 44px; }
 .cam-fix { margin: 8px 0; }
 .cam-fix summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
-.cam-fix textarea { font: inherit; font-size: 1.2rem; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+.cam-fix textarea { font: inherit; font-size: 1.2rem; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: var(--radius-control); border: var(--border-w) solid var(--border); background: var(--surface-2); color: var(--text); }
 
 /* One screen per tool (App adds .fit on the Tools tab): the page never scrolls; long content scrolls inside .tool-scroll. */
 .app.fit > main > .tool-page { flex: 1 1 auto; min-height: 0; margin-bottom: 8px; }
-.tool-page { display: flex; flex-direction: column; padding: 12px; overflow: hidden; }
+.tool-page { display: flex; flex-direction: column; padding: 12px var(--card-pad); overflow: hidden; }
 .tool-page > * { flex: none; }
 .tool-page > .tool-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -6px; padding: 0 6px; }
 .tool-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
@@ -166,7 +166,7 @@
 .cam-hint { margin-top: 0; }
 
 /* Handwriting tool (HandwritingTool.tsx): the text at the top (scrolls by itself), the writing square fills the rest. */
-.tool-page > .hw-text { flex: 0 1 auto; min-height: 72px; max-height: 32%; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin: 0 0 6px; background: var(--surface); min-width: 0; }
+.tool-page > .hw-text { flex: 0 1 auto; min-height: 72px; max-height: 32%; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-row); padding: 8px 10px; margin: 0 0 6px; background: var(--surface); min-width: 0; }
 .hw-edit { float: right; display: flex; gap: 6px; margin: 0 0 4px 8px; }
 .hw-icon { min-width: 44px; min-height: 44px; padding: 0 6px; font-size: 1.2rem; line-height: 1; }
 .hw-empty .note { margin: 4px 0; }
@@ -180,7 +180,7 @@
 .hw-candidate.first { border-color: var(--accent); border-width: 2px; }
 .hw-cand-hint { margin: 0; font-size: 0.85rem; }
 .tool-page > .hw-box { flex: 1 1 0; min-height: 120px; display: flex; align-items: center; justify-content: center; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.hw-pad { display: block; border: 2px solid var(--border); border-radius: 12px; background: var(--surface-2); touch-action: none; cursor: crosshair; }
+.hw-pad { display: block; border: 2px solid var(--border); border-radius: var(--radius-row); background: var(--surface-2); touch-action: none; cursor: crosshair; }
 .hw-pad.off { opacity: 0.5; cursor: default; }
 .hw-tools { display: flex; gap: 4px; margin-top: 6px; }
 .hw-tools button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; font-size: 1.25rem; }

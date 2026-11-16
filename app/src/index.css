@@ -28,7 +28,24 @@
   --chart-learner: #b3261e;
   --chart-model: #6b665d;
   --chart-band: rgba(0, 0, 0, 0.035);
+  /* Shared layout tokens (one value per role, so the same kind of thing looks the same on every tab):
+     --gutter          the page's side margin; cards and full-width bars line up with it
+     --card-pad        inside a card (.panel, tool pages, Friends cards); one-screen pages may shrink only its top and bottom
+     --section-gap     between stacked cards on a page (Study, Progress, the lesson page)
+     --radius          cards and panels; --radius-row: rows, tiles and notices inside or between cards;
+     --radius-control  buttons, inputs, selects and answer choices; --radius-pill: chips and round buttons
+     --border-w        every hairline (cards, rows, inputs, separators); --border-w-strong: state outlines (chosen, right, wrong) */
+  --gutter: 16px;
+  --card-pad: 16px;
+  --section-gap: 16px;
   --radius: 14px;
+  --radius-row: 12px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --border-w-strong: 2px;
+  /* The title of a page opened from a tab (a lesson, a Settings page, a tool, Help, Feedback), next to its Back button. */
+  --page-title: 1.25rem;
   color-scheme: light;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
 }
@@ -79,23 +96,25 @@ button:disabled { opacity: 0.5; cursor: default; }
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: env(safe-area-inset-top) 16px calc(76px + env(safe-area-inset-bottom));
+  padding: env(safe-area-inset-top) var(--gutter) calc(76px + env(safe-area-inset-bottom));
 }
 .top h1 { font-size: 1.25rem; margin: 16px 0 8px; }
 .top h1 span { color: var(--accent); }
+/* Narrow phones: a slightly smaller brand on every tab, so Study's header row (brand, Help, Feedback, streak) fits on one line. */
+@media (max-width: 360px) { .top h1 { font-size: 1.1rem; } }
 h2 { font-size: 1.1rem; margin: 0 0 12px; }
 
 .panel {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: var(--border-w) solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 16px;
+  padding: var(--card-pad);
+  margin-bottom: var(--section-gap);
 }
 .note { color: var(--muted); font-size: 0.9rem; margin: 8px 0; }
 
 .primary, .secondary, .danger {
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 12px 16px;
   border: 1px solid transparent;
   font-weight: 600;
@@ -148,7 +167,7 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 
 /* Lesson view */
 .lesson-head { display: flex; align-items: center; gap: 8px; }
-.lesson-head h2 { margin: 0; }
+.lesson-head h2 { margin: 0; font-size: var(--page-title); }
 .word-list { list-style: none; padding: 0; margin: 16px 0; }
 .word-list li {
   display: grid;
@@ -159,7 +178,7 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
   padding: 10px 12px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-row);
   margin-bottom: 8px;
 }
 .word-list .play { grid-area: play; }
@@ -228,7 +247,7 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .answer-question { text-align: center; font-weight: 600; margin: 0 0 8px; }
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .answer {
-  padding: 16px 8px; border-radius: 12px; border: 2px solid; background: var(--surface);
+  padding: 16px 8px; border-radius: var(--radius-control); border: var(--border-w-strong) solid; background: var(--surface);
   font-weight: 700; font-size: 1.05rem;
 }
 .answer-no { border-color: var(--again); color: var(--again); }
@@ -237,15 +256,19 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .review-done h1 { font-size: 1.1rem; margin: 0 0 12px; }
 
 /* Settings */
-fieldset { border: none; border-top: 1px solid var(--border); padding: 12px 0; margin: 0; }
+fieldset { border: none; border-top: var(--border-w) solid var(--border); padding: 12px 0; margin: 0; }
 legend { font-weight: 600; padding: 0 0 8px; }
+/* A Settings section's rule runs right across the top of the section, above its title, like the Account sections (a plain
+   legend sits in the border, cutting the line at the middle of its text). Floating the legend takes it out of the border. */
+fieldset:not([class]) > legend, fieldset.reminders > legend, fieldset.settings-danger > legend { float: left; width: 100%; }
+fieldset:not([class]) > legend + *, fieldset.reminders > legend + *, fieldset.settings-danger > legend + * { clear: both; }
 /* Settings sections are headings (for screen reader navigation) that look like the plain legends they were. */
 .legend-h { font: inherit; margin: 0; padding: 0; }
 .radio { display: flex; align-items: center; gap: 10px; padding: 6px 0; min-height: 44px; }
 .radio input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); }
 .row { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
 .row input, .row select {
-  font: inherit; padding: 8px; min-height: 44px; border-radius: 8px; border: 1px solid var(--border);
+  font: inherit; padding: 8px; min-height: 44px; border-radius: var(--radius-control); border: var(--border-w) solid var(--border);
   background: var(--surface-2); color: var(--text); max-width: 100%;
 }
 .row input[type='number'] { width: 80px; }
@@ -275,7 +298,7 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 .exercise-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .exercise {
   width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+  background: var(--surface-2); border: var(--border-w) solid var(--border); border-radius: var(--radius-row); padding: 10px 12px;
 }
 .exercise-icon {
   flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center;
@@ -292,7 +315,7 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 .choices { display: grid; gap: 8px; align-self: stretch; }
 .choice {
   display: flex; align-items: center; gap: 12px; text-align: left; min-height: 52px;
-  padding: 10px 12px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface);
+  padding: 10px 12px; border-radius: var(--radius-control); border: var(--border-w-strong) solid var(--border); background: var(--surface);
   font-size: 1.05rem;
 }
 .choice:disabled { opacity: 1; cursor: default; }
@@ -402,7 +425,7 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 .streak-label { font-size: 0.8rem; font-weight: 600; }
 .streak-box { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .freeze-badge { font-size: 0.75rem; font-weight: 600; color: var(--easy); }
-.goal-picker { margin: 12px 0 4px; padding: 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.goal-picker { margin: 12px 0 4px; padding: 12px; border-radius: var(--radius-row); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
 .goal-picker-title { margin: 0 0 8px; font-weight: 600; }
 .goal-picker-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .goal-picker-options button { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; }
@@ -452,7 +475,7 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 .lesson-exercises { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
 .lesson-exercise {
   display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left;
-  border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-weight: 600;
+  border-radius: var(--radius-row); border: var(--border-w) solid var(--border); background: var(--surface-2); font-weight: 600;
 }
 .lesson-exercise .exercise-icon { width: 34px; height: 34px; font-size: 1.1rem; }
 
@@ -463,7 +486,7 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 /* Offline download / update banner */
 .app-status {
   position: sticky; top: 0; z-index: 20; margin: 8px 0 0;
-  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+  padding: 10px 12px; border-radius: var(--radius-row); border: var(--border-w) solid var(--border);
   background: var(--surface); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); font-size: 0.9rem;
 }
 .app-status.busy { border-color: var(--easy); }
@@ -511,7 +534,7 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .file-button { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
 .file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .file-button:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
-.restore-confirm { margin-top: 12px; padding: 12px; border: 2px solid var(--again); border-radius: 10px; background: var(--surface-2); }
+.restore-confirm { margin-top: 12px; padding: 12px; border: var(--border-w-strong) solid var(--again); border-radius: var(--radius-row); background: var(--surface-2); }
 .restore-confirm p { margin: 6px 0; }
 .restore-confirm h3 { margin: 0 0 6px; font-size: 1rem; }
 
@@ -536,7 +559,7 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .celebration-count { display: inline-block; font-size: 1.6rem; animation: count-pop 0.4s ease-out; }
 .celebration-detail { margin: 0; color: var(--muted); }
 .celebration-stats { list-style: none; padding: 0; margin: 12px 0 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
-.celebration-stats li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 4px; display: flex; flex-direction: column; }
+.celebration-stats li { background: var(--surface); border: var(--border-w) solid var(--border); border-radius: var(--radius-row); padding: 10px 4px; display: flex; flex-direction: column; }
 .celebration-stats strong { font-size: 1.4rem; }
 .celebration-stats span { font-size: 0.8rem; color: var(--muted); }
 .celebration-freeze { margin: 4px 0 0; color: var(--easy); font-weight: 600; }
@@ -568,7 +591,7 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 }
 .update-modal {
   width: 100%; max-width: 400px; box-sizing: border-box; text-align: center; padding: 24px 16px;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px;
+  background: var(--surface); color: var(--text); border: var(--border-w) solid var(--border); border-radius: var(--radius);
 }
 .update-bar { width: 100%; height: 12px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; box-sizing: border-box; }
 .update-bar > span { display: block; height: 100%; background: var(--easy); transition: width 0.3s ease; }
@@ -588,13 +611,13 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .update-modal button { min-height: 44px; min-width: 120px; margin-top: 12px; }
 .update-toast {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: 76px; z-index: 105; max-width: calc(100vw - 32px); box-sizing: border-box;
-  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--good); background: var(--surface); color: var(--text);
+  padding: 10px 14px; border-radius: var(--radius-row); border: var(--border-w) solid var(--good); background: var(--surface); color: var(--text);
   font-size: 0.9rem; font-weight: 600; text-align: center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
 /* Move notice (old address only; components/MoveNotice.tsx) */
 .move-notice {
-  margin: 8px 0; padding: 12px; border-radius: 12px; border: 1px solid var(--accent);
+  margin: 8px 0; padding: 12px; border-radius: var(--radius-row); border: var(--border-w) solid var(--accent);
   background: var(--surface); font-size: 0.9rem; overflow-wrap: anywhere;
 }
 .move-notice p { margin: 0 0 8px; }
@@ -642,8 +665,9 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .pv-fit > .pv-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -4px; padding: 0 4px; }
 .pv-fit > .pv-scroll > :last-child { margin-bottom: 0; }
 .app.fit > main > .home.study-fit { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-bottom: 8px; }
-.study-fit > .study-tabs { flex: none; display: flex; gap: 4px; padding: 4px; margin: 0 0 8px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
-.study-tab { flex: 1 1 0; min-height: 44px; border: none; border-radius: 9px; background: none; color: var(--muted); font-weight: 600; padding: 0 6px; }
+/* Segmented switch (also the Help language switch and the Friends board switch): a --radius-row track, 4px inset, raised "on" segment. */
+.study-fit > .study-tabs { flex: none; display: flex; gap: 4px; padding: 4px; margin: 0 0 8px; border-radius: var(--radius-row); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+.study-tab { flex: 1 1 0; min-height: 44px; border: none; border-radius: calc(var(--radius-row) - 4px); background: none; color: var(--muted); font-weight: 600; padding: 0 6px; }
 .study-tab.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); }
 .study-fit > .study-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -4px; padding: 0 4px 4px; }
 .study-fit > .study-panel[hidden] { display: none; }
@@ -659,9 +683,10 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .study-panel[data-fit="5"] { --k: 0.48; }
 /* Tightest levels: drop the note under the review buttons. */
 .study-panel[data-fit="4"] .review-panel > .note, .study-panel[data-fit="5"] .review-panel > .note { display: none; }
-.study-panel[data-fit] > .panel, .study-panel[data-fit] > section.panel, .study-panel[data-fit] > div.panel { padding: calc(16px * var(--k)); margin-bottom: calc(16px * var(--k)); }
-.study-panel[data-fit] > .xp-card { padding: calc(12px * var(--k)) 16px; margin-bottom: calc(16px * var(--k)); min-height: 0; }
-.study-panel[data-fit] > .carousel { margin-bottom: calc(16px * var(--k)); }
+/* Only the top and bottom shrink: the side padding stays --card-pad, so the text in every card starts at the same x. */
+.study-panel[data-fit] > .panel, .study-panel[data-fit] > section.panel, .study-panel[data-fit] > div.panel { padding: calc(var(--card-pad) * var(--k)) var(--card-pad); margin-bottom: calc(var(--section-gap) * var(--k)); }
+.study-panel[data-fit] > .xp-card { padding: calc(12px * var(--k)) var(--card-pad); margin-bottom: calc(var(--section-gap) * var(--k)); min-height: 0; }
+.study-panel[data-fit] > .carousel { margin-bottom: calc(var(--section-gap) * var(--k)); }
 .study-panel[data-fit] h2 { margin-bottom: calc(12px * var(--k)); }
 .study-panel[data-fit] .note { margin: calc(8px * var(--k)) 0; font-size: calc(0.9rem * max(var(--k), 0.88)); }
 .study-panel[data-fit] .practice-slide .practice-list li { padding: calc(6px * var(--k)) 0; }
@@ -682,14 +707,14 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
    the top of the box while the rest scrolls under them. Study, Progress and the tools have their own layouts above. */
 .app.fit > main > section:not(.tool-page, .study-fit, .pv-fit) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 4px; }
 .app.fit > main > section.panel:not(.tool-page):has(> .page-head, > h2:first-child) { padding-top: 0; }
-.app.fit > main > section > .page-head, .app.fit > main > section.lesson > .lesson-head, .app.fit > main > section.settings-home > h2 {
-  position: sticky; top: 0; z-index: 4; background: var(--surface); margin: 0 -16px 8px; padding: 12px 16px 8px;
+.app.fit > main > section > .page-head, .app.fit > main > section.lesson > .lesson-head, .app.fit > main > section.settings-home > h2, .app.fit > main > section.tools > h2 {
+  position: sticky; top: 0; z-index: 4; background: var(--surface); margin: 0 calc(-1 * var(--card-pad)) 8px; padding: 12px var(--card-pad) 8px;
 }
 .app.fit > main > section.lesson > .lesson-head { background: var(--bg); margin: 0 0 8px; padding: 8px 0; }
 .page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .page-head > button { margin: 0; }
-.page-head > h2 { margin: 0; flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.page-head > h2 { margin: 0; font-size: var(--page-title); flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
 /* A Settings page sits in a wrapper (Escape handling): the wrapper passes the one-screen space on to the page. */
 .app.fit > main > .settings-wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .app.fit > main > .settings-wrap > section { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 4px; padding-top: 0; }
-.app.fit > main > .settings-wrap > section > .page-head { position: sticky; top: 0; z-index: 4; background: var(--surface); margin: 0 -16px 8px; padding: 12px 16px 8px; }
+.app.fit > main > .settings-wrap > section > .page-head { position: sticky; top: 0; z-index: 4; background: var(--surface); margin: 0 calc(-1 * var(--card-pad)) 8px; padding: 12px var(--card-pad) 8px; }

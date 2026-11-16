@@ -9,3 +9,10 @@
 .streak-chip.lit .flame { filter: none; opacity: 1; }
 .streak-chip:not(.none) .flame { filter: none; opacity: 0.9; }
 .streak-chip .streak-days { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+/* The brand never breaks into "TC / Trainer": on a 320px phone the header row tightens instead. */
+.top-row h1 { white-space: nowrap; }
+@media (max-width: 360px) {
+  .top-row { gap: 4px; }
+  header.top-row .help-link, header.top-row .feedback-link { padding: 0 6px; }
+  .streak-chip { padding: 0 10px; }
+}

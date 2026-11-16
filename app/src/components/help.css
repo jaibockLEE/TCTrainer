@@ -3,7 +3,7 @@
 .help h2 { margin-top: 4px; }
 .help p { font-size: 1.05rem; line-height: 1.45; }
 .help-back { min-height: 44px; margin-bottom: 8px; }
-.help-guide-page h2 { font-size: 1.35rem; margin: 4px 0 4px; overflow-wrap: anywhere; }
+.help-guide-page h2 { font-size: var(--page-title); margin: 4px 0 4px; overflow-wrap: anywhere; }
 .help-guide-page h3 { font-size: 1.1rem; margin: 18px 0 6px; }
 .help-list { margin: 12px 0 8px; }
 a.help-row { text-decoration: none; box-sizing: border-box; }
@@ -13,7 +13,7 @@ a.help-row { text-decoration: none; box-sizing: border-box; }
 }
 .help-next { min-height: 44px; width: 100%; margin-top: 18px; text-align: left; overflow-wrap: anywhere; }
 .help-meta { color: var(--muted); margin: 0 0 6px; font-size: 0.95rem !important; }
-.help-video { display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; max-height: 70vh; margin: 12px auto; background: #000; border-radius: 12px; }
+.help-video { display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; max-height: 70vh; margin: 12px auto; background: #000; border-radius: var(--radius-row); }
 .help-steps { margin: 0; padding-left: 0; list-style: none; counter-reset: help-step; }
 .help-steps li { counter-increment: help-step; display: flex; flex-direction: column; gap: 2px; position: relative; padding: 8px 0 8px 44px; border-top: 1px solid var(--border); min-width: 0; }
 .help-steps li::before {
@@ -23,7 +23,7 @@ a.help-row { text-decoration: none; box-sizing: border-box; }
 .help-step-text { font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
 .help-step-detail { color: var(--muted); font-size: 1rem; overflow-wrap: anywhere; }
 .help-pdf {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-top: 12px; border: 2px solid var(--accent); border-radius: 10px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-top: 12px; border: var(--border-w-strong) solid var(--accent); border-radius: var(--radius-control);
   color: var(--accent); font-weight: 700; text-decoration: none; background: var(--surface);
 }
 .help-link { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 1rem; }
@@ -33,6 +33,6 @@ a.help-row { text-decoration: none; box-sizing: border-box; }
 .help-teachers { min-height: 44px; margin: 0 8px 8px 0; }
 
 /* English | 中文 switch next to the Help heading (which language the guides are in). */
-.help-lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); margin-left: auto; }
-.help-lang-btn { min-height: 44px; min-width: 64px; padding: 0 12px; border: none; border-radius: 8px; background: none; color: var(--muted); font-weight: 600; }
+.help-lang { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-row); background: var(--surface-2); border: var(--border-w) solid var(--border); margin-left: auto; }
+.help-lang-btn { min-height: 44px; min-width: 64px; padding: 0 12px; border: none; border-radius: calc(var(--radius-row) - 4px); background: none; color: var(--muted); font-weight: 600; }
 .help-lang-btn.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); }

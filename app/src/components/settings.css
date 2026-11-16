@@ -3,21 +3,21 @@
 .settings-rows li { min-width: 0; }
 .settings-row {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; text-align: left;
-  background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 12px; font: inherit;
+  background: var(--surface-2); color: var(--text); border: var(--border-w) solid var(--border); border-radius: var(--radius-row); font: inherit;
 }
 .settings-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .settings-row-title { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
 .settings-row-sub { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
 .settings-chev { color: var(--muted); font-size: 1.6rem; line-height: 1; flex: none; }
 .settings-back { min-height: 44px; margin-bottom: 8px; }
-.settings-page h2 { margin-top: 4px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.settings-page h2 { margin-top: 4px; font-size: var(--page-title); overflow-wrap: anywhere; }
 .settings-actions { margin-bottom: 8px; }
 .settings-danger legend { color: var(--again); }
 
 /* About: version, check for updates, What's new (components/Changelog.tsx) */
 .about-update { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
 .about-update .note { margin: 0; flex: 1; min-width: 12ch; overflow-wrap: anywhere; }
-.changelog { margin-top: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.changelog { margin-top: 8px; border: var(--border-w) solid var(--border); border-radius: var(--radius-row); background: var(--surface-2); }
 .changelog > summary { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
 .changelog-label { font-weight: 700; }
 .changelog-latest { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }

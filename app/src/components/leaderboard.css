@@ -18,18 +18,18 @@
 .lb button { min-height: 44px; }
 .lb-error { color: var(--again); font-weight: 600; }
 
-.lb-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 12px; margin: 12px 0; min-width: 0; }
+.lb-card { border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface); padding: var(--card-pad); margin: 12px 0; min-width: 0; }
 .lb-card h2, .lb-card h3 { margin-bottom: 6px; }
 
 .lb-field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; margin: 8px 0; }
 .lb-field input, .lb-field select {
-  font: inherit; font-weight: 400; min-height: 44px; padding: 8px 12px; border-radius: 10px; width: 100%; box-sizing: border-box;
-  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font: inherit; font-weight: 400; min-height: 44px; padding: 8px 12px; border-radius: var(--radius-control); width: 100%; box-sizing: border-box;
+  border: var(--border-w) solid var(--border); background: var(--surface-2); color: var(--text);
 }
 .lb-field .note { font-weight: 400; margin: 0; }
 .lb-code { letter-spacing: 0.25em; font-size: 1.3rem !important; text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .lb-code-shown { font-weight: 700 !important; }
-.lb-code-panel { border: 2px solid var(--learned); border-radius: var(--radius); padding: 12px; margin: 12px 0; background: var(--surface); }
+.lb-code-panel { border: var(--border-w-strong) solid var(--learned); border-radius: var(--radius); padding: var(--card-pad); margin: 12px 0; background: var(--surface); }
 
 .lb-link { font-size: 0.9rem !important; letter-spacing: 0 !important; text-transform: none !important; overflow: hidden; text-overflow: ellipsis; }
 .lb-invite { border: 2px solid var(--accent); }
@@ -57,15 +57,16 @@
 .lb-members { margin: 2px 0 8px; }
 .lb-select { max-width: 100%; }
 .lb-controls { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.lb-seg { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+/* The same segmented switch as Study's Today | Practice | Lessons (index.css .study-tabs); the chosen one also keeps its underline. */
+.lb-seg { display: flex; gap: 4px; padding: 4px; border: var(--border-w) solid var(--border); border-radius: var(--radius-row); overflow: hidden; background: var(--surface-2); }
 .lb-seg button {
-  flex: 1; min-width: 0; border: none; background: none; color: var(--muted); font-weight: 600; padding: 8px 6px; border-radius: 0;
+  flex: 1; min-width: 0; border: none; background: none; color: var(--muted); font-weight: 600; padding: 8px 6px; border-radius: calc(var(--radius-row) - 4px);
 }
-.lb-seg button[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: inset 0 -3px 0 var(--learned); }
+.lb-seg button[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18), inset 0 -3px 0 var(--learned); }
 .lb-support { font-weight: 600; }
 .lb-position { color: var(--muted); margin-top: 0 !important; }
 .lb-empty { color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); padding: 16px 12px; text-align: center; }
-.lb-banner { border: 2px solid var(--hard); border-radius: 10px; padding: 8px 12px; margin: 8px 0; background: var(--surface-2); }
+.lb-banner { border: var(--border-w-strong) solid var(--hard); border-radius: var(--radius-row); padding: 8px 12px; margin: 8px 0; background: var(--surface-2); }
 
 /* The table */
 .lb-table-wrap { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; margin: 8px 0; }
@@ -163,7 +164,8 @@
 .lb-seg-opt { position: relative; flex: 1; min-width: 0; display: grid; place-items: center; min-height: 44px; color: var(--muted); font-weight: 600; cursor: pointer; }
 .lb-seg-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .lb-seg-opt span { padding: 8px 6px; text-align: center; width: 100%; box-sizing: border-box; }
-.lb-seg-opt[data-on] { background: var(--surface); color: var(--text); box-shadow: inset 0 -3px 0 var(--learned); }
+.lb-seg-opt { border-radius: calc(var(--radius-row) - 4px); overflow: hidden; }
+.lb-seg-opt[data-on] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.18), inset 0 -3px 0 var(--learned); }
 .lb-seg-opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 /* Teacher "Your groups" view: a set-up checklist (an ordered list; status in words, the tick is a drawn mark plus the word "Done"), group cards, quiet join link. */

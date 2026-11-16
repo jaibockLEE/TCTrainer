@@ -1,5 +1,5 @@
 /* Progress screen and the Home weekly card. Colours come from the theme variables; shapes and text carry meaning too. */
-.pv-panel { margin-bottom: 12px; min-width: 0; }
+.pv-panel { margin-bottom: var(--section-gap); min-width: 0; }
 .pv-h { font-size: 1rem; margin: 0 0 8px; }
 .pv-total { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
 .pv-total strong { color: var(--text); font-size: 1.05rem; }
@@ -14,7 +14,7 @@
 .pv-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .pv-preset {
   display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; min-height: 44px; padding: 8px 10px;
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; min-width: 0;
+  background: var(--surface-2); border: var(--border-w) solid var(--border); border-radius: var(--radius-control); min-width: 0;
 }
 .pv-preset-name { font-weight: 600; }
 .pv-preset-xp { color: var(--muted); font-size: 0.85rem; }
@@ -24,7 +24,7 @@
 .pv-custom { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 10px; }
 .pv-custom label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); flex: 1; min-width: 150px; }
 .pv-custom input {
-  font: inherit; padding: 10px; min-height: 44px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); width: 100%; box-sizing: border-box;
+  font: inherit; padding: 10px; min-height: 44px; border-radius: var(--radius-control); border: var(--border-w) solid var(--border); background: var(--surface-2); color: var(--text); width: 100%; box-sizing: border-box;
 }
 .pv-custom button { min-height: 44px; }
 .pv-goal-actions { display: flex; gap: 16px; margin-top: 6px; }
