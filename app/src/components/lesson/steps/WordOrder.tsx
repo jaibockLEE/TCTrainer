@@ -77,7 +77,8 @@ function slideFrom(el: HTMLElement, dx: number, dy: number, lift = false) {
   slides.set(el, n)
   el.style.transition = 'none'
   el.style.transform = `translate(${dx}px, ${dy}px)`
-  if (lift) el.style.zIndex = '21'
+  // A gliding tile passes over other tiles: it ignores taps until it lands, so a quick next tap reaches the tile under it.
+  if (lift) { el.style.zIndex = '21'; el.style.pointerEvents = 'none' }
   void el.offsetWidth // commit the start position before transitioning away from it
   el.style.transition = `transform ${SLIDE_MS}ms ease-out`
   el.style.transform = ''
@@ -86,6 +87,7 @@ function slideFrom(el: HTMLElement, dx: number, dy: number, lift = false) {
     if (slides.get(el) !== n) return // a newer slide took over
     el.style.transition = ''
     el.style.zIndex = ''
+    el.style.pointerEvents = ''
   }
   el.addEventListener('transitionend', done)
   setTimeout(done, SLIDE_MS + 80)
