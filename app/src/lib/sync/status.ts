@@ -1,5 +1,6 @@
 // What the sync engine tells the UI: a tiny external store, a React hook and the chip text.
 import { useSyncExternalStore } from 'react'
+import { tr } from '../i18n'
 
 export type SyncState = 'off' | 'idle' | 'syncing' | 'offline' | 'paused' | 'signed-out-needed' | 'update-needed' | 'error'
 
@@ -54,24 +55,24 @@ export function useSyncStatus(): SyncStatus {
 
 function ago(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000))
-  if (s < 60) return 'just now'
+  if (s < 60) return tr('just now', '剛剛')
   const m = Math.floor(s / 60)
-  if (m < 60) return `${m} min ago`
+  if (m < 60) return tr(`${m} min ago`, `${m} 分鐘前`)
   const h = Math.floor(m / 60)
-  if (h < 24) return `${h} h ago`
-  return `${Math.floor(h / 24)} d ago`
+  if (h < 24) return tr(`${h} h ago`, `${h} 小時前`)
+  return tr(`${Math.floor(h / 24)} d ago`, `${Math.floor(h / 24)} 天前`)
 }
 
 /** The text of the sync chip. Empty when sync is off. */
 export function describeStatus(status: SyncStatus, now: number): string {
   switch (status.state) {
     case 'off': return ''
-    case 'syncing': return 'Syncing...'
-    case 'idle': return status.lastSyncedAt === undefined ? 'Synced' : `Synced ${ago(now - status.lastSyncedAt)}`
-    case 'offline': return 'Offline, will sync later'
-    case 'paused': return 'Sync paused, your progress is safe on this device'
-    case 'signed-out-needed': return 'Sign in again to keep syncing'
-    case 'update-needed': return 'Update the app to keep syncing'
-    case 'error': return 'Sync hit a problem, your progress is safe on this device'
+    case 'syncing': return tr('Syncing...', '同步中…')
+    case 'idle': return status.lastSyncedAt === undefined ? tr('Synced', '已同步') : tr(`Synced ${ago(now - status.lastSyncedAt)}`, `${ago(now - status.lastSyncedAt)}已同步`)
+    case 'offline': return tr('Offline, will sync later', '目前離線，之後會同步')
+    case 'paused': return tr('Sync paused, your progress is safe on this device', '同步已暫停，你的進度安全地存在這台裝置上')
+    case 'signed-out-needed': return tr('Sign in again to keep syncing', '請重新登入以繼續同步')
+    case 'update-needed': return tr('Update the app to keep syncing', '請更新 App 以繼續同步')
+    case 'error': return tr('Sync hit a problem, your progress is safe on this device', '同步出了問題，你的進度安全地存在這台裝置上')
   }
 }

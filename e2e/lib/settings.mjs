@@ -8,6 +8,7 @@ import { ARTIFACTS, ROOT, check, env, errors, nap, newPage, openSettings, settin
 import { installFake } from './account.mjs'
 import { headingOutline, smallTargets } from './a11y.mjs'
 import { checkFits } from './overflow.mjs'
+import { leftoverEnglish } from './zhSystem.mjs'
 
 const TAG = 'SET'
 const GROUPS = ['Account', 'Daily goal and reminders', 'Lessons and books', 'Sound and speech', 'Display', 'Language', 'Your data', 'Help and about']
@@ -289,6 +290,40 @@ export async function settings() {
     await page.waitForSelector('nav.tabs', { timeout: 10000 })
     const en = await page.evaluate(() => ({ lang: document.documentElement.lang, tabs: [...document.querySelectorAll('nav.tabs button')].map((b) => b.textContent) }))
     check('choosing English restarts the app in English again', en.lang === 'en' && en.tabs[0] === 'Study' && en.tabs.at(-1) === 'Settings', JSON.stringify(en))
+    await page.close()
+  }
+
+  // ---- 繁體中文: Account, reminders, offline books, Your data and About have no English left; 320px fits --------------------
+  for (const signedIn of [false, true]) {
+    const { page } = await boot(ctx, { signedIn, width: 320, settings: { uiLang: 'zh-TW' } })
+    const who = signedIn ? 'signed in' : 'signed out'
+    for (const id of signedIn ? ['account', 'data'] : ['account', 'goals', 'lessons', 'data', 'help']) {
+      await page.click('nav.tabs button:last-child')
+      await page.waitForSelector('.settings-home', { timeout: 5000 })
+      await page.click(`[data-settings-row="${id}"]`)
+      await page.waitForSelector(`.settings-page-${id}`, { timeout: 5000 })
+      let sel = '.settings'
+      // Not interface text: project and licence names (Credits), the trademark note, the fake server's device names and address.
+      const opts = { skip: ['.credit-link', '.acct-devices strong'], allow: ['DENSO WAVE INCORPORATED', 'iPhone, Safari', 'Windows, Chrome', 'example.com'] }
+      if (id === 'account') {
+        await page.waitForFunction((s) => (s ? /已登入/ : /電子郵件地址/).test(document.querySelector('section.account')?.innerText ?? ''), { timeout: 8000 }, signedIn).catch(() => {})
+        if (signedIn) await page.waitForSelector('.acct-devices li', { timeout: 8000 }).catch(() => {})
+      }
+      if (id === 'goals') sel = '.settings fieldset.reminders'
+      if (id === 'lessons') await page.waitForSelector('.offline-books li, .settings-page-lessons p.note', { timeout: 8000 }).catch(() => {})
+      if (id === 'data' && signedIn) {
+        await page.click('.settings-danger button.danger')
+        await page.waitForSelector('#reset-h', { timeout: 5000 })
+      }
+      await page.evaluate(() => document.querySelectorAll('.settings details').forEach((d) => { d.open = true }))
+      await nap(page, 100, 250)
+      const left = await leftoverEnglish(page, sel, opts)
+      const head = await page.$eval('#settings-page-h', (e) => e.textContent)
+      check(`繁體中文 (${who}) ${id}: Chinese heading and no English left`, /[一-鿿]/.test(head ?? '') && left.length === 0, `${head} | ${left.join(' ')}`)
+      await checkFits(check, `繁體中文 (${who}) 320px ${id}: no sideways scroll`, page)
+      await page.screenshot({ path: resolve(ARTIFACTS, `settings-zh-${id}${signedIn ? '-signedin' : ''}-320.png`) })
+      if (id === 'data' && signedIn) await page.evaluate(() => [...document.querySelectorAll('.restore-confirm button')].at(-1)?.click())
+    }
     await page.close()
   }
 

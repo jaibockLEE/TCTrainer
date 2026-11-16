@@ -1,5 +1,6 @@
 // The Dictionary tool (Tools tab): every word of the book series, searchable by hanzi, pinyin or English, filterable by book
 // and lesson, sortable. Pure functions over words.json so the search and the sorting are unit-tested (dictionary.test.ts).
+import { tr } from './i18n'
 import { WORDS, type Word } from './vocab'
 
 export interface Place { book: number; lesson: number }
@@ -25,17 +26,17 @@ export type SearchField = 'all' | 'hanzi' | 'pinyin' | 'english'
 export type SortKey = 'book' | 'pinyin' | 'english' | 'hanzi'
 
 export const SORTS: { id: SortKey; label: string }[] = [
-  { id: 'book', label: 'Book order' },
-  { id: 'pinyin', label: 'Pinyin (A to Z)' },
-  { id: 'english', label: 'English (A to Z)' },
-  { id: 'hanzi', label: 'Hanzi (fewest strokes first)' },
+  { id: 'book', label: tr('Book order', '課本順序') },
+  { id: 'pinyin', label: tr('Pinyin (A to Z)', '拼音（A 到 Z）') },
+  { id: 'english', label: tr('English (A to Z)', '英文（A 到 Z）') },
+  { id: 'hanzi', label: tr('Hanzi (fewest strokes first)', '漢字（筆畫少的在前）') },
 ]
 
 export const FIELDS: { id: SearchField; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'hanzi', label: 'Hanzi' },
-  { id: 'pinyin', label: 'Pinyin' },
-  { id: 'english', label: 'English' },
+  { id: 'all', label: tr('All', '全部') },
+  { id: 'hanzi', label: tr('Hanzi', '漢字') },
+  { id: 'pinyin', label: tr('Pinyin', '拼音') },
+  { id: 'english', label: tr('English', '英文') },
 ]
 
 const CJK = /[㐀-鿿豈-﫿]/
@@ -207,4 +208,4 @@ export function searchEntries(entries: DictEntry[], q: Query): DictEntry[] {
 }
 
 /** "Book 2, lesson 5" for the first place, plus "also in ..." for the others. */
-export const placeLabel = (p: Place): string => `Book ${p.book}, lesson ${p.lesson}`
+export const placeLabel = (p: Place): string => tr(`Book ${p.book}, lesson ${p.lesson}`, `第 ${p.book} 冊第 ${p.lesson} 課`)

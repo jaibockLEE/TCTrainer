@@ -3,14 +3,16 @@
 // show the banner). That avoids DNS tricks and keeps the real hostname logic under unit test (moveNotice.test.ts).
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, env, errors, newPage } from './harness.mjs'
+import { leftoverEnglish, ZH_SETTINGS } from './zhSystem.mjs'
 
 const TAG = 'MV'
 const OLD = 'tctrainer.jaibock.workers.dev'
 
-async function launch(ctx, hook, opts = {}) {
+async function launch(ctx, hook, { zh = false, ...opts } = {}) {
   const page = await newPage(ctx, { tag: TAG, ...opts })
   await page.setBypassServiceWorker(true)
   if (hook) await page.evaluateOnNewDocument((h) => { window.__TCT_MOVE_TEST__ = h }, hook)
+  if (zh) await page.evaluateOnNewDocument((s) => { try { localStorage.setItem('tctrainer.settings', s) } catch { /* ignore */ } }, ZH_SETTINGS)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   return page
 }
@@ -171,6 +173,25 @@ export async function move() {
       await page.screenshot({ path: resolve(ARTIFACTS, `move-${scheme}-${width}.png`) }).catch(() => {})
       await ctx.close()
     }
+  }
+
+  // ---- 繁體中文: the full notice (before and after the date) and the compact one are Chinese, and fit at 320px -----------------
+  for (const [name, hook, want] of [
+    ['full', { hostname: OLD, now: T }, /TC Trainer 有了新家：tctrainer\.app。.*2027年1月4日停止使用/],
+    ['full after the date', { hostname: OLD, now: Date.UTC(2027, 0, 5) }, /TC Trainer 已經搬到 tctrainer\.app。/],
+    ['compact', healthy, /^TC Trainer 將在 2027年1月4日搬到 tctrainer\.app。/],
+  ]) {
+    const ctx = await env.browser.createBrowserContext()
+    const page = await launch(ctx, hook, { zh: true, width: 320 })
+    await page.waitForSelector('section.move-notice', { timeout: 8000 })
+    await page.evaluate(() => { const d = document.querySelector('details.move-more'); if (d) d.open = true })
+    const txt = await text(page)
+    // tctrainer.app is the address itself; iPhone and Safari are product names.
+    const left = await leftoverEnglish(page, 'section.move-notice', { allow: ['tctrainer.app', 'iPhone', 'Safari'] })
+    const label = await page.$eval('section.move-notice', (e) => e.getAttribute('aria-label'))
+    check(`繁體中文 move notice (${name}): Chinese wording and name, no English left, fits at 320px`, want.test(txt) && /[一-鿿]/.test(label ?? '') && left.length === 0 && await fits(page), `${txt} | ${left.join(' ')}`)
+    await page.screenshot({ path: resolve(ARTIFACTS, `move-zh-${name.replace(/ /g, '-')}-320.png`) }).catch(() => {})
+    await ctx.close()
   }
 
   check('move suite: no page errors', errors.length === errors0, errors.slice(errors0).join(' | '))

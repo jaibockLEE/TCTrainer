@@ -16,7 +16,17 @@
       "That first near miss costs no heart, and the answer stays hidden so you can work it out yourself.",
       "This works in lessons and in Pinyin and Sentences practice.",
       "Every five right answers in a row, a small badge cheers you on in lessons and practice."
-    ]
+    ],
+    "zh": {
+      "title": "差一點！和連續答對",
+      "items": [
+        "如果你的拼音每個音都對，只有一兩個聲調錯了，在算分之前還有一次機會。",
+        "造句時如果只有一個字錯了、少了、多了或放錯位置，也一樣。",
+        "第一次差一點不會扣愛心，答案也不會顯示，讓你自己想出來。",
+        "課程、拼音練習和句子練習都有這個功能。",
+        "每連續答對五題，課程和練習中會出現一個小徽章為你加油。"
+      ]
+    }
   },
   {
     "date": "2026-11-15",
@@ -25,7 +35,15 @@
       "Group admins can show the invite link as a QR code. People in the room scan it with their phone camera to join.",
       "You can also save the QR code as a picture to print or put on a slide.",
       "The app language now has its own place in Settings, called Language, right after Display."
-    ]
+    ],
+    "zh": {
+      "title": "用 QR Code 邀請，以及語言頁面",
+      "items": [
+        "群組管理員可以把邀請連結顯示成 QR Code。現場的人用手機相機掃描就能加入。",
+        "你也可以把 QR Code 存成圖片，拿去列印或放進簡報。",
+        "App 的語言現在在「設定」裡有自己的位置，叫做「語言」，就在「顯示」後面。"
+      ]
+    }
   },
   {
     "date": "2026-11-15",
@@ -35,7 +53,16 @@
       "You can now switch the app's menus to Traditional Chinese (Taiwan) in Settings, under Display.",
       "Some screens are still in English while the rest is being translated. Lesson content stays as it is in the books.",
       "The Help page has an English and 中文 switch for the guides, with new videos in both languages."
-    ]
+    ],
+    "zh": {
+      "title": "意見回饋，以及中文版 TC Trainer",
+      "items": [
+        "點學習頁面上方的「意見」，告訴我們哪些好用、哪些不好用，或你想要什麼。",
+        "現在可以在「設定」的「顯示」裡，把 App 的選單換成繁體中文（台灣）。",
+        "其他畫面還在翻譯中，所以有些畫面還是英文。課程內容和課本一樣，不會改變。",
+        "說明頁面的教學可以切換英文和中文，兩種語言都有新影片。"
+      ]
+    }
   },
   {
     "date": "2026-11-15",
@@ -44,7 +71,15 @@
       "In the Camera tool you can now zoom in on your photo by pinching or with the + and − buttons.",
       "When zoomed in, drag from an empty spot to move around the photo.",
       "If some characters were missed, zoom in on them and tap \"Read this part again\" to read that part more closely."
-    ]
+    ],
+    "zh": {
+      "title": "放大相機拍的照片",
+      "items": [
+        "在相機工具裡，現在可以用兩指捏合或 + 和 − 按鈕放大照片。",
+        "放大後，從空白的地方拖曳就能移動照片。",
+        "如果有些字沒讀到，放大那個地方，再點「再讀一次這個部分」仔細讀。"
+      ]
+    }
   },
   {
     "date": "2026-11-14",
@@ -53,7 +88,15 @@
       "After every answer in lessons and practice, the app says the word or sentence again, whether you were right or not.",
       "Writing results now show the stroke mistakes for each character, so you can see which one needs work.",
       "The setting is now called \"Say the word or sentence after you answer\"."
-    ]
+    ],
+    "zh": {
+      "title": "每個答案都聽得到，每個字都看得到",
+      "items": [
+        "在課程和練習中每次作答後，不管對不對，App 都會再唸一次那個詞或句子。",
+        "寫字的結果現在會顯示每個字的筆畫錯誤，讓你知道哪個字需要多練習。",
+        "這個設定現在叫做「作答後唸出單字或句子」。"
+      ]
+    }
   },
   {
     "date": "2026-11-14",
@@ -61,14 +104,27 @@
     "items": [
       "If you are in more than one group, each group's weekly lessons now get their own card on the Study page.",
       "Each card says which group the lessons are from."
-    ]
+    ],
+    "zh": {
+      "title": "每個群組都有自己的本週課程卡",
+      "items": [
+        "如果你在不只一個群組，每個群組的本週課程現在在學習頁面上都有自己的卡片。",
+        "每張卡片都會寫出課程來自哪個群組。"
+      ]
+    }
   },
   {
     "date": "2026-11-14",
     "title": "Clearer speaking results",
     "items": [
       "If your device's speech model hears only noise, you now see \"No Chinese words were recognised\" instead of strange letters."
-    ]
+    ],
+    "zh": {
+      "title": "更清楚的口說結果",
+      "items": [
+        "如果裝置的語音模型只聽到雜音，現在會顯示「沒有辨識到中文字」，而不是奇怪的字母。"
+      ]
+    }
   },
   {
     "date": "2026-11-12",
@@ -77,7 +133,15 @@
       "When you join a group you now type your own nickname instead of getting a made-up one.",
       "Today on the Study tab now fits on one screen on small phones too.",
       "Pages that already fit on one screen no longer bounce or scroll when you swipe."
-    ]
+    ],
+    "zh": {
+      "title": "自己選暱稱",
+      "items": [
+        "加入群組時，現在可以自己輸入暱稱，不會再拿到一個隨機的名字。",
+        "在小手機上，學習分頁的「今天」現在也能放進一個畫面。",
+        "已經能放進一個畫面的頁面，滑動時不會再彈跳或捲動。"
+      ]
+    }
   },
   {
     "date": "2026-11-12",
@@ -87,7 +151,16 @@
       "The top of the app and the tab bar never scroll away.",
       "On Progress your XP box stays at the top while the charts scroll below it.",
       "On Settings and Help pages, Back and the page title stay at the top while you scroll."
-    ]
+    ],
+    "zh": {
+      "title": "每個畫面都固定不動",
+      "items": [
+        "進度、朋友、設定和說明現在也都能放進一個畫面。",
+        "App 的頂端和分頁列不會再被捲走。",
+        "在進度頁面，你的 XP 方塊會固定在上方，下面的圖表可以捲動。",
+        "在設定和說明頁面，捲動時「返回」和頁面標題會固定在上方。"
+      ]
+    }
   },
   {
     "date": "2026-11-12",
@@ -98,7 +171,17 @@
       "Practice lists the practice types, and Lessons lists every book and lesson.",
       "Each part fits on one screen, and Study remembers the part you used last.",
       "The \"Practice a previous lesson\" card now shows three lessons, with See all for the rest."
-    ]
+    ],
+    "zh": {
+      "title": "學習分成三個部分",
+      "items": [
+        "學習分頁現在有三個部分：今天、練習和課程。",
+        "「今天」顯示你的 XP、本週的課程，以及該複習的字。",
+        "「練習」列出各種練習，「課程」列出每一冊和每一課。",
+        "每個部分都能放進一個畫面，學習分頁也會記得你上次用的部分。",
+        "「練習以前的課」卡片現在顯示三課，其他的可以點「查看全部」。"
+      ]
+    }
   },
   {
     "date": "2026-11-12",

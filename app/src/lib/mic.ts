@@ -2,6 +2,7 @@
 // on iPhone, so one MediaStream is acquired lazily and REUSED for every recording attempt. It is
 // released (all tracks stopped) after a quiet spell, when the page is hidden or closed, when the
 // learner leaves a speaking screen, or on a manual reset. Between attempts its tracks are disabled.
+import { tr } from './i18n'
 import { isIos } from './platform'
 
 export const MIC_IDLE_MS = 45_000
@@ -15,8 +16,10 @@ export const MIC_CONSTRAINTS: MediaStreamConstraints = {
 export type MicNoticeKind = 'first' | 'denied'
 export interface MicNotice { kind: MicNoticeKind; text: string }
 
-export const FIRST_NOTICE = 'iPhone asks for the microphone once each time the app opens. Tap Allow, and you will not be asked again until you reopen the app.'
-export const DENIED_NOTICE = 'The microphone is blocked for this app. Allow it in your phone’s Settings (Safari, then Microphone, or the app’s own entry), then reopen the app and try again.'
+export const FIRST_NOTICE = tr('iPhone asks for the microphone once each time the app opens. Tap Allow, and you will not be asked again until you reopen the app.',
+  '每次打開 App，iPhone 都會詢問一次麥克風權限。點「允許」後，在你重新打開 App 之前都不會再問。')
+export const DENIED_NOTICE = tr('The microphone is blocked for this app. Allow it in your phone’s Settings (Safari, then Microphone, or the app’s own entry), then reopen the app and try again.',
+  '這個 App 的麥克風被封鎖了。請在手機的「設定」中允許（Safari，再選麥克風，或 App 自己的項目），然後重新打開 App 再試一次。')
 
 export class MicAborted extends Error {
   constructor() { super('Microphone request was cancelled'); this.name = 'MicAborted' }

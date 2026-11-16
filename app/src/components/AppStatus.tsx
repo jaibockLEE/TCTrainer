@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { tr } from '../lib/i18n'
+import { SYSTEM } from '../lib/l10n/system'
 import { onMicNotice, type MicNotice } from '../lib/mic'
 import { retryDownload, usePwaStatus } from '../lib/pwa'
 import { UpdateAutomation } from './UpdateModal'
@@ -28,7 +30,7 @@ function MicNoticeBar() {
     <div className="app-status update mic-notice" role="status" aria-live="polite">
       <div className="app-status-row">
         <span>{notice.text}</span>
-        <button className="secondary small-btn" onClick={() => setNotice(null)}>OK</button>
+        <button className="secondary small-btn" onClick={() => setNotice(null)}>{SYSTEM.ok}</button>
       </div>
     </div>
   )
@@ -48,8 +50,8 @@ function PwaStatus() {
           <span className="spinner" aria-hidden="true" />
           <span>
             {status.update
-              ? <>Downloading an update… <strong>{pct}%</strong></>
-              : <><strong>Saving for offline use… {pct}%</strong><br /><small>Keep this page open until it finishes.</small></>}
+              ? <>{tr('Downloading an update… ', '正在下載更新… ')}<strong>{pct}%</strong></>
+              : <><strong>{tr(`Saving for offline use… ${pct}%`, `正在儲存以便離線使用… ${pct}%`)}</strong><br /><small>{tr('Keep this page open until it finishes.', '完成前請不要關閉這個頁面。')}</small></>}
           </span>
         </div>
         <div className="app-status-bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>
@@ -60,7 +62,7 @@ function PwaStatus() {
   if (status.kind === 'offline-ready') {
     return (
       <div className="app-status done" role="status" aria-live="polite">
-        <div className="app-status-row"><span>✓ Saved. TC Trainer now works offline. Save books for offline audio with ⬇ on the lesson list.</span></div>
+        <div className="app-status-row"><span>{tr('✓ Saved. TC Trainer now works offline. Save books for offline audio with ⬇ on the lesson list.', '✓ 已儲存。TC Trainer 現在可以離線使用了。在課程列表上點 ⬇ 儲存課本，離線也能聽聲音。')}</span></div>
       </div>
     )
   }
@@ -68,8 +70,8 @@ function PwaStatus() {
   return (
     <div className="app-status failed" role="alert">
       <div className="app-status-row">
-        <span>{status.update ? "Couldn't download the update." : "Couldn't finish saving for offline use."} Check your connection.</span>
-        <button className="secondary small-btn" onClick={retryDownload}>Try again</button>
+        <span>{status.update ? tr("Couldn't download the update.", '無法下載更新。') : tr("Couldn't finish saving for offline use.", '無法完成離線儲存。')} {tr('Check your connection.', '請檢查網路連線。')}</span>
+        <button className="secondary small-btn" onClick={retryDownload}>{SYSTEM.tryAgain}</button>
       </div>
     </div>
   )

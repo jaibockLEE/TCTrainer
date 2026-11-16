@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { APP, ARTIFACTS, ROOT, check, env, newPage, openSettings, wait } from './harness.mjs'
+import { leftoverEnglish, ZH_SETTINGS } from './zhSystem.mjs'
 
 const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
 const unique = (ws) => new Set(ws.map((w) => w.repeatOf ?? w.id)).size
@@ -222,6 +223,35 @@ export async function tools() {
     await snap(small, 'dark-320')
     await small.close()
     await page.close()
+    // ---- 繁體中文: the Tools list and the Dictionary (results, filters) have no English left and fit at 320px ----------------
+    {
+      const zh = await newPage(ctx, { tag: 'TOOLS', width: 320 })
+      await zh.evaluateOnNewDocument((s) => { try { localStorage.setItem('tctrainer.settings', s) } catch { /* ignore */ } }, ZH_SETTINGS)
+      await zh.goto(env.base + '/', { waitUntil: 'networkidle0' })
+      await zh.waitForSelector('.home[data-ready]', { timeout: 15000 })
+      await tab(zh, '工具')
+      await zh.waitForSelector('.tools [data-tool="dictionary"]', { timeout: 8000 })
+      const list = await leftoverEnglish(zh, '.tools')
+      check('繁體中文: the Tools list has no English left', list.length === 0, list.join(' '))
+      await tap(zh, '[data-tool="dictionary"]')
+      await zh.waitForSelector('.dict-list', { timeout: 8000 })
+      await type(zh, '學')
+      // Word meanings (lesson content) and the hanzi are not interface text; the search hint's examples are a pinyin and an English search.
+      const opts = { skip: ['.word-english', '.hanzi-sm'], allow: ['好、hao 或 good'] }
+      const dict = await leftoverEnglish(zh, '.dictionary', opts)
+      const places = await zh.$eval('.dict-places', (e) => e.textContent)
+      check('繁體中文: Dictionary results (count, places, Play labels) have no English left', dict.length === 0 && /^第 \d+ 冊第 \d+ 課/.test(places) && /個字/.test(await count(zh)), `${dict.join(' ')} | ${places} | ${await count(zh)}`)
+      await openFilters(zh)
+      await pickNow(zh, '第 1 冊')
+      await zh.waitForSelector('.dict-select select', { timeout: 3000 })
+      const drawer = await leftoverEnglish(zh, '.dictionary', opts)
+      const lessonOpt = await zh.$$eval('.dict-select option', (os) => os.map((o) => o.textContent))
+      check('繁體中文: Dictionary filters (search in, books, lessons, sorts) have no English left', drawer.length === 0 && lessonOpt.includes('第 1 課'), `${drawer.join(' ')} | ${lessonOpt.slice(0, 4).join(',')}`)
+      const wide = await zh.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+      check('繁體中文 320px: the Dictionary and its filters fit (no sideways scroll)', wide)
+      await snap(zh, 'dictionary-zh-320')
+      await zh.close()
+    }
   } finally {
     await ctx.close()
   }

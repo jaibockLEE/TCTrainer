@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '../lib/auth'
+import { tr } from '../lib/i18n'
 import { Onboarding } from './Onboarding'
 
 export function useOnline(): boolean {
@@ -13,7 +14,7 @@ export function useOnline(): boolean {
 }
 
 /** "Replay the intro": a button that opens the first-launch intro in replay mode (never touches what the intro remembers); focus returns to the button on exit. Used by Help and by Settings > Help and about. */
-export function ReplayIntro({ className, children = 'Replay the intro' }: { className?: string; children?: ReactNode }) {
+export function ReplayIntro({ className, children = tr('Replay the intro', '重看介紹') }: { className?: string; children?: ReactNode }) {
   const [replay, setReplay] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
   const auth = useAuth()

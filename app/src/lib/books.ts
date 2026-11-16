@@ -3,6 +3,7 @@
 // worker serves from (see src/sw.ts); public/books.json lists every book's
 // files with a content hash so changed files can be refreshed.
 import { useSyncExternalStore } from 'react'
+import { tr } from './i18n'
 
 const MEDIA = 'books-media-v1'
 const MEDIA_INDEX = '/__media-index__'
@@ -122,7 +123,7 @@ export async function saveBook(book: number) {
     emit({ [book]: { progress: undefined } })
   } catch {
     await writeIndex(cache)
-    emit({ [book]: { progress: undefined, error: navigator.onLine ? "Couldn't download everything." : "You're offline." } })
+    emit({ [book]: { progress: undefined, error: navigator.onLine ? tr("Couldn't download everything.", '沒辦法全部下載完成。') : tr("You're offline.", '你目前離線。') } })
   } finally {
     running.delete(book)
   }

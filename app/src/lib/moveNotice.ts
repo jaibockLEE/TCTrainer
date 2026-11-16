@@ -3,6 +3,8 @@
 // redirect on that date; this module only decides whether to show the heads-up banner (components/MoveNotice.tsx).
 import type { AuthStatus } from './auth'
 import type { SyncState } from './sync/status'
+import { isZh } from './i18n'
+import { zhIsoDate } from './l10n/system'
 
 export const NEW_HOST = 'tctrainer.app'
 export const OLD_HOST = 'tctrainer.jaibock.workers.dev'
@@ -70,6 +72,11 @@ export function shouldShowMoveNotice({ hostname, dismissed, variant = 'full', co
 
 /** The sentence about the date, switching wording once it has passed. */
 export function moveHeadline(now: number): { title: string; when: string } {
+  if (isZh) {
+    return moveDatePassed(now)
+      ? { title: 'TC Trainer 已經搬到 tctrainer.app。', when: '這個網址已經搬家，隨時可能無法使用。' }
+      : { title: 'TC Trainer 有了新家：tctrainer.app。', when: `這個網址將在 ${zhIsoDate(MOVE_REDIRECT_AFTER)}停止使用。` }
+  }
   return moveDatePassed(now)
     ? { title: 'TC Trainer has moved to tctrainer.app.', when: 'This address has moved and may stop working at any time.' }
     : { title: 'TC Trainer has a new home: tctrainer.app.', when: `This address will stop working on ${formatMoveDate()}.` }
@@ -77,6 +84,12 @@ export function moveHeadline(now: number): { title: string; when: string } {
 
 /** The compact one-liner; "has moved" once the date has passed. */
 export function compactText(now: number): string {
+  if (isZh) {
+    const tailZh = '在那裡用同一個電子郵件登入，你的進度就會跟著過去。'
+    return moveDatePassed(now)
+      ? `TC Trainer 已經搬到 ${NEW_HOST}。${tailZh}`
+      : `TC Trainer 將在 ${zhIsoDate(MOVE_REDIRECT_AFTER)}搬到 ${NEW_HOST}。${tailZh}`
+  }
   const tail = 'Sign in there with the same email and your progress follows you.'
   return moveDatePassed(now)
     ? `TC Trainer has moved to ${NEW_HOST}. ${tail}`

@@ -1,12 +1,14 @@
 // Pure logic behind AccountPanel (no React, no network), so it can be unit-tested.
 import { CODE_MAX_ATTEMPTS, CODE_TTL_MS } from '@shared'
 import type { ApiFailure } from '../lib/auth'
+import { isZh, L, tr } from '../lib/i18n'
+import { fmtDate } from '../lib/l10n/system'
 
 export const RESEND_SECONDS = 30
 export const CODE_LENGTH = 6
 
 /** Constant, calm copy. Never says whether an address has an account. */
-export const COPY = {
+export const COPY = L({
   badCode: "That code didn't work or has expired.",
   wrongCode: "That code isn't right. Check the digits and try again.",
   expired: 'That code has expired. Send a new code to continue.',
@@ -19,7 +21,20 @@ export const COPY = {
   other: 'Something went wrong. Please try again.',
   email: 'Please enter a valid email address.',
   noEmail: 'No email yet? Check your spam folder. Codes can only be requested a few times an hour, so if you have asked several times, please wait up to an hour and try again.',
-} as const
+} as const, {
+  badCode: '這個驗證碼無效或已過期。',
+  wrongCode: '驗證碼不對。請檢查數字後再試一次。',
+  expired: '這個驗證碼已過期。請重新傳送驗證碼後繼續。',
+  attempts: '錯誤次數太多。請重新傳送驗證碼再試一次。',
+  age: '請勾選方框，確認你已滿 13 歲。',
+  ageNeeded: '快好了。請確認你已滿 13 歲，才能建立帳號。',
+  network: '無法連上伺服器。請檢查網路連線後再試一次。',
+  rate: '嘗試次數太多。請稍等一下再試一次。',
+  unavailable: '目前無法登入。請稍後再試。',
+  other: '發生了一點問題。請再試一次。',
+  email: '請輸入有效的電子郵件地址。',
+  noEmail: '還沒收到信嗎？請看看垃圾郵件資料夾。每小時只能索取幾次驗證碼，如果你已經要了好幾次，請等最多一小時再試。',
+})
 
 export type CodeIssue = 'expired' | 'attempts' | null
 
@@ -30,7 +45,7 @@ export function errorCopy(kind: ApiFailure | null, issue: CodeIssue = null): str
     case 'network': return COPY.network
     case 'rate': return COPY.rate
     case 'unavailable': return COPY.unavailable
-    case 'unauthorised': return 'Your session ended. Sign in again to keep syncing.'
+    case 'unauthorised': return tr('Your session ended. Sign in again to keep syncing.', '登入已經結束。請重新登入以繼續同步。')
     default: return COPY.other
   }
 }
@@ -125,8 +140,8 @@ export function deleteReducer(d: DeleteFlow, e: DeleteEvent): DeleteFlow {
 /** "Today", "Yesterday", "3 days ago", or a date. `lastUsed` is ms since epoch. */
 export function lastUsedText(lastUsed: number, now: number): string {
   const d = Math.floor((now - lastUsed) / 86_400_000)
-  if (!Number.isFinite(d) || d <= 0) return 'today'
-  if (d === 1) return 'yesterday'
-  if (d < 14) return `${d} days ago`
-  return new Date(lastUsed).toLocaleDateString()
+  if (!Number.isFinite(d) || d <= 0) return tr('today', '今天')
+  if (d === 1) return tr('yesterday', '昨天')
+  if (d < 14) return tr(`${d} days ago`, `${d} 天前`)
+  return isZh ? fmtDate(new Date(lastUsed)) : new Date(lastUsed).toLocaleDateString()
 }

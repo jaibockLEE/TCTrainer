@@ -7,6 +7,10 @@ import { notifyMasteryChanged } from './mastery'
 import { backfillDays } from './xp/backfill'
 import { markAllDirty, withTrackingSuspended } from './sync/dirty'
 import { getSettings, updateSettings, type Settings } from './settings'
+import { tr } from './i18n'
+
+const NOT_A_BACKUP = () => tr("This file isn't a TC Trainer backup.", '這個檔案不是 TC Trainer 的備份。')
+const cardDamaged = (i: number) => tr(`Card ${i + 1} in the backup is damaged.`, `備份裡的第 ${i + 1} 張卡片已損壞。`)
 
 const VOICE_KEY = 'tctrainer.voice'
 /** 5 adds `mastery` rows (older files get them rebuilt from the cards). 4: days may carry xpBy/xpBackfill and lessons runsToday. 1-4 still load. */
@@ -100,22 +104,22 @@ export class BackupError extends Error {}
 export function parseBackup(raw: unknown): { backup: Backup; summary: BackupSummary } {
   const data = raw as Partial<Backup> | null
   if (!data || typeof data !== 'object' || !Array.isArray(data.cards) || !Array.isArray(data.reviews)) {
-    throw new BackupError("This file isn't a TC Trainer backup.")
+    throw new BackupError(NOT_A_BACKUP())
   }
-  if (data.app !== undefined && data.app !== 'tc-trainer') throw new BackupError("This file isn't a TC Trainer backup.")
-  if ((data.format ?? 1) > BACKUP_FORMAT) throw new BackupError('This backup is from a newer version of TC Trainer. Update the app first.')
+  if (data.app !== undefined && data.app !== 'tc-trainer') throw new BackupError(NOT_A_BACKUP())
+  if ((data.format ?? 1) > BACKUP_FORMAT) throw new BackupError(tr('This backup is from a newer version of TC Trainer. Update the app first.', '這個備份來自較新版本的 TC Trainer。請先更新 App。'))
 
   const cards = data.cards.map((c, i) => {
     if (!c || typeof c.id !== 'string' || typeof c.wordId !== 'string' || typeof c.skill !== 'string') {
-      throw new BackupError(`Card ${i + 1} in the backup is damaged.`)
+      throw new BackupError(cardDamaged(i))
     }
     const due = toDate(c.due)
-    if (!due) throw new BackupError(`Card ${i + 1} in the backup is damaged.`)
+    if (!due) throw new BackupError(cardDamaged(i))
     return { ...c, due, last_review: toDate(c.last_review) ?? undefined } as StudyCard
   })
   const reviews = data.reviews.map((r, i) => {
     const reviewedAt = toDate(r?.reviewedAt)
-    if (!r || typeof r.cardId !== 'string' || !reviewedAt) throw new BackupError(`Answer ${i + 1} in the backup is damaged.`)
+    if (!r || typeof r.cardId !== 'string' || !reviewedAt) throw new BackupError(tr(`Answer ${i + 1} in the backup is damaged.`, `備份裡的第 ${i + 1} 筆作答紀錄已損壞。`))
     return { ...r, reviewedAt } as ReviewEntry
   })
   const rebuiltDays = !Array.isArray(data.days)
@@ -145,7 +149,7 @@ export function parseBackup(raw: unknown): { backup: Backup; summary: BackupSumm
 
 export async function readBackupFile(file: File) {
   let raw: unknown
-  try { raw = JSON.parse(await file.text()) } catch { throw new BackupError("This file isn't a TC Trainer backup.") }
+  try { raw = JSON.parse(await file.text()) } catch { throw new BackupError(NOT_A_BACKUP()) }
   return parseBackup(raw)
 }
 

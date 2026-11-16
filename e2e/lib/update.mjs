@@ -7,19 +7,23 @@
 import { resolve } from 'node:path'
 import { ARTIFACTS, check, clickText, env, errors, guidedUp, newPage, openLessonPage, openSettings, playRun, wait } from './harness.mjs'
 import { checkFits } from './overflow.mjs'
+import { leftoverEnglish, ZH_SETTINGS } from './zhSystem.mjs'
 
 const TAG = 'UP'
 
-async function launch(hook, { width = 390, scheme = 'light', reduceMotion = true, offline = false } = {}) {
+async function launch(hook, { width = 390, scheme = 'light', reduceMotion = true, offline = false, zh = false } = {}) {
   const ctx = await env.browser.createBrowserContext()
   const page = await newPage(ctx, { tag: TAG, width, scheme, reduceMotion })
   const close = page.close.bind(page)
   page.close = async () => { await close().catch(() => {}); await ctx.close().catch(() => {}) }
   await page.setBypassServiceWorker(true)
-  await page.evaluateOnNewDocument((h) => {
-    try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ }
+  await page.evaluateOnNewDocument((h, zhSettings) => {
+    try {
+      localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}')
+      if (zhSettings) localStorage.setItem('tctrainer.settings', zhSettings)
+    } catch { /* ignore */ }
     if (h) window.__TCT_PWA_TEST__ = h
-  }, hook)
+  }, hook, zh ? ZH_SETTINGS : null)
   page.__navs = 0
   page.on('framenavigated', (f) => { if (f === page.mainFrame()) page.__navs++ })
   if (offline) await page.setOfflineMode(true)
@@ -306,6 +310,48 @@ export async function update() {
         await p.close()
       }
     }
+  }
+
+  // ---- 繁體中文: the update dialog, its failure message and About / What's new have no English left; 320px fits ----------------
+  {
+    const page = await launch({ ready: true, applyMs: 20000 }, { zh: true, width: 320 })
+    await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    await waitDialog(page)
+    const d = await page.evaluate(() => ({ title: document.getElementById('update-modal-title')?.textContent, label: document.querySelector('.update-label')?.textContent }))
+    const left = await leftoverEnglish(page, '.update-backdrop')
+    check('繁體中文: the update dialog says 正在更新 TC Trainer with a Chinese step, no English left', d.title === '正在更新 TC Trainer' && /^正在/.test(d.label ?? '') && left.length === 0, `${JSON.stringify(d)} | ${left.join(' ')}`)
+    await checkFits(check, '繁體中文 320px update dialog: no sideways scroll', page)
+    await page.screenshot({ path: resolve(ARTIFACTS, 'update-zh-320.png') })
+    await page.close()
+  }
+  {
+    const page = await launch({ ready: true, apply: 'fail', timeoutMs: 1500 }, { zh: true, width: 320 })
+    await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    await waitDialog(page)
+    await page.waitForFunction(() => /無法更新。我們稍後會再試一次。/.test(document.querySelector('[role="dialog"]')?.textContent ?? ''), { timeout: 10000 }).catch(() => {})
+    const f = await page.evaluate(() => ({ text: document.querySelector('[role="dialog"]')?.textContent, buttons: [...document.querySelectorAll('[role="dialog"] button')].map((b) => b.textContent) }))
+    check('繁體中文: the failure message and its Close button are Chinese', /無法更新。我們稍後會再試一次。/.test(f.text ?? '') && f.buttons.join('|') === '關閉' && (await leftoverEnglish(page, '.update-backdrop')).length === 0, JSON.stringify(f))
+    await page.close()
+  }
+  {
+    const page = await launch(null, { zh: true, width: 320 })
+    await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    await page.click('nav.tabs button:last-child')
+    await page.waitForSelector('.settings-home', { timeout: 5000 })
+    await page.click('[data-settings-row="help"]')
+    await page.waitForSelector('.about-update', { timeout: 5000 })
+    await page.evaluate(() => { document.querySelector('details.changelog').open = true })
+    const summary = await page.$eval('details.changelog summary', (e) => e.textContent)
+    const entries = await page.$$eval('.changelog-entry h4', (hs) => hs.map((h) => h.textContent))
+    const left = [...await leftoverEnglish(page, '.about-update'), ...await leftoverEnglish(page, 'details.changelog')]
+    check('繁體中文: What\'s new shows 最新消息, Chinese dates and the ten newest entries in Chinese', /^最新消息\d{4}年\d{1,2}月\d{1,2}日：/.test(summary) && entries.length === 10 && entries.every((h) => /^\d{4}年\d{1,2}月\d{1,2}日 /.test(h)) && left.length === 0, `${summary} | ${entries[0]} | ${left.join(' ')}`)
+    await page.$eval('.about-update button', (b) => b.click())
+    await page.waitForFunction(() => /\S/.test(document.querySelector('.about-update [role="status"]')?.textContent ?? ''), { timeout: 5000 }).catch(() => {})
+    const said = await page.$eval('.about-update [role="status"]', (e) => e.textContent).catch(() => '')
+    check('繁體中文: Check for updates (檢查更新) answers in Chinese', /[一-鿿]/.test(said) && !/[A-Za-z]{3,}/.test(said.replace('App', '')), said)
+    await checkFits(check, '繁體中文 320px About + What\'s new: no sideways scroll', page)
+    await page.screenshot({ path: resolve(ARTIFACTS, 'changelog-zh-320.png'), fullPage: true })
+    await page.close()
   }
 
   const fresh = errors.slice(errors0).filter((e) => !/Failed to load resource/.test(e))

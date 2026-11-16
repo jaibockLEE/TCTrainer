@@ -12,6 +12,7 @@ import { join, resolve } from 'node:path'
 import { ARTIFACTS, check, env, errors, newPage, putStore, wait } from './harness.mjs'
 import { installFake } from './account.mjs'
 import { installFake as installBoardFake } from './board.mjs'
+import { leftoverEnglish, ZH_SETTINGS } from './zhSystem.mjs'
 
 const TAG = 'INTRO'
 const GOOD = '123456'
@@ -395,6 +396,51 @@ export async function intro() {
     await w.page.screenshot({ path: resolve(ARTIFACTS, `intro-welcome-back-${scheme}-${width}.png`), fullPage: true }).catch(() => {})
     check(`${width}px ${scheme}: invite and welcome-back screens fit with 44px targets`, a && b, `invite=${a} welcome=${b}`)
     await ctx.close(); await ctx2.close()
+  }
+
+  // ---- 繁體中文: every intro screen (steps, choice, sign in, welcome back with a backup, invite) has no English left at 320px ----
+  {
+    const seed = { 'tctrainer.settings': ZH_SETTINGS }
+    // The sample card (你好 / Hello) is a lesson word, and the teacher link is the For teachers page's own text.
+    const opts = { skip: ['.ob-hero', '.landing-teachers'], allow: ['zh@example.com'] }
+    const zhCheck = async (page, name) => {
+      await wait(150)
+      const left = await leftoverEnglish(page, 'main.landing', opts)
+      const h = await page.$eval('main.landing h1', (e) => e.textContent).catch(() => '')
+      check(`繁體中文 intro ${name}: Chinese heading, no English left, fits at 320px`, /[一-鿿]/.test(h) && left.length === 0 && await fits(page), `${h} | ${left.join(' ')}`)
+      await page.screenshot({ path: resolve(ARTIFACTS, `intro-zh-${name}-320.png`), fullPage: true }).catch(() => {})
+    }
+    const ctx = await env.browser.createBrowserContext()
+    const { page } = await launch(ctx, { seed, width: 320, height: 700 })
+    await waitScreen(page, 'step-1')
+    check('繁體中文 intro: step text in Chinese', (await page.$eval('#ob-step', (e) => e.textContent)) === '第 1 步，共 3 步')
+    await zhCheck(page, 'step-1')
+    for (const n of [2, 3]) { await page.click('main.landing .ob-btns button.primary'); await waitScreen(page, `step-${n}`); await zhCheck(page, `step-${n}`) }
+    await page.click('main.landing .ob-btns button.primary'); await waitScreen(page, 'choice'); await zhCheck(page, 'choice')
+    await page.click('main.landing button.secondary.ob-big'); await waitScreen(page, 'signin'); await zhCheck(page, 'signin')
+    await page.type('main.landing input[type=email]', 'zh@example.com')
+    await page.click('main.landing .acct-check input')
+    await page.click('main.landing button[type=submit]')
+    await page.waitForSelector('main.landing input.acct-code', { timeout: 5000 })
+    await zhCheck(page, 'signin-code')
+    await ctx.close()
+
+    const ctx2 = await env.browser.createBrowserContext()
+    const w = await launch(ctx2, { seed, width: 320, height: 700 })
+    await waitScreen(w.page, 'step-1')
+    await w.page.click('main.landing .ob-center .ob-link'); await waitScreen(w.page, 'welcome-back'); await zhCheck(w.page, 'welcome-back')
+    const file = join(mkdtempSync(join(tmpdir(), 'tct-zh-')), 'backup.json')
+    writeFileSync(file, JSON.stringify(BACKUP))
+    await (await w.page.$('main.landing input[type=file]')).uploadFile(file)
+    await w.page.waitForSelector('main.landing .ob-confirm', { timeout: 5000 })
+    check('繁體中文 intro: the backup summary is in Chinese', /1 張卡片、0 次作答。/.test(await w.page.$eval('.ob-confirm', (e) => e.textContent)), await w.page.$eval('.ob-confirm', (e) => e.textContent))
+    await zhCheck(w.page, 'welcome-back-restore')
+    await ctx2.close()
+
+    const ctx3 = await env.browser.createBrowserContext()
+    const inv = await launch(ctx3, { seed, path: `/#join=${CODE}`, board: { signedIn: false }, width: 320, height: 700 })
+    await waitScreen(inv.page, 'invite'); await zhCheck(inv.page, 'invite')
+    await ctx3.close()
   }
 
   // Chrome logs every 4xx response as a console error; the fake servers' expected 400/401 answers are not app errors.

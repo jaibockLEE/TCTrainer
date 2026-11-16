@@ -6,6 +6,7 @@
 // bare "daily" or "weekly" signal and the service worker writes the text
 // from this device's own records (sw.ts).
 import { db, today } from './db'
+import { isZh, tr } from './i18n'
 import { getSettings, updateSettings } from './settings'
 import { DAY_RULE } from './streak'
 
@@ -14,7 +15,7 @@ const API = `${import.meta.env.BASE_URL}api/push/`
 /** "h:mm am/pm" for a reminder time like "12:00". */
 export function formatTime(hhmm: string): string {
   const [h, m] = hhmm.split(':').map(Number)
-  return new Date(2026, 0, 1, h, m).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+  return new Date(2026, 0, 1, h, m).toLocaleTimeString(isZh ? 'zh-TW' : [], { hour: 'numeric', minute: '2-digit' })
 }
 
 export const isStandalone = () =>
@@ -77,14 +78,19 @@ export async function enableNotifications(): Promise<{ ok: true } | { ok: false;
   try {
     const permission = await Notification.requestPermission()
     if (permission !== 'granted') {
-      return { ok: false, message: permission === 'denied' ? 'Notifications are blocked for this app. Allow them in your device settings, then try again.' : 'Notifications weren’t turned on.' }
+      return {
+        ok: false,
+        message: permission === 'denied'
+          ? tr('Notifications are blocked for this app. Allow them in your device settings, then try again.', '這個 App 的通知被封鎖了。請在裝置設定中允許通知，然後再試一次。')
+          : tr('Notifications weren’t turned on.', '通知沒有開啟。'),
+      }
     }
     const sub = await subscription(true)
     if (!sub || !(await register(sub))) throw new Error('register failed')
     updateSettings({ notifications: true })
     return { ok: true }
   } catch {
-    return { ok: false, message: 'Couldn’t turn on notifications. Check your connection and try again.' }
+    return { ok: false, message: tr('Couldn’t turn on notifications. Check your connection and try again.', '無法開啟通知。請檢查網路連線後再試一次。') }
   } finally {
     updateSettings({ notifyAsked: true })
   }

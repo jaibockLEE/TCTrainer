@@ -1,6 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { playWord } from '../lib/audio'
 import { allEntries, booksOf, FIELDS, lessonsOf, placeLabel, searchEntries, SORTS, type SearchField, type SortKey } from '../lib/dictionary'
+import { isZh, tr } from '../lib/i18n'
+import { SYSTEM } from '../lib/l10n/system'
 import { TOOLS } from '../lib/labels'
 import { Reading } from './Reading'
 import { ToolHead } from './ToolHead'
@@ -58,7 +60,7 @@ export function Dictionary({ onBack }: { onBack: () => void }) {
   const lessons = s.books.length === 1 ? lessonsOf(entries, s.books[0]) : []
   const toggleBook = (b: number) => update({ books: s.books.includes(b) ? s.books.filter((x) => x !== b) : [...s.books, b].sort((x, y) => x - y) })
   const filtered = s.text.trim() !== '' || activeFilters(s) > 0
-  const count = results.length === 1 ? '1 word' : `${results.length.toLocaleString('en')} words`
+  const count = isZh ? `${results.length.toLocaleString('zh-TW')} 個字` : results.length === 1 ? '1 word' : `${results.length.toLocaleString('en')} words`
   const nOn = activeFilters(s)
 
   // The panel is modal: Escape closes it and Tab stays inside it.
@@ -97,7 +99,7 @@ export function Dictionary({ onBack }: { onBack: () => void }) {
 
       <div className="dict-count-row">
         <p className="dict-count" id={`${ids}-count`} role="status" aria-live="polite">
-          {count}{s.text.trim() && results.length > 1 ? `. ${TOOLS.closestFirst}` : ''}
+          {count}{s.text.trim() && results.length > 1 ? `${tr('. ', '。')}${TOOLS.closestFirst}` : ''}
         </p>
         {filtered && <button type="button" className="link-btn dict-clear" onClick={() => setS({ ...START, sort: s.sort })}>{TOOLS.clear}</button>}
       </div>
@@ -109,7 +111,7 @@ export function Dictionary({ onBack }: { onBack: () => void }) {
           <ul className="word-list dict-list">
             {results.slice(0, shown).map((e) => (
               <li key={e.id} data-word={e.id}>
-                <button type="button" className="play small" onClick={() => playWord(e.id)} aria-label={`Play ${e.hanzi}`}>▶</button>
+                <button type="button" className="play small" onClick={() => playWord(e.id)} aria-label={SYSTEM.play(e.hanzi)}>▶</button>
                 <div className="word-main">
                   <span className="hanzi-sm" lang="zh-TW">{e.hanzi}</span>
                   <Reading pinyin={e.pinyin} />
@@ -117,7 +119,7 @@ export function Dictionary({ onBack }: { onBack: () => void }) {
                 <div className="word-english">{e.english}</div>
                 <div className="dict-places">
                   {placeLabel(e.places[0])}
-                  {e.places.length > 1 && <span className="dict-also">{`. Also in ${e.places.slice(1).map((p) => `book ${p.book}, lesson ${p.lesson}`).join('; ')}`}</span>}
+                  {e.places.length > 1 && <span className="dict-also">{tr(`. Also in ${e.places.slice(1).map((p) => `book ${p.book}, lesson ${p.lesson}`).join('; ')}`, `。也在${e.places.slice(1).map(placeLabel).join('、')}`)}</span>}
                 </div>
               </li>
             ))}
@@ -155,7 +157,7 @@ export function Dictionary({ onBack }: { onBack: () => void }) {
                 <div className="dict-chips">
                   <button type="button" className={`dict-chip${s.books.length === 0 ? ' on' : ''}`} aria-pressed={s.books.length === 0} onClick={() => update({ books: [] })}>{TOOLS.allBooks}</button>
                   {books.map((b) => (
-                    <button key={b} type="button" className={`dict-chip${s.books.includes(b) ? ' on' : ''}`} aria-pressed={s.books.includes(b)} onClick={() => toggleBook(b)}>Book {b}</button>
+                    <button key={b} type="button" className={`dict-chip${s.books.includes(b) ? ' on' : ''}`} aria-pressed={s.books.includes(b)} onClick={() => toggleBook(b)}>{SYSTEM.book(b)}</button>
                   ))}
                 </div>
               </fieldset>
@@ -165,7 +167,7 @@ export function Dictionary({ onBack }: { onBack: () => void }) {
                     <label className="dict-label" htmlFor={`${ids}-lesson`}>{TOOLS.lesson}</label>
                     <select id={`${ids}-lesson`} value={s.lesson ?? ''} onChange={(e) => update({ lesson: e.target.value ? Number(e.target.value) : null })}>
                       <option value="">{TOOLS.allLessons}</option>
-                      {lessons.map((l) => <option key={l} value={l}>Lesson {l}</option>)}
+                      {lessons.map((l) => <option key={l} value={l}>{SYSTEM.lesson(l)}</option>)}
                     </select>
                   </div>
                 )}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '../lib/auth'
+import { tr } from '../lib/i18n'
 import { listRuns } from '../lib/lesson/resume'
 import { hasStudyData, isExistingUser, readIntroDone, shouldShowIntro, writeIntroDone } from '../lib/intro'
 import { markLandingShown, readLandingChoice, readShownThisSession, writeLandingChoice, type LandingChoice } from '../lib/landing'
@@ -91,6 +92,6 @@ export function LandingGate({ children }: { children: ReactNode }) {
 
   if (show) return <Onboarding mode="first" accounts={auth.config.accounts} online={online} invited={invite} onChoose={choose} onRestored={restored} />
   // A new learner waits for the answers (a few seconds at most) rather than seeing the app flash and be replaced.
-  if (needLookups && !resolved) return <p className="note landing-wait" role="status">Loading…</p>
+  if (needLookups && !resolved) return <p className="note landing-wait" role="status">{tr('Loading…', '載入中…')}</p>
   return <>{children}</>
 }

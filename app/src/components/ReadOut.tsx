@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { playWord, speakText } from '../lib/audio'
 import { placeLabel } from '../lib/dictionary'
 import { READ_OUT } from '../lib/labels'
+import { SYSTEM } from '../lib/l10n/system'
 import { hasHanzi, segment, type Lexicon, type Token } from '../lib/ocr/words'
 import { translate } from '../lib/translate'
 import { Reading } from './Reading'
@@ -101,7 +102,7 @@ export function ReadOut({ text, lex, full, tag, compact = false }: { text: strin
         <div className="cam-detail" aria-labelledby={`${ids}-d`}>
           <div className="cam-detail-head">
             <h3 id={`${ids}-d`} tabIndex={-1} ref={detailRef} lang="zh-TW">{pickedToken.text}</h3>
-            <button type="button" className="play small" aria-label={`Play ${pickedToken.text}`} onClick={() => { const w = pickedToken.senses?.[0]?.word; if (w) void playWord(w); else speakText(pickedToken.text) }}>▶</button>
+            <button type="button" className="play small" aria-label={SYSTEM.play(pickedToken.text)} onClick={() => { const w = pickedToken.senses?.[0]?.word; if (w) void playWord(w); else speakText(pickedToken.text) }}>▶</button>
           </div>
           {pickedToken.senses?.length ? (
             <ul className="cam-senses">

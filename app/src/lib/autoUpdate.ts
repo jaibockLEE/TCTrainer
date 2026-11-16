@@ -1,6 +1,7 @@
 // Automatic updates: WHEN is it safe to switch to a downloaded new version? One pure decision (shouldAutoApply), the loop
 // guard it uses, and the screen classification. The side effects (asking the service worker, the modal, the reload) are in
 // lib/pwa.ts and components/UpdateModal.tsx.
+import { tr } from './i18n'
 
 /** Where the learner is, as far as an update is concerned. Only the first four are quiet screens. */
 export type UpdateRoute =
@@ -90,13 +91,13 @@ export interface UpdateProgress {
 
 /** What the update dialog says for an 'applying' status. Percentages come only from real counts. */
 export function updateProgress(s: { phase: 'downloading' | 'installing' | 'restarting'; done?: number; total?: number }): UpdateProgress {
-  if (s.phase === 'restarting') return { label: 'Restarting TC Trainer…', percent: null }
-  if (s.phase === 'installing') return { label: 'Installing…', percent: null }
+  if (s.phase === 'restarting') return { label: tr('Restarting TC Trainer…', '正在重新啟動 TC Trainer…'), percent: null }
+  if (s.phase === 'installing') return { label: tr('Installing…', '正在安裝…'), percent: null }
   if (s.total && s.total > 0 && s.done !== undefined) {
     const percent = Math.max(0, Math.min(100, Math.floor((s.done / s.total) * 100)))
-    return { label: `Downloading the new version… ${percent}%`, percent }
+    return { label: tr(`Downloading the new version… ${percent}%`, `正在下載新版本… ${percent}%`), percent }
   }
-  return { label: 'Downloading the new version…', percent: null }
+  return { label: tr('Downloading the new version…', '正在下載新版本…'), percent: null }
 }
 
 /** Remember an apply, keeping the last ten (older ones no longer matter to the guard). */

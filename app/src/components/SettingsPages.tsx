@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { LANG, tr, UI_LANGS, type UiLang } from '../lib/i18n'
+import { isZh, LANG, tr, UI_LANGS, type UiLang } from '../lib/i18n'
+import { backupSummaryZh, SYSTEM } from '../lib/l10n/system'
 import { chineseVoices, speakText } from '../lib/audio'
 import { BackupError, downloadBackup, readBackupFile, restoreBackup, type Backup, type BackupSummary } from '../lib/backup'
 import { useAuth } from '../lib/auth'
@@ -124,7 +125,7 @@ export function SoundPage() {
         <legend><h3 className="legend-h">{tr("Voice", "語音")}</h3></legend>
         {voices.length ? (
           <label className="row">
-            <select aria-label="Voice" value={s.voiceURI ?? ''} onChange={(e) => updateSettings({ voiceURI: e.target.value || null })}>
+            <select aria-label={tr('Voice', '語音')} value={s.voiceURI ?? ''} onChange={(e) => updateSettings({ voiceURI: e.target.value || null })}>
               <option value="">{tr("Automatic (prefers Taiwan)", "自動（優先使用台灣語音）")}</option>
               {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}
             </select>
@@ -226,11 +227,12 @@ export function DataPage() {
   const auth = useAuth()
   const signedIn = auth.config.accounts && auth.status === 'signed-in'
   const exportData = downloadBackup
+  const downloadLabel = tr('Download a backup', '下載備份')
   const [restore, setRestore] = useState<{ backup: Backup; summary: BackupSummary } | { error: string } | null>(null)
   const chooseBackup = async (file: File | undefined) => {
     if (!file) return
     try { setRestore(await readBackupFile(file)) } catch (e) {
-      setRestore({ error: e instanceof BackupError ? e.message : "Couldn't read that file." })
+      setRestore({ error: e instanceof BackupError ? e.message : SYSTEM.readFileFailed })
     }
   }
   const confirmRestore = async () => {
@@ -263,7 +265,7 @@ export function DataPage() {
     if (plan.eraseCloud) {
       const res = await resetCloud()
       if (!res.ok) {
-        setResetError("Couldn't reach your account, so nothing was erased. Check your connection and try again.")
+        setResetError(tr("Couldn't reach your account, so nothing was erased. Check your connection and try again.", '無法連上你的帳號，所以什麼都沒有清除。請檢查網路連線後再試一次。'))
         return
       }
       epoch = res.epoch
@@ -273,19 +275,19 @@ export function DataPage() {
   }
   const resetProgress = async () => {
     if (resetPlan(signedIn).askCloud) { setAskReset(true); return }
-    if (!confirm('Delete all your progress on this device? This cannot be undone.')) return
+    if (!confirm(tr('Delete all your progress on this device? This cannot be undone.', '要刪除這台裝置上的所有進度嗎？刪除後無法復原。'))) return
     await finishReset()
   }
 
   return (
     <>
       <fieldset>
-        <legend><h3 className="legend-h">Backup</h3></legend>
-        <p className="note">A backup file holds your progress, answer history, streak, lesson progress and settings. Restore it on this or another device.</p>
+        <legend><h3 className="legend-h">{tr('Backup', '備份')}</h3></legend>
+        <p className="note">{tr('A backup file holds your progress, answer history, streak, lesson progress and settings. Restore it on this or another device.', '備份檔包含你的進度、作答紀錄、連續天數、課程進度和設定。可以在這台或其他裝置上還原。')}</p>
         <div className="buttons">
-          <button className="secondary" onClick={exportData}>Download a backup</button>
+          <button className="secondary" onClick={exportData}>{downloadLabel}</button>
           <label className="secondary file-button">
-            Restore from a backup
+            {tr('Restore from a backup', '從備份還原')}
             <input ref={restoreInput} type="file" accept=".json,application/json" onChange={(e) => { chooseBackup(e.target.files?.[0]); e.target.value = '' }} />
           </label>
         </div>
@@ -294,41 +296,41 @@ export function DataPage() {
         )}
         {restore && 'backup' in restore && (
           <div className="restore-confirm" role="dialog" aria-labelledby="restore-h">
-            <h3 id="restore-h" tabIndex={-1} ref={restoreHead}>Restore this backup?</h3>
-            <p>
+            <h3 id="restore-h" tabIndex={-1} ref={restoreHead}>{SYSTEM.restoreThis}</h3>
+            {isZh ? <p>{backupSummaryZh(restore.summary, { days: true, dateOnly: false })}</p> : <p>
               {restore.summary.exportedAt ? <>Saved {restore.summary.exportedAt.toLocaleString()}. </> : null}
               {restore.summary.cards.toLocaleString()} cards, {restore.summary.answers.toLocaleString()} answers,
               {' '}{restore.summary.days.toLocaleString()} practice day{restore.summary.days === 1 ? '' : 's'}
               {restore.summary.lessons > 0 ? <>, {restore.summary.lessons.toLocaleString()} lesson{restore.summary.lessons === 1 ? '' : 's'} completed</> : null}.
-            </p>
-            {restore.summary.rebuiltDays && <p className="note small">This older backup has no streak history; it will be rebuilt from the answers.</p>}
-            <p className="note"><strong>This replaces all progress on this device, including lesson progress.</strong></p>
-            {signedIn && <p className="note">Your account will be updated with the restored data (nothing in the cloud is deleted).</p>}
+            </p>}
+            {restore.summary.rebuiltDays && <p className="note small">{tr('This older backup has no streak history; it will be rebuilt from the answers.', '這個較舊的備份沒有連續天數紀錄；會根據作答紀錄重新建立。')}</p>}
+            <p className="note"><strong>{tr('This replaces all progress on this device, including lesson progress.', '這會取代這台裝置上的所有進度，包括課程進度。')}</strong></p>
+            {signedIn && <p className="note">{tr('Your account will be updated with the restored data (nothing in the cloud is deleted).', '你的帳號會用還原的資料更新（雲端的資料不會被刪除）。')}</p>}
             <div className="buttons">
-              <button className="danger" onClick={confirmRestore}>Replace my progress</button>
-              <button className="secondary" onClick={exportData}>Back up this device first</button>
-              <button className="secondary" onClick={() => { setRestore(null); restoreInput.current?.focus() }}>Cancel</button>
+              <button className="danger" onClick={confirmRestore}>{tr('Replace my progress', '取代我的進度')}</button>
+              <button className="secondary" onClick={exportData}>{tr('Back up this device first', '先備份這台裝置')}</button>
+              <button className="secondary" onClick={() => { setRestore(null); restoreInput.current?.focus() }}>{SYSTEM.cancel}</button>
             </div>
           </div>
         )}
       </fieldset>
 
       <fieldset className="settings-danger">
-        <legend><h3 className="legend-h">Reset</h3></legend>
-        <p className="note">Erases your progress on this device. Download a backup first if you might want it back.</p>
+        <legend><h3 className="legend-h">{tr('Reset', '重設')}</h3></legend>
+        <p className="note">{tr('Erases your progress on this device. Download a backup first if you might want it back.', '清除這台裝置上的進度。如果之後可能還想要，請先下載備份。')}</p>
         <div className="buttons">
-          <button className="danger" ref={resetBtn} onClick={resetProgress}>Reset progress</button>
+          <button className="danger" ref={resetBtn} onClick={resetProgress}>{tr('Reset progress', '重設進度')}</button>
         </div>
         {askReset && (
           <div className="restore-confirm" role="dialog" aria-labelledby="reset-h">
-            <h3 id="reset-h" tabIndex={-1} ref={resetHead}>Reset your progress?</h3>
-            <p>This erases the progress on this device. It cannot be undone. Also erase the cloud copy?</p>
-            <p className="note small">If you keep the cloud copy, it will sync back to this device on the next sync, unless you sign out first.</p>
+            <h3 id="reset-h" tabIndex={-1} ref={resetHead}>{tr('Reset your progress?', '要重設你的進度嗎？')}</h3>
+            <p>{tr('This erases the progress on this device. It cannot be undone. Also erase the cloud copy?', '這會清除這台裝置上的進度，而且無法復原。也要清除雲端的備份嗎？')}</p>
+            <p className="note small">{tr('If you keep the cloud copy, it will sync back to this device on the next sync, unless you sign out first.', '如果保留雲端的備份，下次同步時它會回到這台裝置上，除非你先登出。')}</p>
             {resetError && <p className="note error-text" role="alert">{resetError}</p>}
             <div className="buttons">
-              <button className="danger" onClick={() => finishReset('cloud-too')}>Erase this device and the cloud copy</button>
-              <button className="danger" onClick={() => finishReset('this-device-only')}>Erase this device only</button>
-              <button className="secondary" onClick={() => { setAskReset(false); resetBtn.current?.focus() }}>Cancel</button>
+              <button className="danger" onClick={() => finishReset('cloud-too')}>{tr('Erase this device and the cloud copy', '清除這台裝置和雲端的備份')}</button>
+              <button className="danger" onClick={() => finishReset('this-device-only')}>{tr('Erase this device only', '只清除這台裝置')}</button>
+              <button className="secondary" onClick={() => { setAskReset(false); resetBtn.current?.focus() }}>{SYSTEM.cancel}</button>
             </div>
           </div>
         )}
@@ -365,11 +367,11 @@ export function HelpPage({ onOpenHelp, onOpenTeachers, accountsOn }: { onOpenHel
         </li>
       </ul>
       <fieldset>
-        <legend><h3 className="legend-h">About</h3></legend>
+        <legend><h3 className="legend-h">{tr('About', '關於')}</h3></legend>
         <AboutSection />
       </fieldset>
       <fieldset>
-        <legend><h3 className="legend-h">Credits</h3></legend>
+        <legend><h3 className="legend-h">{tr('Credits', '致謝')}</h3></legend>
         <Credits />
       </fieldset>
     </>

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { shouldAutoApply, updateProgress, type UpdateProgress } from '../lib/autoUpdate'
 import { changelog, formatChangelogDate } from '../lib/changelog'
+import { tr } from '../lib/i18n'
+import { SYSTEM } from '../lib/l10n/system'
 import { applyUpdateAutomatically, dismissUpdateFailure, lastApplied, readApplies, usePwaStatus, useUpdatedNote } from '../lib/pwa'
 import { getUpdateRoute, idleFor, isTyping, onUpdateRouteChange, trackActivity } from '../lib/updateSafety'
 
@@ -110,14 +112,14 @@ function UpdateModal({ progress }: { progress: UpdateProgress | null }) {
         ref={box}
         onKeyDown={onKeyDown}
       >
-        <h2 id="update-modal-title">{failed ? "Couldn't update" : 'Updating TC Trainer'}</h2>
+        <h2 id="update-modal-title">{failed ? tr("Couldn't update", '無法更新') : tr('Updating TC Trainer', '正在更新 TC Trainer')}</h2>
         <div className="update-modal-body" id="update-modal-text">
           {progress ? (
             <>
               <div
                 className={`update-bar${progress.percent === null ? ' indeterminate' : ''}`}
                 role="progressbar"
-                aria-label="Update progress"
+                aria-label={tr('Update progress', '更新進度')}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={progress.percent ?? undefined}
@@ -126,13 +128,13 @@ function UpdateModal({ progress }: { progress: UpdateProgress | null }) {
                 <span style={progress.percent === null ? undefined : { width: `${progress.percent}%` }} />
               </div>
               <p className="update-label" role="status" aria-live="polite">{progress.label}</p>
-              <p className="update-sub">Please keep this window open. Your progress is saved.</p>
+              <p className="update-sub">{tr('Please keep this window open. Your progress is saved.', '請不要關閉這個視窗。你的進度已經儲存。')}</p>
             </>
           ) : (
-            <p role="status" aria-live="polite">Couldn't update. We'll try again.</p>
+            <p role="status" aria-live="polite">{tr("Couldn't update. We'll try again.", '無法更新。我們稍後會再試一次。')}</p>
           )}
         </div>
-        {failed && <button type="button" className="primary" onClick={dismissUpdateFailure}>Close</button>}
+        {failed && <button type="button" className="primary" onClick={dismissUpdateFailure}>{SYSTEM.close}</button>}
       </div>
     </div>
   )
@@ -143,7 +145,9 @@ function UpdatedToast() {
   const [latest] = useState(() => changelog[0])
   return (
     <div className="update-toast" role="status" aria-live="polite">
-      {latest ? `Updated to the version of ${formatChangelogDate(latest.date)}.` : 'Updated to the latest version.'}
+      {latest
+        ? tr(`Updated to the version of ${formatChangelogDate(latest.date)}.`, `已更新到 ${formatChangelogDate(latest.date)} 的版本。`)
+        : tr('Updated to the latest version.', '已更新到最新版本。')}
     </div>
   )
 }

@@ -5,6 +5,7 @@ import { MAX_PULL_LIMIT, MAX_PUSH_BYTES, MAX_PUSH_PAGES, SYNC_SCHEMA } from '@sh
 import { jsonBytes, LESSONS_PAGE_ID, pageIdFromNumber, pageIdOfPage } from '@shared/pages'
 import type { PageKind, PullResponse, PushResponse } from '@shared/types'
 import { db as defaultDb } from '../db'
+import { tr } from '../i18n'
 import { notifyMasteryChanged } from '../mastery'
 import { dirtyKey, getTracker, markAllDirty as markAllDirtyRows } from './dirty'
 import { settingsPrefs, type PrefsStore } from './prefsStore'
@@ -393,7 +394,9 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
       if (info.rejected) patch.message = `${info.rejected} ${info.rejected === 1 ? 'page' : 'pages'} could not be synced yet`
       if (info.firstSync && info.reviewsSent > 0) {
         const n = info.reviewsSent.toLocaleString('en-US')
-        patch.summary = info.pulledPages > 0 ? `Combined ${n} reviews from this device with your account` : `Uploaded ${n} reviews from this device to your account`
+        patch.summary = info.pulledPages > 0
+          ? tr(`Combined ${n} reviews from this device with your account`, `已把這台裝置的 ${n} 次複習合併到你的帳號`)
+          : tr(`Uploaded ${n} reviews from this device to your account`, `已把這台裝置的 ${n} 次複習上傳到你的帳號`)
       }
       status.set(patch)
     } catch (e) {
