@@ -95,12 +95,15 @@
    the lifted tile keeps its slot as a dashed placeholder, a floating copy follows the pointer and a caret marks the gap. */
 .st-wo { position: relative; }
 .st-wo .st-answer-row { position: relative; }
-.st-wo button.st-tile:not(:disabled) { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.st-wo button.st-tile:not(:disabled) { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+.st-wo button.st-tile * { -webkit-user-drag: none; }
 .st-wo-dragging, .st-wo-dragging * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .st-wo .st-tile.st-wo-lifted { background: var(--surface-2); border-style: dashed; box-shadow: none; }
 .st-wo .st-tile.st-wo-lifted > * { visibility: hidden; }
 .st-wo-float {
   position: absolute; left: 0; top: 0; z-index: 20; margin: 0; pointer-events: none;
+  /* Its own compositing layer, moved only by transform: no repaint trails behind it while it follows the finger. */
+  will-change: transform; backface-visibility: hidden; contain: layout paint;
   border-color: var(--accent); box-shadow: 0 6px 16px color-mix(in srgb, var(--text) 25%, transparent);
 }
 .st-wo-float.st-wo-float-out { opacity: 0.7; border-style: dashed; }
@@ -110,7 +113,7 @@
 }
 .st-wo-caret[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .st-wo-float { scale: 1.05; transition: scale 0.1s, opacity 0.1s; }
+  .st-wo-float { scale: 1.05; transition: opacity 0.1s; }
 }
 @media (forced-colors: active) {
   .st-wo-caret { background: Highlight; }

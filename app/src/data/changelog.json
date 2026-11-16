@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-11-16",
+    "title": "Smoother dragging and full-width answers",
+    "items": [
+      "A word you drag now keeps its shape and follows your finger smoothly.",
+      "The answer bar at the bottom of a lesson reaches both edges of the screen again."
+    ],
+    "zh": {
+      "title": "拖曳更順暢，答案列滿版",
+      "items": [
+        "拖曳的詞現在會保持原本的形狀，順順地跟著你的手指移動。",
+        "課程下方的答案列又會延伸到螢幕兩邊了。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-16",
     "title": "All of TC Trainer in Chinese, and drag and drop",
     "items": [
       "With the language set to 繁體中文, every screen is now in Chinese: lessons, practice, Progress, Friends, your account and Settings.",

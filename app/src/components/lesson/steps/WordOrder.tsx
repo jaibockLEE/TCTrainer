@@ -161,6 +161,23 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
       f.innerHTML = d.tile.innerHTML
       f.style.width = `${r.width}px`
       f.style.height = `${r.height}px`
+      // The copy lives outside the bank or line, so rules scoped to them (padding, the one-screen font scale) don't reach it:
+      // take the tile's own computed box and type sizes, so the copy has exactly the tile's shape and never re-wraps.
+      const cs = getComputedStyle(d.tile)
+      f.style.boxSizing = 'border-box'
+      f.style.padding = cs.padding
+      f.style.fontSize = cs.fontSize
+      f.style.whiteSpace = 'nowrap'
+      f.style.minWidth = '0'
+      const src = d.tile.querySelectorAll<HTMLElement>('*'), dst = f.querySelectorAll<HTMLElement>('*')
+      src.forEach((el, i) => {
+        const to = dst[i]
+        if (!to) return
+        const s = getComputedStyle(el)
+        to.style.fontSize = s.fontSize
+        to.style.lineHeight = s.lineHeight
+        to.style.whiteSpace = 'nowrap'
+      })
       host.appendChild(f)
       d.float = f
       d.tile.classList.add('st-wo-lifted')
