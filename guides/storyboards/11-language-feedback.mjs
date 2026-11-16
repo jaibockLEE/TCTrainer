@@ -26,7 +26,7 @@ export default {
     {
       caption: 'Under App language, choose English or 繁體中文. The app restarts in that language.',
       say: 'Under App language, choose English or Traditional Chinese. The app restarts in that language.',
-      detail: 'Menus and buttons change language. Lesson content stays as it is in the books. Some screens are still in English.',
+      detail: 'Menus and buttons change language. Lesson content stays as it is in the books. Nicknames and group names stay as people wrote them.',
       zh: { caption: '在「介面語言」選「English」或「繁體中文」。App 會用那個語言重新開啟。', detail: '選單和按鈕會換成那個語言，課程內容和課本一樣，不會改變。' },
       shot: 'language', highlight: 'label.radio:has(input[data-ui-lang="zh-TW"])',
       before: (h) => h.page.waitForFunction(() => {
