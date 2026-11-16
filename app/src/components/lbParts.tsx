@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { inviteLink } from '../lib/invite'
+import { qrMatrix, qrPath, qrPng, qrSize, type QrMatrix } from '../lib/qr'
 import { showCode } from './leaderboardModel'
 import './leaderboard.css'
 
@@ -25,6 +26,7 @@ export function CodePanel({ title, code, onDone, onShared, embedded = false }: {
   const [msg, setMsg] = useState('')
   const link = inviteLink(window.location.origin, code)
   const canShare = typeof navigator.share === 'function'
+  const [qrOpen, setQrOpen] = useState(false)
   useEffect(() => { if (!embedded) headRef.current?.focus() }, [embedded])
 
   /** Clipboard first; else select the text and try the old way; else ask the person to copy the selected text. */
@@ -69,9 +71,51 @@ export function CodePanel({ title, code, onDone, onShared, embedded = false }: {
         {canShare && <button type="button" className="primary" onClick={share}>Share invite link</button>}
         <button type="button" className={canShare ? 'secondary' : 'primary'} onClick={() => copyText(link, linkRef.current, 'Copied the invite link.', true)}>Copy invite link</button>
         <button type="button" className="secondary" onClick={() => copyText(code, codeRef.current, 'Copied the code.')}>Copy code</button>
+        <button type="button" className="secondary" aria-expanded={qrOpen} aria-controls="lb-qr" data-qr-toggle onClick={() => setQrOpen((o) => !o)}>{qrOpen ? 'Hide QR code' : 'Show QR code'}</button>
         {!embedded && <button type="button" className="secondary" onClick={onDone}>Done</button>}
       </div>
+      {qrOpen && <InviteQr link={link} code={code} />}
       {!embedded && <p className="note small">You can show this again later from the group's Admin tools.</p>}
+    </div>
+  )
+}
+
+/**
+ * The invite link as a QR code, for people in the room: they point their phone camera at it and the invite opens. Always
+ * dark on white with a quiet zone (scans in dark mode too). "Save QR code picture" downloads a PNG to print or put on a slide.
+ */
+function InviteQr({ link, code }: { link: string; code: string }) {
+  const [m, setM] = useState<QrMatrix | null | 'failed'>(null)
+  useEffect(() => {
+    let live = true
+    qrMatrix(link).then((x) => { if (live) setM(x) }, () => { if (live) setM('failed') })
+    return () => { live = false }
+  }, [link])
+  const save = async () => {
+    if (!m || m === 'failed') return
+    const blob = await qrPng(m)
+    if (!blob) return
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `tc-trainer-invite-${code}.png`
+    document.body.append(a); a.click(); a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  return (
+    <div id="lb-qr" className="lb-qr">
+      {m === null && <p className="note" role="status">Making the QR code…</p>}
+      {m === 'failed' && <p className="note" role="status">The QR code could not be made right now. Share or copy the link instead.</p>}
+      {m && m !== 'failed' && (
+        <>
+          <svg className="lb-qr-img" viewBox={`0 0 ${qrSize(m)} ${qrSize(m)}`} role="img" aria-label="QR code for the invite link" shapeRendering="crispEdges" data-modules={m.length}>
+            <rect width="100%" height="100%" fill="#fff" />
+            <path d={qrPath(m)} fill="#000" />
+          </svg>
+          <p className="note">Point a phone camera at this code to open the invite link. Anyone who scans it can join.</p>
+          <div className="buttons"><button type="button" className="secondary" onClick={save}>Save QR code picture</button></div>
+        </>
+      )}
     </div>
   )
 }

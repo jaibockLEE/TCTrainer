@@ -17,5 +17,8 @@
   },
   "allowScripts": {
     "puppeteer@25.16.0": true
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0"
   }
 }

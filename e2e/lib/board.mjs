@@ -5,7 +5,7 @@
 // flag off / signed out hide the tab, layout, screenshots.
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, env, errors, newPage, openSettings, wait } from './harness.mjs'
+import { ARTIFACTS, ROOT, check, env, errors, newPage, openSettings, wait } from './harness.mjs'
 import { headingOutline } from './a11y.mjs'
 
 const TAG = 'LB'
@@ -566,6 +566,27 @@ export async function board() {
   check('focus moves to the code panel heading', (await focusedId(page)) === 'lb-code-h')
   const create = fake.calls.find((c) => c.path === '/api/board/groups' && c.m === 'POST')
   check('create sends {name} with X-TCT', create?.body.name === 'Study Club' && create.tct === '1')
+  // Show QR code: a scannable code of the invite link (decoded here with jsQR from the picture on screen), dark on white.
+  check('"Show QR code" is offered, collapsed at first', await page.evaluate(() => { const b = document.querySelector('.lb-code-panel [data-qr-toggle]'); return b?.textContent === 'Show QR code' && b.getAttribute('aria-expanded') === 'false' && !document.querySelector('.lb-qr') }))
+  await page.click('.lb-code-panel [data-qr-toggle]')
+  await page.waitForSelector('.lb-qr-img path', { timeout: 6000 })
+  await page.addScriptTag({ path: resolve(ROOT, 'node_modules/jsqr/dist/jsQR.js') })
+  const qr = await page.evaluate(async () => {
+    const svg = document.querySelector('.lb-qr-img')
+    const r = svg.getBoundingClientRect()
+    const img = new Image()
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg))
+    await img.decode()
+    const c = document.createElement('canvas'); c.width = 400; c.height = 400
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, 400, 400)
+    const d = g.getImageData(0, 0, 400, 400)
+    const res = window.jsQR(d.data, 400, 400)
+    return { text: res?.data ?? null, w: r.width, panelW: document.querySelector('.lb-code-panel').getBoundingClientRect().width, label: svg.getAttribute('aria-label'), expanded: document.querySelector('[data-qr-toggle]').getAttribute('aria-expanded'), btn: document.querySelector('[data-qr-toggle]').textContent }
+  })
+  check('the QR code decodes to the invite link, fits the panel, is labelled, and the toggle says Hide QR code', qr.text === link('KMNPQRST') && qr.w >= 200 && qr.w <= qr.panelW && qr.label === 'QR code for the invite link' && qr.expanded === 'true' && qr.btn === 'Hide QR code', JSON.stringify(qr))
+  check('"Save QR code picture" is offered under the code', await page.evaluate(() => [...document.querySelectorAll('.lb-qr button')].some((b) => b.textContent === 'Save QR code picture')))
+  await page.click('.lb-code-panel [data-qr-toggle]')
+  check('"Hide QR code" closes it', !(await page.$('.lb-qr')))
   await click(page, 'Copy code')
   await waitFor(page, () => document.querySelector('.lb-code-panel [role=status]')?.textContent.length > 0)
   check('copy gives feedback (copied, or "select the text above and copy it" when the clipboard is blocked)', /Copied|Select the text/.test(await page.$eval('.lb-code-panel [role=status]', (e) => e.textContent)))

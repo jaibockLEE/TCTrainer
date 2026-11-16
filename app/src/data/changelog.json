@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-11-15",
+    "title": "Invite with a QR code",
+    "items": [
+      "Group admins can show the invite link as a QR code. People in the room scan it with their phone camera to join.",
+      "You can also save the QR code as a picture to print or put on a slide."
+    ]
+  },
+  {
+    "date": "2026-11-15",
     "title": "Feedback, and TC Trainer in Chinese",
     "items": [
       "Tap Feedback at the top of the Study page to tell us what works, what doesn't, or what you'd like.",

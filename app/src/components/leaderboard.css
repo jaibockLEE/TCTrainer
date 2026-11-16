@@ -218,3 +218,7 @@
 .lb-person-groups li { overflow-wrap: anywhere; }
 .lb-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 4px; }
 .lb-pager button { min-height: 44px; }
+
+/* Invite QR code (lbParts.tsx InviteQr): big enough to scan across a room, never wider than the panel. */
+.lb-qr { margin: 8px 0 0; }
+.lb-qr-img { display: block; width: min(100%, 280px); height: auto; margin: 0 auto 8px; border-radius: 8px; image-rendering: pixelated; }

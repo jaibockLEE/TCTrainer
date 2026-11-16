@@ -36,6 +36,12 @@ export const CREDITS: Credit[] = [
     licence: { name: 'MIT License', href: 'https://github.com/chanind/hanzi-writer/blob/master/LICENSE' },
   },
   {
+    use: 'QR codes for group invite links',
+    source: [{ name: 'QR Code Generator by Kazuhiko Arase', href: 'https://github.com/kazuhikoarase/qrcode-generator' }],
+    licence: { name: 'MIT License', href: 'https://github.com/kazuhikoarase/qrcode-generator/blob/master/LICENSE' },
+    note: 'QR Code is a registered trademark of DENSO WAVE INCORPORATED.',
+  },
+  {
     use: 'English translations (Camera and Handwriting tools)',
     source: [{ name: 'Cloudflare Workers AI', href: 'https://developers.cloudflare.com/workers-ai/' }, { name: "Meta's M2M100 model", href: 'https://github.com/facebookresearch/fairseq/tree/main/examples/m2m_100' }],
     licence: { name: 'MIT License', href: 'https://github.com/facebookresearch/fairseq/blob/main/LICENSE' },
