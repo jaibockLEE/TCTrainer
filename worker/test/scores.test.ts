@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { maxPlausibleDayXp, pageNumber, type ReviewRow, type SyncDay } from '../../shared'
-import { addDaysStr, computeWeeklyScores, currentWeek, isMonday, recomputeWeeklyScores, weekStartOf, writableWeeks } from '../board/scores'
+import { addDaysStr, computeWeeklyScores, currentWeek, isMonday, recomputeWeeklyScores, viewerWeek, weekStartOf, writableWeeks } from '../board/scores'
 import { registerBoardHooks } from '../board/register'
 import { runAfterPush } from '../hooks'
 import { sqliteDb } from './sqliteDb'
@@ -11,6 +11,22 @@ vi.mock('cloudflare:workers', () => ({ DurableObject: class {} }))
 const NOW = Date.UTC(2026, 10, 1, 12) // Sunday 2026-11-01; week starts 2026-10-26
 const MAX = maxPlausibleDayXp()
 const day = (date: string, xp: number, extra: Partial<SyncDay> = {}): SyncDay => ({ date, answers: {}, finished: [], xp, ...extra })
+
+describe('the viewer’s own week', () => {
+  // Monday 16 Nov 2026, 02:48 UTC: Sunday 8:48 PM in Chicago, Monday 10:48 AM in Taipei.
+  const MON = Date.UTC(2026, 10, 16, 2, 48)
+  it('follows the viewer’s local date, so Sunday evening west of UTC is still last week', () => {
+    expect(currentWeek(MON)).toBe('2026-11-16')
+    expect(viewerWeek(MON, '2026-11-15')).toBe('2026-11-09')
+    expect(viewerWeek(MON, '2026-11-16')).toBe('2026-11-16')
+  })
+  it('a viewer east of UTC can already be in the next week', () => {
+    expect(viewerWeek(Date.UTC(2026, 10, 15, 20), '2026-11-16')).toBe('2026-11-16')
+  })
+  it('ignores a missing, malformed or impossible date (falls back to the UTC week)', () => {
+    for (const t of [null, undefined, '', 'yesterday', '2026-11-31', '2026-11-13', '2026-11-18']) expect(viewerWeek(MON, t)).toBe('2026-11-16')
+  })
+})
 
 describe('week arithmetic', () => {
   it('finds Mondays across months, years and leap days', () => {
@@ -24,7 +40,9 @@ describe('week arithmetic', () => {
     expect(isMonday('2026-10-26')).toBe(true)
     expect(isMonday('2026-10-27')).toBe(false)
     expect(isMonday('2026-02-30')).toBe(false)
-    expect(writableWeeks(NOW)).toEqual(['2026-10-12', '2026-10-19', '2026-10-26'])
+    // Sunday noon UTC: it is already Monday 2 Nov in UTC+14, so that week is writable too.
+    expect(writableWeeks(NOW)).toEqual(['2026-10-12', '2026-10-19', '2026-10-26', '2026-11-02'])
+    expect(writableWeeks(Date.UTC(2026, 10, 1, 6))).toEqual(['2026-10-12', '2026-10-19', '2026-10-26'])
   })
 })
 

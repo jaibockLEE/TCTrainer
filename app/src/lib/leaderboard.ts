@@ -205,7 +205,10 @@ async function parsed<T>(p: Promise<BoardResult<unknown>>, f: (d: unknown) => T 
   return v === null ? { ok: false, kind: 'other' } : { ok: true, data: v }
 }
 
-export const getBoardMe = () => parsed(api('GET', '/api/board/me'), asMe)
+/** This device's local date (YYYY-MM-DD). */
+const today = (d = new Date()): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+// Both reads say which day it is here, so the server shows the week this learner is in by their own calendar.
+export const getBoardMe = () => parsed(api('GET', `/api/board/me?today=${today()}`), asMe)
 export const putProfile = (patch: ProfilePatch) =>
   parsed(api('PUT', '/api/board/profile', patch), (d) => (isObj(d) && isObj(d.profile) ? asMe({ profile: d.profile })?.profile ?? null : null))
 export const createGroup = (name: string) =>
@@ -253,7 +256,7 @@ export const clearReport = (id: string, key: string) => api<{ ok: true }>('POST'
 export const reportMember = (id: string, key: string) => api<{ ok: true }>('POST', `/api/board/groups/${enc(id)}/report`, { key })
 export const deleteMyBoardData = () => api<{ ok: true }>('DELETE', '/api/board/me')
 export const getBoard = (group: string, week: string | null, view: BoardView) => {
-  const q = new URLSearchParams({ group, view })
+  const q = new URLSearchParams({ group, view, today: today() })
   if (week) q.set('week', week)
   return parsed(api('GET', `/api/board?${q}`), asBoard)
 }

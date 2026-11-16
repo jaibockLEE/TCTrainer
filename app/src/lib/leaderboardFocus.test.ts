@@ -79,7 +79,7 @@ describe('focus API calls', () => {
   it('the focus board is requested with view=focus, cached under its own key, and parsed without a Days value', async () => {
     fetchMock.mockImplementation(async (url: string) => (String(url).startsWith('/api/board/me') ? reply(200, ME) : reply(200, FOCUS_BOARD)))
     const b = await getBoard('g1abcdefgh', null, 'focus')
-    expect(String(fetchMock.mock.calls[0]![0])).toBe('/api/board?group=g1abcdefgh&view=focus')
+    expect(String(fetchMock.mock.calls[0]![0])).toMatch(/^\/api\/board\?group=g1abcdefgh&view=focus&today=\d{4}-\d{2}-\d{2}$/)
     expect(b.ok && b.data.view).toBe('focus')
     expect(b.ok && b.data.focus).toEqual({ enabled: true, lessons: ['2-3', '2-4'] })
     expect(b.ok && b.data.rows[0]!.activeDays).toBe(0)
@@ -92,7 +92,7 @@ describe('store: selecting the focus view and saving a focus', () => {
     let focusOn = true
     fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
       const u = String(url)
-      if (u === '/api/board/me') return reply(200, { ...ME, groups: [{ ...GROUP, focus: focusOn ? GROUP.focus : { enabled: false, lessons: [] } }] })
+      if (u.split('?')[0] === '/api/board/me') return reply(200, { ...ME, groups: [{ ...GROUP, focus: focusOn ? GROUP.focus : { enabled: false, lessons: [] } }] })
       if (u.startsWith('/api/board?')) return reply(200, FOCUS_BOARD)
       if (init?.method === 'PUT') { focusOn = false; return reply(200, { week: '2026-10-26', canManage: true, focus: { enabled: false, lessons: [], from: '2026-10-26' } }) }
       return reply(200, { ok: true })

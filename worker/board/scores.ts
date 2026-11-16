@@ -39,6 +39,22 @@ export const weekStartOf = (date: string): string => addDaysStr(date, -dayIndexO
 /** The Monday of the current week for a clock reading (ms), by the UTC calendar date. */
 export const currentWeek = (now: number): string => weekStartOf(fromUtc(now))
 
+/** Local dates run from UTC-12 to UTC+14: the latest calendar date anywhere right now, and its week. */
+const latestDate = (now: number): string => fromUtc(now + 14 * 3600_000)
+const earliestDate = (now: number): string => fromUtc(now - 12 * 3600_000)
+export const latestWeek = (now: number): string => weekStartOf(latestDate(now))
+
+/**
+ * The week a viewer is in by their OWN calendar. XP is recorded by local date, so a board that turned over at Monday
+ * 00:00 UTC showed an empty week to everyone west of UTC (Sunday evening in America: nobody has a Monday yet) and hid the
+ * newest Monday from everyone east of it. `today` is the viewer's local date (YYYY-MM-DD), accepted only when it is a date
+ * that exists somewhere on Earth right now; otherwise (missing, malformed, a clock far off) the UTC week.
+ */
+export function viewerWeek(now: number, today: string | null | undefined): string {
+  if (!today || !isDateString(today) || today < earliestDate(now) || today > latestDate(now)) return currentWeek(now)
+  return weekStartOf(today)
+}
+
 /** A real calendar date in YYYY-MM-DD form. */
 export const isDateString = (s: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(s) && fromUtc(utcOf(s)) === s
 
@@ -148,10 +164,14 @@ export function computeLessonWeeks(days: Record<string, SyncDay>, weeks: readonl
 
 // ---------------------------------------------------------------- database
 
-/** The weeks that stay writable: the current one and the two before it. Older weeks are immutable. */
+/**
+ * The weeks that stay writable: the current one and the two before it, plus the next one while it has already begun
+ * somewhere (a viewer east of UTC can be in it, see viewerWeek). Older weeks are immutable.
+ */
 export const writableWeeks = (now: number): string[] => {
   const cur = currentWeek(now)
-  return [addDaysStr(cur, -14), addDaysStr(cur, -7), cur]
+  const late = latestWeek(now)
+  return [addDaysStr(cur, -14), addDaysStr(cur, -7), cur, ...(late !== cur ? [late] : [])]
 }
 
 const parse = (data: unknown): unknown => {

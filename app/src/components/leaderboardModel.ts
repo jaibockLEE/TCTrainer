@@ -102,11 +102,14 @@ export function joinNickname(me: BoardMe | null, draft: string | null): string |
 // ---- weeks --------------------------------------------------------------------------------------
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10)
-/** The current UTC Monday (YYYY-MM-DD): the server's week boundary. */
+/**
+ * The Monday (YYYY-MM-DD) of the week this learner is in by their own calendar: the server uses the same week when the
+ * app sends its local date (worker/board/scores.ts viewerWeek). (The name is kept from when weeks turned over in UTC.)
+ */
 export function currentWeekUtc(now: number): string {
   const d = new Date(now)
-  const dow = (d.getUTCDay() + 6) % 7
-  return ymd(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - dow * DAY))
+  const dow = (d.getDay() + 6) % 7
+  return ymd(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - dow * DAY))
 }
 export function addDays(date: string, n: number): string {
   return ymd(new Date(Date.parse(date + 'T00:00:00Z') + n * DAY))

@@ -33,9 +33,11 @@ describe('names', () => {
 })
 
 describe('weeks', () => {
-  it('finds the UTC Monday', () => {
+  it('finds the Monday of the learner’s own week (local calendar)', () => {
     expect(currentWeekUtc(NOW)).toBe('2026-10-26')
-    expect(currentWeekUtc(Date.UTC(2026, 10, 2, 0, 0))).toBe('2026-11-02')
+    expect(currentWeekUtc(new Date(2026, 10, 2, 0, 0).getTime())).toBe('2026-11-02') // local Monday midnight
+    // Sunday 8 PM local is still last week, whatever UTC says (the bug: an empty board on Sunday evenings in America).
+    expect(currentWeekUtc(new Date(2026, 10, 15, 20, 0).getTime())).toBe('2026-11-09')
     expect(addDays('2026-10-26', -7)).toBe('2026-10-19')
   })
   it('offers this week, last week and up to 8 weeks back', () => {

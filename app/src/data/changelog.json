@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-11-15",
+    "title": "Weekly boards follow your own calendar",
+    "items": [
+      "The Friends boards now start a new week on Monday by your own clock, not by world time.",
+      "Before, on Sunday evenings in the Americas the board showed an empty new week. Your XP was safe and counted for the week you were in."
+    ]
+  },
+  {
+    "date": "2026-11-15",
     "title": "So close! and answer streaks",
     "items": [
       "When your pinyin has every sound right and only one or two tones off, you get one more try before it counts.",

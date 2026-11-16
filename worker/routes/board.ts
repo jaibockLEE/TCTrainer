@@ -10,7 +10,7 @@ import { AVATARS, customNamesAllowed, generateAvatar, generateNickname, isAvatar
 import { effectiveFocus, focusStartWeek, loadFocusRows, parseFocusBody, purgeFocusData, saveFocus, upcomingFocus, type EffectiveFocus } from '../board/focus'
 import { decryptCode, encryptCode } from '../board/vault'
 import { isUnderReview } from '../board/visibility'
-import { addDaysStr, currentWeek, isMonday, recomputeWeeklyScores } from '../board/scores'
+import { addDaysStr, currentWeek, viewerWeek, isMonday, recomputeWeeklyScores } from '../board/scores'
 import type { Db, Stmt } from '../db'
 import { errorResponse, json } from '../http'
 import { readJson } from './auth'
@@ -237,6 +237,7 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
   if (isResponse(s)) return s
   const profile = await ensureProfile(db, s.userId, now)
   const role = await roleOfUser(env, db, s.userId)
+  const viewerToday = new URL(request.url).searchParams.get('today')
   const groups = await db
     .prepare(
       `SELECT g.id, g.name, g.owner_id, m.role, (SELECT COUNT(*) FROM memberships x WHERE x.group_id = g.id) AS n
@@ -244,7 +245,7 @@ async function getMe({ request, env, db }: RouteContext): Promise<Response> {
     )
     .bind(s.userId)
     .all<{ id: string; name: string; owner_id: string; role: string; n: number }>()
-  const week = currentWeek(now)
+  const week = viewerWeek(now, viewerToday)
   const focusRows = await loadFocusRows(db, groups.results.map((g) => g.id))
   const score = await db
     .prepare('SELECT xp, active_days FROM weekly_scores WHERE user_id = ? AND week = ?')
@@ -598,7 +599,7 @@ async function getBoard({ request, env, db }: RouteContext): Promise<Response> {
   const groupId = q.get('group') ?? ''
   const view: View = q.get('view') === 'steady' ? 'steady' : q.get('view') === 'focus' ? 'focus' : 'xp'
   if (q.get('view') !== null && q.get('view') !== 'xp' && q.get('view') !== 'steady' && q.get('view') !== 'focus') return errorResponse('bad_request', 'Unknown view')
-  const cur = currentWeek(now)
+  const cur = viewerWeek(now, q.get('today'))
   const week = q.get('week') ?? cur
   if (!isMonday(week) || week > cur || week < addDaysStr(cur, -7 * MAX_WEEKS_BACK)) return errorResponse('bad_request', 'Pick a Monday up to 8 weeks back')
   const a = await accessGroup(db, groupId, s.userId)
