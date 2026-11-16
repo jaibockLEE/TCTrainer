@@ -664,7 +664,7 @@
         "captions": "/help/zh-TW/language-feedback.vtt",
         "poster": "/help/zh-TW/language-feedback-poster.jpg",
         "seconds": 47,
-        "bytes": 905031
+        "bytes": 856565
       },
       "pdf": "/help/zh-TW/pdf/language-feedback.pdf",
       "steps": [
@@ -674,8 +674,8 @@
         },
         {
           "n": 2,
-          "text": "點「顯示與語言」。",
-          "detail": "「顯示與語言」裡有發音標示、聲調顏色和介面語言。"
+          "text": "點「語言」。",
+          "detail": "「語言」在「設定」裡，位在「顯示」和「你的資料」中間。"
         },
         {
           "n": 3,
@@ -690,7 +690,7 @@
         {
           "n": 5,
           "text": "在這裡選「English」或「中文」。教學、影片和 PDF 都有兩種語言。",
-          "detail": "這裡只會改變教學的語言。App 的語言在「設定」的「顯示與語言」裡。"
+          "detail": "這裡只會改變教學的語言。App 的語言在「設定」的「語言」裡。"
         },
         {
           "n": 6,

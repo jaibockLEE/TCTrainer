@@ -663,8 +663,8 @@
         "src": "/help/language-feedback.mp4",
         "captions": "/help/language-feedback.vtt",
         "poster": "/help/language-feedback-poster.jpg",
-        "seconds": 48,
-        "bytes": 939498
+        "seconds": 47,
+        "bytes": 894422
       },
       "pdf": "/help/pdf/language-feedback.pdf",
       "steps": [
@@ -674,8 +674,8 @@
         },
         {
           "n": 2,
-          "text": "Tap Display.",
-          "detail": "Display and language has the pronunciation guide, tone colors and the app language."
+          "text": "Tap Language.",
+          "detail": "Language is its own page in Settings, between Display and Your data."
         },
         {
           "n": 3,
@@ -690,7 +690,7 @@
         {
           "n": 5,
           "text": "Choose English or 中文 here. The guides, videos and PDFs come in both.",
-          "detail": "This only changes the guides. The app language is in Settings, under Display."
+          "detail": "This only changes the guides. The app language is in Settings, under Language."
         },
         {
           "n": 6,
