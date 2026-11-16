@@ -10,6 +10,8 @@ import { discardRun, resumeLabel, setResumeIntent, usable, useSavedRuns } from '
 import { needsRefresh, useMastery } from '../lib/mastery'
 import { BUTTONS, HEADINGS } from '../lib/labels'
 import { useSettings } from '../lib/settings'
+import { tr } from '../lib/i18n'
+import { STUDY } from '../lib/l10n/study'
 import { lessonPractice } from '../lib/srs'
 import { findLesson, lessonKey } from '../lib/vocab'
 import { LevelPips, MasteryBadge, RefreshChip } from './MasteryBadge'
@@ -36,6 +38,7 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
   const saved = useSavedRuns().get(lessonKey(book, lesson))
   /** A run in progress that can still be resumed (recent, and the lesson file has not changed). */
   const resume = usable(saved, guided?.bytes) ? saved : undefined
+  const stepCount = guided?.steps ?? 0
 
   useEffect(() => {
     let live = true
@@ -56,7 +59,7 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
   const practice = async (exercise: Exercise, name: string) => {
     const ids = l.words.map((w) => w.repeatOf ?? w.id)
     const again = () => lessonPractice(ids, exercise)
-    onStart(`${name} · Book ${book} Lesson ${lesson}`, await again(), { exercise, onMore: again })
+    onStart(tr(`${name} · Book ${book} Lesson ${lesson}`, `${name} · ${STUDY.bookLesson(book, lesson)}`), await again(), { exercise, onMore: again })
   }
 
   // A word's status is its best progress in any exercise.
@@ -69,8 +72,8 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
   return (
     <section className="lesson">
       <header className="lesson-head">
-        <button className="ghost back-btn" onClick={onBack}><span aria-hidden="true">←</span> Back</button>
-        <h2>Book {l.book} · Lesson {lesson}</h2>
+        <button className="ghost back-btn" onClick={onBack}><span aria-hidden="true">←</span> {tr('Back', '返回')}</button>
+        <h2>{STUDY.bookLesson(l.book, lesson)}</h2>
       </header>
       {showMastery && (
         <div className="panel lesson-mastery">
@@ -82,13 +85,13 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
           <h3>{HEADINGS.lessonCard}</h3>
           <p className="guided-title"><span lang="zh-TW">{guided.title.zh}</span> · {guided.title.en}</p>
           <ul className="guided-meta">
-            <li>~{guided.steps} steps</li>
-            <li>{guided.hasAudio ? 'With audio' : 'Computer voice'}</li>
-            {progress && <li>Completed ✓</li>}
-            {progress && <li>Best {Math.round(progress.bestAccuracy * 100)}%</li>}
-            {progress && <li>{progress.runs} run{progress.runs === 1 ? '' : 's'}</li>}
+            <li>{tr(`~${stepCount} steps`, `約 ${stepCount} 個步驟`)}</li>
+            <li>{guided.hasAudio ? tr('With audio', '有錄音') : tr('Computer voice', '電腦語音')}</li>
+            {progress && <li>{tr('Completed ✓', '已完成 ✓')}</li>}
+            {progress && <li>{tr(`Best ${Math.round(progress.bestAccuracy * 100)}%`, `最佳 ${Math.round(progress.bestAccuracy * 100)}%`)}</li>}
+            {progress && <li>{tr(`${progress.runs} run${progress.runs === 1 ? '' : 's'}`, `做過 ${progress.runs} 次`)}</li>}
           </ul>
-          {!navigator.onLine && <p className="note">Needs a connection (save Book {book} offline to use it anywhere).</p>}
+          {!navigator.onLine && <p className="note">{tr(`Needs a connection (save Book ${book} offline to use it anywhere).`, `需要網路（把第 ${book} 冊存到離線，就能隨處使用）。`)}</p>}
           {resume ? (
             <div className="done-actions">
               <button className="primary" onClick={() => { setResumeIntent(lessonKey(book, lesson), 'resume'); onGuided(book, lesson) }}>{resumeLabel(resume)}</button>
@@ -99,7 +102,7 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
                   setResumeIntent(lessonKey(book, lesson), 'fresh')
                   onGuided(book, lesson)
                 }}
-              >Start over</button>
+              >{BUTTONS.startOver}</button>
             </div>
           ) : (
             <button className="primary" onClick={() => onGuided(book, lesson)}>{progress ? BUTTONS.doAgain : BUTTONS.startLesson}</button>
@@ -124,13 +127,13 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
           const refresh = showMastery && needsRefresh(w.repeatOf ?? w.id, cards)
           return (
             <li key={w.id}>
-              <button className="play small" onClick={() => playWord(w)} aria-label={`Play ${w.hanzi}`}>▶</button>
+              <button className="play small" onClick={() => playWord(w)} aria-label={STUDY.play(w.hanzi)}>▶</button>
               <div className="word-main">
                 <span className="hanzi-sm" lang="zh-TW">{w.hanzi}</span>
                 <Reading pinyin={w.pinyin} />
               </div>
               <div className="word-english">{w.english}</div>
-              {s && <span className={`status status-${s}`}>{s}</span>}
+              {s && <span className={`status status-${s}`}>{s === 'learned' ? tr('learned', '學會了') : tr('learning', '學習中')}</span>}
               {showMastery && (
                 <div className="word-level">
                   <LevelPips level={level} showName />

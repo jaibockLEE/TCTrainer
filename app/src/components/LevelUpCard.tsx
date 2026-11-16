@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { tr } from '../lib/i18n'
 import { playSfx } from '../lib/sfx'
 import { levelUpText, type LevelLike } from './xpView'
 import './xp.css'
@@ -18,10 +19,10 @@ export function LevelUpCard({ from, to, onClose }: { from: LevelLike; to: LevelL
   return (
     <div className="levelup-card">
       <div className="levelup-text">
-        <strong className="levelup-title"><span aria-hidden="true">★ </span>Level up! {title}</strong>
+        <strong className="levelup-title"><span aria-hidden="true">★ </span>{tr('Level up!', '升級了！')} {title}</strong>
         <span className="levelup-body">{body}</span>
       </div>
-      <button type="button" className="secondary levelup-close" onClick={onClose} aria-label="Dismiss level up message">Dismiss</button>
+      <button type="button" className="secondary levelup-close" onClick={onClose} aria-label={tr('Dismiss level up message', '關閉升級訊息')}>{tr('Dismiss', '關閉')}</button>
     </div>
   )
 }

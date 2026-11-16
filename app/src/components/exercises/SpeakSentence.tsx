@@ -6,6 +6,8 @@ import type { SentenceItem } from '../../lib/sentences'
 import { SpeakLine } from '../lesson/steps/SpeakLine'
 import { speakAnswer } from '../../lib/lesson/answerAudio'
 import { ContinueButton } from './common'
+import { tr } from '../../lib/i18n'
+import { STUDY } from '../../lib/l10n/study'
 
 type Step = Extract<ExerciseStep, { type: 'speak-line' }>
 
@@ -53,8 +55,10 @@ export function SpeakSentence({ item, onFinish, onSkip }: {
       </div>
       {verdict && (
         <div className="next-area">
-          <p className="next-review" role="status">{verdict.correct ? 'Well done. That counts as a pass.' : verdict.partial ? 'Almost there. This line will come back another day.' : 'Not yet. This line will come back another day.'}</p>
-          <ContinueButton onClick={() => onFinish({ passed: verdict.correct })} label="Next →" />
+          <p className="next-review" role="status">{verdict.correct
+            ? tr('Well done. That counts as a pass.', '做得好，這次算通過。')
+            : verdict.partial ? tr('Almost there. This line will come back another day.', '差一點了。這句之後會再出現。') : tr('Not yet. This line will come back another day.', '還不行。這句之後會再出現。')}</p>
+          <ContinueButton onClick={() => onFinish({ passed: verdict.correct })} label={STUDY.next} />
         </div>
       )}
     </>

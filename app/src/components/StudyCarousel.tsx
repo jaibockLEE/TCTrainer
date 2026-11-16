@@ -109,7 +109,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
       >
         {/* Slides that are not showing are inert: out of the tab order and the accessibility tree (arrows, dots and the arrow keys move between them). */}
         {slides.map((s, i) => (
-          <div key={s} className="car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} data-slide={isFocusSlide(s) ? 'focus' : s} inert={count > 1 && i !== at}>
+          <div key={s} className="car-slide" role="group" aria-roledescription="slide" aria-label={tr(`${i + 1} of ${count}`, `第 ${i + 1} 張，共 ${count} 張`)} data-slide={isFocusSlide(s) ? 'focus' : s} inert={count > 1 && i !== at}>
             {isFocusSlide(s) ? (
               <FocusCard slide groupId={s.slice(6)} groupName={focus.find((g) => g.id === s.slice(6))?.name} lessons={focus.find((g) => g.id === s.slice(6))?.lessons ?? []} index={index} onGuided={onGuided} />
             ) : s === 'goal' ? (
@@ -126,7 +126,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                       </span>
                       {showMastery && <span className="practice-pct" aria-label={tr(`Mastery ${Math.round(pct)} percent`, `熟練度 ${Math.round(pct)}%`)}>{formatPct(pct)}</span>}
                       <button type="button" className="secondary practice-go" onClick={() => onGuided(e.book, e.lesson)}>
-                        {tr('Practice', '練習')}<span className="guided-sr"> lesson: Book {e.book} lesson {e.lesson}, {e.title.en}</span>
+                        {tr('Practice', '練習')}<span className="guided-sr">{tr(` lesson: Book ${e.book} lesson ${e.lesson}, `, `：第 ${e.book} 冊第 ${e.lesson} 課，`)}{e.title.en}</span>
                       </button>
                     </li>
                   ))}
@@ -152,7 +152,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                   }}
                 >
                   {next.resume ? resumeLabel(next.resume) : next.allDone ? BUTTONS.doAgain : next.completed > 0 ? BUTTONS.continue : BUTTONS.start}
-                  <span className="guided-sr"> lesson: Book {entry.book} lesson {entry.lesson}, {entry.title.en}</span>
+                  <span className="guided-sr">{tr(` lesson: Book ${entry.book} lesson ${entry.lesson}, `, `：第 ${entry.book} 冊第 ${entry.lesson} 課，`)}{entry.title.en}</span>
                 </button>
                 {next.resume && (
                   <button
@@ -163,7 +163,7 @@ export function StudyCarousel({ index, progress, active, onGuided, onSeeAll, onC
                       onGuided(entry.book, entry.lesson)
                     }}
                   >
-                    {BUTTONS.startOver}<span className="guided-sr"> lesson: Book {entry.book} lesson {entry.lesson}</span>
+                    {BUTTONS.startOver}<span className="guided-sr">{tr(` lesson: Book ${entry.book} lesson ${entry.lesson}`, `：第 ${entry.book} 冊第 ${entry.lesson} 課`)}</span>
                   </button>
                 )}
                 {suggestion && (

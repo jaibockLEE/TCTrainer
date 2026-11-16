@@ -1,9 +1,11 @@
 import type { SpeechMatch, SpeechVerdict } from '../lib/speechMatch'
-import { PARTIAL_MIN, scoreAnnouncement, scoreCoach, scoreHeadline, scoreParts, type SpeechScore } from '../lib/speech/score'
+import { PARTIAL_MIN, type SpeechScore } from '../lib/speech/score'
+import { SCORE_TEXT } from '../lib/l10n/study'
+import { L, tr } from '../lib/i18n'
 import './SpeechResult.css'
 
 const MARK = { heard: '✓', 'sound-alike': '≈', missed: '✗' } as const
-const LABEL = { heard: 'heard', 'sound-alike': 'sounded like it', missed: 'not heard' } as const
+const LABEL = L({ heard: 'heard', 'sound-alike': 'sounded like it', missed: 'not heard' } as const, { heard: '聽到了', 'sound-alike': '聽起來很像', missed: '沒聽到' })
 
 /** The target text with every character marked by what speech recognition made of it (not by colour alone). */
 export function SpokenChars({ match }: { match: SpeechMatch }) {
@@ -36,23 +38,23 @@ export function SpeechResult({ words, verdict, score }: { words: SpeechMatch | n
       {words && (
         <>
           <SpokenChars match={words} />
-          <p className="sp-key" aria-hidden="true"><span>✓ heard</span><span>≈ sounded like it</span><span>✗ not heard</span></p>
+          <p className="sp-key" aria-hidden="true"><span>✓ {LABEL.heard}</span><span>≈ {LABEL['sound-alike']}</span><span>✗ {LABEL.missed}</span></p>
           <p className="sp-heard-text">
-            {/[\p{Script=Han}\d]/u.test(words.recognized) ? <>Heard: <span lang="zh-TW">{words.recognized}</span></> : 'No Chinese words were recognised.'}
+            {/[\p{Script=Han}\d]/u.test(words.recognized) ? <>{tr('Heard:', '聽到：')} <span lang="zh-TW">{words.recognized}</span></> : tr('No Chinese words were recognised.', '沒有認出任何中文字。')}
           </p>
         </>
       )}
       {scored ? (
         // The visible text uses middle dots; the hidden sentence is what a screen reader hears (the score and both parts).
         <div className="sp-score" role="status">
-          <p className={`sp-message ${tone}`} aria-hidden="true">{scoreHeadline(scored)}</p>
-          {scoreParts(scored) && <p className="sp-parts" aria-hidden="true">{scoreParts(scored)}</p>}
-          <span className="sp-sr">{scoreAnnouncement(scored)}</span>
-          <p className="sp-coach">{scoreCoach(scored)}</p>
+          <p className={`sp-message ${tone}`} aria-hidden="true">{SCORE_TEXT.headline(scored)}</p>
+          {SCORE_TEXT.parts(scored) && <p className="sp-parts" aria-hidden="true">{SCORE_TEXT.parts(scored)}</p>}
+          <span className="sp-sr">{SCORE_TEXT.announcement(scored)}</span>
+          <p className="sp-coach">{SCORE_TEXT.coach(scored)}</p>
         </div>
       ) : verdict.kind !== 'unmeasured' && <p className={`sp-message ${tone}`} role="status">{verdict.message}</p>}
       {words && words.missed > 0 && (
-        <p className="note small">Speech recognition depends on your browser and can miss words. A clear, steady pace helps.</p>
+        <p className="note small">{tr('Speech recognition depends on your browser and can miss words. A clear, steady pace helps.', '語音辨識要看瀏覽器，可能會漏掉字。說得清楚、穩定會比較好。')}</p>
       )}
     </div>
   )

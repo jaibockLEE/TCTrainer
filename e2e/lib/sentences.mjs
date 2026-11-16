@@ -511,4 +511,33 @@ async function sentenceBuild(ctx) {
   const off = await page.evaluate(() => [...document.querySelectorAll('.exercise')].find((b) => /Sentences/.test(b.textContent))?.disabled)
   check('Sentences: with no ticked lesson the row is disabled', off === true)
   await page.close()
+
+  // 繁體中文: the row (with and without a ticked lesson) and the session around the question (exit, progress, count, tags, Check).
+  const englishIn = (p, sel) => p.evaluate((sel) => [...document.querySelectorAll(sel)].flatMap((e) => {
+    const c = e.cloneNode(true)
+    c.querySelectorAll('[lang]').forEach((x) => x.remove())
+    const attrs = [c, ...c.querySelectorAll('*')].flatMap((x) => ['aria-label', 'title'].map((a) => x.getAttribute(a) ?? ''))
+    return `${c.textContent} ${attrs.join(' ')}`.match(/[A-Za-z]{3,}/g) ?? []
+  }), sel)
+  const zh = await newPage(ctx, { tag: 'SB-zh', width: 320, height: 640 })
+  await zh.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await zh.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), { activeLessons: [], uiLang: 'zh-TW' })
+  await zh.reload({ waitUntil: 'networkidle0' })
+  await zh.waitForSelector('.home[data-ready]')
+  await seedReturning(zh)
+  await zh.waitForSelector('.exercise-list')
+  const row = await zh.evaluate(() => [...document.querySelectorAll('.exercise')].find((b) => b.querySelector('strong')?.textContent === '句子')?.textContent)
+  check('zh: with no ticked lesson the Sentences row says 句子 … 請勾選一課', /句子/.test(row ?? '') && /請勾選一課/.test(row ?? ''), row ?? '')
+  await zh.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), { activeLessons: [env.target.id], autoplay: false, uiLang: 'zh-TW' })
+  await zh.reload({ waitUntil: 'networkidle0' })
+  await zh.waitForSelector('.exercise-list')
+  await zh.waitForFunction(() => [...document.querySelectorAll('.exercise')].some((b) => b.querySelector('strong')?.textContent === '句子' && !b.disabled), { timeout: 15000 })
+  await zh.evaluate(() => [...document.querySelectorAll('.exercise')].find((b) => b.querySelector('strong')?.textContent === '句子').click())
+  await zh.waitForSelector('.sb .st-tile', { timeout: 15000 })
+  const left = await englishIn(zh, '.sb .gl-top, .sb .card-tags, .sb .gl-footer')
+  const tags = (await text(zh, '.sb .card-tags')) ?? ''
+  check('zh: the Sentences session is Chinese around the question (還有 N 個, 句子, 第 N 冊 · 第 M 課, 檢查)', left.length === 0 && /句子/.test(tags) && /第 \d+ 冊 · 第 \d+ 課/.test(tags) && /還有 \d+ 個/.test((await text(zh, '.sb-count')) ?? '') && (await text(zh, '.gl-footer .primary')) === '檢查', `${tags} | ${left.join(' ')}`)
+  check('zh 320px: no horizontal overflow in the Sentences session', await zh.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+  await snap(zh, 'build-zh-320')
+  await zh.close()
 }

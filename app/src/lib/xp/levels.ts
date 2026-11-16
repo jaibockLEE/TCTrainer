@@ -1,16 +1,18 @@
 // Level curve: pure. Cumulative XP to reach level n is T(n) = 100 * n^1.5 rounded to the nearest 5.
 // Level 0 is where everyone starts (below T(1) = 100 XP). Levels and tiers are display only; they gate nothing.
+import { tr } from '../i18n'
+import { TIER_NAMES_ZH } from '../l10n/study'
 
 /** Last level with its own step; beyond it only total XP keeps counting. */
 export const MAX_LEVEL = 60
 
 /** Rank titles. `level` is the first level of the tier. Names are placeholders the owner may rename. */
 export const TIERS: readonly { readonly level: number; readonly name: string }[] = [
-  { level: 1, name: 'Seedling' },
-  { level: 8, name: 'Sprout' },
-  { level: 16, name: 'Bamboo' },
-  { level: 26, name: 'Pine' },
-  { level: 40, name: 'Plum blossom' },
+  { level: 1, name: tr('Seedling', TIER_NAMES_ZH[0]) },
+  { level: 8, name: tr('Sprout', TIER_NAMES_ZH[1]) },
+  { level: 16, name: tr('Bamboo', TIER_NAMES_ZH[2]) },
+  { level: 26, name: tr('Pine', TIER_NAMES_ZH[3]) },
+  { level: 40, name: tr('Plum blossom', TIER_NAMES_ZH[4]) },
 ]
 
 /** Cumulative XP needed to reach level n (n clamped to 0..MAX_LEVEL). */

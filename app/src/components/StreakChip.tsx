@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { streakNow } from '../lib/goal'
 import { XP_CHANGED_EVENT } from '../lib/xp/events'
 import { streakLabel } from './xpView'
+import { tr } from '../lib/i18n'
 import './streak.css'
 
 /** The streak counter in the header, next to the brand. The goal and streak rules live in lib/goal.ts and lib/streak.ts. */
@@ -21,7 +22,7 @@ export function StreakChip() {
   return (
     <span
       className={`streak-chip${s.lit ? ' lit' : ''}${s.days === 0 ? ' none' : ''}`} role="img" aria-label={streakLabel(s.days, s.lit, s.freezes)}
-      title={`Best streak: ${s.best} day${s.best === 1 ? '' : 's'}`} data-streak={s.days}
+      title={tr(`Best streak: ${s.best} day${s.best === 1 ? '' : 's'}`, `最長連續：${s.best} 天`)} data-streak={s.days}
     >
       <span className="flame" aria-hidden="true">🔥</span>
       <span className="streak-days" aria-hidden="true">{s.days}</span>

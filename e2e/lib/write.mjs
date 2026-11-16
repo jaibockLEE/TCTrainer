@@ -623,6 +623,48 @@ export async function write() {
   await page.close()
   await ctx.close()
 
+  // ---- Z: the Writing practice (Study > lesson page > 書寫) in 繁體中文, written to the end -------------------------------
+  console.log('-- Z: Writing practice in 繁體中文, 320px')
+  ctx = await env.browser.createBrowserContext()
+  page = await newPage(ctx, { tag: 'WZ', width: 320, height: 640 })
+  await fresh(page, { seed: false, settings: { uiLang: 'zh-TW', activeLessons: ['1-1'] } })
+  await page.waitForSelector('details.book')
+  await page.evaluate(() => {
+    document.getElementById('study-tab-lessons')?.click()
+    const d = [...document.querySelectorAll('details.book')].find((x) => x.querySelector('.book-name')?.textContent.trim() === '第 1 冊')
+    d.open = true
+    ;[...d.querySelectorAll('.lesson-open')].find((x) => x.querySelector('.lesson-name').textContent.trim() === '第 1 課').click()
+  })
+  await page.waitForSelector('.lesson-exercise', { timeout: 8000 })
+  await clickText(page, '書寫', '.lesson-exercise')
+  await page.waitForSelector('section.review .write-box svg', { timeout: 15000 })
+  await nap(page, 300, 800)
+  const englishIn = (sel) => page.evaluate((sel) => {
+    const c = document.querySelector(sel)?.cloneNode(true)
+    if (!c) return ['(missing)']
+    c.querySelectorAll('[lang], .reading, .english, .card-back .english').forEach((e) => e.remove())
+    const attrs = [...c.querySelectorAll('*')].flatMap((e) => ['aria-label', 'title'].map((a) => e.getAttribute(a) ?? ''))
+    return `${c.textContent} ${attrs.join(' ')}`.match(/[A-Za-z]{3,}/g) ?? []
+  }, sel)
+  const before = await englishIn('section.review')
+  check('Z: the Writing practice screen is Chinese (prompt, guide note, status, buttons, tags)', before.length === 0, before.join(' '))
+  check('Z: the prompt says 照著筆畫描字 and the button 示範筆順', /照著筆畫描字/.test((await text(page, 'section.review .prompt')) ?? '') && /示範筆順/.test((await text(page, 'section.review .compare')) ?? ''), (await text(page, 'section.review .card')) ?? '')
+  check('Z 320px: no horizontal overflow while writing', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+  await snap(page, 'zh-practice-320')
+  const chars = await page.$$eval('.write-progress .write-slot', (s) => s.map((x) => x.textContent))
+  for (const [i, c] of chars.entries()) {
+    await page.waitForFunction((i) => document.querySelectorAll('.write-progress .write-slot')[i]?.classList.contains('current'), { timeout: 8000 }, i).catch(() => {})
+    await nap(page, 200, 500)
+    await trace(page, c)
+  }
+  const graded = await page.waitForSelector('section.review .verdict', { timeout: 15000 }).then(() => true, () => false)
+  const after = await englishIn('section.review')
+  const verdict = (await text(page, 'section.review .verdict')) ?? ''
+  check('Z: after writing, the verdict, "comes back" note and Next are Chinese', graded && after.length === 0 && /後會再出現/.test((await text(page, '.next-review')) ?? '') && /下一個/.test((await text(page, 'button.show')) ?? ''), `${verdict} | ${after.join(' ')}`)
+  await snap(page, 'zh-practice-done-320')
+  await page.close()
+  await ctx.close()
+
   const mine = errors.slice(errorsBefore)
   check('no console or page errors during the writing suite', mine.length === 0, mine.slice(0, 3).join(' | '))
 }

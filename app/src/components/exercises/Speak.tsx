@@ -17,6 +17,8 @@ import { WordCheckNotice } from '../WordCheckNotice'
 import { useSpeechDenied } from '../../lib/wordCheck'
 import { ToneChart } from '../ToneChart'
 import { AnswerButtons, ContinueButton, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
+import { tr } from '../../lib/i18n'
+import { STUDY } from '../../lib/l10n/study'
 
 type Phase = 'ready' | 'recording' | 'review'
 type ToneState =
@@ -95,7 +97,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
       else capture.current.cancel()
     } catch (e) {
       if (!alive.current) return
-      setMicError(micErrorMessage(e, 'Could not use the microphone. Check that this site is allowed to use it, or just say the word out loud and tap "Show answer".'))
+      setMicError(micErrorMessage(e, tr('Could not use the microphone. Check that this site is allowed to use it, or just say the word out loud and tap "Show answer".', '無法使用麥克風。請確認這個網站可以使用麥克風，或直接把字念出來，再點「顯示答案」。')))
       setMicFails((n) => n + 1)
       // Never stay on a stale review or recording screen after a failed attempt.
       setPhase('ready')
@@ -194,111 +196,112 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   return (
     <>
       <div className="card">
-        <p className="prompt">Say this word out loud</p>
+        <p className="prompt">{tr('Say this word out loud', '把這個字念出來')}</p>
         <div className="card-front compact">
           <div className="hanzi" lang="zh-TW">{word.hanzi}</div>
           {phase !== 'review' && (
             hint ? <Reading pinyin={word.pinyin} className="big" />
-              : <button className="link" onClick={() => setHint(true)}>Not sure? Show the pronunciation</button>
+              : <button className="link" onClick={() => setHint(true)}>{tr('Not sure? Show the pronunciation', '不確定嗎？顯示發音')}</button>
           )}
         </div>
 
         {phase === 'ready' && canRecord && (
-          <button className="record" onClick={startRecording} aria-label="Start recording">
-            <span className="record-dot" /> Record
+          <button className="record" onClick={startRecording} aria-label={tr('Start recording', '開始錄音')}>
+            <span className="record-dot" /> {tr('Record', '錄音')}
           </button>
         )}
         {phase === 'ready' && canRecord && micError && micFails >= 2 && (
-          <button className="secondary reset-mic" onClick={resetMicrophone}>Reset microphone</button>
+          <button className="secondary reset-mic" onClick={resetMicrophone}>{tr('Reset microphone', '重設麥克風')}</button>
         )}
         {phase === 'ready' && <WordCheckNotice quietIfUnsupported />}
         {noSpeech && phase === 'ready' && (
-          <p className="note">Didn't hear anything. Tap Record and say the word, a little closer to the microphone.</p>
+          <p className="note">{tr("Didn't hear anything. Tap Record and say the word, a little closer to the microphone.", '沒有聽到聲音。點「錄音」再念一次，離麥克風近一點。')}</p>
         )}
         {phase === 'recording' && (
           <div className="recording-panel">
-            <p className="note listening">Listening… it stops by itself when you finish.</p>
+            <p className="note listening">{tr('Listening… it stops by itself when you finish.', '正在聽…你說完就會自動停止。')}</p>
             <div className="mic-level" aria-hidden="true"><span style={{ width: `${Math.round(level * 100)}%` }} /></div>
-            <button className="record recording" onClick={stopRecording} aria-label="Stop recording">
-              <span className="record-dot" /> Stop
+            <button className="record recording" onClick={stopRecording} aria-label={tr('Stop recording', '停止錄音')}>
+              <span className="record-dot" /> {tr('Stop', '停止')}
             </button>
           </div>
         )}
         {micError && <p className="note">{micError}</p>}
-        {!canRecord && phase === 'ready' && <p className="note">This browser can't record audio. Say the word out loud, then show the answer.</p>}
+        {!canRecord && phase === 'ready' && <p className="note">{tr("This browser can't record audio. Say the word out loud, then show the answer.", '這個瀏覽器不能錄音。把字念出來，再看答案。')}</p>}
 
         {phase === 'review' && (
           <>
             <WordAnswer word={word} showHanzi={false} showPlay={false} />
 
-            {clip && tones.status === 'analyzing' && <p className="note">Checking your tones…</p>}
+            {clip && tones.status === 'analyzing' && <p className="note">{tr('Checking your tones…', '正在檢查你的聲調…')}</p>}
             {tones.status === 'done' && (
               tones.learner ? (
                 <>
                   <ToneChart expected={expected} learner={tones.learner} model={tones.model} />
-                  {gradedSyllables === 0 && <p className="note">Neutral-tone words aren't tone-checked. Compare by ear.</p>}
+                  {gradedSyllables === 0 && <p className="note">{tr("Neutral-tone words aren't tone-checked. Compare by ear.", '輕聲的字不檢查聲調，請用耳朵比較。')}</p>}
                   {calibration < CALIBRATION_RECORDINGS && (
                     <p className="note small">
-                      Getting to know your voice ({calibration}/{CALIBRATION_RECORDINGS} recordings). High and low tones get more accurate after a few more.
+                      {tr(`Getting to know your voice (${calibration}/${CALIBRATION_RECORDINGS} recordings). High and low tones get more accurate after a few more.`,
+                        `正在認識你的聲音（${calibration}/${CALIBRATION_RECORDINGS} 次錄音）。多錄幾次後，高音和低音會更準。`)}
                     </p>
                   )}
                 </>
               ) : (
-                <p className="note">Couldn't hear a clear voice in that recording. Try again a little louder, closer to the microphone.</p>
+                <p className="note">{tr("Couldn't hear a clear voice in that recording. Try again a little louder, closer to the microphone.", '這次錄音聽不清楚。請再試一次，大聲一點，離麥克風近一點。')}</p>
               )
             )}
 
             <div className="compare">
-              <button className="secondary" onClick={() => playWord(word)}>▶ Model</button>
-              {clip && <button className="secondary" onClick={playClip}>▶ You</button>}
-              <button className="secondary" onClick={tryAgain}>↺ Try again</button>
+              <button className="secondary" onClick={() => playWord(word)}>{tr('▶ Model', '▶ 示範')}</button>
+              {clip && <button className="secondary" onClick={playClip}>{tr('▶ You', '▶ 你的')}</button>}
+              <button className="secondary" onClick={tryAgain}>{tr('↺ Try again', '↺ 再試一次')}</button>
             </div>
 
-            {words && <SpeechResult words={words} verdict={{ ...verdict, message: words.pass ? 'The word came through.' : 'The word was not recognised. Try again, speaking a bit slower.' }} score={score} />}
+            {words && <SpeechResult words={words} verdict={{ ...verdict, message: words.pass ? tr('The word came through.', '聽得出這個字。') : tr('The word was not recognised. Try again, speaking a bit slower.', '沒有認出這個字。請再試一次，說慢一點。') }} score={score} />}
             {!words && score.used === 'tones' && <SpeechResult words={null} verdict={verdict} score={score} />}
             {canRecognize && !denied && (
               <div className="recognize">
-                {heard === 'listening' && <p className="note">Listening... say the word now.</p>}
+                {heard === 'listening' && <p className="note">{tr('Listening... say the word now.', '正在聽…現在把字念出來。')}</p>}
                 {heard !== 'listening' && !words && (
                   <>
-                    {heard && <p className="note small">{heard.outcome === 'separate' ? 'No words were recognised that time.' : 'The word was not checked while you were recording.'}</p>}
-                    <button className="link" onClick={checkWithRecognition}>Check the word with speech recognition</button>
+                    {heard && <p className="note small">{heard.outcome === 'separate' ? tr('No words were recognised that time.', '這次沒有認出任何字。') : tr('The word was not checked while you were recording.', '錄音的時候沒有檢查這個字。')}</p>}
+                    <button className="link" onClick={checkWithRecognition}>{tr('Check the word with speech recognition', '用語音辨識檢查這個字')}</button>
                   </>
                 )}
                 {heard !== 'listening' && words && !words.pass && (
-                  <button className="link" onClick={checkWithRecognition}>Check again by saying the word once more</button>
+                  <button className="link" onClick={checkWithRecognition}>{tr('Check again by saying the word once more', '再念一次，重新檢查')}</button>
                 )}
-                <p className="note small">Speech recognition is done by your browser's online service.</p>
+                <p className="note small">{tr("Speech recognition is done by your browser's online service.", '語音辨識是由瀏覽器的線上服務完成的。')}</p>
               </div>
             )}
             <WordCheckNotice />
             {autoGrade !== undefined && (
-              <p className="note">The tone check is a guide. If it got you wrong, correct it below.</p>
+              <p className="note">{tr('The tone check is a guide. If it got you wrong, correct it below.', '聲調檢查只是參考。如果判斷錯了，可以在下面更正。')}</p>
             )}
           </>
         )}
       </div>
       {phase === 'review' && (checking || autoGrade !== undefined
         ? (
-          <NextButton card={card} grade={checking ? undefined : grade} onGrade={give} label={partial ? 'Keep going →' : 'Next →'}>
+          <NextButton card={card} grade={checking ? undefined : grade} onGrade={give} label={partial ? tr('Keep going →', '繼續 →') : STUDY.next}>
             {!checking && partial && (
-              <p className="note small">Try again for a full pass, or keep going: this counts as partial credit.</p>
+              <p className="note small">{tr('Try again for a full pass, or keep going: this counts as partial credit.', '再試一次可以完全通過，或繼續下去：這次算部分分數。')}</p>
             )}
             {!checking && (
               override === null
                 ? <button className="link correction" onClick={() => setOverride(judgedWrong)}>
-                    {judgedWrong ? 'I said it right: count it as correct' : 'I got it wrong: count it as wrong'}
+                    {judgedWrong ? tr('I said it right: count it as correct', '我念對了：算我答對') : tr('I got it wrong: count it as wrong', '我念錯了：算我答錯')}
                   </button>
                 : <p className="correction-note">
-                    Counted as {override ? 'correct' : 'wrong'}.{' '}
-                    <button className="link" onClick={() => setOverride(null)}>Undo</button>
+                    {override ? tr('Counted as correct.', '已算答對。') : tr('Counted as wrong.', '已算答錯。')}{' '}
+                    <button className="link" onClick={() => setOverride(null)}>{tr('Undo', '復原')}</button>
                   </p>
             )}
           </NextButton>
         )
         // Nothing to judge (no recording, or neutral tones only): only the student knows.
-        : <AnswerButtons question="Did you say it right?" no="Not quite" yes="Yes" onAnswer={(yes) => onGrade(yes ? Rating.Good : Rating.Again)} />)}
-      {phase === 'ready' && <ContinueButton onClick={() => { setPhase('review'); playWord(word) }} label="Show answer" />}
+        : <AnswerButtons question={tr('Did you say it right?', '你念對了嗎？')} no={STUDY.notQuite} yes={STUDY.yes} onAnswer={(yes) => onGrade(yes ? Rating.Good : Rating.Again)} />)}
+      {phase === 'ready' && <ContinueButton onClick={() => { setPhase('review'); playWord(word) }} label={STUDY.showAnswer} />}
     </>
   )
 }

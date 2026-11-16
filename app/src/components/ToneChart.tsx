@@ -1,7 +1,11 @@
 import type { ToneAnalysis } from '../lib/tones/analyze'
 import type { ExpectedSyllable } from '../lib/tones/classify'
+import { tr } from '../lib/i18n'
 
-const TONE_NAMES: Record<number, string> = { 1: 'high', 2: 'rising', 3: 'low', 4: 'falling', 5: 'neutral' }
+const TONE_NAMES: Record<number, string> = tr(
+  { 1: 'high', 2: 'rising', 3: 'low', 4: 'falling', 5: 'neutral' },
+  { 1: '第一聲', 2: '第二聲', 3: '第三聲', 4: '第四聲', 5: '輕聲' },
+)
 
 const COL = 100
 const TOP = 7
@@ -38,7 +42,7 @@ export function ToneChart({ expected, learner, model }: Props) {
   const width = n * COL
   return (
     <figure className="tone-chart">
-      <svg viewBox={`0 0 ${width} ${HEIGHT}`} preserveAspectRatio="none" role="img" aria-label="Your pitch compared with the model voice">
+      <svg viewBox={`0 0 ${width} ${HEIGHT}`} preserveAspectRatio="none" role="img" aria-label={tr('Your pitch compared with the model voice', '你的音高和示範聲音的比較')}>
         <rect className="band-high" x={0} y={0} width={width} height={y(2)} />
         <rect className="band-low" x={0} y={y(-2)} width={width} height={HEIGHT - y(-2)} />
         {Array.from({ length: n - 1 }, (_, i) => (
@@ -53,17 +57,17 @@ export function ToneChart({ expected, learner, model }: Props) {
           return (
             <div key={i} className="tone-verdict">
               <span className={`tone-${e.tone} syl`}>{e.text}</span>
-              {e.written && <small className="sandhi" title="Said with tone 2 before another tone 3">said as tone 2</small>}
+              {e.written && <small className="sandhi" title={tr('Said with tone 2 before another tone 3', '在另一個第三聲前面念成第二聲')}>{tr('said as tone 2', '念成第二聲')}</small>}
               {!learner ? null
                 : s?.correct === true ? <span className="ok">✓ {TONE_NAMES[e.tone]}</span>
-                  : s?.correct === false ? <span className="bad">✗ sounded {TONE_NAMES[s.heard!]}</span>
-                    : <span className="skip">{e.tone === 5 ? 'not checked' : 'unclear'}</span>}
+                  : s?.correct === false ? <span className="bad">✗ {tr(`sounded ${TONE_NAMES[s.heard!]}`, `聽起來像${TONE_NAMES[s.heard!]}`)}</span>
+                    : <span className="skip">{e.tone === 5 ? tr('not checked', '不檢查') : tr('unclear', '不清楚')}</span>}
             </div>
           )
         })}
       </div>
       <figcaption>
-        <span className="key learner" /> You <span className="key model" /> Model
+        <span className="key learner" /> {tr('You', '你')} <span className="key model" /> {tr('Model', '示範')}
       </figcaption>
     </figure>
   )

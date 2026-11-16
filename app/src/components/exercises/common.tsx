@@ -9,6 +9,8 @@ import { playSfx } from '../../lib/sfx'
 import { nextReviewIn, type RateOptions } from '../../lib/srs'
 import type { Word } from '../../lib/vocab'
 import { Reading } from '../Reading'
+import { tr } from '../../lib/i18n'
+import { STUDY } from '../../lib/l10n/study'
 
 export interface ExerciseProps {
   card: StudyCard
@@ -26,7 +28,7 @@ export function useVerdictSound(grade: Grade | undefined, silent = false) {
 
 /** When the word comes back, in words, for the grade the app gave. */
 export function NextReview({ card, grade }: { card: StudyCard; grade: Grade }) {
-  return <p className="next-review">Comes back in {describeInterval(nextReviewIn(card, grade))}</p>
+  return <p className="next-review">{tr(`Comes back in ${describeInterval(nextReviewIn(card, grade))}`, `${describeInterval(nextReviewIn(card, grade))}後會再出現`)}</p>
 }
 
 /**
@@ -34,7 +36,7 @@ export function NextReview({ card, grade }: { card: StudyCard; grade: Grade }) {
  * says when the word comes back. While `grade` is unknown (still checking),
  * the button waits.
  */
-export function NextButton({ card, grade, onGrade, pendingLabel = 'Checking…', label = 'Next →', children }: {
+export function NextButton({ card, grade, onGrade, pendingLabel = tr('Checking…', '檢查中…'), label = STUDY.next, children }: {
   card: StudyCard
   grade: Grade | undefined
   onGrade: (g: Grade) => void
@@ -87,7 +89,7 @@ export function AnswerButtons({ question, no, yes, onAnswer: rawOnAnswer }: {
 }
 
 /** A single wide button that also responds to Enter / Space. */
-export function ContinueButton({ onClick, label = 'Continue', disabled = false }: { onClick: () => void; label?: string; disabled?: boolean }) {
+export function ContinueButton({ onClick, label = tr('Continue', '繼續'), disabled = false }: { onClick: () => void; label?: string; disabled?: boolean }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // Leave Enter / Space to a focused button (e.g. "Try again") or link.
@@ -108,13 +110,13 @@ export function ContinueButton({ onClick, label = 'Continue', disabled = false }
 /** The full word: characters, pronunciation, meaning and a play button. */
 export function WordAnswer({ word, showHanzi = true, showPlay = true }: { word: Word; showHanzi?: boolean; showPlay?: boolean }) {
   return (
-    <div className="card-back" tabIndex={-1} role="group" aria-label="Answer">
+    <div className="card-back" tabIndex={-1} role="group" aria-label={STUDY.answer}>
       {showHanzi && <div className="hanzi" lang="zh-TW">{word.hanzi}</div>}
       <Reading pinyin={word.pinyin} className="big" />
       <div className="english">{word.english}</div>
       {showPlay && (
-        <button className="play" onClick={(e) => { e.stopPropagation(); playWord(word) }} aria-label="Play audio">
-          ▶ Listen
+        <button className="play" onClick={(e) => { e.stopPropagation(); playWord(word) }} aria-label={STUDY.playAudio}>
+          {STUDY.listen}
         </button>
       )}
     </div>

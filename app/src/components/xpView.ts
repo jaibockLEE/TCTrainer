@@ -1,4 +1,5 @@
 // Pure view helpers for the XP UI: text, fractions and the count-up. No React, no storage.
+import { tr } from '../lib/i18n'
 
 /** The parts of levelFor(xp) the UI needs. */
 export interface LevelLike {
@@ -36,21 +37,21 @@ export function levelFraction(lv: LevelLike): number {
 
 /** "Level 7 · Sprout"; below level 1 (levelFor gives level 0) it reads "Getting started · Seedling". */
 export function levelTitle(lv: LevelLike): string {
-  return `${lv.level < 1 ? 'Getting started' : `Level ${lv.level}`} · ${lv.tier}`
+  return `${lv.level < 1 ? tr('Getting started', '剛開始') : tr(`Level ${lv.level}`, `第 ${lv.level} 級`)} · ${lv.tier}`
 }
 
 export function xpBarModel(xp: number, lv: LevelLike): XpBarModel {
   const heading = levelTitle(lv)
   if (lv.atMax) {
-    const detail = `${xp} XP total`
-    return { heading, detail, fraction: 1, now: 1, max: 1, valueText: `${heading}, ${detail}` }
+    const detail = tr(`${xp} XP total`, `總共 ${xp} XP`)
+    return { heading, detail, fraction: 1, now: 1, max: 1, valueText: `${heading}${SEP}${detail}` }
   }
   const fresh = xp <= 0
   const detail = fresh
-    ? `Your first level is ${lv.span} XP: one lesson gets you there`
-    : `${lv.toNext} XP to level ${lv.level + 1}`
+    ? tr(`Your first level is ${lv.span} XP: one lesson gets you there`, `第一級需要 ${lv.span} XP：上一課就能達到`)
+    : tr(`${lv.toNext} XP to level ${lv.level + 1}`, `再 ${lv.toNext} XP 升到第 ${lv.level + 1} 級`)
   const fraction = fresh ? ENDOWED_FRACTION : levelFraction(lv)
-  return { heading, detail, fraction, now: lv.into, max: lv.span, valueText: `${heading}, ${fresh ? 'no XP yet. ' : ''}${detail}` }
+  return { heading, detail, fraction, now: lv.into, max: lv.span, valueText: `${heading}${SEP}${fresh ? tr('no XP yet. ', '還沒有 XP。') : ''}${detail}` }
 }
 
 export interface RingModel {
@@ -66,14 +67,18 @@ export interface RingModel {
 /** The level ring: the number, how far round it is, and the sentence for assistive tech (never just the colour). */
 export function ringModel(xp: number, lv: LevelLike): RingModel {
   const m = xpBarModel(xp, lv)
-  const name = lv.level < 1 ? 'Getting started' : `Level ${lv.level}`
-  return { level: lv.level, fraction: m.fraction, now: m.now, max: m.max, valueText: `${name}, ${m.valueText.slice(m.heading.length + 2)}` }
+  const name = lv.level < 1 ? tr('Getting started', '剛開始') : tr(`Level ${lv.level}`, `第 ${lv.level} 級`)
+  return { level: lv.level, fraction: m.fraction, now: m.now, max: m.max, valueText: `${name}${SEP}${m.valueText.slice(m.heading.length + SEP.length)}` }
 }
 
 /** Accessible name of the header streak counter: "5 day streak", or a calm "No streak yet". */
 export function streakLabel(days: number, lit: boolean, freezes = 0): string {
-  const parts = [days > 0 ? `${days} day streak` : 'No streak yet', days > 0 && !lit ? "today's goal not done yet" : '', freezes > 0 ? `${freezes} streak freeze saved` : '']
-  return parts.filter(Boolean).join(', ')
+  const parts = [
+    days > 0 ? tr(`${days} day streak`, `連續 ${days} 天`) : tr('No streak yet', '還沒有連續天數'),
+    days > 0 && !lit ? tr("today's goal not done yet", '今天的目標還沒完成') : '',
+    freezes > 0 ? tr(`${freezes} streak freeze saved`, `存了 ${freezes} 個連續保護`) : '',
+  ]
+  return parts.filter(Boolean).join(SEP)
 }
 
 export interface WeekBoxModel {
@@ -90,6 +95,8 @@ export interface WeekBoxModel {
 }
 
 const xpText = (n: number) => Math.round(Number.isFinite(n) ? n : 0).toLocaleString('en-US')
+/** The comma between spoken parts ("Level 3, 40 XP to level 4"). */
+const SEP = tr(', ', '，')
 
 /** The weekly part of the XP box. `suggestion` is only a guide and is never applied for the learner. */
 export function weekBoxModel(xp: number, goal: number | null, suggestion: number | null): WeekBoxModel {
@@ -99,19 +106,23 @@ export function weekBoxModel(xp: number, goal: number | null, suggestion: number
     const met = week >= goal
     return {
       kind: met ? 'met' : 'goal',
-      label: met ? 'Weekly goal met' : `This week ${xpText(week)} / ${xpText(goal)} XP`,
+      label: met ? tr('Weekly goal met', '本週目標達成') : tr(`This week ${xpText(week)} / ${xpText(goal)} XP`, `本週 ${xpText(week)} / ${xpText(goal)} XP`),
       fraction: clamp01(week / goal), now: shown, max: goal,
-      valueText: met ? `Weekly goal met: ${xpText(week)} XP this week` : `${xpText(shown)} of ${xpText(goal)} XP this week`,
+      valueText: met
+        ? tr(`Weekly goal met: ${xpText(week)} XP this week`, `本週目標達成：本週 ${xpText(week)} XP`)
+        : tr(`${xpText(shown)} of ${xpText(goal)} XP this week`, `本週 ${xpText(shown)} / ${xpText(goal)} XP`),
       hint: '',
     }
   }
   const sug = suggestion !== null && suggestion > 0 ? suggestion : null
   return {
     kind: 'open',
-    label: `This week ${xpText(week)} XP`,
+    label: tr(`This week ${xpText(week)} XP`, `本週 ${xpText(week)} XP`),
     fraction: sug ? clamp01(week / sug) : null, now: sug ? Math.min(week, sug) : week, max: sug ?? Math.max(1, week),
-    valueText: sug ? `${xpText(week)} XP this week, about ${xpText(sug)} suggested` : `${xpText(week)} XP this week, no weekly goal set`,
-    hint: sug ? `No goal set. About ${xpText(sug)} XP would suit you.` : 'No weekly goal set.',
+    valueText: sug
+      ? tr(`${xpText(week)} XP this week, about ${xpText(sug)} suggested`, `本週 ${xpText(week)} XP，建議大約 ${xpText(sug)}`)
+      : tr(`${xpText(week)} XP this week, no weekly goal set`, `本週 ${xpText(week)} XP，沒有設定每週目標`),
+    hint: sug ? tr(`No goal set. About ${xpText(sug)} XP would suit you.`, `還沒設定目標。大約 ${xpText(sug)} XP 很適合你。`) : tr('No weekly goal set.', '沒有設定每週目標。'),
   }
 }
 
@@ -131,8 +142,8 @@ export function runXpModel(startXp: number, endXp: number, from: LevelLike, to: 
 export function levelUpText(from: LevelLike, to: LevelLike): { title: string; body: string } {
   const title = levelTitle(to)
   const body = to.tier !== from.tier
-    ? `You are now a ${to.tier}. That is a new rank, earned by the words you have practiced.`
-    : `You reached level ${to.level}. Nice work.`
+    ? tr(`You are now a ${to.tier}. That is a new rank, earned by the words you have practiced.`, `你現在是「${to.tier}」了。這是新的等級，是你練習單字得來的。`)
+    : tr(`You reached level ${to.level}. Nice work.`, `你升到第 ${to.level} 級了，做得好。`)
   return { title, body }
 }
 

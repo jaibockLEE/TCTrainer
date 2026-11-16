@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { isIos } from '../lib/platform'
 import { useSettings } from '../lib/settings'
+import { tr } from '../lib/i18n'
 import { recognitionSupported } from '../lib/voice'
 import { clearSpeechDenied, enableWordCheck, useSpeechDenied, wordCheckView } from '../lib/wordCheck'
 
@@ -19,12 +20,12 @@ export function WordCheckNotice({ quietIfUnsupported = false }: { quietIfUnsuppo
       <p className="note small wc-text" role="status">{view.text}</p>
       {view.kind === 'off' && (
         <button type="button" className="secondary wc-enable" onClick={() => { enableWordCheck(); setJustEnabled(true) }}>
-          Turn on word checking
+          {tr('Turn on word checking', '開啟檢查字詞')}
         </button>
       )}
       {view.kind === 'denied' && (
         <button type="button" className="link wc-retry" onClick={() => { clearSpeechDenied(); setJustEnabled(false) }}>
-          Try word checking again
+          {tr('Try word checking again', '再試一次檢查字詞')}
         </button>
       )}
     </div>

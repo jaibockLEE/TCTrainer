@@ -59,7 +59,7 @@ export function FocusCard({ group, lessons: given, groupId, groupName, index: gi
               {entry && (
                 <button
                   type="button" className="primary lb-practise" onClick={() => onGuided(entry.book, entry.lesson)}
-                  aria-label={`Practice this lesson: ${lessonLabelPlain(id)}`}
+                  aria-label={tr(`Practice this lesson: ${lessonLabelPlain(id)}`, `練習這一課：${lessonLabelPlain(id)}`)}
                 >{BUTTONS.practiceThisLesson}</button>
               )}
             </li>

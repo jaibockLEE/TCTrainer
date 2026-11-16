@@ -2,6 +2,7 @@
 // rate themselves. Easy is never given automatically: it stretches the next
 // interval a lot, and a guessed Easy makes words easy to forget.
 import { Rating, type Grade } from 'ts-fsrs'
+import { isZh } from './i18n'
 
 /** A right answer that took longer than this is graded Hard (it was shaky). */
 export const SLOW_ANSWER_MS = 8000
@@ -87,8 +88,10 @@ export function gradeWriting(r: WriteResult): Grade | undefined {
 }
 
 /** "10 minutes", "3 days": for telling the student when a word comes back. */
+const ZH_UNITS: Record<string, string> = { minute: '分鐘', hour: '小時', day: '天', month: '個月', year: '年' }
+
 export function describeInterval(ms: number): string {
-  const unit = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+  const unit = (n: number, word: string) => (isZh ? `${n} ${ZH_UNITS[word]}` : `${n} ${word}${n === 1 ? '' : 's'}`)
   const min = Math.max(1, Math.round(ms / 60000))
   if (min < 60) return unit(min, 'minute')
   const h = Math.round(min / 60)

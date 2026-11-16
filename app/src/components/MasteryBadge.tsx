@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import type { Badge } from '../lib/mastery'
 import { MAX_LEVEL, formatPct, levelLabel, levelName, masterySpoken, masteryText } from './masteryView'
 import './mastery.css'
@@ -37,8 +38,8 @@ export function MasteryBadge({ pct, badge = null, variant = 'card' }: { pct: num
       </svg>
       <span className="mb-text" aria-hidden="true">
         <strong>{masteryText(pct)}</strong>
-        <small className="mb-plain">How well you know this lesson</small>
-        {mastered && <span className="mb-mastered"><CheckIcon /> Mastered</span>}
+        <small className="mb-plain">{tr('How well you know this lesson', '你對這一課的熟悉程度')}</small>
+        {mastered && <span className="mb-mastered"><CheckIcon /> {tr('Mastered', '已熟練')}</span>}
       </span>
     </div>
   )
@@ -59,5 +60,5 @@ export function LevelPips({ level, showName = false }: { level: number; showName
 
 /** Neutral chip for a word whose memory is due a top-up. */
 export function RefreshChip() {
-  return <span className="refresh-chip" data-refresh>Ready for a refresh</span>
+  return <span className="refresh-chip" data-refresh>{tr('Ready for a refresh', '可以複習一下了')}</span>
 }

@@ -206,6 +206,7 @@ export async function mastery() {
   check('off: the lesson page has no badge, no pips and no refresh chip', !(await exists(page, '[data-mastery-badge]')) && !(await exists(page, '.level-pips')) && !(await exists(page, '[data-refresh]')))
   await ctx.close()
   await practiceSlide()
+  await masteryChinese()
 
   // ---- layout: 390 and 320, light and dark -----------------------------------------------------
   for (const [w, h] of [[390, 844], [320, 640]]) {
@@ -246,6 +247,47 @@ async function seedLessons(page, ids) {
       tx.onerror = () => rej(tx.error)
     }
   }), ids)
+}
+
+/** 繁體中文: the suggestion line, the mini percents, a lesson page with level names and the refresh chip, the Progress section. */
+async function masteryChinese() {
+  console.log('\n== Mastery: in 繁體中文 ==')
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'MZ', width: 320, height: 640 })
+  await fresh(page, { dailyGoal: 40, uiLang: 'zh-TW' })
+  const suggest = ((await text(page, '[data-testid="mastery-suggestion"]')) ?? '').trim()
+  check('zh: the suggestion reads 加強第 N 冊第 M 課（熟練度 N%）', /^加強第 \d+ 冊第 \d+ 課（熟練度 \d+%）$/.test(suggest), suggest)
+  const r43 = await page.evaluate(() => document.querySelector('input[aria-label="學習第 4 冊第 3 課"]')?.closest('li')?.querySelector('[data-mastery-mini]')?.getAttribute('aria-label'))
+  check('zh: the mini percent is spoken as 熟練度 50%', r43 === '熟練度 50%', String(r43))
+  // The lesson page: the badge, each word's level name and the refresh chip.
+  await studyTab(page, 'lessons')
+  await page.evaluate(() => {
+    const d = [...document.querySelectorAll('details.book')].find((x) => x.querySelector('.book-name')?.textContent.trim() === '第 4 冊')
+    d.open = true
+    ;[...d.querySelectorAll('.lesson-open')].find((x) => x.querySelector('.lesson-name').textContent.trim() === '第 3 課').click()
+  })
+  await page.waitForSelector('.lesson-head')
+  await wait(600)
+  const names = await page.$$eval('.lp-name', (e) => [...new Set(e.map((x) => x.textContent))])
+  check('zh: words show their level in Chinese (新字 ... 熟練)', names.length >= 5 && names.every((n) => ['新字', '看過', '認得', '記得', '會寫', '熟練'].includes(n)), names.join(' '))
+  const pip = await page.$eval('.level-pips', (e) => e.getAttribute('aria-label')).catch(() => '')
+  check('zh: a word\'s level is spoken as 第 N 級（共 5 級）：name', /^第 \d 級（共 5 級）：\S+$/.test(pip ?? ''), pip ?? '')
+  check('zh: the refresh chip says 可以複習一下了', (await text(page, '[data-refresh]')) === '可以複習一下了', (await text(page, '[data-refresh]')) ?? '')
+  check('zh: the lesson badge says 熟練度 50%', /熟練度 50%/.test((await text(page, '[data-mastery-badge]')) ?? ''), (await text(page, '[data-mastery-badge]')) ?? '')
+  check('zh 320px: no horizontal overflow on the lesson page with mastery', await noOverflow(page))
+  await snap(page, 'zh-lesson-320')
+  // Progress: the mastery section with its key and both hidden tables.
+  await tab(page, '進度')
+  await page.waitForSelector('[data-section="mastery"]', { timeout: 5000 })
+  await wait(600)
+  const sect = await page.evaluate(() => {
+    const s = document.querySelector('[data-section="mastery"]')
+    const all = `${s.textContent} ${[...s.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')).join(' ')}`
+    return { book: s.querySelector('.mastery-book-head strong')?.textContent, key: [...s.querySelectorAll('.mastery-key li')].map((l) => l.textContent).join('|'), english: all.match(/[A-Za-z]{3,}/g) ?? [] }
+  })
+  check('zh: the Progress mastery section is Chinese (第 1 冊, the level key, charts and tables)', sect.book === '第 1 冊' && sect.key === '0 新字|1 看過|2 認得|3 記得|4 會寫|5 熟練' && sect.english.length === 0, JSON.stringify(sect))
+  await snap(page, 'zh-progress-320')
+  await ctx.close()
 }
 
 /** The "Practice a previous lesson" slide: finished lessons only, lowest mastery first, with the same launcher as the list. */

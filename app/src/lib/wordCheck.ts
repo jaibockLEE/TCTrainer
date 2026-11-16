@@ -4,6 +4,7 @@
 // breaking the recording.
 import { useSyncExternalStore } from 'react'
 import { getSettings, updateSettings } from './settings'
+import { tr } from './i18n'
 
 /** Recogniser errors that mean "not allowed here": permission, the service, or the microphone. */
 export const DENIED_ERRORS = new Set(['not-allowed', 'service-not-allowed', 'audio-capture'])
@@ -33,24 +34,29 @@ export interface WordCheckInput {
 /** The one honest note shown after turning word checking on. */
 export function enableNote(ios: boolean): string {
   return ios
-    ? 'iPhone will ask for speech-recognition permission once, and may play a short sound when it listens. You can turn this off in Settings.'
-    : 'Word checking is on. Your browser sends what you say to its online speech service. You can turn this off in Settings.'
+    ? tr('iPhone will ask for speech-recognition permission once, and may play a short sound when it listens. You can turn this off in Settings.',
+      'iPhone 會詢問一次語音辨識的權限，聽的時候可能會發出短短的聲音。你可以在設定裡關掉。')
+    : tr('Word checking is on. Your browser sends what you say to its online speech service. You can turn this off in Settings.',
+      '已開啟檢查字詞。瀏覽器會把你說的話傳給它的線上語音服務。你可以在設定裡關掉。')
 }
 
 /** Hint for a refused recogniser. Generic on purpose: the exact menus differ by device and version. */
 export function deniedHint(error: string, ios: boolean): string {
-  const base = 'Word checking was not allowed, so only your tones were checked this time. '
+  const base = tr('Word checking was not allowed, so only your tones were checked this time. ', '沒有允許檢查字詞，所以這次只檢查了你的聲調。')
   if (error === 'audio-capture') {
-    return base + 'Speech recognition could not use the microphone (another app or the recording may have it). You can try again, or turn word checking off in Settings.'
+    return base + tr('Speech recognition could not use the microphone (another app or the recording may have it). You can try again, or turn word checking off in Settings.',
+      '語音辨識無法使用麥克風（可能正被別的 App 或錄音使用）。你可以再試一次，或在設定裡關掉檢查字詞。')
   }
   return base + (ios
-    ? 'If iPhone asks for speech-recognition permission, choose Allow. If it did not ask, check this app\'s microphone and speech-recognition permissions in your iPhone settings. You can also turn word checking off in Settings here.'
-    : 'Check that this site is allowed to use the microphone and speech recognition in your browser\'s site settings. You can also turn word checking off in Settings here.')
+    ? tr('If iPhone asks for speech-recognition permission, choose Allow. If it did not ask, check this app\'s microphone and speech-recognition permissions in your iPhone settings. You can also turn word checking off in Settings here.',
+      '如果 iPhone 詢問語音辨識的權限，請選「允許」。如果沒有詢問，請到 iPhone 的設定裡檢查這個 App 的麥克風和語音辨識權限。你也可以在這裡的設定關掉檢查字詞。')
+    : tr('Check that this site is allowed to use the microphone and speech recognition in your browser\'s site settings. You can also turn word checking off in Settings here.',
+      '請到瀏覽器的網站設定，確認這個網站可以使用麥克風和語音辨識。你也可以在這裡的設定關掉檢查字詞。'))
 }
 
 export function wordCheckView(i: WordCheckInput): WordCheckView {
-  if (!i.supported) return { kind: 'unsupported', text: "Words can't be checked in this browser. Your tones are checked from the recording." }
-  if (!i.setting) return { kind: 'off', offer: true, text: 'Word checking is off. Your tones are checked from the recording.' }
+  if (!i.supported) return { kind: 'unsupported', text: tr("Words can't be checked in this browser. Your tones are checked from the recording.", '這個瀏覽器不能檢查字詞。會從錄音檢查你的聲調。') }
+  if (!i.setting) return { kind: 'off', offer: true, text: tr('Word checking is off. Your tones are checked from the recording.', '檢查字詞已關閉。會從錄音檢查你的聲調。') }
   if (i.error && DENIED_ERRORS.has(i.error)) return { kind: 'denied', offer: false, text: deniedHint(i.error, i.ios) }
   return { kind: 'on', text: i.justEnabled ? enableNote(i.ios) : null }
 }

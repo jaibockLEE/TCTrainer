@@ -6,6 +6,28 @@ import { ARTIFACTS, check, env, exists, newPage, openSettings, text, wait } from
 const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `progress-${name}.png`), fullPage: true })
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
 
+/**
+ * English words (3+ letters) left in a part of the screen, in its text and its labels (aria-label, title, aria-valuetext,
+ * placeholder, alt). `drop` removes lesson content first (English titles and meanings, pinyin, anything marked with a lang).
+ * "XP" and "TC Trainer" are allowed.
+ */
+const leftoverEnglish = (page, sel, drop = '') => page.evaluate((sel, drop, titles) => {
+  const roots = [...document.querySelectorAll(sel)]
+  if (!roots.length) return [`(nothing matches ${sel})`]
+  const out = []
+  for (const root of roots) {
+    const c = root.cloneNode(true)
+    c.querySelectorAll(`[lang], .reading, .pinyin${drop ? `, ${drop}` : ''}`).forEach((e) => e.remove())
+    const attrs = [...c.querySelectorAll('*'), c].flatMap((e) => ['aria-label', 'title', 'aria-valuetext', 'placeholder', 'alt'].map((a) => e.getAttribute(a) ?? ''))
+    let all = `${c.textContent} ${attrs.join(' ')}`.replace(/\bXP\b|TC Trainer/g, ' ')
+    for (const t of titles) all = all.split(t).join(' ')
+    out.push(...(all.match(/[A-Za-z]{3,}/g) ?? []))
+  }
+  return [...new Set(out)]
+}, sel, drop, env.index.map((e) => e.title?.en).filter(Boolean).sort((a, b) => b.length - a.length))
+/** Lesson content shown on the Study strip: English lesson titles. */
+const CONTENT = '.continue-title, .practice-text small, .lb-focus-name .note'
+
 /** Writes day records into the app's own database: `rows` is [{ ago: days before today, xp }]. */
 async function seedDays(page, rows) {
   await page.evaluate((rows) => new Promise((res, rej) => {
@@ -220,5 +242,36 @@ export async function progress() {
       await snap(p, `screen-${scheme}-${w}`)
       await c.close()
     }
+  }
+
+  // ---- 繁體中文: the XP box, the Study strip, Progress (bests, mastery, goal, both charts and their tables) and the goal picker ----
+  for (const [w, h] of [[390, 844], [320, 640]]) {
+    const c = await env.browser.createBrowserContext()
+    const p = await newPage(c, { tag: `PRzh${w}`, width: w, height: h })
+    await p.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await reloadWith(p, HISTORY, { weeklyXpGoal: 900, uiLang: 'zh-TW' })
+    const box = (await text(p, '.xp-card')) ?? ''
+    check(`zh ${w}px: the XP box is in Chinese (本週 ... / 900 XP, the rank and "再 ... XP 升到第 ... 級")`, /本週 [\d,]+ \/ 900 XP/.test(box) && /再 [\d,]+ XP 升到第 \d+ 級/.test(box), box)
+    const home = await leftoverEnglish(p, '#study-panel-today', CONTENT)
+    check(`zh ${w}px: no English left on Study > Today`, home.length === 0, home.join(' '))
+    check(`zh ${w}px: no horizontal overflow on Study > Today`, await noOverflow(p))
+    if (w === 320) await snap(p, 'zh-home-320')
+    await tab(p, '進度')
+    await p.waitForSelector('.progress-view', { timeout: 5000 })
+    await p.waitForSelector('[data-chart="weeks"]', { timeout: 5000 }).catch(() => {})
+    await wait(1200)
+    const heads = await p.$$eval('.progress-view .pv-h', (hs) => hs.map((x) => x.textContent))
+    check(`zh ${w}px: Progress headings are Chinese (個人最佳紀錄, 熟練度, 每週目標 ...)`, ['個人最佳紀錄', '熟練度', '每週目標'].every((t) => heads.includes(t)), heads.join(' | '))
+    const view = (await text(p, '.progress-view')) ?? ''
+    check(`zh ${w}px: Progress shows 最佳單日 / 最佳單週, 第 N 冊 and Chinese dates`, /最佳單日/.test(view) && /最佳單週/.test(view) && /第 1 冊/.test(view) && /\d+月\d+日/.test(view), view.slice(0, 300))
+    const prog = await leftoverEnglish(p, '.progress-view')
+    check(`zh ${w}px: no English left on Progress (text, chart labels, hidden tables)`, prog.length === 0, prog.join(' '))
+    check(`zh ${w}px: no horizontal overflow on Progress`, await noOverflow(p))
+    await snap(p, `zh-progress-${w}`)
+    await p.click('.pv-goal-change')
+    await p.waitForSelector('#settings-weekly-goal .pv-preset', { timeout: 5000 })
+    const picker = await leftoverEnglish(p, '#settings-weekly-goal')
+    check(`zh ${w}px: the weekly goal picker in Settings is Chinese`, picker.length === 0, picker.join(' '))
+    await c.close()
   }
 }

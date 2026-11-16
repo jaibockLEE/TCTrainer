@@ -20,6 +20,8 @@ import { ComboBadge } from './ComboBadge'
 import { AlmostSheet, FeedbackSheet } from './lesson/StepFrame'
 import { Mixed, type AnswerMeta } from './lesson/steps/common'
 import { WordOrder } from './lesson/steps/WordOrder'
+import { tr } from '../lib/i18n'
+import { STUDY } from '../lib/l10n/study'
 import './lesson/lesson.css'
 import './sentenceBuild.css'
 
@@ -136,16 +138,16 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
   }
 
   if (!items) {
-    return <section className="review-done"><p className="note" role="status">Getting your sentences ready…</p></section>
+    return <section className="review-done"><p className="note" role="status">{STUDY.sentencesReady}</p></section>
   }
 
   if (items.length === 0) {
     return (
       <section className="review-done sb-empty">
         <h1>{SKILL_DRILLS.sentences}</h1>
-        <p>No sentences to practice yet.</p>
-        <p className="note">Tick a lesson on the home screen. Its dialogue sentences show up here.</p>
-        <div className="done-actions"><button className="primary" onClick={onDone}>Back to home</button></div>
+        <p>{tr('No sentences to practice yet.', '還沒有可以練習的句子。')}</p>
+        <p className="note">{tr('Tick a lesson on the home screen. Its dialogue sentences show up here.', '在首頁勾選一課，它的對話句子就會出現在這裡。')}</p>
+        <div className="done-actions"><button className="primary" onClick={onDone}>{STUDY.backHome}</button></div>
       </section>
     )
   }
@@ -154,15 +156,15 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
     return (
       <section className="review-done">
         {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
-        <h1>All done</h1>
-        <p>{`You finished ${total} sentence${total === 1 ? '' : 's'}, ${right} right.`}</p>
+        <h1>{STUDY.allDone}</h1>
+        <p>{tr(`You finished ${total} sentence${total === 1 ? '' : 's'}, ${right} right.`, `你完成了 ${total} 個句子，答對 ${right} 個。`)}</p>
         {recap && !celebration && <GoalRecap progress={recap} />}
-        {noMore && <p className="note">That is every sentence from your ticked lessons for now. Tick another lesson for more.</p>}
+        {noMore && <p className="note">{tr('That is every sentence from your ticked lessons for now. Tick another lesson for more.', '勾選的課程裡的句子目前都練完了。再勾選一課就有更多句子。')}</p>}
         <div className="done-actions">
           {!noMore && (
-            <button className="primary" onClick={more} disabled={loadingMore}>{loadingMore ? 'Loading…' : 'Keep practicing'}</button>
+            <button className="primary" onClick={more} disabled={loadingMore}>{loadingMore ? STUDY.loading : STUDY.keepPracticing}</button>
           )}
-          <button className={noMore ? 'primary' : 'secondary'} onClick={onDone}>Back to home</button>
+          <button className={noMore ? 'primary' : 'secondary'} onClick={onDone}>{STUDY.backHome}</button>
         </div>
       </section>
     )
@@ -173,18 +175,18 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
     <div className="guided sb">
       {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
       <header className="gl-top">
-        <button type="button" className="ghost gl-exit" onClick={onDone} aria-label="End session">✕</button>
-        <div className="gl-bar" role="progressbar" aria-label="Sentences progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+        <button type="button" className="ghost gl-exit" onClick={onDone} aria-label={STUDY.endSession}>✕</button>
+        <div className="gl-bar" role="progressbar" aria-label={tr('Sentences progress', '句子練習的進度')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <span style={{ width: `${pct}%` }} />
         </div>
-        <span className="count sb-count">{items.length - at} left</span>
+        <span className="count sb-count">{STUDY.left(items.length - at)}</span>
       </header>
       <div className="gl-sr" role="status" aria-live="polite">{announce}</div>
       <div className="gl-body">
         <h1 className="sr-only">{SKILL_DRILLS.sentences}</h1>
         <div className="card-tags">
-          <span className="skill skill-speaking">sentence</span>
-          <span>Book {item.lesson.book} · Lesson {item.lesson.lesson}</span>
+          <span className="skill skill-speaking">{STUDY.sentenceTag}</span>
+          <span>{STUDY.bookLesson(item.lesson.book, item.lesson.lesson)}</span>
         </div>
         <Question key={`${item.key}#${tries}`} item={item} verdict={verdict} held={almost !== null} onAnswer={onAnswer} setCheckable={setCheckable} />
         {verdict && (
@@ -202,7 +204,7 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
         <SheetWithPlayer key={item.key} item={item} verdict={verdict} onContinue={next} />
       ) : (
         <div className="gl-footer">
-          <button type="button" className="primary gl-continue" disabled={!check.ready} onClick={check.check}>Check</button>
+          <button type="button" className="primary gl-continue" disabled={!check.ready} onClick={check.check}>{tr('Check', '檢查')}</button>
         </div>
       )}
     </div>

@@ -1,3 +1,5 @@
+import { tr } from '../lib/i18n'
+import { STUDY } from '../lib/l10n/study'
 import { levelHistogram, useMastery } from '../lib/mastery'
 import { BOOKS } from '../lib/vocab'
 import { LEVEL_NAMES, bookRows, bookRowSummary, countsSummary, formatPct, histogramModel, segmentWidths } from './masteryView'
@@ -14,18 +16,17 @@ export function MasterySection() {
 
   return (
     <section className="panel pv-panel" aria-labelledby="pv-mastery" data-section="mastery">
-      <h2 id="pv-mastery" className="pv-h">Mastery</h2>
+      <h2 id="pv-mastery" className="pv-h">{tr('Mastery', '熟練度')}</h2>
       <p className="note small mastery-explain">
-        Each word climbs six levels as you practice it on different days: New, Seen, Recognised, Recalled, Written, Mastered.
-        Levels never go down, so these numbers only ever grow.
+        {tr(`Each word climbs six levels as you practice it on different days: New, Seen, Recognised, Recalled, Written, Mastered. Levels never go down, so these numbers only ever grow.`, `每個單字在不同的日子練習後，會往上升六個等級：${LEVEL_NAMES.join('、')}。等級不會下降，所以這些數字只會增加。`)}
       </p>
 
-      <ul className="mastery-books" aria-label="Mastery by book">
+      <ul className="mastery-books" aria-label={tr('Mastery by book', '各冊熟練度')}>
         {rows.map((r) => (
           <li key={r.book} className="mastery-book" data-book={r.book}>
             <div className="mastery-book-head">
-              <strong>Book {r.book}</strong>
-              <span>{formatPct(r.pct)} · {r.total} words</span>
+              <strong>{STUDY.book(r.book)}</strong>
+              <span>{formatPct(r.pct)} · {tr(`${r.total} words`, `${r.total} 個單字`)}</span>
             </div>
             <div className="mastery-stack" role="img" aria-label={bookRowSummary(r)}>
               {segmentWidths(r.counts).map((w, i) => w > 0 && <i key={i} className={`s${i}`} style={{ width: `${w}%` }} />)}
@@ -54,23 +55,23 @@ export function MasterySection() {
             </g>
           ))}
         </svg>
-        <figcaption className="pv-legend"><span>Words at each level, all books</span></figcaption>
+        <figcaption className="pv-legend"><span>{tr('Words at each level, all books', '各級的單字（所有課本）')}</span></figcaption>
       </figure>
 
       <div className="pv-sr">
         <table data-table="mastery-levels">
           <caption>{m.summary}</caption>
-          <thead><tr><th scope="col">Level</th><th scope="col">Name</th><th scope="col">Words</th></tr></thead>
+          <thead><tr><th scope="col">{tr('Level', '等級')}</th><th scope="col">{tr('Name', '名稱')}</th><th scope="col">{tr('Words', '單字')}</th></tr></thead>
           <tbody>
             {LEVEL_NAMES.map((n, i) => <tr key={n}><th scope="row">{i}</th><td>{n}</td><td>{all[i]}</td></tr>)}
           </tbody>
         </table>
         <table data-table="mastery-books">
-          <caption>Mastery by book. {countsSummary(all)} overall.</caption>
-          <thead><tr><th scope="col">Book</th><th scope="col">Mastery</th>{LEVEL_NAMES.map((n) => <th key={n} scope="col">{n}</th>)}</tr></thead>
+          <caption>{tr(`Mastery by book. ${countsSummary(all)} overall.`, `各冊熟練度。全部：${countsSummary(all)}。`)}</caption>
+          <thead><tr><th scope="col">{tr('Book', '課本')}</th><th scope="col">{tr('Mastery', '熟練度')}</th>{LEVEL_NAMES.map((n) => <th key={n} scope="col">{n}</th>)}</tr></thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.book}><th scope="row">Book {r.book}</th><td>{formatPct(r.pct)}</td>{r.counts.map((c, i) => <td key={i}>{c}</td>)}</tr>
+              <tr key={r.book}><th scope="row">{STUDY.book(r.book)}</th><td>{formatPct(r.pct)}</td>{r.counts.map((c, i) => <td key={i}>{c}</td>)}</tr>
             ))}
           </tbody>
         </table>

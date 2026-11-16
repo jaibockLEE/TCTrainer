@@ -21,6 +21,8 @@ import { SETTINGS_FOCUS_KEY } from './settingsFocus'
 import { dueLabel, HEADINGS, HELP, lessonRowLabel, lessonRowName, STUDY_TABS, TERMS, weakLabel, type StudyTab } from '../lib/labels'
 import { studySections, studyStage, type StudyStage } from './studyModel'
 import { useFit } from '../lib/useFit'
+import { tr } from '../lib/i18n'
+import { STUDY } from '../lib/l10n/study'
 import './home-guided.css'
 
 // The Study sub-tab (Today, Practice, Lessons) is kept while the app is open: coming back from a lesson page or a session
@@ -31,7 +33,7 @@ let lastTab: StudyTab = 'today'
 const MASTERED_DAYS = 21
 
 function progressLabel(mastered: number, learned: number, learning: number, total: number) {
-  return `${mastered} mastered, ${learned} learned, ${learning} learning, of ${total} words`
+  return tr(`${mastered} mastered, ${learned} learned, ${learning} learning, of ${total} words`, `共 ${total} 個單字：${mastered} 個已熟練，${learned} 個學會了，${learning} 個學習中`)
 }
 
 interface Props {
@@ -100,7 +102,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
   /** A mixed session of what is due now, most overdue first; "more" continues with the next batch. */
   const startDue = async () => {
     const batch = await dueAll()
-    if (batch.length) onStart('Due words', batch, { onMore: () => dueAll() })
+    if (batch.length) onStart(STUDY.dueWords, batch, { onMore: () => dueAll() })
   }
 
   // Books with a ticked lesson start expanded (the first book when none is ticked). A book the learner opened or closed
@@ -183,7 +185,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
             {weakLabel(weak.length)}
           </button>
         </div>
-        {leeches > 0 && <p className="note">{leeches} card{leeches === 1 ? ' is' : 's are'} in your weak words that you keep missing.</p>}
+        {leeches > 0 && <p className="note">{tr(`${leeches} card${leeches === 1 ? ' is' : 's are'} in your weak words that you keep missing.`, `你的易錯字裡有 ${leeches} 張卡片常常答錯。`)}</p>}
       </section>}
       </div>
 
@@ -206,8 +208,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
                   <span className="exercise-counts">
                     {!s ? '…' : total ? (
                       <>
-                        {s.reviews > 0 && <span className="due">{s.reviews} due</span>}
-                        {s.fresh > 0 && <span className="new">{s.fresh} new</span>}
+                        {s.reviews > 0 && <span className="due">{tr(`${s.reviews} due`, `${s.reviews} 個到期`)}</span>}
+                        {s.fresh > 0 && <span className="new">{tr(`${s.fresh} new`, `${s.fresh} 個新字`)}</span>}
                       </>
                     ) : <span className="caught-up">{TERMS.caughtUp}</span>}
                   </span>
@@ -223,7 +225,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
                   <strong>{SENTENCE_DRILL.name}</strong>
                   <small>{SENTENCE_DRILL.description}</small>
                 </span>
-                <span className="exercise-counts">{!settings.activeLessons.length && <span className="note">Tick a lesson</span>}</span>
+                <span className="exercise-counts">{!settings.activeLessons.length && <span className="note">{tr('Tick a lesson', '請勾選一課')}</span>}</span>
               </button>
             </li>
           )}
@@ -237,9 +239,9 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
         <h2>{HEADINGS.lessons}</h2>
         <p className="note">{HELP.lessons}</p>
         <div className="legend">
-          <span><i className="bar mastered" /> mastered</span>
-          <span><i className="bar learned" /> learned</span>
-          <span><i className="bar started" /> learning</span>
+          <span><i className="bar mastered" /> {tr('mastered', '已熟練')}</span>
+          <span><i className="bar learned" /> {tr('learned', '學會了')}</span>
+          <span><i className="bar started" /> {tr('learning', '學習中')}</span>
         </div>
         {BOOKS.map((book) => {
           const lessons = LESSONS.filter((l) => l.book === book)
@@ -249,8 +251,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
           return (
             <details key={book} className="book" open={isBookOpen(book, openBooks, manualBooks)} onToggle={(e) => { const o = e.currentTarget.open; if (o === isBookOpen(book, openBooks, manualBooks)) return; rememberToggle(book, o); setManualBooks((m) => (m[book] === o ? m : { ...m, [book]: o })) }}>
               <summary>
-                <span className="book-name">Book {book}</span>
-                <span className="book-meta">{lessons.length} lessons</span>
+                <span className="book-name">{STUDY.book(book)}</span>
+                <span className="book-meta">{tr(`${lessons.length} lessons`, `${lessons.length} 課`)}</span>
               </summary>
               <div className="book-offline"><OfflineChip book={book} /></div>
               <label className="radio select-all">
@@ -260,7 +262,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
                   ref={(el) => { if (el) el.indeterminate = anyOn && !allOn }}
                   onChange={() => setLessons(keys, !allOn)}
                 />
-                Study all of Book {book}
+                {tr(`Study all of Book ${book}`, `學習第 ${book} 冊全部`)}
               </label>
               <ul className="lesson-list">
                 {lessons.map((l) => {
@@ -277,11 +279,11 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
                           type="checkbox"
                           checked={settings.activeLessons.includes(key)}
                           onChange={() => setLessons([key], !settings.activeLessons.includes(key))}
-                          aria-label={`Study Book ${l.book} lesson ${l.lesson}`}
+                          aria-label={tr(`Study Book ${l.book} lesson ${l.lesson}`, `學習第 ${l.book} 冊第 ${l.lesson} 課`)}
                         />
                       </label>
                       <button className="lesson-open" onClick={() => onOpenLesson(l.book, l.lesson)}>
-                        <span className="lesson-name">Lesson {l.lesson}</span>
+                        <span className="lesson-name">{STUDY.lesson(l.lesson)}</span>
                         <span
                           className="progress"
                           role="img"

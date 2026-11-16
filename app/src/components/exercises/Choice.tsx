@@ -8,6 +8,8 @@ import { useChoiceKeys } from '../lesson/steps/common'
 import { PinyinBuild } from '../PinyinBuild'
 import { ALMOST } from '../../lib/labels'
 import { ContinueButton, NextButton, WordAnswer, type ExerciseProps } from './common'
+import { tr } from '../../lib/i18n'
+import { PINYIN_PICK_ZH } from '../../lib/l10n/study'
 
 /** Multiple choice: characters → pinyin (tap the tone on the right pinyin), or characters → English meaning. */
 export function Choice({ card, word, onGrade }: ExerciseProps) {
@@ -61,19 +63,19 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
     if (almost) almostArea.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
   }, [almost])
 
-  const note = done && !correct && result?.fault ? PICK_FAULT_NOTE[result.fault] : ''
-  const verdict = done ? (correct ? 'Correct!' : `Not quite.${note ? ` ${note}` : ''} Here is the answer:`) : ''
+  const note = done && !correct && result?.fault ? tr(PICK_FAULT_NOTE[result.fault], PINYIN_PICK_ZH.fault[result.fault]) : ''
+  const verdict = done ? (correct ? tr('Correct!', '答對了！') : tr(`Not quite.${note ? ` ${note}` : ''} Here is the answer:`, `不太對。${note ? `${note}` : ''}答案是：`)) : ''
   return (
     <>
       <div className="card">
-        <p className="prompt">{kind === 'pinyin' ? 'How is this pronounced?' : 'What does this mean?'}</p>
+        <p className="prompt">{kind === 'pinyin' ? tr('How is this pronounced?', '這個怎麼念？') : tr('What does this mean?', '這是什麼意思？')}</p>
         <div className="card-front compact">
           <div className="hanzi" lang="zh-TW">{word.hanzi}</div>
         </div>
         {kind === 'pinyin' ? (
           <PinyinBuild key={buildKey} tiles={options} answer={answer} graded={done} onSubmit={submitBuilt} />
         ) : (
-          <div className="choices" role="group" aria-label="Answers">
+          <div className="choices" role="group" aria-label={tr('Answers', '答案')}>
             {options.map((o, i) => {
               const state = picked === null ? '' : o === answer ? 'right' : o === picked ? 'wrong' : 'faded'
               return (

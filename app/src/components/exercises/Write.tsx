@@ -11,6 +11,8 @@ import { createWriter, loadStrokes, writerSize } from './hanziWriter'
 import { hiddenCharLabel, mistakesText, perCharMistakes, revealChar, type WriteView } from './writeReveal'
 import { useSettings } from '../../lib/settings'
 import { AnswerButtons, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
+import { tr } from '../../lib/i18n'
+import { STUDY } from '../../lib/l10n/study'
 
 type Info = Record<string, { profile?: WritingProfile; strokes?: number }>
 type Mode = 'guided' | 'blank'
@@ -164,11 +166,11 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   }, [done, rep, autoplay, word])
 
   const reason = (c: string): string => {
-    if (modes[c] === 'guided') return chosen[c] ? 'You chose the guide. That is always a good way to practice.' : 'The guide is on while this character settles in.'
-    if (chosen[c]) return 'You chose a blank square.'
+    if (modes[c] === 'guided') return chosen[c] ? tr('You chose the guide. That is always a good way to practice.', '你選了描字格。這一直都是很好的練習方式。') : tr('The guide is on while this character settles in.', '在你熟悉這個字之前，會先顯示描字的筆畫。')
+    if (chosen[c]) return tr('You chose a blank square.', '你選了空白格。')
     return writingMode(info?.[c]?.profile, info?.[c]?.strokes) === 'unguided'
-      ? 'Blank square: you have written this one from memory before.'
-      : 'Blank square: you have traced this one steadily.'
+      ? tr('Blank square: you have written this one from memory before.', '空白格：你之前已經憑記憶寫過這個字了。')
+      : tr('Blank square: you have traced this one steadily.', '空白格：你已經穩定地描寫過這個字了。')
   }
 
   const view: WriteView = { chars, modes, index, done }
@@ -177,14 +179,14 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   return (
     <>
       <div className="card">
-        <p className="prompt">{done || !loaded ? 'Write the characters' : tracing ? 'Trace the characters over the guide' : 'Write the character in the blank square'}</p>
+        <p className="prompt">{done || !loaded ? tr('Write the characters', '寫出漢字') : tracing ? tr('Trace the characters over the guide', '照著筆畫描字') : tr('Write the character in the blank square', '在空白格裡寫這個字')}</p>
         {!done && <div className="write-prompt">
           <Reading pinyin={word.pinyin} className="big" />
           <div className="english">{word.english}</div>
-          <button className="play" onClick={() => playWord(word)} aria-label="Play audio">▶ Listen</button>
+          <button className="play" onClick={() => playWord(word)} aria-label={STUDY.playAudio}>{STUDY.listen}</button>
         </div>}
 
-        {!done && loaded && <div className="write-progress" aria-label={`Character ${Math.min(index + 1, chars.length)} of ${chars.length}`}>
+        {!done && loaded && <div className="write-progress" aria-label={tr(`Character ${Math.min(index + 1, chars.length)} of ${chars.length}`, `第 ${Math.min(index + 1, chars.length)} 個字，共 ${chars.length} 個`)}>
           {chars.map((c, i) => (
             <span key={i} className={`write-slot${i === index ? ' current' : ''}`} lang="zh-TW">{revealChar(view, i) ? c : ''}</span>
           ))}
@@ -193,7 +195,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
         {loaded && !done && !skipped.includes(char) && <p className="note small" role="status">{reason(char)}</p>}
 
         {loaded && (
-          <ul className="write-status" aria-label="Writing progress for each character">
+          <ul className="write-status" aria-label={tr('Writing progress for each character', '每個字的書寫進度')}>
             {[...new Set(chars)].filter((c) => !skipped.includes(c)).map((c) => {
               // A character still to be written in a blank square is not shown here: the label would give the answer away.
               const at = chars.indexOf(c)
@@ -212,9 +214,9 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
           <>
             <div className="write-box" ref={box} />
             <div className="compare">
-              <button className="secondary" onClick={showMe}>Show me the strokes</button>
-              {!tracing && <button className="secondary" onClick={() => choose('guided')}>Practice with guides</button>}
-              {tracing && canGoBlank && <button className="secondary" onClick={() => choose('blank')}>Try it blank</button>}
+              <button className="secondary" onClick={showMe}>{tr('Show me the strokes', '示範筆順')}</button>
+              {!tracing && <button className="secondary" onClick={() => choose('guided')}>{tr('Practice with guides', '用描字格練習')}</button>}
+              {tracing && canGoBlank && <button className="secondary" onClick={() => choose('blank')}>{tr('Try it blank', '試試空白格')}</button>}
             </div>
           </>
         )}
@@ -223,14 +225,14 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
           <>
             {grade !== undefined && (
               <p className={`verdict ${grade === Rating.Again ? 'wrong' : 'right'}`}>
-                {anyHelped ? 'You used the stroke demo. This word will come back soon.'
-                  : mistakes === 0 ? 'Perfect strokes!'
-                    : perChar.length === 1 ? `${mistakes} stroke mistake${mistakes === 1 ? '' : 's'}.`
-                      : 'Stroke mistakes:'}
+                {anyHelped ? tr('You used the stroke demo. This word will come back soon.', '你看了筆順示範，這個字很快會再出現。')
+                  : mistakes === 0 ? tr('Perfect strokes!', '筆畫完美！')
+                    : perChar.length === 1 ? tr(`${mistakes} stroke mistake${mistakes === 1 ? '' : 's'}.`, `錯了 ${mistakes} 筆。`)
+                      : tr('Stroke mistakes:', '錯的筆畫：')}
               </p>
             )}
             {grade !== undefined && perChar.length > 1 && (anyHelped || mistakes > 0) && (
-              <ul className="write-mistakes" aria-label="Stroke mistakes for each character">
+              <ul className="write-mistakes" aria-label={tr('Stroke mistakes for each character', '每個字錯的筆畫')}>
                 {perChar.map((r, i) => (
                   <li key={i} data-mistakes={r.mistakes}><span lang="zh-TW">{r.char}</span> {mistakesText(r.mistakes, r.helped)}</li>
                 ))}
@@ -238,22 +240,22 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
             )}
             {Object.entries(outcomes).map(([c, o]) => (
               o === 'blind-retry'
-                ? <p key={c} className="note" role="status"><span lang="zh-TW">{c}</span>: {"Let's trace it a few more times."}</p>
+                ? <p key={c} className="note" role="status"><span lang="zh-TW">{c}</span>{tr(": Let's trace it a few more times.", '：再多描幾次吧。')}</p>
                 : o === 'blind-graduated'
-                  ? <p key={c} className="note" role="status"><span lang="zh-TW">{c}</span>: you can write this one from memory now.</p>
+                  ? <p key={c} className="note" role="status"><span lang="zh-TW">{c}</span>{tr(': you can write this one from memory now.', '：你現在可以憑記憶寫這個字了。')}</p>
                   : null
             ))}
             {skipped.length > 0 && (
               <p className="note">
                 {navigator.onLine
-                  ? <>No stroke-order data for <span lang="zh-TW">{skipped.join(' ')}</span>, so {skipped.length === 1 ? "it wasn't" : "they weren't"} checked.</>
-                  : <>Stroke data for <span lang="zh-TW">{skipped.join(' ')}</span> isn't saved on this device. Save this book for offline use in Settings.</>}
+                  ? <>{tr('No stroke-order data for ', '沒有 ')}<span lang="zh-TW">{skipped.join(' ')}</span>{tr(`, so ${skipped.length === 1 ? "it wasn't" : "they weren't"} checked.`, ' 的筆順資料，所以沒有檢查。')}</>
+                  : <>{tr('Stroke data for ', '')}<span lang="zh-TW">{skipped.join(' ')}</span>{tr(" isn't saved on this device. Save this book for offline use in Settings.", ' 的筆畫資料沒有存在這個裝置上。請在設定裡把這本課本存到離線。')}</>}
               </p>
             )}
             <WordAnswer word={word} />
             {chars.length > skipped.length && (
               <div className="compare">
-                <button className="secondary" onClick={another}>Write it again</button>
+                <button className="secondary" onClick={another}>{tr('Write it again', '再寫一次')}</button>
               </div>
             )}
           </>
@@ -262,7 +264,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
       {done && (grade !== undefined
         ? <NextButton card={card} grade={grade} onGrade={onGrade} />
         // No character could be checked: only the student knows.
-        : <AnswerButtons question="Did you write it correctly?" no="Not quite" yes="Yes" onAnswer={(yes) => onGrade(yes ? Rating.Good : Rating.Again)} />)}
+        : <AnswerButtons question={tr('Did you write it correctly?', '你寫對了嗎？')} no={STUDY.notQuite} yes={STUDY.yes} onAnswer={(yes) => onGrade(yes ? Rating.Good : Rating.Again)} />)}
     </>
   )
 }

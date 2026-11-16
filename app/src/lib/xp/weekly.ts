@@ -7,11 +7,12 @@ import { db, today, type DayRecord } from '../db'
 import { getSettings, useSettings, type Settings } from '../settings'
 import { addDays } from '../streak'
 import { XP_CHANGED_EVENT } from './events'
+import { tr } from '../i18n'
 
 export const WEEKLY_PRESETS: readonly { id: 'gentle' | 'steady' | 'keen'; name: string; xp: number }[] = [
-  { id: 'gentle', name: 'Gentle', xp: 500 },
-  { id: 'steady', name: 'Steady', xp: 900 },
-  { id: 'keen', name: 'Keen', xp: 1400 },
+  { id: 'gentle', name: tr('Gentle', '輕鬆'), xp: 500 },
+  { id: 'steady', name: tr('Steady', '穩定'), xp: 900 },
+  { id: 'keen', name: tr('Keen', '積極'), xp: 1400 },
 ]
 
 export const MIN_SUGGESTED_GOAL = 300

@@ -3,6 +3,8 @@ import type { Tone } from '../lib/pinyin'
 import { composeBuilt, emptyLine, gradePinyinBuild, LINE_HINT_TEXT, lineStep, readingsOf, syllablesOf, toneSyllable, type Built, type LineState, type SlotState } from '../lib/pinyinPick'
 import { useSettings } from '../lib/settings'
 import { Reading } from './Reading'
+import { L, tr } from '../lib/i18n'
+import { PINYIN_PICK_ZH } from '../lib/l10n/study'
 import './PinyinBuild.css'
 
 /** The tone drawn as its contour (flat, rising, dipping, falling) or, for the neutral tone, a dot: the main label of a tone button. */
@@ -19,7 +21,10 @@ const SHAPES: Record<1 | 2 | 3 | 4, string> = { 1: 'M4 8 H20', 2: 'M4 18 L20 6',
 
 const TONES: Tone[] = [1, 2, 3, 4, 5]
 const SLOT_MARK: Record<SlotState, string> = { right: '✓', tone: '≈', sound: '✗' }
-const SLOT_TEXT: Record<SlotState, string> = { right: 'right sound and tone', tone: 'right sound, wrong tone', sound: 'different sound' }
+const SLOT_TEXT: Record<SlotState, string> = L(
+  { right: 'right sound and tone', tone: 'right sound, wrong tone', sound: 'different sound' },
+  { right: '音和聲調都對', tone: '音對，聲調不對', sound: '音不一樣' },
+)
 
 export interface PinyinBuildProps {
   /** The bank of toneless syllable tiles (the word's own syllables plus distractors; a repeated syllable appears repeatedly). */
@@ -65,10 +70,10 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
   const place = useCallback((tone: Tone) => {
     if (locked) return
     const r = lineStep(line, { type: 'tone', tone }, n)
-    if (r.hint) { setHint(LINE_HINT_TEXT[r.hint]); say(LINE_HINT_TEXT[r.hint]); return }
+    if (r.hint) { const h = tr(LINE_HINT_TEXT[r.hint], PINYIN_PICK_ZH.hint[r.hint]); setHint(h); say(h); return }
     setLine(r.state)
     setHint('')
-    say(`Placed ${toneSyllable(tiles[line.sel!], tone)} in slot ${slots.length + 1} of ${n}`)
+    say(tr(`Placed ${toneSyllable(tiles[line.sel!], tone)} in slot ${slots.length + 1} of ${n}`, `把 ${toneSyllable(tiles[line.sel!], tone)} 放在第 ${slots.length + 1} 格（共 ${n} 格）`))
   }, [locked, line, slots.length, tiles, n])
 
   const undo = useCallback(() => {
@@ -76,7 +81,7 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
     const last = slots[slots.length - 1]
     setLine(lineStep(line, { type: 'undo' }, n).state)
     setHint('')
-    say(`Removed ${toneSyllable(tiles[last.tile], last.tone)} from slot ${slots.length} of ${n}`)
+    say(tr(`Removed ${toneSyllable(tiles[last.tile], last.tone)} from slot ${slots.length} of ${n}`, `從第 ${slots.length} 格拿掉 ${toneSyllable(tiles[last.tile], last.tone)}（共 ${n} 格）`))
   }, [locked, line, slots, tiles, n])
 
   const removeFrom = (i: number) => {
@@ -84,7 +89,7 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
     const gone = slots.slice(i).map((s) => toneSyllable(tiles[s.tile], s.tone))
     setLine(lineStep(line, { type: 'removeFrom', index: i }, n).state)
     setHint('')
-    say(`Removed ${gone.join(' ')}`)
+    say(tr(`Removed ${gone.join(' ')}`, `拿掉 ${gone.join(' ')}`))
   }
 
   const check = useCallback(() => {
@@ -101,17 +106,19 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
   const states = result ? new Set(result.slots) : null
   return (
     <div className={`pb ${toneColors ? 'toned' : ''}`}>
-      <p className="pb-hint">{hint || 'Pick the sound, then its tone'}</p>
-      <div className="pb-line" role="group" aria-label="Your answer" data-pb-line="line">
+      <p className="pb-hint">{hint || tr('Pick the sound, then its tone', '先選音，再選聲調')}</p>
+      <div className="pb-line" role="group" aria-label={tr('Your answer', '你的答案')} data-pb-line="line">
         {slotCells.map((c, i) => c === null
-          ? <span key={i} className="pb-slot pb-empty" role="img" aria-label={`Slot ${i + 1} of ${n}, empty`} />
+          ? <span key={i} className="pb-slot pb-empty" role="img" aria-label={tr(`Slot ${i + 1} of ${n}, empty`, `第 ${i + 1} 格（共 ${n} 格），空的`)} />
           : (
             <button
               key={i}
               type="button"
               className={`pb-slot pb-filled tone-${c.tone}${c.state ? ` pb-s-${c.state}` : ''}`}
               disabled={locked}
-              aria-label={c.state ? `${c.text}, ${SLOT_TEXT[c.state]}` : `${c.text}, slot ${i + 1} of ${n}. Remove it and the ones after it`}
+              aria-label={c.state
+                ? tr(`${c.text}, ${SLOT_TEXT[c.state]}`, `${c.text}，${SLOT_TEXT[c.state]}`)
+                : tr(`${c.text}, slot ${i + 1} of ${n}. Remove it and the ones after it`, `${c.text}，第 ${i + 1} 格（共 ${n} 格）。拿掉它和後面的音節`)}
               data-slot-state={c.state}
               onClick={() => removeFrom(i)}
             >
@@ -120,18 +127,18 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
             </button>
           ))}
       </div>
-      <div className="pb-bank" role="group" aria-label="Syllables" data-pb-line="bank">
+      <div className="pb-bank" role="group" aria-label={tr('Syllables', '音節')} data-pb-line="bank">
         {tiles.map((t, i) => used.has(i)
           ? <span key={i} className="pb-tile pb-ghost" aria-hidden="true">{t}</span>
           : (
-            <button key={i} type="button" className={`pb-tile${sel === i ? ' pb-selected' : ''}`} aria-pressed={sel === i} aria-label={`syllable ${t}`} disabled={locked} onClick={() => { setLine(lineStep(line, { type: 'select', tile: i }, n).state); setHint('') }}>
+            <button key={i} type="button" className={`pb-tile${sel === i ? ' pb-selected' : ''}`} aria-pressed={sel === i} aria-label={tr(`syllable ${t}`, `音節 ${t}`)} disabled={locked} onClick={() => { setLine(lineStep(line, { type: 'select', tile: i }, n).state); setHint('') }}>
               <span lang="zh-Latn-pinyin">{t}</span>
             </button>
           ))}
       </div>
-      <div className="pb-tones" role="group" aria-label="Tones" data-pb-line="tones">
+      <div className="pb-tones" role="group" aria-label={tr('Tones', '聲調')} data-pb-line="tones">
         {TONES.map((t) => (
-          <button key={t} type="button" className={`pb-tone tone-${t}`} data-tone={t} disabled={locked} aria-label={t === 5 ? 'neutral tone' : `tone ${t}`} onClick={() => place(t)}>
+          <button key={t} type="button" className={`pb-tone tone-${t}`} data-tone={t} disabled={locked} aria-label={t === 5 ? tr('neutral tone', '輕聲') : tr(`tone ${t}`, `第 ${t} 聲`)} onClick={() => place(t)}>
             {t !== 5 && <span className="pb-n" aria-hidden="true">{t}</span>}
             <ToneShape tone={t} />
           </button>
@@ -139,10 +146,10 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
       </div>
       {!locked && (
         <div className="pb-actions" data-pb-line="actions">
-          <button type="button" className="secondary pb-undo" aria-label="Undo last syllable" disabled={!slots.length} onClick={undo}>
-            <span aria-hidden="true">⌫</span> Undo
+          <button type="button" className="secondary pb-undo" aria-label={tr('Undo last syllable', '復原最後一個音節')} disabled={!slots.length} onClick={undo}>
+            <span aria-hidden="true">⌫</span> {tr('Undo', '復原')}
           </button>
-          <button type="button" className="primary pb-check" data-pb-check disabled={!full} onClick={check}>Check answer</button>
+          <button type="button" className="primary pb-check" data-pb-check disabled={!full} onClick={check}>{tr('Check answer', '檢查答案')}</button>
         </div>
       )}
       <p className="sr-only" role="status" aria-live="polite">{live}</p>
@@ -151,7 +158,7 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
           <p className="pb-legend">
             {[...(states ?? [])].map((s) => <span key={s} className={`pb-leg pb-s-${s}`}><span aria-hidden="true">{SLOT_MARK[s]}</span> {SLOT_TEXT[s]}</span>)}
           </p>
-          <p className="pb-answer">Answer: <Reading pinyin={result.correct ? composeBuilt(built) : answer} /></p>
+          <p className="pb-answer">{tr('Answer:', '答案：')} <Reading pinyin={result.correct ? composeBuilt(built) : answer} /></p>
         </>
       )}
     </div>

@@ -15,6 +15,7 @@
 // target characters that are heard or sound-alike (in order) reaches
 //   1-2 characters: all of them;   3+ characters: ceil(0.7 x length).
 import charSounds from '../data/charSounds.json'
+import { L } from './i18n'
 
 export type CharStatus = 'heard' | 'sound-alike' | 'missed'
 
@@ -449,7 +450,7 @@ export interface SpeechVerdict {
   message: string
 }
 
-const MESSAGES: Record<SpeechVerdictKind, string> = {
+const MESSAGES: Record<SpeechVerdictKind, string> = L({
   'pass': 'Nicely said. The words and tones both came through.',
   'words-only-pass': 'Nicely said. The words came through.',
   'right-words-tones': 'Right words, work on the tones.',
@@ -459,7 +460,17 @@ const MESSAGES: Record<SpeechVerdictKind, string> = {
   'tones-pass': 'Your tones sound good.',
   'tones-poor': 'Work on the tones. Listen to the line again and try once more.',
   'unmeasured': 'Nothing could be measured.',
-}
+}, {
+  'pass': '說得很好，字和聲調都聽得出來。',
+  'words-only-pass': '說得很好，字都聽得出來。',
+  'right-words-tones': '字對了，再練習聲調。',
+  'tones-ok-words-missed': '聲調不錯，但有些字沒有認出來。請再試一次，說慢一點。',
+  'words-missed': '有些字沒有認出來。請再試一次，說慢一點。',
+  'try-again': '還差一點。請再試一次，說慢一點、清楚一點。',
+  'tones-pass': '你的聲調不錯。',
+  'tones-poor': '再練習聲調。再聽一次這句，然後再試一次。',
+  'unmeasured': '沒有辦法測量。',
+})
 
 /**
  * Combines the character check with the tone check.

@@ -22,6 +22,8 @@ import { Flashcard } from './exercises/Flashcard'
 import { Speak } from './exercises/Speak'
 import { SpeakSentence } from './exercises/SpeakSentence'
 import { Write } from './exercises/Write'
+import { tr } from '../lib/i18n'
+import { STUDY } from '../lib/l10n/study'
 
 const EXERCISE: Record<Skill, (p: ExerciseProps) => ReactNode> = {
   recognition: Flashcard,
@@ -33,7 +35,7 @@ const EXERCISE: Record<Skill, (p: ExerciseProps) => ReactNode> = {
   writing: Write,
 }
 
-const SKILL_LABEL: Record<Skill, string> = {
+const SKILL_LABEL: Record<Skill, string> = tr({
   recognition: 'flashcard',
   recall: 'recall',
   listening: 'listening',
@@ -41,7 +43,15 @@ const SKILL_LABEL: Record<Skill, string> = {
   meaning: 'meaning',
   speaking: 'speaking',
   writing: 'writing',
-}
+}, {
+  recognition: '字卡',
+  recall: '回想',
+  listening: '聽力',
+  pinyin: '拼音',
+  meaning: '意思',
+  speaking: '口說',
+  writing: '書寫',
+})
 
 interface Props {
   title: string
@@ -177,22 +187,22 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   }, [card, celebrateIfComplete, bumpCombo])
 
   if (!card && sentencesLoading && !sentence) {
-    return <section className="review-done"><p className="note" role="status">Getting your sentences ready…</p></section>
+    return <section className="review-done"><p className="note" role="status">{STUDY.sentencesReady}</p></section>
   }
 
   if (!card && sentence) {
-    const lessonWord = `Book ${sentence.lesson.book} · Lesson ${sentence.lesson.lesson}`
+    const lessonWord = STUDY.bookLesson(sentence.lesson.book, sentence.lesson.lesson)
     return (
       <section className="review">
         {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
         <header className="review-head">
-          <button className="ghost" onClick={onDone} aria-label="End session">✕</button>
+          <button className="ghost" onClick={onDone} aria-label={STUDY.endSession}>✕</button>
           <h1 className="review-title">{title}</h1>
-          <span className="count">{sentences.length} left</span>
+          <span className="count">{STUDY.left(sentences.length)}</span>
         </header>
         <ComboBadge combo={combo} />
         <div className="card-tags">
-          <span className="skill skill-speaking">sentence</span>
+          <span className="skill skill-speaking">{STUDY.sentenceTag}</span>
           <span>{lessonWord}</span>
         </div>
         <SpeakSentence
@@ -209,21 +219,22 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     return (
       <section className="review-done">
         {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
-        <h1>All done</h1>
+        <h1>{STUDY.allDone}</h1>
         <p>{done + sentencesDone
-          ? `You finished ${done ? `${done} card${done === 1 ? '' : 's'}` : ''}${done && sentencesDone ? ' and ' : ''}${sentencesDone ? `${sentencesDone} sentence${sentencesDone === 1 ? '' : 's'}` : ''}.`
-          : 'Nothing to practice right now.'}</p>
+          ? tr(`You finished ${done ? `${done} card${done === 1 ? '' : 's'}` : ''}${done && sentencesDone ? ' and ' : ''}${sentencesDone ? `${sentencesDone} sentence${sentencesDone === 1 ? '' : 's'}` : ''}.`,
+            `你完成了${done ? ` ${done} 張卡片` : ''}${done && sentencesDone ? '和' : ''}${sentencesDone ? ` ${sentencesDone} 個句子` : ''}。`)
+          : tr('Nothing to practice right now.', '現在沒有要練習的。')}</p>
         {recap && !celebration && <GoalRecap progress={recap} />}
         {(noMore || !(done + sentencesDone)) && (
-          <p className="note">Tick a lesson on the home screen to choose words to practice.</p>
+          <p className="note">{tr('Tick a lesson on the home screen to choose words to practice.', '在首頁勾選一課，選擇要練習的單字。')}</p>
         )}
         <div className="done-actions">
           {onMore && !noMore && done + sentencesDone > 0 && (
             <button className="primary" onClick={more} disabled={loadingMore}>
-              {loadingMore ? 'Loading…' : 'Keep practicing'}
+              {loadingMore ? STUDY.loading : STUDY.keepPracticing}
             </button>
           )}
-          <button className={onMore ? 'secondary' : 'primary'} onClick={onDone}>Back to home</button>
+          <button className={onMore ? 'secondary' : 'primary'} onClick={onDone}>{STUDY.backHome}</button>
         </div>
       </section>
     )
@@ -235,15 +246,15 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     <section className="review">
       {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
       <header className="review-head">
-        <button className="ghost" onClick={onDone} aria-label="End session">✕</button>
+        <button className="ghost" onClick={onDone} aria-label={STUDY.endSession}>✕</button>
         <h1 className="review-title">{title}</h1>
-        <span className="count">{queue.length + sentences.length} left</span>
+        <span className="count">{STUDY.left(queue.length + sentences.length)}</span>
       </header>
       <ComboBadge combo={combo} />
       <div className="card-tags">
         <span className={`skill skill-${card.skill}`}>{SKILL_LABEL[card.skill]}</span>
-        <span>Book {word.book} · Lesson {word.lesson}</span>
-        {card.lapses >= LEECH_LAPSES && <span className="leech" title="You've missed this word many times">weak word</span>}
+        <span>{STUDY.bookLesson(word.book, word.lesson)}</span>
+        {card.lapses >= LEECH_LAPSES && <span className="leech" title={tr("You've missed this word many times", '這個字你已經答錯很多次了')}>{tr('weak word', '易錯字')}</span>}
       </div>
       {/* Keyed by card and attempt so each showing starts fresh. */}
       <Exercise key={`${card.id}-${card.reps}-${+card.due}`} card={card} word={word} onGrade={grade} />

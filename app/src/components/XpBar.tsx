@@ -44,18 +44,18 @@ function WeekPart({ onOpenProgress }: { onOpenProgress?: () => void }) {
   const { showWeekly } = useSettings()
   const weekly = useWeekly()
   if (!showWeekly) return null
-  if (!weekly) return <div className="xp-week" aria-busy="true"><span className="xp-week-label">This week</span></div>
+  if (!weekly) return <div className="xp-week" aria-busy="true"><span className="xp-week-label">{tr('This week', '本週')}</span></div>
   const cur = weekly.totals.find((w) => w.isCurrent)
   const w = weekBoxModel(cur?.xp ?? 0, weekly.goal, weekly.suggestion)
   return (
     <div className={`xp-week ${w.kind}`} data-week={w.kind}>
       <strong className="xp-week-label">{w.label}</strong>
-      <div className="xp-track" role="progressbar" aria-label={w.kind === 'open' ? 'This week compared with a suggested goal' : 'Progress toward the weekly goal'} aria-valuemin={0} aria-valuemax={w.max} aria-valuenow={w.now} aria-valuetext={w.valueText}>
+      <div className="xp-track" role="progressbar" aria-label={w.kind === 'open' ? tr('This week compared with a suggested goal', '本週和建議目標的比較') : tr('Progress toward the weekly goal', '每週目標的進度')} aria-valuemin={0} aria-valuemax={w.max} aria-valuenow={w.now} aria-valuetext={w.valueText}>
         <AnimatedBar id="xp:week" value={w.fraction ?? 0} className="xp-fill" />
       </div>
       {w.hint && (
         <p className="xp-week-hint">
-          {w.hint}{onOpenProgress && <> <button type="button" className="xp-more" onClick={onOpenProgress}>Set a goal</button></>}
+          {w.hint}{onOpenProgress && <> <button type="button" className="xp-more" onClick={onOpenProgress}>{tr('Set a goal', '設定目標')}</button></>}
         </p>
       )}
     </div>

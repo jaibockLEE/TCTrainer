@@ -3,25 +3,30 @@
 import { bookMastery, lessonMastery, masteryBadge, type Badge, type MasteryRecord } from '../lib/mastery'
 import { WORDS_BY_ID, findLesson, type Word } from '../lib/vocab'
 import { niceScale, yFor, type Box } from './progressModel'
+import { isZh, tr } from '../lib/i18n'
+import { LEVEL_NAMES_ZH } from '../lib/l10n/study'
 
 type MasteryMap = ReadonlyMap<string, MasteryRecord>
 
-export const LEVEL_NAMES = ['New', 'Seen', 'Recognised', 'Recalled', 'Written', 'Mastered'] as const
+const LEVEL_NAMES_EN = ['New', 'Seen', 'Recognised', 'Recalled', 'Written', 'Mastered'] as const
+/** The six level names in the interface language (0 New ... 5 Mastered). */
+export const LEVEL_NAMES: readonly string[] = isZh ? LEVEL_NAMES_ZH : LEVEL_NAMES_EN
 export const MAX_LEVEL = 5
 
 const clampLevel = (n: number): number => (Number.isFinite(n) ? Math.max(0, Math.min(MAX_LEVEL, Math.round(n))) : 0)
 
 export const levelName = (level: number): string => LEVEL_NAMES[clampLevel(level)]
 /** "Level 3 of 5: Recalled" */
-export const levelLabel = (level: number): string => `Level ${clampLevel(level)} of ${MAX_LEVEL}: ${levelName(level)}`
+export const levelLabel = (level: number): string =>
+  tr(`Level ${clampLevel(level)} of ${MAX_LEVEL}: ${levelName(level)}`, `第 ${clampLevel(level)} 級（共 ${MAX_LEVEL} 級）：${levelName(level)}`)
 
 /** Whole percent 0-100 ("62%"). */
 export const formatPct = (pct: number): string => `${Math.round(Math.max(0, Math.min(100, Number.isFinite(pct) ? pct : 0)))}%`
 /** "Mastery 62%" */
-export const masteryText = (pct: number): string => `Mastery ${formatPct(pct)}`
+export const masteryText = (pct: number): string => tr(`Mastery ${formatPct(pct)}`, `熟練度 ${formatPct(pct)}`)
 /** Spoken form for aria-valuetext. */
 export const masterySpoken = (pct: number, badge: Badge = null): string =>
-  `Mastery ${formatPct(pct).replace('%', ' percent')}${badge === 'mastered' ? ', Mastered' : ''}`
+  tr(`Mastery ${formatPct(pct).replace('%', ' percent')}${badge === 'mastered' ? ', Mastered' : ''}`, `熟練度 ${formatPct(pct)}${badge === 'mastered' ? '，已熟練' : ''}`)
 
 /** The record level of a word (a repeat entry reads its original). */
 export function wordLevel(map: MasteryMap, wordId: string): number {
@@ -51,7 +56,7 @@ export interface Suggestion { book: number; lesson: number; pct: number; text: s
 
 /** "Strengthen Lesson 3 in Book 4 (40% mastered)" */
 export const suggestionText = (book: number, lesson: number, pct: number): string =>
-  `Strengthen Lesson ${lesson} in Book ${book} (${formatPct(pct)} mastered)`
+  tr(`Strengthen Lesson ${lesson} in Book ${book} (${formatPct(pct)} mastered)`, `加強第 ${book} 冊第 ${lesson} 課（熟練度 ${formatPct(pct)}）`)
 
 /**
  * The started lesson with the lowest mastery that is not the Continue target (and not already Mastered).
@@ -84,10 +89,12 @@ export function bookRows(books: number[], map: Map<string, MasteryRecord>, histo
 
 /** Spoken summary of a book row: "Book 4: mastery 40 percent; 12 New, 5 Seen, ...". */
 export function bookRowSummary(r: BookRow): string {
-  return `Book ${r.book}: mastery ${formatPct(r.pct).replace('%', ' percent')} of ${r.total} words. ${countsSummary(r.counts)}`
+  return tr(`Book ${r.book}: mastery ${formatPct(r.pct).replace('%', ' percent')} of ${r.total} words. ${countsSummary(r.counts)}`,
+    `第 ${r.book} 冊：${r.total} 個單字，熟練度 ${formatPct(r.pct)}。${countsSummary(r.counts)}`)
 }
 
-export const countsSummary = (counts: number[]): string => LEVEL_NAMES.map((n, i) => `${counts[i] ?? 0} ${n}`).join(', ')
+export const countsSummary = (counts: number[]): string =>
+  LEVEL_NAMES.map((n, i) => tr(`${counts[i] ?? 0} ${n}`, `${n} ${counts[i] ?? 0} 個`)).join(tr(', ', '，'))
 
 /** Segment widths (percent of the bar) for a stacked 6-segment bar. Empty levels get 0. */
 export function segmentWidths(counts: number[]): number[] {
@@ -118,7 +125,7 @@ export function histogramModel(counts: number[], box: Box = HIST_BOX): HistModel
   return {
     box, top, bars,
     ticks: ticks.map((value) => ({ value, y: yFor(value, top, box), label: String(value) })),
-    summary: `Words by level, ${total} words in all: ${countsSummary(c)}.`,
+    summary: tr(`Words by level, ${total} words in all: ${countsSummary(c)}.`, `各級的單字，共 ${total} 個：${countsSummary(c)}。`),
   }
 }
 
@@ -145,8 +152,8 @@ export function movedUpView(moves: Move[], limit = 5): MovedView | null {
   if (!moves.length) return null
   const items = moves.slice(0, limit).map((m) => {
     const hanzi = WORDS_BY_ID.get(m.wordId)?.hanzi ?? m.wordId
-    return { wordId: m.wordId, hanzi, text: `${hanzi} is now ${levelName(m.to)}` }
+    return { wordId: m.wordId, hanzi, text: tr(`${hanzi} is now ${levelName(m.to)}`, `${hanzi} 現在是「${levelName(m.to)}」`) }
   })
   const n = moves.length
-  return { total: n, heading: `${n} word${n === 1 ? '' : 's'} moved up`, items }
+  return { total: n, heading: tr(`${n} word${n === 1 ? '' : 's'} moved up`, `${n} 個單字升級了`), items }
 }

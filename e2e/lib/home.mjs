@@ -119,6 +119,98 @@ export async function homeGuided() {
   await carouselChecks()
   await goalSlide()
   await homeLayout()
+  await homeChinese()
+}
+
+/**
+ * English words (3+ letters) left in a part of the screen, in its text and labels. Lesson content (anything with a lang,
+ * pinyin, English lesson titles and word meanings in `drop`) and the names in `allow` are removed first; "XP" stays XP.
+ */
+const leftoverEnglish = (page, sel, { drop = '', allow = [] } = {}) => page.evaluate((sel, drop, allow) => {
+  const roots = [...document.querySelectorAll(sel)]
+  if (!roots.length) return [`(nothing matches ${sel})`]
+  const out = []
+  for (const root of roots) {
+    const c = root.cloneNode(true)
+    c.querySelectorAll(`[lang], .reading, .pinyin${drop ? `, ${drop}` : ''}`).forEach((e) => e.remove())
+    const attrs = [...c.querySelectorAll('*'), c].flatMap((e) => ['aria-label', 'title', 'aria-valuetext', 'placeholder', 'alt'].map((a) => e.getAttribute(a) ?? ''))
+    let all = `${c.textContent} ${attrs.join(' ')}`.replace(/\bXP\b|TC Trainer/g, ' ')
+    for (const t of allow) all = all.split(t).join(' ')
+    out.push(...(all.match(/[A-Za-z]{3,}/g) ?? []))
+  }
+  return [...new Set(out)]
+}, sel, drop, [...allow, ...env.index.map((e) => e.title?.en).filter(Boolean)].sort((a, b) => b.length - a.length))
+
+/** 繁體中文: the Study strip (this week's lessons, continue, practice), Practice, Lessons, a lesson page and a flashcard session. */
+async function homeChinese() {
+  console.log('\n== Home: the Study tab in 繁體中文 ==')
+  const ctx = await env.browser.createBrowserContext()
+  const zh = { uiLang: 'zh-TW', activeLessons: ['1-1', '1-2'] }
+
+  // The strip with a group's weekly lessons (the fake board server), and finished lessons for the practice slide.
+  const p = await newPage(ctx, { tag: 'HZ', width: 320, height: 640 })
+  await p.setBypassServiceWorker(true)
+  await p.setRequestInterception(true)
+  await p.evaluateOnNewDocument((s) => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}'); localStorage.setItem('tctrainer.settings', s) } catch { /* ignore */ } }, JSON.stringify(zh))
+  installFake(p, { role: 'user', focus: ['2-3', '2-4'], joined: true })
+  await p.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await p.waitForSelector('.home[data-ready]', { timeout: 10000 })
+  await p.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
+  await seedLessons(p, [['1-1', 600], ['1-2', 500], ['1-3', 400], ['1-4', 300]])
+  await p.reload({ waitUntil: 'networkidle0' })
+  await p.waitForSelector('.carousel[data-slides="4"]', { timeout: 10000 })
+  await p.waitForSelector('.car-slide[data-slide="focus"] .lb-practise', { timeout: 8000 }).catch(() => {})
+  const focus = await p.$eval('.car-slide[data-slide="focus"]', (e) => e.textContent)
+  check('zh: the weekly lessons card names lessons as 第 2 冊 · 第 3 課 and says "Class 3B正在學這些課程"', /第 2 冊 · 第 3 課/.test(focus) && /第 2 冊 · 第 4 課/.test(focus) && /Class 3B正在學這些課程/.test(focus), focus)
+  check('zh: the continue card says 第 1 冊 · 第 5 課', /第 1 冊 · 第 5 課/.test((await text(p, '.continue-slide .continue-where')) ?? ''), (await text(p, '.continue-slide')) ?? '')
+  const strip = await leftoverEnglish(p, '#study-panel-today', { allow: ['Class 3B'] })
+  check('zh: no English left on Study > Today (XP box, every strip card, the review panel)', strip.length === 0, strip.join(' '))
+  check('zh 320px: no horizontal overflow on Study > Today', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+  await p.screenshot({ path: resolve(ARTIFACTS, 'home-zh-today-320.png') })
+  await p.close()
+
+  // A returning learner: Practice, Lessons, a lesson page and a flashcard session.
+  const q = await newPage(ctx, { tag: 'HZ2', width: 320, height: 640 })
+  await q.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await q.evaluate((s) => localStorage.setItem('tctrainer.settings', s), JSON.stringify(zh))
+  await q.reload({ waitUntil: 'networkidle0' })
+  await q.waitForSelector('.home[data-ready]', { timeout: 10000 })
+  await seedReturning(q)
+  const tabs = await q.$$eval('.study-tabs [role="tab"]', (b) => b.map((x) => x.textContent))
+  check('zh: the Study sub-tabs are 今天 | 練習 | 課程', tabs.join('|') === '今天|練習|課程', tabs.join('|'))
+  await studyTab(q, 'practice')
+  await q.waitForSelector('.exercise-list .exercise:not([disabled])', { timeout: 8000 })
+  const practice = await leftoverEnglish(q, '#study-panel-practice')
+  check('zh: no English left on Study > Practice (skill names, descriptions, counts)', practice.length === 0, practice.join(' '))
+  check('zh 320px: no horizontal overflow on Study > Practice', await q.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+  await q.screenshot({ path: resolve(ARTIFACTS, 'home-zh-practice-320.png') })
+  await studyTab(q, 'lessons')
+  await wait(300)
+  const lessons = await leftoverEnglish(q, '#study-panel-lessons')
+  check('zh: no English left on Study > Lessons (第 N 冊, N 課, legend, offline chips)', lessons.length === 0, lessons.join(' '))
+  check('zh: the book list says 第 1 冊 and 第 1 課', await q.evaluate(() => document.querySelector('details.book .book-name')?.textContent === '第 1 冊' && document.querySelector('.lesson-name')?.textContent === '第 1 課'))
+  await q.screenshot({ path: resolve(ARTIFACTS, 'home-zh-lessons-320.png') })
+  await q.click('details.book[open] .lesson-open')
+  await q.waitForSelector('section.lesson .word-list li', { timeout: 8000 })
+  await wait(500)
+  const page1 = await leftoverEnglish(q, 'section.lesson', { drop: '.word-english, .guided-title' })
+  check('zh: no English left on a lesson page (header, lesson card, practice buttons, word status and levels)', page1.length === 0, page1.join(' '))
+  check('zh: the lesson page title is 第 1 冊 · 第 1 課', (await text(q, 'section.lesson h2')) === '第 1 冊 · 第 1 課', (await text(q, 'section.lesson h2')) ?? '')
+  check('zh 320px: no horizontal overflow on the lesson page', await q.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+  await q.screenshot({ path: resolve(ARTIFACTS, 'home-zh-lesson-320.png') })
+  // Flashcards from the lesson page: the question, the answer and the session around them.
+  await clickText(q, '字卡', '.lesson-exercise')
+  await q.waitForSelector('section.review button.show', { timeout: 8000 })
+  const front = await leftoverEnglish(q, 'section.review', { drop: '.english' })
+  check('zh: no English left on a flashcard (prompt, tags, count, Show answer)', front.length === 0, front.join(' '))
+  await q.click('section.review button.show')
+  await q.waitForSelector('.answer-yes', { timeout: 5000 })
+  const back = await leftoverEnglish(q, 'section.review', { drop: '.english, .card.flip > .sr-only' }) // the spoken answer repeats the word's English meaning
+  check('zh: no English left on the revealed flashcard (answer buttons, Listen)', back.length === 0, back.join(' '))
+  check('zh 320px: no horizontal overflow on a flashcard', await q.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+  await q.screenshot({ path: resolve(ARTIFACTS, 'home-zh-flashcard-320.png') })
+  await q.close()
+  await ctx.close()
 }
 
 /** The focus / continue strip against the fake board server: swipe, arrows, dots, no dismiss control, offline, flags, 320px. */

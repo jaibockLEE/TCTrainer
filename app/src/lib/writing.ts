@@ -23,6 +23,7 @@
 // tries = FIRST_TRIES once rated, guidedLeft = reliable guided reps still needed over the word's characters.
 import { db, today as localDay, type MasteryRecord, type WritingAttempt, type WritingProfile } from './db'
 import { notifyMasteryChanged } from './mastery'
+import { tr } from './i18n'
 
 export type { WritingAttempt, WritingProfile }
 
@@ -139,12 +140,12 @@ export function writingStatus(p: WritingProfile | undefined, strokes?: number): 
   const needed = requiredReliable(p, strokes)
   const done = Math.min(p?.reliable ?? 0, needed)
   const mode = writingMode(p, strokes)
-  if (mode === 'unguided') return { mode, needed, done, label: 'Writes it from memory' }
+  if (mode === 'unguided') return { mode, needed, done, label: tr('Writes it from memory', '可以憑記憶寫') }
   if (mode === 'ready') {
     const days = p?.blindDays.length ?? 0
-    return { mode, needed, done, label: days > 0 ? `Blank-square streak ${days} / ${BLIND_DAYS_TO_GRADUATE}` : 'Ready for a blank square' }
+    return { mode, needed, done, label: days > 0 ? tr(`Blank-square streak ${days} / ${BLIND_DAYS_TO_GRADUATE}`, `空白格連續 ${days} / ${BLIND_DAYS_TO_GRADUATE} 天`) : tr('Ready for a blank square', '可以在空白格寫了') }
   }
-  return { mode, needed, done, label: `Guided practice ${done} / ${needed}` }
+  return { mode, needed, done, label: tr(`Guided practice ${done} / ${needed}`, `描寫練習 ${done} / ${needed}`) }
 }
 
 /** Reliable guided reps this character still needs (0 when ready or unguided). */

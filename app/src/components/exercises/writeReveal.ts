@@ -2,6 +2,7 @@
 // A character in a blank square must never be visible anywhere on screen (or in a screen-reader label)
 // until it has been written; guided characters are always shown.
 // Exports: WriteView, revealChar, charLabel, mistakesText, perCharMistakes.
+import { tr } from '../../lib/i18n'
 
 export interface WriteView {
   chars: string[]
@@ -21,7 +22,7 @@ export function revealChar(v: WriteView, i: number): boolean {
 }
 
 /** A visible and spoken stand-in for a character that must stay hidden. */
-export const hiddenCharLabel = (i: number) => `Character ${i + 1}`
+export const hiddenCharLabel = (i: number) => tr(`Character ${i + 1}`, `第 ${i + 1} 個字`)
 
 /** The character itself when it may be shown, otherwise a neutral label. */
 export function charLabel(v: WriteView, i: number): string {
@@ -29,7 +30,8 @@ export function charLabel(v: WriteView, i: number): string {
 }
 
 /** "perfect", "1 mistake", "3 mistakes" or "used the demo": one character's result, for the result list. */
-export const mistakesText = (n: number, helped = false): string => (helped ? 'used the demo' : n === 0 ? 'perfect' : `${n} mistake${n === 1 ? '' : 's'}`)
+export const mistakesText = (n: number, helped = false): string =>
+  (helped ? tr('used the demo', '看了示範') : n === 0 ? tr('perfect', '完美') : tr(`${n} mistake${n === 1 ? '' : 's'}`, `錯 ${n} 筆`))
 
 /** The first pass's mistakes for each written character, in writing order (a repeated character keeps each of its writes). */
 export function perCharMistakes(results: readonly { char: string; mistakes: number; rep: number; helped?: boolean }[]): { char: string; mistakes: number; helped: boolean }[] {
