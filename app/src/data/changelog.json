@@ -1,11 +1,37 @@
 [
   {
+    "date": "2026-11-16",
+    "title": "All of TC Trainer in Chinese, and drag and drop",
+    "items": [
+      "With the language set to 繁體中文, every screen is now in Chinese: lessons, practice, Progress, Friends, your account and Settings.",
+      "Nicknames, group names and the lesson content from the books stay as they are.",
+      "In sentence building you can now drag a word into place, even between two words you already placed. Tapping still works.",
+      "On a keyboard, Alt with the left or right arrow moves a word in your answer."
+    ],
+    "zh": {
+      "title": "TC Trainer 全面中文化，以及拖曳排序",
+      "items": [
+        "把語言設成繁體中文後，每個畫面都會是中文：課程、練習、進度、朋友、帳號和設定。",
+        "暱稱、群組名稱和課本裡的課程內容不會改變。",
+        "排句子時，現在可以把詞拖到想要的位置，也可以放在兩個已經放好的詞中間。點一下一樣可以用。",
+        "用鍵盤時，按 Alt 加左右方向鍵可以移動答案裡的詞。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-15",
     "title": "Weekly boards follow your own calendar",
     "items": [
       "The Friends boards now start a new week on Monday by your own clock, not by world time.",
       "Before, on Sunday evenings in the Americas the board showed an empty new week. Your XP was safe and counted for the week you were in."
-    ]
+    ],
+    "zh": {
+      "title": "每週排行榜跟著你自己的日曆",
+      "items": [
+        "朋友排行榜現在依照你自己的時間，在星期一開始新的一週，而不是依照世界標準時間。",
+        "以前在美洲，星期天晚上排行榜會顯示空的新一週。你的 XP 都還在，算在你當時那一週。"
+      ]
+    }
   },
   {
     "date": "2026-11-15",

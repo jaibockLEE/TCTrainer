@@ -210,7 +210,7 @@ export function LanguagePage() {
           {l.label}
         </label>
       ))}
-      <p className="note small">{tr('Menus and buttons switch language and the app restarts. Lesson content stays as it is in the books. The Chinese wording is new, so some screens are still in English.', '選單和按鈕會換成這個語言，App 會重新開啟。課程內容和課本一樣，不會改變。中文介面剛開始翻譯，有些畫面還是英文。')}</p>
+      <p className="note small">{tr('Every menu, button and message switches language and the app restarts. Lesson content, and the nicknames and group names people choose, stay as they are.', '所有選單、按鈕和訊息都會換成這個語言，App 會重新開啟。課程內容，以及大家取的暱稱和群組名稱，都不會改變。')}</p>
     </fieldset>
   )
 }
