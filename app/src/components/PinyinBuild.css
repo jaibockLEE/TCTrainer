@@ -57,3 +57,5 @@
 .pb-undo, .pb-check { min-height: 48px; width: 100%; }
 .pb-answer { margin: 0; font-size: 1.1rem; text-align: center; }
 .pb-answer .reading { font-size: 1.3rem; font-weight: 600; }
+/* Practice > Pinyin: "So close!" before the one more try (components/exercises/Choice.tsx). */
+.verdict.almost { color: var(--hard); }

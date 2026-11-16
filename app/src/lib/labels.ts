@@ -515,3 +515,26 @@ export const SUPER = {
   },
   request: { pending: 'Teacher access: waiting', approved: 'Teacher access: approved', declined: 'Teacher access: declined' },
 } as const
+
+/**
+ * "So close!": a nearly right answer gets one more try before it counts (lib/lesson/grade.ts Verdict.almost), in lessons
+ * and in the Pinyin and Sentences practice. AI-written wording, to be proofread by the owner.
+ */
+export const ALMOST = L({
+  title: 'So close!',
+  tones: 'The words are right. Check one or two tones.',
+  order: 'Nearly there. One word is off or out of place.',
+  tryAgain: 'Try again',
+} as const, {
+  title: '好接近了！',
+  tones: '音都對了，再檢查一兩個聲調。',
+  order: '差一點！有一個詞不對或位置不對。',
+  tryAgain: '再試一次',
+})
+
+/** The combo badge: every fifth right answer in a row (lib/combo.ts, components/ComboBadge.tsx). AI-written wording. */
+export const COMBO = L({
+  inARow: (n: number) => `${n} in a row!`,
+} as const, {
+  inARow: (n: number) => `連續答對 ${n} 題！`,
+})

@@ -12,7 +12,9 @@ import { today } from '../lib/db'
 import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession, type RateOptions } from '../lib/srs'
 import { playSfx } from '../lib/sfx'
 import { WORDS_BY_ID } from '../lib/vocab'
+import { nextCombo, type ComboOutcome } from '../lib/combo'
 import { Celebration } from './Celebration'
+import { ComboBadge } from './ComboBadge'
 import { GoalRecap } from './DailyGoal'
 import { Choice } from './exercises/Choice'
 import type { ExerciseProps } from './exercises/common'
@@ -72,6 +74,15 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
   const [celebration, setCelebration] = useState<Completion | null>(null)
   /** Today's goal after the set, shown on the "All done" screen. */
   const [recap, setRecap] = useState<DailyProgress | null>(null)
+  /** Right answers in a row in this session, and the latest celebration of five (ComboBadge). */
+  const comboCount = useRef(0)
+  const comboSeq = useRef(0)
+  const [combo, setCombo] = useState<{ n: number; key: number } | null>(null)
+  const bumpCombo = useCallback((o: ComboOutcome) => {
+    const c = nextCombo(comboCount.current, o)
+    comboCount.current = c.count
+    if (c.celebrate) setCombo({ n: c.count, key: ++comboSeq.current })
+  }, [])
   const card = queue[0]
   const sentence = !card ? sentences[0] : undefined
   const word = card && WORDS_BY_ID.get(card.wordId)!
@@ -132,6 +143,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
 
   /** A sentence was finished (passed or not yet): one speaking answer for today, no flashcard involved. */
   const finishSentence = async (item: SentenceItem, passed: boolean) => {
+    bumpCombo(passed ? 'right' : 'wrong')
     setSentences((q) => q.filter((x) => x.key !== item.key))
     setSentencesDone((n) => n + 1)
     const { xp } = recordSentence(item.key, passed, today())
@@ -144,6 +156,8 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     // rate it twice (two reviews, double XP, the next card skipped). A card that comes back is a new object.
     if (!card || graded.current.has(card)) return
     graded.current.add(card)
+    // "Knew it" and every passing grade count toward the combo; Again ("Not yet", a miss) breaks it; partial credit neither.
+    bumpCombo(g === Rating.Again ? 'wrong' : opts?.partialCredit ? 'neutral' : 'right')
     const updated = await rate(card, g, Date.now() - shownAt.current, undefined, true, opts)
     // A partly credited speaking answer is scheduled (Hard) but is not a "right" answer for the session.
     const rightCount = (correct.current.get(card.id) ?? 0) + (g === Rating.Again || opts?.partialCredit ? 0 : 1)
@@ -160,7 +174,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     })
     if (!again) setDone((d) => d + 1)
     celebrateIfComplete()
-  }, [card, celebrateIfComplete])
+  }, [card, celebrateIfComplete, bumpCombo])
 
   if (!card && sentencesLoading && !sentence) {
     return <section className="review-done"><p className="note" role="status">Getting your sentences ready…</p></section>
@@ -176,6 +190,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
           <h1 className="review-title">{title}</h1>
           <span className="count">{sentences.length} left</span>
         </header>
+        <ComboBadge combo={combo} />
         <div className="card-tags">
           <span className="skill skill-speaking">sentence</span>
           <span>{lessonWord}</span>
@@ -224,6 +239,7 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
         <h1 className="review-title">{title}</h1>
         <span className="count">{queue.length + sentences.length} left</span>
       </header>
+      <ComboBadge combo={combo} />
       <div className="card-tags">
         <span className={`skill skill-${card.skill}`}>{SKILL_LABEL[card.skill]}</span>
         <span>Book {word.book} · Lesson {word.lesson}</span>

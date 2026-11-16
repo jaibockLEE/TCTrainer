@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { verdictAnnouncement } from './announce'
+import { almostAnnouncement, verdictAnnouncement } from './announce'
+
+describe('almostAnnouncement', () => {
+  it('says "So close!" and what was nearly right, never the answer', () => {
+    expect(almostAnnouncement('tones')).toBe('So close! The words are right. Check one or two tones.')
+    expect(almostAnnouncement('order')).toBe('So close! Nearly there. One word is off or out of place.')
+  })
+})
 import type { ExerciseStep } from './steps'
 
 const vocab = { id: 'x', phase: 'vocab', attempt: 0, type: 'vocab-choice' } as unknown as ExerciseStep

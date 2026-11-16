@@ -5,7 +5,7 @@
 // wrong tone" with per-slot marks and text, "Different sound", the immediate repeat, 44px, one line of 1-5 at 320/390 in
 // light and dark, no overflow, tone colours plus number and glyph. There is deliberately NO keyboard shortcut to test: every
 // control is a real button (the owner's choice).
-import { answerSyllables, buildPick, check, clickText, env, exists, guidedUp, heartsNow, newPage, openLessonPage, playRun, readStep, seedReturning, shot, text, tonesOf, wait } from './harness.mjs'
+import { answerSyllables, buildPick, check, clickText, env, exists, guidedUp, heartsNow, newPage, openLessonPage, playRun, readStep, seedReturning, shot, text, tonesOf, tryAgain, wait } from './harness.mjs'
 
 const MARKS = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/
 
@@ -119,18 +119,42 @@ async function lessonAt(ctx, { width, height, scheme, full }) {
     check(`${tag}: tapping the first placed syllable removes it and everything after it`, m.slots.every((s) => s.empty) && m.tiles.every((t) => !t.ghost) && m.check.disabled === true)
   }
 
-  // 1. Right sounds, the first tone wrong: calm message, per-slot marks with text, announced, heart lost, straight back.
+  // 1. Right sounds, the first tone wrong. The first time: "So close!", no heart lost, nothing given away, Try again.
   const hearts0 = await heartsNow(page)
-  await buildPick(page, syls.map((s, i) => [s, i === 0 ? (tones[0] % 5) + 1 : tones[i]]))
+  const offByOne = syls.map((s, i) => [s, i === 0 ? (tones[0] % 5) + 1 : tones[i]])
+  const sfx0 = await page.evaluate(() => window.__sfx.length)
+  await buildPick(page, offByOne)
   await page.waitForSelector('.gl-sheet', { timeout: 5000 })
   await wait(400)
   let sh = await sheetOf(page)
+  m = await measure(page)
+  const close = await page.evaluate(() => ({
+    almost: !!document.querySelector('.gl-sheet-almost'), button: document.querySelector('.gl-sheet-almost .gl-try-again')?.textContent ?? '',
+    focused: document.activeElement?.classList.contains('gl-try-again') ?? false, inert: document.querySelector('.gl-step')?.hasAttribute('inert') ?? false,
+    answer: !!document.querySelector('.pb-answer, .gl-sheet-answer'), sfx: window.__sfx.length,
+  }))
+  check(`${tag}: one tone off, the first time: "So close!" with "The words are right. Check one or two tones." and a focused Try again`,
+    close.almost && /So close!/.test(sh.title) && /The words are right\. Check one or two tones\./.test(sh.text) && close.button === 'Try again' && close.focused, JSON.stringify([sh, close]))
+  check(`${tag}: "So close!" is announced, gives nothing away (no answer, no slot marks) and holds the question`,
+    /^So close! The words are right\. Check one or two tones\.$/.test(sh.live) && !close.answer && m.slots.every((s) => s.state === null) && close.inert, JSON.stringify([sh.live, m.slots.map((s) => s.state), close]))
+  check(`${tag}: "So close!" costs no heart and makes no wrong sound`, (await heartsNow(page)) === hearts0 && close.sfx === sfx0, `${hearts0} -> ${await heartsNow(page)}, sfx ${sfx0} -> ${close.sfx}`)
+  await shot(page, `pinyin-build-${width}-${scheme}-so-close`)
+  await tryAgain(page, { key: true })
+  m = await measure(page)
+  const same = await readStep(page)
+  check(`${tag}: Enter (Try again) asks the same question afresh: same step and attempt, an empty line, every tile free`,
+    same?.id === step.id && same.attempt === 0 && m.slots.length === syls.length && m.slots.every((s) => s.empty) && m.tiles.every((t) => !t.ghost && !t.disabled) && m.check.disabled === true, JSON.stringify([same?.id, same?.attempt, m.slots.map((s) => s.empty)]))
+  // The second try, nearly right again: now it counts as wrong, as before (calm message, marks, a heart, straight back).
+  await buildPick(page, offByOne)
+  await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
+  await wait(400)
+  sh = await sheetOf(page)
   m = await measure(page)
   check(`${tag}: right sound, wrong tone says so, shows the full pinyin with tone marks, and announces it`, /Not quite/.test(sh.title) && /Right sound, wrong tone\./.test(sh.text) && /^Not quite\. Right sound, wrong tone\. The answer is \S/.test(sh.live), JSON.stringify(sh))
   check(`${tag}: the first slot is marked "right sound, wrong tone" (≈ and words), the others right (✓)`, m.slots[0].state === 'tone' && /≈/.test(m.slots[0].text) && /right sound, wrong tone/.test(m.slots[0].label) && m.slots.slice(1).every((s) => s.state === 'right' && /✓/.test(s.text)), JSON.stringify(m.slots.map((s) => [s.state, s.text, s.label])))
   check(`${tag}: the slots are coloured by result (yellow for the tone)`, await page.evaluate(() => { const s = document.querySelectorAll('.pb-slot'); return getComputedStyle(s[0]).backgroundColor !== getComputedStyle(document.querySelector('.pb-ghost') ?? s[0]).backgroundColor }))
   check(`${tag}: the step shows the full answer with tone marks, and nothing can be tapped any more`, /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test((await text(page, '.pb-answer')) ?? '') && await page.evaluate(() => [...document.querySelectorAll('.pb button')].every((b) => b.disabled)))
-  check(`${tag}: a wrong drill answer costs a heart`, (await heartsNow(page)) === hearts0 - 1, `${hearts0} -> ${await heartsNow(page)}`)
+  check(`${tag}: the second nearly right try is a wrong drill answer and costs a heart`, (await heartsNow(page)) === hearts0 - 1, `${hearts0} -> ${await heartsNow(page)}`)
   await shot(page, `pinyin-build-${width}-${scheme}-wrong-tone`)
   await continueSheet(page)
   const again = await readStep(page)
@@ -193,13 +217,54 @@ async function flashcard(ctx, scheme) {
   check(`${tag}: the builder is there: ${m.slots.length} slot(s), ${fake.options.length} tiles, five tone buttons, Undo and Check answer`, m.slots.length >= 1 && fake.options.length >= 4 && m.tones.length === 5 && !!m.undo && !!m.check && m.check.disabled)
   check(`${tag}: controls are 44px, in one line of 1-5, and fit the screen`, [...m.tiles, ...m.tones, ...m.slots, m.undo, m.check].every((b) => b.w >= 43.5 && b.h >= 43.5 && b.r <= m.iw + 0.5) && m.sw <= m.iw && m.tones.every((b, i) => i === 0 || Math.abs(b.y - m.tones[0].y) < 1))
   check(`${tag}: the prompt still asks how the word is pronounced`, /How is this pronounced\?/.test((await text(page, '.card .prompt')) ?? ''))
-  // Fill the line with the first tiles and tone 1 (right or wrong; we only read the verdict).
   const n = m.slots.length
   const labels = await page.$$eval('.pb-tile', (e) => e.map((x) => x.getAttribute('aria-label').replace('syllable ', '')))
-  await buildPick(page, labels.slice(0, n).map((s) => [s, 1]))
-  await page.waitForSelector('.verdict', { timeout: 5000 })
+  if (scheme === 'light') {
+    // "So close!" in practice: the right sounds with one tone off, read from the builder's own props.
+    const answer = await page.evaluate(() => {
+      const el = document.querySelector('.pb'); const k = Object.keys(el).find((x) => x.startsWith('__reactFiber$'))
+      for (let f = el[k]; f; f = f.return) if (f.memoizedProps?.answer !== undefined && f.memoizedProps?.tiles) return f.memoizedProps.answer
+      return null
+    })
+    const syls = answerSyllables({ answer, options: labels })
+    const tones = tonesOf(answer, syls.length)
+    const off = syls.map((s, i) => [s, i === 0 ? (tones[0] % 5) + 1 : tones[i]])
+    check(`${tag}: the word's syllables are found in the tiles`, syls.length === n, JSON.stringify([answer, labels]))
+    const sfx0 = await page.evaluate(() => window.__sfx.length)
+    await buildPick(page, off)
+    await page.waitForSelector('[data-testid=almost]', { timeout: 5000 })
+    const close = await page.evaluate(() => ({
+      text: document.querySelector('[data-testid=almost]')?.textContent.trim() ?? '', button: document.querySelector('.almost-area button')?.textContent ?? '',
+      focused: document.activeElement?.closest('.almost-area') !== null && document.activeElement?.tagName === 'BUTTON',
+      answer: !!document.querySelector('.card-back, .pb-answer, .next-area'), marks: [...document.querySelectorAll('.pb-slot')].some((s) => s.dataset.slotState), sfx: window.__sfx.length,
+    }))
+    check(`${tag}: one tone off, the first time: "So close! The words are right. Check one or two tones." and a focused Try again, no answer, no marks, no sound`,
+      /So close! The words are right\. Check one or two tones\./.test(close.text) && close.button === 'Try again' && close.focused && !close.answer && !close.marks && close.sfx === sfx0, JSON.stringify(close))
+    await shot(page, `pinyin-build-flashcard-${scheme}-so-close`)
+    await wait(200)
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => !document.querySelector('[data-testid=almost]'), { timeout: 5000 })
+    m = await measure(page)
+    check(`${tag}: Try again (Enter) gives a fresh line with every tile free`, m.slots.every((s) => s.empty) && m.tiles.every((t) => !t.ghost && !t.disabled) && m.check?.disabled === true, JSON.stringify(m.slots))
+    // Nearly right again: now graded as a miss, as before.
+    await buildPick(page, off)
+  } else {
+    // Fill the line with the first tiles and tone 1 (right or wrong; we only read the verdict). A nearly right first try
+    // ("So close!") gets one more go: the same line again is then graded.
+    const parts = labels.slice(0, n).map((s) => [s, 1])
+    await buildPick(page, parts)
+    await page.waitForSelector('.verdict', { timeout: 5000 })
+    if (await exists(page, '[data-testid=almost]')) {
+      await wait(200)
+      await page.click('.almost-area button')
+      await page.waitForFunction(() => !document.querySelector('[data-testid=almost]'), { timeout: 5000 })
+      await buildPick(page, parts)
+    }
+  }
+  await page.waitForSelector('.verdict:not(.almost)', { timeout: 5000 })
   const v = await page.evaluate(() => ({ verdict: document.querySelector('.verdict')?.textContent ?? '', status: [...document.querySelectorAll('.card [role=status]')].map((e) => e.textContent).join(' '), answer: document.querySelector('.card-back .reading')?.textContent ?? '', next: !!document.querySelector('.next-area button') }))
   check(`${tag}: after Check answer: "Correct!" or a calm "Not quite" with what was off, the pinyin with tone marks, and Next`, /^(Correct!|Not quite\.( Right sound, wrong tone\.| Different sound\.)? Here is the answer:)$/.test(v.verdict) && /\S/.test(v.answer) && v.next && v.status.includes(v.verdict), JSON.stringify(v))
+  if (scheme === 'light') check(`${tag}: the second nearly right try counts as a miss: "Not quite. Right sound, wrong tone."`, v.verdict === 'Not quite. Right sound, wrong tone. Here is the answer:', v.verdict)
   m = await measure(page)
   check(`${tag}: slots show how each did (mark and words), nothing left to tap`, m.slots.every((s) => ['right', 'tone', 'sound'].includes(s.state) && /[✓≈✗]/.test(s.text) && s.label) && [...m.tiles.filter((t) => !t.ghost), ...m.tones].every((b) => b.disabled), JSON.stringify(m.slots.map((s) => [s.state, s.text])))
   await shot(page, `pinyin-build-flashcard-${scheme}`)

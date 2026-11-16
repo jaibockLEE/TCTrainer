@@ -32,13 +32,13 @@ describe('syllablesOf / optionText / toneSyllable', () => {
 describe('gradePinyinBuild', () => {
   it('is right only when every slot has the right sound and tone', () => {
     expect(gradePinyinBuild('mā', [{ s: 'ma', tone: 1 }])).toEqual({ correct: true, slots: ['right'] })
-    expect(gradePinyinBuild('mā', [{ s: 'ma', tone: 2 }])).toEqual({ correct: false, slots: ['tone'], fault: 'tone' })
+    expect(gradePinyinBuild('mā', [{ s: 'ma', tone: 2 }])).toEqual({ correct: false, slots: ['tone'], fault: 'tone', almost: true })
     expect(gradePinyinBuild('mā', [{ s: 'ba', tone: 1 }])).toEqual({ correct: false, slots: ['sound'], fault: 'sound' })
     expect(gradePinyinBuild('mā', [{ s: 'ba', tone: 2 }]).fault).toBe('sound')
   })
   it('judges each slot of a longer word, and a wrong sound anywhere makes the fault "sound"', () => {
     expect(gradePinyinBuild('yèshì', [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 4 }]).correct).toBe(true)
-    expect(gradePinyinBuild('yèshì', [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 1 }])).toEqual({ correct: false, slots: ['right', 'tone'], fault: 'tone' })
+    expect(gradePinyinBuild('yèshì', [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 1 }])).toEqual({ correct: false, slots: ['right', 'tone'], fault: 'tone', almost: true })
     expect(gradePinyinBuild('yèshì', [{ s: 'ye', tone: 4 }, { s: 'xie', tone: 4 }])).toEqual({ correct: false, slots: ['right', 'sound'], fault: 'sound' })
     expect(gradePinyinBuild('yèshì', [{ s: 'shi', tone: 4 }, { s: 'ye', tone: 4 }]).slots).toEqual(['sound', 'sound'])
   })
@@ -55,6 +55,34 @@ describe('gradePinyinBuild', () => {
     expect(gradePinyinBuild('hàn / hé', [{ s: 'han', tone: 4 }]).correct).toBe(true)
     expect(gradePinyinBuild('hàn / hé', [{ s: 'he', tone: 2 }]).correct).toBe(true)
     expect(gradePinyinBuild('hàn / hé', [{ s: 'he', tone: 4 }]).fault).toBe('tone')
+  })
+  it('is almost (one more try) when every sound is right and only one or two tones are off', () => {
+    const a = (answer: string, built: { s: string; tone: number }[]) => gradePinyinBuild(answer, built).almost === true
+    // one or two wrong tones
+    expect(a('mā', [{ s: 'ma', tone: 3 }])).toBe(true)
+    expect(a('nǐ hǎo', [{ s: 'ni', tone: 2 }, { s: 'hao', tone: 3 }])).toBe(true)
+    expect(a('nǐ hǎo', [{ s: 'ni', tone: 2 }, { s: 'hao', tone: 1 }])).toBe(true)
+    expect(a('zhōng guó rén', [{ s: 'zhong', tone: 4 }, { s: 'guo', tone: 2 }, { s: 'ren', tone: 3 }])).toBe(true)
+    // the neutral tone counts as a tone like any other
+    expect(a('māma', [{ s: 'ma', tone: 1 }, { s: 'ma', tone: 1 }])).toBe(true)
+    // three wrong tones are not almost
+    expect(a('zhōng guó rén', [{ s: 'zhong', tone: 4 }, { s: 'guo', tone: 1 }, { s: 'ren', tone: 3 }])).toBe(false)
+    // a wrong sound anywhere is not almost, even with every tone right
+    expect(a('nǐ hǎo', [{ s: 'ni', tone: 3 }, { s: 'gao', tone: 3 }])).toBe(false)
+    expect(a('nǐ hǎo', [{ s: 'ni', tone: 2 }, { s: 'gao', tone: 3 }])).toBe(false)
+    // swapped syllables are wrong sounds
+    expect(a('nǐ hǎo', [{ s: 'hao', tone: 3 }, { s: 'ni', tone: 3 }])).toBe(false)
+    // a missing or extra syllable is not almost
+    expect(a('nǐ hǎo', [{ s: 'ni', tone: 2 }])).toBe(false)
+    expect(a('mā', [{ s: 'ma', tone: 2 }, { s: 'ma', tone: 1 }])).toBe(false)
+    expect(a('mā', [])).toBe(false)
+    // a right answer is not almost
+    expect(gradePinyinBuild('nǐ hǎo', [{ s: 'ni', tone: 3 }, { s: 'hao', tone: 3 }])).toEqual({ correct: true, slots: ['right', 'right'] })
+    // either reading of a two-reading answer, erhua too
+    expect(a('hàn / hé', [{ s: 'he', tone: 4 }])).toBe(true)
+    expect(a('hàn / hé', [{ s: 'han', tone: 1 }])).toBe(true)
+    expect(a('hàn / hé', [{ s: 'ba', tone: 1 }])).toBe(false)
+    expect(a('huār', [{ s: 'huar', tone: 3 }])).toBe(true)
   })
 })
 

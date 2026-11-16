@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { playWord } from '../../lib/audio'
 import { playSfx } from '../../lib/sfx'
 import { displayPinyin, meaningOptions, pinyinTilesFor } from '../../lib/distractors'
@@ -6,7 +6,8 @@ import { gradeChoice } from '../../lib/grading'
 import { gradePinyinBuild, PICK_FAULT_NOTE, type Built, type PickFault } from '../../lib/pinyinPick'
 import { useChoiceKeys } from '../lesson/steps/common'
 import { PinyinBuild } from '../PinyinBuild'
-import { NextButton, WordAnswer, type ExerciseProps } from './common'
+import { ALMOST } from '../../lib/labels'
+import { ContinueButton, NextButton, WordAnswer, type ExerciseProps } from './common'
 
 /** Multiple choice: characters → pinyin (tap the tone on the right pinyin), or characters → English meaning. */
 export function Choice({ card, word, onGrade }: ExerciseProps) {
@@ -35,12 +36,30 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
   }, [picked, options, answer, announce, shownAt])
   useChoiceKeys(options.length, kind === 'meaning' && picked === null, pick)
 
+  // "So close!": the first line with every sound right and only one or two tones off gets one more try (nothing graded yet).
+  const [almost, setAlmost] = useState(false)
+  const [tried, setTried] = useState(false)
+  const [buildKey, setBuildKey] = useState(0)
   const submitBuilt = useCallback((built: Built[]) => {
+    const r = gradePinyinBuild(answer, built)
+    if (!r.correct && r.almost && !tried) {
+      setTried(true)
+      setAlmost(true)
+      return
+    }
     setPicked('built')
-    setResult(gradePinyinBuild(answer, built))
+    setResult(r)
     setAnswerMs(Date.now() - shownAt)
-    announce(gradePinyinBuild(answer, built).correct)
-  }, [answer, announce, shownAt])
+    announce(r.correct)
+  }, [answer, announce, shownAt, tried])
+  const tryAgain = useCallback(() => {
+    setAlmost(false)
+    setBuildKey((k) => k + 1)
+  }, [])
+  const almostArea = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (almost) almostArea.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
+  }, [almost])
 
   const note = done && !correct && result?.fault ? PICK_FAULT_NOTE[result.fault] : ''
   const verdict = done ? (correct ? 'Correct!' : `Not quite.${note ? ` ${note}` : ''} Here is the answer:`) : ''
@@ -52,7 +71,7 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
           <div className="hanzi" lang="zh-TW">{word.hanzi}</div>
         </div>
         {kind === 'pinyin' ? (
-          <PinyinBuild tiles={options} answer={answer} graded={done} onSubmit={submitBuilt} />
+          <PinyinBuild key={buildKey} tiles={options} answer={answer} graded={done} onSubmit={submitBuilt} />
         ) : (
           <div className="choices" role="group" aria-label="Answers">
             {options.map((o, i) => {
@@ -67,6 +86,11 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
           </div>
         )}
         <div role="status">
+          {almost && (
+            <p className="verdict almost" data-testid="almost">
+              <span aria-hidden="true">≈</span> {ALMOST.title} {ALMOST.tones}
+            </p>
+          )}
           {done && (
             <>
               <p className={`verdict ${correct ? 'right' : 'wrong'}`}>
@@ -77,6 +101,7 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
           )}
         </div>
       </div>
+      {almost && <div ref={almostArea} className="almost-area"><ContinueButton onClick={tryAgain} label={ALMOST.tryAgain} /></div>}
       {done && <NextButton card={card} grade={gradeChoice(correct, answerMs)} onGrade={onGrade} />}
     </>
   )

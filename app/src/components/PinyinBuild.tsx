@@ -56,7 +56,8 @@ export function PinyinBuild({ tiles, answer, graded, onSubmit }: PinyinBuildProp
   const locked = graded || committed !== null
   const full = slots.length === n
   const built: Built[] = committed ?? slots.map((s) => ({ s: tiles[s.tile], tone: s.tone }))
-  const result = locked ? gradePinyinBuild(answer, built) : null
+  // Marks and the answer only once the host has judged it: a line held for "So close!" stays unmarked (nothing given away).
+  const result = graded ? gradePinyinBuild(answer, built) : null
   const used = new Set(slots.map((s) => s.tile))
 
   const say = (text: string) => { setLive(text) }

@@ -109,7 +109,15 @@ function withWriteDefaults(s: RunState): RunState {
   const paid = Array.isArray(raw.writeXpPaid) ? raw.writeXpPaid.filter((c): c is string => typeof c === 'string') : []
   // Runs saved before hearts had two states: N hearts left are N whole hearts (no cracks).
   const mistakes = typeof raw.mistakes === 'number' && raw.mistakes >= 0 ? Math.floor(raw.mistakes) : Math.max(0, 2 * (s.maxHearts - s.hearts))
-  return { ...s, mistakes, plan, queue, current, partial, writes, skipWriting: raw.skipWriting === true, writeXpPaid: paid }
+  // "Almost" (one more try): runs saved before it have no almostUsed (= false). A run left on the "So close!" sheet comes
+  // back asking the same step, its second chance already used (the sheet itself is not restored).
+  const almost = raw.status === 'almost'
+  const status: RunState['status'] = almost ? 'asking' : raw.status === 'feedback' ? 'feedback' : 'asking'
+  const almostUsed = almost || raw.almostUsed === true
+  return {
+    ...s, mistakes, plan, queue, current, partial, writes, skipWriting: raw.skipWriting === true, writeXpPaid: paid,
+    status, almostUsed, verdict: almost ? null : s.verdict ?? null,
+  }
 }
 
 /** A snapshot read back from storage, or null when it is missing, of another version or damaged. */

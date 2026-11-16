@@ -66,6 +66,11 @@
 .gl-sheet-title { margin: 0 0 4px; font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .gl-sheet-right .gl-sheet-title { color: var(--good); }
 .gl-sheet-wrong .gl-sheet-title { color: var(--again); }
+/* "So close!" (components/lesson/StepFrame.tsx AlmostSheet): warm amber, encouraging, no answer shown. */
+.gl-sheet-almost { border-color: var(--hard); background: color-mix(in srgb, var(--hard) 12%, var(--bg)); }
+.gl-sheet-almost .gl-sheet-title { color: var(--hard); }
+/* The question stays visible but cannot be used while "So close!" shows (it is asked again fresh). */
+.gl-step[inert] { opacity: 0.75; }
 .gl-sheet-answer { margin: 4px 0; }
 /* Word-order answer: the reading sits on its own line, so "(pinyin)" wraps as a unit and never splits after the bracket. */
 .gl-sheet-pinyin { display: block; font-weight: 400; overflow-wrap: anywhere; }

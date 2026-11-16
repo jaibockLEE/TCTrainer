@@ -4,7 +4,7 @@
 // marks and a verdict render, the day's 'speaking' answers rise by one, the line history is stored, the setting
 // turns sentences off, layout at 390 and 320 in light and dark, and no console errors.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, clickText, dbDump, env, exists, newPage, seedReturning, text, wait } from './harness.mjs'
+import { ARTIFACTS, check, clickText, dbDump, env, exists, newPage, readStep, seedReturning, text, wait } from './harness.mjs'
 import { installFakeSpeech } from './lesson.mjs'
 import { checkFits } from './overflow.mjs'
 
@@ -20,6 +20,73 @@ async function tap(page, sel) {
   await wait(200)
   const at = await page.$eval(sel, (e) => { const v = window.visualViewport; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2 - v.offsetLeft, y: r.y + r.height / 2 - v.offsetTop } })
   await page.mouse.click(at.x, at.y)
+}
+
+/**
+ * The combo badge in practice: five right sentences in a row show "🔥 5 in a row!" at 320px. Several lessons of the target's
+ * book are ticked, so the set has enough sentences (one lesson can offer fewer than five); fresh storage.
+ */
+async function comboRun() {
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { width: 320, height: 640, scheme: 'dark', tag: 'SB-combo' })
+  const lessons = [env.target.id, ...env.index.filter((l) => l.id !== env.target.id && l.book === env.target.book).map((l) => l.id)].slice(0, 4)
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), { activeLessons: lessons, autoplay: false })
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]')
+  await seedReturning(page)
+  await page.waitForSelector('.exercise-list')
+  await clickText(page, 'Sentences', '.exercise')
+  await page.waitForSelector('.sb .gl-step .st', { timeout: 15000 })
+  let streak = 0
+  let badge = null
+  const seen = []
+  for (let k = 0; k < 8 && streak < 5; k++) {
+    if (k > 0) {
+      await wait(300)
+      await clickText(page, 'Continue', '.gl-sheet .gl-continue')
+      await page.waitForFunction(() => document.querySelector('.sb .gl-step .st, .review-done'), { timeout: 8000 })
+      if (await exists(page, '.review-done')) break
+    }
+    const s = await readStep(page)
+    await placeTiles(page, answerOrder(s))
+    await tap(page, '.gl-footer .primary')
+    await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
+    const right = /Correct/.test((await text(page, '.gl-sheet-title')) ?? '')
+    streak = right ? streak + 1 : 0
+    badge = await page.evaluate(() => {
+      const b = document.querySelector('[data-testid=combo-badge]'); if (!b) return null
+      const r = b.getBoundingClientRect(); const x = document.querySelector('.gl-exit')?.getBoundingClientRect()
+      return { n: Number(b.dataset.combo), text: b.textContent.trim(), live: document.querySelector('[data-testid=combo-live]')?.textContent ?? '', left: r.left, right: r.right, bottom: r.bottom, exitRight: x?.right ?? 0, exitTop: x?.top ?? 0, iw: innerWidth, sw: document.documentElement.scrollWidth, pointer: getComputedStyle(b).pointerEvents }
+    })
+    seen.push({ right, badge: badge?.n ?? null })
+    if (streak < 5 && badge) break
+  }
+  check('Sentences: no combo badge before five right in a row', seen.slice(0, -1).every((x) => x.badge === null), JSON.stringify(seen))
+  check('Sentences: five right in a row shows "🔥 5 in a row!" (announced), clear of the exit button, inside a 320px screen, taking no taps',
+    streak === 5 && !!badge && badge.n === 5 && badge.text === '🔥 5 in a row!' && badge.live === '5 in a row!' && (badge.left >= badge.exitRight || badge.bottom <= badge.exitTop) && badge.right <= badge.iw && badge.sw <= badge.iw && badge.pointer === 'none',
+    JSON.stringify({ streak, badge, seen, lessons }))
+  await snap(page, 'build-dark-320-combo')
+  await page.close()
+  await ctx.close()
+}
+
+/** Bank indexes that spell the answer in order (a repeated tile text takes the next unused copy). */
+function answerOrder(step) {
+  const used = new Set()
+  return step.answer.map((seg) => {
+    const i = step.bank.findIndex((b, k) => !used.has(k) && b.h === seg.h)
+    used.add(i)
+    return i
+  })
+}
+/** Taps bank tiles by their index in the bank (the bank keeps its order; used tiles stay in place, disabled). */
+async function placeTiles(page, indexes) {
+  for (const i of indexes) {
+    const sel = `[aria-label="Word bank"] > :nth-child(${i + 1})`
+    await tap(page, sel)
+    await wait(80)
+  }
 }
 
 async function open(ctx, { width = 390, scheme = 'light', settings = {}, tag }) {
@@ -180,14 +247,61 @@ async function sentenceBuild(ctx) {
     check(`Sentences (${scheme} ${width}): shows the English and a word bank`, !!(await text(page, '.st-english')) && (await page.$$('.sb .st-tile')).length >= 3)
     await checkFits(check, `Sentences question fits at ${width} ${scheme}`, page)
     const at = await page.evaluate(() => window.__sfx.length)
-    for (let i = 0; i < 30; i++) {
-      const t = await page.$('[aria-label="Word bank"] button.st-tile:not([disabled])')
-      if (!t) break
-      await tap(page, '[aria-label="Word bank"] button.st-tile:not([disabled])')
-      await wait(80)
+    const step = await readStep(page)
+    let closeDone = false
+    if (width === 390 && step && step.answer.length >= 3) {
+      // "So close!": every answer tile but the last (one missing; or only the end mark missing).
+      const nearly = answerOrder(step).slice(0, -1)
+      const answersBefore = ((await dbDump(page)).days ?? []).reduce((n, d) => n + (d.answers?.lesson ?? 0), 0)
+      await placeTiles(page, nearly)
+      await tap(page, '.gl-footer .primary')
+      await page.waitForSelector('.gl-sheet', { timeout: 5000 })
+      await wait(350)
+      const close = await page.evaluate(() => ({
+        almost: !!document.querySelector('.gl-sheet-almost'), title: document.querySelector('.gl-sheet-title')?.textContent ?? '',
+        note: document.querySelector('.gl-sheet-almost .gl-sheet-note')?.textContent ?? '', button: document.querySelector('.gl-sheet-almost .gl-try-again')?.textContent ?? '',
+        focused: document.activeElement?.classList.contains('gl-try-again') ?? false, live: document.querySelector('.sb .gl-sr')?.textContent ?? '',
+        answer: !!document.querySelector('[data-testid=sb-answer], .gl-sheet-answer, [data-tile-status]'), inert: document.querySelector('.sb .gl-step')?.hasAttribute('inert') ?? false,
+      }))
+      const heardClose = await page.evaluate((i) => window.__sfx.slice(i), at)
+      const answersClose = ((await dbDump(page)).days ?? []).reduce((n, d) => n + (d.answers?.lesson ?? 0), 0)
+      check('Sentences: one word missing, the first time: "So close!" with "Nearly there. One word is off or out of place." and a focused Try again',
+        close.almost && /So close!/.test(close.title) && close.note === 'Nearly there. One word is off or out of place.' && close.button === 'Try again' && close.focused, JSON.stringify(close))
+      check('Sentences: "So close!" is announced, shows no answer, holds the question, makes no sound and records nothing',
+        close.live === 'So close! Nearly there. One word is off or out of place.' && !close.answer && close.inert && heardClose.length === 0 && answersClose === answersBefore, JSON.stringify([close, heardClose, answersBefore, answersClose]))
+      await snap(page, `build-${scheme}-${width}-so-close`)
+      await page.keyboard.press('Enter')
+      await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
+      const fresh = await page.evaluate(() => ({ placed: document.querySelectorAll('.st-answer-row .st-tile').length, free: document.querySelectorAll('[aria-label="Word bank"] button.st-tile:not([disabled])').length, all: document.querySelectorAll('[aria-label="Word bank"] .st-tile').length }))
+      check('Sentences: Try again (Enter) asks the same sentence afresh, with an empty answer line', fresh.placed === 0 && fresh.free === fresh.all && fresh.all > 0 && (await readStep(page))?.id === step.id, JSON.stringify(fresh))
+      // Nearly right again: now it counts as a wrong answer (the checks below see the "Not quite" sheet and its sound).
+      await placeTiles(page, nearly)
+      await tap(page, '.gl-footer .primary')
+      await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
+      check('Sentences: the second nearly right try is graded wrong ("Not quite")', /Not quite/.test((await text(page, '.gl-sheet-title')) ?? ''))
+      closeDone = true
     }
-    await tap(page, '.gl-footer .primary')
-    await page.waitForSelector('.gl-sheet', { timeout: 5000 })
+    if (!closeDone) {
+      const tapAll = async () => {
+        for (let i = 0; i < 30; i++) {
+          const t = await page.$('[aria-label="Word bank"] button.st-tile:not([disabled])')
+          if (!t) break
+          await tap(page, '[aria-label="Word bank"] button.st-tile:not([disabled])')
+          await wait(80)
+        }
+        await tap(page, '.gl-footer .primary')
+        await page.waitForSelector('.gl-sheet', { timeout: 5000 })
+      }
+      await tapAll()
+      // Every tile in bank order may be nearly right: then the one more try, the same way, is graded.
+      if (await exists(page, '.gl-sheet-almost')) {
+        await wait(300)
+        await page.click('.gl-sheet-almost .gl-try-again')
+        await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
+        await tapAll()
+      }
+    }
+    await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
     await wait(300)
     const title = (await text(page, '.gl-sheet-title')) ?? ''
     const heard = await page.evaluate((i) => window.__sfx.slice(i), at)
@@ -200,6 +314,7 @@ async function sentenceBuild(ctx) {
     await snap(page, `build-${scheme}-${width}`)
     await page.close()
   }
+  await comboRun()
 
   // Nothing ticked: the row is disabled with a hint.
   const page = await newPage(ctx, { tag: 'SB-empty' })

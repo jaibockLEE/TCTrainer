@@ -1,7 +1,7 @@
 // Pure grading for guided-lesson steps. The shell calls gradeStep() with what the
 // student did and shows the Verdict in the feedback sheet.
 // Exports: Verdict, StepResponse, SpeakResponse, MATCH_MAX_MISTAKES, SENTENCE_TONE_PASS,
-// normalizeZh, gradeStep, gradeMatchPairs, gradeWordOrder, gradeSpeakLine.
+// normalizeZh, gradeStep, gradeMatchPairs, gradeWordOrder, wordOrderAlmost, tilesNear, gradeSpeakLine.
 import { Rating } from 'ts-fsrs'
 import { gradeSpeaking, type SpeakResult } from '../grading.ts'
 import { gradePinyinBuild, type Built, type PickFault, type SlotState } from '../pinyinPick.ts'
@@ -29,7 +29,16 @@ export interface Verdict {
   score?: number
   /** speak-line: below the pass score but earning partial credit (score >= PARTIAL_MIN). `correct` is false. */
   partial?: boolean
+  /**
+   * A wrong answer that was nearly right, which earns one more try before it counts (lib/lesson/runner.ts and the
+   * practice drills): 'tones' = a pinyin line with every sound right and only 1-2 tones off (lib/pinyinPick.ts);
+   * 'order' = a word-order answer one tile off, or only its punctuation wrong (wordOrderAlmost). `correct` stays false.
+   */
+  almost?: AlmostKind
 }
+
+/** What was nearly right about an "almost" answer (see Verdict.almost). */
+export type AlmostKind = 'tones' | 'order'
 
 /** match-pairs passes with at most this many wrong pairings. */
 export const MATCH_MAX_MISTAKES = 2
@@ -93,9 +102,84 @@ export function gradeWordOrder(step: Extract<ExerciseStep, { type: 'word-order' 
   const got = norm(joinH(placed))
   const ok = [expected, ...(step.accept ?? [])].some((a) => norm(a) === got)
   if (ok) return { correct: true, expected }
-  if (norm !== normalizeZh && normalizeZh(joinH(placed)) === normalizeZh(expected)) return { correct: false, expected, punctOnly: true }
+  if (norm !== normalizeZh && normalizeZh(joinH(placed)) === normalizeZh(expected)) return { correct: false, expected, punctOnly: true, almost: 'order' }
   const nearMiss = sortedChars(got) === sortedChars(norm(expected)) && got.length > 0
-  return nearMiss ? { correct: false, expected, nearMiss: true } : { correct: false, expected }
+  const almost = wordOrderAlmost(step, placed) ? { almost: 'order' as const } : {}
+  return nearMiss ? { correct: false, expected, nearMiss: true, ...almost } : { correct: false, expected, ...almost }
+}
+
+/** A word-order answer needs at least this many tiles (punctuation tiles included when graded) for a one-tile slip to be "almost". */
+export const ALMOST_MIN_TILES = 3
+
+/** Optimal string alignment distance between two tile sequences (substitution, insertion, deletion, swap of neighbours). */
+function tileDistance(a: readonly string[], b: readonly string[]): number {
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)))
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1)
+    }
+  }
+  return d[a.length][b.length]
+}
+
+const without = (xs: readonly string[], i: number) => [...xs.slice(0, i), ...xs.slice(i + 1)]
+const sameSeq = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x, i) => x === b[i])
+
+/** True when `got` is `want` with exactly one tile taken out and put back in another place. */
+function oneMoved(got: readonly string[], want: readonly string[]): boolean {
+  if (got.length !== want.length) return false
+  for (let i = 0; i < got.length; i++) {
+    for (let j = 0; j < want.length; j++) if (got[i] === want[j] && sameSeq(without(got, i), without(want, j))) return true
+  }
+  return false
+}
+
+/**
+ * Two tile sequences (texts, duplicates allowed) are "near" when they differ by one tile: one substituted, one missing or
+ * extra, two neighbours swapped (edit distance <= 1 counting a swap of neighbours as one edit), or one tile moved to
+ * another place. Equal sequences are not near.
+ */
+export function tilesNear(got: readonly string[], want: readonly string[]): boolean {
+  if (sameSeq(got, want)) return false
+  return tileDistance(got, want) <= 1 || oneMoved(got, want)
+}
+
+/** Cuts `text` into a sequence of the given pieces (each usable any number of times, longest tried first), or null. */
+function segment(text: string, pieces: readonly string[]): string[] | null {
+  const sorted = [...pieces].sort((a, b) => b.length - a.length)
+  const memo = new Map<number, string[] | null>()
+  const walk = (at: number): string[] | null => {
+    if (at === text.length) return []
+    const known = memo.get(at)
+    if (known !== undefined) return known
+    let out: string[] | null = null
+    for (const p of sorted) {
+      if (!text.startsWith(p, at)) continue
+      const rest = walk(at + p.length)
+      if (rest) { out = [p, ...rest]; break }
+    }
+    memo.set(at, out)
+    return out
+  }
+  return walk(0)
+}
+
+/**
+ * A wrong word-order answer is "almost" when its tiles (compared by text, normalised as grading does, so ignored
+ * punctuation stays ignored) are one tile off the answer's tiles (tilesNear), or one tile off an `accept` alternative cut
+ * into the bank's tiles. The target needs ALMOST_MIN_TILES tiles, so a two-tile sentence is never "almost" by a slip. A
+ * punctuation-only difference is "almost" too (decided in gradeWordOrder). Pure.
+ */
+export function wordOrderAlmost(step: Extract<ExerciseStep, { type: 'word-order' }>, placed: readonly { h: string }[]): boolean {
+  const norm = gradesPunctuation(step.answer) ? normalizeZhPunct : normalizeZh
+  const toks = (tiles: readonly { h: string }[]) => tiles.map((t) => norm(t.h)).filter(Boolean)
+  const got = toks(placed)
+  if (!got.length) return false
+  const pieces = [...new Set([...toks(step.answer), ...toks(step.bank)])]
+  const targets = [toks(step.answer), ...(step.accept ?? []).flatMap((a) => { const t = segment(norm(a), pieces); return t ? [t] : [] })]
+  return targets.some((t) => t.length >= ALMOST_MIN_TILES && tilesNear(got, t))
 }
 
 export function gradeMatchPairs(step: Extract<ExerciseStep, { type: 'match-pairs' }>, mistakes: number, matched: number): Verdict {
@@ -141,7 +225,7 @@ export function gradeStep(step: ExerciseStep, r: StepResponse): Verdict {
       if (step.pick === 'tiles') {
         if (!has(r, 'built') || !Array.isArray(r.built)) return { correct: false, expected: step.answer }
         const p = gradePinyinBuild(step.answer, r.built)
-        return { correct: p.correct, expected: step.answer, pinyinSlots: p.slots, ...(p.fault ? { pinyinFault: p.fault } : {}) }
+        return { correct: p.correct, expected: step.answer, pinyinSlots: p.slots, ...(p.fault ? { pinyinFault: p.fault } : {}), ...(p.almost ? { almost: 'tones' as const } : {}) }
       }
       return { correct: has(r, 'picked') && r.picked === step.answer, expected: step.answer }
     case 'translate-choice':

@@ -166,6 +166,31 @@ function feedbackChecks(tag, res) {
     !!c && (!c.want.p || (c.reading.includes(c.want.p) && c.marked.length > 0)) && !c.reading.includes('___'), JSON.stringify(c))
 }
 
+/**
+ * The combo badge: replays the run's feedback sheets (Correct +1, Not quite back to 0, a speaking "Almost there" with
+ * partial credit neither), and at every 5th right answer in a row the badge must say "🔥 N in a row!" (announced in its
+ * live region), fixed, taking no taps, clear of the exit button and inside the screen. No badge before the first five.
+ */
+function comboChecks(tag, sheets) {
+  let streak = 0
+  const hits = []
+  let early = null
+  for (const [i, s] of sheets.entries()) {
+    if (/Correct/.test(s.title)) streak++
+    else if (/Not quite/.test(s.title)) streak = 0
+    if (/Correct/.test(s.title) && streak > 0 && streak % 5 === 0) hits.push({ i, streak, combo: s.combo })
+    if (!hits.length && s.combo && !early) early = { i, streak, combo: s.combo }
+  }
+  check(`${tag}: the run had five right answers in a row`, hits.length > 0, `sheets=${sheets.length}`)
+  const bad = hits.filter((h) => !h.combo || h.combo.n !== h.streak || h.combo.text !== `🔥 ${h.streak} in a row!` || h.combo.live !== `${h.streak} in a row!`)
+  check(`${tag}: at every 5th right answer in a row the badge says "🔥 N in a row!" and announces it`, hits.length > 0 && bad.length === 0, JSON.stringify(bad.slice(0, 2)))
+  check(`${tag}: no combo badge before the first five in a row`, !early, JSON.stringify(early))
+  const c = hits.find((h) => h.combo)?.combo
+  const clear = c && c.box && c.exit && (c.box.x >= c.exit.r || c.box.b <= c.exit.y)
+  check(`${tag}: the badge is a fixed overlay that takes no taps, stays clear of the exit button and inside the screen`,
+    !!c && c.position === 'fixed' && c.pointer === 'none' && clear && c.box.x >= 0 && c.box.r <= c.iw, JSON.stringify(c))
+}
+
 export async function guidedRun() {
   const T = env.target
   const { browser } = env
@@ -208,6 +233,7 @@ export async function guidedRun() {
     },
   })
   feedbackChecks('R1 (light, 390)', probeA.res)
+  comboChecks('R1 (light, 390) combo', logA.sheets)
   console.log('R1 types:', logA.types.join(','), '| teach:', logA.teach.join(','))
   check('teach order: goals card, then the dialogue, then new words', logA.teach.indexOf('dialogue') >= 0 && logA.teach.indexOf('dialogue') < logA.teach.indexOf('vocab') && logA.teach.indexOf('text') < logA.teach.indexOf('dialogue'), logA.teach.join(','))
   // New words are drilled one by one right after their card, before any match-pairs: per word, see it and build the pinyin (one drill each).
@@ -313,6 +339,7 @@ export async function guidedRun() {
     decide: (step) => (step.type === 'speak-line' ? 'skip' : probeC.decideFor(step) ?? 'correct'),
   })
   feedbackChecks('R3 (dark, 320)', probeC.res)
+  comboChecks('R3 (dark, 320) combo', logC.sheets)
   console.log('R3 types:', logC.types.join(','), '| teach:', logC.teach.join(','))
   check('320px: no horizontal overflow on any teach/step/sheet screen', logC.overflow.length === 0, logC.overflow.slice(0, 5).join(' ; '))
   check('R3 reached Summary', await exists(page, '.gl-summary'))

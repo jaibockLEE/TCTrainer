@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-11-15",
+    "title": "So close! and answer streaks",
+    "items": [
+      "When your pinyin has every sound right and only one or two tones off, you get one more try before it counts.",
+      "The same goes for sentence building when just one word is wrong, missing, extra or in the wrong place.",
+      "That first near miss costs no heart, and the answer stays hidden so you can work it out yourself.",
+      "This works in lessons and in Pinyin and Sentences practice.",
+      "Every five right answers in a row, a small badge cheers you on in lessons and practice."
+    ]
+  },
+  {
+    "date": "2026-11-15",
     "title": "Invite with a QR code, and a Language page",
     "items": [
       "Group admins can show the invite link as a QR code. People in the room scan it with their phone camera to join.",

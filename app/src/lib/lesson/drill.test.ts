@@ -151,7 +151,7 @@ describe('pinyin steps use tone buttons', () => {
     const step: VC = { id: 'vc', type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: 'w', mode: 'hanzi-pinyin', options: ['ye', 'shi', 'xie', 'li'], answer: 'yèshì', pick: 'tiles' }
     const ok = [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 4 }]
     expect(gradeStep(step, { built: ok })).toEqual({ correct: true, expected: 'yèshì', pinyinSlots: ['right', 'right'] })
-    expect(gradeStep(step, { built: [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 2 }] })).toEqual({ correct: false, expected: 'yèshì', pinyinSlots: ['right', 'tone'], pinyinFault: 'tone' })
+    expect(gradeStep(step, { built: [{ s: 'ye', tone: 4 }, { s: 'shi', tone: 2 }] })).toEqual({ correct: false, expected: 'yèshì', pinyinSlots: ['right', 'tone'], pinyinFault: 'tone', almost: 'tones' })
     expect(gradeStep(step, { built: [{ s: 'ye', tone: 4 }, { s: 'xie', tone: 4 }] })).toEqual({ correct: false, expected: 'yèshì', pinyinSlots: ['right', 'sound'], pinyinFault: 'sound' })
     expect(gradeStep(step, { built: [{ s: 'ye', tone: 4 }] }).correct).toBe(false)
     expect(gradeStep(step, { picked: 'yèshì' }).correct).toBe(false)

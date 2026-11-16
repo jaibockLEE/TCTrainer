@@ -375,6 +375,18 @@ async function actPinyin(page, step, how) {
   return buildPick(page, parts)
 }
 
+/**
+ * "So close!" (components/lesson/StepFrame.tsx AlmostSheet): a nearly right first try earns one more. Presses Try again
+ * (after the sheet's 250 ms guard) and waits for the same step to come back fresh (data-again on .gl-step).
+ */
+export async function tryAgain(page, { key = false } = {}) {
+  await page.waitForSelector('.gl-sheet-almost .gl-try-again', { timeout: 5000 })
+  await wait(300)
+  if (key) await page.keyboard.press('Enter')
+  else await page.click('.gl-sheet-almost .gl-try-again')
+  await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost') && document.querySelector('.gl-step[data-again] .st'), { timeout: 5000 })
+}
+
 /** Answer (or deliberately miss) one exercise step. */
 async function act(page, step, how) {
   const t = step.type
@@ -482,6 +494,7 @@ export async function playRun(page, opts) {
       else await wait(150)
       continue
     }
+    if (await exists(page, '.gl-sheet-almost')) { await tryAgain(page); continue } // left by a custom driver: ask again
     if (await exists(page, '.gl-sheet')) {
       const sheetSeen = Date.now() // the sheet ignores Continue taps for its first 250 ms (FeedbackSheet.go), so do not click before then
       // fast: the sheet takes focus when it is up (no slide to sit through); deep: the 0.2 s slide plus margin
@@ -489,7 +502,11 @@ export async function playRun(page, opts) {
       if (!page.__reduced) await wait(page.__fast ? 220 : 320)
       const info = await page.evaluate(() => {
         const s = document.querySelector('.gl-sheet'); const a = document.activeElement
-        return { title: s.querySelector('.gl-sheet-title').innerText, focusInSheet: !!a && s.contains(a), focusedIsContinue: a?.classList.contains('gl-continue'), text: s.innerText.replace(/\n+/g, ' | ') }
+        // The combo badge (every 5th right answer in a row): its text, number and where it sits next to the exit button.
+        const b = document.querySelector('[data-testid=combo-badge]')
+        const rect = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, r: r.right, b: r.bottom } }
+        const combo = b ? { n: Number(b.dataset.combo), text: b.textContent.trim(), live: document.querySelector('[data-testid=combo-live]')?.textContent ?? '', box: rect(b), exit: rect(document.querySelector('.gl-exit')), position: getComputedStyle(b).position, pointer: getComputedStyle(b).pointerEvents, iw: innerWidth } : null
+        return { title: s.querySelector('.gl-sheet-title').innerText, focusInSheet: !!a && s.contains(a), focusedIsContinue: a?.classList.contains('gl-continue'), text: s.innerText.replace(/\n+/g, ' | '), combo }
       })
       log.sheets.push(info)
       await checkOverflow('sheet')
@@ -545,6 +562,16 @@ export async function playRun(page, opts) {
     try { await act(page, step, how) } catch (e) { await shot(page, `${opts.prefix}-FAIL-${step.type}`); console.log('act failed', step.id, JSON.stringify(step).slice(0, 400), await page.evaluate(() => document.querySelector('.guided')?.innerText.slice(0, 400))); throw e }
     log.answered++
     await page.waitForSelector('.gl-sheet', { timeout: 6000 })
+    // A nearly right miss gets "So close!" first: nothing counted yet. Try again and answer the same way once more,
+    // so a deliberate miss still ends as a counted wrong answer.
+    if (await exists(page, '.gl-sheet-almost')) {
+      log.almost ??= []
+      log.almost.push({ step: step.id, how, before: hBefore, after: await heartsNow(page), title: await text(page, '.gl-sheet-almost .gl-sheet-title') })
+      await tryAgain(page)
+      const again = (await readStep(page)) ?? step
+      try { await act(page, again, how) } catch (e) { await shot(page, `${opts.prefix}-FAIL-again-${step.type}`); throw e }
+      await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 6000 })
+    }
     // The answer is spoken ~350 ms after the sheet opens. Only the runs that count word playbacks (opts.trackSaid) sit through it,
     // and in fast mode only after the step types whose playback they check (see sayChecks in lesson.mjs).
     if (!page.__fast || (opts.trackSaid && (step.type === 'vocab-choice' || step.type === 'match-pairs'))) await wait(700)

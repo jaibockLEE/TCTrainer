@@ -2,7 +2,7 @@
 // word: pick a toneless syllable tile (the word's own syllables plus look-alike distractors), then tap a tone 1-5; the toned
 // syllable goes on the line. Right only when every slot has the right sound AND tone.
 // Pure, seeded, no DOM. Exports: PinyinSyl, Built, SlotState, syllablesOf, optionText, readingsOf, pinyinTileBank, toneSyllable,
-// composeBuilt, gradePinyinBuild, PICK_FAULT_NOTE, TONE_MARK, MAX_LINE_SYLLABLES.
+// composeBuilt, gradePinyinBuild, ALMOST_MAX_TONES, PICK_FAULT_NOTE, TONE_MARK, MAX_LINE_SYLLABLES.
 import { ALL_SYLLABLES, parsePinyin, retone, stripTones, type Tone } from './pinyin.ts'
 import { shuffle, type Rng } from './lesson/rng.ts'
 
@@ -178,14 +178,20 @@ export const composeBuilt = (built: readonly Built[]): string => built.map((b) =
 export const PICK_FAULT_NOTE = { tone: 'Right sound, wrong tone.', sound: 'Different sound.' } as const
 export type PickFault = keyof typeof PICK_FAULT_NOTE
 
+/** A wrong line is "almost" (one more try before it counts) with at most this many wrong tones. */
+export const ALMOST_MAX_TONES = 2
+
 /**
  * Grades the line against the answer (any of its readings; the one with most right slots is used for the per-slot
  * result). Correct only when the line is as long as the word and every slot is right in sound and tone.
  * `fault` for a wrong line: 'tone' when every sound is right and only tones are off, else 'sound'.
+ * `almost` for a wrong line: against one reading, the line is exactly as long, every slot has the right sound
+ * (no 'sound' slot) and only 1 to ALMOST_MAX_TONES slots have the wrong tone.
  */
-export function gradePinyinBuild(answer: string, built: readonly Built[]): { correct: boolean; slots: SlotState[]; fault?: PickFault } {
+export function gradePinyinBuild(answer: string, built: readonly Built[]): { correct: boolean; slots: SlotState[]; fault?: PickFault; almost?: true } {
   let best: SlotState[] | null = null
   let bestRight = -1
+  let almost = false
   for (const reading of readingsOf(answer)) {
     const syl = syllablesOf(reading)
     const slots: SlotState[] = built.map((b, i) => {
@@ -198,8 +204,10 @@ export function gradePinyinBuild(answer: string, built: readonly Built[]): { cor
     const right = slots.reduce((t, x) => t + (x === 'right' ? 2 : x === 'tone' ? 1 : 0), 0) + (full ? 0.5 : 0)
     if (right > bestRight) { bestRight = right; best = full ? slots : slots.map((x, i) => (i >= syl.length ? 'sound' : x)) }
     if (full && slots.every((x) => x === 'right')) return { correct: true, slots }
+    const tones = slots.filter((x) => x === 'tone').length
+    if (full && !slots.includes('sound') && tones >= 1 && tones <= ALMOST_MAX_TONES) almost = true
   }
   const slots = best ?? built.map((): SlotState => 'sound')
   const lenOk = readingsOf(answer).some((r) => syllablesOf(r).length === built.length)
-  return { correct: false, slots, fault: lenOk && slots.every((x) => x !== 'sound') ? 'tone' : 'sound' }
+  return { correct: false, slots, fault: lenOk && slots.every((x) => x !== 'sound') ? 'tone' : 'sound', ...(almost ? { almost: true as const } : {}) }
 }

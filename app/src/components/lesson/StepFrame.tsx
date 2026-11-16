@@ -7,8 +7,8 @@ import { speakAnswer } from '../../lib/lesson/answerAudio'
 import { getSettings } from '../../lib/settings'
 import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
-import type { Verdict } from '../../lib/lesson/grade'
-import { HEADINGS } from '../../lib/labels'
+import type { AlmostKind, Verdict } from '../../lib/lesson/grade'
+import { ALMOST, HEADINGS } from '../../lib/labels'
 import { PICK_FAULT_NOTE } from '../../lib/pinyinPick'
 import type { ExerciseStep } from '../../lib/lesson/steps'
 import { answerPinyin } from '../../lib/lesson/tiles'
@@ -140,6 +140,39 @@ function Expected({ step, verdict, lesson }: { step: ExerciseStep; verdict: Verd
     return <><Mixed text={verdict.expected} />{pinyin && <span className="gl-sheet-pinyin">(<Reading pinyin={pinyin} />)</span>}</>
   }
   return <Mixed text={verdict.expected} />
+}
+
+/**
+ * "So close!": a nearly right first try (verdict.almost). Encouraging, no sound, no answer given away; one Try again
+ * button (focused; Enter / Space work as on the feedback sheet) that asks the same question again.
+ */
+export function AlmostSheet({ kind, onTryAgain }: { kind: AlmostKind; onTryAgain: () => void }) {
+  const button = useRef<HTMLButtonElement>(null)
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = Date.now()
+    button.current?.focus({ preventScroll: true })
+  }, [])
+  const go = () => { if (Date.now() - shownAt.current > 250) onTryAgain() }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      if (e.target instanceof HTMLElement && e.target.closest('button, a, input, dialog')) return
+      e.preventDefault()
+      go()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onTryAgain])
+  return (
+    <div className="gl-sheet gl-sheet-almost" role="group" aria-label={ALMOST.title} data-almost={kind}>
+      <p className="gl-sheet-title"><span aria-hidden="true">≈</span> {ALMOST.title}</p>
+      <p className="gl-sheet-note">{ALMOST[kind]}</p>
+      <button ref={button} type="button" className="primary gl-continue gl-try-again" onClick={go}>{ALMOST.tryAgain}</button>
+    </div>
+  )
 }
 
 export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost, heartEvent, onContinue }: {

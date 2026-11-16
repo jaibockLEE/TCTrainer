@@ -4,6 +4,9 @@
 // All randomness derives from RunState.seed + RunState.shuffles, so a run replays identically from its actions.
 // Exports: RunPhase, RunVerdict, StepResult, RunState, RunAction, RunSummary, InitOptions,
 // WriteProgress, WriteCharResult, writePosition, isTeachStep, isExerciseStep, isWriteStep, initRun, runReducer, reshuffleForRetry, summarize.
+// "Almost": the first nearly right answer (verdict.almost) on a showing of a pinyin-line or word-order step records
+// nothing and sets status 'almost'; TRY_AGAIN asks it again and that answer is graded as usual (a right one is a normal
+// right answer with its normal XP; a wrong one, almost or not, costs a heart and requeues as any wrong answer).
 // Writing (write-word) steps are graded by completed reps, not right/wrong. A word is written step.reps times, each
 // rep being its characters in order; WRITE_REP is ONE finished character write (the next one in that order), stored in
 // RunState.partial, and the step resolves when every character has its step.reps reps (one WriteCharResult per
@@ -27,7 +30,12 @@ export interface RunVerdict {
   correct: boolean; expected: string; nearMiss?: boolean; mistakes?: number
   /** speak-line: the speech score and whether it earned partial credit (not correct, no heart lost, partial XP). */
   score?: number; partial?: boolean
+  /** A wrong answer that was nearly right (grade.ts Verdict.almost): the first one on a showing earns another try. */
+  almost?: 'tones' | 'order'
 }
+
+/** Steps whose nearly right answers get one more try (status 'almost'): pinyin built from tiles, and word order. */
+const almostStep = (s: ExerciseStep) => s.type === 'word-order' || (s.type === 'vocab-choice' && s.pick === 'tiles')
 
 export interface StepResult {
   stepId: string
@@ -78,8 +86,18 @@ export interface RunState {
   /** Steps still to show; the head is the current one while status is shown. */
   queue: PlanStep[]
   current: PlanStep | null
-  status: 'asking' | 'feedback'
+  /**
+   * 'almost': the answer to the current step was nearly right (verdict.almost) and this showing had not had its second
+   * chance yet: nothing is recorded (no heart, no result, no XP), the "So close!" sheet shows, and TRY_AGAIN asks the
+   * same step again.
+   */
+  status: 'asking' | 'feedback' | 'almost'
   verdict: RunVerdict | null
+  /**
+   * True once the current showing of a step used its "almost" second chance (its next answer is graded as it is).
+   * Reset when the run moves to another step. Optional: runs saved before this have none (= false).
+   */
+  almostUsed?: boolean
   /**
    * Hearts left, a cracked one still counting: maxHearts - floor(mistakes / 2). Never Infinity (not JSON-safe): when hearts do
    * not apply, `heartsEnabled` is false.
@@ -136,6 +154,8 @@ export type RunAction =
   | { type: 'SKIP'; now?: number; /** write-word only: also drop every later write-word step. */ rest?: boolean }
   /** One finished character write of the current write-word step (characters go in word order, rep by rep). The step resolves (status 'feedback') with its last one. */
   | { type: 'WRITE_REP'; mistakes: number; assisted: boolean; now?: number }
+  /** After "So close!" (status 'almost'): ask the same step again; its next answer is graded normally. */
+  | { type: 'TRY_AGAIN' }
 
 export interface InitOptions {
   seed: number
@@ -218,6 +238,7 @@ export function initRun(plan: readonly PlanStep[], opts: InitOptions): RunState 
     current: first,
     status: 'asking',
     verdict: null,
+    almostUsed: false,
     hearts: maxHearts,
     mistakes: 0,
     maxHearts,
@@ -269,6 +290,7 @@ function finish(state: RunState, now?: number): RunState {
     current: null,
     status: 'asking',
     verdict: null,
+    almostUsed: false,
     progress: state.total > 0 ? 1 : state.progress,
     bonus,
     xp: state.xp + bonus.completion + bonus.flawless,
@@ -282,7 +304,7 @@ function advance(state: RunState, now?: number): RunState {
   const next = queue[0] ?? null
   if (!next) return finish({ ...state, queue, partial: null }, now)
   const phase: RunPhase = state.phase === 'teach' && isTeachStep(next) ? 'teach' : 'practice'
-  return { ...state, queue, current: next, phase, status: 'asking', verdict: null, partial: null }
+  return { ...state, queue, current: next, phase, status: 'asking', verdict: null, partial: null, almostUsed: false }
 }
 
 // ---- reducer -------------------------------------------------------------
@@ -307,6 +329,10 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       const step = state.current
       if (!step || !isExerciseStep(step) || state.status !== 'asking' || state.phase !== 'practice') return state
       const { correct, ms, verdict } = action.result
+      // Nearly right, and this showing has not had its second chance: nothing counts yet, the step is asked again.
+      if (!correct && verdict.almost && !state.almostUsed && almostStep(step)) {
+        return { ...state, status: 'almost', verdict, almostUsed: true }
+      }
       const hintsUsed = action.result.hintsUsed ?? false
       const cap = heartCostFor(step)
       const cost = !correct && state.heartsEnabled ? Math.min(action.result.heartCost ?? cap, cap) : 0
@@ -347,6 +373,11 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         status: 'feedback',
         verdict,
       }
+    }
+
+    case 'TRY_AGAIN': {
+      if (state.status !== 'almost' || state.phase !== 'practice') return state
+      return { ...state, status: 'asking', verdict: null }
     }
 
     case 'WRITE_REP': {
@@ -429,6 +460,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         current: first,
         status: 'asking',
         verdict: null,
+        almostUsed: false,
         hearts: state.maxHearts,
         mistakes: 0,
         total: queue.length,
@@ -448,7 +480,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       if (!first) return finish({ ...state, heartsEnabled: false, heartsOff: true })
       return {
         ...state, heartsEnabled: false, heartsOff: true,
-        phase: 'practice', current: first, status: 'asking', verdict: null,
+        phase: 'practice', current: first, status: 'asking', verdict: null, almostUsed: false,
       }
     }
   }

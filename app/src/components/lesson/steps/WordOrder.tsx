@@ -1,7 +1,7 @@
 // word-order: tap tiles from the bank into the answer row (tap a placed tile, or Backspace, to
 // return it). Prompt is English text or audio. Response: { placed: Seg[] } in placed order.
 // Exposes Check via setCheckable (or an inline button when the host doesn't provide it).
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gradesPunctuation } from '../../../lib/lesson/grade'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import type { Seg } from '../../../lib/lesson/types'
@@ -20,6 +20,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
   const graded = feedback !== null
   const bank = useMemo<Tile[]>(() => step.bank.map((seg, i) => ({ key: String(i), seg })), [step.bank])
   const [order, setOrder] = useState<string[]>([]) // bank keys in placed order
+  const root = useRef<HTMLDivElement>(null)
   const audioPrompt = 'audio' in step.prompt ? step.prompt : null
   const answerText = step.answer.map((s) => s.h).join('')
   const clip = useClip(player, audioPrompt?.audio, audioPrompt?.tts ?? answerText, audioPrompt !== null && autoPlay)
@@ -32,6 +33,8 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     if (graded) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Backspace' || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      // Held for "So close!" (the host made the question inert): the answer stays as it was until Try again.
+      if (root.current?.closest('[inert]')) return
       e.preventDefault()
       setOrder((o) => o.slice(0, -1))
     }
@@ -65,7 +68,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
   const state = graded ? (feedback.correct ? 'right' : 'wrong') : undefined
 
   return (
-    <div className="st">
+    <div className="st" ref={root}>
       <Prompt focusRef={focusRef}>{audioPrompt ? 'Listen, then tap the words in the order you heard them' : 'Tap the Chinese words in order to build this sentence'}</Prompt>
       {audioPrompt ? (
         <>

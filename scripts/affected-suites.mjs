@@ -132,6 +132,8 @@ export const RULES = [
   ['app/public/lessons/**', ['lesson', 'home']],
   ['app/scripts/lesson-*', ['lesson', 'home']],
   ['app/scripts/lesson-overrides/**', ['lesson', 'home']],
+  // The combo badge (components/ComboBadge.tsx): a fixed overlay in lessons and practice sessions.
+  ['app/src/components/combo.css', ['lesson', 'sentences', 'mastery', 'a11y']],
   ['app/src/**/*.css', STYLE],
   ['app/index.html', STYLE],
   // The e2e suite itself: a lib file maps to the suite it implements; shared plumbing runs everything.

@@ -1,8 +1,14 @@
 // What a screen reader hears when a guided-lesson answer is graded (A14). The feedback sheet is a plain group that
 // is read only when the user navigates to it, so the same facts go through the polite live region as well.
 import { PICK_FAULT_NOTE } from '../pinyinPick.ts'
-import type { Verdict } from './grade.ts'
+import { ALMOST } from '../labels.ts'
+import type { AlmostKind, Verdict } from './grade.ts'
 import type { ExerciseStep } from './steps.ts'
+
+/** "So close! The words are right. Check one or two tones." for a nearly right first try (the answer is not given away). */
+export function almostAnnouncement(kind: AlmostKind): string {
+  return `${ALMOST.title} ${ALMOST[kind]}`
+}
 
 /**
  * "Correct." / "Not quite. The answer is X." plus the near-miss and wrong-pairing notes and the heart note (lib/lesson/hearts.ts heartAnnouncement).

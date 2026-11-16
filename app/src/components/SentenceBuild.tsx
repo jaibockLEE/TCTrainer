@@ -4,9 +4,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { checkDayComplete, dailyProgress, type Completion, type DailyProgress } from '../lib/goal'
 import { SKILL_DRILLS } from '../lib/labels'
-import { verdictAnnouncement } from '../lib/lesson/announce'
+import { nextCombo } from '../lib/combo'
+import { almostAnnouncement, verdictAnnouncement } from '../lib/lesson/announce'
 import { getClipPlayer, type ClipPlayer } from '../lib/lesson/clips'
-import { gradeStep, type StepResponse, type Verdict } from '../lib/lesson/grade'
+import { gradeStep, type AlmostKind, type StepResponse, type Verdict } from '../lib/lesson/grade'
 import { syncNotifications } from '../lib/notifications'
 import { buildSession, finishBuild, type BuildItem } from '../lib/sentenceBuild'
 import { getSettings } from '../lib/settings'
@@ -15,7 +16,8 @@ import { notifyActivity } from '../lib/sync'
 import { Celebration } from './Celebration'
 import { GoalRecap } from './DailyGoal'
 import { Reading } from './Reading'
-import { FeedbackSheet } from './lesson/StepFrame'
+import { ComboBadge } from './ComboBadge'
+import { AlmostSheet, FeedbackSheet } from './lesson/StepFrame'
 import { Mixed, type AnswerMeta } from './lesson/steps/common'
 import { WordOrder } from './lesson/steps/WordOrder'
 import './lesson/lesson.css'
@@ -44,6 +46,13 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
   /** Sentences already offered in this run, so "Keep practicing" never repeats one. */
   const offered = useRef(new Set<string>())
   const answered = useRef('')
+  /** "So close!": the first nearly right answer on a sentence, waiting for Try again; `tries` is 1 once it was used. */
+  const [almost, setAlmost] = useState<AlmostKind | null>(null)
+  const [tries, setTries] = useState(0)
+  /** Right answers in a row, and the latest celebration of five (ComboBadge). */
+  const comboCount = useRef(0)
+  const comboSeq = useRef(0)
+  const [combo, setCombo] = useState<{ n: number; key: number } | null>(null)
   const item = items?.[at]
   const finished = !!items && items.length > 0 && !item
 
@@ -81,19 +90,38 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
 
   const onAnswer = useCallback((response: StepResponse, _meta: AnswerMeta) => {
     void _meta
-    if (!item || answered.current === item.key) return
-    answered.current = item.key
+    const key = `${item?.key}#${tries}`
+    if (!item || answered.current === key) return
+    answered.current = key
     const v = gradeStep(item.step, response)
+    // Nearly right on the first try: "So close!" and one more go. Nothing is recorded yet.
+    if (!v.correct && v.almost && tries === 0) {
+      setAlmost(v.almost)
+      setAnnounce(almostAnnouncement(v.almost))
+      return
+    }
     setVerdict(v)
     setTotal((n) => n + 1)
     if (v.correct) setRight((n) => n + 1)
     setAnnounce(verdictAnnouncement(item.step, v))
+    const c = nextCombo(comboCount.current, v.correct ? 'right' : 'wrong')
+    comboCount.current = c.count
+    if (c.celebrate) setCombo({ n: c.count, key: ++comboSeq.current })
     void finishBuild(item, v.correct).then(() => celebrateIfComplete())
-  }, [item, celebrateIfComplete])
+  }, [item, tries, celebrateIfComplete])
+
+  const tryAgain = useCallback(() => {
+    setAnnounce('')
+    setAlmost(null)
+    setCheck({ ready: false, check: () => {} })
+    setTries(1)
+  }, [])
 
   const next = () => {
     setAnnounce('')
     setVerdict(null)
+    setAlmost(null)
+    setTries(0)
     setCheck({ ready: false, check: () => {} })
     setAt((n) => n + 1)
   }
@@ -158,7 +186,7 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
           <span className="skill skill-speaking">sentence</span>
           <span>Book {item.lesson.book} · Lesson {item.lesson.lesson}</span>
         </div>
-        <Question key={item.key} item={item} verdict={verdict} onAnswer={onAnswer} setCheckable={setCheckable} />
+        <Question key={`${item.key}#${tries}`} item={item} verdict={verdict} held={almost !== null} onAnswer={onAnswer} setCheckable={setCheckable} />
         {verdict && (
           <div className="sb-answer" data-testid="sb-answer">
             <p className="sb-answer-hanzi" lang="zh-TW">{item.line.hanzi}</p>
@@ -167,7 +195,10 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
           </div>
         )}
       </div>
-      {verdict ? (
+      <ComboBadge combo={combo} />
+      {almost ? (
+        <AlmostSheet key={`${item.key}:almost`} kind={almost} onTryAgain={tryAgain} />
+      ) : verdict ? (
         <SheetWithPlayer key={item.key} item={item} verdict={verdict} onContinue={next} />
       ) : (
         <div className="gl-footer">
@@ -185,15 +216,17 @@ function usePlayer(item: BuildItem): ClipPlayer {
   return player
 }
 
-function Question({ item, verdict, onAnswer, setCheckable }: {
+function Question({ item, verdict, held, onAnswer, setCheckable }: {
   item: BuildItem
   verdict: Verdict | null
+  /** "So close!" is showing: the answer stays on screen but cannot be changed. */
+  held: boolean
   onAnswer: (r: StepResponse, m: AnswerMeta) => void
   setCheckable: (ready: boolean, fn: () => void) => void
 }) {
   const player = usePlayer(item)
   return (
-    <div className="gl-step" data-step-id={item.step.id}>
+    <div className="gl-step" data-step-id={item.step.id} inert={held}>
       <WordOrder step={item.step} lesson={item.lesson} player={player} onAnswer={onAnswer} feedback={verdict} setCheckable={setCheckable} autoPlay={false} />
     </div>
   )

@@ -67,11 +67,11 @@ describe('word-order', () => {
     it('accepts the ASCII form of a mark', () => expect(gradeStep(wp, { placed: [t('你'), t('好'), P(','), t('嗎'), P('?')] }).correct).toBe(true))
     it('is wrong with a mark left out or misplaced, and says only the punctuation is wrong', () => {
       for (const placed of [[t('你'), t('好'), t('嗎'), P('？')], [t('你'), P('，'), t('好'), t('嗎'), P('？')], [t('你'), t('好'), t('嗎')]]) {
-        expect(gradeStep(wp, { placed })).toEqual({ correct: false, expected: '你好，嗎？', punctOnly: true })
+        expect(gradeStep(wp, { placed })).toEqual({ correct: false, expected: '你好，嗎？', punctOnly: true, almost: 'order' })
       }
     })
     it('a reordered answer with every tile is a near miss, not punctuation-only', () =>
-      expect(gradeStep(wp, { placed: [t('好'), t('你'), P('，'), t('嗎'), P('？')] })).toEqual({ correct: false, expected: '你好，嗎？', nearMiss: true }))
+      expect(gradeStep(wp, { placed: [t('好'), t('你'), P('，'), t('嗎'), P('？')] })).toEqual({ correct: false, expected: '你好，嗎？', nearMiss: true, almost: 'order' }))
   })
   it('accepts a listed alternative', () => expect(gradeStep(wo, { placed: [t('您'), t('好'), t('嗎')] }).correct).toBe(true))
   it('accepts tiles that join to the same text with different chunking', () => {
@@ -79,16 +79,97 @@ describe('word-order', () => {
     expect(gradeStep(w2, { placed: [t('夜'), t('市'), t('好')] }).correct).toBe(true)
   })
   it('same tiles in a wrong order is a near miss and wrong', () => {
-    expect(gradeStep(wo, { placed: [t('好'), t('你'), t('嗎')] })).toEqual({ correct: false, expected: '你好嗎', nearMiss: true })
+    expect(gradeStep(wo, { placed: [t('好'), t('你'), t('嗎')] })).toEqual({ correct: false, expected: '你好嗎', nearMiss: true, almost: 'order' })
   })
   it('an extra tile or a missing tile is wrong and not a near miss', () => {
-    expect(gradeStep(wo, { placed: [t('你'), t('好'), t('嗎'), t('不')] })).toEqual({ correct: false, expected: '你好嗎' })
+    expect(gradeStep(wo, { placed: [t('你'), t('好'), t('嗎'), t('不')] })).toEqual({ correct: false, expected: '你好嗎', almost: 'order' })
     expect(gradeStep(wo, { placed: [t('你'), t('好')] }).nearMiss).toBeUndefined()
   })
   it('nothing placed is wrong', () => expect(gradeStep(wo, { placed: [] })).toEqual({ correct: false, expected: '你好嗎' }))
   it('台 and 臺 are the same', () => {
     const w3: Of<'word-order'> = { ...wo, answer: [t('台灣')], accept: undefined }
     expect(gradeStep(w3, { placed: [t('臺灣')] }).correct).toBe(true)
+  })
+})
+
+describe('almost: one more try for a nearly right answer', () => {
+  const P = (h: string) => ({ h, p: '' })
+  // 我 / 喜歡 / 喝 / 咖啡 / 。 with distractors 茶 and 不
+  const ans = [t('我'), t('喜歡'), t('喝'), t('咖啡'), P('。')]
+  const wo: Of<'word-order'> = {
+    ...base, type: 'word-order', prompt: { english: 'I like to drink coffee.' },
+    answer: ans, bank: [...ans, t('茶'), t('不')],
+  }
+  const g = (placed: { h: string }[], step: Of<'word-order'> = wo) => gradeStep(step, { placed })
+  const almost = (placed: { h: string }[], step: Of<'word-order'> = wo) => g(placed, step).almost === 'order'
+
+  it('a right answer is not almost', () => expect(g(ans)).toEqual({ correct: true, expected: '我喜歡喝咖啡。' }))
+  it('one tile substituted', () => expect(almost([t('我'), t('喜歡'), t('喝'), t('茶'), P('。')])).toBe(true))
+  it('one tile missing, or one extra', () => {
+    expect(almost([t('我'), t('喝'), t('咖啡'), P('。')])).toBe(true)
+    expect(almost([t('我'), t('不'), t('喜歡'), t('喝'), t('咖啡'), P('。')])).toBe(true)
+  })
+  it('two neighbouring tiles swapped', () => expect(almost([t('喜歡'), t('我'), t('喝'), t('咖啡'), P('。')])).toBe(true))
+  it('one tile moved to another place', () => {
+    expect(almost([t('喜歡'), t('喝'), t('咖啡'), t('我'), P('。')])).toBe(true)
+    expect(almost([t('咖啡'), t('我'), t('喜歡'), t('喝'), P('。')])).toBe(true)
+  })
+  it('only the punctuation wrong is almost (and punctuation-only)', () => {
+    expect(g([t('我'), t('喜歡'), t('喝'), t('咖啡')])).toMatchObject({ correct: false, punctOnly: true, almost: 'order' })
+    expect(g([t('我'), t('喜歡'), P('。'), t('喝'), t('咖啡')])).toMatchObject({ correct: false, punctOnly: true, almost: 'order' })
+  })
+  it('two slips are not almost', () => {
+    expect(almost([t('我'), t('不'), t('喝'), t('茶'), P('。')])).toBe(false) // two substitutions
+    expect(almost([t('喜歡'), t('我'), t('咖啡'), t('喝'), P('。')])).toBe(false) // two swaps
+    expect(almost([t('我'), t('喝'), P('。')])).toBe(false) // two missing
+    expect(almost([P('。'), t('咖啡'), t('喝'), t('喜歡'), t('我')])).toBe(false) // reversed
+    expect(almost([t('我')])).toBe(false)
+    expect(almost([])).toBe(false)
+  })
+  it('a missing word plus a missing mark is two slips', () => expect(almost([t('我'), t('喜歡'), t('喝')])).toBe(false))
+  it('a two-tile sentence is never almost by a slip', () => {
+    const two: Of<'word-order'> = { ...wo, answer: [t('你'), t('好')], bank: [t('你'), t('好'), t('他')] }
+    expect(almost([t('好'), t('你')], two)).toBe(false)
+    expect(almost([t('你')], two)).toBe(false)
+    expect(almost([t('他'), t('好')], two)).toBe(false)
+  })
+  it('compares tile texts, duplicates included', () => {
+    const dup: Of<'word-order'> = { ...wo, answer: [t('我'), t('看'), t('看'), t('書'), P('。')], bank: [t('我'), t('看'), t('看'), t('書'), P('。'), t('你')] }
+    expect(g([t('我'), t('看'), t('看'), t('書'), P('。')], dup).correct).toBe(true)
+    expect(almost([t('我'), t('看'), t('書'), P('。')], dup)).toBe(true) // one 看 missing
+    expect(almost([t('看'), t('我'), t('看'), t('書'), P('。')], dup)).toBe(true) // swap
+    expect(almost([t('看'), t('看'), t('我'), t('書'), P('。')], dup)).toBe(true) // 我 moved
+    expect(almost([t('我'), t('看'), t('看'), t('看'), t('書'), P('。')], dup)).toBe(true) // an extra 看
+    expect(almost([t('書'), t('看'), t('看'), t('我'), P('。')], dup)).toBe(false) // 我 and 書 swapped far apart
+  })
+  it('ignores punctuation when the answer has none (a run saved before punctuation was graded)', () => {
+    const old: Of<'word-order'> = { ...wo, answer: [t('我'), t('喜歡'), t('喝'), t('咖啡')], bank: [t('我'), t('喜歡'), t('喝'), t('咖啡'), t('茶')] }
+    expect(almost([t('我'), P('，'), t('喜歡'), t('咖啡'), t('喝')], old)).toBe(true)
+    expect(almost([t('喜歡'), t('我')], old)).toBe(false)
+  })
+  it('is checked against an accept alternative too (cut into the bank tiles)', () => {
+    const alt: Of<'word-order'> = {
+      ...wo, answer: [t('我'), t('很'), t('喜歡'), t('他'), P('。')], bank: [t('我'), t('很'), t('喜歡'), t('他'), P('。'), t('她'), t('不')],
+      accept: ['他很喜歡我。'],
+    }
+    expect(g([t('他'), t('很'), t('喜歡'), t('我'), P('。')], alt).correct).toBe(true)
+    // one tile off the alternative, three off the answer
+    expect(almost([t('他'), t('很'), t('喜歡'), t('她'), P('。')], alt)).toBe(true)
+    expect(almost([t('他'), t('不'), t('喜歡'), t('她'), P('。')], alt)).toBe(false)
+  })
+  it('the pinyin line: every sound right and one or two tones off is almost "tones"; a wrong sound or three tones is not', () => {
+    const vc: Of<'vocab-choice'> = { ...base, type: 'vocab-choice', wordId: 'w', mode: 'hanzi-pinyin', pick: 'tiles', options: ['zhong', 'guo', 'ren', 'ba'], answer: 'zhōngguórén' }
+    const b = (tones: number[], sounds = ['zhong', 'guo', 'ren']) => gradeStep(vc, { built: sounds.map((s, i) => ({ s, tone: tones[i] })) })
+    expect(b([1, 2, 2])).toEqual({ correct: true, expected: 'zhōngguórén', pinyinSlots: ['right', 'right', 'right'] })
+    expect(b([1, 2, 3])).toMatchObject({ correct: false, almost: 'tones', pinyinFault: 'tone' })
+    expect(b([4, 2, 3])).toMatchObject({ correct: false, almost: 'tones' })
+    expect(b([4, 1, 3]).almost).toBeUndefined()
+    expect(b([1, 2, 2], ['zhong', 'ba', 'ren']).almost).toBeUndefined()
+    expect(b([1, 2, 3], ['zhong', 'ba', 'ren']).almost).toBeUndefined()
+  })
+  it('other step types are never almost', () => {
+    const vc: Of<'vocab-choice'> = { ...base, type: 'vocab-choice', wordId: 'w', mode: 'hanzi-pinyin', options: ['mā', 'má', 'mǎ', 'mà'], answer: 'mā' }
+    expect(gradeStep(vc, { picked: 'má' }).almost).toBeUndefined()
   })
 })
 

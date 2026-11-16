@@ -41,6 +41,15 @@ export async function practiceSounds(ctx) {
   const labels = await page.$$eval('.pb-tile', (e) => e.map((x) => x.getAttribute('aria-label').replace('syllable ', '')))
   await buildPick(page, labels.slice(0, n).map((s) => [s, 1]))
   await page.waitForSelector('.verdict')
+  // A nearly right first try ("So close!", no sound) gets one more go: the same line again is graded and makes the sound.
+  if (await page.$('[data-testid=almost]')) {
+    check('Practice > Pinyin (builder): "So close!" makes no sound', (await heard(page, at)).length === 0)
+    await wait(200)
+    await page.click('.almost-area button')
+    await page.waitForFunction(() => !document.querySelector('[data-testid=almost]'))
+    await buildPick(page, labels.slice(0, n).map((s) => [s, 1]))
+  }
+  await page.waitForSelector('.verdict:not(.almost)')
   await wait(200)
   v = await page.$eval('.verdict', (e) => e.textContent); h = await heard(page, at)
   check('Practice > Pinyin (builder): Check answer plays the right/wrong sound', first(h) === (/^Correct/.test(v) ? CORRECT : WRONG) && h.length >= 2, JSON.stringify([v, h]))

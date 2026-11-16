@@ -1,6 +1,6 @@
 // Guided lesson shell: loads the lesson, builds the plan, drives the runner and hosts the step
 // components. Steps only report what the student did; this file grades, records and paces.
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ComponentProps } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { State } from 'ts-fsrs'
 import { db } from '../../lib/db'
 import { dailyProgress, type Completion, type DailyProgress } from '../../lib/goal'
@@ -15,7 +15,9 @@ import { finishCharacter, loadWriteCandidates, rateCompletedWords, writeXpPaidCh
 import { clearResumeIntent, getResumeIntent } from '../../lib/lesson/resume'
 import { syncNotifications } from '../../lib/notifications'
 import { recordLessonAnswer } from '../../lib/progress'
-import { verdictAnnouncement } from '../../lib/lesson/announce'
+import { almostAnnouncement, verdictAnnouncement } from '../../lib/lesson/announce'
+import { comboOf, nextCombo, outcomeOfResult } from '../../lib/combo'
+import { ComboBadge } from '../ComboBadge'
 import { getSettings, updateSettings } from '../../lib/settings'
 import { lessonToAutoTick, tickedLabel } from '../../lib/lesson/autoTick'
 import { loadLessonIndex } from '../../lib/lesson/load'
@@ -27,7 +29,7 @@ import { rateVocabAttempt } from './rateWord'
 import { getMastery, needsRefresh, recordSeen, type MasteryRecord } from '../../lib/mastery'
 import strokeCharList from '../../data/strokeChars.json'
 import { loadStrokes } from '../exercises/hanziWriter'
-import { FeedbackSheet, StepFrame } from './StepFrame'
+import { AlmostSheet, FeedbackSheet, StepFrame } from './StepFrame'
 import type { AnswerMeta, StepProps } from './steps/common'
 import { Cloze } from './steps/Cloze'
 import { Comprehension } from './steps/Comprehension'
@@ -195,6 +197,8 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const [endXp, setEndXp] = useState<number | null>(null)
   /** The next lesson this run added to the study list (a flawless run), until the learner undoes it. */
   const [autoTicked, setAutoTicked] = useState<{ key: string; label: string; undone: boolean } | null>(null)
+  /** The latest combo celebration (every fifth right answer in a row), shown briefly by ComboBadge. */
+  const [combo, setCombo] = useState<{ n: number; key: string } | null>(null)
 
   const latest = useRef(state)
   useEffect(() => { latest.current = state })
@@ -245,12 +249,25 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     const s = latest.current
     const cur = s.current
     if (!cur || !isExerciseStep(cur) || s.status !== 'asking' || s.phase !== 'practice') return
-    const key = `${s.restarts}:${cur.id}#${cur.attempt}`
+    const key = `${s.restarts}:${cur.id}#${cur.attempt}${s.almostUsed ? ':again' : ''}`
     if (answeredKey.current === key) return
     answeredKey.current = key
     const verdict = gradeStep(cur, response)
     const hinted = meta.hintsUsed > 0
-    dispatch({ type: 'ANSWER', result: { correct: verdict.correct, ms: meta.ms, verdict, hintsUsed: hinted }, now: Date.now() })
+    const action = { type: 'ANSWER' as const, result: { correct: verdict.correct, ms: meta.ms, verdict, hintsUsed: hinted }, now: Date.now() }
+    // The reducer is pure: what it decides here is what the dispatch below will do.
+    const next = runReducer(s, action)
+    dispatch(action)
+    // Nearly right, first time on this showing: "So close!" and one more try. Nothing is recorded, rated or paid yet.
+    if (next.status === 'almost') {
+      setAnnounce(almostAnnouncement(verdict.almost ?? 'order'))
+      return
+    }
+    const newest = next.results[next.results.length - 1]
+    if (newest && next.results.length > s.results.length) {
+      const c = nextCombo(comboOf(s.results), outcomeOfResult(newest))
+      if (c.celebrate) setCombo({ n: c.count, key: `${s.restarts}:${next.results.length}` })
+    }
     const xp = verdict.correct || verdict.partial ? applyRepeatDiscount(xpFor(cur, cur.attempt, hinted, verdict.score), repeatToday) : 0
     recordedXp.current += xp
     const kind = cur.type === 'speak-line' ? 'speaking' : 'lesson'
@@ -288,6 +305,13 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       }).catch(() => {})
     }
   }, [repeatToday, lesson.id])
+
+  // "Try again" on the "So close!" sheet: the same step, fresh (its next answer is graded as usual).
+  const onTryAgain = useCallback(() => {
+    setAnnounce('')
+    setCheck({ ready: false, check: () => {} })
+    dispatch({ type: 'TRY_AGAIN' })
+  }, [])
 
   const onWriteSkip = useCallback((rest: boolean) => {
     setCheck({ ready: false, check: () => {} })
@@ -428,8 +452,11 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const answered = state.results.length > 0 || state.writes.length > 0 || !!state.partial
   const last = state.results[state.results.length - 1]
   const feedback = state.status === 'feedback' && state.verdict ? state.verdict : null
+  const almost = state.status === 'almost'
+  // After "Try again" the step is shown afresh (new key: empty answer line, the stopwatch restarted).
+  const showing = step ? `${step.id}#${step.attempt}${state.almostUsed && !almost ? ':again' : ''}` : ''
   const frame = {
-    stepKey: `${state.phase}:${state.restarts}:${step ? `${step.id}#${step.attempt}` : ''}`,
+    stepKey: `${state.phase}:${state.restarts}:${showing}`,
     progress: state.progress,
     mistakes: state.mistakes,
     maxHearts: state.maxHearts,
@@ -439,32 +466,37 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     onExit: leave,
   }
 
+  // The combo badge sits beside every screen of the run (same place in the tree, so it survives a change of screen).
+  const withCombo = (body: ReactNode) => <>{body}<ComboBadge combo={combo} /></>
+
   if (state.phase === 'out-of-hearts') {
-    return (
+    return withCombo(
       <StepFrame {...frame}>
         <OutOfHearts
           onRestart={() => { answeredKey.current = ''; dispatch({ type: 'RESTART_EXERCISES' }) }}
           onContinue={() => dispatch({ type: 'CONTINUE_WITHOUT_HEARTS' })}
           onLeave={leave}
         />
-      </StepFrame>
+      </StepFrame>,
     )
   }
 
   if (step && isTeachStep(step)) {
-    return (
+    return withCombo(
       <StepFrame {...frame}>
         <Teach key={`${step.id}#${step.attempt}`} step={step} lesson={lesson} player={player} onContinue={onContinue} />
-      </StepFrame>
+      </StepFrame>,
     )
   }
 
   if (step && isWriteStep(step)) {
-    return <WriteView step={step} state={state} frame={frame} autoPlay={interacted} onRep={onWriteRep} onSkip={onWriteSkip} onContinue={onContinue} />
+    return withCombo(<WriteView step={step} state={state} frame={frame} autoPlay={interacted} onRep={onWriteRep} onSkip={onWriteSkip} onContinue={onContinue} />)
   }
 
   const footer = exercise && (
-    feedback ? (
+    almost ? (
+      <AlmostSheet key={`${state.restarts}:${exercise.id}#${exercise.attempt}:almost`} kind={state.verdict?.almost === 'tones' ? 'tones' : 'order'} onTryAgain={onTryAgain} />
+    ) : feedback ? (
       <FeedbackSheet
         key={`${state.restarts}:${exercise.id}#${exercise.attempt}`}
         step={exercise}
@@ -483,14 +515,16 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     ) : null
   )
 
-  return (
+  return withCombo(
     <StepFrame {...frame} footer={footer}>
       {exercise && (
         <div
-          key={`${state.restarts}:${exercise.id}#${exercise.attempt}`}
+          key={`${state.restarts}:${showing}`}
           className="gl-step"
           data-step-id={exercise.id}
           data-attempt={exercise.attempt}
+          data-again={state.almostUsed && !almost ? '' : undefined}
+          inert={almost}
         >
           <StepView
             step={exercise}
@@ -504,7 +538,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
           />
         </div>
       )}
-    </StepFrame>
+    </StepFrame>,
   )
 }
 

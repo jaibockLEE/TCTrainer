@@ -1,0 +1,19 @@
+/* The combo badge (components/ComboBadge.tsx): a small pill over the middle of the top bar. Fixed, so it never shifts the
+   layout; it takes no taps, and its width stays clear of the exit button on the left (about 64px) even at 320px. */
+.combo-badge {
+  position: fixed; z-index: 40; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%; transform: translateX(-50%);
+  max-width: calc(100vw - 144px); box-sizing: border-box; pointer-events: none;
+  padding: 6px 12px; border-radius: 999px; border: 2px solid var(--hard);
+  background: var(--surface); color: var(--text); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.combo-fire { font-size: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .combo-badge { animation: combo-pop 2s ease-out both; }
+}
+@keyframes combo-pop {
+  0% { opacity: 0; transform: translate(-50%, -6px) scale(0.92); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  85% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
