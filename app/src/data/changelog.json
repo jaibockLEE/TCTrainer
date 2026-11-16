@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-11-16",
+    "title": "Words slide into place",
+    "items": [
+      "In sentence building, a word you tap now slides up into your sentence, and slides back down when you tap it again."
+    ],
+    "zh": {
+      "title": "詞語會滑到位置上",
+      "items": [
+        "排句子時，點一下詞語，它會滑進你的句子裡；再點一次，它會滑回原來的位置。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-16",
     "title": "Dragging words feels like it should",
     "items": [
       "When you drag a word over your answer, the other words slide apart to make room for it.",

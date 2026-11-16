@@ -200,8 +200,8 @@ const layoutNow = (page) => page.evaluate(() => ({ rowH: document.querySelector(
 const status = (page) => page.$eval('[data-testid=wo-status]', (e) => e.textContent)
 
 /** Opens Practice by skill -> Sentences on a fresh page and moves on until a sentence of 3+ answer tiles with distinct texts. */
-async function openBuild(ctx, { width, scheme, tag, touch = false }) {
-  const page = await newPage(ctx, { width, scheme, tag })
+async function openBuild(ctx, { width, scheme, tag, touch = false, motion = false }) {
+  const page = await newPage(ctx, { width, scheme, tag, ...(motion ? { reduceMotion: false } : {}) })
   if (touch) await page.setViewport({ width, height: 844, isMobile: true, hasTouch: true })
   const lessons = [env.target.id, ...env.index.filter((l) => l.id !== env.target.id && l.book === env.target.book).map((l) => l.id)].slice(0, 4)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
@@ -564,6 +564,7 @@ async function sentenceBuild(ctx) {
     await page.close()
   }
   await dragDrop(ctx)
+  await tapGlide(ctx)
   await comboRun()
 
   // Nothing ticked: the row is disabled with a hint.
@@ -606,4 +607,30 @@ async function sentenceBuild(ctx) {
   check('zh 320px: no horizontal overflow in the Sentences session', await zh.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
   await snap(zh, 'build-zh-320')
   await zh.close()
+}
+
+/**
+ * Taps glide like Duolingo (motion allowed): a tapped bank word slides from its bank place into the answer line, a tapped
+ * answer word slides back to its bank place, and both settle (no transform left). Under reduced motion taps snap.
+ */
+async function tapGlide(ctx) {
+  const { page, step } = await openBuild(ctx, { width: 390, scheme: 'light', tag: 'SB-tapglide', motion: true })
+  if (!step) { check('Sentences tap glide: found a sentence to build', false); await page.close(); return }
+  // The live (transitioning) transform: 'none' once settled. The inline style is cleared at the start of the transition.
+  const inFlight = (sel) => page.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return null; const t = getComputedStyle(e).transform; return t === 'none' ? '' : t }, sel)
+  const from = await centreOf(page, bankSel(0))
+  await page.click(bankSel(0))
+  await wait(30)
+  const going = await inFlight(lineSel(0))
+  const box = await page.$eval(lineSel(0), (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })
+  check('Sentences tap glide: a tapped word starts at its bank place and slides into the answer line', !!going && /matrix/.test(going) && Math.abs(box.y - from.y) > 10, JSON.stringify({ going, box, from }))
+  await wait(400)
+  check('Sentences tap glide: it settles in the line (no transform left), and the line has the word', (await inFlight(lineSel(0))) === '' && (await lineWords(page)).length === 1)
+  await page.click(lineSel(0))
+  await wait(30)
+  const back = await inFlight(bankSel(0))
+  check('Sentences tap glide: tapping it in the line slides it back to its bank place', !!back && /matrix/.test(back), JSON.stringify({ back }))
+  await wait(400)
+  check('Sentences tap glide: it settles in the bank and the line is empty', (await inFlight(bankSel(0))) === '' && (await lineWords(page)).length === 0)
+  await page.close()
 }

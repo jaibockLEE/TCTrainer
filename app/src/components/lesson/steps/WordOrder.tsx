@@ -122,6 +122,8 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
   const wordOf = useCallback((key: string) => bank[Number(key)]?.seg.h ?? '', [bank])
   const locked = useCallback(() => graded || !!root.current?.closest('[inert]'), [graded])
 
+  // Backspace removes the last word with the same glide as a tap (the handler is defined below, after the drag helpers).
+  const tapUnplaceRef = useRef<(key: string) => void>(() => {})
   useEffect(() => {
     if (graded) return
     const onKey = (e: KeyboardEvent) => {
@@ -129,7 +131,8 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
       // Held for "So close!" (the host made the question inert): the answer stays as it was until Try again.
       if (root.current?.closest('[inert]')) return
       e.preventDefault()
-      setOrder((o) => o.slice(0, -1))
+      const last = orderRef.current.at(-1)
+      if (last !== undefined) tapUnplaceRef.current(last)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -148,6 +151,28 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
     flipFrom.current = m
   }
   const showPreview = (p: Preview | null) => { snapshot(); setPreview(p) }
+
+  // Taps glide like Duolingo: a bank word slides into the answer line, a tapped answer word slides back to its bank
+  // place, and the answer's other words close up (the same FLIP as a drop; snaps under reduced motion).
+  const bankTileEl = (key: string): HTMLElement | undefined => {
+    const g = bankRef.current?.querySelector('.st-tiles')
+    return g ? tilesOf(g)[Number(key)] : undefined
+  }
+  const tapPlace = (key: string) => {
+    if (!reducedMotion() && !orderRef.current.includes(key)) {
+      const el = bankTileEl(key)
+      if (el) { snapshot(); settle.current = { key, to: 'line', from: el.getBoundingClientRect() } }
+    }
+    place(key)
+  }
+  const tapUnplace = (key: string) => {
+    if (!reducedMotion()) {
+      const el = lineTiles()[orderRef.current.indexOf(key)]
+      if (el) { snapshot(); settle.current = { key, to: 'bank', from: el.getBoundingClientRect() } }
+    }
+    unplace(key)
+  }
+  useLayoutEffect(() => { tapUnplaceRef.current = tapUnplace })
 
   // Window listeners need stable identities (to remove them); each forwards to the latest closure in `latest`.
   const latest = useRef<{ onMove: (e: PointerEvent) => void; onUp: (e: PointerEvent) => void; onCancel: () => void; onEsc: (e: KeyboardEvent) => void } | null>(null)
@@ -343,7 +368,8 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
   }, [order, hintId, graded])
 
   // FLIP: after a drag changed the line (the gap opened, moved or closed; the drop), its tiles slide from where they were
-  // (flipFrom) to their new places, and a dropped tile glides from the floating copy into its slot. Taps and keys snap.
+  // (flipFrom) to their new places, and a dropped or tapped tile glides into its slot (from the floating copy, or from where
+  // it was tapped). Keyboard moves (Alt+arrows) snap.
   useLayoutEffect(() => {
     const first = flipFrom.current, s = settle.current
     flipFrom.current = null
@@ -410,7 +436,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
       <div className={`st-answer-row ${state ? `st-${state}` : ''}`} ref={lineRef} onKeyDown={graded ? undefined : onLineKeyDown}>
         <TileBank
           tiles={answerTiles}
-          onTap={unplace}
+          onTap={tapUnplace}
           disabled={graded}
           label={tr(`Your answer: ${answerTiles.map((t) => t.seg.h).join(' ') || 'empty'}`, `你的答案：${answerTiles.map((t) => t.seg.h).join(' ') || '空白'}`)}
           state={state}
@@ -439,7 +465,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
       {graded && feedback.nearMiss && <p className="st-near-miss" role="status">{tr('Right words, wrong order.', '詞語都對，順序不對。')}</p>}
       {graded && feedback.punctOnly && <p className="st-near-miss" role="status">{tr('Right words. Check the punctuation.', '詞語都對，請檢查標點符號。')}</p>}
       <div className="st-wo-bank" ref={bankRef}>
-        <TileBank tiles={bankTiles} onTap={place} disabled={graded} label={tr('Word bank', '詞語庫')} showReading={reading} />
+        <TileBank tiles={bankTiles} onTap={tapPlace} disabled={graded} label={tr('Word bank', '詞語庫')} showReading={reading} />
       </div>
       {inline && !graded && (
         <button type="button" className="primary st-check" disabled={order.length === 0} onClick={stableCheck}>{tr('Check', '檢查')}</button>
