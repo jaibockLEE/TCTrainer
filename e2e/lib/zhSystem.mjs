@@ -19,7 +19,7 @@ export function leftoverEnglish(page, sel, { skip = [], allow = [] } = {}) {
     const attrs = [...clone.querySelectorAll('[aria-label], [title], [placeholder], [alt]')]
       .flatMap((e) => ['aria-label', 'title', 'placeholder', 'alt'].map((a) => e.getAttribute(a) ?? ''))
     let t = [clone.textContent, ...attrs].join(' \n ')
-    for (const a of ['TC Trainer', 'XP', 'QR Code', 'App', 'Alt', 'iPhone', 'Android', 'Safari', 'Chrome', ...allow]) t = t.split(a).join(' ')
+    for (const a of ['TC Trainer', 'XP', 'QR Code', 'App', 'Alt', 'iPhone', 'Android', 'Safari', 'Chrome', 'TOCFL', 'CEFR', ...allow]) t = t.split(a).join(' ')
     return [...new Set(t.match(/[A-Za-z]{3,}/g) ?? [])]
   }, sel, skip, allow)
 }

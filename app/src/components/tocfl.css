@@ -8,7 +8,9 @@
 }
 .tocfl-seg { display: block; height: 100%; flex: none; }
 .tocfl-seg.strong, .tocfl-key .strong { background: var(--ml4); }
-.tocfl-seg.recalled, .tocfl-key .recalled { background: var(--ml3); }
+/* Recalled is a paler tint of the same blue than the Mastery key's --ml3, so the two parts of the bar stand apart clearly
+   (light: a pale tint; dark: clearly dimmer than the bright written/mastered part). */
+.tocfl-seg.recalled, .tocfl-key .recalled { background: color-mix(in srgb, var(--learned) 38%, var(--surface-2)); }
 .tocfl-ends { display: flex; justify-content: space-between; margin-top: 2px; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tocfl-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 10px; padding: 0; list-style: none; font-size: 0.78rem; color: var(--muted); }
 .tocfl-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; box-shadow: inset 0 0 0 var(--border-w) var(--border); }
