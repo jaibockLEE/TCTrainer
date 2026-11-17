@@ -7,6 +7,7 @@ import { useAuth } from '../lib/auth'
 import { clearProgress, resetCloud, resetPlan, type ResetChoice } from '../lib/sync'
 import { DAILY_GOALS, DEFAULT_GOAL, REVIEW_CAP } from '../lib/goal'
 import { settingsTitle, type SettingsPage } from '../lib/labels'
+import { DEFAULT_SESSION_SIZE, SESSION_SIZE_ALL, SESSION_SIZE_CHOICES } from '../lib/sessionSize'
 import { CALIBRATION_RECORDINGS, loadVoiceProfile, resetVoiceProfile } from '../lib/tones/analyze'
 import type { Strictness } from '../lib/tones/classify'
 import { updateSettings, useSettings, type Reading as ReadingMode } from '../lib/settings'
@@ -86,6 +87,17 @@ export function LessonsPage() {
             onChange={(e) => updateSettings({ newPerDay: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })}
           />
         </label>
+        <label className="row">
+          {tr("Questions per practice session", "每次練習的題數")}
+          <select id="settings-session-size" value={(SESSION_SIZE_CHOICES as readonly number[]).includes(s.sessionSize) ? s.sessionSize : DEFAULT_SESSION_SIZE}
+            onChange={(e) => updateSettings({ sessionSize: Number(e.target.value) })}>
+            {SESSION_SIZE_CHOICES.map((n) => <option key={n} value={n}>{n === SESSION_SIZE_ALL ? tr('All', '全部') : String(n)}</option>)}
+          </select>
+        </label>
+        <p className="note small">
+          {tr("Practice and reviews take this many questions at a time. The rest wait for your next session.",
+            "練習和複習每次最多出這麼多題，其餘的留到下一次。")}
+        </p>
         <Check checked={s.lessonHearts} onChange={(v) => updateSettings({ lessonHearts: v })}>{tr("Hearts in lessons", "課程中使用愛心")}</Check>
         <Check checked={s.writeInLessons} onChange={(v) => updateSettings({ writeInLessons: v })}>{tr("Writing practice in lessons", "課程中練習寫字")}</Check>
         <Check checked={s.digitShortcuts} onChange={(v) => updateSettings({ digitShortcuts: v })}>{tr("Number keys answer questions (1, 2, 3…)", "用數字鍵作答（1、2、3…）")}</Check>

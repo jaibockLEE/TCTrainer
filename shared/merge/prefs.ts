@@ -18,7 +18,7 @@ export interface SyncPrefs {
 }
 
 /** Settings that follow the learner between devices. Device-specific ones (audio, voice, mic, notifications, theme) never do. */
-export const SYNCED_VALUE_KEYS = ['dailyGoal', 'weeklyXpGoal', 'newPerDay', 'writeInLessons'] as const
+export const SYNCED_VALUE_KEYS = ['dailyGoal', 'weeklyXpGoal', 'newPerDay', 'sessionSize', 'writeInLessons'] as const
 export const MAX_PREF_SEL = 500
 export const MAX_PREF_VALS = 32
 const LESSON_ID = /^[1-9]\d?-[1-9]\d?$/

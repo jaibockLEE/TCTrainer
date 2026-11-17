@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { SyncPrefs } from '@shared/merge'
 import { isIosStandalone } from './platform'
 import { applyMerged, localPrefs, stampChanges } from './prefs'
+import { DEFAULT_SESSION_SIZE } from './sessionSize'
 import type { Strictness } from './tones/classify'
 
 export type Reading = 'pinyin' | 'zhuyin' | 'both'
@@ -10,6 +11,8 @@ export interface Settings {
   reading: Reading
   toneColors: boolean
   newPerDay: number
+  /** Questions per practice session (lib/sessionSize.ts): 10, 20, 30, 50, or 0 for All. */
+  sessionSize: number
   /** Lessons the student has chosen to study, as "book-lesson". */
   activeLessons: string[]
   autoplay: boolean
@@ -53,7 +56,7 @@ export interface Settings {
   uiLang: 'en' | 'zh-TW'
   /**
    * Account sync bookkeeping for the preferences that follow the learner (lesson ticks, daily and weekly goal, new
-   * words per day, writing practice): when each was last changed. Written by updateSettings, never by the UI.
+   * words per day, questions per session, writing practice): when each was last changed. Written by updateSettings, never by the UI.
    */
   syncPrefs?: SyncPrefs
 }
@@ -63,6 +66,7 @@ const DEFAULTS: Settings = {
   reading: 'pinyin',
   toneColors: true,
   newPerDay: 10,
+  sessionSize: DEFAULT_SESSION_SIZE,
   activeLessons: ['1-1'],
   autoplay: true,
   voiceURI: null,

@@ -40,6 +40,8 @@ const GuidedLesson = lazy(() => import('./components/lesson/GuidedLesson'))
 export interface SessionOptions {
   exercise?: Exercise
   onMore?: () => Promise<StudyCard[]>
+  /** Questions per session (lib/sessionSize.ts), so the Speaking sentences fit within it. Undefined: no limit. */
+  limit?: number
 }
 
 type View =
@@ -135,7 +137,7 @@ function AppMain() {
     return (
       <FitMain className="app practice-app" area="practice">
         <AppStatus />
-        <Review title={view.title} cards={view.cards} exercise={view.options.exercise} onMore={view.options.onMore} onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
+        <Review title={view.title} cards={view.cards} exercise={view.options.exercise} onMore={view.options.onMore} limit={view.options.limit} onDone={() => { setHomeKey((k) => k + 1); setView(view.back) }} />
       </FitMain>
     )
   }

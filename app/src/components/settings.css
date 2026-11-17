@@ -34,3 +34,5 @@
 .credit-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
 .credit-link.licence { color: var(--text); font-weight: 500; }
 .credit .note { margin: 2px 0; }
+/* Questions per practice session: a short list of numbers, kept wide enough to tap (the long label wraps above it at 320px). */
+.row #settings-session-size { flex: 0 0 auto; min-width: 88px; }

@@ -9,6 +9,8 @@ export interface PrefsInput {
   dailyGoal: number | null
   weeklyXpGoal: number | null
   newPerDay: number
+  /** Questions per practice session; 0 = All. */
+  sessionSize: number
   writeInLessons: boolean
   /** Stamps of the changes made here (and the merged state last applied). */
   syncPrefs?: SyncPrefs
@@ -24,6 +26,7 @@ const pos = (v: unknown): v is number => typeof v === 'number' && Number.isFinit
 export function cleanValue(key: string, v: unknown): PrefValue | undefined {
   if (key === 'dailyGoal' || key === 'weeklyXpGoal') return v === null ? null : pos(v) ? Math.round(v) : undefined
   if (key === 'newPerDay') return pos(v) ? Math.round(v) : undefined
+  if (key === 'sessionSize') return v === 0 ? 0 : pos(v) && v >= 1 ? Math.round(v) : undefined
   if (key === 'writeInLessons') return typeof v === 'boolean' ? v : undefined
   return undefined
 }

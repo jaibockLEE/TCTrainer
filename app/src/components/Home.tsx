@@ -3,10 +3,12 @@ import { State } from 'ts-fsrs'
 import { db, type StudyCard } from '../lib/db'
 import { updateSettings, useSettings } from '../lib/settings'
 import type { SessionOptions } from '../App'
-import { EXERCISES, SENTENCE_DRILL, type Exercise } from '../lib/exercises'
+import { EXERCISES, SENTENCE_DRILL, skillsFor, type Exercise } from '../lib/exercises'
 import { useMastery } from '../lib/mastery'
 import { dailyProgress, type DailyProgress } from '../lib/goal'
-import { dueAll, exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
+import { dueAll, dueCards, exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
+import { capSession, nextBatch, sessionLimit, wordCardLimit } from '../lib/sessionSize'
+import { sentenceBudget } from '../lib/sentences'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
 import { booksOpenOnLoad, booksToAdd, isBookOpen, rememberToggle, sessionToggles } from '../lib/bookOpen'
 import type { LessonIndexEntry } from '../lib/lesson/load'
@@ -92,17 +94,34 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
   const sections = stage ? studySections(stage) : { review: false, practiceBySkill: false }
   const leeches = weak.filter((c) => c.lapses >= LEECH_LAPSES).length
 
-  /** Today's planned cards, or extra practice once those are done. Always more on request. */
+  /**
+   * Today's planned cards (due reviews, most overdue first, then new words), or extra practice once those are done, at
+   * most "Questions per practice session" at a time (Speaking keeps room for its sentences). Cards past the limit stay
+   * due; "Keep practicing" takes the next batch of them, then extra practice.
+   */
   const start = async (e: (typeof EXERCISES)[number]) => {
-    const planned = await startExercise(e.id)
-    const cards = planned.length ? planned : await practiceMore(e.id)
-    onStart(e.name, cards, { exercise: e.id, onMore: () => practiceMore(e.id) })
+    const limit = sessionLimit(settings.sessionSize)
+    const cardLimit = e.id === 'speaking' && settings.speakSentences ? wordCardLimit(limit, (k) => sentenceBudget(k, true)) : limit
+    const batch = async (planned: StudyCard[]) => capSession(planned.length ? planned : await practiceMore(e.id), cardLimit)
+    onStart(e.name, await batch(await startExercise(e.id)), {
+      exercise: e.id, limit,
+      onMore: async () => batch(await dueCards(skillsFor(e.id))),
+    })
   }
 
   /** A mixed session of what is due now, most overdue first; "more" continues with the next batch. */
   const startDue = async () => {
-    const batch = await dueAll()
-    if (batch.length) onStart(STUDY.dueWords, batch, { onMore: () => dueAll() })
+    const limit = sessionLimit(settings.sessionSize)
+    const batch = await dueAll(new Date(), limit)
+    if (batch.length) onStart(STUDY.dueWords, batch, { limit, onMore: () => dueAll(new Date(), limit) })
+  }
+
+  /** The weak words (a fixed list), a batch at a time; "more" offers the ones not practised yet in this run. */
+  const startWeak = () => {
+    const limit = sessionLimit(settings.sessionSize)
+    const offered = new Set<string>()
+    const first = nextBatch(weak, offered, limit)
+    onStart(TERMS.weakWords, first, weak.length > first.length ? { limit, onMore: async () => nextBatch(weak, offered, limit) } : { limit })
   }
 
   // Books with a ticked lesson start expanded (the first book when none is ticked). A book the learner opened or closed
@@ -181,7 +200,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
           <button className="secondary wide" disabled={!dueCount} onClick={startDue}>
             {dueLabel(dueCount)}
           </button>
-          <button className="secondary wide" disabled={!weak.length} onClick={() => onStart(TERMS.weakWords, weak)}>
+          <button className="secondary wide" disabled={!weak.length} onClick={startWeak}>
             {weakLabel(weak.length)}
           </button>
         </div>

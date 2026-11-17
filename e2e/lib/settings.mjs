@@ -20,7 +20,7 @@ const GROUPS = ['Account', 'Daily goal and reminders', 'Lessons and books', 'Sou
 const CHECKLIST = {
   'Account': ['Email address', 'I am 13 or older', 'Send code', 'What we store'],
   'Daily goal and reminders': ['Daily goal', 'Weekly goal', 'Gentle', 'Custom', 'Reminders'],
-  'Lessons and books': ['New words per day', 'Hearts in lessons', 'Writing practice in lessons', 'Number keys answer questions', 'Offline books'],
+  'Lessons and books': ['New words per day', 'Questions per practice session', 'Hearts in lessons', 'Writing practice in lessons', 'Number keys answer questions', 'Offline books'],
   'Sound and speech': [
     'Play audio when the answer is shown', 'Sound effects', 'Say the word or sentence after you answer', "Let other apps' audio keep playing",
     'Voice', 'Tone checking (Speaking)', 'Relaxed', 'Normal', 'Strict', 'Include full sentences in Speaking practice', 'Check words by voice', 'Reset voice calibration',

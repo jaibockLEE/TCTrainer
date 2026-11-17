@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-11-17",
+    "title": "Shorter practice sessions and fairer Speaking marks",
+    "items": [
+      "Practice and reviews now give you up to 30 questions at a time, so a big pile of words no longer comes all at once.",
+      "The rest stay waiting for your next session, and Keep practicing starts the next batch.",
+      "You can choose 10, 20, 30, 50 or All under Settings, Lessons and books, Questions per practice session.",
+      "In Speaking, a word that sounds exactly the same, with the same tone, now counts as heard: saying 碗 and being heard as 晚 shows a check mark."
+    ],
+    "zh": {
+      "title": "練習更短，口說評分更公平",
+      "items": [
+        "練習和複習現在每次最多 30 題，很多單字到期時也不會一次全部出現。",
+        "其餘的會留到下一次，按「繼續練習」就會開始下一批。",
+        "你可以在「設定」的「課程與課本」裡，用「每次練習的題數」選 10、20、30、50 或全部。",
+        "在口說練習裡，發音和聲調完全一樣的字現在算「聽到了」：你說「碗」被聽成「晚」，也會打勾。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-17",
     "title": "TOCFL levels on Progress",
     "items": [
       "The Progress tab now shows how the number of words you can recall compares with the word totals of each TOCFL level, from Novice 1 to Level 5.",

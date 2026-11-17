@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   alignChars, biasPhrases, foldChar, FOLD_SIZE, looseSound, matchSegments, matchTexts, normalizeHeard, normalizeText,
-  numeralReadings, positional, readingsOf, requiredMatches, soundAlike, speechVerdict,
+  numeralReadings, positional, readingsOf, requiredMatches, sameSound, soundAlike, speechVerdict, tonedReadingsOf,
 } from './speechMatch'
 
 const statuses = (target: string, heard: string) => matchTexts(target, [heard]).chars.map((c) => c.status)
@@ -93,6 +93,16 @@ describe('sounds', () => {
     expect(soundAlike('好', '你')).toBe(false)
     expect(soundAlike('好', '☃')).toBe(false)
   })
+  it('knows readings with tones and exact homophones', () => {
+    expect(tonedReadingsOf('碗')).toContain('wan3')
+    expect(tonedReadingsOf('晚')).toContain('wan3')
+    expect(readingsOf('碗')).toEqual(['wan'])
+    expect(sameSound('碗', '晚')).toBe(true)
+    expect(sameSound('在', '再')).toBe(true)
+    expect(sameSound('碗', '萬')).toBe(false) // wǎn / wàn
+    expect(sameSound('是', '四')).toBe(false) // only the sh/s merger
+    expect(sameSound('好', '☃')).toBe(false)
+  })
 })
 
 describe('character alignment', () => {
@@ -115,13 +125,41 @@ describe('character alignment', () => {
     expect(matchTexts('你好嗎', ['嗯你好嗎我很好']).heard).toBe(3)
     expect(matchTexts('你好嗎', ['大家好你好嗎']).heard).toBe(3)
   })
-  it('gives half credit to a homophone', () => {
-    const m = matchTexts('我在家', ['我再家'])
-    expect(m.chars.map((c) => c.status)).toEqual(['heard', 'sound-alike', 'heard'])
+  it('gives half credit to a same-sound character with a different tone', () => {
+    // 賣 (mài) for 買 (mǎi). (Until 2026-11 this test used 再 for 在, which are both zài: now an exact homophone, see below.)
+    const m = matchTexts('我想買', ['我想賣'])
+    expect(m.chars.map((c) => c.status)).toEqual(['heard', 'heard', 'sound-alike'])
     expect(m.accuracy).toBeCloseTo(2.5 / 3)
     expect(m.heard).toBe(2)
     expect(m.soundAlike).toBe(1)
     expect(m.pass).toBe(true)
+  })
+  it('counts an exact homophone (same pinyin and tone) as heard', () => {
+    const m = matchTexts('我在家', ['我再家']) // 在 and 再 are both zài
+    expect(m.chars.map((c) => c.status)).toEqual(['heard', 'heard', 'heard'])
+    expect(m.accuracy).toBe(1)
+    expect(m.soundAlike).toBe(0)
+  })
+  it('碗 heard as 晚安: 晚 is also wǎn, so 碗 is heard and the extra 安 is free', () => {
+    const m = matchTexts('碗', ['晚安'])
+    expect(m.chars).toEqual([{ ch: '碗', status: 'heard' }])
+    expect(m).toMatchObject({ heard: 1, soundAlike: 0, missed: 0, accuracy: 1, pass: true, recognized: '晚安' })
+    expect(matchSegments('碗', [{ alternatives: ['晚安'], final: true }]).chars[0].status).toBe('heard')
+  })
+  it('碗 heard as 萬 (wàn, another tone) stays sound-alike', () => {
+    const m = matchTexts('碗', ['萬'])
+    expect(m.chars).toEqual([{ ch: '碗', status: 'sound-alike' }])
+    expect(m.accuracy).toBe(0.5)
+    expect(m.pass).toBe(true)
+  })
+  it('a multi-character word with one exact homophone', () => {
+    // 加 (jiā) for 家 (jiā) is heard; 雪 (xuě) for 學 (xué) is only sound-alike.
+    expect(statuses('大家', '大加')).toEqual(['heard', 'heard'])
+    expect(statuses('學生', '雪生')).toEqual(['sound-alike', 'heard'])
+  })
+  it('neutral-tone readings never make an exact homophone', () => {
+    expect(sameSound('媽', '嗎')).toBe(false) // 媽 has a neutral ma (媽媽), 嗎 is only neutral
+    expect(statuses('媽', '嗎')).toEqual(['sound-alike'])
   })
   it('accepts 他/她 and 台/臺 as the same', () => {
     expect(matchTexts('她在台灣', ['他在臺灣']).heard).toBe(4)

@@ -183,12 +183,12 @@ let counter = 0
 
 /** A device's synced preferences held in memory (the app keeps them in Settings), with the same stamping rules. */
 export class MemoryPrefs implements PrefsStore {
-  s: PrefsInput = { activeLessons: ['1-1'], dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, writeInLessons: true }
+  s: PrefsInput = { activeLessons: ['1-1'], dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, sessionSize: 30, writeInLessons: true }
   private subs = new Set<() => void>()
   private clock: FakeClock
   constructor(clock: FakeClock) { this.clock = clock }
   get(): SyncPrefs | undefined {
-    return localPrefs(this.s, { activeLessons: ['1-1'], values: { dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, writeInLessons: true } })
+    return localPrefs(this.s, { activeLessons: ['1-1'], values: { dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, sessionSize: 30, writeInLessons: true } })
   }
   apply(merged: SyncPrefs | undefined) { this.s = { ...this.s, ...applyMerged(this.s, merged) } }
   subscribe(fn: () => void) { this.subs.add(fn); return () => { this.subs.delete(fn) } }

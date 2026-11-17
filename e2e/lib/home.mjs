@@ -120,6 +120,7 @@ export async function homeGuided() {
   await goalSlide()
   await homeLayout()
   await homeChinese()
+  await (await import('./sessionsize.mjs')).sessionSize()
 }
 
 /**

@@ -3,8 +3,8 @@ import { mergePrefs } from '@shared/merge'
 import { parseBackup } from './backup'
 import { applyMerged, localPrefs, stampChanges, type PrefsInput } from './prefs'
 
-const base: PrefsInput = { activeLessons: ['1-1'], dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, writeInLessons: true }
-const D = { activeLessons: ['1-1'], values: { dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, writeInLessons: true } }
+const base: PrefsInput = { activeLessons: ['1-1'], dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, sessionSize: 30, writeInLessons: true }
+const D = { activeLessons: ['1-1'], values: { dailyGoal: null, weeklyXpGoal: null, newPerDay: 10, sessionSize: 30, writeInLessons: true } }
 const T = Date.UTC(2026, 10, 1)
 
 describe('local preferences', () => {
@@ -40,6 +40,16 @@ describe('local preferences', () => {
     expect(patch).not.toHaveProperty('newPerDay')
     expect(patch).not.toHaveProperty('voiceURI')
     expect(patch).not.toHaveProperty('writeInLessons')
+  })
+
+  it('questions per session follows the learner, including All (0); bad values are ignored', () => {
+    const st = stampChanges(base, { ...base, sessionSize: 0 }, T)!
+    expect(st.vals).toEqual({ sessionSize: { v: 0, at: T } })
+    expect(applyMerged(base, st).sessionSize).toBe(0)
+    expect(applyMerged(base, { vals: { sessionSize: { v: 20, at: T } } }).sessionSize).toBe(20)
+    expect(applyMerged(base, { vals: { sessionSize: { v: -3, at: T } } })).not.toHaveProperty('sessionSize')
+    expect(applyMerged(base, { vals: { sessionSize: { v: 0.4, at: T } } })).not.toHaveProperty('sessionSize')
+    expect(applyMerged(base, { vals: { sessionSize: { v: true, at: T } } })).not.toHaveProperty('sessionSize')
   })
 
   it('devices converge whatever the order of the exchanges', () => {

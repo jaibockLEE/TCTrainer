@@ -1,11 +1,12 @@
 // Builds src/data/charSounds.json: every character that appears in the vocabulary and the lessons,
-// with its toneless pinyin readings (most common first). Used by lib/speechMatch.ts to give
-// half credit to a sound-alike character when speech recognition picks a homophone.
+// with its pinyin readings, each written toneless + tone digit (1-4, 5 = neutral), e.g. "wan3".
+// Readings are grouped by toneless syllable, most common first. Used by lib/speechMatch.ts: a heard
+// character with the same toned reading as the target is an exact homophone (counted as heard), one
+// with only the same toneless sound gets half credit (sound-alike).
 // Run: node scripts/build-char-sounds.mjs   (from app/)
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 
 const CJK = /^[㐀-䶿一-鿿]$/
-const toneless = (p) => p.toLowerCase().replace(/[üǖǘǚǜ]/g, 'v').normalize('NFD').replace(/[̀-ͯ]/g, '')
 const items = [] // [hanzi, pinyin]
 
 for (const w of JSON.parse(readFileSync('src/data/words.json', 'utf8'))) {
@@ -18,17 +19,29 @@ for (const f of readdirSync('public/lessons').filter((f) => f.endsWith('.json') 
   for (const d of lesson.dialogues ?? []) for (const l of d.lines) for (const s of l.segs ?? []) items.push([s.h, s.p ?? ''])
 }
 
+// One pinyin character -> [base letter or ' ', tone 0-4]. Precomposed (NFC) input keeps one letter per character.
+const TONE_MARKS = { '̄': 1, '́': 2, '̌': 3, '̀': 4 }
+const letterOf = (ch) => {
+  const d = ch.toLowerCase().normalize('NFD')
+  const base = d[0] === 'u' && d.includes('̈') ? 'v' : d[0]
+  let tone = 0
+  for (const m of d.slice(1)) if (TONE_MARKS[m]) tone = TONE_MARKS[m]
+  return /^[a-zv]$/.test(base) ? [base, tone] : [' ', 0]
+}
+
+// letters: toneless pinyin, non-letters as spaces; tones[i]: the tone mark on letters[i] (0 = none).
 const clean = (h, p) => {
   const chars = [...h.replace(/\s/g, '')].filter((c) => CJK.test(c))
-  const letters = toneless(p).replace(/[^a-zv]/g, ' ').trim()
-  return { chars, letters }
+  const pairs = [...p.normalize('NFC')].map(letterOf)
+  return { chars, letters: pairs.map(([l]) => l).join(''), tones: pairs.map(([, t]) => t) }
 }
 
 // Valid syllables: from the single-character entries.
 const valid = new Set()
 for (const [h, p] of items) {
   const { chars, letters } = clean(h, p)
-  if (chars.length === 1 && h.length === 1 && /^[a-zv]+$/.test(letters)) valid.add(letters)
+  const l = letters.trim()
+  if (chars.length === 1 && h.length === 1 && /^[a-zv]+$/.test(l)) valid.add(l)
 }
 // Every plausible syllable (initial + final; over-generating is harmless because splitting
 // prefers the longest syllable), so multi-character items can be cut into one syllable per character.
@@ -57,26 +70,55 @@ function split(str, n) {
   return go(0, n)
 }
 
-const counts = new Map() // char -> Map(reading -> n)
+// A syllable's tone: the tone mark inside it, 5 (neutral) when it has none.
+const toneOf = (tones) => tones.find((t) => t > 0) ?? 5
+
+const counts = new Map() // char -> Map(toned reading such as "wan3" -> n)
 const add = (c, r) => {
   const m = counts.get(c) ?? new Map()
   m.set(r, (m.get(r) ?? 0) + 1)
   counts.set(c, m)
 }
 for (const [h, p] of items) {
-  const { chars, letters } = clean(h, p)
-  if (!chars.length || !letters) continue
-  const spaced = letters.split(/\s+/)
-  const sylls = spaced.length === chars.length ? spaced : split(letters.replace(/\s+/g, ''), chars.length)
+  const { chars, letters, tones } = clean(h, p)
+  if (!chars.length || !letters.trim()) continue
+  const spaced = [...letters.matchAll(/[a-zv]+/g)].map((m) => [m[0], tones.slice(m.index, m.index + m[0].length)])
+  let sylls = null
+  if (spaced.length === chars.length) sylls = spaced.map(([x, t]) => x + toneOf(t))
+  else {
+    const flatTones = spaced.flatMap(([, t]) => t)
+    const parts = split(spaced.map(([x]) => x).join(''), chars.length)
+    if (parts) {
+      let at = 0
+      sylls = parts.map((x) => {
+        const t = toneOf(flatTones.slice(at, at + x.length))
+        at += x.length
+        return x + t
+      })
+    }
+  }
   if (sylls && sylls.length === chars.length) chars.forEach((c, i) => add(c, sylls[i]))
   else if (process.env.DEBUG) console.log('skip', h, p)
 }
 
 const out = {}
 for (const c of [...counts.keys()].sort()) {
-  const r = [...counts.get(c)].sort((a, b) => b[1] - a[1])
+  const groups = new Map() // toneless -> Map(toned -> n)
+  for (const [x, n] of counts.get(c)) {
+    const base = x.slice(0, -1)
+    const g = groups.get(base) ?? new Map()
+    g.set(x, n)
+    groups.set(base, g)
+  }
+  const sum = (g) => [...g.values()].reduce((a, b) => a + b, 0)
+  const r = [...groups].map(([base, g]) => [base, g, sum(g)]).sort((a, b) => b[2] - a[2])
   // Drop stray readings caused by an odd syllable split (rare compared with the main reading).
-  out[c] = r.filter(([, n]) => n >= Math.max(1, r[0][1] * 0.15)).map(([x]) => x).join(' ')
+  const kept = r.filter(([, , n]) => n >= Math.max(1, r[0][2] * 0.15))
+  // Within one syllable keep every tone except a rare stray (a typo in a single entry).
+  out[c] = kept.flatMap(([, g]) => {
+    const byUse = [...g].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    return byUse.filter(([, n]) => n >= Math.max(1, byUse[0][1] * 0.1)).map(([x]) => x)
+  }).join(' ')
 }
 writeFileSync('src/data/charSounds.json', JSON.stringify(out) + '\n')
 console.log(`${Object.keys(out).length} characters, ${valid.size} syllables`)

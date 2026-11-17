@@ -11,6 +11,7 @@ import { recordSentence, XP_SENTENCE, type SentenceItem } from '../lib/sentences
 import { today } from '../lib/db'
 import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession, type RateOptions } from '../lib/srs'
 import { playSfx } from '../lib/sfx'
+import { capSession, sentenceRoom } from '../lib/sessionSize'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { nextCombo, type ComboOutcome } from '../lib/combo'
 import { Celebration } from './Celebration'
@@ -60,11 +61,13 @@ interface Props {
   exercise?: Exercise
   /** Fetches another batch for "Keep practicing". */
   onMore?: () => Promise<StudyCard[]>
+  /** Questions per session: Speaking's sentences only fill the room the word cards leave (undefined: no limit). */
+  limit?: number
   onDone: () => void
 }
 
 /** Runs a study session, showing each card with its exercise and scheduling the result. */
-export function Review({ title, cards, exercise, onMore, onDone }: Props) {
+export function Review({ title, cards, exercise, onMore, limit, onDone }: Props) {
   const [queue, setQueue] = useState(cards)
   const [done, setDone] = useState(0)
   /** Speaking only: full dialogue lines that follow the word cards, and how many were completed. */
@@ -104,12 +107,12 @@ export function Review({ title, cards, exercise, onMore, onDone }: Props) {
     if (exercise !== 'speaking') return
     const id = ++loadToken.current
     setSentencesLoading(true)
-    const picked = await appSentences(batch, offered.current)
+    const picked = capSession(await appSentences(batch, offered.current), sentenceRoom(limit, batch.length))
     if (id !== loadToken.current) return // a newer batch was requested meanwhile
     picked.forEach((p) => offered.current.add(p.key))
     setSentences(picked)
     setSentencesLoading(false)
-  }, [exercise])
+  }, [exercise, limit])
   useEffect(() => {
     // Once per session, from the cards it started with.
     // eslint-disable-next-line react-hooks/set-state-in-effect

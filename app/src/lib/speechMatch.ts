@@ -7,9 +7,15 @@
 // to the target (edit-distance alignment; extra words before or after the target are free) ->
 // label every target character 'heard' | 'sound-alike' | 'missed'.
 //
-// Sound-alike: the heard character is different but shares toneless pinyin (or pinyin that Taiwan
-// speakers merge: zh/ch/sh = z/c/s, -eng/-ing = -en/-in) with the target character. Engines pick
-// homophones all the time (在/再, 的/得), and a wrong pick says little about the learner's speech.
+// Heard: the same character, or an exact homophone: a different character with the same pinyin
+// INCLUDING the tone (any reading of either; tones 1-4, see sameSound). 晚 for 碗 (both wǎn) or 再
+// for 在 sounds identical, so the recogniser could not have told them apart; this matters most for
+// one-syllable words, which engines write as the far more common homophone.
+// Sound-alike: a different character that shares toneless pinyin (or pinyin that Taiwan speakers
+// merge: zh/ch/sh = z/c/s, -eng/-ing = -en/-in) but no toned reading, e.g. 萬 (wàn) for 碗 (wǎn),
+// 事 (shì) for 四 (sì). Neutral-tone readings never make an exact homophone (媽 has a neutral "ma"
+// from 媽媽, which must not make 嗎 count as 媽), so those stay sound-alike. Engines pick
+// homophones all the time, and a wrong pick says little about the learner's speech.
 //
 // Pass rule (documented in PASS_RATIO / requiredMatches): a line passes when the number of
 // target characters that are heard or sound-alike (in order) reaches
@@ -124,13 +130,29 @@ export function looseSound(p: string): string {
   return p.replace(/^(zh|ch|sh)/, (m) => m[0]).replace(/(e|i)ng$/, '$1n')
 }
 
-/** Toneless pinyin readings of a character from our vocabulary and lessons (empty when unknown). */
-export function readingsOf(c: string): string[] {
+/** Readings with a tone digit (1-4, 5 = neutral), e.g. "wan3", from our vocabulary and lessons (empty when unknown). */
+export function tonedReadingsOf(c: string): string[] {
   const own = SOUNDS[c]
   const folded = SOUNDS[foldChar(c)]
   const out = new Set<string>()
   for (const r of [own, folded]) if (r) for (const x of r.split(' ')) out.add(x)
   return [...out]
+}
+
+/** Toneless pinyin readings of a character from our vocabulary and lessons (empty when unknown). */
+export function readingsOf(c: string): string[] {
+  return [...new Set(tonedReadingsOf(c).map((x) => x.replace(/\d$/, '')))]
+}
+
+/**
+ * Whether two characters are exact homophones: they share a reading with the same full tone (1-4).
+ * Neutral-tone readings don't count (they depend on the word around the character).
+ */
+export function sameSound(a: string, b: string): boolean {
+  const ra = tonedReadingsOf(a).filter((x) => !x.endsWith('5'))
+  if (!ra.length) return false
+  const rb = new Set(tonedReadingsOf(b))
+  return ra.some((x) => rb.has(x))
 }
 
 /** Whether two different characters can be pronounced alike (toneless; see looseSound). */
@@ -264,7 +286,8 @@ interface Aligned {
   soundAlike: number
 }
 
-const costOf = (a: string, b: string): number => (a === b ? 0 : soundAlike(a, b) || extraAlike(a, b) ? 0.5 : 1)
+/** 0: the same character or an exact homophone (heard); 0.5: sound-alike; 1: different. */
+const costOf = (a: string, b: string): number => (a === b || sameSound(a, b) ? 0 : soundAlike(a, b) || extraAlike(a, b) ? 0.5 : 1)
 
 /**
  * Edit-distance alignment of heard characters `h` to target characters `t`: matching is free,
