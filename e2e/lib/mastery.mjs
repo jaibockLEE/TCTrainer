@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { APP, ARTIFACTS, check, env, exists, newPage, openLessonPage, openSettings, text, wait, studyTab } from './harness.mjs'
+import { leftoverEnglish } from './zhSystem.mjs'
 
 const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
 const study = (book, lesson) => WORDS.filter((w) => w.book === book && w.lesson === lesson && !w.repeatOf)
@@ -173,6 +174,27 @@ export async function mastery() {
   await page.$eval('[data-section="mastery"]', (e) => e.scrollIntoView({ block: 'start' }))
   await snap(page, 'progress-light-390')
 
+  // ---- TOCFL levels (word count only) --------------------------------------------------------
+  await tocflChecks(page, EXPECT[3], EXPECT[4] + EXPECT[5], 'the seeded lessons')
+  await page.$eval('[data-section="tocfl"]', (e) => e.scrollIntoView({ block: 'start' }))
+  await snap(page, 'tocfl-light-390')
+  // A bigger seed: 150 Recalled + 150 Written words = 300, past Novice 1 (160), on the way to Novice 2 (394).
+  const many = WORDS.filter((w) => !w.repeatOf).slice(0, 300).map((w, i) => [w.id, i < 150 ? 3 : 4])
+  await seed(page, many)
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
+  await openProgress(page)
+  await tocflChecks(page, 150, 150, '300 words')
+  const t300 = await tocflState(page)
+  check('TOCFL at 300 words: "300 words known · Novice 1 reached", next Novice 2 at 394 (94 to go)',
+    t300.line === '300 words known · Novice 1 reached' && t300.next === 'Next: Novice 2 at 394 words (94 to go)', JSON.stringify([t300.line, t300.next]))
+  check('TOCFL at 300 words: Novice 1 is ticked and Novice 2 is the highlighted target', t300.reached.join() === 'novice1' && t300.current === 'novice2', JSON.stringify(t300))
+  await page.$eval('[data-section="tocfl"]', (e) => e.scrollIntoView({ block: 'start' }))
+  await snap(page, 'tocfl-300-light-390')
+  await seed(page, buildRows().rows, l43[12].id)
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
+
   // ---- mastery does not depend on "Show XP and levels" -----------------------------------------
   await setSettings(page, { dailyGoal: 40, showXp: false })
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
@@ -197,6 +219,7 @@ export async function mastery() {
   await tab(page, 'Progress')
   await page.waitForSelector('.progress-view', { timeout: 5000 })
   check('off: Progress has no Mastery section', !(await exists(page, '[data-section="mastery"]')) && !(await exists(page, '[data-chart="mastery"]')))
+  check('off: Progress has no TOCFL section either', !(await exists(page, '[data-section="tocfl"]')))
   await tab(page, 'Study')
   await page.waitForSelector('.home[data-ready]', { timeout: 5000 })
   await wait(500)
@@ -225,11 +248,68 @@ export async function mastery() {
       await p.waitForSelector('.home[data-ready]', { timeout: 10000 })
       await openProgress(p)
       check(`no horizontal overflow on Progress at ${w}px (${scheme})`, await noOverflow(p))
+      check(`TOCFL at ${w}px (${scheme}): the bar, key, ladder rows and note fit inside the card`, await p.evaluate(() => {
+        const s = document.querySelector('[data-section="tocfl"]')
+        const c = s.getBoundingClientRect()
+        return [...s.querySelectorAll('.tocfl-bar, .tocfl-key li, .tocfl-row, .tocfl-row > span:not(.pv-sr), .tocfl-note, .tocfl-line, .tocfl-next')]
+          .every((e) => { const r = e.getBoundingClientRect(); return r.left >= c.left - 1 && r.right <= c.right + 1 }) && s.scrollWidth <= s.clientWidth
+      }))
+      await p.$eval('[data-section="tocfl"]', (e) => e.scrollIntoView({ block: 'start' }))
+      await snap(p, `tocfl-${scheme}-${w}`)
       await p.$eval('[data-section="mastery"]', (e) => e.scrollIntoView({ block: 'start' }))
       if (w !== 390 || scheme !== 'light') await snap(p, `progress-${scheme}-${w}`)
       await c.close()
     }
   }
+}
+
+/** What the TOCFL section on Progress shows. */
+const tocflState = (page) => page.evaluate(() => {
+  const s = document.querySelector('[data-section="tocfl"]')
+  if (!s) return null
+  const bar = s.querySelector('.tocfl-bar')
+  const w = (sel) => s.querySelector(sel)?.getBoundingClientRect().width ?? 0
+  const order = [...document.querySelectorAll('.pv-scroll > section, .progress-view > section')].map((e) => e.getAttribute('aria-labelledby') ?? e.dataset.section ?? '')
+  return {
+    heading: s.querySelector('#pv-tocfl')?.textContent,
+    line: s.querySelector('[data-testid="tocfl-line"]')?.textContent,
+    next: s.querySelector('[data-testid="tocfl-next"]')?.textContent,
+    role: bar?.getAttribute('role'), label: bar?.getAttribute('aria-label') ?? '',
+    min: Number(bar?.getAttribute('aria-valuemin')), max: Number(bar?.getAttribute('aria-valuemax')), now: Number(bar?.getAttribute('aria-valuenow')),
+    barW: bar?.getBoundingClientRect().width ?? 0, strongW: w('[data-seg="strong"]'), recalledW: w('[data-seg="recalled"]'),
+    key: [...s.querySelectorAll('.tocfl-key li')].map((l) => l.textContent).join('|'),
+    names: [...s.querySelectorAll('.tocfl-name')].map((e) => e.textContent),
+    rows: [...s.querySelectorAll('.tocfl-row')].map((r) => [...r.querySelectorAll('.tocfl-name, .tocfl-cefr, .tocfl-words')].map((e) => e.textContent).filter(Boolean).join(' ')),
+    reached: [...s.querySelectorAll('.tocfl-row[data-reached]')].map((r) => r.dataset.level),
+    current: s.querySelector('.tocfl-row[data-current]')?.dataset.level ?? null,
+    note: s.querySelector('.tocfl-note')?.textContent,
+    order,
+  }
+})
+
+const TOCFL = [['novice1', 160], ['novice2', 394], ['level1', 741], ['level2', 1226], ['level3', 2399], ['level4', 4741], ['level5', 7517]]
+/** The English TOCFL checks for `recalled` Recalled words and `strong` Written-or-Mastered words. */
+async function tocflChecks(page, recalled, strong, what) {
+  const t = await tocflState(page)
+  const total = recalled + strong
+  const ri = TOCFL.findLastIndex(([, n]) => total >= n)
+  const ni = ri + 1 < TOCFL.length ? ri + 1 : -1
+  const min = ni === 0 ? 0 : TOCFL[ni === -1 ? TOCFL.length - 2 : ni - 1][1], max = TOCFL[ni === -1 ? TOCFL.length - 1 : ni][1]
+  const bests = t?.order.indexOf('pv-bests') ?? -1
+  check(`TOCFL (${what}): the section sits right before Mastery (and right after Personal bests when they are shown)`, !!t && t.order.indexOf('pv-tocfl') >= 0 && t.order.indexOf('pv-mastery') === t.order.indexOf('pv-tocfl') + 1 && (bests === -1 || t.order.indexOf('pv-tocfl') === bests + 1), JSON.stringify(t?.order))
+  if (!t) return
+  check(`TOCFL (${what}): heading "TOCFL levels" and a main line with ${total} words known`, t.heading === 'TOCFL levels' && t.line.startsWith(`${total} words known`), JSON.stringify([t.heading, t.line]))
+  check(`TOCFL (${what}): the key says ${strong} written or mastered and ${recalled} recalled`, t.key === `Written or mastered: ${strong}|Recalled: ${recalled}`, t.key)
+  check(`TOCFL (${what}): a progressbar from ${min} to ${max} with value ${total} and a spoken label`, t.role === 'progressbar' && t.min === min && t.max === max && t.now === Math.min(total, max)
+    && t.label.startsWith(`${total} words known, ${strong} of them written or mastered.`) && /Counts words at Recalled or higher\.$/.test(t.label) && (ni === -1 || t.label.includes(`Next level: ${TOCFL[ni][0].replace(/novice(\d)/, 'Novice $1').replace(/level(\d)/, 'Level $1')} at`)), JSON.stringify(t))
+  const fill = (Math.min(total, max) - min) / (max - min)
+  const close = (a, b) => Math.abs(a - b) <= 1.5
+  check(`TOCFL (${what}): the two segments are proportional (dark = written/mastered share, light = recalled share of the filled part)`,
+    close(t.strongW, t.barW * fill * (total ? strong / total : 0)) && close(t.recalledW, t.barW * fill * (total ? recalled / total : 0)), JSON.stringify({ barW: t.barW, strongW: t.strongW, recalledW: t.recalledW, fill }))
+  check(`TOCFL (${what}): seven levels listed with their word totals and CEFR codes`, t.rows.length === 7 && t.rows.join('|') === 'Novice 1 160 words|Novice 2 394 words|Level 1 A1 741 words|Level 2 A2 1,226 words|Level 3 B1 2,399 words|Level 4 B2 4,741 words|Level 5 C1 7,517 words', t.rows.join('|'))
+  check(`TOCFL (${what}): reached levels are ticked and the next one is highlighted`, t.reached.length === ri + 1 && t.current === (ni === -1 ? null : TOCFL[ni][0]), JSON.stringify([t.reached, t.current]))
+  check(`TOCFL (${what}): a plain note says it is a count, not the official list`, t.note === 'Based on how many words you know, not the official TOCFL word list.', t.note)
+  check(`TOCFL (${what}): no pressure or loss wording`, !/overdue|lose|lost|missed|behind|streak|hurry|expire|failing/i.test(`${t.line} ${t.next} ${t.label}`))
 }
 
 /** Writes finished guided lessons into the app's database: ids like "4-3". */
@@ -286,6 +366,17 @@ async function masteryChinese() {
     return { book: s.querySelector('.mastery-book-head strong')?.textContent, key: [...s.querySelectorAll('.mastery-key li')].map((l) => l.textContent).join('|'), english: all.match(/[A-Za-z]{3,}/g) ?? [] }
   })
   check('zh: the Progress mastery section is Chinese (第 1 冊, the level key, charts and tables)', sect.book === '第 1 冊' && sect.key === '0 新字|1 看過|2 認得|3 記得|4 會寫|5 熟練' && sect.english.length === 0, JSON.stringify(sect))
+  const t = await tocflState(page)
+  const n = EXPECT[3] + EXPECT[4] + EXPECT[5]
+  check('zh: the TOCFL section is Chinese (heading, main line, next level, level names, key and note)',
+    t.heading === 'TOCFL 等級' && t.line === `已掌握 ${n} 個單字` && t.next === `下一級：準備級一級，160 個單字（還差 ${160 - n} 個）`
+    && t.names.join() === '準備級一級,準備級二級,入門級,基礎級,進階級,高階級,流利級' && /^會寫或熟練：\d+\|記得：\d+$/.test(t.key)
+    && t.note === '依你會的單字數計算，不是對照 TOCFL 官方詞表。' && /^已掌握 \d+ 個單字，其中 \d+ 個會寫或已熟練。下一級：準備級一級/.test(t.label), JSON.stringify(t))
+  const zhLeft = await leftoverEnglish(page, '[data-section="tocfl"]', { allow: ['TOCFL'] })
+  check('zh: no English left in the TOCFL section (only TOCFL and the CEFR codes A1 to C1)', zhLeft.length === 0, zhLeft.join(' '))
+  check('zh 320px: no horizontal overflow on Progress with the TOCFL section', await noOverflow(page))
+  await page.$eval('[data-section="tocfl"]', (e) => e.scrollIntoView({ block: 'start' }))
+  await snap(page, 'zh-tocfl-320')
   await snap(page, 'zh-progress-320')
   await ctx.close()
 }

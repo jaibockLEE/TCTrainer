@@ -9,7 +9,7 @@ const noOverflow = (page) => page.evaluate(() => document.documentElement.scroll
 /**
  * English words (3+ letters) left in a part of the screen, in its text and its labels (aria-label, title, aria-valuetext,
  * placeholder, alt). `drop` removes lesson content first (English titles and meanings, pinyin, anything marked with a lang).
- * "XP" and "TC Trainer" are allowed.
+ * "XP", "TC Trainer" and "TOCFL" are allowed (the CEFR codes A1 to C1 are too short to count).
  */
 const leftoverEnglish = (page, sel, drop = '') => page.evaluate((sel, drop, titles) => {
   const roots = [...document.querySelectorAll(sel)]
@@ -19,7 +19,7 @@ const leftoverEnglish = (page, sel, drop = '') => page.evaluate((sel, drop, titl
     const c = root.cloneNode(true)
     c.querySelectorAll(`[lang], .reading, .pinyin${drop ? `, ${drop}` : ''}`).forEach((e) => e.remove())
     const attrs = [...c.querySelectorAll('*'), c].flatMap((e) => ['aria-label', 'title', 'aria-valuetext', 'placeholder', 'alt'].map((a) => e.getAttribute(a) ?? ''))
-    let all = `${c.textContent} ${attrs.join(' ')}`.replace(/\bXP\b|TC Trainer/g, ' ')
+    let all = `${c.textContent} ${attrs.join(' ')}`.replace(/\bXP\b|TC Trainer|TOCFL/g, ' ')
     for (const t of titles) all = all.split(t).join(' ')
     out.push(...(all.match(/[A-Za-z]{3,}/g) ?? []))
   }
@@ -105,6 +105,10 @@ export async function progress() {
   check('Progress has no page title and the XP box (all bars) is the first thing on it', await page.evaluate(() => !document.querySelector('.progress-view h2:not(.pv-h)') && document.querySelector('.progress-view').firstElementChild?.classList.contains('xp-card') && document.querySelectorAll('.progress-view .xp-card').length === 1 && !!document.querySelector('.progress-view .xp-week [role="progressbar"]')))
   const view = (await text(page, '.progress-view')) ?? ''
   check('lifetime XP and personal bests are shown', /Lifetime XP/.test(view) && /Best day/.test(view) && /Best week/.test(view), view.slice(0, 300))
+  const order = await page.$$eval('.pv-scroll > section', (s) => s.map((e) => e.getAttribute('aria-labelledby')))
+  check('the TOCFL levels card sits between Personal bests and Mastery', order.indexOf('pv-tocfl') === order.indexOf('pv-bests') + 1 && order.indexOf('pv-mastery') === order.indexOf('pv-tocfl') + 1 && order.indexOf('pv-bests') >= 0, JSON.stringify(order))
+  const tocfl = await page.$eval('[data-section="tocfl"]', (s) => ({ line: s.querySelector('[data-testid="tocfl-line"]').textContent, next: s.querySelector('[data-testid="tocfl-next"]').textContent, min: s.querySelector('[role="progressbar"]').getAttribute('aria-valuemin'), max: s.querySelector('[role="progressbar"]').getAttribute('aria-valuemax'), now: s.querySelector('[role="progressbar"]').getAttribute('aria-valuenow') })).catch(() => null)
+  check('with no words learned, TOCFL reads "0 words known" and aims at Novice 1 (160 words) on a 0 to 160 bar', !!tocfl && tocfl.line === '0 words known' && tocfl.next === 'Next: Novice 1 at 160 words (160 to go)' && tocfl.min === '0' && tocfl.max === '160' && tocfl.now === '0', JSON.stringify(tocfl))
   const rects = await page.$$eval('[data-chart="weeks"] rect.pv-bar', (r) => r.length)
   check('8-week chart has 8 bars', rects === 8, String(rects))
   const rows = await page.$$eval('table[data-table="weeks"] tbody tr', (r) => r.length)

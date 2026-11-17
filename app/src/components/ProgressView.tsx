@@ -6,6 +6,7 @@ import {
   pointsAttr, recapText, tableRows, weekLabel, weekName, type WeekLike,
 } from './progressModel'
 import { MasterySection } from './MasterySection'
+import { TocflSection } from './TocflSection'
 import { SETTINGS_FOCUS_KEY } from './settingsFocus'
 import { XpBar } from './XpBar'
 import './xp.css'
@@ -139,6 +140,7 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
           <p className="note">{tr('XP and levels are hidden. You can show them again with “Show XP and levels” in Settings.', 'XP 和等級已隱藏。可以在設定裡用「顯示 XP 和等級」再打開。')}</p>
           <button type="button" className="secondary" onClick={onOpenSettings}>{tr('Open Settings', '打開設定')}</button>
         </div>
+        {showMastery && <TocflSection />}
         {showMastery && <MasterySection />}
       </section>
     )
@@ -155,6 +157,7 @@ export function ProgressView({ onOpenSettings }: { onOpenSettings: () => void })
       {/* One screen: the XP box stays; everything else scrolls in its own box. */}
       <div className="fit-scroll pv-scroll">
       {weekly && <Bests bests={weekly.bests} />}
+      {showMastery && <TocflSection />}
       {showMastery && <MasterySection />}
       {showGoal && weekly && (
         <GoalSection goal={goal} xp={thisWeek?.xp ?? 0} met={weekly.met} onChange={changeGoal} />

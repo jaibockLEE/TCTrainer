@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-11-17",
+    "title": "TOCFL levels on Progress",
+    "items": [
+      "The Progress tab now shows how the number of words you can recall compares with the word totals of each TOCFL level, from Novice 1 to Level 5.",
+      "It counts words only and does not check them against the official TOCFL word list."
+    ],
+    "zh": {
+      "title": "進度頁的 TOCFL 等級",
+      "items": [
+        "進度頁現在會把你記得的單字數，和 TOCFL 各等級（從準備級一級到流利級）的單字總數做比較。",
+        "這裡只算單字數，不會對照 TOCFL 官方詞表。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-17",
     "title": "Sharper top bar on iPhone",
     "items": [
       "In the home-screen app, the top of the screen has a little more room, so the newest iPhone update no longer blurs the TC Trainer name, Help, Feedback and your streak."
