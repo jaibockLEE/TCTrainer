@@ -17,6 +17,7 @@ import { Celebration } from './Celebration'
 import { GoalRecap } from './DailyGoal'
 import { Reading } from './Reading'
 import { ComboBadge } from './ComboBadge'
+import { FireBar } from './FireBar'
 import { AlmostSheet, FeedbackSheet } from './lesson/StepFrame'
 import { Mixed, type AnswerMeta } from './lesson/steps/common'
 import { WordOrder } from './lesson/steps/WordOrder'
@@ -55,6 +56,8 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
   const comboCount = useRef(0)
   const comboSeq = useRef(0)
   const [combo, setCombo] = useState<{ n: number; key: number } | null>(null)
+  /** The same count, for the burning progress bar (FireBar). */
+  const [streak, setStreak] = useState(0)
   const item = items?.[at]
   const finished = !!items && items.length > 0 && !item
 
@@ -108,6 +111,7 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
     setAnnounce(verdictAnnouncement(item.step, v))
     const c = nextCombo(comboCount.current, v.correct ? 'right' : 'wrong')
     comboCount.current = c.count
+    setStreak(c.count)
     if (c.celebrate) setCombo({ n: c.count, key: ++comboSeq.current })
     void finishBuild(item, v.correct).then(() => celebrateIfComplete())
   }, [item, tries, celebrateIfComplete])
@@ -176,9 +180,7 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
       {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
       <header className="gl-top">
         <button type="button" className="ghost gl-exit" onClick={onDone} aria-label={STUDY.endSession}>✕</button>
-        <div className="gl-bar" role="progressbar" aria-label={tr('Sentences progress', '句子練習的進度')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-          <span style={{ width: `${pct}%` }} />
-        </div>
+        <FireBar pct={pct} streak={streak} label={tr('Sentences progress', '句子練習的進度')} />
         <span className="count sb-count">{STUDY.left(items.length - at)}</span>
       </header>
       <div className="gl-sr" role="status" aria-live="polite">{announce}</div>

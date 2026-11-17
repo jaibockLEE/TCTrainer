@@ -14,6 +14,7 @@ import type { ExerciseStep } from '../../lib/lesson/steps'
 import { answerPinyin } from '../../lib/lesson/tiles'
 import type { LessonFile } from '../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../lib/vocab'
+import { FireBar } from '../FireBar'
 import { Reading } from '../Reading'
 import { Hearts } from './Hearts'
 import { findLine, Mixed, segsText } from './steps/common'
@@ -23,8 +24,10 @@ const CHIME_MS = 350
 /** Match-pairs: the last word was spoken at the tap; delay the verdict sound until it is done. */
 const AFTER_WORD_MS = 700
 
-export function StepFrame({ progress, mistakes, maxHearts, showHearts, answered, announce, onExit, stepKey, children, footer }: {
+export function StepFrame({ progress, streak = 0, mistakes, maxHearts, showHearts, answered, announce, onExit, stepKey, children, footer }: {
   progress: number
+  /** Right answers in a row in this run: sets the progress bar on fire (components/FireBar.tsx). */
+  streak?: number
   /** Mistakes so far (each cracks or breaks half a heart, see lib/lesson/hearts.ts). */
   mistakes: number
   maxHearts: number
@@ -84,9 +87,7 @@ export function StepFrame({ progress, mistakes, maxHearts, showHearts, answered,
       <h1 className="sr-only">{HEADINGS.lessonPageH1}</h1>
       <header className="gl-top">
         <button type="button" className="ghost gl-exit" onClick={() => setOpen(true)} aria-label={F.leaveLesson}>✕</button>
-        <div className="gl-bar" role="progressbar" aria-label={F.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-          <span style={{ width: `${pct}%` }} />
-        </div>
+        <FireBar pct={pct} streak={streak} label={F.progress} />
         {showHearts && <Hearts mistakes={mistakes} max={maxHearts} />}
       </header>
       <div className="gl-sr" role="status" aria-live="polite">{announce}</div>

@@ -459,6 +459,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const frame = {
     stepKey: `${state.phase}:${state.restarts}:${showing}`,
     progress: state.progress,
+    streak: comboOf(state.results),
     mistakes: state.mistakes,
     maxHearts: state.maxHearts,
     showHearts: state.heartsEnabled,

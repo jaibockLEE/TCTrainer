@@ -2,6 +2,7 @@
 // finished session plays the completion fanfare. The page records the first frequency of every synthesized tone
 // (window.__sfx, see harness newPage): correct starts at 523.25 Hz, wrong at 311.13, complete rises through 329.63.
 import { buildPick, check, clickText, env, newPage, seedReturning, wait } from './harness.mjs'
+import { streakProbe, tierOf } from './streak.mjs'
 
 const CORRECT = 523.25, WRONG = 311.13, COMPLETE = 329.63 // the fanfare's second note: its first (261.63) is also the second note of the wrong sound
 
@@ -60,6 +61,9 @@ export async function practiceSounds(ctx) {
   await page.waitForSelector('button.show')
   // One miss first, then Knew it on every card until the session is done.
   const results = []
+  // The streak fire on the practice session's progress bar (streak.mjs): before and after each answer.
+  const bars = []
+  let streak = 0
   for (let i = 0; i < 60 && !(await page.$('.review-done')); i++) {
     await clickText(page, 'Show answer', 'button.show').catch(() => {})
     await page.waitForSelector('.answer-yes', { timeout: 3000 }).catch(() => {})
@@ -69,8 +73,24 @@ export async function practiceSounds(ctx) {
     await page.click(yes ? '.answer-yes' : '.answer-no')
     await wait(150)
     if (i < 3) results.push([yes ? 'yes' : 'no', first(await heard(page, at))])
+    streak = yes ? streak + 1 : 0
+    if (!(await page.$('.review-done'))) {
+      const p = await page.evaluate(streakProbe)
+      bars.push({ streak, bar: p.bar && { streak: p.bar.streak, fire: p.bar.fire, chip: p.bar.chip, now: p.bar.now }, badge: p.badge && { n: p.badge.n, fire: p.badge.fire, text: p.badge.text } })
+    }
   }
   check('Practice > Flashcards: "Knew it" plays the chime and "Not yet" the soft tone', results.length >= 2 && results.every(([k, f]) => f === (k === 'yes' ? CORRECT : WRONG)), JSON.stringify(results))
+  const barBad = bars.filter((x) => !x.bar || x.bar.streak !== x.streak || x.bar.fire !== tierOf(x.streak) || x.bar.chip !== (tierOf(x.streak) ? String(x.streak) : null))
+  const nows = bars.map((x) => x.bar?.now ?? -1)
+  check('Practice > Flashcards: the session has a progress bar that fills up and burns with the streak (from 3 in a row, the count on it)',
+    bars.length >= 3 && barBad.length === 0 && bars.some((x) => x.bar.fire) && nows.every((n, k) => n >= 0 && n <= 100 && (k === 0 || n >= nows[k - 1])) && nows.at(-1) > nows[0],
+    JSON.stringify({ bad: barBad.slice(0, 3), nows }))
+  const moments = bars.filter((x) => x.badge)
+  check('Practice > Flashcards: the streak moment shows at every 5th in a row with the real count, in the bar\'s fire',
+    // (a moment can still be fading out on the next card)
+    moments.every((x) => x.badge.n % 5 === 0 && x.badge.n <= x.streak && x.badge.text === `${x.badge.n} in a row!` && x.badge.fire === tierOf(x.badge.n))
+      && bars.filter((x) => x.streak > 0 && x.streak % 5 === 0).every((x) => x.badge?.n === x.streak && x.badge.fire === x.bar.fire),
+    JSON.stringify(moments))
   await page.waitForSelector('.review-done', { timeout: 8000 }).catch(() => {})
   await wait(300)
   const all = await heard(page, 0)

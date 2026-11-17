@@ -14,8 +14,7 @@
   background: var(--bg); padding: 8px 0;
 }
 .gl-exit { min-width: 48px; min-height: 48px; }
-.gl-bar { flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
-.gl-bar span { display: block; height: 100%; background: var(--good); border-radius: 6px; transition: width 0.3s ease; }
+/* .gl-bar (the progress bar and its streak fire): components/fire.css */
 /* scrolling a line into view (active line while playing) must clear the sticky top bar above */
 .gl-line { scroll-margin-top: 72px; }
 /* Hearts with two states (components/lesson/Hearts.tsx): full, cracked, broken; crack and shatter animations. */
@@ -184,7 +183,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gl-sheet { animation: none; }
-  .gl-bar span { transition: none; }
 }
 
 /* new-word cards, dialogue lead text */

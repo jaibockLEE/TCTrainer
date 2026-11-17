@@ -134,6 +134,8 @@ export const RULES = [
   ['app/scripts/lesson-overrides/**', ['lesson', 'home']],
   // The combo badge (components/ComboBadge.tsx): a fixed overlay in lessons and practice sessions.
   ['app/src/components/combo.css', ['lesson', 'sentences', 'mastery', 'a11y']],
+  // The streak fire on the session progress bar (components/FireBar.tsx) and its colours: lessons and practice sessions.
+  ['app/src/components/fire.css', ['lesson', 'sentences', 'mastery', 'a11y']],
   ['app/src/**/*.css', STYLE],
   ['app/index.html', STYLE],
   // The e2e suite itself: a lib file maps to the suite it implements; shared plumbing runs everything.
@@ -144,6 +146,7 @@ export const RULES = [
   ['e2e/lib/hearts.mjs', ['lesson']], // run by the lesson suite
   ['e2e/lib/lessonzh.mjs', ['lesson']], // run by the lesson suite (the lesson in Chinese)
   ['e2e/lib/practicesfx.mjs', ['lesson']], // run by the lesson suite
+  ['e2e/lib/streak.mjs', ['lesson', 'sentences']], // the streak fire probe (harness playRun, practicesfx, sentences)
   ['e2e/lib/home.mjs', ['home']],
   ['e2e/lib/sessionsize.mjs', ['home']], // run by the home suite (questions per practice session)
   ['e2e/lib/xp.mjs', ['xp']],

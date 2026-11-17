@@ -1,6 +1,27 @@
 [
   {
     "date": "2026-11-17",
+    "title": "Your streak catches fire",
+    "items": [
+      "From the third right answer in a row, the progress bar in lessons and practice catches fire and shows how many you have in a row.",
+      "The longer your streak, the hotter it burns: the fire turns from yellow to orange, red, purple and finally blue.",
+      "Every five in a row, a burst of fire shoots down from the bar and the middle of the screen cheers your streak.",
+      "Practice sessions now have a progress bar too.",
+      "A wrong answer puts the bar back to normal, and with reduced motion on the fire stays still."
+    ],
+    "zh": {
+      "title": "連續答對會燒起來",
+      "items": [
+        "連續答對第三題起，課程和練習的進度條會燒起來，並顯示你連續答對了幾題。",
+        "連續答對越多，火燒得越旺：顏色從黃色變成橘色、紅色、紫色，最後變成藍色。",
+        "每連續答對五題，一道火焰會從進度條衝下來，畫面中間為你的連續答對喝采。",
+        "練習也有進度條了。",
+        "答錯時進度條會恢復原樣；開啟減少動態效果時，火焰不會動。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-17",
     "title": "Shorter practice sessions and fairer Speaking marks",
     "items": [
       "Practice and reviews now give you up to 30 questions at a time, so a big pile of words no longer comes all at once.",

@@ -1,0 +1,74 @@
+/* The session progress bar and its streak fire (components/FireBar.tsx), shared by guided lessons, Sentences and practice
+   sessions, and the colours of the streak moment (components/ComboBadge.tsx, combo.css).
+   Tier colours (lib/combo.ts fireOf): a = the bright core, b = the flame, c = the deep end of the fill, deep = outlines. */
+[data-hue="yellow"], [data-fire="yellow"] { --fire-a: #fff6b0; --fire-b: #ffd21f; --fire-c: #f2a100; --fire-deep: #7a4800; }
+[data-hue="orange"], [data-fire="orange"] { --fire-a: #ffe1a0; --fire-b: #ff9a1f; --fire-c: #e85d04; --fire-deep: #7a2600; }
+[data-hue="red"], [data-fire="red"] { --fire-a: #ffc2a8; --fire-b: #ff4b2b; --fire-c: #c1121f; --fire-deep: #5c0010; }
+[data-hue="purple"], [data-fire="purple"] { --fire-a: #f3c4ff; --fire-b: #c45cf5; --fire-c: #7b2cbf; --fire-deep: #3c0a66; }
+[data-hue="blue"], [data-fire="blue"] { --fire-a: #d4f4ff; --fire-b: #3db8ff; --fire-c: #0a62d6; --fire-deep: #062f73; }
+
+.gl-bar { position: relative; flex: 1; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.gl-fill {
+  position: relative; z-index: 1; display: block; height: 100%; overflow: hidden; border-radius: 6px;
+  background: var(--good); transition: width 0.3s ease;
+}
+/* The fire gradient sits over the green fill and fades in and out (a wrong answer: back to green smoothly). */
+.gl-fire {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease;
+  background: linear-gradient(90deg, var(--fire-c), var(--fire-b) 60%, var(--fire-a));
+}
+.gl-bar[data-fire] .gl-fire { opacity: 1; }
+/* A soft glow around the burning fill; it pulses (opacity and height) faster and stronger at every tier. */
+.gl-glow {
+  position: absolute; z-index: 0; left: 0; top: -5px; bottom: -5px; width: var(--p, 0%); border-radius: 10px;
+  background: var(--fire-b); filter: blur(7px); opacity: 0; transition: opacity 0.45s ease, width 0.3s ease; pointer-events: none;
+}
+.gl-bar[data-fire] .gl-glow { opacity: var(--fire-glow, 0.4); }
+/* The flame and the count at the end of the fill (kept inside the bar at the very start and end). */
+.fire-chip {
+  position: absolute; z-index: 2; top: 50%; left: clamp(18px, var(--p, 0%), calc(100% - 18px)); transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 1px; height: 22px; padding: 0 7px 0 4px; box-sizing: border-box;
+  border-radius: 11px; border: 2px solid var(--fire-b); background: var(--surface); color: var(--text);
+  font-size: 0.78rem; font-weight: 800; line-height: 1; white-space: nowrap; pointer-events: none;
+  transition: left 0.3s ease;
+}
+/* practice sessions (Review.tsx): the bar on its own row under the header, room for the chip above and below */
+.review-bar { display: flex; align-items: center; min-height: 24px; padding: 0 2px 8px; }
+.fire-chip b { font-variant-numeric: tabular-nums; }
+.flame { display: inline-block; width: 0.8em; height: 1.05em; flex: none; overflow: visible; }
+.fire-chip .flame { width: 12px; height: 16px; }
+.flame-outer { fill: var(--fire-b); stroke: var(--fire-deep); stroke-width: 1.2; stroke-linejoin: round; }
+.flame-inner { fill: var(--fire-a); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the flicker: bright tongues sliding along the fill */
+  .gl-bar[data-fire] .gl-fire::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 200%;
+    background: repeating-linear-gradient(100deg, transparent 0 16px, rgba(255, 255, 255, 0.4) 20px, transparent 26px);
+    animation: fire-slide calc(var(--fire-pulse, 1000ms) * 2.2) linear infinite;
+    will-change: transform;
+  }
+  .gl-bar[data-fire] .gl-glow { animation: fire-pulse var(--fire-pulse, 1000ms) ease-in-out infinite alternate; }
+  .gl-bar[data-fire] .fire-chip .flame { transform-origin: 50% 100%; animation: fire-lick calc(var(--fire-pulse, 1000ms) / 2) ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-fill, .gl-fire, .gl-glow, .fire-chip { transition: none; }
+}
+@keyframes fire-slide { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes fire-pulse {
+  from { opacity: calc(var(--fire-glow, 0.4) * 0.35); transform: scaleY(1); }
+  to { opacity: var(--fire-glow, 0.4); transform: scaleY(var(--fire-flicker, 1.2)); }
+}
+@keyframes fire-lick {
+  from { transform: scale(1, 1) rotate(-4deg); }
+  to { transform: scale(0.92, calc(var(--fire-flicker, 1.2) * 0.95)) rotate(4deg); }
+}
+
+@media (forced-colors: active) {
+  .gl-bar { background: Canvas; border: 1px solid CanvasText; }
+  .gl-fill { background: Highlight; }
+  .gl-fire, .gl-glow { display: none; }
+  .fire-chip { border-color: CanvasText; background: Canvas; color: CanvasText; }
+  .flame-outer { fill: CanvasText; stroke: none; }
+  .flame-inner { fill: Canvas; }
+}

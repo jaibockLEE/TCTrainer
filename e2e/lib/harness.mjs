@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { attachCoverage } from './coverage.mjs'
 import { attachFitAudit } from './fitAudit.mjs'
+import { streakProbe } from './streak.mjs'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const APP = resolve(ROOT, '../app')
@@ -505,12 +506,10 @@ export async function playRun(page, opts) {
       if (!page.__reduced) await wait(page.__fast ? 220 : 320)
       const info = await page.evaluate(() => {
         const s = document.querySelector('.gl-sheet'); const a = document.activeElement
-        // The combo badge (every 5th right answer in a row): its text, number and where it sits next to the exit button.
-        const b = document.querySelector('[data-testid=combo-badge]')
-        const rect = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, r: r.right, b: r.bottom } }
-        const combo = b ? { n: Number(b.dataset.combo), text: b.textContent.trim(), live: document.querySelector('[data-testid=combo-live]')?.textContent ?? '', box: rect(b), exit: rect(document.querySelector('.gl-exit')), position: getComputedStyle(b).position, pointer: getComputedStyle(b).pointerEvents, iw: innerWidth } : null
-        return { title: s.querySelector('.gl-sheet-title').innerText, focusInSheet: !!a && s.contains(a), focusedIsContinue: a?.classList.contains('gl-continue'), text: s.innerText.replace(/\n+/g, ' | '), combo }
+        return { title: s.querySelector('.gl-sheet-title').innerText, focusInSheet: !!a && s.contains(a), focusedIsContinue: a?.classList.contains('gl-continue'), text: s.innerText.replace(/\n+/g, ' | ') }
       })
+      // The streak fire on the progress bar and the streak moment (every 5th right answer in a row): see streak.mjs.
+      { const p = await page.evaluate(streakProbe); info.bar = p.bar; info.combo = p.badge }
       log.sheets.push(info)
       await checkOverflow('sheet')
       if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), 'sheet', info.title)

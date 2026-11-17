@@ -8,6 +8,7 @@ import { hearts } from './hearts.mjs'
 import { practiceSounds } from './practicesfx.mjs'
 import { pinyinPick } from './pinyinpick.mjs'
 import { lessonChinese } from './lessonzh.mjs'
+import { badgePlaced, tierOf } from './streak.mjs'
 
 // ---- dialogue + audio checks -----------------------------------------------------
 async function dialogueChecks(page, lessonJson, netAudio) {
@@ -168,28 +169,47 @@ function feedbackChecks(tag, res) {
 }
 
 /**
- * The combo badge: replays the run's feedback sheets (Correct +1, Not quite back to 0, a speaking "Almost there" with
- * partial credit neither), and at every 5th right answer in a row the badge must say "🔥 N in a row!" (announced in its
- * live region), fixed, taking no taps, clear of the exit button and inside the screen. No badge before the first five.
+ * The streak fire and the streak moment: replays the run's feedback sheets (Correct +1, Not quite back to 0, a speaking
+ * "Almost there" with partial credit neither). On every sheet the progress bar carries that streak and burns in its tier
+ * (none below 3, then yellow, orange, red, purple, blue; the count on the bar), a miss puts it back to normal; at every 5th
+ * right answer in a row the big centred title says "N in a row!" with the real count (announced in its live region) in the
+ * same tier as the bar, as a fixed overlay that takes no taps and fits the screen. No moment before the first five.
+ * `motion`: the page runs real motion (the jet of fire and the pulsing bar animate) or reduced motion (nothing moves).
  */
-function comboChecks(tag, sheets) {
+function comboChecks(tag, sheets, { motion }) {
   let streak = 0
   const hits = []
   let early = null
+  const barBad = []
+  let burned = 0, reset = 0
   for (const [i, s] of sheets.entries()) {
+    const was = streak
     if (/Correct/.test(s.title)) streak++
     else if (/Not quite/.test(s.title)) streak = 0
-    if (/Correct/.test(s.title) && streak > 0 && streak % 5 === 0) hits.push({ i, streak, combo: s.combo })
+    if (/Correct/.test(s.title) && streak > 0 && streak % 5 === 0) hits.push({ i, streak, combo: s.combo, bar: s.bar })
     if (!hits.length && s.combo && !early) early = { i, streak, combo: s.combo }
+    const b = s.bar, want = tierOf(streak)
+    const ok = !!b && b.role === 'progressbar' && b.streak === streak && b.fire === want && b.chip === (want ? String(streak) : null)
+      && (want ? Number(b.fireOpacity) > (motion ? 0 : 0.99) : motion || b.fireOpacity === '0') && (motion ? (want ? b.glowAnim === 'fire-pulse' : true) : b.glowAnim === 'none')
+    if (!ok) barBad.push({ i, title: s.title, streak, want, bar: b })
+    if (want) burned++
+    if (!want && was >= 3) reset++
   }
+  check(`${tag}: the progress bar burns with the streak (from 3 in a row; yellow, orange, red ... with the count on the bar)${motion ? ', pulsing' : ', still under reduced motion'}`,
+    burned > 0 && barBad.length === 0, JSON.stringify(barBad.slice(0, 3)))
   check(`${tag}: the run had five right answers in a row`, hits.length > 0, `sheets=${sheets.length}`)
-  const bad = hits.filter((h) => !h.combo || h.combo.n !== h.streak || h.combo.text !== `🔥 ${h.streak} in a row!` || h.combo.live !== `${h.streak} in a row!`)
-  check(`${tag}: at every 5th right answer in a row the badge says "🔥 N in a row!" and announces it`, hits.length > 0 && bad.length === 0, JSON.stringify(bad.slice(0, 2)))
-  check(`${tag}: no combo badge before the first five in a row`, !early, JSON.stringify(early))
+  const bad = hits.filter((h) => !h.combo || h.combo.n !== h.streak || h.combo.text !== `${h.streak} in a row!` || h.combo.live !== `${h.streak} in a row!`
+    || h.combo.fire !== tierOf(h.streak) || h.combo.fire !== h.bar?.fire || h.combo.fireColour !== h.bar?.fireColour)
+  check(`${tag}: at every 5th right answer in a row the big title says "N in a row!" with the real count, announces it, in the bar's fire colour`,
+    hits.length > 0 && bad.length === 0, JSON.stringify(bad.slice(0, 2)))
+  check(`${tag}: no streak moment before the first five in a row`, !early, JSON.stringify(early))
   const c = hits.find((h) => h.combo)?.combo
-  const clear = c && c.box && c.exit && (c.box.x >= c.exit.r || c.box.b <= c.exit.y)
-  check(`${tag}: the badge is a fixed overlay that takes no taps, stays clear of the exit button and inside the screen`,
-    !!c && c.position === 'fixed' && c.pointer === 'none' && clear && c.box.x >= 0 && c.box.r <= c.iw, JSON.stringify(c))
+  check(`${tag}: the streak moment is a centred overlay that takes no taps and fits the screen`, badgePlaced(c), JSON.stringify(c))
+  check(motion
+    ? `${tag}: the streak moment animates (a jet of fire from the bar, embers, the title pops)`
+    : `${tag}: reduced motion: the streak moment is the title only (no jet, embers or pop)`,
+  !!c && (motion ? c.jet && c.jetAnim === 'combo-jet' && c.embers > 0 && c.titleAnim === 'combo-title' : !c.jet && c.embers === 0 && c.titleAnim === 'none'), JSON.stringify(c))
+  return { hits, reset, max: Math.max(0, ...hits.map((h) => h.streak)) }
 }
 
 export async function guidedRun() {
@@ -234,7 +254,7 @@ export async function guidedRun() {
     },
   })
   feedbackChecks('R1 (light, 390)', probeA.res)
-  comboChecks('R1 (light, 390) combo', logA.sheets)
+  { const r = comboChecks('R1 (light, 390) combo', logA.sheets, { motion: !page.__reduced }); console.log('R1 streak moments at:', r.hits.map((h) => h.streak).join(','), '| resets after a fire:', r.reset) }
   console.log('R1 types:', logA.types.join(','), '| teach:', logA.teach.join(','))
   check('teach order: goals card, then the dialogue, then new words', logA.teach.indexOf('dialogue') >= 0 && logA.teach.indexOf('dialogue') < logA.teach.indexOf('vocab') && logA.teach.indexOf('text') < logA.teach.indexOf('dialogue'), logA.teach.join(','))
   // New words are drilled one by one right after their card, before any match-pairs: per word, see it and build the pinyin (one drill each).
@@ -340,7 +360,7 @@ export async function guidedRun() {
     decide: (step) => (step.type === 'speak-line' ? 'skip' : probeC.decideFor(step) ?? 'correct'),
   })
   feedbackChecks('R3 (dark, 320)', probeC.res)
-  comboChecks('R3 (dark, 320) combo', logC.sheets)
+  { const r = comboChecks('R3 (dark, 320) combo', logC.sheets, { motion: !page.__reduced }); console.log('R3 streak moments at:', r.hits.map((h) => h.streak).join(','), '| resets after a fire:', r.reset) }
   console.log('R3 types:', logC.types.join(','), '| teach:', logC.teach.join(','))
   check('320px: no horizontal overflow on any teach/step/sheet screen', logC.overflow.length === 0, logC.overflow.slice(0, 5).join(' ; '))
   check('R3 reached Summary', await exists(page, '.gl-summary'))

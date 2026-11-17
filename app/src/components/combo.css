@@ -1,19 +1,100 @@
-/* The combo badge (components/ComboBadge.tsx): a small pill over the middle of the top bar. Fixed, so it never shifts the
-   layout; it takes no taps, and its width stays clear of the exit button on the left (about 64px) even at 320px. */
-.combo-badge {
-  position: fixed; z-index: 40; top: calc(env(safe-area-inset-top, 0px) + var(--top-clear, 0px) + 14px); left: 50%; transform: translateX(-50%);
-  max-width: calc(100vw - 144px); box-sizing: border-box; pointer-events: none;
-  padding: 6px 12px; border-radius: 999px; border: 2px solid var(--hard);
-  background: var(--surface); color: var(--text); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-  font-size: 0.85rem; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+/* The streak moment (components/ComboBadge.tsx): a jet of fire from the progress bar's flame to the middle of the screen,
+   a fireball that bursts into a flare and embers there, and a big title with the count. Colours come from the streak's
+   fire tier (fire.css, data-fire). A fixed overlay over the whole screen: no layout shift, never takes taps, clipped to
+   the screen (no sideways scroll). Only transform and opacity are animated; nothing moves under reduced motion. */
+.combo-burst { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; contain: strict; }
+.combo-burst * { pointer-events: none; }
+
+/* the title: centred 40% down the screen, wraps inside a 320px screen */
+.combo-title {
+  position: absolute; left: 12px; right: 12px; top: 40%; margin: 0; transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.15em;
+  font-size: clamp(1.7rem, 8.5vw, 2.6rem); font-weight: 900; line-height: 1.1; text-align: center; letter-spacing: 0.01em;
+  color: var(--fire-b); -webkit-text-stroke: 0.09em var(--fire-deep); paint-order: stroke fill;
+  text-shadow: 0 0 0.35em color-mix(in srgb, var(--fire-b) 70%, transparent), 0 0.06em 0 var(--fire-deep);
 }
-.combo-fire { font-size: 1rem; }
+.combo-title .flame { width: 1em; height: 1.3em; }
+.combo-title .flame-outer { stroke-width: 1.6; }
+
+/* the jet: a flame trail from the bar (top) to the burst (bottom), rotated by the component toward the centre */
+.burst-jet { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+.burst-jet-in { position: absolute; top: 0; left: calc(var(--jet-w, 40px) / -2); width: var(--jet-w, 40px); transform-origin: 50% 0; opacity: 0; }
+.burst-jet-in svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 8px var(--fire-b)); }
+.jet-outer { fill: var(--fire-c); opacity: 0.85; }
+.jet-mid { fill: var(--fire-b); }
+.jet-core { fill: var(--fire-a); }
+.jet-outer, .jet-mid, .jet-core { transform-box: fill-box; transform-origin: 50% 0; }
+.burst-spark {
+  position: absolute; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; opacity: 0;
+  background: var(--fire-a); box-shadow: 0 0 5px 2px var(--fire-b);
+}
+
+/* the burst centre (same point as the title's middle) */
+.burst-core { position: absolute; left: 50%; top: 40%; width: 0; height: 0; }
+.burst-ball, .burst-flare, .burst-ember { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; }
+.burst-ball {
+  width: 72px; height: 72px; margin: -36px 0 0 -36px;
+  background: radial-gradient(circle, #fff 0 12%, var(--fire-a) 30%, var(--fire-b) 55%, color-mix(in srgb, var(--fire-c) 60%, transparent) 72%, transparent 74%);
+}
+.burst-flare {
+  width: 260px; height: 260px; margin: -130px 0 0 -130px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fire-a) 85%, transparent) 0 18%, color-mix(in srgb, var(--fire-b) 55%, transparent) 40%, transparent 68%);
+}
+.burst-ember { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--fire-a); box-shadow: 0 0 6px 2px var(--fire-b); }
+
 @media (prefers-reduced-motion: no-preference) {
-  .combo-badge { animation: combo-pop 2s ease-out both; }
+  .combo-title { animation: combo-title 1.6s ease-out both; }
+  .burst-jet-in { animation: combo-jet 0.75s ease-out both; will-change: transform, opacity; }
+  .burst-jet-in .jet-outer { animation: combo-flick 0.13s ease-in-out infinite alternate; }
+  .burst-jet-in .jet-mid { animation: combo-flick 0.09s ease-in-out 0.04s infinite alternate-reverse; }
+  .burst-jet-in .jet-core { animation: combo-flick 0.07s ease-in-out infinite alternate; }
+  .burst-spark { animation: combo-spark 0.5s ease-out both; }
+  .burst-ball { animation: combo-ball 0.75s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+  .burst-flare { animation: combo-flare 0.9s ease-out 0.3s both; }
+  .burst-ember { animation: combo-ember 1s cubic-bezier(0.15, 0.7, 0.4, 1) both; }
+  .combo-burst[data-fire-level="4"] .burst-ember, .combo-burst[data-fire-level="5"] .burst-ember { width: 9px; height: 9px; }
 }
-@keyframes combo-pop {
-  0% { opacity: 0; transform: translate(-50%, -6px) scale(0.92); }
-  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  85% { opacity: 1; transform: translate(-50%, 0); }
-  100% { opacity: 0; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .burst-jet, .burst-core { display: none; }
+}
+@media (forced-colors: active) {
+  .burst-jet, .burst-core { display: none; }
+  .combo-title { color: CanvasText; -webkit-text-stroke: 0; text-shadow: none; background: Canvas; border: 2px solid CanvasText; border-radius: 12px; padding: 8px; }
+}
+
+/* timeline (ms): 0-260 the jet shoots down throwing sparks, the fireball rides its head; 150-430 the title pops; 330+ embers; 1200-1600 fade */
+@keyframes combo-jet {
+  0% { opacity: 1; transform: scaleY(0); }
+  35% { opacity: 1; transform: scaleY(1); }
+  60% { opacity: 0.9; transform: scale(0.8, 1); }
+  100% { opacity: 0; transform: scale(0.2, 1); }
+}
+@keyframes combo-flick { from { transform: scaleX(1); } to { transform: scaleX(0.78); } }
+@keyframes combo-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx, 20px), -26px) scale(0.4); }
+}
+@keyframes combo-ball {
+  0% { opacity: 1; transform: translate(var(--from-x, 0), var(--from-y, -200px)) scale(0.35); }
+  35% { opacity: 1; transform: translate(0, 0) scale(1); }
+  55% { opacity: 0.9; transform: translate(0, 0) scale(1.6); }
+  100% { opacity: 0; transform: translate(0, 0) scale(2.4); }
+}
+@keyframes combo-flare {
+  0% { opacity: 0; transform: scale(0.3); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes combo-ember {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--ex), var(--ey)) scale(0.3); }
+}
+@keyframes combo-title {
+  0%, 9% { opacity: 0; transform: translateY(-50%) scale(0.4); }
+  19% { opacity: 1; transform: translateY(-50%) scale(1.15); }
+  27% { transform: translateY(-50%) scale(1); }
+  75% { opacity: 1; transform: translateY(-50%) scale(1); }
+  100% { opacity: 0; transform: translateY(-60%) scale(1.05); }
 }

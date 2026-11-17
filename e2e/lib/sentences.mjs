@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 import { ARTIFACTS, check, clickText, dbDump, env, exists, newPage, readStep, seedReturning, text, wait } from './harness.mjs'
 import { installFakeSpeech } from './lesson.mjs'
 import { checkFits } from './overflow.mjs'
+import { badgePlaced, streakProbe, tierOf } from './streak.mjs'
 
 const HISTORY_KEY = 'tctrainer.sentences'
 const snap = (page, name) => page.screenshot({ path: resolve(ARTIFACTS, `sentences-${name}.png`) })
@@ -23,13 +24,14 @@ async function tap(page, sel) {
 }
 
 /**
- * The combo badge in practice: five right sentences in a row show "🔥 5 in a row!" at 320px. Several lessons of the target's
- * book are ticked, so the set has enough sentences (one lesson can offer fewer than five); fresh storage.
+ * Plays Sentences right answers (and a wrong one when `wrong`), across "Keep practicing" sets: the streak (the combo
+ * count) carries on. After each answer `onSheet(page, streak, probe)` sees the sheet with the streak fire (streak.mjs).
+ * Several lessons of the target's book are ticked, so the sets have enough sentences; fresh storage.
  */
-async function comboRun() {
+async function streakRun({ width, height, scheme, tag, reduceMotion, plan, onSheet }) {
   const ctx = await env.browser.createBrowserContext()
-  const page = await newPage(ctx, { width: 320, height: 640, scheme: 'dark', tag: 'SB-combo' })
-  const lessons = [env.target.id, ...env.index.filter((l) => l.id !== env.target.id && l.book === env.target.book).map((l) => l.id)].slice(0, 4)
+  const page = await newPage(ctx, { width, height, scheme, tag, reduceMotion })
+  const lessons = [env.target.id, ...env.index.filter((l) => l.id !== env.target.id && l.book === env.target.book).map((l) => l.id)].slice(0, 8)
   await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
   await page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), { activeLessons: lessons, autoplay: false })
   await page.reload({ waitUntil: 'networkidle0' })
@@ -39,36 +41,109 @@ async function comboRun() {
   await clickText(page, 'Sentences', '.exercise')
   await page.waitForSelector('.sb .gl-step .st', { timeout: 15000 })
   let streak = 0
-  let badge = null
   const seen = []
-  for (let k = 0; k < 8 && streak < 5; k++) {
+  for (let k = 0; k < plan.length; k++) {
     if (k > 0) {
       await wait(300)
       await clickText(page, 'Continue', '.gl-sheet .gl-continue')
       await page.waitForFunction(() => document.querySelector('.sb .gl-step .st, .review-done'), { timeout: 8000 })
-      if (await exists(page, '.review-done')) break
+      if (await exists(page, '.review-done')) {
+        // the set is over: the next one keeps the streak
+        await wait(300)
+        if (!(await exists(page, '.review-done .primary'))) break
+        await clickText(page, 'Keep practicing', '.review-done .primary').catch(() => {})
+        await page.waitForSelector('.sb .gl-step .st', { timeout: 8000 }).catch(() => {})
+        if (!(await exists(page, '.sb .gl-step .st'))) break
+      }
     }
     const s = await readStep(page)
-    await placeTiles(page, answerOrder(s))
+    const order = answerOrder(s)
+    const answer = plan[k] === 'wrong' ? [...order].reverse() : order
+    await placeTiles(page, answer)
     await tap(page, '.gl-footer .primary')
+    await page.waitForSelector('.gl-sheet', { timeout: 5000 })
+    if (await exists(page, '.gl-sheet-almost')) {
+      await wait(300); await page.click('.gl-sheet-almost .gl-try-again')
+      await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
+      await placeTiles(page, answer)
+      await tap(page, '.gl-footer .primary')
+    }
     await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
     const right = /Correct/.test((await text(page, '.gl-sheet-title')) ?? '')
     streak = right ? streak + 1 : 0
-    badge = await page.evaluate(() => {
-      const b = document.querySelector('[data-testid=combo-badge]'); if (!b) return null
-      const r = b.getBoundingClientRect(); const x = document.querySelector('.gl-exit')?.getBoundingClientRect()
-      return { n: Number(b.dataset.combo), text: b.textContent.trim(), live: document.querySelector('[data-testid=combo-live]')?.textContent ?? '', left: r.left, right: r.right, bottom: r.bottom, exitRight: x?.right ?? 0, exitTop: x?.top ?? 0, iw: innerWidth, sw: document.documentElement.scrollWidth, pointer: getComputedStyle(b).pointerEvents }
-    })
-    seen.push({ right, badge: badge?.n ?? null })
-    if (streak < 5 && badge) break
+    const probe = await page.evaluate(streakProbe)
+    seen.push({ right, streak, bar: probe.bar && `${probe.bar.streak}/${probe.bar.fire}/${probe.bar.chip}`, barOk: barRight(probe.bar, streak), badge: probe.badge?.n ?? null })
+    await onSheet(page, streak, probe)
   }
-  check('Sentences: no combo badge before five right in a row', seen.slice(0, -1).every((x) => x.badge === null), JSON.stringify(seen))
-  check('Sentences: five right in a row shows "🔥 5 in a row!" (announced), clear of the exit button, inside a 320px screen, taking no taps',
-    streak === 5 && !!badge && badge.n === 5 && badge.text === '🔥 5 in a row!' && badge.live === '5 in a row!' && (badge.left >= badge.exitRight || badge.bottom <= badge.exitTop) && badge.right <= badge.iw && badge.sw <= badge.iw && badge.pointer === 'none',
-    JSON.stringify({ streak, badge, seen, lessons }))
-  await snap(page, 'build-dark-320-combo')
   await page.close()
   await ctx.close()
+  return { streak, seen, lessons }
+}
+
+/** The bar's fire matches the streak: its count, its tier (none below 3), the count on the bar. */
+const barRight = (bar, streak) => !!bar && bar.streak === streak && bar.fire === tierOf(streak) && bar.chip === (tierOf(streak) ? String(streak) : null)
+
+/**
+ * The streak fire in practice. At 320 dark with reduced motion: five right sentences in a row burn the bar (yellow from 3,
+ * orange at 5) and show "5 in a row!" centred, inside the screen, taking no taps, announced, with nothing moving; a miss
+ * puts the bar back to normal. At 390 dark with real motion: twenty in a row, through "Keep practicing" sets: the moment at
+ * 10 says 10 (not 5) and burns red where 5 burned orange, the jet of fire and the bar pulse animate; screenshots of the
+ * bar in yellow, red and blue and of the moment mid-burst.
+ */
+async function comboRun() {
+  const R = (n) => Array.from({ length: n }, () => 'right')
+  // ---- 320, reduced motion: 5 in a row, then a miss
+  const at5 = {}
+  const a = await streakRun({
+    width: 320, height: 640, scheme: 'dark', tag: 'SB-combo', reduceMotion: true, plan: [...R(5), 'wrong'],
+    onSheet: async (page, streak, p) => {
+      if (streak === 5) { at5.p = p; await snap(page, 'build-dark-320-combo') }
+      if (streak < 5 && p.badge) at5.early = { streak, badge: p.badge }
+      if (!at5.reset && streak === 0 && at5.p) at5.reset = p
+    },
+  })
+  const b5 = at5.p?.badge
+  check('Sentences: no streak moment before five right in a row', !at5.early, JSON.stringify({ early: at5.early, seen: a.seen }))
+  check('Sentences: the progress bar burns from the 3rd right answer in a row, with the count on it, orange at 5',
+    a.seen.length === 6 && a.seen.every((x) => x.barOk) && a.seen.some((x) => x.streak === 3 && x.bar === '3/yellow/3') && barRight(at5.p?.bar, 5) && at5.p.bar.fire === 'orange',
+    JSON.stringify({ seen: a.seen, bar: at5.p?.bar }))
+  check('Sentences: five right in a row shows "5 in a row!" (announced) in the bar\'s orange, a centred overlay inside a 320px screen that takes no taps',
+    !!b5 && b5.n === 5 && b5.text === '5 in a row!' && b5.live === '5 in a row!' && b5.fire === 'orange' && b5.fireColour === at5.p.bar.fireColour && badgePlaced(b5),
+    JSON.stringify({ streak: a.streak, badge: b5, lessons: a.lessons }))
+  check('Sentences: reduced motion: the bar and the streak moment do not move (no pulse, no jet or embers, no pop)',
+    !!b5 && at5.p.bar.glowAnim === 'none' && !b5.jet && b5.embers === 0 && b5.titleAnim === 'none', JSON.stringify({ bar: at5.p?.bar, badge: b5 }))
+  check('Sentences: a wrong answer puts the bar back to normal (no fire, no count)',
+    !!at5.reset && at5.reset.bar.fire === null && at5.reset.bar.chip === null && at5.reset.bar.fireOpacity === '0' && at5.reset.bar.streak === 0, JSON.stringify(at5.reset?.bar))
+
+  // ---- 390, real motion: 20 in a row
+  const m = {}
+  const b = await streakRun({
+    width: 390, height: 844, scheme: 'dark', tag: 'SB-fire', reduceMotion: false, plan: R(20),
+    onSheet: async (page, streak, p) => {
+      if (streak % 5 === 0) m[streak] = p
+      if (!barRight(p.bar, streak)) (m.barBad ??= []).push({ streak, bar: p.bar })
+      if (streak === 3) await snap(page, 'fire-bar-yellow-390-dark')
+      if (streak === 10) {
+        await wait(200) // the jet has reached the middle: the fireball bursts and the title pops
+        await snap(page, 'fire-burst-390-dark')
+        await wait(1500) // the moment is over: the burning bar alone
+        await snap(page, 'fire-bar-red-390-dark')
+      }
+      if (streak === 20) { await wait(1700); await snap(page, 'fire-bar-blue-390-dark') }
+    },
+  })
+  check('Sentences (real motion): twenty right in a row across "Keep practicing" sets keep one streak, the bar showing it all the way',
+    b.streak === 20 && !m.barBad, JSON.stringify({ bad: m.barBad?.slice(0, 3), seen: b.seen }))
+  const t5 = m[5]?.badge, t10 = m[10]?.badge, t20 = m[20]?.badge
+  check('Sentences (real motion): the 10th in a row says "10 in a row!" (the real count, not 5), announced',
+    !!t10 && t10.n === 10 && t10.text === '10 in a row!' && t10.live === '10 in a row!', JSON.stringify(t10))
+  check('Sentences (real motion): the moment burns in the bar\'s tier: orange at 5, red at 10, blue at 20 (colours differ)',
+    !!t5 && !!t10 && !!t20 && t5.fire === 'orange' && t5.fire === m[5].bar.fire && t10.fire === 'red' && t10.fire === m[10].bar.fire && t20.fire === 'blue' && t20.fire === m[20].bar.fire
+      && t5.fireColour === m[5].bar.fireColour && t10.fireColour === m[10].bar.fireColour && new Set([t5.fireColour, t10.fireColour, t20.fireColour]).size === 3,
+    JSON.stringify({ t5, t10, t20 }))
+  check('Sentences (real motion): a jet of fire shoots from the bar, embers fly and the title pops; the bar pulses',
+    !!t10 && t10.jet && t10.jetAnim === 'combo-jet' && t10.embers > 0 && t10.titleAnim === 'combo-title' && m[10].bar.glowAnim === 'fire-pulse', JSON.stringify({ t10, bar: m[10]?.bar }))
+  check('Sentences (real motion): the streak moment is a centred overlay inside a 390px screen that takes no taps', badgePlaced(t10), JSON.stringify(t10))
 }
 
 /** Bank indexes that spell the answer in order (a repeated tile text takes the next unused copy). */

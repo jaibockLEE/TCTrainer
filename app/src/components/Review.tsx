@@ -16,6 +16,7 @@ import { WORDS_BY_ID } from '../lib/vocab'
 import { nextCombo, type ComboOutcome } from '../lib/combo'
 import { Celebration } from './Celebration'
 import { ComboBadge } from './ComboBadge'
+import { FireBar } from './FireBar'
 import { GoalRecap } from './DailyGoal'
 import { Choice } from './exercises/Choice'
 import type { ExerciseProps } from './exercises/common'
@@ -54,6 +55,12 @@ const SKILL_LABEL: Record<Skill, string> = tr({
   writing: '書寫',
 })
 
+/** Streak fire: the practice session's progress bar (cards and sentences finished out of all), burning with the streak. */
+function SessionBar({ done, left, streak }: { done: number; left: number; streak: number }) {
+  const pct = done + left > 0 ? Math.round((done / (done + left)) * 100) : 0
+  return <div className="review-bar"><FireBar pct={pct} streak={streak} label={tr('Practice progress', '練習的進度')} /></div>
+}
+
 interface Props {
   title: string
   cards: StudyCard[]
@@ -91,9 +98,12 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
   const comboCount = useRef(0)
   const comboSeq = useRef(0)
   const [combo, setCombo] = useState<{ n: number; key: number } | null>(null)
+  /** Streak fire: the same count for the burning progress bar (FireBar). */
+  const [streak, setStreak] = useState(0)
   const bumpCombo = useCallback((o: ComboOutcome) => {
     const c = nextCombo(comboCount.current, o)
     comboCount.current = c.count
+    setStreak(c.count)
     if (c.celebrate) setCombo({ n: c.count, key: ++comboSeq.current })
   }, [])
   const card = queue[0]
@@ -203,6 +213,7 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
           <h1 className="review-title">{title}</h1>
           <span className="count">{STUDY.left(sentences.length)}</span>
         </header>
+        <SessionBar done={done + sentencesDone} left={sentences.length} streak={streak} />
         <ComboBadge combo={combo} />
         <div className="card-tags">
           <span className="skill skill-speaking">{STUDY.sentenceTag}</span>
@@ -253,6 +264,7 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
         <h1 className="review-title">{title}</h1>
         <span className="count">{STUDY.left(queue.length + sentences.length)}</span>
       </header>
+      <SessionBar done={done + sentencesDone} left={queue.length + sentences.length} streak={streak} />
       <ComboBadge combo={combo} />
       <div className="card-tags">
         <span className={`skill skill-${card.skill}`}>{SKILL_LABEL[card.skill]}</span>
