@@ -2,7 +2,7 @@
    Every screen is `.landing.ob` so it also inherits the older landing rules in landing.css (focus ring, invite banner, sign-in box). */
 .landing.ob {
   max-width: 640px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column;
-  padding: calc(8px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  padding: calc(8px + env(safe-area-inset-top) + var(--top-clear, 0px)) 16px calc(24px + env(safe-area-inset-bottom));
 }
 .ob-overlay { position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow-y: auto; }
 .ob-top { display: flex; justify-content: space-between; align-items: center; min-height: 56px; gap: 8px; }

@@ -1,4 +1,8 @@
+/* --top-clear: extra room under the status bar in the home-screen app. iOS 26 blurs and fades a band just below the status
+   bar of a web app that draws under it (viewport-fit=cover); this keeps the header (brand, Help, Feedback, streak) out of
+   that band. 0 in a browser tab, where the browser's own bar is above the page. */
 :root {
+  --top-clear: 0px;
   --bg: #f6f4ef;
   --surface: #ffffff;
   --surface-2: #efece4;
@@ -96,7 +100,7 @@ button:disabled { opacity: 0.5; cursor: default; }
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: env(safe-area-inset-top) var(--gutter) calc(76px + env(safe-area-inset-bottom));
+  padding: calc(env(safe-area-inset-top) + var(--top-clear)) var(--gutter) calc(76px + env(safe-area-inset-bottom));
 }
 .top h1 { font-size: 1.25rem; margin: 16px 0 8px; }
 .top h1 span { color: var(--accent); }
@@ -718,3 +722,5 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .app.fit > main > .settings-wrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .app.fit > main > .settings-wrap > section { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 4px; padding-top: 0; }
 .app.fit > main > .settings-wrap > section > .page-head { position: sticky; top: 0; z-index: 4; background: var(--surface); margin: 0 calc(-1 * var(--card-pad)) 8px; padding: 12px var(--card-pad) 8px; }
+
+@media (display-mode: standalone) { :root { --top-clear: 14px; } }

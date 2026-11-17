@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-11-17",
+    "title": "Sharper top bar on iPhone",
+    "items": [
+      "In the home-screen app, the top of the screen has a little more room, so the newest iPhone update no longer blurs the TC Trainer name, Help, Feedback and your streak."
+    ],
+    "zh": {
+      "title": "iPhone 上方更清楚",
+      "items": [
+        "在主畫面 App 裡，畫面上方多留了一點空間，最新的 iPhone 更新就不會把 TC Trainer、說明、意見和連續天數弄模糊。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-16",
     "title": "Owner tools on their own pages",
     "items": [
