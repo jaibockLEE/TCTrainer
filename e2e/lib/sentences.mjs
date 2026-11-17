@@ -80,12 +80,12 @@ async function streakRun({ width, height, scheme, tag, reduceMotion, plan, onShe
   return { streak, seen, lessons }
 }
 
-/** The bar's fire matches the streak: its count, its tier (none below 3), the count on the bar. */
+/** The bar's fire matches the streak: its count, its tier (none below 5), the count on the bar. */
 const barRight = (bar, streak) => !!bar && bar.streak === streak && bar.fire === tierOf(streak) && bar.chip === (tierOf(streak) ? String(streak) : null)
 
 /**
- * The streak fire in practice. At 320 dark with reduced motion: five right sentences in a row burn the bar (yellow from 3,
- * orange at 5) and show "5 in a row!" centred, inside the screen, taking no taps, announced, with nothing moving; a miss
+ * The streak fire in practice. At 320 dark with reduced motion: five right sentences in a row set the bar on fire (yellow
+ * from 5, nothing before) and show "5 in a row!" centred, inside the screen, taking no taps, announced, with nothing moving; a miss
  * puts the bar back to normal. At 390 dark with real motion: twenty in a row, through "Keep practicing" sets: the moment at
  * 10 says 10 (not 5) and burns red where 5 burned orange, the jet of fire and the bar pulse animate; screenshots of the
  * bar in yellow, red and blue and of the moment mid-burst.
@@ -104,43 +104,44 @@ async function comboRun() {
   })
   const b5 = at5.p?.badge
   check('Sentences: no streak moment before five right in a row', !at5.early, JSON.stringify({ early: at5.early, seen: a.seen }))
-  check('Sentences: the progress bar burns from the 3rd right answer in a row, with the count on it, orange at 5',
-    a.seen.length === 6 && a.seen.every((x) => x.barOk) && a.seen.some((x) => x.streak === 3 && x.bar === '3/yellow/3') && barRight(at5.p?.bar, 5) && at5.p.bar.fire === 'orange',
+  check('Sentences: the progress bar catches fire at the 5th right answer in a row (not before), in yellow, with the count on it',
+    a.seen.length === 6 && a.seen.every((x) => x.barOk) && a.seen.filter((x) => x.streak > 0 && x.streak < 5).every((x) => !x.bar || !/yellow|orange|red|purple|blue/.test(x.bar)) && barRight(at5.p?.bar, 5) && at5.p.bar.fire === 'yellow',
     JSON.stringify({ seen: a.seen, bar: at5.p?.bar }))
-  check('Sentences: five right in a row shows "5 in a row!" (announced) in the bar\'s orange, a centred overlay inside a 320px screen that takes no taps',
-    !!b5 && b5.n === 5 && b5.text === '5 in a row!' && b5.live === '5 in a row!' && b5.fire === 'orange' && b5.fireColour === at5.p.bar.fireColour && badgePlaced(b5),
+  check('Sentences: five right in a row shows "5 in a row!" (announced) in the bar\'s yellow, a centred overlay inside a 320px screen that takes no taps',
+    !!b5 && b5.n === 5 && b5.text === '5 in a row!' && b5.live === '5 in a row!' && b5.fire === 'yellow' && b5.fireColour === at5.p.bar.fireColour && badgePlaced(b5),
     JSON.stringify({ streak: a.streak, badge: b5, lessons: a.lessons }))
   check('Sentences: reduced motion: the bar and the streak moment do not move (no pulse, no jet or embers, no pop)',
     !!b5 && at5.p.bar.glowAnim === 'none' && !b5.jet && b5.embers === 0 && b5.titleAnim === 'none', JSON.stringify({ bar: at5.p?.bar, badge: b5 }))
   check('Sentences: a wrong answer puts the bar back to normal (no fire, no count)',
     !!at5.reset && at5.reset.bar.fire === null && at5.reset.bar.chip === null && at5.reset.bar.fireOpacity === '0' && at5.reset.bar.streak === 0, JSON.stringify(at5.reset?.bar))
 
-  // ---- 390, real motion: 20 in a row
+  // ---- 390, real motion: 25 in a row
   const m = {}
   const b = await streakRun({
-    width: 390, height: 844, scheme: 'dark', tag: 'SB-fire', reduceMotion: false, plan: R(20),
+    width: 390, height: 844, scheme: 'dark', tag: 'SB-fire', reduceMotion: false, plan: R(25),
     onSheet: async (page, streak, p) => {
       if (streak % 5 === 0) m[streak] = p
       if (!barRight(p.bar, streak)) (m.barBad ??= []).push({ streak, bar: p.bar })
-      if (streak === 3) await snap(page, 'fire-bar-yellow-390-dark')
+      if (streak === 6) await snap(page, 'fire-bar-yellow-390-dark')
       if (streak === 10) {
         await wait(200) // the jet has reached the middle: the fireball bursts and the title pops
         await snap(page, 'fire-burst-390-dark')
         await wait(1500) // the moment is over: the burning bar alone
-        await snap(page, 'fire-bar-red-390-dark')
+        await snap(page, 'fire-bar-orange-390-dark')
       }
-      if (streak === 20) { await wait(1700); await snap(page, 'fire-bar-blue-390-dark') }
+      if (streak === 25) { await wait(1700); await snap(page, 'fire-bar-blue-390-dark') }
     },
   })
-  check('Sentences (real motion): twenty right in a row across "Keep practicing" sets keep one streak, the bar showing it all the way',
-    b.streak === 20 && !m.barBad, JSON.stringify({ bad: m.barBad?.slice(0, 3), seen: b.seen }))
-  const t5 = m[5]?.badge, t10 = m[10]?.badge, t20 = m[20]?.badge
+  check('Sentences (real motion): twenty-five right in a row across "Keep practicing" sets keep one streak, the bar showing it all the way',
+    b.streak === 25 && !m.barBad, JSON.stringify({ bad: m.barBad?.slice(0, 3), seen: b.seen }))
+  const t5 = m[5]?.badge, t10 = m[10]?.badge, t20 = m[20]?.badge, t25 = m[25]?.badge
   check('Sentences (real motion): the 10th in a row says "10 in a row!" (the real count, not 5), announced',
     !!t10 && t10.n === 10 && t10.text === '10 in a row!' && t10.live === '10 in a row!', JSON.stringify(t10))
-  check('Sentences (real motion): the moment burns in the bar\'s tier: orange at 5, red at 10, blue at 20 (colours differ)',
-    !!t5 && !!t10 && !!t20 && t5.fire === 'orange' && t5.fire === m[5].bar.fire && t10.fire === 'red' && t10.fire === m[10].bar.fire && t20.fire === 'blue' && t20.fire === m[20].bar.fire
-      && t5.fireColour === m[5].bar.fireColour && t10.fireColour === m[10].bar.fireColour && new Set([t5.fireColour, t10.fireColour, t20.fireColour]).size === 3,
-    JSON.stringify({ t5, t10, t20 }))
+  check('Sentences (real motion): the moment burns in the bar\'s tier: yellow at 5, orange at 10, purple at 20, blue at 25 (colours differ)',
+    !!t5 && !!t10 && !!t20 && !!t25 && t5.fire === 'yellow' && t5.fire === m[5].bar.fire && t10.fire === 'orange' && t10.fire === m[10].bar.fire
+      && t20.fire === 'purple' && t20.fire === m[20].bar.fire && t25.fire === 'blue' && t25.fire === m[25].bar.fire
+      && t5.fireColour === m[5].bar.fireColour && t10.fireColour === m[10].bar.fireColour && new Set([t5.fireColour, t10.fireColour, t20.fireColour, t25.fireColour]).size === 4,
+    JSON.stringify({ t5, t10, t20, t25 }))
   check('Sentences (real motion): a jet of fire shoots from the bar, embers fly and the title pops; the bar pulses',
     !!t10 && t10.jet && t10.jetAnim === 'combo-jet' && t10.embers > 0 && t10.titleAnim === 'combo-title' && m[10].bar.glowAnim === 'fire-pulse', JSON.stringify({ t10, bar: m[10]?.bar }))
   check('Sentences (real motion): the streak moment is a centred overlay inside a 390px screen that takes no taps', badgePlaced(t10), JSON.stringify(t10))

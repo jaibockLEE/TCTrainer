@@ -48,22 +48,23 @@ describe('comboOf (guided lesson results)', () => {
 })
 
 describe('fireOf (the burning progress bar)', () => {
-  it('starts burning at the third right answer in a row', () => {
-    expect(FIRE_START).toBe(3)
-    for (const n of [0, 1, 2, -4, Number.NaN]) expect(fireOf(n)).toMatchObject({ level: 0, name: null })
-    expect(fireOf(3)).toMatchObject({ level: 1, name: 'yellow' })
+  it('starts burning at the fifth right answer in a row (the first celebration), in yellow', () => {
+    expect(FIRE_START).toBe(5)
+    for (const n of [0, 1, 2, 3, 4, -4, Number.NaN]) expect(fireOf(n)).toMatchObject({ level: 0, name: null })
+    expect(fireOf(5)).toMatchObject({ level: 1, name: 'yellow' })
   })
   it('changes hue yellow, orange, red, purple, blue as the streak grows, one tier per celebration', () => {
     const at = (n: number) => fireOf(n).name
-    expect([3, 4, 5, 9, 10, 14, 15, 19, 20, 35, 500].map(at))
+    expect([5, 9, 10, 14, 15, 19, 20, 24, 25, 40, 500].map(at))
       .toEqual(['yellow', 'yellow', 'orange', 'orange', 'red', 'red', 'purple', 'purple', 'blue', 'blue', 'blue'])
     expect(FIRE_TIERS.map((t) => t.name)).toEqual(['yellow', 'orange', 'red', 'purple', 'blue'])
-    // every celebration (a multiple of COMBO_EVERY) up to 20 starts a new tier
-    for (const t of FIRE_TIERS.slice(1)) expect(t.from % COMBO_EVERY).toBe(0)
-    expect(fireOf(4.9).name).toBe('yellow')
+    // every tier starts on a celebration (a multiple of COMBO_EVERY), the first one at 5
+    for (const t of FIRE_TIERS) expect(t.from % COMBO_EVERY).toBe(0)
+    expect(fireOf(4.9).name).toBe(null)
+    expect(fireOf(9.9).name).toBe('yellow')
   })
   it('burns harder at every tier: a faster pulse, a stronger glow, a taller flicker', () => {
-    const tiers = [3, 5, 10, 15, 20].map(fireOf)
+    const tiers = [5, 10, 15, 20, 25].map(fireOf)
     for (let i = 1; i < tiers.length; i++) {
       expect(tiers[i].level).toBe(tiers[i - 1].level + 1)
       expect(tiers[i].pulseMs).toBeLessThan(tiers[i - 1].pulseMs)
@@ -71,6 +72,6 @@ describe('fireOf (the burning progress bar)', () => {
       expect(tiers[i].flicker).toBeGreaterThan(tiers[i - 1].flicker)
     }
     expect(fireOf(0)).toEqual({ level: 0, name: null, pulseMs: 0, glow: 0, flicker: 1 })
-    expect(fireOf(20).glow).toBeLessThanOrEqual(1)
+    expect(fireOf(25).glow).toBeLessThanOrEqual(1)
   })
 })

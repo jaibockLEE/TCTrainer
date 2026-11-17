@@ -2,8 +2,8 @@
 // streak moment from the page, and the tiers the app should show (a copy of lib/combo.ts fireOf, so a change there must
 // be made here too). Used by the lesson harness (playRun), the Sentences suite and practice sessions (practicesfx).
 
-/** Expected fire tier at a streak: none below 3, then yellow 3-4, orange 5-9, red 10-14, purple 15-19, blue 20+. */
-export const tierOf = (n) => (n >= 20 ? 'blue' : n >= 15 ? 'purple' : n >= 10 ? 'red' : n >= 5 ? 'orange' : n >= 3 ? 'yellow' : null)
+/** Expected fire tier at a streak: none below 5, then yellow 5-9, orange 10-14, red 15-19, purple 20-24, blue 25+. */
+export const tierOf = (n) => (n >= 25 ? 'blue' : n >= 20 ? 'purple' : n >= 15 ? 'red' : n >= 10 ? 'orange' : n >= 5 ? 'yellow' : null)
 
 /** Runs in the page: the bar's streak state and the streak moment overlay (null when not shown). */
 export function streakProbe() {

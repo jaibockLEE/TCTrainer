@@ -10,7 +10,7 @@ import './fire.css'
 /** A flame shape: outer tongue and inner core, coloured by the streak tier (fire.css). */
 export function Flame({ className = '' }: { className?: string }) {
   return (
-    <svg className={`flame ${className}`} viewBox="0 0 24 32" aria-hidden="true" focusable="false">
+    <svg className={`fire-flame ${className}`} viewBox="0 0 24 32" aria-hidden="true" focusable="false">
       <path className="flame-outer" d="M12 1c1 6 8 10 8 19a8 8 0 0 1-16 0c0-4 2-7 4.5-9 0 3 1 5 3 6-1-5-.5-11 .5-16z" />
       <path className="flame-inner" d="M12 14c.6 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3.4 2.2-4.4.1 1.5.6 2.4 1.5 2.9-.4-2.6 0-5.4.3-7.5z" />
     </svg>

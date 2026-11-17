@@ -13,7 +13,7 @@
   color: var(--fire-b); -webkit-text-stroke: 0.09em var(--fire-deep); paint-order: stroke fill;
   text-shadow: 0 0 0.35em color-mix(in srgb, var(--fire-b) 70%, transparent), 0 0.06em 0 var(--fire-deep);
 }
-.combo-title .flame { width: 1em; height: 1.3em; }
+.combo-title .fire-flame { width: 1em; height: 1.3em; }
 .combo-title .flame-outer { stroke-width: 1.6; }
 
 /* the jet: a flame trail from the bar (top) to the burst (bottom), rotated by the component toward the centre */

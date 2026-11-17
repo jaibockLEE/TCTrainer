@@ -29,23 +29,23 @@ export function comboOf(results: readonly { correct: boolean; partial?: true }[]
 }
 
 // ---- Fire on the progress bar ----------------------------------------------------------------------------------------
-// From the 3rd right answer in a row the bar burns (2 in a row happens all the time by chance; 3 is a real run, and it
-// leaves two answers of yellow before the first celebration at 5). The hue climbs one tier at every celebration, so each
-// big moment brings a new colour: yellow 3-4, orange 5-9, red 10-14, purple 15-19, blue 20 and up. Every tier also burns
+// From the 5th right answer in a row the bar burns (the owner's choice: the fire starts with the first celebration). The hue
+// climbs one tier at every celebration, so each big moment brings a new colour: yellow 5-9, orange 10-14, red 15-19,
+// purple 20-24, blue 25 and up. Every tier also burns
 // harder: a faster pulse, a stronger glow and a taller flicker (level 1..5). A wrong answer puts the bar back to normal.
 
 /** The first streak that sets the bar on fire. */
-export const FIRE_START = 3
+export const FIRE_START = 5
 
 export type FireName = 'yellow' | 'orange' | 'red' | 'purple' | 'blue'
 
 /** Tiers in order: the streak where each one starts. */
 export const FIRE_TIERS: readonly { from: number; name: FireName }[] = [
   { from: FIRE_START, name: 'yellow' },
-  { from: 5, name: 'orange' },
-  { from: 10, name: 'red' },
-  { from: 15, name: 'purple' },
-  { from: 20, name: 'blue' },
+  { from: 10, name: 'orange' },
+  { from: 15, name: 'red' },
+  { from: 20, name: 'purple' },
+  { from: 25, name: 'blue' },
 ]
 
 export interface Fire {

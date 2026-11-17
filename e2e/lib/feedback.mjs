@@ -53,6 +53,16 @@ export async function feedback() {
     })
     const ok = hd.help && hd.fb && hd.fb.text === 'Feedback' && hd.fb.h >= 43.5 && hd.fb.w >= 43.5 && hd.fb.l >= hd.help.r - 0.5 && hd.fb.r <= hd.vw && hd.sw <= hd.vw && hd.h1.r <= hd.help.l
     check(`${width}px: "Feedback" sits next to "Help" in the Study header, 44px, nothing overlaps or overflows`, ok, JSON.stringify(hd))
+    // The streak chip sits on the same line as Help/Feedback, and its 🔥 is not squeezed onto the day count (a global .flame
+    // rule from the lesson fire bar once shrank it to a 0.8em box).
+    const chip = await page.evaluate(() => {
+      const c = document.querySelector('header.top .streak-chip'), f = c?.querySelector('.flame'), d = c?.querySelector('.streak-days'), h = document.querySelector('header.top .help-link')
+      if (!c || !f || !d || !h) return null
+      const cr = c.getBoundingClientRect(), fr = f.getBoundingClientRect(), dr = d.getBoundingClientRect(), hr = h.getBoundingClientRect()
+      return { chipMid: cr.top + cr.height / 2, helpMid: hr.top + hr.height / 2, flameRight: fr.right, daysLeft: dr.left, flameW: fr.width, font: parseFloat(getComputedStyle(f).fontSize) }
+    })
+    check(`${width}px: the streak chip lines up with Help/Feedback and its flame does not overlap the day count`,
+      !!chip && Math.abs(chip.chipMid - chip.helpMid) <= 3 && chip.flameRight <= chip.daysLeft + 0.5 && chip.flameW >= chip.font * 0.9, JSON.stringify(chip))
     await page.close()
   }
 

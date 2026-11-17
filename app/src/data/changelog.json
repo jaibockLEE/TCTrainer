@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-11-17",
+    "title": "Fire from five in a row",
+    "items": [
+      "The progress bar now catches fire at five right answers in a row, starting yellow, then orange at 10, red at 15, purple at 20 and blue from 25.",
+      "The streak counter at the top of the Study page sits straight again, with its flame next to the number."
+    ],
+    "zh": {
+      "title": "連續答對五題才起火",
+      "items": [
+        "進度條現在要連續答對五題才會燒起來，先是黃色，10 題變橘色，15 題紅色，20 題紫色，25 題起是藍色。",
+        "學習頁上方的連續天數又排整齊了，火焰也回到數字旁邊。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-17",
     "title": "Your streak catches fire",
     "items": [
       "From the third right answer in a row, the progress bar in lessons and practice catches fire and shows how many you have in a row.",

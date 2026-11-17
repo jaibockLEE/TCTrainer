@@ -82,7 +82,7 @@ export async function practiceSounds(ctx) {
   check('Practice > Flashcards: "Knew it" plays the chime and "Not yet" the soft tone', results.length >= 2 && results.every(([k, f]) => f === (k === 'yes' ? CORRECT : WRONG)), JSON.stringify(results))
   const barBad = bars.filter((x) => !x.bar || x.bar.streak !== x.streak || x.bar.fire !== tierOf(x.streak) || x.bar.chip !== (tierOf(x.streak) ? String(x.streak) : null))
   const nows = bars.map((x) => x.bar?.now ?? -1)
-  check('Practice > Flashcards: the session has a progress bar that fills up and burns with the streak (from 3 in a row, the count on it)',
+  check('Practice > Flashcards: the session has a progress bar that fills up and burns with the streak (from 5 in a row, the count on it)',
     bars.length >= 3 && barBad.length === 0 && bars.some((x) => x.bar.fire) && nows.every((n, k) => n >= 0 && n <= 100 && (k === 0 || n >= nows[k - 1])) && nows.at(-1) > nows[0],
     JSON.stringify({ bad: barBad.slice(0, 3), nows }))
   const moments = bars.filter((x) => x.badge)

@@ -171,7 +171,7 @@ function feedbackChecks(tag, res) {
 /**
  * The streak fire and the streak moment: replays the run's feedback sheets (Correct +1, Not quite back to 0, a speaking
  * "Almost there" with partial credit neither). On every sheet the progress bar carries that streak and burns in its tier
- * (none below 3, then yellow, orange, red, purple, blue; the count on the bar), a miss puts it back to normal; at every 5th
+ * (none below 5, then yellow, orange, red, purple, blue; the count on the bar), a miss puts it back to normal; at every 5th
  * right answer in a row the big centred title says "N in a row!" with the real count (announced in its live region) in the
  * same tier as the bar, as a fixed overlay that takes no taps and fits the screen. No moment before the first five.
  * `motion`: the page runs real motion (the jet of fire and the pulsing bar animate) or reduced motion (nothing moves).
@@ -193,9 +193,9 @@ function comboChecks(tag, sheets, { motion }) {
       && (want ? Number(b.fireOpacity) > (motion ? 0 : 0.99) : motion || b.fireOpacity === '0') && (motion ? (want ? b.glowAnim === 'fire-pulse' : true) : b.glowAnim === 'none')
     if (!ok) barBad.push({ i, title: s.title, streak, want, bar: b })
     if (want) burned++
-    if (!want && was >= 3) reset++
+    if (!want && was >= 5) reset++
   }
-  check(`${tag}: the progress bar burns with the streak (from 3 in a row; yellow, orange, red ... with the count on the bar)${motion ? ', pulsing' : ', still under reduced motion'}`,
+  check(`${tag}: the progress bar burns with the streak (from 5 in a row; yellow, orange, red ... with the count on the bar)${motion ? ', pulsing' : ', still under reduced motion'}`,
     burned > 0 && barBad.length === 0, JSON.stringify(barBad.slice(0, 3)))
   check(`${tag}: the run had five right answers in a row`, hits.length > 0, `sheets=${sheets.length}`)
   const bad = hits.filter((h) => !h.combo || h.combo.n !== h.streak || h.combo.text !== `${h.streak} in a row!` || h.combo.live !== `${h.streak} in a row!`

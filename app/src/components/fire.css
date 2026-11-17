@@ -35,8 +35,8 @@
 /* practice sessions (Review.tsx): the bar on its own row under the header, room for the chip above and below */
 .review-bar { display: flex; align-items: center; min-height: 24px; padding: 0 2px 8px; }
 .fire-chip b { font-variant-numeric: tabular-nums; }
-.flame { display: inline-block; width: 0.8em; height: 1.05em; flex: none; overflow: visible; }
-.fire-chip .flame { width: 12px; height: 16px; }
+.fire-flame { display: inline-block; width: 0.8em; height: 1.05em; flex: none; overflow: visible; }
+.fire-chip .fire-flame { width: 12px; height: 16px; }
 .flame-outer { fill: var(--fire-b); stroke: var(--fire-deep); stroke-width: 1.2; stroke-linejoin: round; }
 .flame-inner { fill: var(--fire-a); }
 
@@ -49,7 +49,7 @@
     will-change: transform;
   }
   .gl-bar[data-fire] .gl-glow { animation: fire-pulse var(--fire-pulse, 1000ms) ease-in-out infinite alternate; }
-  .gl-bar[data-fire] .fire-chip .flame { transform-origin: 50% 100%; animation: fire-lick calc(var(--fire-pulse, 1000ms) / 2) ease-in-out infinite alternate; }
+  .gl-bar[data-fire] .fire-chip .fire-flame { transform-origin: 50% 100%; animation: fire-lick calc(var(--fire-pulse, 1000ms) / 2) ease-in-out infinite alternate; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gl-fill, .gl-fire, .gl-glow, .fire-chip { transition: none; }
