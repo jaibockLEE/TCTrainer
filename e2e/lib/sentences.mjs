@@ -122,7 +122,19 @@ async function comboRun() {
     onSheet: async (page, streak, p) => {
       if (streak % 5 === 0) m[streak] = p
       if (!barRight(p.bar, streak)) (m.barBad ??= []).push({ streak, bar: p.bar })
-      if (streak === 6) await snap(page, 'fire-bar-yellow-390-dark')
+      if (streak === 6) {
+        await snap(page, 'fire-bar-yellow-390-dark')
+        m.stripes = await page.evaluate(() => {
+          const el = document.querySelector('.gl-bar[data-fire] .gl-fire')
+          if (!el) return null
+          const cs = getComputedStyle(el, '::after')
+          let kf = null
+          for (const sh of document.styleSheets) {
+            try { for (const r of sh.cssRules) if (r.type === CSSRule.KEYFRAMES_RULE && r.name === 'fire-slide') kf = r.cssRules[r.cssRules.length - 1].style.backgroundPositionX } catch { /* cross-origin */ }
+          }
+          return { anim: cs.animationName, size: cs.backgroundSize, repeat: cs.backgroundRepeat, kf }
+        })
+      }
       if (streak === 10) {
         await wait(200) // the jet has reached the middle: the fireball bursts and the title pops
         await snap(page, 'fire-burst-390-dark')
@@ -135,6 +147,9 @@ async function comboRun() {
   check('Sentences (real motion): twenty-five right in a row across "Keep practicing" sets keep one streak, the bar showing it all the way',
     b.streak === 25 && !m.barBad, JSON.stringify({ bad: m.barBad?.slice(0, 3), seen: b.seen }))
   const t5 = m[5]?.badge, t10 = m[10]?.badge, t20 = m[20]?.badge, t25 = m[25]?.badge
+  // The bright stripes loop seamlessly: one repeated tile, and each loop moves them exactly one tile (so the last frame of a
+  // loop is the first frame of the next, whatever the fill's width). Before, they jumped back at every loop.
+  check('Sentences (real motion): the fire stripes loop seamlessly (a 40px tile, moved exactly one tile per loop)', m.stripes?.anim === 'fire-slide' && m.stripes.size.startsWith('40px') && m.stripes.repeat.startsWith('repeat-x') && m.stripes.kf === '40px', JSON.stringify(m.stripes))
   check('Sentences (real motion): the 10th in a row says "10 in a row!" (the real count, not 5), announced',
     !!t10 && t10.n === 10 && t10.text === '10 in a row!' && t10.live === '10 in a row!', JSON.stringify(t10))
   check('Sentences (real motion): the moment burns in the bar\'s tier: yellow at 5, orange at 10, purple at 20, blue at 25 (colours differ)',

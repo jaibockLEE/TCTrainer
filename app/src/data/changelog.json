@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-11-18",
+    "title": "Smoother flames",
+    "items": [
+      "The bright streaks running along a burning progress bar now move smoothly without jumping back."
+    ],
+    "zh": {
+      "title": "火焰更流暢",
+      "items": [
+        "燃燒中的進度條上，亮色條紋現在會順順地流動，不會再往回跳。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-17",
     "title": "Fire from five in a row",
     "items": [
