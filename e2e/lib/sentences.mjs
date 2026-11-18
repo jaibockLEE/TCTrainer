@@ -310,10 +310,16 @@ async function openBuild(ctx, { width, scheme, tag, touch = false, motion = fals
     await placeTiles(page, answerOrder(s))
     await tap(page, '.gl-footer .primary')
     await page.waitForSelector('.gl-sheet', { timeout: 5000 })
-    if (await exists(page, '.gl-sheet-almost')) { await wait(300); await page.click('.gl-sheet-almost .gl-try-again'); continue }
+    // Wait for the result sheet to be GONE as well: the old question stays on screen for a moment after Continue, and
+    // moving on then taps a locked question and finds no Check button (a flake on the 320 touch run).
+    if (await exists(page, '.gl-sheet-almost')) {
+      await wait(300); await page.click('.gl-sheet-almost .gl-try-again')
+      await page.waitForFunction(() => !document.querySelector('.gl-sheet') && document.querySelector('.gl-footer .primary'), { timeout: 8000 })
+      continue
+    }
     await wait(300)
     await clickText(page, 'Continue', '.gl-sheet .gl-continue')
-    await page.waitForFunction(() => document.querySelector('.sb .gl-step .st, .review-done'), { timeout: 8000 })
+    await page.waitForFunction(() => document.querySelector('.review-done') || (!document.querySelector('.gl-sheet') && document.querySelector('.sb .gl-step .st') && document.querySelector('.gl-footer .primary')), { timeout: 8000 })
     if (await exists(page, '.review-done')) break
   }
   return { page, step: null }
