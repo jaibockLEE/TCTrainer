@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-11-18",
+    "title": "Speaking knows more sounds",
+    "items": [
+      "Speaking now knows every standard reading of a character, not only the one in your books, so saying 盒 and being heard as 和 (both hé) counts as heard.",
+      "It also knows the readings of about 4,000 common characters that are not in the books, which speech recognition sometimes writes instead."
+    ],
+    "zh": {
+      "title": "口說認得更多讀音",
+      "items": [
+        "口說現在知道一個字所有的標準讀音，不只是課本裡的讀音，所以你說「盒」被聽成「和」（都唸 hé）也算聽到了。",
+        "它也知道大約 4,000 個課本裡沒有的常用字的讀音，語音辨識有時會寫成這些字。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-18",
     "title": "Smoother flames",
     "items": [
       "The bright streaks running along a burning progress bar now move smoothly without jumping back."

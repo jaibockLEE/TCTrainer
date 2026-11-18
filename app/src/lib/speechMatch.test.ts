@@ -146,6 +146,14 @@ describe('character alignment', () => {
     expect(m).toMatchObject({ heard: 1, soundAlike: 0, missed: 0, accuracy: 1, pass: true, recognized: '晚安' })
     expect(matchSegments('碗', [{ alternatives: ['晚安'], final: true }]).chars[0].status).toBe('heard')
   })
+  it('盒 heard as 和: the books read 和 hàn (Taiwan), but its dictionary reading hé makes it an exact homophone of 盒', () => {
+    expect(matchTexts('盒', ['和']).chars).toEqual([{ ch: '盒', status: 'heard' }])
+    expect(matchTexts('盒', ['和']).pass).toBe(true)
+  })
+  it('a common character the books never use still has its readings (禾 hé heard for 盒)', () => {
+    expect(matchTexts('盒', ['禾']).chars[0].status).toBe('heard')
+    expect(matchTexts('盒', ['河']).chars[0].status).toBe('heard')
+  })
   it('碗 heard as 萬 (wàn, another tone) stays sound-alike', () => {
     const m = matchTexts('碗', ['萬'])
     expect(m.chars).toEqual([{ ch: '碗', status: 'sound-alike' }])

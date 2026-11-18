@@ -120,5 +120,51 @@ for (const c of [...counts.keys()].sort()) {
     return byUse.filter(([, n]) => n >= Math.max(1, byUse[0][1] * 0.1)).map(([x]) => x)
   }).join(' ')
 }
+// The books give a character's reading as it is taught in Taiwan, and only the readings their words use (和 is "hàn" there,
+// never "hé"). Speech recognition can hear any standard reading, so every character also gets its other dictionary
+// readings from CC-CEDICT (single-character entries), after the book's own: 盒 hé heard as 和 hé is then an exact
+// homophone. Only the characters the app already has are extended, so the file stays small.
+const cedictFile = readdirSync('public/cedict').find((f) => /^cedict-.*\.txt$/.test(f))
+if (cedictFile) {
+  const dict = new Map() // char -> toned readings in dictionary order
+  for (const line of readFileSync(`public/cedict/${cedictFile}`, 'utf8').split(/\r?\n/)) {
+    if (!line || line.startsWith('#')) continue
+    const [h, p] = line.split('\t')
+    if (!h || [...h].length !== 1 || !out[h] || !p) continue
+    const r = p.trim().toLowerCase().replace(/u:/g, 'v')
+    if (!/^[a-zv]+[1-5]$/.test(r)) continue
+    const list = dict.get(h) ?? []
+    if (!list.includes(r)) list.push(r)
+    dict.set(h, list)
+  }
+  // Speech recognition also writes characters the books never use (a homophone it prefers). The commonest characters (by
+  // how many dictionary words contain them) get their dictionary readings too, so such a character can still be matched.
+  const COMMON = 4000
+  const lines = readFileSync(`public/cedict/${cedictFile}`, 'utf8').split(/\r?\n/)
+  const uses = new Map()
+  for (const line of lines) {
+    if (!line || line.startsWith('#')) continue
+    for (const c of new Set(line.split('\t')[0])) if (CJK.test(c)) uses.set(c, (uses.get(c) ?? 0) + 1)
+  }
+  const common = new Set([...uses].sort((a, b) => b[1] - a[1]).slice(0, COMMON).map(([c]) => c))
+  for (const line of lines) {
+    if (!line || line.startsWith('#')) continue
+    const [h, p] = line.split('\t')
+    if (!h || [...h].length !== 1 || out[h] || !common.has(h) || !p) continue
+    const r = p.trim().toLowerCase().replace(/u:/g, 'v')
+    if (!/^[a-zv]+[1-5]$/.test(r)) continue
+    const list = dict.get(h) ?? []
+    if (!list.includes(r)) list.push(r)
+    dict.set(h, list)
+  }
+  for (const c of dict.keys()) if (!out[c]) out[c] = ''
+  let added = 0
+  for (const [c, extra] of dict) {
+    const have = out[c] ? out[c].split(' ') : []
+    const more = extra.filter((r) => !have.includes(r))
+    if (more.length) { out[c] = [...have, ...more].join(' '); added += more.length }
+  }
+  console.log(`+${added} dictionary readings from ${cedictFile}`)
+}
 writeFileSync('src/data/charSounds.json', JSON.stringify(out) + '\n')
 console.log(`${Object.keys(out).length} characters, ${valid.size} syllables`)
