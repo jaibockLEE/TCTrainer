@@ -18,8 +18,12 @@ import { recordEvidence, type EvidenceTier } from './mastery'
  */
 export const scheduler = fsrs({ enable_fuzz: true, request_retention: 0.9, learning_steps: ['1m'], relearning_steps: ['10m'] })
 
-/** A card answered correctly this many times in one session doesn't come back in it. */
-export const MAX_CORRECT_PER_SESSION = 3
+/**
+ * A card answered right this many times IN A ROW in one session doesn't come back in it, even when its learning or
+ * relearning step would bring it back within the session window. Any passing grade (Hard, Good, Easy) counts as right;
+ * a miss (Again) starts the count again; a partly credited answer neither counts nor resets (sessionRightStreak).
+ */
+export const MAX_CORRECT_PER_SESSION = 2
 /** Extra practice serves words answered correctly within this long after all the others. */
 const RECENTLY_RIGHT_MS = 60 * 60 * 1000
 
@@ -321,6 +325,20 @@ export async function rate(card: StudyCard, grade: Grade, durationMs: number, no
 /** Whether a just-rated card should come back later in the same session. */
 export function staysInSession(card: StudyCard, now = new Date()): boolean {
   return +card.due - +now <= SESSION_WINDOW_MS
+}
+
+/** The card's right-in-a-row count in this session after one answer: Again → 0, partial credit → unchanged, else +1. */
+export function sessionRightStreak(prev: number, grade: Grade, partialCredit = false): number {
+  if (grade === Rating.Again) return 0
+  return partialCredit ? prev : prev + 1
+}
+
+/**
+ * Whether a just-rated card comes back later in this session: its due is within the session window AND it has not
+ * been answered right MAX_CORRECT_PER_SESSION times in a row (`streak`, from sessionRightStreak).
+ */
+export function comesBackInSession(card: StudyCard, streak: number, now = new Date()): boolean {
+  return staysInSession(card, now) && streak < MAX_CORRECT_PER_SESSION
 }
 
 export function previewIntervals(card: StudyCard, now = new Date()): Record<Grade, string> {

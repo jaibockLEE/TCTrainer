@@ -142,6 +142,29 @@ describe('blank attempts', () => {
   })
 })
 
+describe('reliable and blank-square success scale with stroke count', () => {
+  it('a guided attempt is reliable with <= max(2, allowed) mistakes', () => {
+    expect(applyAttempt(undefined, { mode: 'guided', mistakes: 2, day: D(1), strokes: 4 }).outcome).toBe('reliable')
+    expect(applyAttempt(undefined, { mode: 'guided', mistakes: 3, day: D(1), strokes: 4 }).outcome).toBe('unreliable')
+    expect(applyAttempt(undefined, { mode: 'guided', mistakes: 3, day: D(1), strokes: 11 }).outcome).toBe('reliable')
+    expect(applyAttempt(undefined, { mode: 'guided', mistakes: 4, day: D(1), strokes: 16 }).outcome).toBe('reliable')
+    expect(applyAttempt(undefined, { mode: 'guided', mistakes: 5, day: D(1), strokes: 16 }).outcome).toBe('unreliable')
+    expect(applyAttempt(undefined, { mode: 'guided', mistakes: 3, day: D(1) }).outcome).toBe('unreliable')   // unknown: 2
+  })
+  it('a blank square of a 16-stroke character with 4 mistakes is a success (and Good), with 5 it is not', () => {
+    const p = guided(Array.from({ length: 12 }, () => 0), 16)
+    expect(readyForBlind(p, 16)).toBe(true)
+    expect(blind(p, 4, D(2)).outcome).toBe('blind-success')
+    expect(gradeWriting({ checked: 1, mistakes: 4, usedDemo: false, tracing: false, strokes: 16 })).toBe(Rating.Good)
+    expect(blind(p, 5, D(2)).outcome).toBe('blind-retry')
+  })
+  it('readiness counts reliable attempts by the stroke allowance', () => {
+    const p = guided(Array.from({ length: 12 }, () => 3), 13)   // 13 strokes: allowance 3, so every attempt is reliable
+    expect(p.reliable).toBe(12)
+    expect(readyForBlind(p, 13)).toBe(true)
+  })
+})
+
 describe('rating mapping', () => {
   const rate = (mistakes: number, usedDemo = false) => gradeWriting({ checked: 1, mistakes, usedDemo, tracing: true })
   it('guided: <= 2 Good, 3-5 Hard, more or a demo Again; never Easy', () => {

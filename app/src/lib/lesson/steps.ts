@@ -48,7 +48,12 @@ export type ExerciseStep =
 
 // ---- Writing practice: graded by completed reps, never right/wrong ---------
 /** One finished trace of a character: stroke mistakes made, and whether the learner ASKED for help ("Show me" / "Show next stroke"). "Show me" in rep 1 is not help (watching the stroke order once before the first trace). */
-export interface WriteRep { mistakes: number; assisted: boolean }
+export interface WriteRep {
+  mistakes: number
+  assisted: boolean
+  /** The character's stroke count when it was known (more strokes allow more mistakes: lib/strokeAllowance.ts). Runs saved before it have none: the old fixed thresholds apply. */
+  strokes?: number
+}
 
 /**
  * Write a whole word `reps` times: each rep writes `chars` in order (a guide outline for each), then the next rep

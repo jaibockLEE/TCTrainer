@@ -9,7 +9,7 @@ import { notifyActivity } from '../lib/sync'
 import { appSentences } from '../lib/sentenceApp'
 import { recordSentence, XP_SENTENCE, type SentenceItem } from '../lib/sentences'
 import { today } from '../lib/db'
-import { LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, staysInSession, type RateOptions } from '../lib/srs'
+import { comesBackInSession, LEECH_LAPSES, rate, sessionRightStreak, type RateOptions } from '../lib/srs'
 import { playSfx } from '../lib/sfx'
 import { capSession, sentenceRoom } from '../lib/sessionSize'
 import { WORDS_BY_ID } from '../lib/vocab'
@@ -89,7 +89,7 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
   const loadToken = useRef(0)
   const [loadingMore, setLoadingMore] = useState(false)
   const [noMore, setNoMore] = useState(false)
-  /** Correct answers per card in this session. */
+  /** Right answers in a row per card in this session (lib/srs.ts sessionRightStreak). */
   const correct = useRef(new Map<string, number>())
   const shownAt = useRef(0)
   /** Cards already graded (by object: a card that comes back later in the session is a new object). */
@@ -185,12 +185,13 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
     // "Knew it" and every passing grade count toward the combo; Again ("Not yet", a miss) breaks it; partial credit neither.
     bumpCombo(g === Rating.Again ? 'wrong' : opts?.partialCredit ? 'neutral' : 'right')
     const updated = await rate(card, g, Date.now() - shownAt.current, undefined, true, opts)
-    // A partly credited speaking answer is scheduled (Hard) but is not a "right" answer for the session.
-    const rightCount = (correct.current.get(card.id) ?? 0) + (g === Rating.Again || opts?.partialCredit ? 0 : 1)
-    correct.current.set(card.id, rightCount)
-    // Missed or shaky words come back soon; a word answered correctly
-    // MAX_CORRECT_PER_SESSION times doesn't come back this session.
-    const again = staysInSession(updated) && rightCount < MAX_CORRECT_PER_SESSION
+    // Right answers in a row for this card: a miss starts again; a partly credited speaking answer is scheduled (Hard)
+    // but neither counts as right nor resets it.
+    const streak = sessionRightStreak(correct.current.get(card.id) ?? 0, g, opts?.partialCredit)
+    correct.current.set(card.id, streak)
+    // Missed or shaky words come back soon; a word answered right
+    // MAX_CORRECT_PER_SESSION times in a row doesn't come back this session.
+    const again = comesBackInSession(updated, streak)
     setQueue((q) => {
       const rest = q.slice(1)
       if (!again) return rest

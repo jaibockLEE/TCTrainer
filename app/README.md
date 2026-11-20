@@ -39,7 +39,9 @@ Other features:
 - **No needless repeats.** A new word answered correctly counts as learned
   straight away (next review in about two days). A missed word comes back a
   minute later until it's answered correctly, and a word answered correctly
-  three times in a session doesn't come back in it.
+  twice in a row in a session doesn't come back in it (a miss starts the count
+  again). Writing is graded by stroke count: a character may have
+  ceil(strokes / 5) stroke mistakes (none for one stroke) and still be Good.
   Each lesson page can drill all of its words in any exercise, as often as
   wanted.
 - **Daily goal and streak.** A day is complete, and extends the streak, when

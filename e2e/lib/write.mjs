@@ -623,6 +623,42 @@ export async function write() {
   await page.close()
   await ctx.close()
 
+  // ---- Y: Writing practice in blank squares, one deliberate mistake per character, is Good (stroke-count allowance) -----
+  // Every character of Book 1 lesson 1 has 2+ strokes, so each may have one mistake (ceil(strokes / 5)) and still be Good.
+  // A mistake is made deterministically by drawing the first stroke backwards (Hanzi Writer rejects backwards strokes).
+  console.log('-- Y: blank square with allowed mistakes is Good')
+  ctx = await env.browser.createBrowserContext()
+  page = await newPage(ctx, { tag: 'WY', width: 390, height: 844 })
+  await fresh(page, { seed: true, lesson: [1, 1], targets: [], settings: { activeLessons: ['1-1'] } })
+  await openLessonPage(page, 1, 1)
+  await page.waitForSelector('.lesson-exercise', { timeout: 8000 })
+  await clickText(page, 'Writing', '.lesson-exercise')
+  await page.waitForSelector('section.review .write-box svg', { timeout: 15000 })
+  await nap(page, 300, 800)
+  const promptY = (await text(page, 'section.review .prompt')) ?? ''
+  const englishY = ((await text(page, 'section.review .write-prompt .english')) ?? '').trim()
+  const wordY = WORDS.find((w) => w.book === 1 && w.lesson === 1 && w.english.trim() === englishY)
+  const charsY = wordY ? [...wordY.hanzi.split('/')[0].replace(/（.*?）|\(.*?\)/g, '')].filter((c) => CJK.test(c)) : []
+  check('Y: the graduated characters are written in a blank square', /blank square/.test(promptY) && charsY.length > 0, `${promptY} | ${englishY}`)
+  for (const [i, c] of charsY.entries()) {
+    await page.waitForFunction((i) => document.querySelectorAll('.write-progress .write-slot')[i]?.classList.contains('current'), { timeout: 8000 }, i).catch(() => {})
+    await nap(page, 200, 500)
+    const first = medians(c)[0]
+    await drawStroke(page, [...first].reverse(), await geometry(page))   // one mistake
+    await nap(page, 150, 400)
+    await trace(page, c)
+  }
+  const gradedY = await page.waitForSelector('section.review .verdict', { timeout: 15000 }).then(() => true, () => false)
+  const verdictY = await page.$eval('section.review .verdict', (e) => ({ cls: e.className, text: e.textContent })).catch(() => null)
+  const perCharY = await page.$$eval('.write-mistakes li', (ls) => ls.map((l) => Number(l.dataset.mistakes)))
+  const madeY = charsY.length === 1 ? /^1 stroke mistake\./.test(verdictY?.text ?? '') : perCharY.length === charsY.length && perCharY.every((m) => m === 1)
+  const backY = (await text(page, '.next-review')) ?? ''
+  check('Y: one mistake per character was counted', gradedY && madeY, `${charsY.join('')} ${verdictY?.text} [${perCharY}]`)
+  check('Y: rated Good (right, comes back in days, not in minutes)', /\bright\b/.test(verdictY?.cls ?? '') && /day/.test(backY) && !/minute/.test(backY), `${verdictY?.cls} | ${backY}`)
+  await snap(page, 'blank-allowed-good')
+  await page.close()
+  await ctx.close()
+
   // ---- Z: the Writing practice (Study > lesson page > 書寫) in 繁體中文, written to the end -------------------------------
   console.log('-- Z: Writing practice in 繁體中文, 320px')
   ctx = await env.browser.createBrowserContext()

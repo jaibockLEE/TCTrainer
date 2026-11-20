@@ -1,15 +1,21 @@
 [
   {
     "date": "2026-11-20",
-    "title": "Review checks your answers",
+    "title": "Fairer writing, real Review questions",
     "items": [
+      "Writing is graded by how many strokes a character has: a big character may have a few small slips and still count as well written.",
+      "A one-stroke character must be written without a mistake, up to five strokes allow one mistake, up to ten allow two, and so on.",
+      "A word you get right twice in a row leaves the session, so it no longer keeps coming back; a miss starts the count again.",
       "Review and Weak words no longer ask you to mark yourself on flashcards; they ask a question the app checks instead.",
       "Read the characters and pick the meaning, listen and pick the meaning, or read the meaning and pick the characters.",
       "The Flashcards practice still works the usual way."
     ],
     "zh": {
-      "title": "複習會檢查你的答案",
+      "title": "書寫評分更公平，複習會檢查答案",
       "items": [
+        "書寫會依照一個字有幾筆來評分：筆畫多的字有幾個小錯，也還算寫得好。",
+        "一筆的字不能寫錯，五筆以內可以錯一筆，十筆以內可以錯兩筆，依此類推。",
+        "一個詞連續答對兩次就會離開這一輪練習，不會一直回來；答錯一次就重新計算。",
         "複習和易錯字不再要你自己判斷字卡答對沒有，改成由 App 檢查的題目。",
         "看字選意思、聽音選意思，或看意思選中文字。",
         "字卡練習照舊。"

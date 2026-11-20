@@ -2,7 +2,7 @@ import type HanziWriter from 'hanzi-writer'
 import { useEffect, useRef, useState } from 'react'
 import { Rating, type Grade } from 'ts-fsrs'
 import { playWord } from '../../lib/audio'
-import { gradeWriting } from '../../lib/grading'
+import { worstWritingGrade } from '../../lib/grading'
 import { DEMO_MISTAKES, getWritingProfiles, recordWritingAttempt, writingMode, writingStatus, type AttemptOutcome, type WritingProfile } from '../../lib/writing'
 import { writtenForm } from '../../lib/vocab'
 import { recordStandaloneCharEvidence } from '../../lib/writeEvidence'
@@ -23,7 +23,7 @@ interface CharResult { char: string; mistakes: number; helped: boolean; mode: Mo
  * Each character follows its own profile (lib/writing.ts): the guide outline stays on until the learner
  * has traced it reliably enough (more for dense characters), then it is written in a blank square.
  * Guided writing counts for due words too: the card is rated once per visit from the first pass
- * (lib/grading.ts gradeWriting per character, the worst one decides); extra passes only build the profile.
+ * (lib/grading.ts gradeWriting per character with its stroke count, the worst one decides); extra passes only build the profile.
  * A pass is the WHOLE word in order (character 1, character 2, ...); "Write it again" starts another whole-word pass.
  * Only "Show me the strokes", pressed by the learner, counts as help (`helpedNow`); nothing plays automatically.
  */
@@ -80,7 +80,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
     setResults((r) => [...r, { char: done, mistakes, helped: demo, mode, rep }])
     const saved = recordWritingAttempt(done, { mode: tracing ? 'guided' : 'blind', mistakes, demo, strokes })
     // Character mastery from the first pass only (like the rating); best effort, never throws.
-    if (rep === 0) void recordStandaloneCharEvidence(done, { mistakes, demo })
+    if (rep === 0) void recordStandaloneCharEvidence(done, { mistakes, demo, strokes })
     helpedNow.current = false
     // Update the shown profile only as the next character appears, so this character's status doesn't flip mid-write.
     setTimeout(async () => {
@@ -145,10 +145,10 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
 
   // The rating comes from the first pass only: one rating per visit, and the worst character decides.
   const first = results.filter((r) => r.rep === 0)
-  const grades = first
-    .map((r) => gradeWriting({ checked: 1, mistakes: r.mistakes, usedDemo: r.helped, tracing: r.mode === 'guided' }))
-    .filter((g): g is Grade => g !== undefined)
-  const grade: Grade | undefined = grades.length ? (Math.min(...grades) as Grade) : undefined
+  // Each character is judged by its own stroke count (more strokes allow more mistakes).
+  const grade: Grade | undefined = worstWritingGrade(first.map((r) => ({
+    checked: 1, mistakes: r.mistakes, usedDemo: r.helped, tracing: r.mode === 'guided', strokes: info?.[r.char]?.strokes,
+  })))
   useVerdictSound(done ? grade : undefined)
   const mistakes = first.reduce((n, r) => n + r.mistakes, 0)
   const anyHelped = first.some((r) => r.helped)

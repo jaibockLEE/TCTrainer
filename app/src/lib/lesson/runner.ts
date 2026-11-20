@@ -71,7 +71,7 @@ export interface WriteCharResult {
   /** The finished reps in order; [] when skipped. */
   reps: WriteRep[]
   skipped: boolean
-  /** >= 3 reps unassisted and mean mistakes per rep <= 2 (never true when skipped). */
+  /** >= 3 reps unassisted and mean mistakes per rep <= max(2, the character's stroke allowance) (never true when skipped). */
   qualified: boolean
   /** Any rep used the stroke demo. */
   assisted: boolean
@@ -153,7 +153,7 @@ export type RunAction =
   | { type: 'CONTINUE_WITHOUT_HEARTS' }
   | { type: 'SKIP'; now?: number; /** write-word only: also drop every later write-word step. */ rest?: boolean }
   /** One finished character write of the current write-word step (characters go in word order, rep by rep). The step resolves (status 'feedback') with its last one. */
-  | { type: 'WRITE_REP'; mistakes: number; assisted: boolean; now?: number }
+  | { type: 'WRITE_REP'; mistakes: number; assisted: boolean; /** The character's stroke count, when known. */ strokes?: number; now?: number }
   /** After "So close!" (status 'almost'): ask the same step again; its next answer is graded normally. */
   | { type: 'TRY_AGAIN' }
 
@@ -384,6 +384,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       const step = state.current
       if (!step || !isWriteStep(step) || state.status !== 'asking' || state.phase !== 'practice' || !step.chars.length) return state
       const rep: WriteRep = { mistakes: Math.max(0, Math.round(Number.isFinite(action.mistakes) ? action.mistakes : 0)), assisted: !!action.assisted }
+      if (typeof action.strokes === 'number' && Number.isFinite(action.strokes) && action.strokes > 0) rep.strokes = Math.round(action.strokes)
       const n = step.chars.length
       const before = state.partial && state.partial.stepId === step.id && state.partial.reps.length === n ? state.partial.reps : step.chars.map((): WriteRep[] => [])
       const { rep: passes, ci } = writePosition(before)

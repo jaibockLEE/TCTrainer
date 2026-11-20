@@ -1,15 +1,23 @@
 // Pure scoring for guided-lesson handwriting (no DB, no DOM). Used by the runner (XP) and writeResult.ts (SRS, mastery).
 // Exports: WRITE_REPS, QUALIFY_UNASSISTED, QUALIFY_MEAN_MISTAKES, DEMO_REP_MISTAKES, repMistakes, summarizeReps,
-// qualifiedWrite, gradeCharacter, gradeWordWriting, WriteCharOutcome.
+// qualifiedWrite, gradeCharacter, gradeWordWriting, WriteCharOutcome, repsStrokes, qualifyMeanMistakes.
+// Thresholds scale with the character's stroke count (carried on each rep, lib/strokeAllowance.ts).
 import { Rating, type Grade } from 'ts-fsrs'
 import type { WriteRep } from './steps.ts'
+import { reliableMaxMistakes, writingThresholds } from '../strokeAllowance.ts'
 
 /** Completed reps a character needs in one guided run. */
 export const WRITE_REPS = 5
 /** A character qualifies with at least this many unassisted reps... */
 export const QUALIFY_UNASSISTED = 3
-/** ...and at most this many mistakes per rep on average. */
+/** ...and at most this many mistakes per rep on average (the base; dense characters allow their stroke allowance: qualifyMeanMistakes). */
 export const QUALIFY_MEAN_MISTAKES = 2
+
+/** The character's stroke count as recorded on its reps (undefined for runs saved before reps carried it). */
+export const repsStrokes = (reps: readonly WriteRep[]): number | undefined => reps.find((r) => typeof r.strokes === 'number' && r.strokes > 0)?.strokes
+
+/** Mean mistakes per rep allowed for a qualified write: 2, or the character's stroke allowance when larger. */
+export const qualifyMeanMistakes = (strokes?: number): number => Math.max(QUALIFY_MEAN_MISTAKES, reliableMaxMistakes(strokes))
 /** An assisted rep (the learner pressed "Show me" after rep 1, or "Show next stroke") counts as at least this many mistakes when rating the card. */
 export const DEMO_REP_MISTAKES = 6
 
@@ -32,22 +40,25 @@ export function summarizeReps(reps: readonly WriteRep[]): RepsSummary {
   const meanMistakes = count ? reps.reduce((n, r) => n + repMistakes(r), 0) / count : 0
   return {
     count, unassisted, assisted: unassisted < count, meanMistakes,
-    qualified: count > 0 && unassisted >= QUALIFY_UNASSISTED && meanMistakes <= QUALIFY_MEAN_MISTAKES,
+    qualified: count > 0 && unassisted >= QUALIFY_UNASSISTED && meanMistakes <= qualifyMeanMistakes(repsStrokes(reps)),
   }
 }
 
-/** A finished character counts for XP and mastery: >= 3 reps unassisted and mean mistakes per rep <= 2. */
+/** A finished character counts for XP and mastery: >= 3 reps unassisted and mean mistakes per rep <= max(2, stroke allowance). */
 export const qualifiedWrite = (reps: readonly WriteRep[]): boolean => summarizeReps(reps).qualified
 
 /**
  * The card rating one character earns (guided outline, so never Easy): effective mistakes per rep
- * (an assisted rep counts as at least DEMO_REP_MISTAKES) averaged: <= 2 Good, 3-5 Hard, more Again.
+ * (an assisted rep counts as at least DEMO_REP_MISTAKES) averaged and rounded, against the traced thresholds of
+ * lib/grading.ts gradeWriting for the character's stroke count: <= max(2, allowed) Good, <= max(5, 2 x allowed) Hard,
+ * more Again (unknown stroke count: <= 2 Good, 3-5 Hard).
  */
 export function gradeCharacter(reps: readonly WriteRep[]): Grade {
   if (!reps.length) return Rating.Again
   const mean = reps.reduce((n, r) => n + (r.assisted ? Math.max(repMistakes(r), DEMO_REP_MISTAKES) : repMistakes(r)), 0) / reps.length
   const m = Math.round(mean)
-  return m <= 2 ? Rating.Good : m <= 5 ? Rating.Hard : Rating.Again
+  const t = writingThresholds(repsStrokes(reps), true)
+  return m <= t.good ? Rating.Good : m <= t.hard ? Rating.Hard : Rating.Again
 }
 
 export interface WriteCharOutcome { char: string; reps: readonly WriteRep[]; skipped?: boolean }

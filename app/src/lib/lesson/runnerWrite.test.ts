@@ -22,6 +22,31 @@ const right: RunAction = { type: 'ANSWER', result: { correct: true, ms: 100, ver
 const wrong: RunAction = { type: 'ANSWER', result: { correct: false, ms: 100, verdict: { correct: false, expected: 'a' } } }
 const next: RunAction = { type: 'CONTINUE' }
 
+describe('scoring rules scaled by stroke count', () => {
+  const all = (m: number, strokes?: number) => Array.from({ length: 5 }, () => ({ mistakes: m, assisted: false, strokes }))
+  it('dense characters may average more mistakes and still qualify / rate Good', () => {
+    expect(qualifiedWrite(all(3, 11))).toBe(true)       // 11-15 strokes: allowance 3
+    expect(qualifiedWrite(all(4, 11))).toBe(false)
+    expect(qualifiedWrite(all(4, 16))).toBe(true)       // 16-20 strokes: allowance 4
+    expect(qualifiedWrite(all(3, 10))).toBe(false)      // 6-10 strokes: allowance 2, the old limit
+    expect(gradeCharacter(all(4, 16))).toBe(Rating.Good)
+    expect(gradeCharacter(all(5, 16))).toBe(Rating.Hard)
+    expect(gradeCharacter(all(8, 16))).toBe(Rating.Hard)
+    expect(gradeCharacter(all(9, 16))).toBe(Rating.Again)
+    expect(gradeCharacter(all(3, 4))).toBe(Rating.Hard)  // few strokes: the old gentle rule
+  })
+  it('the reducer keeps the stroke count on each rep and qualifies by it', () => {
+    let s = init([wr('燒')])
+    s = run(s, ...times(5, { type: 'WRITE_REP', mistakes: 4, assisted: false, strokes: 16 }))
+    expect(s.writes[0].reps.every((r) => r.strokes === 16)).toBe(true)
+    expect(s.writes[0].qualified).toBe(true)
+    let t = init([wr('燒')])
+    t = run(t, ...times(5, rep(4)))                        // no stroke count (old clients / saved runs): the old limit
+    expect(t.writes[0].qualified).toBe(false)
+    expect(t.writes[0].reps[0]).toEqual({ mistakes: 4, assisted: false })
+  })
+})
+
 describe('scoring rules', () => {
   it('qualifies with >= 3 unassisted reps and mean mistakes <= 2', () => {
     const reps = (...ms: [number, boolean?][]) => ms.map(([mistakes, assisted]) => ({ mistakes, assisted: !!assisted }))

@@ -284,7 +284,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   // One finished character write of the word being written. The last one resolves the step: the results of its
   // characters (XP included) are read from the reducer here so the profile, mastery and XP writes use exactly what
   // the runner decided.
-  const onWriteRep = useCallback((mistakes: number, assisted: boolean) => {
+  const onWriteRep = useCallback((mistakes: number, assisted: boolean, strokes?: number) => {
     const s = latest.current
     const cur = s.current
     if (!cur || !isWriteStep(cur) || s.status !== 'asking' || s.phase !== 'practice') return
@@ -292,7 +292,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     const key = `${s.restarts}:${cur.id}:${at.rep + 1}:${at.ci}`
     if (repKey.current === key) return
     repKey.current = key
-    const action = { type: 'WRITE_REP' as const, mistakes, assisted, now: Date.now() }
+    const action = { type: 'WRITE_REP' as const, mistakes, assisted, strokes, now: Date.now() }
     const next = runReducer(s, action)
     dispatch(action)
     for (const result of next.writes.slice(s.writes.length)) {
@@ -565,7 +565,7 @@ function WriteView({ step, state, frame, autoPlay, onRep, onSkip, onContinue }: 
   state: RunState
   frame: Omit<ComponentProps<typeof StepFrame>, 'children' | 'footer'>
   autoPlay: boolean
-  onRep: (mistakes: number, assisted: boolean) => void
+  onRep: (mistakes: number, assisted: boolean, strokes?: number) => void
   onSkip: (rest: boolean) => void
   onContinue: () => void
 }) {
