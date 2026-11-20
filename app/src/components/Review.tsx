@@ -21,12 +21,15 @@ import { GoalRecap } from './DailyGoal'
 import { Choice } from './exercises/Choice'
 import type { ExerciseProps } from './exercises/common'
 import { Flashcard } from './exercises/Flashcard'
+import { CheckedCard } from './exercises/CheckedCard'
 import { Speak } from './exercises/Speak'
 import { SpeakSentence } from './exercises/SpeakSentence'
 import { Write } from './exercises/Write'
 import { tr } from '../lib/i18n'
 import { STUDY } from '../lib/l10n/study'
 
+/** Skills whose flip card is graded by the student (a self-mark). */
+const SELF_MARKED = new Set(['recognition', 'recall', 'listening'])
 const EXERCISE: Record<Skill, (p: ExerciseProps) => ReactNode> = {
   recognition: Flashcard,
   recall: Flashcard,
@@ -254,7 +257,9 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
     )
   }
 
-  const Exercise = EXERCISE[card.skill]
+  // Mixed sessions (Review, Weak words) check the flashcard skills with a question instead of a self-mark; only the
+  // Flashcards drill keeps the flip card.
+  const Exercise = !exercise && SELF_MARKED.has(card.skill) ? CheckedCard : EXERCISE[card.skill]
 
   return (
     <section className="review">

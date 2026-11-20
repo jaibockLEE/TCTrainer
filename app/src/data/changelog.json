@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-11-20",
+    "title": "Review checks your answers",
+    "items": [
+      "Review and Weak words no longer ask you to mark yourself on flashcards; they ask a question the app checks instead.",
+      "Read the characters and pick the meaning, listen and pick the meaning, or read the meaning and pick the characters.",
+      "The Flashcards practice still works the usual way."
+    ],
+    "zh": {
+      "title": "複習會檢查你的答案",
+      "items": [
+        "複習和易錯字不再要你自己判斷字卡答對沒有，改成由 App 檢查的題目。",
+        "看字選意思、聽音選意思，或看意思選中文字。",
+        "字卡練習照舊。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-18",
     "title": "Speaking knows more sounds",
     "items": [

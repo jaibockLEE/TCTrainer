@@ -40,6 +40,21 @@ export function pinyinTilesFor(w: Word): string[] {
   return pinyinTileBank(displayPinyin(w), neighbors(w).slice(0, 60).map(displayPinyin), Math.random, inventory)
 }
 
+/**
+ * Four Chinese options for "Which is the Chinese for this?": the word and other words from nearby lessons, words of
+ * the same length first (so the answer can't be spotted by its length), then any others if there are too few.
+ */
+export function hanziOptions(w: Word): string[] {
+  const len = [...w.hanzi].length
+  const near = neighbors(w).filter((x) => x.english !== w.english)
+  const options = new Set([w.hanzi])
+  for (const x of [...near.filter((x) => [...x.hanzi].length === len), ...near]) {
+    if (options.size >= 4) break
+    options.add(x.hanzi)
+  }
+  return shuffle([...options])
+}
+
 /** Four English options: the answer and meanings of other words, mostly from nearby lessons. */
 export function meaningOptions(w: Word): string[] {
   const options = new Set([w.english])

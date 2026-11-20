@@ -324,6 +324,7 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 }
 .choice:disabled { opacity: 1; cursor: default; }
 .choice .reading { font-size: 1.15rem; }
+.choice .choice-hanzi { font-size: 1.35rem; }
 .choice-key {
   flex-shrink: 0; width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center;
   background: var(--surface-2); color: var(--muted); font-size: 0.8rem;

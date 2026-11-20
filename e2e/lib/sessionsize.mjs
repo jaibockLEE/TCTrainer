@@ -84,15 +84,28 @@ async function setSize(page, value) {
   await toStudy(page)
 }
 
-/** Answers flashcards "I knew it" until the session ends (at most `max`). */
+/** The English meanings of the words written with these characters (a Review question shows the characters). */
+const meaningsOf = (hanzi) => WORDS.filter((w) => w.hanzi === hanzi).map((w) => w.english)
+
+/**
+ * Answers one checked Review question right (Review checks the flashcard skills with a question instead of a self-mark;
+ * the seeded cards are recognition: the characters, pick the meaning), then Next. False when no question is showing.
+ */
+async function answerRight(page) {
+  if (!(await page.$('section.review [data-checked-skill] .choice'))) return false
+  const hanzi = await text(page, 'section.review [data-checked-skill] .hanzi')
+  const ok = meaningsOf(hanzi)
+  const i = await page.$$eval('section.review .choices .choice', (bs, ok) => bs.findIndex((b) => ok.includes(b.lastElementChild?.textContent ?? '')), ok)
+  await (await page.$$('section.review .choices .choice'))[Math.max(0, i)].click()
+  await page.waitForSelector('section.review button.show', { timeout: 5000 })
+  await page.click('section.review button.show')
+  await page.waitForFunction(() => !document.querySelector('.choice.right'), { timeout: 5000 }).catch(() => {})
+  return true
+}
+
+/** Answers Review questions right until the session ends (at most `max`). */
 async function answerAll(page, max) {
-  for (let i = 0; i < max; i++) {
-    if (!(await page.$('section.review button.show'))) break
-    await page.click('section.review button.show')
-    await page.waitForSelector('.answer-yes', { timeout: 5000 })
-    await page.click('.answer-yes')
-    await page.waitForFunction(() => !document.querySelector('.answer-yes'), { timeout: 5000 }).catch(() => {})
-  }
+  for (let i = 0; i < max; i++) if (!(await answerRight(page))) break
   await page.waitForSelector('section.review-done', { timeout: 8000 })
 }
 
@@ -120,6 +133,14 @@ export async function sessionSize() {
   await startDue(page)
   const c10 = await count(page)
   check('with 10 per session the review takes 10 ("10 left")', c10 === '10 left', c10)
+  // Review is checked by the app: a flashcard skill is a question with four answers, never a "Knew it / Not yet" self-mark.
+  const q = await page.evaluate(() => ({
+    skill: document.querySelector('section.review [data-checked-skill]')?.getAttribute('data-checked-skill'),
+    choices: document.querySelectorAll('section.review .choices .choice').length,
+    prompt: document.querySelector('section.review .prompt')?.textContent,
+    selfMark: !!document.querySelector('section.review .answer-yes, section.review .card.flip') || [...document.querySelectorAll('section.review button')].some((b) => /Show answer|Knew it|Not yet/.test(b.textContent)),
+  }))
+  check('Review: a flashcard word is a checked question (characters, pick the meaning from 4), not a self-mark', q.skill === 'recognition' && q.choices === 4 && q.prompt === 'What does this mean?' && !q.selfMark, JSON.stringify(q))
   await answerAll(page, 12)
   const more = await page.$$eval('section.review-done button', (b) => b.map((x) => x.textContent))
   check('after the batch "Keep practicing" is offered', more.includes('Keep practicing'), JSON.stringify(more))
@@ -165,6 +186,7 @@ export async function sessionSize() {
   const zhButton = await startDue(zh)
   const zhCount = await count(zh)
   check('zh: the review button counts every due word and the session says 還有 30 個', zhButton === `複習 ${DUE} 個到期單字` && zhCount === '還有 30 個', `${zhButton} / ${zhCount}`)
+  check('zh: the checked Review question asks 這是什麼意思？', (await text(zh, 'section.review [data-checked-skill] .prompt')) === '這是什麼意思？', (await text(zh, 'section.review .prompt')) ?? '')
   await zh.close()
   await zhCtx.close()
 }
