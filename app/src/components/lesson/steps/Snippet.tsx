@@ -1,5 +1,6 @@
 // The lines a comprehension question is about, shown above it as speech bubbles (cf. Duolingo Stories): speaker,
-// Chinese, a play button per line and "play these lines"; the asked lines are marked. "Show the whole dialogue" expands
+// Chinese, a play button per line and "play these lines" (which also runs by itself when the question comes up, with the
+// autoplay setting); the asked lines are marked. "Show the whole dialogue" expands
 // the full dialogue in place (the step and the run are untouched). Before grading only the Chinese shows (the READING
 // RULE in common.tsx: no pinyin, and no English, which would answer English questions); after grading each line's
 // reading and English are revealed, as the other steps reveal theirs. "Who said …?": the asked line's speaker is a "?"
@@ -10,6 +11,7 @@ import type { ExerciseStep } from '../../../lib/lesson/steps'
 import type { DialogueLine, LessonFile } from '../../../lib/lesson/types'
 import { comprehensionSnippet, type SnippetLine } from '../../../lib/lesson/snippet'
 import { LESSON_STEP as T } from '../../../lib/l10n/lesson'
+import { useSettings } from '../../../lib/settings'
 import { Reading } from '../../Reading'
 import { showReading } from './reading'
 import { Hanzi } from './common'
@@ -17,7 +19,15 @@ import { Hanzi } from './common'
 type Step = Extract<ExerciseStep, { type: 'comprehension' }>
 const lineText = (l: DialogueLine) => l.tts ?? l.hanzi
 
-export function Snippet({ step, lesson, player, graded }: { step: Step; lesson: LessonFile; player: ClipPlayer; graded: boolean }) {
+export function Snippet({ step, lesson, player, graded, autoPlay = false }: {
+  step: Step
+  lesson: LessonFile
+  player: ClipPlayer
+  graded: boolean
+  /** Host permission to play the lines on mount (StepProps.autoPlay); the "play audio" setting must be on too. */
+  autoPlay?: boolean
+}) {
+  const { autoplay } = useSettings()
   const snip = comprehensionSnippet(lesson, step, graded)
   const [expanded, setExpanded] = useState(false)
   const [active, setActive] = useState<string | null>(null)
@@ -50,6 +60,31 @@ export function Snippet({ step, lesson, player, graded }: { step: Step; lesson: 
     setPlayingAll(false)
   }, [player])
 
+  // "Play these lines": every line in order, the one playing marked (st-snip-active, aria-current).
+  const playAll = useCallback((list: readonly DialogueLine[]) => {
+    const id = ++token.current
+    player.stop()
+    setPlayingAll(true)
+    player.playSequence(list.map((l) => ({ ref: l.audio, text: lineText(l) })), (i) => { if (id === token.current) setActive(list[i]?.id ?? null) })
+      .catch(() => {})
+      .then(() => {
+        if (id !== token.current) return
+        setActive(null)
+        setPlayingAll(false)
+      })
+  }, [player])
+
+  // The question comes up playing its lines once, like every listening step (useClip): when the host allows it
+  // (autoPlay: after the first tap) and the "play audio" setting is on. Mount-only; the learner can answer at any time,
+  // which stops it (below and in the host), and replay with "Play these lines" or a line's ▶.
+  useEffect(() => {
+    if (autoPlay && autoplay && !graded && snip) playAll(snip.lines.map((s) => s.line))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Answered: stop at once, so the verdict sound is heard.
+  useEffect(() => { if (graded) stop() }, [graded, stop])
+
   if (!snip) return null
   const reading = showReading(step, graded)
 
@@ -62,24 +97,10 @@ export function Snippet({ step, lesson, player, graded }: { step: Step; lesson: 
     player.play(l.audio, lineText(l)).then(done, done)
   }
 
-  const playAll = () => {
-    const id = ++token.current
-    player.stop()
-    setPlayingAll(true)
-    const list = lines.map((s) => s.line)
-    player.playSequence(list.map((l) => ({ ref: l.audio, text: lineText(l) })), (i) => { if (id === token.current) setActive(list[i]?.id ?? null) })
-      .catch(() => {})
-      .then(() => {
-        if (id !== token.current) return
-        setActive(null)
-        setPlayingAll(false)
-      })
-  }
-
   return (
     <section className="st-snip" aria-label={T.source} data-testid="snippet" data-expanded={expanded ? 'true' : undefined}>
       <div className="st-snip-bar">
-        <button type="button" className="secondary st-snip-playall" onClick={playingAll ? stop : playAll} aria-pressed={playingAll}>
+        <button type="button" className="secondary st-snip-playall" onClick={playingAll ? stop : () => playAll(lines.map((s) => s.line))} aria-pressed={playingAll}>
           {playingAll ? T.stop : expanded ? T.playWhole : T.playLines}
         </button>
         {!snip.whole && (

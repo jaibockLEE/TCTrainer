@@ -111,6 +111,55 @@ describe('sfx', () => {
     await Promise.resolve()
   })
 
+  it('a context that resumes later (iOS) plays the sound once it runs, not on a frozen clock', async () => {
+    let release!: () => void
+    class Slow extends FakeCtx {
+      resume = vi.fn(() => new Promise<void>((r) => { release = () => { this.state = 'running'; r() } }))
+    }
+    g.AudioContext = Slow
+    const { playSfx } = await load()
+    playSfx('correct')
+    expect(instances[0].resume).toHaveBeenCalled()
+    expect(instances[0].oscillators).toHaveLength(0)
+    release()
+    await Promise.resolve(); await Promise.resolve()
+    expect(instances[0].oscillators.length).toBeGreaterThan(0)
+  })
+
+  it('drops a sound whose context only resumes much later (no stale chime at a later tap)', async () => {
+    let release!: () => void
+    class Slow extends FakeCtx {
+      resume = vi.fn(() => new Promise<void>((r) => { release = () => { this.state = 'running'; r() } }))
+    }
+    g.AudioContext = Slow
+    const now = vi.spyOn(Date, 'now')
+    try {
+      now.mockReturnValue(1000)
+      const { playSfx } = await load()
+      playSfx('wrong')
+      now.mockReturnValue(1000 + 5000)
+      release()
+      await Promise.resolve(); await Promise.resolve()
+      expect(instances[0].oscillators).toHaveLength(0)
+    } finally { now.mockRestore() }
+  })
+
+  it('keeps resuming the context on gestures after iOS suspends it again', async () => {
+    g.AudioContext = FakeCtx
+    const handlers = new Map<string, () => void>()
+    g.addEventListener = (e: string, h: () => void) => { handlers.set(e, h) }
+    const removed = vi.fn()
+    g.removeEventListener = removed
+    await load()
+    handlers.get('pointerdown')!()
+    expect(instances[0].state).toBe('running')
+    expect(removed).not.toHaveBeenCalled()
+    instances[0].state = 'interrupted'
+    handlers.get('touchend')!()
+    expect(instances[0].resume).toHaveBeenCalledTimes(2)
+    expect(instances[0].state).toBe('running')
+  })
+
   it('creates and resumes the context on the first user gesture', async () => {
     g.AudioContext = FakeCtx
     const handlers = new Map<string, () => void>()

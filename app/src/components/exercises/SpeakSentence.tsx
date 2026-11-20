@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { playSfx } from '../../lib/sfx'
 import { getClipPlayer, type ClipPlayer } from '../../lib/lesson/clips'
 import { gradeSpeakLine, type SpeakResponse, type Verdict } from '../../lib/lesson/grade'
 import type { ExerciseStep } from '../../lib/lesson/steps'
@@ -41,6 +42,14 @@ export function SpeakSentence({ item, onFinish, onSkip }: {
   }, [lesson])
 
   const answer = (r: unknown) => setVerdict(gradeSpeakLine(step, r as SpeakResponse))
+  // The verdict sound, once, as the guided lesson's sheet plays it for this same step: the chime for a pass, the soft
+  // "not quite" otherwise. The ref keeps strict mode's second effect run from playing it twice.
+  const sounded = useRef<Verdict | null>(null)
+  useEffect(() => {
+    if (!verdict || sounded.current === verdict) return
+    sounded.current = verdict
+    playSfx(verdict.correct ? 'correct' : 'wrong')
+  }, [verdict])
   // Once graded, say the line again (after the verdict), like every other exercise.
   useEffect(() => {
     if (!verdict || !player) return

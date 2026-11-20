@@ -9,12 +9,13 @@ import {
 
 type Step = Extract<ExerciseStep, { type: 'translate-choice' }>
 
-export function TranslateChoice({ step, lesson, player, onAnswer, feedback }: StepProps<Step>) {
+export function TranslateChoice({ step, lesson, player, onAnswer, feedback, autoPlay = true }: StepProps<Step>) {
   const line = findLine(lesson, step.lineId)
   const elapsed = useStopwatch()
   const focusRef = usePromptFocus()
-  // Text is on screen, so no auto-play: the student may listen on request.
-  const clip = useClip(player, line?.audio, line?.tts ?? step.hanzi, false)
+  // The line is read and heard: it plays once when the question comes up (autoplay setting), as the other
+  // comprehension steps do; hearing the Chinese does not give the English answer away. Replay on request.
+  const clip = useClip(player, line?.audio, line?.tts ?? step.hanzi, autoPlay)
   return (
     <div className="st">
       <Prompt focusRef={focusRef}>{T.translate}</Prompt>

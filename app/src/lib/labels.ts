@@ -661,11 +661,13 @@ export const ALMOST = L({
   title: 'So close!',
   tones: 'The words are right. Check one or two tones.',
   order: 'Nearly there. One word is off or out of place.',
+  shuffled: 'All the right words. Check the order.',
   tryAgain: 'Try again',
 } as const, {
   title: '好接近了！',
   tones: '音都對了，再檢查一兩個聲調。',
   order: '差一點！有一個詞不對或位置不對。',
+  shuffled: '詞都對了，再檢查一下順序。',
   tryAgain: '再試一次',
 })
 

@@ -314,6 +314,8 @@ export const LESSON_STEP = L({
   replayAudio: 'Replay audio',
   playSlowly: 'Play slowly',
   showText: 'Show text',
+  /** After "Show text": revealing the words of a listening question earns that answer no XP (lib/lesson/xp.ts xpFor hintsUsed). */
+  showTextSub: '(no XP)',
   correct: 'correct',
   incorrect: 'incorrect',
   punctuation: 'punctuation mark',
@@ -369,6 +371,7 @@ export const LESSON_STEP = L({
   replayAudio: '重播音訊',
   playSlowly: '慢速播放',
   showText: '顯示文字',
+  showTextSub: '（不給 XP）',
   correct: '正確',
   incorrect: '錯誤',
   punctuation: '標點符號',

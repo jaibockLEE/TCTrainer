@@ -264,11 +264,18 @@ export function ClipControls({ clip }: { clip: ReturnType<typeof useClip> }) {
   )
 }
 
-/** "Show text" button and the revealed transcript for listening steps. */
+/**
+ * "Show text (no XP)" button and the revealed transcript for listening steps. The button says what it costs, like
+ * "Remind me (no heart lost, but no XP)": the answer is still graded, but earns no XP (meta.hintsUsed). Never shown by itself.
+ */
 export function TextHint({ hint, children }: { hint: ReturnType<typeof useTextHint>; children: ReactNode }) {
   return (
     <div className="st-hint">
-      {hint.available && <button type="button" className="secondary st-hint-btn" onClick={hint.reveal}>{T.showText}</button>}
+      {hint.available && (
+        <button type="button" className="secondary st-hint-btn" data-testid="show-text" onClick={hint.reveal}>
+          {T.showText} <span className="st-remind-sub">{T.showTextSub}</span>
+        </button>
+      )}
       {hint.shown && <div className="st-transcript" role="note">{children}</div>}
     </div>
   )

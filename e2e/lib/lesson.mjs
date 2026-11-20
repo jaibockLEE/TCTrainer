@@ -8,7 +8,7 @@ import { hearts } from './hearts.mjs'
 import { practiceSounds } from './practicesfx.mjs'
 import { pinyinPick } from './pinyinpick.mjs'
 import { lessonChinese } from './lessonzh.mjs'
-import { comprehensionSnippetChecks } from './comprehension.mjs'
+import { comprehensionSnippetChecks, wordOrderChecks } from './comprehension.mjs'
 import { badgePlaced, tierOf } from './streak.mjs'
 
 // ---- dialogue + audio checks -----------------------------------------------------
@@ -621,6 +621,8 @@ await page.click('.guided-card .primary')
   await page.close()
   // Comprehension questions show the lines they ask about (a seeded run of Book 1 Lesson 1, built on the run R1 saved).
   await comprehensionSnippetChecks(ctx, speakRow)
+  // The listening word order's "Show text (no XP)", and right words in the wrong order getting "So close!".
+  await wordOrderChecks(ctx, speakRow)
   // A fresh browser context: in this one the lesson's words are already known, so there would be no new-word drills.
   const fresh = await browser.createBrowserContext()
   await pinyinPick(fresh)

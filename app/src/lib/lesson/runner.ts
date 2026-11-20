@@ -36,7 +36,7 @@ export interface RunVerdict {
   /** speak-line: the speech score and whether it earned partial credit (not correct, no heart lost, partial XP). */
   score?: number; partial?: boolean
   /** A wrong answer that was nearly right (grade.ts Verdict.almost): the first one on a showing earns another try. */
-  almost?: 'tones' | 'order'
+  almost?: 'tones' | 'order' | 'shuffled'
 }
 
 /** Steps whose nearly right answers get one more try (status 'almost'): pinyin built from tiles, and word order. */
@@ -105,6 +105,11 @@ export interface RunState {
    * Reset when the run moves to another step. Optional: runs saved before this have none (= false).
    */
   almostUsed?: boolean
+  /**
+   * The "almost" answer of this showing was given with a hint taken ("Show text"): the second try earns no XP either,
+   * even though the step is shown afresh. Only read while `almostUsed`. Optional (older saved runs: false).
+   */
+  almostHinted?: boolean
   /**
    * Hearts left, a cracked one still counting: maxHearts - floor(mistakes / 2). Never Infinity (not JSON-safe): when hearts do
    * not apply, `heartsEnabled` is false.
@@ -374,9 +379,10 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       const { correct, ms, verdict } = action.result
       // Nearly right, and this showing has not had its second chance: nothing counts yet, the step is asked again.
       if (!correct && verdict.almost && !state.almostUsed && almostStep(step)) {
-        return { ...state, status: 'almost', verdict, almostUsed: true }
+        return { ...state, status: 'almost', verdict, almostUsed: true, almostHinted: action.result.hintsUsed ?? false }
       }
-      const hintsUsed = action.result.hintsUsed ?? false
+      // A hint taken on the "almost" try of this showing still counts on its second try.
+      const hintsUsed = (action.result.hintsUsed ?? false) || (!!state.almostUsed && !!state.almostHinted)
       const cap = heartCostFor(step)
       const cost = !correct && state.heartsEnabled ? Math.min(action.result.heartCost ?? cap, cap) : 0
       const canRetry = !correct && step.type !== 'speak-line' && step.attempt < MAX_RETRIES
