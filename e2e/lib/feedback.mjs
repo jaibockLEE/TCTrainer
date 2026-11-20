@@ -128,7 +128,7 @@ export async function feedback() {
     await page.close()
   }
 
-  // ---- the owner-only "most active learners" prompt that leads here (activePrompt.mjs) ----------------------------------
+  // ---- the Friday "most active learners" prompt that leads here (activePrompt.mjs) --------------------------------------
   await activePrompt()
 
   // 429 and 503 are what this suite asks the fake server for: the browser logs them as console errors, which is expected here.

@@ -132,7 +132,8 @@ export async function checkDayComplete(now = new Date()): Promise<Completion | n
   return { stats: await dayStats(now, day.lessonMs ?? 0), streak, earnedFreeze: streak.freezes > before.freezes, goalXp }
 }
 
-async function countedDays(): Promise<Set<string>> {
+/** The dates that count for the streak (lib/streak.ts dayCounts over db.days); also used by the active-learner prompt. */
+export async function countedDays(): Promise<Set<string>> {
   return new Set((await db.days.toArray()).filter(dayCounts).map((d) => d.date))
 }
 

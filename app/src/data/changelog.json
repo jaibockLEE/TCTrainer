@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-11-20",
+    "title": "A Friday thank-you",
+    "items": [
+      "On Fridays, learners who studied on at least 3 days that week may be asked once for their feedback.",
+      "It shows at most once a week, and \"Maybe later\" is always fine."
+    ],
+    "zh": {
+      "title": "星期五的感謝",
+      "items": [
+        "每到星期五，這一週至少學習了 3 天的學習者，可能會收到一次意見邀請。",
+        "每週最多出現一次，選「下次再說」也完全沒問題。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-20",
     "title": "Strokes checked more kindly",
     "items": [
       "Writing accepts strokes that are a little off in place, shape or length, especially when you write with a finger on a phone.",

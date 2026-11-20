@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { activePromptAudience, markShown, otherDialogOpen, promptDisabledForTests, shouldShowActivePrompt, shownThisLaunch } from '../lib/activePrompt'
+import {
+  activeDaysIn, activePromptAudience, isPromptDay, localDate, markShown, otherDialogOpen, promptDisabledForTests, promptNow, readShownOn,
+  shouldShowActivePrompt, shownThisLaunch, writeShownOn,
+} from '../lib/activePrompt'
 import { useAuth } from '../lib/auth'
-import { streakNow } from '../lib/goal'
+import { countedDays, streakNow } from '../lib/goal'
 import { tr } from '../lib/i18n'
 import { prefersReducedMotion } from './xpView'
 import './activePrompt.css'
@@ -15,27 +18,42 @@ const EXIT_MS = 240
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 /**
- * "You're one of our most active learners!" A warm dialog asking for feedback, once per launch on the Study screen's Today part.
- * Who sees it: lib/activePrompt.ts (for now only the owner's account). `active`: Today is on screen and loaded.
+ * "You're one of our most active learners!" A warm dialog asking for feedback on the Study screen's Today part: on Fridays,
+ * once a week, for signed-in learners who studied on 3 of the last 7 days (the rule: lib/activePrompt.ts).
+ * `active`: Today is on screen and loaded.
  */
 export function ActivePrompt({ active, onFeedback }: { active: boolean; onFeedback: () => void }) {
   const auth = useAuth()
-  const audience = activePromptAudience(auth)
+  const [activeDays, setActiveDays] = useState<number | undefined>(undefined)
+  const audience = activePromptAudience({ status: auth.status, activeDays })
   const [open, setOpen] = useState(false)
+  const signedIn = auth.status === 'signed-in'
 
-  // Wait until the screen has settled, then open if nothing else is modal; otherwise look again a moment later.
+  // The studied days in the window, read again each time Today appears while signed in on the prompt's day (until it is shown).
+  useEffect(() => {
+    if (!active || !signedIn || shownThisLaunch() || promptDisabledForTests()) return
+    const now = promptNow()
+    if (!isPromptDay(now)) return
+    let live = true
+    countedDays().then((c) => { if (live) setActiveDays(activeDaysIn(c, localDate(now))) }).catch(() => {})
+    return () => { live = false }
+  }, [active, signedIn])
+
+  // Wait until the screen has settled, then open if nothing else is modal; while another dialog is open, look again later.
   useEffect(() => {
     if (open || !active || audience !== 'yes' || shownThisLaunch() || promptDisabledForTests()) return
     let timer = 0
     const tryOpen = () => {
-      if (shouldShowActivePrompt({ status: auth.status, role: auth.role, shownThisLaunch: shownThisLaunch(), onStudyToday: true, blocked: otherDialogOpen() })) {
+      const now = promptNow()
+      if (shouldShowActivePrompt({ status: auth.status, activeDays, now, lastShownOn: readShownOn(), shownThisLaunch: shownThisLaunch(), onStudyToday: true, blocked: otherDialogOpen() })) {
         markShown()
+        writeShownOn(localDate(now)) // once a week, whatever the learner does next
         setOpen(true)
-      } else if (!shownThisLaunch()) timer = window.setTimeout(tryOpen, RETRY_MS)
+      } else if (!shownThisLaunch() && otherDialogOpen()) timer = window.setTimeout(tryOpen, RETRY_MS)
     }
     timer = window.setTimeout(tryOpen, SETTLE_MS)
     return () => clearTimeout(timer)
-  }, [open, active, audience, auth.status, auth.role])
+  }, [open, active, audience, auth.status, activeDays])
 
   if (!open) return null
   // On <body>, so nothing the Study screen does to fit its content can move or clip the dialog.
@@ -51,7 +69,7 @@ function PromptDialog({ onClose, onFeedback }: { onClose: () => void; onFeedback
 
   useEffect(() => {
     let live = true
-    streakNow(new Date()).then((s) => { if (live) setStreak(s.streak) }).catch(() => {})
+    streakNow(promptNow()).then((s) => { if (live) setStreak(s.streak) }).catch(() => {})
     return () => { live = false }
   }, [])
 

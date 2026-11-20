@@ -105,13 +105,17 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   wrapping (e2e runs in English); add Chinese checks to the screen's suite. Lesson content is not translated. All Chinese copy
   is AI-written and not proofread. Help guides have their own language: `guides.json` + `guides.zh-TW.json` (English | 中文
   switch on the Help page; Chinese falls back to English until generated with `npm run guides -- --lang=zh-TW`).
-- **"Most active learners" feedback prompt** (owner-only test, no changelog entry): `components/ActivePrompt.tsx` (+ `activePrompt.css`,
-  inline SVG/CSS art), mounted by `Home.tsx` on the Today part; once per launch (module state, so every page load), ~0.8 s after
-  Study is ready, never over another `aria-modal` dialog/onboarding/update; "Give feedback" opens the Feedback view. **Who sees it**
-  is the pure `activePromptAudience` in `lib/activePrompt.ts` (today: signed in with server role `super`; `'wait'` while loading):
-  widen the audience there (the hook-point comment suggests XP/active-day rules). e2e: `e2e/lib/activePrompt.mjs`, run by the
-  `feedback` suite; `newPage` sets `window.__TCT_ACTIVE_PROMPT__ = false` (honoured on localhost only) unless `activePrompt: true`,
-  so other suites that sign in as the owner are not interrupted.
+- **"Most active learners" feedback prompt**: `components/ActivePrompt.tsx` (+ `activePrompt.css`, inline SVG/CSS art), mounted by
+  `Home.tsx` on the Today part, ~0.8 s after Study is ready, never over another `aria-modal` dialog/onboarding/update; "Give
+  feedback" opens the Feedback view. **The rule** (all pure and unit-tested in `lib/activePrompt.ts`; change it there: constants
+  `ACTIVE_DAYS_NEEDED` = 3, `WINDOW_DAYS` = 7, `PROMPT_WEEKDAY` = 5, `activePromptAudience`, `isPromptDay`, `alreadyShown`,
+  `shouldShowActivePrompt`): any signed-in account (any role) that studied on at least 3 of the last 7 local days (today + 6 before;
+  a studied day = counts for the streak, `goal.ts countedDays`/`streak.ts dayCounts`), only on Fridays (local `getDay() === 5`), once
+  a week: opening it stores the date in localStorage `tctrainer.activePrompt.shownOn` and it does not open again on that date or
+  within the 6 days after (plus a once-per-launch module flag). Signed out never; `'wait'` while auth or the day count loads.
+  e2e: `e2e/lib/activePrompt.mjs`, run by the `feedback` suite; it sets "today" via `window.__TCT_NOW__` (ISO string, read by
+  `promptNow()`, localhost only) and seeds complete days into IndexedDB `days`. `newPage` sets `window.__TCT_ACTIVE_PROMPT__ = false`
+  (localhost only) unless `activePrompt: true`, so other suites that sign in are not interrupted.
 - Don't add heavy dependencies to the root or `app/` `package.json` (Cloudflare installs the root;
   Chromium/puppeteer lives only in `e2e/`).
 

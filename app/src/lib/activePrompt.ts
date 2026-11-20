@@ -1,32 +1,65 @@
-// "You're one of our most active learners" feedback prompt (components/ActivePrompt.tsx), an owner-only test for now.
+// "You're one of our most active learners" feedback prompt (components/ActivePrompt.tsx).
 //
-// WHO sees it is decided here, in one pure function, so the audience is easy to widen later. Today: only a signed-in account
-// whose server role is 'super' (the owner). Nobody signed out, nobody while the session or role is still loading, nobody on an
-// older server that sends no role.
-//
-// HOOK POINT for "very active users": add a rule to `activePromptAudience` (and pass the numbers in `ActiveAudienceInput`),
-// for example `|| (input.weekXp >= 500 && input.activeDays >= 5)` from the Friends `BoardMe.week` or the local XP/streak.
-// Keep returning 'wait' while any number it needs is still loading, so the prompt never flashes in and out.
-import type { AuthStatus, Role } from './auth'
+// THE RULE (all pure functions below, unit-tested in activePrompt.test.ts):
+//  - WHO: any signed-in account (any role) that studied on at least ACTIVE_DAYS_NEEDED of the last WINDOW_DAYS days (today and
+//    the 6 days before, local dates). A studied day is a day that counts for the streak (lib/streak.ts dayCounts over db.days,
+//    the same rule as the Study week strip; read with lib/goal.ts countedDays). Signed out: never. While the session or the day
+//    count is still loading: 'wait' (never flash).
+//  - WHEN: only on PROMPT_WEEKDAY (Friday, local time), when Study > Today appears (after its settle delay, never over another
+//    dialog).
+//  - ONCE: when it opens, today's date is stored in localStorage (SHOWN_KEY). It does not open again on that date, nor within the
+//    6 days after (so once a week), whatever the learner did with it. A module flag also keeps it to once per launch.
+// To change the rule: edit the constants, `activePromptAudience` (who) or `isPromptDay` (when).
+import type { AuthStatus } from './auth'
+import { addDays } from './streak'
+
+/** Studied days needed in the window. */
+export const ACTIVE_DAYS_NEEDED = 3
+/** The window: today and the days before it. */
+export const WINDOW_DAYS = 7
+/** Date.getDay(): 5 = Friday. */
+export const PROMPT_WEEKDAY = 5
+/** localStorage: the local date ('YYYY-MM-DD') the prompt last opened. */
+export const SHOWN_KEY = 'tctrainer.activePrompt.shownOn'
 
 export interface ActiveAudienceInput {
   status: AuthStatus
-  /** The account's server role (GET /api/account/me); undefined while loading, signed out, or on servers that predate it. */
-  role?: Role
+  /** Studied days in the window (activeDaysIn); undefined while still being read. */
+  activeDays?: number
 }
 
 /** 'yes' / 'no', or 'wait' while the answer is not known yet (the caller must not show anything and must not give up). */
 export type Audience = 'yes' | 'no' | 'wait'
 
-export function activePromptAudience({ status, role }: ActiveAudienceInput): Audience {
+export function activePromptAudience({ status, activeDays }: ActiveAudienceInput): Audience {
   if (status === 'loading') return 'wait'
   if (status !== 'signed-in') return 'no'
-  // A signed-in answer always carries the role it came with; no role = an older server: not the owner as far as we know.
-  return role === 'super' ? 'yes' : 'no'
+  if (activeDays === undefined) return 'wait'
+  return activeDays >= ACTIVE_DAYS_NEEDED ? 'yes' : 'no'
+}
+
+/** How many of the WINDOW_DAYS days ending on `todayStr` (inclusive) are in `counted`. */
+export function activeDaysIn(counted: Set<string>, todayStr: string): number {
+  let n = 0
+  for (let i = 0; i < WINDOW_DAYS; i++) if (counted.has(addDays(todayStr, -i))) n++
+  return n
+}
+
+/** Whether `date` (local time) is the prompt's weekday. */
+export const isPromptDay = (date: Date): boolean => date.getDay() === PROMPT_WEEKDAY
+
+/** Whether it already opened today or within the 6 days before (a date after today, from a changed clock, counts as shown too). */
+export function alreadyShown(lastShownOn: string | null | undefined, todayStr: string): boolean {
+  if (!lastShownOn || !/^\d{4}-\d{2}-\d{2}$/.test(lastShownOn)) return false
+  return lastShownOn >= addDays(todayStr, -(WINDOW_DAYS - 1))
 }
 
 export interface ShowInput extends ActiveAudienceInput {
-  /** Already shown in this launch (page load): never twice, also not after "Maybe later". */
+  /** Now (local time); see promptNow. */
+  now: Date
+  /** The stored date of the last showing (SHOWN_KEY), if any. */
+  lastShownOn: string | null
+  /** Already shown in this launch (page load): never twice. */
   shownThisLaunch: boolean
   /** The Study screen's Today part is on screen and has loaded. */
   onStudyToday: boolean
@@ -36,24 +69,50 @@ export interface ShowInput extends ActiveAudienceInput {
 
 /** True when the prompt should open now. */
 export function shouldShowActivePrompt(i: ShowInput): boolean {
-  return !i.shownThisLaunch && i.onStudyToday && !i.blocked && activePromptAudience(i) === 'yes'
+  return !i.shownThisLaunch && i.onStudyToday && !i.blocked && isPromptDay(i.now)
+    && !alreadyShown(i.lastShownOn, localDate(i.now)) && activePromptAudience(i) === 'yes'
 }
 
-// ---- once per launch -----------------------------------------------------------------------------
+/** 'YYYY-MM-DD' in local time (the same as db.today, kept here so this file stays free of the database). */
+export function localDate(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+// ---- once a week: the stored date ---------------------------------------------------------------
+export function readShownOn(): string | null {
+  try { return localStorage.getItem(SHOWN_KEY) } catch { return null }
+}
+export function writeShownOn(date: string): void {
+  try { localStorage.setItem(SHOWN_KEY, date) } catch { /* private mode: once per launch still holds */ }
+}
+
+// ---- once per launch (an extra guard) -----------------------------------------------------------
 // Module state lives exactly as long as the page: a reload or a fresh open of the app is a new launch.
 let shown = false
 export const shownThisLaunch = () => shown
 export const markShown = () => { shown = true }
 
-/**
- * Test hook (e2e only): window.__TCT_ACTIVE_PROMPT__ = false keeps the prompt away so suites that sign in as the owner for other
- * reasons are not interrupted (e2e/lib/harness.mjs sets it unless a page asks for the prompt). Honoured only on local hosts.
- */
+// ---- test hooks (e2e only, honoured only on local hosts) ----------------------------------------
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]']
+const isLocal = () => { try { return LOCAL_HOSTS.includes(window.location.hostname) } catch { return false } }
+type TestWindow = { __TCT_ACTIVE_PROMPT__?: boolean; __TCT_NOW__?: string }
+
+/**
+ * window.__TCT_ACTIVE_PROMPT__ = false keeps the prompt away so suites that sign in for other reasons are not interrupted
+ * (e2e/lib/harness.mjs sets it unless a page asks for the prompt).
+ */
 export function promptDisabledForTests(): boolean {
-  try {
-    return LOCAL_HOSTS.includes(window.location.hostname) && (window as unknown as { __TCT_ACTIVE_PROMPT__?: boolean }).__TCT_ACTIVE_PROMPT__ === false
-  } catch { return false }
+  return isLocal() && (window as unknown as TestWindow).__TCT_ACTIVE_PROMPT__ === false
+}
+
+/** "Now" for the prompt: window.__TCT_NOW__ (an ISO date-time string) on local hosts, so e2e can pick the weekday; else the clock. */
+export function promptNow(): Date {
+  if (isLocal()) {
+    const v = (window as unknown as TestWindow).__TCT_NOW__
+    if (typeof v === 'string') { const d = new Date(v); if (!Number.isNaN(d.getTime())) return d }
+  }
+  return new Date()
 }
 
 /** Anything already modal on screen (or a hidden page): wait rather than stack a second dialog on top. */
