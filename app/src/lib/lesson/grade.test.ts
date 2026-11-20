@@ -118,13 +118,37 @@ describe('almost: one more try for a nearly right answer', () => {
     expect(g([t('我'), t('喜歡'), t('喝'), t('咖啡')])).toMatchObject({ correct: false, punctOnly: true, almost: 'order' })
     expect(g([t('我'), t('喜歡'), P('。'), t('喝'), t('咖啡')])).toMatchObject({ correct: false, punctOnly: true, almost: 'order' })
   })
-  it('two slips are not almost', () => {
+  it('two slips are not almost "order"', () => {
     expect(almost([t('我'), t('不'), t('喝'), t('茶'), P('。')])).toBe(false) // two substitutions
     expect(almost([t('喜歡'), t('我'), t('咖啡'), t('喝'), P('。')])).toBe(false) // two swaps
     expect(almost([t('我'), t('喝'), P('。')])).toBe(false) // two missing
     expect(almost([P('。'), t('咖啡'), t('喝'), t('喜歡'), t('我')])).toBe(false) // reversed
     expect(almost([t('我')])).toBe(false)
     expect(almost([])).toBe(false)
+  })
+  it('two slips with other words, or words missing, are not almost at all', () => {
+    expect(g([t('我'), t('不'), t('喝'), t('茶'), P('。')]).almost).toBeUndefined()
+    expect(g([t('我'), t('喝'), P('。')]).almost).toBeUndefined()
+    expect(g([t('我'), t('喜歡'), t('喝')]).almost).toBeUndefined()
+    expect(g([t('我')]).almost).toBeUndefined()
+    expect(g([]).almost).toBeUndefined()
+  })
+  it('exactly the right words in a wrong order is almost "shuffled" (owner rule), however far apart', () => {
+    expect(g([t('喜歡'), t('我'), t('咖啡'), t('喝'), P('。')])).toMatchObject({ correct: false, nearMiss: true, almost: 'shuffled' }) // two swaps
+    expect(g([P('。'), t('咖啡'), t('喝'), t('喜歡'), t('我')])).toMatchObject({ correct: false, nearMiss: true, almost: 'shuffled' }) // reversed
+    // A one-tile slip keeps the "one word is off" kind.
+    expect(g([t('喜歡'), t('我'), t('喝'), t('咖啡'), P('。')])).toMatchObject({ nearMiss: true, almost: 'order' })
+  })
+  it('the reported case: 信用卡。這是我的刷卡。 for 刷卡。這是我的信用卡。 (two "。" tiles, far swap) is almost "shuffled"', () => {
+    const card = [t('刷卡'), P('。'), t('這'), t('是'), t('我'), t('的'), t('信用卡'), P('。')]
+    const step: Of<'word-order'> = {
+      ...base, type: 'word-order', prompt: { english: 'By card. This is my credit card.' },
+      answer: card, bank: [...card, t('裙子'), t('貴')],
+    }
+    const placed = [t('信用卡'), P('。'), t('這'), t('是'), t('我'), t('的'), t('刷卡'), P('。')]
+    expect(gradeStep(step, { placed })).toEqual({ correct: false, expected: '刷卡。這是我的信用卡。', nearMiss: true, almost: 'shuffled' })
+    // A distractor in place of a word is not the right words: no second chance by this rule.
+    expect(gradeStep(step, { placed: [t('裙子'), P('。'), t('這'), t('是'), t('我'), t('的'), t('刷卡'), P('。')] }).almost).toBeUndefined()
   })
   it('a missing word plus a missing mark is two slips', () => expect(almost([t('我'), t('喜歡'), t('喝')])).toBe(false))
   it('a two-tile sentence is never almost by a slip', () => {
@@ -140,7 +164,8 @@ describe('almost: one more try for a nearly right answer', () => {
     expect(almost([t('看'), t('我'), t('看'), t('書'), P('。')], dup)).toBe(true) // swap
     expect(almost([t('看'), t('看'), t('我'), t('書'), P('。')], dup)).toBe(true) // 我 moved
     expect(almost([t('我'), t('看'), t('看'), t('看'), t('書'), P('。')], dup)).toBe(true) // an extra 看
-    expect(almost([t('書'), t('看'), t('看'), t('我'), P('。')], dup)).toBe(false) // 我 and 書 swapped far apart
+    expect(almost([t('書'), t('看'), t('看'), t('我'), P('。')], dup)).toBe(false) // 我 and 書 swapped far apart: not "order"...
+    expect(g([t('書'), t('看'), t('看'), t('我'), P('。')], dup).almost).toBe('shuffled') // ...but the right words: "shuffled"
   })
   it('ignores punctuation when the answer has none (a run saved before punctuation was graded)', () => {
     const old: Of<'word-order'> = { ...wo, answer: [t('我'), t('喜歡'), t('喝'), t('咖啡')], bank: [t('我'), t('喜歡'), t('喝'), t('咖啡'), t('茶')] }

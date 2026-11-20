@@ -32,13 +32,15 @@ export interface Verdict {
   /**
    * A wrong answer that was nearly right, which earns one more try before it counts (lib/lesson/runner.ts and the
    * practice drills): 'tones' = a pinyin line with every sound right and only 1-2 tones off (lib/pinyinPick.ts);
-   * 'order' = a word-order answer one tile off, or only its punctuation wrong (wordOrderAlmost). `correct` stays false.
+   * 'order' = a word-order answer one tile off, or only its punctuation wrong (wordOrderAlmost); 'shuffled' = a word-order
+   * answer with exactly the right words (and marks) in another order (a near miss: owner rule, every such answer earns
+   * one more try). `correct` stays false.
    */
   almost?: AlmostKind
 }
 
 /** What was nearly right about an "almost" answer (see Verdict.almost). */
-export type AlmostKind = 'tones' | 'order'
+export type AlmostKind = 'tones' | 'order' | 'shuffled'
 
 /** match-pairs passes with at most this many wrong pairings. */
 export const MATCH_MAX_MISTAKES = 2
@@ -94,7 +96,8 @@ const sortedChars = (s: string) => [...s].sort().join('')
 /**
  * A word-order answer is right when its tiles, punctuation included, give the sentence. `accept` alternatives are compared
  * the same way (write them with their punctuation). A wrong answer with every tile but in another order is a near miss;
- * one whose words are right and in order, with only the punctuation wrong, is `punctOnly`.
+ * one whose words are right and in order, with only the punctuation wrong, is `punctOnly`. Every near miss is "almost":
+ * 'order' when it is one tile off (wordOrderAlmost), otherwise 'shuffled' (e.g. two words far apart swapped).
  */
 export function gradeWordOrder(step: Extract<ExerciseStep, { type: 'word-order' }>, placed: readonly { h: string }[]): Verdict {
   const expected = joinH(step.answer)
@@ -104,7 +107,7 @@ export function gradeWordOrder(step: Extract<ExerciseStep, { type: 'word-order' 
   if (ok) return { correct: true, expected }
   if (norm !== normalizeZh && normalizeZh(joinH(placed)) === normalizeZh(expected)) return { correct: false, expected, punctOnly: true, almost: 'order' }
   const nearMiss = sortedChars(got) === sortedChars(norm(expected)) && got.length > 0
-  const almost = wordOrderAlmost(step, placed) ? { almost: 'order' as const } : {}
+  const almost = wordOrderAlmost(step, placed) ? { almost: 'order' as const } : nearMiss ? { almost: 'shuffled' as const } : {}
   return nearMiss ? { correct: false, expected, nearMiss: true, ...almost } : { correct: false, expected, ...almost }
 }
 

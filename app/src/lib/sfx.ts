@@ -89,7 +89,12 @@ function resume(c: Ctx) {
 
 const GESTURES = ['pointerdown', 'touchend', 'keydown', 'click'] as const
 
-/** Creates and resumes the shared context on the first user gesture (iOS Safari requires it). */
+/**
+ * Creates and resumes the shared context on the first user gesture (iOS Safari requires it), and keeps listening: iOS
+ * suspends or "interrupts" a running context later (lesson clips on an <audio> element, the microphone's session, a
+ * call, an app switch), and only a gesture may resume it. The tap that answers a question then wakes the context before
+ * its verdict sound is scheduled. Cheap: one state check per gesture.
+ */
 function unlockOnGesture() {
   const target = globalThis as unknown as Partial<EventTarget>
   if (typeof target.addEventListener !== 'function') return
@@ -99,11 +104,13 @@ function unlockOnGesture() {
       GESTURES.forEach((e) => target.removeEventListener?.(e, handler, true))
       return
     }
-    resume(c)
-    if ((c.state as string) === 'running') GESTURES.forEach((e) => target.removeEventListener?.(e, handler, true))
+    if ((c.state as string) !== 'running') resume(c)
   }
   GESTURES.forEach((e) => target.addEventListener!(e, handler, true))
 }
+
+/** A sound asked for while the context was not running is dropped if it could only start this much later (a stale chime). */
+const STALE_MS = 1500
 
 unlockOnGesture()
 
@@ -188,7 +195,16 @@ export function playSfx(name: Sfx): void {
     const c = context()
     if (!c) return
     preparePlayback()
-    resume(c)
-    schedule(c, SOUNDS[name])
+    const tones = SOUNDS[name]
+    if ((c.state as string) === 'running') { schedule(c, tones); return }
+    // Suspended or interrupted (iOS): schedule once it really runs again, so the sound is heard now rather than
+    // frozen on a stopped clock and let out at some later tap; give up if that takes too long.
+    const asked = Date.now()
+    let p: Promise<void> | undefined
+    try { p = c.resume() } catch { p = undefined }
+    if ((c.state as string) === 'running') { schedule(c, tones); return }
+    Promise.resolve(p).then(() => {
+      if ((c.state as string) === 'running' && Date.now() - asked <= STALE_MS) schedule(c, tones)
+    }).catch(() => {})
   } catch { /* sound is optional */ }
 }

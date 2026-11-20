@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { ExerciseStep, PlanStep } from './steps.ts'
 import { initRun, runReducer, summarize, type RunAction, type RunState, type RunVerdict } from './runner.ts'
 import { parseSnapshot, restoreState, snapshotOf } from './resume.ts'
+import { gradeStep } from './grade.ts'
 
 const pinyin = (n: number): ExerciseStep => ({
   id: `vocab-choice:w${n}:drill-hanzi-pinyin`, type: 'vocab-choice', phase: 'vocab', attempt: 0, wordId: `w${n}`,
@@ -152,5 +153,68 @@ describe('almost: saved runs', () => {
     const back = restoreState(parseSnapshot(snap(s))!, 5000, 6000)
     expect(back.status).toBe('feedback')
     expect(back.verdict).toEqual(BAD)
+  })
+})
+
+describe('almost: right words in the wrong order (the reported 刷卡 / 信用卡 swap)', () => {
+  const P = (h: string) => ({ h, p: '' })
+  const w = (h: string) => ({ h, p: 'x' })
+  const card = [w('刷卡'), P('。'), w('這'), w('是'), w('我'), w('的'), w('信用卡'), P('。')]
+  const swapped = [w('信用卡'), P('。'), w('這'), w('是'), w('我'), w('的'), w('刷卡'), P('。')]
+  const credit: ExerciseStep = {
+    id: 'word-order:card', type: 'word-order', phase: 'dialogue', attempt: 0, prompt: { english: 'By card. This is my credit card.' },
+    answer: card, bank: [...card, w('裙子'), w('貴')],
+  }
+  const graded = (step: ExerciseStep, placed: { h: string }[], hintsUsed = false): RunAction => {
+    const verdict = gradeStep(step, { placed })
+    return { type: 'ANSWER', result: { correct: verdict.correct, ms: 400, verdict, hintsUsed }, now: 2000 }
+  }
+
+  it('the first such answer is "So close!" (no heart, nothing recorded); the second wrong one counts', () => {
+    const s = run(init([credit, choice(2)]), graded(credit, swapped))
+    expect(s.status).toBe('almost')
+    expect(s.verdict?.almost).toBe('shuffled')
+    expect(s.mistakes).toBe(0)
+    expect(s.results).toEqual([])
+    const t = run(s, again, graded(credit, swapped))
+    expect(t.status).toBe('feedback')
+    expect(t.results[0]).toMatchObject({ correct: false, heartLost: true })
+    expect(t.mistakes).toBe(1)
+  })
+
+  it('then right: a normal right answer with XP', () => {
+    const s = run(init([credit]), graded(credit, swapped), again, graded(credit, card))
+    expect(s.results[0]).toMatchObject({ correct: true, heartLost: false })
+    expect(s.results[0].xp).toBeGreaterThan(0)
+  })
+
+  it('works in the "Fix your mistakes" section too (a requeued copy gets its own second chance)', () => {
+    let s = run(init([credit, choice(2)]), graded(credit, swapped), again, graded(credit, swapped), next, answer(OK), next)
+    if (s.fixIntro) s = run(s, next)
+    const cur = s.current as ExerciseStep & { fix?: number }
+    expect(cur.id).toBe(credit.id)
+    expect(cur.attempt).toBe(1)
+    expect(cur.fix).toBeGreaterThan(0)
+    const f = run(s, graded(cur, swapped))
+    expect(f.status).toBe('almost')
+    expect(f.mistakes).toBe(1)
+  })
+
+  it('"Show text" taken on the almost try still means no XP for the second, right try', () => {
+    const hinted = run(init([credit]), graded(credit, swapped, true), again, graded(credit, card, false))
+    expect(hinted.results[0]).toMatchObject({ correct: true, hintsUsed: true, xp: 0 })
+    const clean = run(init([credit]), graded(credit, swapped, false), again, graded(credit, card, false))
+    expect(clean.results[0]).toMatchObject({ correct: true, hintsUsed: false })
+    expect(clean.results[0].xp).toBeGreaterThan(0)
+  })
+})
+
+describe('"Show text (no XP)" on a listening word-order step', () => {
+  const heard = { ...order(5), prompt: { audio: { track: 't', start: 0, end: 1 } } } as ExerciseStep
+  it('a right answer given after revealing the text earns no XP and costs no heart', () => {
+    const s = run(init([heard]), { type: 'ANSWER', result: { correct: true, ms: 400, verdict: OK, hintsUsed: true }, now: 2000 })
+    expect(s.results[0]).toMatchObject({ correct: true, hintsUsed: true, xp: 0, heartLost: false })
+    expect(s.xp).toBe(0)
+    expect(run(init([heard]), answer(OK)).results[0].xp).toBeGreaterThan(0)
   })
 })

@@ -1,6 +1,29 @@
 [
   {
     "date": "2026-11-20",
+    "title": "Listening and answer sounds",
+    "items": [
+      "Questions about the conversation now play their lines by themselves, one after another, and mark the line you are hearing.",
+      "You can answer while they play, and play them again any time.",
+      "Questions that show a Chinese sentence to translate now play it too. You can turn this off in Settings.",
+      "Every answer now plays the right or wrong sound, including conversation questions, writing and speaking a sentence.",
+      "\"Show text\" on a listening question now says \"no XP\": seeing the words means that answer earns no XP.",
+      "Putting all the right words in the wrong order now gets \"So close!\" and one more try before it counts as wrong."
+    ],
+    "zh": {
+      "title": "聽力和答題音效",
+      "items": [
+        "關於對話的題目現在會自動依序播放那幾句，並標出正在播放的那一句。",
+        "播放時也可以直接作答，隨時都能再聽一次。",
+        "要翻譯中文句子的題目現在也會播放這句，可以在設定裡關掉。",
+        "每次作答現在都會有答對或答錯的音效，包括對話題、寫字和說句子。",
+        "聽力題的「顯示文字」現在會註明「不給 XP」：看了文字，這題就沒有 XP。",
+        "詞都放對但順序錯了，現在會先顯示「好接近了！」，再給一次機會才算錯。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-20",
     "title": "A Friday thank-you",
     "items": [
       "On Fridays, learners who studied on at least 3 days that week may be asked once for their feedback.",

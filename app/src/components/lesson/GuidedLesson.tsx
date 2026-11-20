@@ -19,6 +19,7 @@ import { almostAnnouncement, verdictAnnouncement } from '../../lib/lesson/announ
 import { comboOf, nextCombo, outcomeOfResult } from '../../lib/combo'
 import { ComboBadge } from '../ComboBadge'
 import { getSettings, updateSettings } from '../../lib/settings'
+import { playSfx } from '../../lib/sfx'
 import { lessonToAutoTick, tickedLabel } from '../../lib/lesson/autoTick'
 import { loadLessonIndex } from '../../lib/lesson/load'
 import { getLifetimeXp } from '../../lib/xp'
@@ -254,6 +255,9 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     const key = `${s.restarts}:${cur.id}#${cur.attempt}${s.almostUsed ? ':again' : ''}`
     if (answeredKey.current === key) return
     answeredKey.current = key
+    // The answer is in: the question's audio (a listening clip, the comprehension lines) stops, so the verdict sound is
+    // heard clearly and the sheet's answer speech follows it (words said by match-pairs at the tap use another player).
+    player?.stop()
     const verdict = gradeStep(cur, response)
     const hinted = meta.hintsUsed > 0
     const action = { type: 'ANSWER' as const, result: { correct: verdict.correct, ms: meta.ms, verdict, hintsUsed: hinted }, now: Date.now() }
@@ -270,7 +274,8 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       const c = nextCombo(comboOf(s.results), outcomeOfResult(newest))
       if (c.celebrate) setCombo({ n: c.count, key: `${s.restarts}:${next.results.length}` })
     }
-    const xp = verdict.correct || verdict.partial ? applyRepeatDiscount(xpFor(cur, cur.attempt, hinted, verdict.score), repeatToday) : 0
+    // The runner's own hint flag: it also counts a hint taken on this showing's "almost" try.
+    const xp = verdict.correct || verdict.partial ? applyRepeatDiscount(xpFor(cur, cur.attempt, newest?.hintsUsed ?? hinted, verdict.score), repeatToday) : 0
     recordedXp.current += xp
     const kind = cur.type === 'speak-line' ? 'speaking' : 'lesson'
     pending.current = pending.current.then(async () => {
@@ -280,7 +285,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     }).catch(() => {})
     // The feedback sheet is only read when navigated to: say the verdict, the right answer and any lost heart here.
     setAnnounce(verdictAnnouncement(cur, verdict, !verdict.correct && s.heartsEnabled && heartCostFor(cur) > 0 ? heartAnnouncement(s.mistakes + 1, s.maxHearts) : undefined))
-  }, [repeatToday, lesson.id])
+  }, [repeatToday, lesson.id, player])
 
   // One finished character write of the word being written. The last one resolves the step: the results of its
   // characters (XP included) are read from the reducer here so the profile, mastery and XP writes use exactly what
@@ -509,7 +514,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
 
   const footer = exercise && (
     almost ? (
-      <AlmostSheet key={`${state.restarts}:${exercise.id}#${exercise.attempt}:almost`} kind={state.verdict?.almost === 'tones' ? 'tones' : 'order'} onTryAgain={onTryAgain} />
+      <AlmostSheet key={`${state.restarts}:${exercise.id}#${exercise.attempt}:almost`} kind={state.verdict?.almost ?? 'order'} onTryAgain={onTryAgain} />
     ) : feedback ? (
       <FeedbackSheet
         key={`${state.restarts}:${exercise.id}#${exercise.attempt}`}
@@ -589,6 +594,18 @@ function WriteView({ step, state, frame, autoPlay, onRep, onSkip, onContinue }: 
   const ci = at ? at.ci : 0
   const results = finished ? state.writes.slice(-step.chars.length) : []
   const canSkipRest = state.writes.some((w) => w.skipped) && state.queue.slice(1).some(isWriteStep)
+  // The word is written: the same verdict sound as every other answer (the chime when every character qualified,
+  // otherwise the soft "not quite"), once per showing, before the sheet says the word. A skipped word makes none.
+  const graded = finished && results.length > 0 && !results[0].skipped
+  const qualified = graded && results.every((r) => r.qualified)
+  const sounded = useRef('')
+  useEffect(() => {
+    if (!graded) return
+    const key = `${state.restarts}:${step.id}#${step.attempt}`
+    if (sounded.current === key) return
+    sounded.current = key
+    playSfx(qualified ? 'correct' : 'wrong')
+  }, [graded, qualified, state.restarts, step.id, step.attempt])
   return (
     <StepFrame {...frame} footer={finished && results.length > 0 && !results[0].skipped ? <WriteSheet key={step.id} results={results} onContinue={onContinue} /> : null}>
       <div key={`${state.restarts}:${step.id}`} className="gl-step" data-step-id={step.id} data-attempt={step.attempt}>
