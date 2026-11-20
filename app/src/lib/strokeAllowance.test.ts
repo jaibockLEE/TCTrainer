@@ -98,3 +98,21 @@ describe('strokeLeniency (how far a stroke may stray from the model)', () => {
     expect(STROKE_LENIENCY.touch).toBeGreaterThan(1.2)
   })
 })
+
+describe('strokeLeniency scales with stroke count (like the mistake allowance)', () => {
+  it('adds 0.1 per band of five strokes beyond the first, capped at the maximum', () => {
+    expect(strokeLeniency(true, 400, 320, 1)).toBe(1.5)
+    expect(strokeLeniency(true, 400, 320, 5)).toBe(1.5)
+    expect(strokeLeniency(true, 400, 320, 6)).toBe(1.6)
+    expect(strokeLeniency(true, 400, 320, 10)).toBe(1.6)
+    expect(strokeLeniency(true, 400, 320, 11)).toBe(1.7)
+    expect(strokeLeniency(true, 400, 320, 16)).toBe(1.8)
+    expect(strokeLeniency(true, 400, 320, 25)).toBe(1.9) // 灣
+    expect(strokeLeniency(true, 400, 320, 40)).toBe(STROKE_LENIENCY.max)
+    expect(strokeLeniency(false, 400, 320, 12)).toBe(1.45)
+  })
+  it('an unknown stroke count adds nothing', () => {
+    expect(strokeLeniency(true, 400, 320)).toBe(STROKE_LENIENCY.touch)
+    expect(strokeLeniency(false, 400, 320, Number.NaN)).toBe(STROKE_LENIENCY.precise)
+  })
+})

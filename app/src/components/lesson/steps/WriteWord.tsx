@@ -95,7 +95,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
     setAssisted(false); setBusy(false); setArmed(''); setStatus('')
     const size = writerSize(el)
     const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
-    const leniency = strokeLeniency(coarse, size, SMALL_BOX)
+    const leniency = strokeLeniency(coarse, size, SMALL_BOX, count)
     el.replaceChildren()
     const w: HanziWriter = createWriter(el, cur, { size, outline: true, outlineColor: mixHex(css('--border'), css('--muted'), 0.5) })
 

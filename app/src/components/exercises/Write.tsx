@@ -102,7 +102,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
     const el = box.current
     const size = writerSize(el)
     // Lenient stroke checking on a finger or a small box (lib/strokeAllowance.ts).
-    leniency.current = strokeLeniency(typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches, size)
+    leniency.current = strokeLeniency(typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches, size, undefined, info?.[char]?.strokes)
     el.innerHTML = ''
     helpedNow.current = false
     const w = createWriter(el, char, {

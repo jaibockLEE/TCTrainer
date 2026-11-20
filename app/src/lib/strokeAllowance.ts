@@ -44,9 +44,14 @@ export function writingThresholds(strokes: number | undefined, tracing: boolean)
  * from the model: the average distance, where it starts and ends, its shape and (inversely) its minimum length. A
  * stroke that looks more like a LATER stroke is still judged at a reduced leniency by the library, so a clearly wrong
  * stroke still counts as a mistake.
- *   finger or a small box (<= 320px): 1.5 (was 1.2 in lessons, 1 in practice); mouse or pen on a big box: 1.25 (was 1).
+ *   base: a finger or a small box (<= 320px) 1.5; a mouse or pen on a big box 1.25.
+ *   plus 0.1 for every band of five strokes beyond the first (the same bands as allowedMistakes): 1-5 strokes +0,
+ *   6-10 +0.1, 11-15 +0.2, 16-20 +0.3, 21-25 +0.4 ... (dense characters have short, crowded strokes that are hard to
+ *   place exactly), capped at STROKE_LENIENCY.max. An unknown stroke count adds nothing.
  */
-export const STROKE_LENIENCY = { touch: 1.5, precise: 1.25 } as const
-export function strokeLeniency(coarsePointer: boolean, boxSize: number, smallBox = 320): number {
-  return coarsePointer || boxSize <= smallBox ? STROKE_LENIENCY.touch : STROKE_LENIENCY.precise
+export const STROKE_LENIENCY = { touch: 1.5, precise: 1.25, perBand: 0.1, max: 2 } as const
+export function strokeLeniency(coarsePointer: boolean, boxSize: number, smallBox = 320, strokes?: number): number {
+  const base = coarsePointer || boxSize <= smallBox ? STROKE_LENIENCY.touch : STROKE_LENIENCY.precise
+  const bands = typeof strokes === 'number' && Number.isFinite(strokes) && strokes > 5 ? Math.ceil(strokes / 5) - 1 : 0
+  return Math.min(STROKE_LENIENCY.max, Math.round((base + bands * STROKE_LENIENCY.perBand) * 100) / 100)
 }

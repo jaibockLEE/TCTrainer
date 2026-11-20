@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-11-20",
+    "title": "Big characters are easier to write",
+    "items": [
+      "Characters with many strokes now accept strokes that are a little further off, since their strokes are small and crowded."
+    ],
+    "zh": {
+      "title": "筆畫多的字更好寫了",
+      "items": [
+        "筆畫多的字，筆畫又小又密，現在稍微偏一點也會接受。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-20",
     "title": "A Friday thank-you",
     "items": [
       "On Fridays, learners who studied on at least 3 days that week may be asked once for their feedback.",
