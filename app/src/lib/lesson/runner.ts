@@ -1,9 +1,14 @@
 // Guided-lesson step runner: a pure, serializable reducer (no React, no IO, no clock, no Math.random).
-// Teach cards run ungraded; wrong exercise steps are requeued at the end (a new word's drill step: right after the
-// feedback), reshuffled, up to MAX_RETRIES times.
+// Teach cards run ungraded; wrong exercise steps are requeued at the end, reshuffled, up to MAX_RETRIES times.
+// "Fix your mistakes": every requeued copy at the end is numbered (step.fix = 1, 2, ...) and makes up a section after all
+// regular steps; when its first step comes up an ungraded card (RunState.fixIntro) introduces it, once per run. A copy
+// missed again goes to the end of the section (a new number). A new word's drill step missed on its first showing comes
+// back once right after the feedback (it teaches the word); whatever that repeat gives, the word is also asked in the
+// section (a wrong repeat requeues as usual; a right one adds a follow-up copy, see isDrillRepeat). So a drill is still
+// shown at most 1 + MAX_RETRIES times, and XP per answer stays xpFor's (the follow-up pays the retry rate).
 // All randomness derives from RunState.seed + RunState.shuffles, so a run replays identically from its actions.
 // Exports: RunPhase, RunVerdict, StepResult, RunState, RunAction, RunSummary, InitOptions,
-// WriteProgress, WriteCharResult, writePosition, isTeachStep, isExerciseStep, isWriteStep, initRun, runReducer, reshuffleForRetry, summarize.
+// WriteProgress, WriteCharResult, writePosition, isTeachStep, isExerciseStep, isWriteStep, repeatsAtOnce, fixLeft, initRun, runReducer, reshuffleForRetry, summarize.
 // "Almost": the first nearly right answer (verdict.almost) on a showing of a pinyin-line or word-order step records
 // nothing and sets status 'almost'; TRY_AGAIN asks it again and that answer is graded as usual (a right one is a normal
 // right answer with its normal XP; a wrong one, almost or not, costs a heart and requeues as any wrong answer).
@@ -53,6 +58,8 @@ export interface StepResult {
   xp: number
   /** True when this was wrong and the step will not come back. */
   gaveUp: boolean
+  /** True when it was answered in the "Fix your mistakes" section. */
+  fix?: true
 }
 
 /**
@@ -144,6 +151,14 @@ export interface RunState {
   seed: number
   /** How many shuffle streams have been drawn; with `seed` this fixes all later randomness. */
   shuffles: number
+  /**
+   * "Fix your mistakes" section: copies numbered so far (the highest step.fix), whether the section has started, and
+   * whether its ungraded opening card is up now (shown before `current`, the section's first step: CONTINUE closes it;
+   * no answer, skip or write counts while it is up). Optional: runs saved before the section have none (resume.ts).
+   */
+  fixTotal?: number
+  fixStarted?: boolean
+  fixIntro?: boolean
 }
 
 export type RunAction =
@@ -186,6 +201,27 @@ export function isExerciseStep(s: PlanStep): s is ExerciseStep {
 
 /** Anything the student works through: exercises and write steps. These make up total/resolved/progress. */
 const isTask = (s: PlanStep) => !isTeachStep(s)
+
+/** A new word's drill on its first showing: a wrong answer brings it back at once (the next screen), not in the section. */
+export function repeatsAtOnce(s: PlanStep): boolean {
+  return s.type === 'vocab-choice' && !!s.drill && !s.fix && s.attempt === 0
+}
+
+/** The at-once repeat of a missed drill: answered right, the word still comes back in the section. */
+function isDrillRepeat(s: PlanStep): boolean {
+  return s.type === 'vocab-choice' && !!s.drill && !s.fix && s.attempt > 0
+}
+
+/** Steps asked in the "Fix your mistakes" section that are still to come (the current one included). */
+export function fixLeft(state: Pick<RunState, 'queue'>): number {
+  return state.queue.filter((s) => !!s.fix).length
+}
+
+/** The section's fields when the run moves on to `next`: its first step opens the section with the card. */
+function enter(state: RunState, next: PlanStep | null): Pick<RunState, 'fixStarted' | 'fixIntro'> {
+  if (next?.fix && !state.fixStarted) return { fixStarted: true, fixIntro: true }
+  return { fixStarted: state.fixStarted ?? false, fixIntro: false }
+}
 
 // ---- reshuffling ---------------------------------------------------------
 
@@ -261,6 +297,9 @@ export function initRun(plan: readonly PlanStep[], opts: InitOptions): RunState 
     finishedAt: null,
     seed: opts.seed >>> 0,
     shuffles: 0,
+    fixTotal: 0,
+    fixStarted: false,
+    fixIntro: false,
   }
   return first ? base : finish(base, opts.now)
 }
@@ -291,6 +330,7 @@ function finish(state: RunState, now?: number): RunState {
     status: 'asking',
     verdict: null,
     almostUsed: false,
+    fixIntro: false,
     progress: state.total > 0 ? 1 : state.progress,
     bonus,
     xp: state.xp + bonus.completion + bonus.flawless,
@@ -304,7 +344,7 @@ function advance(state: RunState, now?: number): RunState {
   const next = queue[0] ?? null
   if (!next) return finish({ ...state, queue, partial: null }, now)
   const phase: RunPhase = state.phase === 'teach' && isTeachStep(next) ? 'teach' : 'practice'
-  return { ...state, queue, current: next, phase, status: 'asking', verdict: null, partial: null, almostUsed: false }
+  return { ...state, queue, current: next, phase, status: 'asking', verdict: null, partial: null, almostUsed: false, ...enter(state, next) }
 }
 
 // ---- reducer -------------------------------------------------------------
@@ -314,20 +354,23 @@ export function runReducer(state: RunState, action: RunAction): RunState {
     case 'CONTINUE': {
       const cur = state.current
       if (state.phase === 'done' || state.phase === 'out-of-hearts' || !cur) return state
+      // The section's opening card: Continue shows its first step.
+      if (state.fixIntro) return { ...state, fixIntro: false }
       if (isTeachStep(cur)) return advance(state, action.now)
       if (state.status !== 'feedback') return state
       const next = advance(state, action.now)
       if (next.phase === 'done') return next
-      // Hearts ran out on the answer just acknowledged: pause for the restart/continue choice.
+      // Hearts ran out on the answer just acknowledged: pause for the restart/continue choice (the section's card, if
+      // its first step is next, waits for CONTINUE_WITHOUT_HEARTS).
       if (state.heartsEnabled && state.hearts <= 0) {
-        return { ...next, phase: 'out-of-hearts', current: null, status: 'asking', verdict: null }
+        return { ...next, phase: 'out-of-hearts', current: null, status: 'asking', verdict: null, fixStarted: state.fixStarted ?? false, fixIntro: false }
       }
       return next
     }
 
     case 'ANSWER': {
       const step = state.current
-      if (!step || !isExerciseStep(step) || state.status !== 'asking' || state.phase !== 'practice') return state
+      if (!step || !isExerciseStep(step) || state.status !== 'asking' || state.phase !== 'practice' || state.fixIntro) return state
       const { correct, ms, verdict } = action.result
       // Nearly right, and this showing has not had its second chance: nothing counts yet, the step is asked again.
       if (!correct && verdict.almost && !state.almostUsed && almostStep(step)) {
@@ -342,28 +385,42 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       const partial = !correct && step.type === 'speak-line' && verdict.partial === true && verdict.score !== undefined
       const xp = correct || partial ? xpFor(step, step.attempt, hintsUsed, verdict.score) : 0
 
+      // The at-once repeat of a missed drill, answered right: the word was missed, so it is asked once more in the section.
+      const followUp = correct && isDrillRepeat(step) && step.attempt < MAX_RETRIES
+      const again = canRetry || followUp
+
       let next: RunState = state
       let queue = state.queue
       let total = state.total
-      if (canRetry) {
+      let fixTotal = state.fixTotal ?? 0
+      if (again) {
         const [rng, drawn] = draw(state)
         next = drawn
-        const copy = reshuffleForRetry({ ...step, attempt: step.attempt + 1 }, rng)
-        // A just-introduced word's drill repeats right away (the next card); everything else goes to the end.
-        queue = step.type === 'vocab-choice' && step.drill ? [queue[0], copy, ...queue.slice(1)] : [...queue, copy]
+        if (canRetry && repeatsAtOnce(step)) {
+          // A just-introduced word's drill repeats right away (the next card).
+          const copy = reshuffleForRetry({ ...step, attempt: step.attempt + 1 }, rng)
+          queue = [queue[0], copy, ...queue.slice(1)]
+        } else {
+          // Everything else goes to the end: the "Fix your mistakes" section, numbered in the order it will be asked.
+          fixTotal += 1
+          const copy = reshuffleForRetry({ ...step, attempt: step.attempt + 1, fix: fixTotal }, rng)
+          queue = [...queue, copy]
+        }
         total += 1
       }
       const mistakes = state.mistakes + (cost > 0 ? 1 : 0)
-      const resolved = state.resolved + (canRetry ? 0 : 1)
+      const resolved = state.resolved + (again ? 0 : 1)
       const result: StepResult = {
         stepId: step.id, type: step.type, attempt: step.attempt, correct, ms, hintsUsed,
         heartLost: cost > 0, xp, gaveUp,
         ...(partial ? { partial: true as const } : {}),
+        ...(step.fix ? { fix: true as const } : {}),
       }
       return {
         ...next,
         queue,
         total,
+        fixTotal,
         resolved,
         progress: Math.max(state.progress, ratio(resolved, total)),
         mistakes,
@@ -382,7 +439,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
 
     case 'WRITE_REP': {
       const step = state.current
-      if (!step || !isWriteStep(step) || state.status !== 'asking' || state.phase !== 'practice' || !step.chars.length) return state
+      if (!step || !isWriteStep(step) || state.status !== 'asking' || state.phase !== 'practice' || !step.chars.length || state.fixIntro) return state
       const rep: WriteRep = { mistakes: Math.max(0, Math.round(Number.isFinite(action.mistakes) ? action.mistakes : 0)), assisted: !!action.assisted }
       if (typeof action.strokes === 'number' && Number.isFinite(action.strokes) && action.strokes > 0) rep.strokes = Math.round(action.strokes)
       const n = step.chars.length
@@ -417,6 +474,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
 
     case 'SKIP': {
       const step = state.current
+      if (state.fixIntro) return state
       if (step && isWriteStep(step) && state.status === 'asking' && state.phase === 'practice') {
         const skip = (st: WriteStep): WriteCharResult[] => st.chars.map((char) => ({
           stepId: st.id, wordId: st.wordId, char, reps: [], skipped: true, qualified: false, assisted: false, xp: 0,
@@ -471,6 +529,10 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         partial: null,
         restarts: state.restarts + 1,
         xp: state.writes.reduce((n, w) => n + w.xp, 0),
+        // A fresh start: no mistakes to fix yet.
+        fixTotal: 0,
+        fixStarted: false,
+        fixIntro: false,
         // progress is deliberately kept: it never goes backwards.
       }
     }
@@ -481,7 +543,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       if (!first) return finish({ ...state, heartsEnabled: false, heartsOff: true })
       return {
         ...state, heartsEnabled: false, heartsOff: true,
-        phase: 'practice', current: first, status: 'asking', verdict: null, almostUsed: false,
+        phase: 'practice', current: first, status: 'asking', verdict: null, almostUsed: false, ...enter(state, first),
       }
     }
   }
@@ -519,6 +581,14 @@ export interface RunSummary {
   durationMs: number
   resolved: number
   total: number
+  /** "Fix your mistakes": distinct questions answered in the section, and how many of them ended right. */
+  fixes: { total: number; fixed: number }
+}
+
+function fixesOf(results: readonly StepResult[]): RunSummary['fixes'] {
+  const last = new Map<string, boolean>()
+  for (const r of results) if (r.fix) last.set(r.stepId, r.correct)
+  return { total: last.size, fixed: [...last.values()].filter(Boolean).length }
 }
 
 export function summarize(state: RunState): RunSummary {
@@ -562,5 +632,6 @@ export function summarize(state: RunState): RunSummary {
     durationMs: Math.max(0, (state.finishedAt ?? state.startedAt) - state.startedAt),
     resolved: state.resolved,
     total: state.total,
+    fixes: fixesOf(state.results),
   }
 }

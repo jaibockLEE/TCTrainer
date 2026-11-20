@@ -59,6 +59,15 @@ describe('guided-lesson words in 繁體中文', () => {
     expect(MISSING_LABEL).toBe('你的答案少了這個')
   })
 
+  it('the Fix your mistakes section', async () => {
+    await zh()
+    const { LESSON_FIX } = await import('./lesson')
+    expect(LESSON_FIX.title).toBe('來訂正錯題吧')
+    expect(LESSON_FIX.lead(3)).toBe('你有 3 題答錯了。慢慢來，每一題都好好想一想。')
+    expect(LESSON_FIX.chip(2, 4)).toBe('錯題 2/4')
+    expect(LESSON_FIX.fixed(2, 3)).toBe('3 題錯題訂正了 2 題。')
+  })
+
   it('English stays exactly as before', async () => {
     const { LESSON_SUMMARY, LESSON_TEACH, LESSON_FRAME, LESSON_WRITE } = await import('./lesson')
     expect(LESSON_SUMMARY.heartsLeft(1, true, 1)).toBe('1 heart left (one cracked), 1 try to spare.')
@@ -66,6 +75,12 @@ describe('guided-lesson words in 繁體中文', () => {
     expect(LESSON_TEACH.lead(1, true)).toBe('Here is 1 new word from the conversation you just heard. Tap it to hear it, then try saying it aloud.')
     expect(LESSON_TEACH.lead(3, false)).toBe('Here are 3 new words for this lesson. Tap each one to hear it, then try saying it aloud.')
     expect(LESSON_FRAME.wrongPairings(1)).toBe('1 wrong pairing.')
+    const { LESSON_FIX } = await import('./lesson')
+    expect(LESSON_FIX.lead(1)).toBe('You missed 1 question. Take your time and think each one through.')
+    expect(LESSON_FIX.lead(2)).toBe('You missed 2 questions. Take your time and think each one through.')
+    expect(LESSON_FIX.chip(2, 4)).toBe('Mistake 2 of 4')
+    expect(LESSON_FIX.fixed(1, 1)).toBe('Fixed 1 of 1 mistake.')
+    expect(LESSON_FIX.fixed(2, 3)).toBe('Fixed 2 of 3 mistakes.')
     expect(LESSON_WRITE.oneDone(LESSON_WRITE.reps(4, 5, LESSON_WRITE.mistakes(1)))).toBe('Character done: 4 of 5 reps unassisted, 1 stroke mistake')
   })
 })

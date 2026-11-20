@@ -20,6 +20,13 @@ async function advanceTo(page, want, tag) {
       await page.waitForFunction(() => document.querySelector('.gl-step .st, .gl-teach-wrap, .gl-summary'), { timeout: 5000 }).catch(() => {})
       continue
     }
+    if (await exists(page, '.gl-fix-intro')) {
+      // The card that opens the "Fix your mistakes" section: past it here, so the step after it can be the one wanted.
+      await clickText(page, 'Continue', '.gl-continue')
+      await page.waitForFunction(() => !document.querySelector('.gl-fix-intro'), { timeout: 5000 }).catch(() => {})
+      await page.waitForFunction(() => document.querySelector('.gl-step .st, .gl-teach-wrap, .gl-summary'), { timeout: 5000 }).catch(() => {})
+      continue
+    }
     const step = await readStep(page)
     if (step && want(step)) return step
     await playRun(page, { prefix: `pp-${tag}`, overflow: false, shots: false, stopAfter: 1, dialogueDone: false, decide: () => 'correct' })
@@ -169,9 +176,13 @@ async function lessonAt(ctx, { width, height, scheme, full }) {
   check(`${tag}: a different sound says "Different sound." (calm), marks the slot ✗, and announces it`, /Not quite/.test(sh.title) && /Different sound\./.test(sh.text) && !/wrong tone/.test(sh.text) && m.slots[0].state === 'sound' && /✗/.test(m.slots[0].text) && /^Not quite\. Different sound\. The answer is \S/.test(sh.live), JSON.stringify([sh, m.slots.map((s) => s.state)]))
   await continueSheet(page)
 
-  // 3. Right: every slot right in sound and tone.
-  const third = await readStep(page)
-  check(`${tag}: and a third time (attempt 2)`, third?.id === step.id && third.attempt === 2, JSON.stringify(third && [third.id, third.attempt]))
+  // 3. Right: every slot right in sound and tone. A drill repeats at once only after its first miss: the third showing is
+  // in the "Fix your mistakes" section at the end of the lesson (the regular steps answered right on the way there).
+  const next = await readStep(page)
+  check(`${tag}: after the second miss the lesson moves on (the word waits for the Fix your mistakes section)`, !!next && !(next.id === step.id && next.attempt === 2), JSON.stringify(next && [next.id, next.attempt]))
+  const third = await advanceTo(page, (s) => s.id === step.id && s.attempt === 2, `${tag}-third`)
+  const chip = await text(page, '.gl-fix-chip')
+  check(`${tag}: and a third time (attempt 2), in the Fix your mistakes section, marked "Mistake N of M"`, third?.id === step.id && third.attempt === 2 && !!third.fix && /^↻ Mistake \d+ of \d+$/.test(chip ?? ''), JSON.stringify(third && [third.id, third.attempt, third.fix, chip]))
   await buildPick(page, answerSyllables(third).map((s, i) => [s, tonesOf(third.answer, syls.length)[i]]))
   await page.waitForSelector('.gl-sheet', { timeout: 5000 })
   await wait(300)
@@ -274,8 +285,13 @@ async function flashcard(ctx, scheme) {
 export async function pinyinPick(ctx) {
   console.log('\n== Pinyin answers: build the line from syllable tiles and tones ==')
   // Layout: each size and scheme once; the full sequence (builder moves, wrong tone, wrong sound, right) on the two main ones.
-  await lessonAt(ctx, { width: 390, height: 844, scheme: 'light', full: true })
-  await lessonAt(ctx, { width: 320, height: 640, scheme: 'dark', full: true })
+  // The full sequences play on to the "Fix your mistakes" section at the end of the lesson, answering every word right on
+  // the way, which makes the words known (no drill next time): each gets a browser profile of its own, so the runs after it
+  // still start with new words.
+  for (const at of [{ width: 390, height: 844, scheme: 'light' }, { width: 320, height: 640, scheme: 'dark' }]) {
+    const own = await env.browser.createBrowserContext()
+    try { await lessonAt(own, { ...at, full: true }) } finally { await own.close().catch(() => {}) }
+  }
   await lessonAt(ctx, { width: 320, height: 640, scheme: 'light', full: false })
   await lessonAt(ctx, { width: 390, height: 844, scheme: 'dark', full: false })
   await singleSyllable(ctx)

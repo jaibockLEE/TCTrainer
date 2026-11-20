@@ -92,6 +92,23 @@ export const LESSON_FRAME = L({
   continue: '繼續',
 })
 
+/** The "Fix your mistakes" section at the end of a lesson: its opening card, the marker on its steps, the summary line. */
+export const LESSON_FIX = L({
+  section: 'Fix your mistakes',
+  title: "Let's fix your mistakes",
+  lead: (n: number) => `You missed ${n} question${s(n, '', 's')}. Take your time and think each one through.`,
+  chip: (i: number, n: number) => `Mistake ${i} of ${n}`,
+  fixed: (fixed: number, total: number) => `Fixed ${fixed} of ${total} mistake${s(total, '', 's')}.`,
+  continue: 'Continue',
+} as const, {
+  section: '訂正錯題',
+  title: '來訂正錯題吧',
+  lead: (n: number) => `你有 ${n} 題答錯了。慢慢來，每一題都好好想一想。`,
+  chip: (i: number, n: number) => `錯題 ${i}/${n}`,
+  fixed: (fixed: number, total: number) => `${total} 題錯題訂正了 ${fixed} 題。`,
+  continue: '繼續',
+})
+
 /** "Right sound, wrong tone." notes of a pinyin answer (the same wording as lib/pinyinPick.ts PICK_FAULT_NOTE). */
 export const LESSON_PICK_FAULT = L({
   tone: 'Right sound, wrong tone.',

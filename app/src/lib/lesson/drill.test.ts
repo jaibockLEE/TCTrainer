@@ -4,7 +4,7 @@ import { WORDS } from '../vocab'
 import mini from './__fixtures__/mini.json'
 import { buildPlan, DRILL_MAX_PER_BLOCK, type PlanContext } from './generate'
 import { gradeStep } from './grade'
-import { initRun, runReducer } from './runner'
+import { initRun, runReducer, summarize } from './runner'
 import { mulberry32 } from './rng'
 import { parseSnapshot, restoreState, snapshotOf } from './resume'
 import type { ExerciseStep, PlanStep } from './steps'
@@ -210,16 +210,47 @@ describe('the runner: drills repeat at once, pay a little less', () => {
     expect(o.queue.map((x) => x.id)).toEqual(['vocab-choice:w1:hanzi-meaning', 'vocab-choice:w2:hanzi-meaning', 'vocab-choice:w1:hanzi-meaning'])
   })
 
-  it('still costs a heart and stops repeating after MAX_RETRIES, like any step', () => {
+  it('still costs a heart and stops repeating after MAX_RETRIES, like any step (the third showing is in the Fix your mistakes section)', () => {
+    const next = { type: 'CONTINUE' } as const
     let s = initRun([drill(1), drill(2)], { seed: 1, now: 0 })
     s = runReducer(s, bad)
     expect(s.mistakes).toBe(1)
     expect(s.hearts).toBe(5)
-    s = runReducer(runReducer(s, { type: 'CONTINUE' }), bad)
-    s = runReducer(runReducer(s, { type: 'CONTINUE' }), bad)
+    s = runReducer(runReducer(s, next), bad)        // the at-once repeat, missed again: it goes to the section
+    expect(s.queue.map((x) => `${x.id}#${x.attempt}${x.fix ? ` fix ${x.fix}` : ''}`)).toEqual([
+      'vocab-choice:w1:drill-hanzi-meaning#1', 'vocab-choice:w2:drill-hanzi-meaning#0', 'vocab-choice:w1:drill-hanzi-meaning#2 fix 1',
+    ])
+    s = runReducer(runReducer(s, next), good)       // w2
+    s = runReducer(s, next)
+    expect(s.fixIntro).toBe(true)                   // the section's card
+    s = runReducer(runReducer(s, next), bad)
     expect(s.results.filter((r) => !r.correct)).toHaveLength(3)
-    expect(s.queue.map((x) => x.id)).toEqual(['vocab-choice:w1:drill-hanzi-meaning', 'vocab-choice:w2:drill-hanzi-meaning'])
-    expect(s.results.at(-1)?.gaveUp).toBe(true)
+    expect(s.queue.map((x) => x.id)).toEqual(['vocab-choice:w1:drill-hanzi-meaning'])
+    expect(s.results.at(-1)).toMatchObject({ gaveUp: true, fix: true, attempt: 2 })
+  })
+
+  it('a missed drill that is right on its at-once repeat is still asked once more in the section (retry XP)', () => {
+    const next = { type: 'CONTINUE' } as const
+    let s = initRun([drill(1), drill(2)], { seed: 1, now: 0 })
+    s = runReducer(runReducer(s, bad), next)
+    expect(s.current?.attempt).toBe(1)
+    s = runReducer(s, good)                         // fixed at once...
+    expect(s.results.at(-1)).toMatchObject({ correct: true, attempt: 1, xp: Math.min(XP_RETRY, XP_DRILL), gaveUp: false })
+    expect(s.total).toBe(4)                         // ...and a follow-up copy waits at the end
+    expect(s.resolved).toBe(0)
+    expect(s.queue.at(-1)).toMatchObject({ id: 'vocab-choice:w1:drill-hanzi-meaning', attempt: 2, fix: 1, drill: true })
+    s = runReducer(runReducer(s, next), good)       // w2
+    s = runReducer(s, next)
+    expect(s.fixIntro).toBe(true)
+    s = runReducer(runReducer(s, next), good)
+    expect(s.results.at(-1)).toMatchObject({ correct: true, attempt: 2, fix: true, xp: Math.min(XP_RETRY, XP_DRILL) })
+    s = runReducer(s, next)
+    expect(s.phase).toBe('done')
+    expect(summarize(s)).toMatchObject({ resolved: 2, total: 4, missed: ['vocab-choice:w1:drill-hanzi-meaning'], gaveUp: [], fixes: { total: 1, fixed: 1 } })
+    // A drill right the first time adds nothing; an at-once repeat that is the third showing (attempt 2) adds nothing either.
+    expect(runReducer(initRun([drill(1)], { seed: 1, now: 0 }), good).queue).toHaveLength(1)
+    const third = runReducer(initRun([{ ...drill(1), attempt: 2 }], { seed: 1, now: 0 }), good)
+    expect(third.queue).toHaveLength(1)
   })
 
   it('pays XP_DRILL for a first-try drill answer, the retry rate after a miss, and the usual XP for ordinary steps', () => {

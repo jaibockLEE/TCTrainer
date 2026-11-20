@@ -33,6 +33,8 @@ const right = (): RunAction => ({ type: 'ANSWER', result: { correct: true, ms: 5
 const wrong = (): RunAction => ({ type: 'ANSWER', result: { correct: false, ms: 500, verdict: BAD } })
 const next: RunAction = { type: 'CONTINUE' }
 const ids = (s: RunState) => s.queue.map(x => `${x.id}#${x.attempt}`)
+/** Closes the "Fix your mistakes" card when it is up (the section starts once every first showing is done). */
+const pastCard = (s: RunState) => (s.fixIntro ? runReducer(s, next) : s)
 
 describe('initRun', () => {
   it('starts in teach phase when the plan opens with a card', () => {
@@ -193,7 +195,7 @@ describe('wrong answers and requeue', () => {
   })
   it('a retry that succeeds pays 4 and resolves', () => {
     let s = init([choice(1)])
-    s = run(s, wrong(), next, right(), next)
+    s = run(s, wrong(), next, next /* the Fix your mistakes card */, right(), next)
     expect(s.phase).toBe('done')
     expect(s.results.map(r => [r.attempt, r.correct, r.xp])).toEqual([[0, false, 0], [1, true, 4]])
     const sum = summarize(s)
@@ -207,7 +209,7 @@ describe('wrong answers and requeue', () => {
   it('requeues at most MAX_RETRIES (2) times, then gives up', () => {
     let s = init([choice(1), choice(2)])
     s = run(s, wrong(), next)                      // w1#0 wrong -> w1#1 queued
-    s = run(s, right(), next)                      // w2
+    s = run(s, right(), next, next)                // w2, then the Fix your mistakes card
     expect(s.current?.attempt).toBe(1)
     s = run(s, wrong(), next)                      // w1#1 wrong -> w1#2 queued
     expect(s.current?.attempt).toBe(2)
@@ -346,13 +348,13 @@ describe('hearts exhaustion', () => {
   // Every heart has two states (cracked, then broken), so five hearts take TEN mistakes.
   const dying = () => init([choice(1), choice(2), choice(3), choice(4)]) // each wrong requeues, so up to 12 wrongs are possible
   const drain = (s: RunState) => {
-    for (let i = 0; i < 10; i++) s = run(s, wrong(), i < 9 ? next : { type: 'CONTINUE' })
+    for (let i = 0; i < 10; i++) s = pastCard(run(s, wrong(), i < 9 ? next : { type: 'CONTINUE' }))
     return s
   }
 
   it('shows feedback first, then out-of-hearts on CONTINUE', () => {
     let s = dying()
-    for (let i = 0; i < 9; i++) s = run(s, wrong(), next)
+    for (let i = 0; i < 9; i++) s = pastCard(run(s, wrong(), next))
     expect(s.hearts).toBe(1) // nine mistakes: four hearts broken, the fifth cracked
     expect(s.mistakes).toBe(9)
     s = run(s, wrong())
@@ -432,12 +434,12 @@ describe('hearts exhaustion', () => {
   it('if the last try runs out on the final step the run just finishes', () => {
     // Three wrongs on one step (given up at attempt 2) with plenty of hearts: nothing pauses.
     let s = init([choice(1)])
-    s = run(s, wrong(), next, wrong(), next, wrong())
+    s = run(s, wrong(), next, next /* card */, wrong(), next, wrong())
     s = run(s, next)
     expect(s.phase).toBe('done')
     // One try left (a cracked last heart) and the final give-up breaks it: the run finishes, no hearts-out pause.
     let t = init([choice(1)], { maxHearts: 2 })
-    t = run(t, wrong(), next, wrong(), next)
+    t = run(t, wrong(), next, next /* card */, wrong(), next)
     t = { ...t, mistakes: 3, hearts: 1 }
     t = run(t, wrong())
     expect(t.mistakes).toBe(4)
@@ -457,7 +459,7 @@ describe('hearts exhaustion', () => {
 describe('hearts disabled in Settings', () => {
   it('never loses hearts or pauses, and still earns bonuses', () => {
     let s = init([choice(1)], { hearts: false, maxHearts: 2 })
-    s = run(s, wrong(), next, wrong(), next, wrong(), next)
+    s = run(s, wrong(), next, next /* card */, wrong(), next, wrong(), next)
     expect(s.hearts).toBe(2)
     expect(s.phase).toBe('done')
     expect(s.bonus.completion).toBe(20)
@@ -503,7 +505,7 @@ describe('progress monotonicity', () => {
     while (s.phase !== 'done' && guard++ < 400) {
       let a: RunAction
       if (s.phase === 'out-of-hearts') a = rng() < 0.5 ? { type: 'RESTART_EXERCISES' } : { type: 'CONTINUE_WITHOUT_HEARTS' }
-      else if (s.current && isExerciseStep(s.current) && s.status === 'asking') {
+      else if (s.current && isExerciseStep(s.current) && s.status === 'asking' && !s.fixIntro) {
         if (s.current.type === 'speak-line' && rng() < 0.4) a = { type: 'SKIP' }
         else a = rng() < 0.55 ? wrong() : right()
       } else a = next

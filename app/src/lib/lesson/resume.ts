@@ -115,10 +115,31 @@ function withWriteDefaults(s: RunState): RunState {
   const almost = raw.status === 'almost'
   const status: RunState['status'] = almost ? 'asking' : raw.status === 'feedback' ? 'feedback' : 'asking'
   const almostUsed = almost || raw.almostUsed === true
-  return {
+  return withFixDefaults({
     ...s, mistakes, plan, queue, current, partial, writes, skipWriting: raw.skipWriting === true, writeXpPaid: paid,
     status, almostUsed, verdict: almost ? null : s.verdict ?? null,
+  })
+}
+
+/**
+ * "Fix your mistakes" (runner.ts): a run saved before the section has no fixTotal. Its retries waiting at the end of the
+ * queue (attempt > 0) become the section, numbered in queue order; a missed drill's at-once repeat (a drill copy) stays
+ * as it was. When the current step is one of them the section has already begun (no card in the middle of it).
+ */
+function withFixDefaults(s: RunState): RunState {
+  const raw = s as Partial<RunState>
+  if (typeof raw.fixTotal === 'number' && raw.fixTotal >= 0) {
+    return { ...s, fixTotal: Math.floor(raw.fixTotal), fixStarted: raw.fixStarted === true, fixIntro: raw.fixIntro === true && !!s.current }
   }
+  let n = 0
+  const queue = s.queue.map((q) => {
+    if (q.attempt === 0 || q.fix || q.type === 'write-word' || q.type === 'intro-vocab' || q.type === 'intro-text' || q.type === 'intro-grammar' || q.type === 'dialogue') return q
+    if (q.type === 'vocab-choice' && q.drill) return q
+    return { ...q, fix: ++n }
+  })
+  const head = queue[0]
+  const current = s.current && head && head.id === s.current.id && head.attempt === s.current.attempt ? head : s.current
+  return { ...s, queue, current, fixTotal: n, fixStarted: !!current?.fix, fixIntro: false }
 }
 
 /** A snapshot read back from storage, or null when it is missing, of another version or damaged. */

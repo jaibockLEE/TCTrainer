@@ -1,6 +1,27 @@
 [
   {
     "date": "2026-11-20",
+    "title": "Fix your mistakes at the end of a lesson",
+    "items": [
+      "Questions you get wrong now come back together at the end of the lesson, after everything else.",
+      "A short card tells you how many you missed, so you can take your time and think each one through.",
+      "Each of these questions is marked, for example \"Mistake 2 of 4\".",
+      "A new word you miss still comes back right away once, and is asked again at the end.",
+      "The lesson summary says how many of your mistakes you fixed."
+    ],
+    "zh": {
+      "title": "課程最後訂正錯題",
+      "items": [
+        "答錯的題目現在會在課程最後、其他題目都做完之後，一起再出現。",
+        "會先有一張小卡片告訴你答錯了幾題，讓你慢慢來，每一題都好好想一想。",
+        "這些題目都會標示出來，例如「錯題 2/4」。",
+        "答錯的新詞還是會馬上再出現一次，最後也會再問一次。",
+        "課程總結會告訴你訂正了幾題錯題。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-20",
     "title": "Strokes checked more kindly",
     "items": [
       "Writing accepts strokes that are a little off in place, shape or length, especially when you write with a finger on a phone.",
