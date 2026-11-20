@@ -66,10 +66,12 @@ export async function launchBrowser() {
  * fast (default: on unless E2E_DEEP): condition waits and short pauses in playRun/openLessonPage/leaveSummary.
  * reduceMotion (default: same as fast): emulate prefers-reduced-motion (no sheet slide, confetti or count-up animations).
  * intro (default: false): true leaves the first-launch intro (tctrainer.intro) unseeded so a brand-new visitor sees it (landing.mjs, intro.mjs). Every other suite gets it seeded as seen, or a blank browser would open on the intro.
+ * activePrompt (default: false): true lets the owner-only "most active learners" feedback prompt (components/ActivePrompt.tsx) open; every other page sets window.__TCT_ACTIVE_PROMPT__ = false so suites that sign in as the owner for other reasons are not interrupted (feedback.mjs tests the prompt).
  * fastTimers (default: same as fast): shorten two of the app's fixed timers (the 10 s "dialogue Continue unlocks anyway" and the 650 ms pause after a written rep). Pass reduceMotion:false / fastTimers:false for a page whose job is to see the real thing.
  */
-export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '', fast = !DEEP, reduceMotion = fast, fastTimers = fast, intro = false } = {}) {
+export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '', fast = !DEEP, reduceMotion = fast, fastTimers = fast, intro = false, activePrompt = false } = {}) {
   const page = await ctx.newPage()
+  if (!activePrompt) await page.evaluateOnNewDocument(() => { window.__TCT_ACTIVE_PROMPT__ = false })
   page.__fast = fast
   page.__reduced = reduceMotion
   page.__scheme = scheme

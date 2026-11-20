@@ -4,6 +4,7 @@
 // (worker/test/feedback.test.ts covers the real route); also checked: the honeypot is invisible, the header fits at 320 px, and
 // the screen in the Chinese interface.
 import { check, env, errors, nap, newPage } from './harness.mjs'
+import { activePrompt } from './activePrompt.mjs'
 
 async function boot(ctx, { width = 390, settings, answer = () => ({ status: 200, body: '{"ok":true}' }) } = {}) {
   const page = await newPage(ctx, { tag: 'FB', width })
@@ -126,6 +127,9 @@ export async function feedback() {
     check('in 繁體中文 the link says 意見 and the page 意見回饋 / 送出', link === '意見' && zh.h === '意見回饋' && zh.send === '送出', JSON.stringify({ link, ...zh }))
     await page.close()
   }
+
+  // ---- the owner-only "most active learners" prompt that leads here (activePrompt.mjs) ----------------------------------
+  await activePrompt()
 
   // 429 and 503 are what this suite asks the fake server for: the browser logs them as console errors, which is expected here.
   for (let i = errors.length - 1; i >= errors0; i--) if (/status of (429|503)/.test(errors[i])) errors.splice(i, 1)

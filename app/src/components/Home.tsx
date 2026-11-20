@@ -13,6 +13,7 @@ import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
 import { booksOpenOnLoad, booksToAdd, isBookOpen, rememberToggle, sessionToggles } from '../lib/bookOpen'
 import type { LessonIndexEntry } from '../lib/lesson/load'
 import { useLessonProgress } from '../lib/lesson/complete'
+import { ActivePrompt } from './ActivePrompt'
 import { MasteryBadge } from './MasteryBadge'
 import { lessonMasteryView } from './masteryView'
 import { OfflineChip } from './OfflineBooks'
@@ -46,9 +47,11 @@ interface Props {
   onSentences?: () => void
   onOpenProgress: () => void
   onOpenSettings?: () => void
+  /** Opens the Feedback screen (Give feedback in the "most active learners" prompt, components/ActivePrompt.tsx). */
+  onOpenFeedback?: () => void
 }
 
-export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgress, onOpenSettings }: Props) {
+export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgress, onOpenSettings, onOpenFeedback }: Props) {
   const settings = useSettings()
   const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
   const [weak, setWeak] = useState<StudyCard[]>([])
@@ -332,6 +335,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
         })}
       </div>
       </div>
+      {onOpenFeedback && <ActivePrompt active={current === 'today' && progress !== null} onFeedback={onOpenFeedback} />}
     </section>
   )
 }

@@ -156,7 +156,7 @@ function AppMain() {
       </header>
       <main>
         {(view.name === 'home' || (view.name === 'friends' && !friends)) && (
-          <Home key={homeKey} onSentences={() => setView((back) => ({ name: 'sentences', back }))} onOpenProgress={() => setView({ name: 'progress' })} onOpenSettings={() => setView({ name: 'settings' })} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />
+          <Home key={homeKey} onSentences={() => setView((back) => ({ name: 'sentences', back }))} onOpenProgress={() => setView({ name: 'progress' })} onOpenSettings={() => setView({ name: 'settings' })} onOpenFeedback={() => setView((back) => ({ name: 'feedback', back }))} onStart={start} onOpenLesson={(book, lesson) => setView({ name: 'lesson', book, lesson })} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} />
         )}
         {view.name === 'lesson' && (
           <Lesson key={`${view.book}-${view.lesson}-${homeKey}`} book={view.book} lesson={view.lesson} onStart={start} onGuided={(book, lesson) => setView((back) => ({ name: 'guided', book, lesson, back }))} onBack={() => setView({ name: 'home' })} />
