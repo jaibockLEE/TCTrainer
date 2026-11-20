@@ -156,3 +156,40 @@
 .gl-hear-normal, .gl-hear-slow { min-width: 44px; min-height: 44px; display: grid; place-items: center; cursor: pointer; }
 .gl-hear-normal { color: var(--accent); border-color: var(--accent); }
 .gl-hear-normal:focus-visible, .gl-hear-slow:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Comprehension: the lines the question is about (Snippet.tsx), as compact speech bubbles. The list scrolls on its
+   own when long (the whole dialogue), so the question and the answers stay reachable. */
+.st-comp { gap: 12px; }
+.st-comp-question { font-size: 1.15rem; }
+.st-snip { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.st-snip-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-snip-bar button { min-height: 44px; padding: 6px 12px; font-size: 0.9rem; }
+.st-snip-bar .secondary[aria-pressed='true'] { border-color: var(--accent); }
+.st-snip-lines {
+  list-style: none; margin: 0; padding: 2px; display: flex; flex-direction: column; gap: 8px;
+  max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; border-radius: 12px;
+}
+.st-snip-lines:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-snip-line { display: flex; align-items: center; gap: 8px; min-width: 0; scroll-margin: 8px; }
+.st-snip-avatar {
+  flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface-2); border: 1px solid var(--border); font-size: 1rem; font-weight: 600;
+}
+.st-snip-unknown { border-style: dashed; color: var(--muted); }
+.st-snip-bubble {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 6px 10px;
+  border-radius: 14px; background: var(--surface); border: 2px solid var(--border); overflow-wrap: anywhere;
+}
+.st-snip-speaker { font-size: 0.78rem; color: var(--muted); }
+.st-snip-speaker .st-hanzi { font-size: inherit; }
+.st-snip-hanzi { font-family: 'PingFang TC', 'Noto Serif TC', 'Noto Sans TC', 'Microsoft JhengHei', serif; font-size: 1.2rem; line-height: 1.35; }
+.st-snip-bubble .reading { font-size: 0.9rem; }
+.st-snip-english { color: var(--muted); font-size: 0.9rem; }
+/* The asked line: a calm marker (a thicker side stripe), not the red of a wrong answer. */
+.st-snip-asked .st-snip-bubble { border-color: color-mix(in srgb, var(--text) 30%, var(--border)); border-left-width: 6px; padding-left: 8px; }
+.st-snip-active .st-snip-bubble { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.st-snip-play {
+  flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--accent); font-size: 1rem; display: grid; place-items: center;
+}
+.st-snip-gap { text-align: center; color: var(--muted); line-height: 1; padding-left: 44px; }

@@ -8,6 +8,7 @@ import { hearts } from './hearts.mjs'
 import { practiceSounds } from './practicesfx.mjs'
 import { pinyinPick } from './pinyinpick.mjs'
 import { lessonChinese } from './lessonzh.mjs'
+import { comprehensionSnippetChecks } from './comprehension.mjs'
 import { badgePlaced, tierOf } from './streak.mjs'
 
 // ---- dialogue + audio checks -----------------------------------------------------
@@ -583,6 +584,8 @@ await page.click('.guided-card .primary')
   check('speak-line (no recogniser): the score is the tones score alone ("Tones N", no "Words")', nr && /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(nr.verdict) && /^Tones \d{1,3}$/.test(nr.parts) && !/Words/.test(nr.live) && /Tones \d/.test(nr.live), JSON.stringify(nr))
   check('speak-line (no recogniser): Keep going / Done still commits without losing a heart', noRec.sheet && noRec.heartsAfter === noRec.heartsBefore, JSON.stringify([noRec.sheet, noRec.heartsBefore, noRec.heartsAfter]))
   await page.close()
+  // Comprehension questions show the lines they ask about (a seeded run of Book 1 Lesson 1, built on the run R1 saved).
+  await comprehensionSnippetChecks(ctx, speakRow)
   // A fresh browser context: in this one the lesson's words are already known, so there would be no new-word drills.
   const fresh = await browser.createBrowserContext()
   await pinyinPick(fresh)
