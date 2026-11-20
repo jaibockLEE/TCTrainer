@@ -37,7 +37,8 @@ export interface WriteWordProps {
   autoPlay?: boolean
   /** Offer "Skip the rest of the writing" (a word was skipped and more follow). */
   canSkipRest: boolean
-  onRep: (mistakes: number, assisted: boolean) => void
+  /** `strokes`: the character's stroke count (more strokes allow more mistakes when the reps are scored). */
+  onRep: (mistakes: number, assisted: boolean, strokes?: number) => void
   onSkip: (rest: boolean) => void
 }
 
@@ -102,7 +103,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       p.closed = true
       setBusy(true); setArmed('')
       setStatus(T.allDone(count))
-      timer = setTimeout(() => { if (live) latest.current.onRep(mistakes, p.assisted) }, REP_PAUSE_MS)
+      timer = setTimeout(() => { if (live) latest.current.onRep(mistakes, p.assisted, count) }, REP_PAUSE_MS)
     }
     const startQuiz = (from: number) => {
       p.done = from

@@ -4,7 +4,8 @@
 //  - finishCharacter: every completed rep is one guided attempt on the character's profile (lib/writing.ts), so
 //    guided-lesson practice counts toward "ready for a blank square"; plus character mastery evidence (recordCharEvidence).
 //  - rateWritingForRun: the word's writing card is rated ONCE per run (not per rep), only when every selected character
-//    of the word was finished, using the guided-writing rule (Good <= 2 mistakes, Hard 3-5, Again more; never Easy),
+//    of the word was finished, using the guided-writing rule scaled by stroke count (Good <= max(2, allowed) mistakes, Hard <= max(5, 2 x allowed),
+//    Again more; never Easy; writeScore.ts gradeCharacter),
 //    only when the card is due or the grade is Again. It never touches stage state: rate() has none for writing now.
 // All best effort: nothing here throws into the lesson.
 import { Rating } from 'ts-fsrs'
@@ -18,7 +19,7 @@ import { XP_NEW_WORD } from '../xp/award.ts'
 import { recordXp } from '../xp/ledger.ts'
 import { getWritingProfiles, recordWritingAttempt, type WritingProfile } from '../writing.ts'
 import type { PlanStep, WriteRep } from './steps.ts'
-import { gradeWordWriting, qualifiedWrite, summarizeReps, type WriteCharOutcome } from './writeScore.ts'
+import { gradeWordWriting, qualifiedWrite, repsStrokes, summarizeReps, type WriteCharOutcome } from './writeScore.ts'
 import { writeChars, type WriteCandidates } from './writeSelect.ts'
 
 export interface FinishedCharacter { qualified: boolean; assisted: boolean; recorded: number }
@@ -34,7 +35,7 @@ export async function finishCharacter(
   const sum = summarizeReps(reps)
   let recorded = 0
   for (const r of reps) {
-    const out = await recordWritingAttempt(char, { mode: 'guided', mistakes: r.mistakes, demo: r.assisted, strokes: opts.strokes }, now)
+    const out = await recordWritingAttempt(char, { mode: 'guided', mistakes: r.mistakes, demo: r.assisted, strokes: opts.strokes ?? repsStrokes(reps) }, now)
     if (out) recorded++
   }
   await recordCharEvidence(char, { qualified: sum.qualified, assisted: sum.assisted }, now)

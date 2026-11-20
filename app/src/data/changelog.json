@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-11-20",
+    "title": "Fairer writing, fewer repeats",
+    "items": [
+      "Writing is graded by how many strokes a character has: a big character may have a few small slips and still count as well written.",
+      "A one-stroke character must be written without a mistake, up to five strokes allow one mistake, up to ten allow two, and so on.",
+      "A word you get right twice in a row leaves the session, so it no longer keeps coming back; a miss starts the count again."
+    ],
+    "zh": {
+      "title": "書寫評分更公平，重複更少",
+      "items": [
+        "書寫會依照一個字有幾筆來評分：筆畫多的字有幾個小錯，也還算寫得好。",
+        "一筆的字不能寫錯，五筆以內可以錯一筆，十筆以內可以錯兩筆，依此類推。",
+        "一個詞連續答對兩次就會離開這一輪練習，不會一直回來；答錯一次就重新計算。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-18",
     "title": "Speaking knows more sounds",
     "items": [

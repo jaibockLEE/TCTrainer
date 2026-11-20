@@ -3,6 +3,9 @@
 // interval a lot, and a guessed Easy makes words easy to forget.
 import { Rating, type Grade } from 'ts-fsrs'
 import { isZh } from './i18n'
+import { writingThresholds } from './strokeAllowance'
+
+export { allowedMistakes } from './strokeAllowance'
 
 /** A right answer that took longer than this is graded Hard (it was shaky). */
 export const SLOW_ANSWER_MS = 8000
@@ -71,20 +74,30 @@ export interface WriteResult {
   usedDemo: boolean
   /** Written over the guide outline. */
   tracing: boolean
+  /** The character's stroke count (per character when checked > 1); unknown → the old fixed thresholds. */
+  strokes?: number
 }
 
 /**
- * Writing: with the guide outline on (tracing) it's graded gently and is never Easy:
- * <= 2 mistakes per character Good, 3-5 Hard, more Again. From memory it's stricter.
- * Watching the stroke demo → Again. Undefined when no character
- * could be checked (no stroke data).
+ * Writing, per character, scaled by its stroke count (lib/strokeAllowance.ts: allowed = ceil(strokes / 5), 0 for one stroke):
+ *  - blank square (from memory): <= allowed mistakes Good, <= max(2 x allowed, allowed + 1) Hard, more Again;
+ *  - traced over the guide (gentle, never Easy): <= max(2, allowed) Good, <= max(5, 2 x allowed) Hard, more Again.
+ * Unknown stroke count: blank 0 Good / 1 Hard, traced <= 2 Good / 3-5 Hard (the old rule).
+ * Watching the stroke demo → Again. Undefined when no character could be checked (no stroke data).
+ * A word's grade is its worst character (components/exercises/Write.tsx).
  */
 export function gradeWriting(r: WriteResult): Grade | undefined {
   if (r.checked === 0) return undefined
   if (r.usedDemo) return Rating.Again
   const perChar = r.mistakes / r.checked
-  if (r.tracing) return perChar <= 2 ? Rating.Good : perChar <= 5 ? Rating.Hard : Rating.Again
-  return perChar === 0 ? Rating.Good : perChar <= 1 ? Rating.Hard : Rating.Again
+  const t = writingThresholds(r.strokes, r.tracing)
+  return perChar <= t.good ? Rating.Good : perChar <= t.hard ? Rating.Hard : Rating.Again
+}
+
+/** A word's writing grade: its worst character's grade (undefined when no character could be checked). */
+export function worstWritingGrade(chars: readonly WriteResult[]): Grade | undefined {
+  const grades = chars.map(gradeWriting).filter((g): g is Grade => g !== undefined)
+  return grades.length ? (Math.min(...grades) as Grade) : undefined
 }
 
 /** "10 minutes", "3 days": for telling the student when a word comes back. */

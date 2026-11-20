@@ -3,7 +3,9 @@
 // guided-lesson writing step can reuse it (getWritingProfiles / recordWritingAttempt / readiness).
 //
 // Rules (all pure functions below):
-//  - A guided attempt is RELIABLE when it was finished with <= 2 stroke mistakes and no stroke demo.
+//  - A guided attempt is RELIABLE when it was finished with no stroke demo and <= reliableMax(strokes) stroke mistakes:
+//    2, or the character's stroke allowance when larger (lib/strokeAllowance.ts: ceil(strokes / 5), so 3 for 11-15
+//    strokes, 4 for 16-20...). Unknown stroke count: 2.
 //  - Required reliable guided attempts N, from the stroke count (unknown -> 8):
 //      1-4 strokes 3 | 5-8 strokes 5 | 9-12 strokes 7 | 13-16 strokes 10 | 17+ strokes 12
 //    then for this learner: mean mistakes over the last 5 guided attempts > 3 -> +2;
@@ -11,23 +13,26 @@
 //    After a failed blank attempt N is fixed at (reliable guided so far + 2) until the character graduates.
 //  - READY for a blank square: reliable >= N and at least 4 of the last 5 guided attempts reliable
 //    (all of them when fewer than 5 exist).
-//  - Blank attempt: success = <= 2 mistakes and no demo. Successes on two different days graduate the character
+//  - Blank attempt: success = <= reliableMax(strokes) mistakes and no demo. Successes on two different days graduate the character
 //    ('unguided'). A failure returns it to guided mode without resetting anything (history stays), clears the
 //    blank-success days, and sets the override above.
 //  - Nothing here ever decreases earned totals (guided, reliable, blind, blindOk only go up).
 //
 // SRS crediting (see also lib/srs.ts rate()): every completed write of a word's characters rates the writing card
-// once per session appearance (the first pass through the word, not each extra rep). Per character: guided with
-// <= 2 mistakes = Good (never Easy, the guide was on), 3-5 = Hard, more or demo = Again; blank follows
-// gradeWriting. The word's rating is its worst character. The card's legacy fields are kept consistent:
+// once per session appearance (the first pass through the word, not each extra rep). Per character, by its stroke
+// count (lib/grading.ts gradeWriting): guided <= max(2, allowed) mistakes = Good (never Easy, the guide was on),
+// <= max(5, 2 x allowed) = Hard, more or demo = Again; blank <= allowed Good, <= max(2 x allowed, allowed + 1) Hard.
+// The word's rating is its worst character. The card's legacy fields are kept consistent:
 // tries = FIRST_TRIES once rated, guidedLeft = reliable guided reps still needed over the word's characters.
 import { db, today as localDay, type MasteryRecord, type WritingAttempt, type WritingProfile } from './db'
 import { notifyMasteryChanged } from './mastery'
 import { tr } from './i18n'
+import { BASE_RELIABLE_MISTAKES, reliableMaxMistakes } from './strokeAllowance'
 
 export type { WritingAttempt, WritingProfile }
 
-export const RELIABLE_MAX_MISTAKES = 2
+/** The base "reliable" limit; characters with more strokes allow more (reliableMax). */
+export const RELIABLE_MAX_MISTAKES = BASE_RELIABLE_MISTAKES
 export const MIN_REQUIRED = 3
 export const KEEP_ATTEMPTS = 8
 export const BLIND_DAYS_TO_GRADUATE = 2
@@ -50,7 +55,9 @@ export function emptyProfile(strokes?: number): WritingProfile {
 }
 
 const guidedAttempts = (p: WritingProfile) => p.attempts.filter((a) => a.mode === 'guided')
-const isReliable = (a: WritingAttempt) => a.m <= RELIABLE_MAX_MISTAKES
+/** Most mistakes for a reliable guided attempt / a blank-square success: 2, or the character's stroke allowance when larger. */
+export const reliableMax = (strokes?: number): number => reliableMaxMistakes(strokes)
+const isReliable = (a: WritingAttempt, strokes?: number) => a.m <= reliableMax(strokes)
 
 /** N: reliable guided attempts needed before a blank square, for this character and learner. */
 export function requiredReliable(p: WritingProfile | undefined, strokes?: number): number {
@@ -74,7 +81,8 @@ export function readyForBlind(p: WritingProfile | undefined, strokes?: number): 
   if (isUnguided(p)) return true
   if (p.reliable < requiredReliable(p, strokes)) return false
   const last5 = guidedAttempts(p).slice(-5)
-  const ok = last5.filter(isReliable).length
+  const n = strokes ?? p.strokes
+  const ok = last5.filter((a) => isReliable(a, n)).length
   return last5.length < 5 ? ok === last5.length : ok >= 4
 }
 
@@ -99,7 +107,7 @@ export function applyAttempt(prev: WritingProfile | undefined, a: AttemptInput):
   const strokes = a.strokes ?? prev?.strokes
   const p0 = prev ?? emptyProfile(strokes)
   const m = a.demo ? Math.max(a.mistakes, DEMO_MISTAKES) : Math.max(0, Math.round(a.mistakes))
-  const good = !a.demo && m <= RELIABLE_MAX_MISTAKES
+  const good = !a.demo && m <= reliableMax(strokes)
   const p: WritingProfile = {
     ...p0, strokes,
     attempts: [...p0.attempts, { m, d: a.day, mode: a.mode }].slice(-KEEP_ATTEMPTS),

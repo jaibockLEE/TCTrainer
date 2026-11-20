@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Rating, State } from 'ts-fsrs'
-import { FIRST_TRIES, pickDueReviews, newCard, staysInSession, scheduler, writingProgress } from './srs'
+import { comesBackInSession, FIRST_TRIES, MAX_CORRECT_PER_SESSION, pickDueReviews, newCard, sessionRightStreak, staysInSession, scheduler, writingProgress } from './srs'
 
 const now = new Date('2026-10-07T10:00:00Z')
 const answer = (card: ReturnType<typeof newCard>, grade: Rating.Again | Rating.Hard | Rating.Good | Rating.Easy, at: Date) =>
@@ -28,6 +28,59 @@ describe('scheduling within a session', () => {
     const c = answer(learned, Rating.Again, later)
     expect(c.state).toBe(State.Relearning)
     expect(staysInSession(c, later)).toBe(true)
+  })
+})
+
+describe('leaving the session after two right in a row', () => {
+  it('the limit is two in a row', () => expect(MAX_CORRECT_PER_SESSION).toBe(2))
+
+  it('counts passing grades in a row; Again resets; Hard counts as right; partial credit neither counts nor resets', () => {
+    expect(sessionRightStreak(0, Rating.Good)).toBe(1)
+    expect(sessionRightStreak(1, Rating.Hard)).toBe(2)
+    expect(sessionRightStreak(1, Rating.Easy)).toBe(2)
+    expect(sessionRightStreak(1, Rating.Again)).toBe(0)
+    expect(sessionRightStreak(1, Rating.Hard, true)).toBe(1)
+    expect(sessionRightStreak(0, Rating.Hard, true)).toBe(0)
+    expect(sessionRightStreak(1, Rating.Again, true)).toBe(0)
+  })
+
+  it('a card due within the window leaves once it is right twice in a row, not before', () => {
+    const soon = { ...newCard('b1-1-1', 'writing', now), due: new Date(+now + 10 * 60_000) }
+    let streak = sessionRightStreak(0, Rating.Hard)
+    expect(comesBackInSession(soon, streak, now)).toBe(true)
+    streak = sessionRightStreak(streak, Rating.Hard)
+    expect(comesBackInSession(soon, streak, now)).toBe(false)
+  })
+
+  it('a miss in between starts the count again', () => {
+    const soon = { ...newCard('b1-1-1', 'writing', now), due: new Date(+now + 60_000) }
+    let streak = 0
+    for (const g of [Rating.Good, Rating.Again, Rating.Hard] as const) streak = sessionRightStreak(streak, g)
+    expect(streak).toBe(1)
+    expect(comesBackInSession(soon, streak, now)).toBe(true)
+    expect(comesBackInSession(soon, sessionRightStreak(streak, Rating.Good), now)).toBe(false)
+  })
+
+  it('a card due beyond the session window leaves whatever the count', () => {
+    const later = { ...newCard('b1-1-1', 'writing', now), due: new Date(+now + 2 * 86_400_000) }
+    expect(comesBackInSession(later, 0, now)).toBe(false)
+  })
+
+  it('a relearning card answered Hard twice leaves, although each Hard brings it back in minutes', () => {
+    const learned = answer(newCard('b1-1-1', 'writing', now), Rating.Good, now)
+    let t = new Date(+learned.due)
+    let c = answer(learned, Rating.Again, t)
+    let streak = sessionRightStreak(0, Rating.Again)
+    expect(comesBackInSession(c, streak, t)).toBe(true)
+    t = new Date(+c.due)
+    c = answer(c, Rating.Hard, t)
+    streak = sessionRightStreak(streak, Rating.Hard)
+    expect(comesBackInSession(c, streak, t)).toBe(staysInSession(c, t))
+    t = new Date(+c.due)
+    c = answer(c, Rating.Hard, t)
+    streak = sessionRightStreak(streak, Rating.Hard)
+    expect(streak).toBe(2)
+    expect(comesBackInSession(c, streak, t)).toBe(false)
   })
 })
 
