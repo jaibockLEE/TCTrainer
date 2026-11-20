@@ -149,6 +149,7 @@ export const RULES = [
   ['e2e/lib/pinyinpick.mjs', ['lesson']], // run by the lesson suite
   ['e2e/lib/hearts.mjs', ['lesson']], // run by the lesson suite
   ['e2e/lib/lessonzh.mjs', ['lesson']], // run by the lesson suite (the lesson in Chinese)
+  ['e2e/lib/comprehension.mjs', ['lesson']], // run by the lesson suite (comprehension questions show their lines)
   ['e2e/lib/practicesfx.mjs', ['lesson']], // run by the lesson suite
   ['e2e/lib/streak.mjs', ['lesson', 'sentences']], // the streak fire probe (harness playRun, practicesfx, sentences)
   ['e2e/lib/home.mjs', ['home']],

@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-11-20",
+    "title": "Questions show the lines they ask about",
+    "items": [
+      "Questions about a dialogue now show the lines they ask about, with a play button for each.",
+      "Tap \"Show the whole dialogue\" to read all of it without leaving the question or losing your place.",
+      "In \"Who said…?\" questions the speaker of that line is hidden, and the lines around it help you work it out.",
+      "After you answer, each line shows its pinyin and English."
+    ],
+    "zh": {
+      "title": "題目會顯示問到的句子",
+      "items": [
+        "關於對話的題目，現在會把問到的句子一起顯示，每句都有播放按鈕。",
+        "點「顯示整段對話」就能看完整段，不用離開題目，也不會失去進度。",
+        "「誰說了…？」的題目會先隱藏那句話的說話者，可以從前後的句子推想。",
+        "作答後，每句都會顯示拼音和英文。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-20",
     "title": "Fairer writing, real Review questions",
     "items": [
       "Writing is graded by how many strokes a character has: a big character may have a few small slips and still count as well written.",
