@@ -15,7 +15,7 @@ import { movedUpView, wordsMovedUp } from '../masteryView'
 import { goalLine } from '../progressModel'
 import { Reading } from '../Reading'
 import { CountUp, RunXp } from '../RunXp'
-import { LESSON_SUMMARY as T } from '../../lib/l10n/lesson'
+import { LESSON_FIX as FIX, LESSON_SUMMARY as T } from '../../lib/l10n/lesson'
 import '../mastery.css'
 
 const duration = (ms: number) => {
@@ -61,6 +61,8 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
   const gained = known ? Math.max(0, endXp - startXp) : summary.xp
   const extra = known ? gained - summary.xp : 0
   const pct = Math.round(summary.accuracy * 100)
+  // "Fixed 2 of 3 mistakes." once the run is finished (a run left early may not have reached the section).
+  const fixes = !partial && summary.fixes.total > 0
 
   return (
     <section className="gl-summary" aria-labelledby="gl-sum-title">
@@ -101,8 +103,9 @@ export function Summary({ summary, partial, title, missed, completion, recap, st
         </p>
       )}
 
-      {(summary.heartsEnabled || summary.skipped > 0) && (
+      {(summary.heartsEnabled || summary.skipped > 0 || fixes) && (
         <div className="panel">
+          {fixes && <p className="note gl-fixed" data-testid="fix-summary">{FIX.fixed(summary.fixes.fixed, summary.fixes.total)}</p>}
           {summary.heartsEnabled && <p className="note">{T.heartsLeft(summary.heartsLeft, summary.mistakes % 2 === 1, summary.triesLeft)}</p>}
           {summary.skipped > 0 && <p className="note">{T.skipped(summary.skipped)}</p>}
         </div>

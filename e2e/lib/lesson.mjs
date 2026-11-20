@@ -243,8 +243,26 @@ export async function guidedRun() {
     return null
   }
   const probeA = feedbackProbe('light')
+  // "Fix your mistakes": the section's card and its first marked step, photographed at 390 in light and dark.
+  const bothSchemes = async (p, name) => {
+    await shot(p, `light-${name}`)
+    await setScheme(p, 'dark'); await nap(p, 60, 200)
+    await shot(p, `dark-${name}`)
+    await setScheme(p, 'light'); await nap(p, 60, 200)
+  }
+  const fixStep = {}
   const logA = await playRun(page, {
     prefix: 'light', overflow: false, trackSaid: true, shots: true, netWords, onSheet: probeA.onSheet,
+    onFixCard: (p) => bothSchemes(p, 'fix-card'),
+    onFixStep: async (p) => {
+      Object.assign(fixStep, await p.evaluate(() => ({
+        bar: document.querySelector('.gl-bar')?.getAttribute('aria-valuenow') ?? null,
+        tries: Number(document.querySelector('.gl-hearts')?.dataset.tries ?? NaN),
+        live: document.querySelector('.gl-sr[role=status]')?.textContent ?? '',
+        hint: document.querySelector('.gl-step')?.innerText.includes('Not quite') ?? false,
+      })))
+      await bothSchemes(p, 'fix-step')
+    },
     beforeSpeak: async (p, step) => { speakRow ??= await captureRun(p, step.id) },
     dialogue: (p) => dialogueChecks(p, lessonJson, netAll),
     decide: (step) => {
@@ -285,6 +303,22 @@ export async function guidedRun() {
   check('wrong feedback sheet shown, mentions heart + comes back', w && /Your heart cracked./.test(w.text) && /come back (later|next)/.test(w.text), w?.text)
   check('feedback sheet takes focus (Continue button)', logA.sheets.length > 0 && logA.sheets.every((s) => s.focusInSheet && s.focusedIsContinue), `${logA.sheets.filter((s) => !s.focusedIsContinue).length} sheets without focus`)
   check('missed step returns with data-attempt=1 and same id', logA.retries.some((r) => r.id === h?.step && r.attempt === 1), JSON.stringify(logA.retries))
+  // ---- Fix your mistakes: every missed question comes back after all the regular steps, opened by one ungraded card.
+  {
+    const cards = logA.fixCards ?? []
+    const c = cards[0]
+    const after = c ? logA.seq.slice(c.at).filter((e) => e.id) : []
+    const before = c ? logA.seq.slice(0, c.at).filter((e) => e.id) : []
+    check('fix section: exactly one "Let\'s fix your mistakes" card, after the regular steps', cards.length === 1 && c.title === "Let's fix your mistakes", JSON.stringify(cards))
+    check('fix section: the card says how many were missed, and only Continue', !!c && c.count >= 2 && c.lead === `You missed ${c.count} questions. Take your time and think each one through.` && JSON.stringify(c.buttons) === '["Continue"]' && !c.sheet && !c.chip, JSON.stringify(c))
+    check('fix section: the card is a section named by its heading, and the heading takes focus', !!c && c.labelledBy && c.headingFocused, JSON.stringify(c))
+    check('fix section: no regular step after the card, no section step before it', !!c && after.length > 0 && after.every((e) => e.fix > 0) && before.every((e) => !e.fix), JSON.stringify(after.map((e) => [e.id, e.fix])))
+    check('fix section: one step per missed question, each marked "Mistake N of M" in order', !!c && after.length === c.count && after.every((e, i) => e.chip === `↻ Mistake ${i + 1} of ${c.count}` && e.attempt > 0), JSON.stringify(after.map((e) => e.chip)))
+    check('fix section: the missed new word (drill) is asked again in the section', after.some((e) => e.drill), JSON.stringify(after.map((e) => e.id)))
+    check('fix section: the card costs no heart and leaves the progress bar alone; the marker is announced, no hint given', !!c && fixStep.tries === c.tries && fixStep.bar === c.bar && fixStep.live === `Mistake 1 of ${c.count}` && !fixStep.hint, JSON.stringify({ c, fixStep }))
+    const sum = await text(page, '[data-testid=fix-summary]')
+    check('fix section: the summary says how many mistakes were fixed', !!c && sum === `Fixed ${c.count} of ${c.count} mistakes.`, sum)
+  }
   check('vocab word audio (playWord) loaded', (logA.vocabAudio ?? []).length === 0 || logA.vocabAudio.every((s) => s < 400), JSON.stringify(logA.vocabAudio))
   const speakOk = logA.spoke.length >= 1
   check('speak-line: headless fallback to self-report works', speakOk && logA.spoke.filter((s) => s.how !== 'skip').every((s) => s.self), JSON.stringify(logA.spoke))
@@ -437,8 +471,9 @@ await page.click('.guided-card .primary')
     await openLessonPage(page, T.book, T.lesson)
     await page.click('.guided-card .secondary') // R4 left a run in progress: start over
     await guidedUp(page)
-    await playRun(page, { prefix: 'light-r9', overflow: false, dialogueDone: false, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
+    const logR9 = await playRun(page, { prefix: 'light-r9', overflow: false, dialogueDone: false, decide: (step) => (step.type === 'speak-line' ? 'skip' : 'correct') })
     check('R9 reached Summary', await exists(page, '.gl-summary'))
+    check('flawless run: no "Fix your mistakes" card, no marked step, no fixed-mistakes line', !(logR9.fixCards?.length) && logR9.seq.every((e) => !e.fix && !e.chip) && !(await exists(page, '[data-testid=fix-summary]')), JSON.stringify(logR9.fixCards))
     if (page.__fast) await page.waitForSelector('[data-testid=auto-tick]', { timeout: 2500 }).catch(() => {})
     else await wait(800)
     if (nxt) {

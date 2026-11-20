@@ -5,7 +5,7 @@ import { State } from 'ts-fsrs'
 import { db } from '../../lib/db'
 import { dailyProgress, type Completion, type DailyProgress } from '../../lib/goal'
 import {
-  buildPlan, discardRun, exitLesson, finishLesson, freshSeed, getClipPlayer, getLessonProgress, gradeStep, hasProgressed, initRun,
+  buildPlan, discardRun, exitLesson, finishLesson, fixLeft, freshSeed, getClipPlayer, getLessonProgress, gradeStep, hasProgressed, initRun,
   isExerciseStep, isTeachStep, isWriteStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32,
   heartAnnouncement, heartCostFor, heartEventFor, priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, settledWithin, snapshotOf, summarize, writePosition, xpFor,
   type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type ResumeInfo, type RunState, type StepResponse,
@@ -42,7 +42,8 @@ import { WordOrder } from './steps/WordOrder'
 import { Summary } from './Summary'
 import { Teach } from './Teach'
 import { WriteSheet, WriteWord } from './steps/WriteWord'
-import { LESSON_LOAD as T } from '../../lib/l10n/lesson'
+import { LESSON_FIX as FIX, LESSON_LOAD as T } from '../../lib/l10n/lesson'
+import { FixIntro } from './FixIntro'
 import './lesson.css'
 
 const STROKE_CHARS: ReadonlySet<string> = new Set(strokeCharList as string[])
@@ -456,15 +457,18 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const almost = state.status === 'almost'
   // After "Try again" the step is shown afresh (new key: empty answer line, the stopwatch restarted).
   const showing = step ? `${step.id}#${step.attempt}${state.almostUsed && !almost ? ':again' : ''}` : ''
+  const fixIntro = !!state.fixIntro && state.phase === 'practice'
+  // "Mistake 2 of 4" on a step of the Fix your mistakes section; also said in the live region when the step comes up.
+  const fixChip = exercise?.fix && !fixIntro ? FIX.chip(exercise.fix, Math.max(exercise.fix, state.fixTotal ?? 0)) : ''
   const frame = {
-    stepKey: `${state.phase}:${state.restarts}:${showing}`,
+    stepKey: `${state.phase}:${state.restarts}:${fixIntro ? 'fix-intro' : showing}`,
     progress: state.progress,
     streak: comboOf(state.results),
     mistakes: state.mistakes,
     maxHearts: state.maxHearts,
     showHearts: state.heartsEnabled,
     answered,
-    announce,
+    announce: announce || (state.status === 'asking' ? fixChip : ''),
     onExit: leave,
   }
 
@@ -479,6 +483,14 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
           onContinue={() => dispatch({ type: 'CONTINUE_WITHOUT_HEARTS' })}
           onLeave={leave}
         />
+      </StepFrame>,
+    )
+  }
+
+  if (fixIntro) {
+    return withCombo(
+      <StepFrame {...frame}>
+        <FixIntro count={fixLeft(state)} onContinue={onContinue} />
       </StepFrame>,
     )
   }
@@ -526,8 +538,10 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
           data-step-id={exercise.id}
           data-attempt={exercise.attempt}
           data-again={state.almostUsed && !almost ? '' : undefined}
+          data-fix={exercise.fix}
           inert={almost}
         >
+          {fixChip && <p className="gl-fix-chip" data-testid="fix-chip"><span aria-hidden="true">↻ </span>{fixChip}</p>}
           <StepView
             step={exercise}
             lesson={lesson}

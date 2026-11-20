@@ -11,6 +11,7 @@ import type { AlmostKind, Verdict } from '../../lib/lesson/grade'
 import { ALMOST, HEADINGS } from '../../lib/labels'
 import { LESSON_FRAME as F, LESSON_PICK_FAULT } from '../../lib/l10n/lesson'
 import type { ExerciseStep } from '../../lib/lesson/steps'
+import { repeatsAtOnce } from '../../lib/lesson/runner'
 import { answerPinyin } from '../../lib/lesson/tiles'
 import type { LessonFile } from '../../lib/lesson/types'
 import { WORDS_BY_ID } from '../../lib/vocab'
@@ -257,7 +258,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
         <p className="gl-sheet-note">{F.wrongPairings(verdict.mistakes)}</p>
       )}
       {step.explain && <p className="gl-sheet-note" data-content=""><Mixed text={step.explain} /></p>}
-      {!ok && retry && <p className="gl-sheet-note">{step.type === 'vocab-choice' && step.drill ? F.backNext : F.backLater}</p>}
+      {!ok && retry && <p className="gl-sheet-note">{repeatsAtOnce(step) ? F.backNext : F.backLater}</p>}
       {heartLost && <p className="gl-sheet-note">{heartEvent === 'broken' ? F.heartBroke : F.heartCracked}</p>}
       <button ref={button} type="button" className="primary gl-continue" onClick={go}>{F.continue}</button>
     </div>

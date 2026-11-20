@@ -465,7 +465,25 @@ export async function playRun(page, opts) {
     if (opts.stopAfter && log.answered >= opts.stopAfter) break
     if (await exists(page, '.gl-out')) { const r = await opts.onOutOfHearts?.(page, log); if (r === 'stop') break; continue }
     if (await exists(page, '.gl-teach-wrap')) {
-      const kind = await page.evaluate(() => document.querySelector('.gl-dialogue') ? 'dialogue' : document.querySelector('.gl-vocab') ? 'vocab' : document.querySelector('.gl-pattern') ? 'grammar' : 'text')
+      const kind = await page.evaluate(() => document.querySelector('.gl-fix-intro') ? 'fix' : document.querySelector('.gl-dialogue') ? 'dialogue' : document.querySelector('.gl-vocab') ? 'vocab' : document.querySelector('.gl-pattern') ? 'grammar' : 'text')
+      if (kind === 'fix') {
+        // The card that opens the "Fix your mistakes" section (ungraded): what it says and how it is built.
+        if (page.__fast) await page.waitForFunction(() => document.activeElement?.id === 'gl-fix-title', { timeout: 1500 }).catch(() => {})
+        log.fixCards ??= []
+        log.fixCards.push(await page.evaluate(() => {
+          const sec = document.querySelector('.gl-fix-intro'); const h = sec?.querySelector('h2')
+          const btns = [...document.querySelectorAll('.gl-teach-wrap button')]
+          return {
+            title: h?.textContent ?? null, lead: sec?.querySelector('.gl-lead')?.textContent ?? null, count: Number(sec?.dataset.count),
+            labelledBy: sec?.getAttribute('aria-labelledby') === h?.id, headingFocused: document.activeElement === h,
+            buttons: btns.map((b) => b.textContent), bar: document.querySelector('.gl-bar')?.getAttribute('aria-valuenow') ?? null,
+            tries: Number(document.querySelector('.gl-hearts')?.dataset.tries ?? NaN), chip: !!document.querySelector('.gl-fix-chip'),
+            sheet: !!document.querySelector('.gl-sheet'),
+          }
+        }))
+        log.fixCards.at(-1).at = log.seq.length
+        await opts.onFixCard?.(page, log)
+      }
       if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), 'teach', kind)
       if (!page.__fast || opts.overflow || !seenTeach.has(kind)) await nap(page, 80, 200)
       await checkOverflow('teach:' + kind)
@@ -527,11 +545,12 @@ export async function playRun(page, opts) {
     }
     const step = await readStep(page)
     if (!step) { await nap(page, 40, 120); continue }
-    const wrap = await page.$eval('.gl-step', (e) => ({ id: e.dataset.stepId, attempt: Number(e.dataset.attempt) }))
+    const wrap = await page.$eval('.gl-step', (e) => ({ id: e.dataset.stepId, attempt: Number(e.dataset.attempt), fix: e.dataset.fix ? Number(e.dataset.fix) : 0, chip: e.querySelector('.gl-fix-chip')?.textContent ?? null }))
     if (wrap.id !== step.id || wrap.attempt !== step.attempt) {
       log.attrMismatch = `${wrap.id}/${wrap.attempt} vs ${step.id}/${step.attempt}`
     }
-    log.seq.push({ id: step.id, attempt: wrap.attempt, type: step.type, drill: !!step.drill, pick: step.pick, mode: step.mode })
+    log.seq.push({ id: step.id, attempt: wrap.attempt, type: step.type, drill: !!step.drill, pick: step.pick, mode: step.mode, fix: wrap.fix, chip: wrap.chip })
+    if (wrap.fix && opts.onFixStep && !log.fixStepSeen) { log.fixStepSeen = true; await opts.onFixStep(page, step, log) }
     const prev = attempts.get(step.id)
     if (prev !== undefined && wrap.attempt > prev) log.retries.push({ id: step.id, attempt: wrap.attempt, after: i })
     attempts.set(step.id, Math.max(prev ?? 0, wrap.attempt))

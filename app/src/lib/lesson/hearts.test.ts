@@ -13,6 +13,8 @@ const wrong = { type: 'ANSWER', result: { correct: false, ms: 1, verdict: { corr
 const right = { type: 'ANSWER', result: { correct: true, ms: 1, verdict: { correct: true, expected: 'a' } } } as const
 const next = { type: 'CONTINUE' } as const
 const run = (s: RunState, ...a: Parameters<typeof runReducer>[1][]) => a.reduce(runReducer, s)
+/** Closes the "Fix your mistakes" card when it is up (the section starts once every first showing is done). */
+const pastCard = (s: RunState) => (s.fixIntro ? runReducer(s, next) : s)
 const init = (plan: PlanStep[], o: Partial<Parameters<typeof initRun>[1]> = {}) => initRun(plan, { seed: 1, now: 0, ...o })
 
 describe('heartStates / triesLeft / heartEventFor', () => {
@@ -53,13 +55,13 @@ describe('the runner counts half-hearts', () => {
     for (let i = 0; i < 10; i++) {
       s = run(s, wrong)
       seen.push([s.mistakes, s.hearts])
-      if (i < 9) s = run(s, next)
+      if (i < 9) s = pastCard(run(s, next))
     }
     expect(seen).toEqual([[1, 5], [2, 4], [3, 4], [4, 3], [5, 3], [6, 2], [7, 2], [8, 1], [9, 1], [10, 0]])
   })
   it('the run pauses for "Out of hearts" only at the tenth mistake', () => {
     let s = many()
-    for (let i = 0; i < 9; i++) s = run(s, wrong, next)
+    for (let i = 0; i < 9; i++) s = pastCard(run(s, wrong, next))
     expect(s.phase).toBe('practice')
     s = run(s, wrong)
     expect(s.hearts).toBe(0)
@@ -68,7 +70,7 @@ describe('the runner counts half-hearts', () => {
   })
   it('Restart questions refills every heart (no cracks left)', () => {
     let s = many()
-    for (let i = 0; i < 10; i++) s = run(s, wrong, next)
+    for (let i = 0; i < 10; i++) s = pastCard(run(s, wrong, next))
     expect(s.phase).toBe('out-of-hearts')
     s = run(s, { type: 'RESTART_EXERCISES' })
     expect([s.hearts, s.mistakes]).toEqual([5, 0])
@@ -85,7 +87,7 @@ describe('the runner counts half-hearts', () => {
   })
   it('the summary says how many hearts and tries are left', () => {
     let s = init([choice(1), choice(2)])
-    s = run(s, wrong, next, right, next, wrong, next, right, next)
+    s = run(s, wrong, next, right, next, next /* the Fix your mistakes card */, wrong, next, right, next)
     const sum = summarize(s)
     expect([sum.mistakes, sum.heartsLost, sum.heartsLeft, sum.triesLeft]).toEqual([2, 2, 4, 8])
   })

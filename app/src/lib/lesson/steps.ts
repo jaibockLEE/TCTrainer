@@ -11,6 +11,11 @@ interface StepBase {
   phase: Phase
   /** 0 on first showing; incremented each time it is requeued after a mistake. */
   attempt: number
+  /**
+   * Set on a copy asked in the "Fix your mistakes" section at the end of the run: its place in that section (1, 2, ...).
+   * Never on plan steps; runs saved before the section have none (resume.ts numbers their retries).
+   */
+  fix?: number
   /** Optional authored explanation shown in the feedback sheet after answering. */
   explain?: string
 }

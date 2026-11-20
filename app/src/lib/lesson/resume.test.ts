@@ -23,7 +23,8 @@ const plan = (seed: number) => buildPlan(lesson, { words: WORDS, rng: mulberry32
 /** A scripted student: every 4th answer wrong, out-of-hearts continues without hearts. */
 function step(s: RunState, n: number): RunAction {
   if (s.phase === 'out-of-hearts') return { type: 'CONTINUE_WITHOUT_HEARTS' }
-  if (s.status === 'feedback' || (s.current && !isExerciseStep(s.current))) return { type: 'CONTINUE', now: NOW + n }
+  // Feedback, a teach card, or the card that opens the "Fix your mistakes" section: Continue.
+  if (s.status === 'feedback' || s.fixIntro || (s.current && !isExerciseStep(s.current))) return { type: 'CONTINUE', now: NOW + n }
   const correct = n % 4 !== 0
   return { type: 'ANSWER', result: { correct, ms: 1000 + n, verdict: { correct, expected: 'x' } }, now: NOW + n }
 }
