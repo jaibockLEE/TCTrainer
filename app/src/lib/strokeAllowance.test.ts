@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Rating } from 'ts-fsrs'
-import { allowedMistakes, reliableMaxMistakes, writingThresholds } from './strokeAllowance'
+import { allowedMistakes, reliableMaxMistakes, STROKE_LENIENCY, strokeLeniency, writingThresholds } from './strokeAllowance'
 import { gradeWriting, worstWritingGrade } from './grading'
 import { evidenceFromAttempt } from './writeEvidence'
 
@@ -83,5 +83,18 @@ describe('standalone character evidence', () => {
     expect(evidenceFromAttempt({ mistakes: 3, demo: false, strokes: 11 }).qualified).toBe(true)
     expect(evidenceFromAttempt({ mistakes: 4, demo: false, strokes: 11 }).qualified).toBe(false)
     expect(evidenceFromAttempt({ mistakes: 0, demo: true, strokes: 16 })).toEqual({ qualified: false, assisted: true })
+  })
+})
+
+describe('strokeLeniency (how far a stroke may stray from the model)', () => {
+  it('a finger or a small box is the most lenient; a mouse on a big box a little less; both above the library default 1', () => {
+    expect(strokeLeniency(true, 400)).toBe(STROKE_LENIENCY.touch)
+    expect(strokeLeniency(false, 320)).toBe(STROKE_LENIENCY.touch)
+    expect(strokeLeniency(false, 321)).toBe(STROKE_LENIENCY.precise)
+    expect(STROKE_LENIENCY.touch).toBeGreaterThan(STROKE_LENIENCY.precise)
+    expect(STROKE_LENIENCY.precise).toBeGreaterThan(1)
+  })
+  it('more lenient than before (lessons used 1.2 on touch, practice the default 1)', () => {
+    expect(STROKE_LENIENCY.touch).toBeGreaterThan(1.2)
   })
 })

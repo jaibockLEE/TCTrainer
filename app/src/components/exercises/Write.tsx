@@ -8,6 +8,7 @@ import { writtenForm } from '../../lib/vocab'
 import { recordStandaloneCharEvidence } from '../../lib/writeEvidence'
 import { Reading } from '../Reading'
 import { createWriter, loadStrokes, writerSize } from './hanziWriter'
+import { strokeLeniency } from '../../lib/strokeAllowance'
 import { hiddenCharLabel, mistakesText, perCharMistakes, revealChar, type WriteView } from './writeReveal'
 import { useSettings } from '../../lib/settings'
 import { AnswerButtons, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
@@ -42,6 +43,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   const box = useRef<HTMLDivElement>(null)
   const writer = useRef<HanziWriter | null>(null)
   const helpedNow = useRef(false)
+  const leniency = useRef(1)
   const finishRef = useRef<(total: number) => void>(() => {})
   const done = index >= chars.length
   const char = chars[index]
@@ -99,6 +101,8 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
     if (skipped.includes(char)) { setIndex((i) => i + 1); return }
     const el = box.current
     const size = writerSize(el)
+    // Lenient stroke checking on a finger or a small box (lib/strokeAllowance.ts).
+    leniency.current = strokeLeniency(typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches, size)
     el.innerHTML = ''
     helpedNow.current = false
     const w = createWriter(el, char, {
@@ -110,7 +114,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
       },
     })
     writer.current = w
-    w.quiz({ showHintAfterMisses: 3, onComplete: ({ totalMistakes }) => finishRef.current(totalMistakes) })
+    w.quiz({ leniency: leniency.current, showHintAfterMisses: 3, onComplete: ({ totalMistakes }) => finishRef.current(totalMistakes) })
     return () => { w.cancelQuiz(); el.innerHTML = '' }
     // Re-run only when the character, its mode or the pass changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -124,7 +128,7 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
     w.animateCharacter({
       onComplete: () => {
         w.hideCharacter()
-        w.quiz({ showHintAfterMisses: 3, onComplete: ({ totalMistakes }) => finishRef.current(totalMistakes) })
+        w.quiz({ leniency: leniency.current, showHintAfterMisses: 3, onComplete: ({ totalMistakes }) => finishRef.current(totalMistakes) })
       },
     })
   }

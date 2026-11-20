@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-11-20",
+    "title": "Strokes checked more kindly",
+    "items": [
+      "Writing accepts strokes that are a little off in place, shape or length, especially when you write with a finger on a phone.",
+      "A stroke that is clearly a different stroke, or drawn the wrong way, still counts as a mistake."
+    ],
+    "zh": {
+      "title": "筆畫檢查更寬鬆",
+      "items": [
+        "書寫時，筆畫的位置、形狀或長度稍微不準也會接受，用手指在手機上寫的時候更是如此。",
+        "明顯寫成別的筆畫，或方向寫反了，還是算錯。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-20",
     "title": "Fairer writing, real Review questions",
     "items": [
       "Writing is graded by how many strokes a character has: a big character may have a few small slips and still count as well written.",

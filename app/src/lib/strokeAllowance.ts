@@ -38,3 +38,15 @@ export function writingThresholds(strokes: number | undefined, tracing: boolean)
   if (tracing) return { good: Math.max(2, a), hard: Math.max(5, a * 2) }
   return { good: a, hard: Math.max(a * 2, a + 1) }
 }
+
+/**
+ * Hanzi Writer's `leniency` for checking each stroke (1 = the library default). It scales how far a stroke may stray
+ * from the model: the average distance, where it starts and ends, its shape and (inversely) its minimum length. A
+ * stroke that looks more like a LATER stroke is still judged at a reduced leniency by the library, so a clearly wrong
+ * stroke still counts as a mistake.
+ *   finger or a small box (<= 320px): 1.5 (was 1.2 in lessons, 1 in practice); mouse or pen on a big box: 1.25 (was 1).
+ */
+export const STROKE_LENIENCY = { touch: 1.5, precise: 1.25 } as const
+export function strokeLeniency(coarsePointer: boolean, boxSize: number, smallBox = 320): number {
+  return coarsePointer || boxSize <= smallBox ? STROKE_LENIENCY.touch : STROKE_LENIENCY.precise
+}

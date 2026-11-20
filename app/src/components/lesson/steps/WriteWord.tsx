@@ -15,6 +15,7 @@ import { repMistakes } from '../../../lib/lesson/writeScore'
 import { WORDS_BY_ID } from '../../../lib/vocab'
 import { Reading } from '../../Reading'
 import { createWriter, css, loadStrokes, mixHex, writerSize } from '../../exercises/hanziWriter'
+import { strokeLeniency } from '../../../lib/strokeAllowance'
 import { PlayButton, Prompt, usePromptFocus } from './common'
 import { LESSON_WRITE as T } from '../../../lib/l10n/lesson'
 import { tr } from '../../../lib/i18n'
@@ -94,7 +95,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
     setAssisted(false); setBusy(false); setArmed(''); setStatus('')
     const size = writerSize(el)
     const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
-    const leniency = coarse || size <= SMALL_BOX ? 1.2 : 1
+    const leniency = strokeLeniency(coarse, size, SMALL_BOX)
     el.replaceChildren()
     const w: HanziWriter = createWriter(el, cur, { size, outline: true, outlineColor: mixHex(css('--border'), css('--muted'), 0.5) })
 
