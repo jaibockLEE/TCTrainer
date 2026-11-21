@@ -34,12 +34,14 @@ import { useSyncBoot } from './lib/syncBoot'
 import { routeFor } from './lib/autoUpdate'
 import { setUpdateRoute } from './lib/updateSafety'
 import { tr } from './lib/i18n'
+import type { MoreBatch } from './lib/sessionMix'
 
 const GuidedLesson = lazy(() => import('./components/lesson/GuidedLesson'))
 
 export interface SessionOptions {
   exercise?: Exercise
-  onMore?: () => Promise<StudyCard[]>
+  /** The next batch for "Keep practicing", leaving out the words finished in this run (components/Review.tsx). */
+  onMore?: MoreBatch
   /** Questions per session (lib/sessionSize.ts), so the Speaking sentences fit within it. Undefined: no limit. */
   limit?: number
 }

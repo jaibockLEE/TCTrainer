@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-11-21",
+    "title": "Review mixes up your words",
+    "items": [
+      "Review, weak words and practice now ask one question per word at a time, in a random order, instead of the same word several ways in a row.",
+      "A word you get right twice in a row is done for that session, even if it was asked in two different ways.",
+      "A word you miss comes back a little later, never right after another question about the same word.",
+      "The Review button now counts words, so a word with several skills due counts once."
+    ],
+    "zh": {
+      "title": "複習會把單字打散",
+      "items": [
+        "複習、易錯字和練習現在一次只問一個單字一題，順序隨機，不會連著用不同方式問同一個字。",
+        "一個字連續答對兩次，這次練習就不會再出現，即使是用兩種不同方式問的。",
+        "答錯的字會稍後再出現，但不會緊接在同一個字的另一題後面。",
+        "複習按鈕現在算的是單字數，一個字有好幾項技能到期也只算一次。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-20",
     "title": "Big characters are easier to write",
     "items": [

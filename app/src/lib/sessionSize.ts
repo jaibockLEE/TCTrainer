@@ -42,13 +42,3 @@ export function sentenceRoom(limit: number | undefined, cards: number): number {
   if (limit === undefined || !Number.isFinite(limit)) return Infinity
   return Math.max(0, Math.floor(limit) - cards)
 }
-
-/**
- * The next batch from a fixed list that does not change as the learner answers (weak words): the items not offered yet,
- * in order, at most `limit`. Adds the batch to `offered`.
- */
-export function nextBatch<T extends { id: string }>(items: readonly T[], offered: Set<string>, limit: number): T[] {
-  const batch = capSession(items.filter((c) => !offered.has(c.id)), limit)
-  for (const c of batch) offered.add(c.id)
-  return batch
-}

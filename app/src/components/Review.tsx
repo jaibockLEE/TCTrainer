@@ -9,9 +9,10 @@ import { notifyActivity } from '../lib/sync'
 import { appSentences } from '../lib/sentenceApp'
 import { recordSentence, XP_SENTENCE, type SentenceItem } from '../lib/sentences'
 import { today } from '../lib/db'
-import { comesBackInSession, LEECH_LAPSES, rate, sessionRightStreak, type RateOptions } from '../lib/srs'
+import { comesBackInSession, LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, sessionRightStreak, type RateOptions } from '../lib/srs'
 import { playSfx } from '../lib/sfx'
 import { capSession, sentenceRoom } from '../lib/sessionSize'
+import { afterAnswer, notFirst, type MoreBatch } from '../lib/sessionMix'
 import { WORDS_BY_ID } from '../lib/vocab'
 import { nextCombo, type ComboOutcome } from '../lib/combo'
 import { Celebration } from './Celebration'
@@ -69,8 +70,11 @@ interface Props {
   cards: StudyCard[]
   /** The exercise this session is for, so finishing it counts toward today's goal. */
   exercise?: Exercise
-  /** Fetches another batch for "Keep practicing". */
-  onMore?: () => Promise<StudyCard[]>
+  /**
+   * Fetches another batch for "Keep practicing". `finished`: the words done for this run (answered right
+   * MAX_CORRECT_PER_SESSION times in a row), which the batch must leave out (lib/sessionMix.ts).
+   */
+  onMore?: MoreBatch
   /** Questions per session: Speaking's sentences only fill the room the word cards leave (undefined: no limit). */
   limit?: number
   onDone: () => void
@@ -88,9 +92,15 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
   const offered = useRef(new Set<string>())
   const loadToken = useRef(0)
   const [loadingMore, setLoadingMore] = useState(false)
-  const [noMore, setNoMore] = useState(false)
-  /** Right answers in a row per card in this session (lib/srs.ts sessionRightStreak). */
+  const [noMore, setNoMore] = useState<boolean | 'finished'>(false)
+  /**
+   * Right answers in a row per WORD in this session, whichever of its skill cards was asked (lib/srs.ts
+   * sessionRightStreak), and the words that reached MAX_CORRECT_PER_SESSION: none of their cards comes back in this run.
+   */
   const correct = useRef(new Map<string, number>())
+  const finishedWords = useRef(new Set<string>())
+  /** The word of the last card answered, so a "Keep practicing" batch does not start with it. */
+  const lastWord = useRef<string | undefined>(undefined)
   const shownAt = useRef(0)
   /** Cards already graded (by object: a card that comes back later in the session is a new object). */
   const graded = useRef(new WeakSet<StudyCard>())
@@ -161,9 +171,10 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
     if (!onMore) return
     setLoadingMore(true)
     setRecap(null)
-    const next = await onMore()
+    const next = notFirst((await onMore(finishedWords.current)).filter((c) => !finishedWords.current.has(c.wordId)), lastWord.current)
     if (next.length) { setQueue(next); await loadSentences(next) }
-    else setNoMore(true)
+    // Nothing left: either every word on offer is done for this run (right twice in a row), or there is nothing at all.
+    else setNoMore(finishedWords.current.size ? 'finished' : true)
     setLoadingMore(false)
   }
 
@@ -185,20 +196,17 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
     // "Knew it" and every passing grade count toward the combo; Again ("Not yet", a miss) breaks it; partial credit neither.
     bumpCombo(g === Rating.Again ? 'wrong' : opts?.partialCredit ? 'neutral' : 'right')
     const updated = await rate(card, g, Date.now() - shownAt.current, undefined, true, opts)
-    // Right answers in a row for this card: a miss starts again; a partly credited speaking answer is scheduled (Hard)
-    // but neither counts as right nor resets it.
-    const streak = sessionRightStreak(correct.current.get(card.id) ?? 0, g, opts?.partialCredit)
-    correct.current.set(card.id, streak)
-    // Missed or shaky words come back soon; a word answered right
-    // MAX_CORRECT_PER_SESSION times in a row doesn't come back this session.
+    // Right answers in a row for this WORD (any of its skills): a miss starts again; a partly credited speaking answer
+    // is scheduled (Hard) but neither counts as right nor resets it.
+    const streak = sessionRightStreak(correct.current.get(card.wordId) ?? 0, g, opts?.partialCredit)
+    correct.current.set(card.wordId, streak)
+    lastWord.current = card.wordId
+    // A word answered right MAX_CORRECT_PER_SESSION times in a row is done for this session: none of its cards comes
+    // back (they stay due in the schedule). Missed or shaky cards come back a few cards later, never next to their word.
+    const wordDone = streak >= MAX_CORRECT_PER_SESSION
+    if (wordDone) finishedWords.current.add(card.wordId)
     const again = comesBackInSession(updated, streak)
-    setQueue((q) => {
-      const rest = q.slice(1)
-      if (!again) return rest
-      // Learning steps come back after a few other cards.
-      const at = Math.min(rest.length, 3 + Math.floor(Math.random() * 3))
-      return [...rest.slice(0, at), updated, ...rest.slice(at)]
-    })
+    setQueue((q) => afterAnswer(q, again ? updated : null, wordDone))
     if (!again) setDone((d) => d + 1)
     celebrateIfComplete()
   }, [card, celebrateIfComplete, bumpCombo])
@@ -244,7 +252,9 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
           : tr('Nothing to practice right now.', '現在沒有要練習的。')}</p>
         {recap && !celebration && <GoalRecap progress={recap} />}
         {(noMore || !(done + sentencesDone)) && (
-          <p className="note">{tr('Tick a lesson on the home screen to choose words to practice.', '在首頁勾選一課，選擇要練習的單字。')}</p>
+          <p className="note" data-no-more={noMore === 'finished' ? 'finished' : undefined}>{noMore === 'finished'
+            ? tr('You got every word here right twice in a row. Their other questions wait for your next session.', '這裡的每個字你都連續答對兩次了，其他題目留到下次練習。')
+            : tr('Tick a lesson on the home screen to choose words to practice.', '在首頁勾選一課，選擇要練習的單字。')}</p>
         )}
         <div className="done-actions">
           {onMore && !noMore && done + sentencesDone > 0 && (
@@ -272,7 +282,7 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
       </header>
       <SessionBar done={done + sentencesDone} left={queue.length + sentences.length} streak={streak} />
       <ComboBadge combo={combo} />
-      <div className="card-tags">
+      <div className="card-tags" data-word={card.wordId}>
         <span className={`skill skill-${card.skill}`}>{SKILL_LABEL[card.skill]}</span>
         <span>{STUDY.bookLesson(word.book, word.lesson)}</span>
         {card.lapses >= LEECH_LAPSES && <span className="leech" title={tr("You've missed this word many times", '這個字你已經答錯很多次了')}>{tr('weak word', '易錯字')}</span>}

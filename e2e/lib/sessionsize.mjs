@@ -4,7 +4,7 @@
 // 繁體中文 the setting and the session count are Chinese. Run from the home suite.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { APP, check, clickText, env, newPage, settingsBack, studyTab, text, wait } from './harness.mjs'
+import { APP, check, clickText, env, exists, newPage, settingsBack, studyTab, text, wait } from './harness.mjs'
 
 const WORDS = JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
 const LESSONS = ['1-1', '1-2', '1-3']
@@ -189,4 +189,163 @@ export async function sessionSize() {
   check('zh: the checked Review question asks 這是什麼意思？', (await text(zh, 'section.review [data-checked-skill] .prompt')) === '這是什麼意思？', (await text(zh, 'section.review .prompt')) ?? '')
   await zh.close()
   await zhCtx.close()
+
+  await sessionMix()
+}
+
+// ---- The word mix: one card per word per batch, random order, words end after two right in a row ---------------------
+
+const MIX_WORDS = WORDS.filter((w) => w.book === 1 && w.lesson === 1 && !w.repeatOf).slice(0, 6).map((w) => w.id)
+const MIX_SKILLS = ['recognition', 'recall', 'listening']
+const WORD_BY_ID = new Map(WORDS.map((w) => [w.id, w]))
+
+/** Six Book 1 Lesson 1 words learned in recognition, recall and listening, all due since yesterday (lapses 1: weak too). */
+async function seedMix(page) {
+  await page.evaluate((ids, skills) => new Promise((res, rej) => {
+    const r = indexedDB.open('tctrainer')
+    r.onerror = () => rej(r.error)
+    r.onsuccess = () => {
+      const db = r.result
+      const tx = db.transaction(['cards', 'lessons'], 'readwrite')
+      const t0 = Date.now()
+      // A word's skills due a minute apart (listening most overdue, then recall, then recognition), as when introduced together.
+      ids.forEach((id, i) => skills.forEach((skill, k) => tx.objectStore('cards').put({
+        id: `${id}:${skill}`, wordId: id, skill, introduced: '2026-10-01', due: new Date(t0 - 86400000 - (i * 3 + k) * 60000),
+        stability: 5, difficulty: 5, elapsed_days: 3, scheduled_days: 3, learning_steps: 0, reps: 3, lapses: 1, state: 2, last_review: new Date(t0 - 4 * 86400000),
+      })))
+      tx.objectStore('lessons').put({ lessonId: '99-99', completedAt: new Date(t0 - 86400000), runs: 1, bestAccuracy: 0.9, lastAccuracy: 0.9, xpTotal: 0, missed: {} })
+      tx.oncomplete = () => { db.close(); res() }
+      tx.onerror = () => rej(tx.error)
+    }
+  }), MIX_WORDS, MIX_SKILLS)
+}
+
+async function bootMix(ctx, tag) {
+  const page = await newPage(ctx, { tag })
+  await page.evaluateOnNewDocument((s) => { try { localStorage.setItem('tctrainer.landing', 'skipped'); if (!localStorage.getItem('tctrainer.settings')) localStorage.setItem('tctrainer.settings', s) } catch { /* ignore */ } }, JSON.stringify({ activeLessons: ['1-1'], newPerDay: 0, sessionSize: 10 }))
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
+  await page.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
+  await seedMix(page)
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready] .review-panel', { timeout: 10000 })
+  return page
+}
+
+/**
+ * Answers the checked Review question showing (recognition / listening: pick the meaning; recall: pick the characters),
+ * right or wrong, then Next. Returns { word, skill, right }, or null when no question is showing.
+ */
+async function answerChecked(page, right) {
+  if (!(await page.waitForSelector('section.review [data-checked-skill] .choice', { timeout: 5000 }).then(() => true, () => false))) return null
+  const word = await page.$eval('section.review .card-tags', (e) => e.dataset.word)
+  const skill = await page.$eval('section.review [data-checked-skill]', (e) => e.dataset.checkedSkill)
+  const w = WORD_BY_ID.get(word)
+  const answer = skill === 'recall' ? w.hanzi : w.english
+  const i = await page.$$eval('section.review .choices .choice', (bs, a, right) => bs.findIndex((b) => ((b.lastElementChild?.textContent ?? '') === a) === right), answer, right)
+  await (await page.$$('section.review .choices .choice'))[Math.max(0, i)].click()
+  await page.waitForSelector('section.review button.show', { timeout: 5000 })
+  await page.click('section.review button.show')
+  await page.waitForFunction(() => !document.querySelector('.choice.right'), { timeout: 5000 }).catch(() => {})
+  return { word, skill, right }
+}
+
+/** Answers until the session's done screen: the first question wrong when `missFirst`, every other one right. */
+async function answerRun(page, missFirst) {
+  const log = []
+  for (let i = 0; i < 40; i++) {
+    if (await exists(page, 'section.review-done')) break
+    const a = await answerChecked(page, !(missFirst && i === 0))
+    if (!a) break
+    log.push(a)
+  }
+  await page.waitForSelector('section.review-done', { timeout: 8000 })
+  return log
+}
+
+const adjacentRepeat = (log) => log.findIndex((a, i) => i > 0 && log[i - 1].word === a.word)
+/** The first answer of a word after it was answered right twice in a row (any skills), or -1. */
+function afterTwoRight(log) {
+  const streak = new Map()
+  for (const [i, a] of log.entries()) {
+    if ((streak.get(a.word) ?? 0) >= 2) return i
+    streak.set(a.word, a.right ? (streak.get(a.word) ?? 0) + 1 : 0)
+  }
+  return -1
+}
+const show = (log) => log.map((a) => `${a.word}:${a.skill}${a.right ? '' : '(x)'}`).join(' ')
+
+/** Back to Study from the done screen. */
+async function backHome(page) {
+  await clickText(page, 'Back to home', 'section.review-done button')
+  await page.waitForSelector('.home[data-ready]', { timeout: 8000 })
+}
+
+export async function sessionMix() {
+  console.log('\n== Review mixes the words: one card per word per batch, random order, done after two right in a row ==')
+  const ctx = await env.browser.createBrowserContext()
+  const page = await bootMix(ctx, 'MIX')
+
+  const label = await startDue(page)
+  check('the review button counts words, not cards (6 words with 3 due skills each: "Review 6 due words")', label === 'Review 6 due words', label)
+  const c1 = await count(page)
+  check('the first batch takes one card per word ("6 left" of 18 due cards, with 10 per session)', c1 === '6 left', c1)
+  const run1 = await answerRun(page, true)
+  check('batch 1: every word once, plus the missed one coming back (7 answers, 6 words)', run1.length === 7 && new Set(run1.map((a) => a.word)).size === 6, show(run1))
+  check('batch 1: never the same word twice in a row (the missed card comes back after other words)', adjacentRepeat(run1) < 0, show(run1))
+  check('batch 1: each word is asked by its most overdue skill (listening, seeded a minute before recall and two before recognition)', run1.every((a) => a.skill === 'listening'), show(run1))
+
+  await clickText(page, 'Keep practicing', 'section.review-done button')
+  await page.waitForSelector('section.review .review-head .count', { timeout: 8000 })
+  const c2 = await count(page)
+  const run2 = await answerRun(page, false)
+  const all = [...run1, ...run2]
+  check('"Keep practicing": the next batch brings each word\'s next skill, one card per word ("6 left")', c2 === '6 left' && run2.length === 6 && new Set(run2.map((a) => a.word)).size === 6 && run2.every((a) => a.skill === 'recall'), `${c2} | ${show(run2)}`)
+  check('the whole run never shows one word twice in a row', adjacentRepeat(all) < 0, show(all))
+  check('a word answered right twice in a row (two different skills) is never asked again in the run', afterTwoRight(all) < 0, show(all))
+
+  // Every word is now done for this run (right twice in a row), so the third skill waits for another session.
+  await clickText(page, 'Keep practicing', 'section.review-done button')
+  await page.waitForFunction(() => !!document.querySelector('section.review') || [...document.querySelectorAll('section.review-done button')].map((b) => b.textContent).join() === 'Back to home', { timeout: 8000 }).catch(() => {})
+  const after = await page.evaluate(() => ({ review: !!document.querySelector('section.review'), buttons: [...document.querySelectorAll('section.review-done button')].map((b) => b.textContent), note: document.querySelector('section.review-done .note[data-no-more=finished]')?.textContent ?? '' }))
+  check('with every word done, "Keep practicing" has nothing more for this run (only Back to home is left) and says why', !after.review && after.buttons.join() === 'Back to home' && /right twice in a row/.test(after.note), JSON.stringify(after))
+  await backHome(page)
+  const left = await startDue(page)
+  check('their third skill is still due for the next session ("Review 6 due words", "6 left")', left === 'Review 6 due words' && (await count(page)) === '6 left', `${left} | ${await count(page)}`)
+  await endSession(page)
+
+  // Weak words: the same mix (every seeded card has a lapse, so all 18 are weak cards of 6 words).
+  await studyTab(page, 'today')
+  await page.waitForFunction(() => !document.querySelectorAll('.review-panel .practice-options button')[1]?.disabled, { timeout: 8000 })
+  const weakLabel = await page.evaluate(() => document.querySelectorAll('.review-panel .practice-options button')[1].textContent)
+  await page.evaluate(() => document.querySelectorAll('.review-panel .practice-options button')[1].click())
+  await page.waitForSelector('section.review .review-head .count', { timeout: 8000 })
+  const cw = await count(page)
+  const weak = await answerRun(page, false)
+  check('Weak words: the button counts words; a batch is one card per word, never the same word twice in a row', weakLabel === 'Practice 6 weak words' && cw === '6 left' && weak.length === 6 && new Set(weak.map((a) => a.word)).size === 6 && adjacentRepeat(weak) < 0, `${weakLabel} | ${cw} | ${show(weak)}`)
+  await backHome(page)
+  await page.close()
+  await ctx.close()
+
+  // Practice by skill > Flashcards (recognition, recall, listening of each word): one card per word in a batch.
+  const fctx = await env.browser.createBrowserContext()
+  const fp = await bootMix(fctx, 'MIXF')
+  await studyTab(fp, 'practice')
+  await fp.waitForSelector('.exercise-list .exercise:not([disabled])', { timeout: 8000 })
+  await clickText(fp, 'Flashcards', '.exercise-list .exercise')
+  await fp.waitForSelector('section.review .review-head .count', { timeout: 8000 })
+  const cf = await count(fp)
+  const seen = []
+  for (let i = 0; i < 20; i++) {
+    await fp.waitForSelector('section.review button.show, section.review .answer-yes, section.review-done', { timeout: 8000 })
+    if (await exists(fp, 'section.review-done')) break
+    seen.push(await fp.$eval('section.review .card-tags', (e) => e.dataset.word))
+    if (await exists(fp, 'section.review button.show')) await fp.click('section.review button.show')
+    await fp.waitForSelector('section.review .answer-yes', { timeout: 8000 })
+    await fp.click('section.review .answer-yes')
+    await wait(200)
+  }
+  check('Flashcards drill: one card per word in a batch (6 words with 3 due skills each: "6 left", 6 different words)', cf === '6 left' && seen.length === 6 && new Set(seen).size === 6, `${cf} | ${seen.join(' ')}`)
+  await fp.close()
+  await fctx.close()
 }

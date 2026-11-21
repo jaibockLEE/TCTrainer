@@ -13,6 +13,7 @@ import { useSettings } from '../lib/settings'
 import { tr } from '../lib/i18n'
 import { STUDY } from '../lib/l10n/study'
 import { lessonPractice } from '../lib/srs'
+import { mixBatch } from '../lib/sessionMix'
 import { findLesson, lessonKey } from '../lib/vocab'
 import { LevelPips, MasteryBadge, RefreshChip } from './MasteryBadge'
 import { lessonMasteryView, wordLevel } from './masteryView'
@@ -55,10 +56,15 @@ export function Lesson({ book, lesson, onBack, onStart, onGuided }: Props) {
     db.cards.where('wordId').anyOf(ids).toArray().then(setCards)
   }, [l])
 
-  /** Every word in the lesson in one exercise, as many times as the student likes. */
+  /**
+   * Every word in the lesson in one exercise, as many times as the student likes: one card per word (its most overdue
+   * skill) in a random order; another round brings each word's next skill (lib/sessionMix.ts).
+   */
   const practice = async (exercise: Exercise, name: string) => {
     const ids = l.words.map((w) => w.repeatOf ?? w.id)
-    const again = () => lessonPractice(ids, exercise)
+    const seen = new Set<string>()
+    const again = async (finished?: ReadonlySet<string>) =>
+      mixBatch((await lessonPractice(ids, exercise)).sort((a, b) => +new Date(a.due) - +new Date(b.due)), Infinity, { seen, exclude: finished })
     onStart(tr(`${name} · Book ${book} Lesson ${lesson}`, `${name} · ${STUDY.bookLesson(book, lesson)}`), await again(), { exercise, onMore: again })
   }
 

@@ -7,7 +7,8 @@ import { EXERCISES, SENTENCE_DRILL, skillsFor, type Exercise } from '../lib/exer
 import { useMastery } from '../lib/mastery'
 import { dailyProgress, type DailyProgress } from '../lib/goal'
 import { dueAll, dueCards, exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
-import { capSession, nextBatch, sessionLimit, wordCardLimit } from '../lib/sessionSize'
+import { sessionLimit, wordCardLimit } from '../lib/sessionSize'
+import { mixBatch, nextMixedBatch, wordCount } from '../lib/sessionMix'
 import { sentenceBudget } from '../lib/sentences'
 import { BOOKS, LESSONS, lessonKey } from '../lib/vocab'
 import { booksOpenOnLoad, booksToAdd, isBookOpen, rememberToggle, sessionToggles } from '../lib/bookOpen'
@@ -55,7 +56,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
   const settings = useSettings()
   const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
   const [weak, setWeak] = useState<StudyCard[]>([])
-  /** How many reviews are due now (all of them, not one session's worth). */
+  /** How many words have a review due now (all of them, not one session's worth; a word with several due skills counts once). */
   const [dueCount, setDueCount] = useState(0)
   const [cards, setCards] = useState<StudyCard[]>([])
   const [progress, setProgress] = useState<DailyProgress | null>(null)
@@ -82,7 +83,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
     ;(async () => {
       const entries = await Promise.all(EXERCISES.map(async (e) => [e.id, await exerciseSummary(e.id)] as const))
       const [w, all, p, due, finishedLessons] = await Promise.all([weakCards(), db.cards.toArray(), dailyProgress(), dueAll(new Date(), Infinity), db.lessons.count()])
-      if (!canceled) { setStage(studyStage({ finishedLessons, reviewedCards: all.filter((c) => c.reps > 0).length })); setSummaries(Object.fromEntries(entries)); setWeak(w); setDueCount(due.length); setCards(all); setProgress(p) }
+      if (!canceled) { setStage(studyStage({ finishedLessons, reviewedCards: all.filter((c) => c.reps > 0).length })); setSummaries(Object.fromEntries(entries)); setWeak(w); setDueCount(wordCount(due)); setCards(all); setProgress(p) }
     })()
     return () => { canceled = true }
   }, [settings.newPerDay, settings.activeLessons, settings.dailyGoal])
@@ -99,32 +100,45 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
 
   /**
    * Today's planned cards (due reviews, most overdue first, then new words), or extra practice once those are done, at
-   * most "Questions per practice session" at a time (Speaking keeps room for its sentences). Cards past the limit stay
-   * due; "Keep practicing" takes the next batch of them, then extra practice.
+   * most "Questions per practice session" at a time (Speaking keeps room for its sentences), one card per word in a
+   * random order (lib/sessionMix.ts: a word's other skills wait for a later batch). Cards past the limit stay due;
+   * "Keep practicing" takes the next batch of them (words not seen yet in this run first), then extra practice.
    */
   const start = async (e: (typeof EXERCISES)[number]) => {
     const limit = sessionLimit(settings.sessionSize)
     const cardLimit = e.id === 'speaking' && settings.speakSentences ? wordCardLimit(limit, (k) => sentenceBudget(k, true)) : limit
-    const batch = async (planned: StudyCard[]) => capSession(planned.length ? planned : await practiceMore(e.id), cardLimit)
+    const seen = new Set<string>()
+    const batch = async (planned: StudyCard[], finished?: ReadonlySet<string>) => {
+      const picked = mixBatch(planned, cardLimit, { seen, exclude: finished })
+      return picked.length ? picked : mixBatch(await practiceMore(e.id), cardLimit, { seen, exclude: finished })
+    }
     onStart(e.name, await batch(await startExercise(e.id)), {
       exercise: e.id, limit,
-      onMore: async () => batch(await dueCards(skillsFor(e.id))),
+      onMore: async (finished) => batch(await dueCards(skillsFor(e.id)), finished),
     })
   }
 
-  /** A mixed session of what is due now, most overdue first; "more" continues with the next batch. */
+  /**
+   * A mixed session of what is due now: the most overdue words, one card (skill) per word, in a random order; "more"
+   * continues with the next batch (words not seen yet in this run first).
+   */
   const startDue = async () => {
     const limit = sessionLimit(settings.sessionSize)
-    const batch = await dueAll(new Date(), limit)
-    if (batch.length) onStart(STUDY.dueWords, batch, { limit, onMore: () => dueAll(new Date(), limit) })
+    const seen = new Set<string>()
+    const batch = mixBatch(await dueAll(new Date(), Infinity), limit, { seen })
+    if (batch.length) onStart(STUDY.dueWords, batch, { limit, onMore: async (finished) => mixBatch(await dueAll(new Date(), Infinity), limit, { seen, exclude: finished }) })
   }
 
-  /** The weak words (a fixed list), a batch at a time; "more" offers the ones not practised yet in this run. */
+  /**
+   * The weak words (a fixed list, weakest first), a batch at a time, one card per word in a random order; "more" offers
+   * the cards not practised yet in this run (words not seen yet first).
+   */
   const startWeak = () => {
     const limit = sessionLimit(settings.sessionSize)
     const offered = new Set<string>()
-    const first = nextBatch(weak, offered, limit)
-    onStart(TERMS.weakWords, first, weak.length > first.length ? { limit, onMore: async () => nextBatch(weak, offered, limit) } : { limit })
+    const seen = new Set<string>()
+    const first = nextMixedBatch(weak, offered, limit, { seen })
+    onStart(TERMS.weakWords, first, weak.length > first.length ? { limit, onMore: async (finished) => nextMixedBatch(weak, offered, limit, { seen, exclude: finished }) } : { limit })
   }
 
   // Books with a ticked lesson start expanded (the first book when none is ticked). A book the learner opened or closed
@@ -204,7 +218,7 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
             {dueLabel(dueCount)}
           </button>
           <button className="secondary wide" disabled={!weak.length} onClick={startWeak}>
-            {weakLabel(weak.length)}
+            {weakLabel(wordCount(weak))}
           </button>
         </div>
         {leeches > 0 && <p className="note">{tr(`${leeches} card${leeches === 1 ? ' is' : 's are'} in your weak words that you keep missing.`, `你的易錯字裡有 ${leeches} 張卡片常常答錯。`)}</p>}

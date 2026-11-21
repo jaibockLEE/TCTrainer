@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { capSession, DEFAULT_SESSION_SIZE, nextBatch, SESSION_SIZE_CHOICES, sessionLimit, sentenceRoom, wordCardLimit } from './sessionSize'
+import { capSession, DEFAULT_SESSION_SIZE, SESSION_SIZE_CHOICES, sessionLimit, sentenceRoom, wordCardLimit } from './sessionSize'
 import { sentenceBudget } from './sentences'
 
 const budget = (k: number) => sentenceBudget(k, true)
@@ -48,14 +48,5 @@ describe('questions per practice session', () => {
     expect(sentenceRoom(10, 12)).toBe(0)
     expect(sentenceRoom(undefined, 24)).toBe(Infinity)
     expect(sentenceRoom(Infinity, 24)).toBe(Infinity)
-  })
-  it('a fixed list (weak words) comes a batch at a time without repeats', () => {
-    const weak = cards(25)
-    const offered = new Set<string>()
-    expect(nextBatch(weak, offered, 10).map((c) => c.id)).toEqual(weak.slice(0, 10).map((c) => c.id))
-    expect(nextBatch(weak, offered, 10).map((c) => c.id)).toEqual(weak.slice(10, 20).map((c) => c.id))
-    expect(nextBatch(weak, offered, 10)).toHaveLength(5)
-    expect(nextBatch(weak, offered, 10)).toEqual([])
-    expect(nextBatch(cards(25), new Set(), Infinity)).toHaveLength(25)
   })
 })
