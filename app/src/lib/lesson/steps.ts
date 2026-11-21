@@ -1,7 +1,7 @@
 // Guided-lesson step union: every step is a fully resolved, JSON-serializable
 // object, whether authored (LessonFile.steps) or generated (buildPlan).
 // Exports (types only): Phase, TeachStep, VocabMode, ExerciseStep, PlanStep, AuthoredStep.
-import type { Block, ClipRef, Seg } from './types.ts'
+import type { Block, ClipRef, FreeGroup, Seg } from './types.ts'
 
 export type Phase = Block   // where in the run a step is placed
 
@@ -44,7 +44,9 @@ export type ExerciseStep =
   | (StepBase & { type: 'match-pairs'; pairs: { id: string; left: string; right: string }[]; rightKind: 'pinyin' | 'english' })
   | (StepBase & { type: 'cloze'; lineId?: string; segs: Seg[]; blank: number; options: string[]; english: string; audio?: ClipRef; tts?: string })
   | (StepBase & { type: 'word-order'; lineId?: string; prompt: { english: string } | { audio: ClipRef; tts?: string };
-      answer: Seg[]; bank: Seg[]; accept?: string[] })
+      answer: Seg[]; bank: Seg[]; accept?: string[]
+      /** Items of `answer` (tile index ranges) also accepted in any order among themselves (lib/lesson/freeOrder.ts). Never on the audio prompt. */
+      free?: FreeGroup[] })
   | (StepBase & { type: 'listen-pick'; lineId: string; audio?: ClipRef; tts?: string; ask: 'line' | 'translation';
       options: { hanzi: string; pinyin: string; english: string }[]; answerIndex: number })
   | (StepBase & { type: 'translate-choice'; lineId: string; hanzi: string; pinyin: string; options: string[]; answer: string })

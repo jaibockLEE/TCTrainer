@@ -1,6 +1,23 @@
 [
   {
     "date": "2026-11-21",
+    "title": "Sentence building accepts the same meaning in another order",
+    "items": [
+      "When you put words in order, a list in another order that means the same is now right, like 我和我哥哥 instead of 我哥哥和我.",
+      "This works for lists joined by 和, 跟, 、, 還是 and similar words, where swapping them keeps the meaning.",
+      "When you build a sentence from what you heard, the order of the recording is still the one that counts."
+    ],
+    "zh": {
+      "title": "排句子時，意思一樣的順序也算對",
+      "items": [
+        "排列詞語時，清單換個順序但意思一樣，現在也算對，例如「我和我哥哥」代替「我哥哥和我」。",
+        "這適用於用「和」、「跟」、「、」、「還是」等連接的清單，前提是互換後意思不變。",
+        "依照聽到的內容排句子時，仍然要照錄音的順序。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-21",
     "title": "Review mixes up your words",
     "items": [
       "Review, weak words and practice now ask one question per word at a time, in a random order, instead of the same word several ways in a row.",

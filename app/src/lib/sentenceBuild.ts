@@ -94,7 +94,7 @@ export async function buildSession(d: BuildDeps): Promise<BuildItem[]> {
       while (n > 0 && q.length && out.length < size) {
         const c = q.shift()!
         if (seen.has(c.line.hanzi)) continue
-        const step = buildWordOrderStep(`word-order:${c.key}`, 'dialogue', dc, c.lesson, c.line.segs!, { english: c.line.english }, c.line.id)
+        const step = buildWordOrderStep(`word-order:${c.key}`, 'dialogue', dc, c.lesson, c.line.segs!, { english: c.line.english }, c.line.id, c.line.free)
         if (!step) continue
         seen.add(c.line.hanzi)
         out.push({ key: c.key, lessonId: c.lessonId, lesson: c.lesson, line: c.line, step })

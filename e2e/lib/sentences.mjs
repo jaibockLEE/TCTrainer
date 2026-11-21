@@ -662,6 +662,7 @@ async function sentenceBuild(ctx) {
   }
   await dragDrop(ctx)
   await tapGlide(ctx)
+  await freeOrderRun(ctx)
   await comboRun()
 
   // Nothing ticked: the row is disabled with a hint.
@@ -704,6 +705,93 @@ async function sentenceBuild(ctx) {
   check('zh 320px: no horizontal overflow in the Sentences session', await zh.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
   await snap(zh, 'build-zh-320')
   await zh.close()
+}
+
+/** The lesson whose line "我不喜歡運動。我喜歡唱歌、聽音樂和跳舞。" accepts its three hobbies in any order (lesson-overrides/word-order.json). */
+const FREE_LESSON = '1-6'
+
+/** Bank indexes for `step.answer` with the first two items of its first free group swapped (null without a group). */
+function swappedOrder(step) {
+  const g = step.free?.[0]
+  if (!g) return null
+  const [[a0, a1], [b0, b1]] = g.items
+  const tiles = [...step.answer.slice(0, a0), ...step.answer.slice(b0, b1), ...step.answer.slice(a1, b0), ...step.answer.slice(a0, a1), ...step.answer.slice(b1)]
+  return answerOrder({ answer: tiles, bank: step.bank })
+}
+/** Bank indexes for `step.answer` with its first two neighbouring words of different text swapped (null if none). */
+function neighbourSwap(step) {
+  const words = step.answer.map((s, i) => ({ s, i })).filter(({ s }) => s.p !== '')
+  for (let k = 0; k + 1 < words.length; k++) {
+    const [x, y] = [words[k], words[k + 1]]
+    if (y.i === x.i + 1 && x.s.h !== y.s.h) {
+      const tiles = [...step.answer]
+      ;[tiles[x.i], tiles[y.i]] = [tiles[y.i], tiles[x.i]]
+      return answerOrder({ answer: tiles, bank: step.bank })
+    }
+  }
+  return null
+}
+
+/**
+ * Word orders that mean the same are accepted: in a set from lesson 1-6, the line with a free list ("唱歌、聽音樂和跳舞")
+ * built with two hobbies swapped is graded Correct at once (no "So close!"), while a line without one, built with two
+ * neighbouring words swapped, still gets "So close!" and then "Not quite" when the same order is tried again.
+ */
+async function freeOrderRun(ctx) {
+  const page = await newPage(ctx, { width: 390, scheme: 'light', tag: 'SB-free' })
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.evaluate((s) => localStorage.setItem('tctrainer.settings', JSON.stringify(s)), { activeLessons: [FREE_LESSON], autoplay: false })
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]')
+  await seedReturning(page)
+  await page.waitForSelector('.exercise-list')
+  await clickText(page, 'Sentences', '.exercise')
+  await page.waitForSelector('.sb .gl-step .st', { timeout: 15000 })
+  const sheet = () => page.evaluate(() => ({ almost: !!document.querySelector('.gl-sheet-almost'), title: document.querySelector('.gl-sheet-title')?.textContent ?? '' }))
+  const check1 = async () => { await tap(page, '.gl-footer .primary'); await page.waitForSelector('.gl-sheet', { timeout: 5000 }); await wait(300); return sheet() }
+  let free = null, fixed = null
+  for (let k = 0; k < 20 && (!free || !fixed); k++) {
+    if (k > 0) {
+      await clickText(page, 'Continue', '.gl-sheet .gl-continue')
+      await page.waitForFunction(() => document.querySelector('.sb .gl-step .st, .review-done'), { timeout: 8000 })
+      if (await exists(page, '.review-done')) {
+        if (!(await exists(page, '.review-done .primary'))) break
+        await clickText(page, 'Keep practicing', '.review-done .primary').catch(() => {})
+        await page.waitForSelector('.sb .gl-step .st', { timeout: 8000 }).catch(() => {})
+        if (!(await exists(page, '.sb .gl-step .st'))) break
+      }
+    }
+    const step = await readStep(page)
+    const swap = !free ? swappedOrder(step) : null
+    const shuffle = !fixed && !step.free ? neighbourSwap(step) : null
+    if (swap) {
+      await placeTiles(page, swap)
+      const placed = (await lineWords(page)).join('')
+      free = { hanzi: step.answer.map((s) => s.h).join(''), placed, ...(await check1()) }
+      if (free.almost) { await page.click('.gl-sheet-almost .gl-try-again'); await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost')); await placeTiles(page, answerOrder(step)); await check1() }
+      await snap(page, 'build-free-order')
+    } else if (shuffle) {
+      await placeTiles(page, shuffle)
+      const first = await check1()
+      let second = null
+      if (first.almost) {
+        await page.click('.gl-sheet-almost .gl-try-again')
+        await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
+        await placeTiles(page, shuffle)
+        second = await check1()
+      }
+      fixed = { hanzi: step.answer.map((s) => s.h).join(''), placed: '', first, second }
+    } else {
+      await placeTiles(page, answerOrder(step))
+      const v = await check1()
+      if (v.almost) { await page.click('.gl-sheet-almost .gl-try-again'); await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost')); await placeTiles(page, answerOrder(step)); await check1() }
+    }
+  }
+  check('Sentences: a list in another order that means the same (two hobbies swapped) is graded Correct at once, with no "So close!"',
+    !!free && free.placed !== free.hanzi && !free.almost && /Correct/.test(free.title), JSON.stringify(free))
+  check('Sentences: a line without such a list, two words swapped, still gets "So close!" first and then "Not quite"',
+    !!fixed && fixed.first.almost && !!fixed.second && !fixed.second.almost && /Not quite/.test(fixed.second.title), JSON.stringify(fixed))
+  await page.close()
 }
 
 /**

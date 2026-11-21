@@ -1,6 +1,6 @@
 // Guided-lesson content schema: the shape of public/lessons/<book>-<lesson>.json.
 // Pure types plus LESSON_SCHEMA; no runtime dependencies (Node can import it).
-// Exports: LESSON_SCHEMA, ClipRef, AudioTrack, Seg, Speaker, DialogueLine,
+// Exports: LESSON_SCHEMA, ClipRef, AudioTrack, FreeGroup, Seg, Speaker, DialogueLine,
 // Dialogue, GrammarExample, GrammarNote, IntroCard, Block, GenerateConfig, LessonFile.
 // Step types live in steps.ts; the validator in validate.ts.
 import type { AuthoredStep } from './steps.ts'
@@ -17,6 +17,14 @@ export interface AudioTrack {
   duration: number
   bytes: number
 }
+
+/**
+ * Word-order questions: items of a sentence that may be placed in any order among themselves ("我哥哥和我" = "我和我哥哥").
+ * Each item is a range [start, end) (start inclusive, end exclusive) of the line's segs (of a word-order step's answer tiles
+ * on the step). Everything outside the items, the 、 / 和 between them included, stays in place. At least 2 items, ranges
+ * in bounds, non-empty and not overlapping (also across groups). Lists are decided by hand: scripts/word-order-free.mjs.
+ */
+export interface FreeGroup { items: [number, number][] }
 
 /** One word-sized chunk of a sentence. Chinese has no spaces, so segmentation is authored. */
 export interface Seg {
@@ -43,6 +51,8 @@ export interface DialogueLine {
   english: string
   /** Segmentation. join(h) must equal hanzi (build script checks). Required for cloze / word-order / speak. */
   segs?: Seg[]
+  /** Word-order (English prompt only): groups of segs whose items are accepted in any order. See FreeGroup. */
+  free?: FreeGroup[]
   audio?: ClipRef
   /** Text to give TTS when there is no clip, if `hanzi` is misread (cf. data/speech-overrides.json). */
   tts?: string
@@ -62,6 +72,8 @@ export interface Dialogue {
 export interface GrammarExample {
   hanzi: string; pinyin: string; english: string
   segs?: Seg[]
+  /** Word-order groups over this example's own `segs` (an example without segs uses its line's `free`). See FreeGroup. */
+  free?: FreeGroup[]
   audio?: ClipRef
   /** If the example is a dialogue line, its id (audio/segs then come from the line). */
   lineRef?: string

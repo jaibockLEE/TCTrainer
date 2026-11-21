@@ -7,6 +7,7 @@ import { gradeSpeaking, type SpeakResult } from '../grading.ts'
 import { gradePinyinBuild, type Built, type PickFault, type SlotState } from '../pinyinPick.ts'
 import { speechVerdict } from '../speechMatch.ts'
 import { PASS_SCORE, isPartial } from '../speech/score.ts'
+import { freeOrders } from './freeOrder.ts'
 import type { ExerciseStep } from './steps.ts'
 
 export interface Verdict {
@@ -93,19 +94,25 @@ export const gradesPunctuation = (answer: readonly { h: string }[]): boolean => 
 const joinH = (tiles: readonly { h: string }[]) => tiles.map((t) => t.h).join('')
 const sortedChars = (s: string) => [...s].sort().join('')
 
+/** The answer's tiles in every order its free groups allow (just the answer without groups). */
+const answerOrders = (step: Extract<ExerciseStep, { type: 'word-order' }>) => freeOrders(step.answer, step.free)
+
 /**
- * A word-order answer is right when its tiles, punctuation included, give the sentence. `accept` alternatives are compared
- * the same way (write them with their punctuation). A wrong answer with every tile but in another order is a near miss;
- * one whose words are right and in order, with only the punctuation wrong, is `punctOnly`. Every near miss is "almost":
+ * A word-order answer is right when its tiles, punctuation included, give the sentence, or the sentence with the items of
+ * a free group (step.free: "我哥哥和我" = "我和我哥哥") in another order. `accept` alternatives are compared
+ * the same way (write them with their punctuation). An accepted order is simply correct. A wrong answer with every tile
+ * but in another order is a near miss; one whose words are right and in an accepted order, with only the punctuation
+ * wrong, is `punctOnly`. Every near miss is "almost":
  * 'order' when it is one tile off (wordOrderAlmost), otherwise 'shuffled' (e.g. two words far apart swapped).
  */
 export function gradeWordOrder(step: Extract<ExerciseStep, { type: 'word-order' }>, placed: readonly { h: string }[]): Verdict {
   const expected = joinH(step.answer)
   const norm = gradesPunctuation(step.answer) ? normalizeZhPunct : normalizeZh
   const got = norm(joinH(placed))
-  const ok = [expected, ...(step.accept ?? [])].some((a) => norm(a) === got)
+  const orders = answerOrders(step).map(joinH)
+  const ok = [...orders, ...(step.accept ?? [])].some((a) => norm(a) === got)
   if (ok) return { correct: true, expected }
-  if (norm !== normalizeZh && normalizeZh(joinH(placed)) === normalizeZh(expected)) return { correct: false, expected, punctOnly: true, almost: 'order' }
+  if (norm !== normalizeZh && orders.some((o) => normalizeZh(joinH(placed)) === normalizeZh(o))) return { correct: false, expected, punctOnly: true, almost: 'order' }
   const nearMiss = sortedChars(got) === sortedChars(norm(expected)) && got.length > 0
   const almost = wordOrderAlmost(step, placed) ? { almost: 'order' as const } : nearMiss ? { almost: 'shuffled' as const } : {}
   return nearMiss ? { correct: false, expected, nearMiss: true, ...almost } : { correct: false, expected, ...almost }
@@ -171,7 +178,7 @@ function segment(text: string, pieces: readonly string[]): string[] | null {
 
 /**
  * A wrong word-order answer is "almost" when its tiles (compared by text, normalised as grading does, so ignored
- * punctuation stays ignored) are one tile off the answer's tiles (tilesNear), or one tile off an `accept` alternative cut
+ * punctuation stays ignored) are one tile off the answer's tiles (tilesNear) in any order its free groups allow, or one tile off an `accept` alternative cut
  * into the bank's tiles. The target needs ALMOST_MIN_TILES tiles, so a two-tile sentence is never "almost" by a slip. A
  * punctuation-only difference is "almost" too (decided in gradeWordOrder). Pure.
  */
@@ -181,7 +188,7 @@ export function wordOrderAlmost(step: Extract<ExerciseStep, { type: 'word-order'
   const got = toks(placed)
   if (!got.length) return false
   const pieces = [...new Set([...toks(step.answer), ...toks(step.bank)])]
-  const targets = [toks(step.answer), ...(step.accept ?? []).flatMap((a) => { const t = segment(norm(a), pieces); return t ? [t] : [] })]
+  const targets = [...answerOrders(step).map(toks), ...(step.accept ?? []).flatMap((a) => { const t = segment(norm(a), pieces); return t ? [t] : [] })]
   return targets.some((t) => t.length >= ALMOST_MIN_TILES && tilesNear(got, t))
 }
 

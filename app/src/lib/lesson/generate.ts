@@ -13,12 +13,13 @@ import {
   type DistractCtx,
 } from './distract.ts'
 import { MAX_LINE_SYLLABLES, syllablesOf } from '../pinyinPick.ts'
+import { freeTileGroups } from './freeOrder.ts'
 import { isPunctText } from './grade.ts'
 import { shuffle, type Rng } from './rng.ts'
 import type { ExerciseStep, PlanStep, VocabMode } from './steps.ts'
 import { WRITE_REPS } from './writeScore.ts'
 import { selectWriteChars, type WriteCandidates } from './writeSelect.ts'
-import type { Block, ClipRef, Dialogue, DialogueLine, GrammarNote, LessonFile, Seg } from './types.ts'
+import type { Block, ClipRef, Dialogue, DialogueLine, FreeGroup, GrammarNote, LessonFile, Seg } from './types.ts'
 
 export interface PlanContext {
   /** words.json (or a test list). Lesson words are found by book + lesson; other books/lessons supply distractors. */
@@ -95,7 +96,13 @@ const DOUBLED = new Set(['⋯', '…', '─', '—'])
  * words joins them into one tile ("Gloria Lee"), other spaces are dropped, and a doubled mark (⋯⋯) is one tile.
  */
 export function sentenceTiles(segs: readonly Seg[]): Seg[] {
+  return tilesOf(segs).tiles
+}
+
+/** sentenceTiles plus, per seg, the index of the tile that holds it (-1 for a dropped space). */
+function tilesOf(segs: readonly Seg[]): { tiles: Seg[]; tileOf: number[] } {
   const out: Seg[] = []
+  const tileOf: number[] = []
   for (let i = 0; i < segs.length; i++) {
     const s = segs[i]
     const prev = out[out.length - 1]
@@ -103,27 +110,36 @@ export function sentenceTiles(segs: readonly Seg[]): Seg[] {
       const next = segs[i + 1]
       if (prev && next && !isPunctText(prev.h) && !isPunctText(next.h) && next.h.trim() !== '') {
         out[out.length - 1] = { h: `${prev.h}${s.h}${next.h}`, p: [prev.p, next.p].filter(Boolean).join(' ') }
+        tileOf.push(out.length - 1, out.length - 1)
         i++
-      }
+      } else tileOf.push(-1)
       continue
     }
-    if (prev && DOUBLED.has(s.h) && [...prev.h].every((c) => c === s.h)) { out[out.length - 1] = { ...prev, h: prev.h + s.h }; continue }
+    if (prev && DOUBLED.has(s.h) && [...prev.h].every((c) => c === s.h)) { out[out.length - 1] = { ...prev, h: prev.h + s.h }; tileOf.push(out.length - 1); continue }
     out.push({ ...s })
+    tileOf.push(out.length - 1)
   }
-  return out
+  return { tiles: out, tileOf }
 }
 
 /**
  * A word-order step for one sentence (null with fewer than 2 or more than MAX_TILES word tiles). Used by the plan below and
- * by the standalone Sentences drill (lib/sentenceBuild.ts), so both build the same question.
+ * by the standalone Sentences drill (lib/sentenceBuild.ts), so both build the same question. `free` (the line's groups over
+ * its segs, types.ts FreeGroup) is carried onto the answer's tiles, but only for an English prompt: "in the order you heard
+ * them" (an audio prompt) must follow the recording, so there one order is right.
  */
 export function buildWordOrderStep(
   id: string, phase: Block, dc: DistractCtx, lesson: LessonFile, segs: readonly Seg[], prompt: Ex<'word-order'>['prompt'], lineId?: string,
+  free?: readonly FreeGroup[],
 ): Ex<'word-order'> | null {
-  const answer = sentenceTiles(segs)
+  const { tiles: answer, tileOf } = tilesOf(segs)
   const words = answer.filter((s) => !isPunctText(s.h)).length
   if (words < 2 || words > MAX_TILES) return null
-  return { id, type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer) }
+  const groups = 'english' in prompt ? freeTileGroups(free, tileOf) : []
+  return {
+    id, type: 'word-order', phase, attempt: 0, ...(lineId ? { lineId } : {}), prompt, answer, bank: buildBank(dc, lesson, answer),
+    ...(groups.length ? { free: groups } : {}),
+  }
 }
 
 export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
@@ -345,8 +361,8 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     }
   }
 
-  function wordOrder(ref: string, phase: Block, segs: readonly Seg[], prompt: Ex<'word-order'>['prompt'], lineId?: string): Ex<'word-order'> | null {
-    return buildWordOrderStep(uid(`word-order:${ref}`), phase, dc, lesson, segs, prompt, lineId)
+  function wordOrder(ref: string, phase: Block, segs: readonly Seg[], prompt: Ex<'word-order'>['prompt'], lineId?: string, free?: readonly FreeGroup[]): Ex<'word-order'> | null {
+    return buildWordOrderStep(uid(`word-order:${ref}`), phase, dc, lesson, segs, prompt, lineId, free)
   }
 
   function listenPick(l: DialogueLine, ask: 'line' | 'translation'): Ex<'listen-pick'> | null {
@@ -411,7 +427,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
           return cloze(x.l.id, 'dialogue', x.l.segs!, blanks[Math.floor(rng() * blanks.length)], x.l.english, x.l, x.l.id)
         },
       ),
-      order: take(segd, more(2), (x) => wordOrder(x.l.id, 'dialogue', x.l.segs!, { english: x.l.english }, x.l.id)),
+      order: take(segd, more(2), (x) => wordOrder(x.l.id, 'dialogue', x.l.segs!, { english: x.l.english }, x.l.id, x.l.free)),
       orderAudio: take(segd.filter((x) => x.l.audio), 1, (x) => wordOrder(`${x.l.id}:audio`, 'dialogue', x.l.segs!, { audio: { ...x.l.audio! }, ...(x.l.tts ? { tts: x.l.tts } : {}) }, x.l.id)),
       translate: take(lines, more(2), (x) => translateChoice(x.l)),
       comp: [] as PlanStep[],
@@ -469,7 +485,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
         if (c) out.push(c)
       }
       if (i === 0) {
-        const w = wordOrder(ref, 'grammar', segs, { english: ex.english }, line?.id)
+        const w = wordOrder(ref, 'grammar', segs, { english: ex.english }, line?.id, ex.segs ? ex.free : line?.free)
         if (w) out.push(w)
       }
     })

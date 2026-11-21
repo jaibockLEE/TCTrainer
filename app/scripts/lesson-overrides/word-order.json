@@ -1,0 +1,1187 @@
+{
+ "_comment": "Word-order questions (English prompt only): coordinated items of a sentence accepted in any order among themselves. AI-judged by Claude, not proofread. One entry per asked candidate (scripts/word-order-free.mjs candidates): free = groups of seg index ranges [start, end) with each item's text as a guard; no free = fixed. reason = why; doubt = please check. After editing run `node app/scripts/word-order-free.mjs apply` and `report` (research/word-order-swaps.md).",
+ "lines": {
+  "1-2:d1-5": {
+   "hanzi": "我也有一個姊姊。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "1-2:g4#0": {
+   "hanzi": "他姓王，我也姓王。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list; two sentences"
+  },
+  "1-4:d1-1": {
+   "hanzi": "明文，請問你爸爸、媽媽在哪裡工作？",
+   "reason": "爸爸、媽媽 is the usual order, but 媽媽、爸爸 is natural too and means the same",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "text": [
+      "爸爸",
+      "媽媽"
+     ]
+    }
+   ],
+   "doubt": true
+  },
+  "1-4:d1-7": {
+   "hanzi": "我爸爸也是老師，他在大學教法文。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "1-5:d1-5": {
+   "hanzi": "Gloria，我也很高興認識妳。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "1-5:d1-6": {
+   "hanzi": "家文，你也在美國念書嗎？",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "1-5:d1-9": {
+   "hanzi": "我想去迪士尼樂園玩，也想去國家公園玩。",
+   "reason": "Two clauses, the second added with 也 (\"and I also want...\"); moving the places across the clauses changes which is the add-on"
+  },
+  "1-6:d1-5": {
+   "hanzi": "我不喜歡運動。我喜歡唱歌、聽音樂和跳舞。",
+   "reason": "A plain list of three hobbies after 喜歡; any order means the same (the first sentence stays first)",
+   "free": [
+    {
+     "items": [
+      [
+       7,
+       8
+      ],
+      [
+       9,
+       11
+      ],
+      [
+       12,
+       13
+      ]
+     ],
+     "text": [
+      "唱歌",
+      "聽音樂",
+      "跳舞"
+     ]
+    }
+   ]
+  },
+  "1-6:g1#0": {
+   "hanzi": "我喜歡唱歌、聽音樂，還喜歡跳舞。",
+   "reason": "Two hobbies listed with 、 (唱歌、聽音樂); either order means the same; 跳舞 stays in the 還 clause",
+   "free": [
+    {
+     "items": [
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       6
+      ]
+     ],
+     "text": [
+      "唱歌",
+      "聽音樂"
+     ]
+    }
+   ]
+  },
+  "1-6:g3#0": {
+   "hanzi": "王先生和王太太每天都很忙。",
+   "reason": "Two people joined by 和 with 都 (\"both busy\"); either order means the same, though Mr. before Mrs. is the usual order",
+   "free": [
+    {
+     "items": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "text": [
+      "王先生",
+      "王太太"
+     ]
+    }
+   ]
+  },
+  "1-7:g3#0": {
+   "hanzi": "聽音樂以後，明文和家文想去跳舞。",
+   "reason": "Two people joined by 和; either order means the same (the time clause stays first)",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "text": [
+      "明文",
+      "家文"
+     ]
+    }
+   ]
+  },
+  "1-9:d1-4": {
+   "hanzi": "我也很高興認識你。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "1-9:d1-7": {
+   "hanzi": "星期五也行。Lisa，妳星期五有時間嗎？",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "1-9:g4#0": {
+   "hanzi": "我常常跟我弟弟一起運動。",
+   "reason": "跟 means \"with\" here (doing something with someone), not \"and\" (跟我弟弟一起運動, the grammar point)"
+  },
+  "1-10:d1-10": {
+   "hanzi": "妳平常跟誰一起練習說話？",
+   "reason": "跟 means \"with\" here (doing something with someone), not \"and\""
+  },
+  "1-10:d1-11": {
+   "hanzi": "我常常跟明文聊天，練習我的華語。",
+   "reason": "跟 means \"with\" here (doing something with someone), not \"and\""
+  },
+  "2-1:d1-8": {
+   "hanzi": "冬天不太冷，也不下雪，可是常常下雨。",
+   "reason": "Clauses in a row (\"not too cold, and no snow, but often rain\") joined by 也 and 可是; not a list of items"
+  },
+  "2-1:g3#0": {
+   "hanzi": "你要不要跟我們去打網球？",
+   "reason": "跟 means \"with\" here (doing something with someone), not \"and\" (跟我們去)"
+  },
+  "2-2:d1-8": {
+   "hanzi": "我也想給姊姊買一個背包。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "2-3:d1-4": {
+   "hanzi": "麗莎，妳想吃豆腐還是青菜？",
+   "reason": "A 還是 choice between two dishes; the question means the same either way",
+   "free": [
+    {
+     "items": [
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       8
+      ]
+     ],
+     "text": [
+      "豆腐",
+      "青菜"
+     ]
+    }
+   ]
+  },
+  "2-3:d1-5": {
+   "hanzi": "我想吃豆腐，也想吃青菜。",
+   "reason": "Two clauses, the second added with 也 (\"and I would like ... too\"); kept as said"
+  },
+  "2-3:d1-8": {
+   "hanzi": "太好了！我也想喝酸辣湯。我還要一瓶啤酒。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list; 還 adds a second sentence"
+  },
+  "2-3:d1-10": {
+   "hanzi": "那麼，我們也點兩個豆沙包，怎麼樣？",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "2-3:g2#0": {
+   "hanzi": "你喜歡春天還是夏天？",
+   "reason": "A 還是 choice between two seasons; either order asks the same",
+   "free": [
+    {
+     "items": [
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "text": [
+      "春天",
+      "夏天"
+     ]
+    }
+   ]
+  },
+  "2-3:g3#0": {
+   "hanzi": "我們點紅燒魚還是炒青菜？",
+   "reason": "A 還是 choice between two dishes; either order asks the same",
+   "free": [
+    {
+     "items": [
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "text": [
+      "紅燒魚",
+      "炒青菜"
+     ]
+    }
+   ]
+  },
+  "2-4:d1-3": {
+   "hanzi": "好的，您要熱的還是冰的？",
+   "reason": "A 還是 choice: hot or iced means the same either way",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       6
+      ],
+      [
+       7,
+       9
+      ]
+     ],
+     "text": [
+      "熱的",
+      "冰的"
+     ]
+    }
+   ]
+  },
+  "2-4:d1-5": {
+   "hanzi": "您要大杯、中杯還是小杯的？",
+   "reason": "A 還是 choice of sizes; any order asks the same, though large, medium, small (or the reverse) is the natural order",
+   "free": [
+    {
+     "items": [
+      [
+       2,
+       4
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       8,
+       10
+      ]
+     ],
+     "text": [
+      "大杯",
+      "中杯",
+      "小杯"
+     ]
+    }
+   ],
+   "doubt": true
+  },
+  "2-4:d1-14": {
+   "hanzi": "小姐，我跟她一樣，要一個雞肉三明治。",
+   "reason": "A comparison (我跟她一樣, \"I am the same as her\"): the speaker orders what she ordered, so the sides are not equal"
+  },
+  "2-4:g3#0": {
+   "hanzi": "我媽媽跟明文的媽媽一樣，都在小學教書。",
+   "reason": "A comparison with 跟…一樣 (the grammar point): the first side is the topic, so it stays first"
+  },
+  "2-5:d1-3": {
+   "hanzi": "樣子不錯，顏色也很好看。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "2-6:d1-10": {
+   "hanzi": "妳先生也喜歡那裡嗎？",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "2-7:d1-5": {
+   "hanzi": "請你們到客廳吃水果和點心。",
+   "reason": "Two things to eat joined by 和; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       8
+      ]
+     ],
+     "text": [
+      "水果",
+      "點心"
+     ]
+    }
+   ]
+  },
+  "2-7:d1-12": {
+   "hanzi": "住在這裡真方便，我也要搬到這裡來。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "2-8:d1-9": {
+   "hanzi": "何希常常在網路看看電影、玩玩電腦遊戲。",
+   "reason": "Two activities listed with 、 (watch movies, play computer games); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       6
+      ],
+      [
+       7,
+       10
+      ]
+     ],
+     "text": [
+      "看看電影",
+      "玩玩電腦遊戲"
+     ]
+    }
+   ]
+  },
+  "2-8:g3#0": {
+   "hanzi": "高莉亞晚上常常聽聽音樂、看看書。",
+   "reason": "Two activities listed with 、 (listen to music, read); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       6
+      ],
+      [
+       7,
+       9
+      ]
+     ],
+     "text": [
+      "聽聽音樂",
+      "看看書"
+     ]
+    }
+   ]
+  },
+  "2-9:d1-7": {
+   "hanzi": "妳也沒發燒，我來看看。",
+   "reason": "也 means \"either\" here (an adverb), not a list"
+  },
+  "2-9:d1-18": {
+   "hanzi": "所以我打算下個星期開始每天跟何希一起去游泳。",
+   "reason": "跟 means \"with\" here (doing something with someone), not \"and\" (跟何希一起去游泳)"
+  },
+  "3-1:d1-5": {
+   "hanzi": "我跟先生去墨西哥度假了，玩得非常高興。",
+   "reason": "跟 can read as \"with\" here (I went with my husband); \"先生跟我…\" would put a bare 先生 first, which can sound like \"Mister\"",
+   "doubt": true
+  },
+  "3-2:d1-11": {
+   "hanzi": "我想晚上也很美。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "3-2:d1-15": {
+   "hanzi": "我決定下個假期也去那裡度假。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "3-3:d1-11": {
+   "hanzi": "再問問張家安，她好像也不打算回去。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "3-3:d1-12": {
+   "hanzi": "如果她要來，請她帶飲料或是水果。",
+   "reason": "A 或是 choice of two things to bring; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       8,
+       9
+      ],
+      [
+       10,
+       11
+      ]
+     ],
+     "text": [
+      "飲料",
+      "水果"
+     ]
+    }
+   ]
+  },
+  "3-3:d1-14": {
+   "hanzi": "跟朋友一起過節，我也覺得很開心。",
+   "reason": "跟 means \"with\" here (doing something with someone), not \"and\" (跟朋友一起過節)"
+  },
+  "3-5:d1-13": {
+   "hanzi": "我跟何希都喜歡比較香的茶，我們選烏龍茶。",
+   "reason": "Two people joined by 跟 with 都 (\"Hexi and I both\"); \"何希跟我都喜歡…\" means the same",
+   "free": [
+    {
+     "items": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "text": [
+      "我",
+      "何希"
+     ]
+    }
+   ]
+  },
+  "3-5:g2#0": {
+   "hanzi": "果汁跟烏龍茶我都想喝喝看。",
+   "reason": "Two drinks joined by 跟, put first and summed up by 都; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "text": [
+      "果汁",
+      "烏龍茶"
+     ]
+    }
+   ]
+  },
+  "3-8:d1-11": {
+   "hanzi": "別難過了。我也有這樣的經驗。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "3-9:d1-3": {
+   "hanzi": "請你下來，我有事跟你說。",
+   "reason": "跟你說 means \"tell you\" (跟 marks who is told), not a list"
+  },
+  "4-1:d1-3": {
+   "hanzi": "沒關係，我也剛到。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "4-1:d1-4": {
+   "hanzi": "妳約我喝咖啡，要跟我談事情嗎？",
+   "reason": "跟我談 means \"talk with me\", not a list"
+  },
+  "4-1:d1-12": {
+   "hanzi": "妳到臺灣以後，除了工作，還有什麼計畫？",
+   "reason": "還有 here is 還 + 有 (\"what other plans do you have\"), not a list"
+  },
+  "4-1:g2#0": {
+   "hanzi": "高莉亞除了寫字進步了，說話也進步了。",
+   "reason": "除了…也 (besides…also): the two parts have different roles, so the order is set"
+  },
+  "4-2:d1-13": {
+   "hanzi": "除了開車，還可以搭巴士或是機場捷運。",
+   "reason": "A 或是 choice of two ways to travel; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       6,
+       7
+      ],
+      [
+       8,
+       10
+      ]
+     ],
+     "text": [
+      "巴士",
+      "機場捷運"
+     ]
+    }
+   ]
+  },
+  "4-2:d1-14": {
+   "hanzi": "沒想到這麼近，也有這麼多交通工具，真方便！",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "4-3:d1-13": {
+   "hanzi": "房租包括水費、電費嗎？房東幫妳裝好網路了嗎？",
+   "reason": "Two bills listed with 、 inside the first question; either order means the same (the two questions stay in order)",
+   "free": [
+    {
+     "items": [
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "text": [
+      "水費",
+      "電費"
+     ]
+    }
+   ]
+  },
+  "4-3:g1#0": {
+   "hanzi": "我已經訂好了旅館，另外也租好了車。",
+   "reason": "Two clauses, the second added with 另外也 (\"in addition\"); kept as said"
+  },
+  "4-4:d1-14": {
+   "hanzi": "這裡有很多汽車、摩托車，我覺得騎自行車有點危險。",
+   "reason": "Two kinds of vehicle listed with 、; either order means the same (the clause about bikes stays after)",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "text": [
+      "汽車",
+      "摩托車"
+     ]
+    }
+   ]
+  },
+  "4-4:d1-16": {
+   "hanzi": "捷運很方便，為什麼還有那麼多人騎摩托車？",
+   "reason": "還有 here is 還 + 有 (\"why are there still so many people\"), not a list"
+  },
+  "4-5:g4#0": {
+   "hanzi": "珍珠奶茶很好喝，不管臺灣人或是外國人都喜歡。",
+   "reason": "不管 X 或是 Y 都 (whether Taiwanese or foreigners); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       8
+      ]
+     ],
+     "text": [
+      "臺灣人",
+      "外國人"
+     ]
+    }
+   ]
+  },
+  "4-6:d1-4": {
+   "hanzi": "高莉亞聽說這跟臺灣的歷史有關係。",
+   "reason": "X跟Y有關係 (\"this is related to Taiwan's history\"): 這 is the topic, so the two sides are not a list"
+  },
+  "4-6:d1-12": {
+   "hanzi": "就是到處可以看到餐廳跟飲料店。",
+   "reason": "Two kinds of shop joined by 跟 (\"and\"); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "text": [
+      "餐廳",
+      "飲料店"
+     ]
+    }
+   ]
+  },
+  "4-6:g2#0": {
+   "hanzi": "牛肉麵的味道跟牛肉的品質有關係。",
+   "reason": "X跟Y有關係 (\"A is related to B\"): the first side is the topic, so it stays first"
+  },
+  "4-6:g4#0": {
+   "hanzi": "珍珠奶茶跟木瓜牛奶比起來，外國人更喜歡珍珠奶茶。",
+   "reason": "A comparison (X跟Y比起來, the grammar point): the sentence then says which one is preferred, so the sides stay"
+  },
+  "4-7:d1-9": {
+   "hanzi": "我們也是。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "4-7:d1-16": {
+   "hanzi": "KTV裡面也有外國歌，英文的、日文的都有。",
+   "reason": "Two kinds of song (英文的、日文的) before 都有; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       7,
+       9
+      ],
+      [
+       10,
+       12
+      ]
+     ],
+     "text": [
+      "英文的",
+      "日文的"
+     ]
+    }
+   ]
+  },
+  "4-8:d1-2": {
+   "hanzi": "我也收到了。妳會去喝喜酒吧？",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "4-8:d1-18": {
+   "hanzi": "我們就一起祝福他們「百年好合、早生貴子」吧！",
+   "reason": "A set wedding blessing (百年好合、早生貴子), always said in this order",
+   "doubt": true
+  },
+  "4-9:d1-10": {
+   "hanzi": "另外還有手工藝教學活動。",
+   "reason": "還有 here means \"there is also\"; only one thing follows, no list"
+  },
+  "4-9:d1-12": {
+   "hanzi": "妳也可以安排一趟環島旅行。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "4-9:d1-17": {
+   "hanzi": "是啊！妳也可以跟著學學。",
+   "reason": "跟著 means \"follow along\", not a list"
+  },
+  "4-10:d1-10": {
+   "hanzi": "去看原住民族部落文化，學了舞蹈跟手工藝；",
+   "reason": "Two things learned, joined by 跟 (\"dance and handicrafts\"); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       7,
+       8
+      ],
+      [
+       9,
+       10
+      ]
+     ],
+     "text": [
+      "舞蹈",
+      "手工藝"
+     ]
+    }
+   ]
+  },
+  "5-1:d1-6": {
+   "hanzi": "公寓有四層或是五層，每層有兩戶。",
+   "reason": "A range of numbers (四層或是五層, \"four or five floors\") is said smaller first; 五層或是四層 sounds wrong"
+  },
+  "5-1:d1-9": {
+   "hanzi": "交通也方便，通常公車站、捷運站都有。",
+   "reason": "Two kinds of station listed with 、 before 都有; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       8
+      ]
+     ],
+     "text": [
+      "公車站",
+      "捷運站"
+     ]
+    }
+   ]
+  },
+  "5-1:d1-19": {
+   "hanzi": "甚至到自己住的樓層也得用。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list (\"even\")"
+  },
+  "5-1:d1-26": {
+   "hanzi": "此外，垃圾也需要住戶自己處理。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "5-2:d1-13": {
+   "hanzi": "另外，為了適合小家庭或者單身住戶居住，",
+   "reason": "A 或者 pair (small families, single residents); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       6
+      ],
+      [
+       7,
+       9
+      ]
+     ],
+     "text": [
+      "小家庭",
+      "單身住戶"
+     ]
+    }
+   ]
+  },
+  "5-2:d1-15": {
+   "hanzi": "還有飯廳、客廳的功能。",
+   "reason": "Two rooms listed with 、 (飯廳、客廳的功能); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "text": [
+      "飯廳",
+      "客廳"
+     ]
+    }
+   ]
+  },
+  "5-2:d1-16": {
+   "hanzi": "除了住宅，公共建築也越來越重要了。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "5-2:d1-19": {
+   "hanzi": "近年來，在建築技術方面，融入了智慧系統和綠建築的概念，",
+   "reason": "Two ideas joined by 和 before 的概念; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       8,
+       10
+      ],
+      [
+       11,
+       12
+      ]
+     ],
+     "text": [
+      "智慧系統",
+      "綠建築"
+     ]
+    }
+   ]
+  },
+  "5-2:d1-21": {
+   "hanzi": "也可以控制電器設備的開關。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "5-3:d1-13": {
+   "hanzi": "連接彰化、南投的集集線是臺鐵最長的支線。",
+   "reason": "Two counties the line connects, listed with 、; either order means the same (the line runs from Changhua into Nantou, so the book order follows the route)",
+   "free": [
+    {
+     "items": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "text": [
+      "彰化",
+      "南投"
+     ]
+    }
+   ],
+   "doubt": true
+  },
+  "5-4:d1-20": {
+   "hanzi": "生態環境豐富。欣賞了歷史和自然景點，最後到達終點─奇美博物館。",
+   "reason": "Two kinds of sight joined by 和 (歷史和自然景點); either order means the same; the first sentence and the rest stay in place",
+   "free": [
+    {
+     "items": [
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       8
+      ]
+     ],
+     "text": [
+      "歷史",
+      "自然"
+     ]
+    }
+   ]
+  },
+  "5-5:d1-19": {
+   "hanzi": "隨著社會的進步，媽祖進香、遶境的活動也跟著創新，",
+   "reason": "Two Mazu events listed with 、 before 的活動; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       6,
+       7
+      ],
+      [
+       8,
+       9
+      ]
+     ],
+     "text": [
+      "進香",
+      "遶境"
+     ]
+    }
+   ]
+  },
+  "5-5:d1-22": {
+   "hanzi": "在手機上就可以跟著媽祖走。",
+   "reason": "跟著 means \"follow\", not a list"
+  },
+  "5-5:g3#0": {
+   "hanzi": "隨著社會的進步，媽祖進香、遶境的活動也跟著創新。",
+   "reason": "Two Mazu events listed with 、 before 的活動; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       6,
+       7
+      ],
+      [
+       8,
+       9
+      ]
+     ],
+     "text": [
+      "進香",
+      "遶境"
+     ]
+    }
+   ]
+  },
+  "5-6:d1-2": {
+   "hanzi": "所以對天地鬼神表達尊敬以及感謝的方式也有些不同。",
+   "reason": "Two feelings joined by 以及 (respect and gratitude); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "text": [
+      "尊敬",
+      "感謝"
+     ]
+    }
+   ]
+  },
+  "5-6:d1-16": {
+   "hanzi": "如果有族人出遠門就會用酒、肉來祭祀祖靈。",
+   "reason": "Two offerings listed with 、 (wine, meat); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       7,
+       8
+      ],
+      [
+       9,
+       10
+      ]
+     ],
+     "text": [
+      "酒",
+      "肉"
+     ]
+    }
+   ]
+  },
+  "5-7:d1-3": {
+   "hanzi": "帶給人們許多驚喜與歡樂。",
+   "reason": "Two nouns joined by 與 (surprises and joy); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "text": [
+      "驚喜",
+      "歡樂"
+     ]
+    }
+   ]
+  },
+  "5-7:d1-14": {
+   "hanzi": "包括夜市小吃、餐廳的家常菜與精緻料理。",
+   "reason": "Nested list: it is unclear whether 餐廳的 covers both 家常菜 and 精緻料理, so a swap could change what is \"in restaurants\"",
+   "doubt": true
+  },
+  "5-7:d1-21": {
+   "hanzi": "「臺灣味」代表的不僅是飲食，也是文化。",
+   "reason": "不僅…也是 (\"not only…but also\") puts the two in a set order"
+  },
+  "5-7:d1-24": {
+   "hanzi": "也擁有了共同的記憶與情感。",
+   "reason": "Two nouns joined by 與 after 共同的 (memories and feelings); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "text": [
+      "記憶",
+      "情感"
+     ]
+    }
+   ]
+  },
+  "5-8:d1-2": {
+   "hanzi": "讓大家能與家人團聚，一起品嚐美食，好好地過節。",
+   "reason": "與家人團聚 means \"reunite with family\", not a list"
+  },
+  "5-8:d1-5": {
+   "hanzi": "過年的美食，有年菜，還有特別的點心。",
+   "reason": "還有 adds a second clause (\"and also a special treat\"); not a simple list"
+  },
+  "5-8:d1-11": {
+   "hanzi": "臺灣人在清明節掃墓祭祖，同時也要品嚐潤餅。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "5-8:d1-23": {
+   "hanzi": "臺灣節慶的魅力，來自美食與內在的意義。",
+   "reason": "Two sources joined by 與 (food, inner meaning); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       6,
+       7
+      ],
+      [
+       8,
+       11
+      ]
+     ],
+     "text": [
+      "美食",
+      "內在的意義"
+     ]
+    }
+   ]
+  },
+  "5-8:g1#0": {
+   "hanzi": "所以也把「春節」叫作「過年」。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "5-8:g2#0": {
+   "hanzi": "年菜吉祥的象徵意義，常常跟同音字有關。",
+   "reason": "跟…有關 (\"related to\"): the first side is the topic, not a list"
+  },
+  "5-9:d1-11": {
+   "hanzi": "同時舉辦展覽、陶藝DIY體驗活動，吸引了許多觀光客。",
+   "reason": "Two kinds of event listed with 、 after 舉辦; either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       8
+      ]
+     ],
+     "text": [
+      "展覽",
+      "陶藝DIY體驗活動"
+     ]
+    }
+   ]
+  },
+  "5-9:d1-14": {
+   "hanzi": "也讓大家重新認識陶瓷的魅力。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "5-9:d1-22": {
+   "hanzi": "近年來，隨著傳統工藝受到重視，三峽藍染也重新受到注意。",
+   "reason": "也 means \"also/too\" here (an adverb), not a list"
+  },
+  "5-10:d1-10": {
+   "hanzi": "融合傳統宗教雕刻與現代創意的風格，因此非常受歡迎。",
+   "reason": "融合 X 與 Y (blending two styles); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       1,
+       4
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "text": [
+      "傳統宗教雕刻",
+      "現代創意"
+     ]
+    }
+   ]
+  },
+  "5-10:d1-13": {
+   "hanzi": "展現文化與產業的結合。",
+   "reason": "X與Y的結合 (the combination of culture and industry); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "text": [
+      "文化",
+      "產業"
+     ]
+    }
+   ]
+  },
+  "5-10:d1-16": {
+   "hanzi": "早期油紙傘是遮陽、遮雨的生活必需品，",
+   "reason": "Two uses listed with 、 (shade from sun, shelter from rain); either order means the same",
+   "free": [
+    {
+     "items": [
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "text": [
+      "遮陽",
+      "遮雨"
+     ]
+    }
+   ]
+  },
+  "5-10:d1-17": {
+   "hanzi": "也是婚禮、慶典中象徵吉祥與圓滿的重要物品。",
+   "reason": "Two lists: occasions (婚禮、慶典) and meanings (吉祥與圓滿); each pair means the same in either order",
+   "free": [
+    {
+     "items": [
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "text": [
+      "婚禮",
+      "慶典"
+     ]
+    },
+    {
+     "items": [
+      [
+       7,
+       8
+      ],
+      [
+       9,
+       10
+      ]
+     ],
+     "text": [
+      "吉祥",
+      "圓滿"
+     ]
+    }
+   ]
+  }
+ }
+}

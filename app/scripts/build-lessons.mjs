@@ -1,6 +1,7 @@
 // Validates every public/lessons/<book>-<lesson>.json and writes public/lessons/index.json.
 // Checks beyond the structural validator: wordIds exist in words.json, audio
-// tracks exist on disk with the declared size, file name matches the lesson id.
+// tracks exist on disk with the declared size, file name matches the lesson id, word-order
+// free groups match lesson-overrides/word-order.json.
 // Zero lessons is fine (writes an empty index). Exits 1 with all errors listed.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -62,6 +63,13 @@ for (const file of files) {
     // Size as the LF file the deployed (Linux) build serves; Windows checkouts are CRLF.
     bytes: Buffer.byteLength(readFileSync(resolve(dir, file), 'utf8').replace(/\r\n/g, '\n'), 'utf8'), audioBytes, hasAudio: tracks.length > 0, steps,
   })
+}
+
+// Word-order free groups must match the decisions in lesson-overrides/word-order.json (scripts/word-order-free.mjs apply).
+{
+  const { checkFree, loadDecisions } = await import(pathToFileURL(resolve(root, 'scripts/word-order-free.mjs')).href)
+  const lessons = new Map(files.flatMap((f) => { try { const l = JSON.parse(readFileSync(resolve(dir, f), 'utf8')); return l?.id ? [[l.id, l]] : [] } catch { return [] } }))
+  errors.push(...checkFree(lessons, loadDecisions()))
 }
 
 if (errors.length) {

@@ -6,6 +6,7 @@ AUTHORING PIPELINE (WP-H). Run with the lesson-mode venv (pymupdf, pypinyin, fas
     .work/lessonmode/venv/Scripts/python.exe app/scripts/lesson-draft.py --book 4 --lesson 5
     .work/lessonmode/venv/Scripts/python.exe app/scripts/lesson-draft.py --book 4 --all
     .work/lessonmode/venv/Scripts/python.exe app/scripts/lesson-audio.py  --book 4 --all   # adds the audio
+    node app/scripts/word-order-free.mjs apply                                               # word-order free groups
     (cd app && npm run lessons)                                                              # validate
 
 What it does, per lesson (all from the PDF text layer, no OCR):

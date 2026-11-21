@@ -175,3 +175,36 @@ describe('validateLesson: authored steps', () => {
     rejects(x, 'steps[0].type', 'expected one of')
   })
 })
+
+describe('validateLesson: word-order free groups', () => {
+  // oxlint-disable-next-line no-explicit-any
+  const line = (l: any) => l.dialogues[0].lines[0]
+  it('accepts groups of seg ranges on a line, a grammar example with segs and an English-prompt word-order step', () => {
+    const l = copy()
+    line(l).free = [{ items: [[0, 1], [2, 4]] }]
+    l.grammar[0].examples[0].segs = [{ h: '你', p: 'nǐ' }, { h: '和', p: 'hé' }, { h: '我', p: 'wǒ' }]
+    l.grammar[0].examples[0].hanzi = '你和我'
+    l.grammar[0].examples[0].free = [{ items: [[0, 1], [2, 3]] }]
+    l.steps[1].free = [{ items: [[0, 1], [1, 2]] }]
+    expect(errorsOf(l)).toEqual([])
+  })
+  it('rejects out-of-bound, empty and overlapping ranges, and groups with fewer than 2 items', () => {
+    const a = copy(); line(a).free = [{ items: [[0, 1], [5, 7]] }]
+    rejects(a, 'dialogues[0].lines[0].free', 'bad range')
+    const b = copy(); line(b).free = [{ items: [[0, 2], [1, 3]] }]
+    rejects(b, 'dialogues[0].lines[0].free', 'overlaps')
+    const c = copy(); line(c).free = [{ items: [[0, 1]] }]
+    rejects(c, 'dialogues[0].lines[0].free', 'at least 2 items')
+    const d = copy(); line(d).free = [{ items: [[2, 2], [3, 4]] }]
+    rejects(d, 'dialogues[0].lines[0].free', 'bad range')
+    const e = copy(); line(e).free = [{ items: [[0, 1], [2, 3]] }, { items: [[2, 3], [4, 5]] }]
+    rejects(e, 'dialogues[0].lines[0].free', 'overlaps')
+  })
+  it('rejects groups without segs, and on an audio-prompt word-order step', () => {
+    const a = copy(); a.grammar[0].examples[0].free = [{ items: [[0, 1], [1, 2]] }]
+    rejects(a, 'grammar[0].examples[0].free', 'needs segs')
+    const b = copy(); b.steps[1].prompt = { audio: { track: Object.keys(b.audio.tracks)[0], start: 0, end: 1 } }
+    b.steps[1].free = [{ items: [[0, 1], [1, 2]] }]
+    rejects(b, 'steps[1].free', 'only for an English prompt')
+  })
+})

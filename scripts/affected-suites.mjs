@@ -133,6 +133,9 @@ export const RULES = [
   ['app/src/lib/moveNotice*', ['move', 'home']],
   ['app/src/lib/xp/**', ['xp', 'progress', 'home', 'lesson']],
   ['app/src/components/exercises/Write*', ['write']],
+  // Word-order free groups (which lines accept a list in another order): the guided lesson and Practice -> Sentences.
+  ['app/scripts/lesson-overrides/word-order.json', ['lesson', 'sentences', 'home']],
+  ['app/scripts/word-order-free.mjs', ['lesson', 'sentences', 'home']],
   ['app/public/lessons/**', ['lesson', 'home']],
   ['app/scripts/lesson-*', ['lesson', 'home']],
   ['app/scripts/lesson-overrides/**', ['lesson', 'home']],

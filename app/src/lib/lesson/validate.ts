@@ -4,6 +4,7 @@
 // Exports: ValidationResult, validateLesson(x). Errors are "path: message"
 // strings such as "dialogues[0].lines[1].segs: segment text must join to hanzi".
 import { syllablesOf } from '../pinyinPick.ts'
+import { freeProblems } from './freeOrder.ts'
 import type { ClipRef, DialogueLine, LessonFile, Seg } from './types.ts'
 import { LESSON_SCHEMA } from './types.ts'
 
@@ -98,6 +99,12 @@ export function validateLesson(input: unknown): ValidationResult {
     return track ? { track, start: c.start, end: c.end } : undefined
   }
 
+  /** Word-order free groups over `n` segs or tiles (freeOrder.ts); `n` undefined = there are none to group. */
+  function free(v: unknown, n: number | undefined, path: string) {
+    if (v === undefined) return
+    if (n === undefined) { err(path, 'needs segs to group'); return }
+    for (const p of freeProblems(n, v)) err(path, p)
+  }
   function segs(v: unknown, path: string): Seg[] | undefined {
     if (!Array.isArray(v) || v.length === 0) { err(path, 'expected a non-empty list of segments'); return undefined }
     const out: Seg[] = []
@@ -160,6 +167,7 @@ export function validateLesson(input: unknown): ValidationResult {
           err(`${lp}.segs`, `segment text "${joinH(lineSegs)}" must join to hanzi "${hanzi}"`)
         }
       }
+      free(l.free, lineSegs?.length, `${lp}.free`)
       let audio: ClipRef | undefined
       if (l.audio !== undefined) {
         audio = clip(l.audio, `${lp}.audio`)
@@ -195,10 +203,12 @@ export function validateLesson(input: unknown): ValidationResult {
       const e = obj(rawEx, ep)
       if (!e) return
       str(e, 'hanzi', ep); str(e, 'pinyin', ep); str(e, 'english', ep)
+      let exSegs: Seg[] | undefined
       if (e.segs !== undefined) {
-        const s = segs(e.segs, `${ep}.segs`)
-        if (s && isStr(e.hanzi) && joinH(s) !== e.hanzi) err(`${ep}.segs`, `segment text "${joinH(s)}" must join to hanzi "${e.hanzi}"`)
+        exSegs = segs(e.segs, `${ep}.segs`)
+        if (exSegs && isStr(e.hanzi) && joinH(exSegs) !== e.hanzi) err(`${ep}.segs`, `segment text "${joinH(exSegs)}" must join to hanzi "${e.hanzi}"`)
       }
+      free(e.free, exSegs?.length, `${ep}.free`)
       if (e.audio !== undefined) clip(e.audio, `${ep}.audio`)
       if (e.lineRef !== undefined && (!isStr(e.lineRef) || !lineIds.has(e.lineRef))) err(`${ep}.lineRef`, `unknown line "${String(e.lineRef)}"`)
       if (e.turn !== undefined && e.turn !== 'A' && e.turn !== 'B') err(`${ep}.turn`, `expected "A" or "B", got ${JSON.stringify(e.turn)}`)
@@ -316,6 +326,8 @@ export function validateLesson(input: unknown): ValidationResult {
             }
           }
           if (s.accept !== undefined) strList(s.accept, `${p}.accept`)
+          free(s.free, answer?.length, `${p}.free`)
+          if (s.free !== undefined && prompt && prompt.english === undefined) err(`${p}.free`, 'only for an English prompt (an audio prompt follows the recording)')
           break
         }
         case 'comprehension': {
