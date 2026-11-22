@@ -15,15 +15,15 @@ is the dialogue line id, or `g<n>#0` for a grammar note's first example (the one
 
 - 309 candidates: practice dialogue lines and first grammar examples containing 和 / 跟 / 、 / 還是 / 還有 / 或是 / 或者 / 與 / 及 / 也.
 - 206 of them have more than 12 word tiles, so they are never asked as word-order questions and need no decision (listed at the end).
-- 103 are asked: **41 swappable**, **62 fixed**; 6 decisions are marked doubtful.
+- 103 are asked: **38 swappable**, **65 fixed**; 6 decisions are marked doubtful.
 
 ## Doubtful decisions
 
-- **1-4 d1-1** 明文，請問你爸爸、媽媽在哪裡工作？ (swappable: 爸爸 ⇄ 媽媽): 爸爸、媽媽 is the usual order, but 媽媽、爸爸 is natural too and means the same
-- **2-4 d1-5** 您要大杯、中杯還是小杯的？ (swappable: 大杯 ⇄ 中杯 ⇄ 小杯): A 還是 choice of sizes; any order asks the same, though large, medium, small (or the reverse) is the natural order
+- **1-4 d1-1** 明文，請問你爸爸、媽媽在哪裡工作？ (fixed): Kept fixed by the owner (doubtful): 爸爸、媽媽 is the usual order, but 媽媽、爸爸 is natural too and means the same
+- **2-4 d1-5** 您要大杯、中杯還是小杯的？ (fixed): Kept fixed by the owner (doubtful): A 還是 choice of sizes; any order asks the same, though large, medium, small (or the reverse) is the natural order
 - **3-1 d1-5** 我跟先生去墨西哥度假了，玩得非常高興。 (fixed): 跟 can read as "with" here (I went with my husband); "先生跟我…" would put a bare 先生 first, which can sound like "Mister"
 - **4-8 d1-18** 我們就一起祝福他們「百年好合、早生貴子」吧！ (fixed): A set wedding blessing (百年好合、早生貴子), always said in this order
-- **5-3 d1-13** 連接彰化、南投的集集線是臺鐵最長的支線。 (swappable: 彰化 ⇄ 南投): Two counties the line connects, listed with 、; either order means the same (the line runs from Changhua into Nantou, so the book order follows the route)
+- **5-3 d1-13** 連接彰化、南投的集集線是臺鐵最長的支線。 (fixed): Kept fixed by the owner (doubtful): Two counties the line connects, listed with 、; either order means the same (the line runs from Changhua into Nantou, so the book order follows the route)
 - **5-7 d1-14** 包括夜市小吃、餐廳的家常菜與精緻料理。 (fixed): Nested list: it is unclear whether 餐廳的 covers both 家常菜 and 精緻料理, so a swap could change what is "in restaurants"
 
 ## Lesson 1-2: I Have Two Younger Brothers
@@ -37,7 +37,7 @@ is the dialogue line id, or `g<n>#0` for a grammar note's first example (the one
 
 | Line | Chinese | English | Decision | Reason |
 | --- | --- | --- | --- | --- |
-| d1-1 | 明文，請問你爸爸、媽媽在哪裡工作？ | Mingwen, may I ask where your father and mother work? | **swappable**: 爸爸 ⇄ 媽媽 (doubtful) | 爸爸、媽媽 is the usual order, but 媽媽、爸爸 is natural too and means the same |
+| d1-1 | 明文，請問你爸爸、媽媽在哪裡工作？ | Mingwen, may I ask where your father and mother work? | fixed (doubtful) | Kept fixed by the owner (doubtful): 爸爸、媽媽 is the usual order, but 媽媽、爸爸 is natural too and means the same |
 | d1-7 | 我爸爸也是老師，他在大學教法文。 | My father is a teacher too. He teaches French at a university. | fixed | 也 means "also/too" here (an adverb), not a list |
 
 ## Lesson 1-5: Welcome!
@@ -106,7 +106,7 @@ is the dialogue line id, or `g<n>#0` for a grammar note's first example (the one
 | Line | Chinese | English | Decision | Reason |
 | --- | --- | --- | --- | --- |
 | d1-3 | 好的，您要熱的還是冰的？ | Certainly. Would you like it hot or iced? | **swappable**: 熱的 ⇄ 冰的 | A 還是 choice: hot or iced means the same either way |
-| d1-5 | 您要大杯、中杯還是小杯的？ | Would you like a large, a medium or a small cup? | **swappable**: 大杯 ⇄ 中杯 ⇄ 小杯 (doubtful) | A 還是 choice of sizes; any order asks the same, though large, medium, small (or the reverse) is the natural order |
+| d1-5 | 您要大杯、中杯還是小杯的？ | Would you like a large, a medium or a small cup? | fixed (doubtful) | Kept fixed by the owner (doubtful): A 還是 choice of sizes; any order asks the same, though large, medium, small (or the reverse) is the natural order |
 | d1-14 | 小姐，我跟她一樣，要一個雞肉三明治。 | Miss, I'll have the same as her: a chicken sandwich. | fixed | A comparison (我跟她一樣, "I am the same as her"): the speaker orders what she ordered, so the sides are not equal |
 | g3#0 | 我媽媽跟明文的媽媽一樣，都在小學教書。 | My mother is just like Mingwen's mother: both teach at an elementary school. | fixed | A comparison with 跟…一樣 (the grammar point): the first side is the topic, so it stays first |
 
@@ -279,7 +279,7 @@ is the dialogue line id, or `g<n>#0` for a grammar note's first example (the one
 
 | Line | Chinese | English | Decision | Reason |
 | --- | --- | --- | --- | --- |
-| d1-13 | 連接彰化、南投的集集線是臺鐵最長的支線。 | The Jiji Line, which connects Changhua and Nantou, is the longest branch line of the Taiwan Railway. | **swappable**: 彰化 ⇄ 南投 (doubtful) | Two counties the line connects, listed with 、; either order means the same (the line runs from Changhua into Nantou, so the book order follows the route) |
+| d1-13 | 連接彰化、南投的集集線是臺鐵最長的支線。 | The Jiji Line, which connects Changhua and Nantou, is the longest branch line of the Taiwan Railway. | fixed (doubtful) | Kept fixed by the owner (doubtful): Two counties the line connects, listed with 、; either order means the same (the line runs from Changhua into Nantou, so the book order follows the route) |
 
 ## Lesson 5-4: Free Spirit Cycling
 

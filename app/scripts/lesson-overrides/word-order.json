@@ -11,25 +11,7 @@
   },
   "1-4:d1-1": {
    "hanzi": "明文，請問你爸爸、媽媽在哪裡工作？",
-   "reason": "爸爸、媽媽 is the usual order, but 媽媽、爸爸 is natural too and means the same",
-   "free": [
-    {
-     "items": [
-      [
-       4,
-       5
-      ],
-      [
-       6,
-       7
-      ]
-     ],
-     "text": [
-      "爸爸",
-      "媽媽"
-     ]
-    }
-   ],
+   "reason": "Kept fixed by the owner (doubtful): 爸爸、媽媽 is the usual order, but 媽媽、爸爸 is natural too and means the same",
    "doubt": true
   },
   "1-4:d1-7": {
@@ -275,30 +257,7 @@
   },
   "2-4:d1-5": {
    "hanzi": "您要大杯、中杯還是小杯的？",
-   "reason": "A 還是 choice of sizes; any order asks the same, though large, medium, small (or the reverse) is the natural order",
-   "free": [
-    {
-     "items": [
-      [
-       2,
-       4
-      ],
-      [
-       5,
-       7
-      ],
-      [
-       8,
-       10
-      ]
-     ],
-     "text": [
-      "大杯",
-      "中杯",
-      "小杯"
-     ]
-    }
-   ],
+   "reason": "Kept fixed by the owner (doubtful): A 還是 choice of sizes; any order asks the same, though large, medium, small (or the reverse) is the natural order",
    "doubt": true
   },
   "2-4:d1-14": {
@@ -819,25 +778,7 @@
   },
   "5-3:d1-13": {
    "hanzi": "連接彰化、南投的集集線是臺鐵最長的支線。",
-   "reason": "Two counties the line connects, listed with 、; either order means the same (the line runs from Changhua into Nantou, so the book order follows the route)",
-   "free": [
-    {
-     "items": [
-      [
-       1,
-       2
-      ],
-      [
-       3,
-       4
-      ]
-     ],
-     "text": [
-      "彰化",
-      "南投"
-     ]
-    }
-   ],
+   "reason": "Kept fixed by the owner (doubtful): Two counties the line connects, listed with 、; either order means the same (the line runs from Changhua into Nantou, so the book order follows the route)",
    "doubt": true
   },
   "5-4:d1-20": {
