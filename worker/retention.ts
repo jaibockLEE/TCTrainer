@@ -1,7 +1,8 @@
 // Data retention: pure planning (no I/O), so every edge is unit tested.
 //  - Accounts unused for 24 months are deleted, but only after an email warning at ~23 months and
 //    at least 28 days after that warning. Any activity (sign-in or sync) resets the clock and the warning.
-//  - Weekly scores are kept 8 weeks. Feedback is kept 365 days (deleted in retentionJob.ts).
+//  - Weekly scores are kept 8 weeks. Feedback is kept 365 days, admin invites
+//    90 days after they expire (both deleted in retentionJob.ts).
 //  - SUPER_ADMIN_EMAIL is never warned or deleted.
 
 const DAY = 24 * 60 * 60 * 1000
@@ -11,6 +12,8 @@ export const GRACE_MS = 28 * DAY // minimum time between the warning and the del
 export const SCORE_KEEP_MS = 8 * 7 * DAY
 /** Feedback (worker/feedback.ts) is kept a year. */
 export const FEEDBACK_KEEP_MS = 365 * DAY
+/** Admin invite links (worker/routes/adminInvites.ts) are deleted 90 days after they expire, used or not. */
+export const ADMIN_INVITE_KEEP_MS = 90 * DAY
 export const DEFAULT_BATCH = 50
 
 export interface RetentionRow {

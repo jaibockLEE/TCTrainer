@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { AdminInviteGate } from './components/AdminInviteGate'
 import { AppStatus } from './components/AppStatus'
 import { Home } from './components/Home'
 import { HelpView } from './components/HelpView'
@@ -149,6 +150,7 @@ function AppMain() {
       <AppStatus />
       <MoveNotice />
       <InviteNotice />
+      <AdminInviteGate onSignIn={() => setView({ name: 'settings', page: 'account' })} onOpenFriends={() => setView(friends ? { name: 'friends' } : { name: 'home' })} />
       <NotificationPrompt />
       <header className="top top-row">
         <h1><span className="brand-mark">TC</span> Trainer</h1>

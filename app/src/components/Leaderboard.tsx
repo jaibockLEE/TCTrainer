@@ -9,7 +9,7 @@ import {
   normaliseCode, rankText, roleLabel, routeAtLevel, routeDepth, routeUp, screenFor, segmentRows, showCode, weekHeadline,
   type AdminSub, type FriendsRoute,
 } from './leaderboardModel'
-import { AdminTools, PageRow } from './AdminTools'
+import { AdminTools } from './AdminTools'
 import { SuperAdminTools } from './SuperAdminTools'
 import { useDepthHistory } from './useDepthHistory'
 import { CodePanel, Confirm, Problem, focusSoon } from './lbParts'
@@ -328,17 +328,39 @@ function useManagedGroups(enabled: boolean, refreshKey: string) {
 }
 
 /**
- * The way into the admin pages from the Friends tab: one row for Admin tools (group admins, owners, the super admin) and
- * one for Super admin tools (the owner only). Each opens its own page. Creating a group is on the Admin tools page.
+ * The way into the admin pages from the Friends tab, in one compact row: a tile for Admin tools (group admins, owners, the
+ * super admin) and, beside it, one for Super admin tools (the owner only); a single tile spans the row. Each opens its own
+ * page. The longer summaries are kept for screen readers (aria-describedby), not shown. Creating a group is on Admin tools.
  */
 function AdminEntry({ me, onAdmin, onSuper }: { me: BoardMe; onAdmin: () => void; onSuper: () => void }) {
+  const both = me.role === 'super'
   return (
     <section className="lb-card lb-manage" aria-label={B.adminTools}>
-      <ul className="settings-rows">
-        <PageRow rowId="admin-tools" title={ADMIN.tools} sub={ADMIN.toolsSub} onOpen={onAdmin} />
-        {me.role === 'super' && <PageRow rowId="super-tools" title={SUPER.tools} sub={SUPER.toolsSub} onOpen={onSuper} />}
+      <ul className="lb-tiles" data-count={both ? 2 : 1}>
+        <ToolTile rowId="admin-tools" title={ADMIN.tools} sub={ADMIN.toolsSub} icon="tools" onOpen={onAdmin} />
+        {both && <ToolTile rowId="super-tools" title={SUPER.tools} sub={SUPER.toolsSub} icon="super" onOpen={onSuper} />}
       </ul>
     </section>
+  )
+}
+
+const TILE_ICON = {
+  // a wrench
+  tools: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.6-.6-.6-2.6z" />,
+  // a shield with a star
+  super: <><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6z" /><path d="M12 8.5l1.1 2.3 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z" /></>,
+}
+
+/** One tile of the admin row: icon and title; `sub` is its description for assistive technology. */
+function ToolTile({ rowId, title, sub, icon, onOpen }: { rowId: string; title: string; sub: string; icon: keyof typeof TILE_ICON; onOpen: () => void }) {
+  return (
+    <li>
+      <button type="button" className="lb-tile" data-admin-row={rowId} aria-describedby={`lb-row-sum-${rowId}`} onClick={onOpen}>
+        <svg className="lb-tile-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">{TILE_ICON[icon]}</svg>
+        <span className="lb-tile-title">{title}</span>
+      </button>
+      <span className="visually-hidden" id={`lb-row-sum-${rowId}`}>{sub}</span>
+    </li>
   )
 }
 

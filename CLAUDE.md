@@ -55,6 +55,9 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   the Friends "Are you a teacher?" card simply stays hidden).
   **Migration `0009_feedback.sql` (user feedback) must likewise be applied BEFORE deploying** the feedback code: without it
   `/api/feedback` and `/api/admin/feedback` answer 503 and the app says "Feedback isn't available right now".
+  **Migration `0010_admin_invites.sql` (one-time admin invite links) must likewise be applied BEFORE deploying** that code:
+  without it `/api/super/admin-invites` and `/api/admin-invites/redeem` answer 503 (the Admin invites page and the
+  "Become an admin?" dialog say invites aren't available; everything else is unaffected).
 - **Changelog rule**: every user-visible change adds or extends an entry in `app/src/data/changelog.json` (newest first,
   `{ date: 'YYYY-MM-DD', title, items: [...] }`, plain friendly words for learners and teachers, one short sentence per item, no
   jargon or internal names) **in the same commit**. It shows under Settings -> Help and about -> About -> "What's new". A unit test
@@ -99,6 +102,14 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   `website`, rate limit binding `FEEDBACK_LIMIT` (fails closed) plus daily caps in D1 (per HMAC'd address key, per account,
   global). Never logs or renders the message as HTML; the account comes only from the session. Kept 365 days (retention job).
   `/api/admin/feedback` (list, `/:id/read`, DELETE `/:id`) is super admin only, enforced on the server.
+- **Admin invite links** (Super admin tools -> Admin invites, `components/AdminInvites.tsx`; redeem dialog
+  `components/AdminInviteGate.tsx`, `lib/adminInvite.ts`; server `worker/routes/adminInvites.ts`, migration 0010): the owner
+  makes a link `${SITE_URL}/#admin-invite=<token>` (256-bit token in the fragment, shown once; only an HMAC of it is stored),
+  valid 7 days, single use (one conditional UPDATE). Redeeming grants exactly what "Add admin" does (an `admin_grants` row)
+  and closes a pending teacher request. Someone already admin/super gets a no-op that does NOT use up the invite. Wrong,
+  used, expired and revoked tokens all get one generic error; redeem is rate limited per account and per address.
+  `/api/super/admin-invites` (create/list/revoke) is super admin only, enforced on the server. e2e: `e2e/lib/adminInvites.mjs`
+  (run by the `board` suite, which also checks the one-row Admin tools / Super admin tools tiles on Friends).
 - **Interface language** (`lib/i18n.ts`, plan and status in `research/localization.md`): Settings -> Display -> App language
   (English / 繁體中文（台灣）, setting `uiLang`). Read once at start-up; switching reloads. `L(en, zh)` wraps label objects in
   `lib/labels.ts` (TypeScript checks the Chinese keys), `tr(en, zh)` for one-off strings. Keep the English text byte-identical when

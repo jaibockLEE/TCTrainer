@@ -585,7 +585,7 @@ export const ADMIN = L({
 
 export const SUPER = L({
   tools: 'Super admin tools',
-  toolsSub: 'People, feedback, admins and teacher requests',
+  toolsSub: 'People, feedback, admins, invites and teacher requests',
   back: 'Back to Friends',
   backToTools: 'Back to Super admin tools',
   people: 'People',
@@ -595,6 +595,8 @@ export const SUPER = L({
   feedbackUnread: (n: number) => (n === 0 ? 'No unread messages' : `${n} unread`),
   admins: 'Admins and teacher requests',
   adminsSub: 'Who can manage groups, and requests for teacher access',
+  invites: 'Admin invites',
+  invitesSub: 'One-time links that make someone an admin',
   search: 'Search by email or nickname',
   sort: 'Sort by',
   sortNewest: 'Newest first',
@@ -619,7 +621,7 @@ export const SUPER = L({
   request: { pending: 'Teacher access: waiting', approved: 'Teacher access: approved', declined: 'Teacher access: declined' },
 } as const, {
   tools: '超級管理工具',
-  toolsSub: '使用者、意見回饋、管理員和老師權限申請',
+  toolsSub: '使用者、意見回饋、管理員、邀請和老師權限申請',
   back: '返回朋友',
   backToTools: '返回超級管理工具',
   people: '使用者',
@@ -629,6 +631,8 @@ export const SUPER = L({
   feedbackUnread: (n: number) => (n === 0 ? '沒有未讀的訊息' : `${n} 則未讀`),
   admins: '管理員和老師權限申請',
   adminsSub: '誰可以管理群組，以及老師權限的申請',
+  invites: '管理員邀請',
+  invitesSub: '讓人成為管理員的一次性連結',
   search: '用電子郵件或暱稱搜尋',
   sort: '排序方式',
   sortNewest: '最新的在前',

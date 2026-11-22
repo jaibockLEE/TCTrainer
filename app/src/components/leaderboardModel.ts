@@ -247,7 +247,7 @@ export const pickManaged = <T extends { id: string }>(groups: readonly T[], want
 /** The pages inside a group's Admin tools. */
 export type AdminSub = 'members' | 'lessons' | 'invite'
 /** The pages inside Super admin tools (the owner only). */
-export type SuperSub = 'people' | 'feedback' | 'admins'
+export type SuperSub = 'people' | 'feedback' | 'admins' | 'invites'
 /** Which page of the Friends tab is open: nothing (the board), Admin tools or Super admin tools (each a list, or one of its pages). */
 export type FriendsRoute = { kind: 'admin'; sub: AdminSub | null } | { kind: 'super'; sub: SuperSub | null } | null
 
