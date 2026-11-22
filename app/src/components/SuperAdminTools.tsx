@@ -4,6 +4,7 @@ import { ageText, listUsers, pageCount, sinceText, type UserInfo, type UserPage,
 import { listFeedback } from '../lib/feedback'
 import { SUPER } from '../lib/labels'
 import { PEOPLE as P, PUNCT, dateLocale } from '../lib/l10n/friends'
+import { AdminInvitesPage } from './AdminInvites'
 import { AdminsSection } from './AdminsSection'
 import { PageRow, PageShell, useRowFocusOnReturn } from './AdminTools'
 import { FeedbackInbox } from './FeedbackInbox'
@@ -13,7 +14,7 @@ import './settings.css'
 import './account.css'
 import './leaderboard.css'
 
-const SUB_TITLE: Record<SuperSub, string> = { people: SUPER.people, feedback: SUPER.feedback, admins: SUPER.admins }
+const SUB_TITLE: Record<SuperSub, string> = { people: SUPER.people, feedback: SUPER.feedback, admins: SUPER.admins, invites: SUPER.invites }
 
 const fmtDate = (ms: number): string => {
   if (!ms) return P.unknown
@@ -22,8 +23,8 @@ const fmtDate = (ms: number): string => {
 const globalRole = (r: UserInfo['role']) => (r === 'super' ? P.superAdmin : r === 'admin' ? P.admin : P.user)
 
 /**
- * Super admin tools (the owner only) as pages, like Admin tools: the list page has one row per tool; People, Feedback and
- * Admins and teacher requests each open their own page. Back from a tool returns to the list with focus on the row it came
+ * Super admin tools (the owner only) as pages, like Admin tools: the list page has one row per tool; People, Feedback,
+ * Admins and teacher requests, and Admin invites each open their own page. Back from a tool returns to the list with focus on the row it came
  * from; Back from the list returns to Friends.
  */
 export function SuperAdminTools({ sub, onOpen, onBack, say }: { sub: SuperSub | null; onOpen: (sub: SuperSub) => void; onBack: () => void; say: (m: string) => void }) {
@@ -43,6 +44,7 @@ export function SuperAdminTools({ sub, onOpen, onBack, say }: { sub: SuperSub | 
         {sub === 'people' && <PeoplePage />}
         {sub === 'feedback' && <FeedbackInbox />}
         {sub === 'admins' && <div className="lb-super-admins"><AdminsSection say={say} headingLevel={3} /></div>}
+        {sub === 'invites' && <AdminInvitesPage say={say} />}
       </PageShell>
     )
   }
@@ -53,6 +55,7 @@ export function SuperAdminTools({ sub, onOpen, onBack, say }: { sub: SuperSub | 
         <PageRow rowId="people" title={SUPER.people} sub={SUPER.peopleSub} onOpen={() => onOpen('people')} />
         <PageRow rowId="feedback" title={SUPER.feedback} sub={unread === null ? SUPER.feedbackSub : SUPER.feedbackUnread(unread)} onOpen={() => onOpen('feedback')} />
         <PageRow rowId="admins" title={SUPER.admins} sub={SUPER.adminsSub} onOpen={() => onOpen('admins')} />
+        <PageRow rowId="invites" title={SUPER.invites} sub={SUPER.invitesSub} onOpen={() => onOpen('invites')} />
       </ul>
     </PageShell>
   )

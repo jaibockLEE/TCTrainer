@@ -60,13 +60,15 @@ function makeUsers() {
  *  newGroupEmpty: a group they create has nobody in it but them (as on the real server).
  *  request: the signed-in user's own teacher-access request ('none' | 'pending' | 'declined' | 'approved'); requests: the pending requests the owner sees
  *  ({id,email,nickname,note,created}). s.teacherDown = true makes the teacher endpoints answer 503 (migration 0008 not applied). */
-export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, groupAdmin = false, joined = false, rejectAvatar = null, newGroupEmpty = false, request = 'none', requests = [] } = {}) {
+export function installFake(page, { leaderboard = true, signedIn = true, customNames = false, role = 'admin', focus = null, ownClass = false, groupAdmin = false, joined = false, rejectAvatar = null, newGroupEmpty = false, request = 'none', requests = [], invites = [] } = {}) {
   const s = {
     leaderboard, signedIn, customNames, role, admins: [{ email: 'teacher@example.com', signedUp: true, since: 1 }], offline: false, rateLimited: false, calls: [], codeSeen: new Set(),
     profile: { custom: null, avatar: '🦦', nick: 'Brave Otter' },
     me: { xp: 70, days: 2, lastXp: 55, lastDays: 4, fx: 25, lastFx: 10 },
     teacher: { status: request, note: request === 'none' ? '' : 'I teach Class 3B', created: 1_700_000_000_000 }, requests: requests.map((r) => ({ ...r })), decisions: [], teacherDown: false, requestRate: false, users: makeUsers(), usersFail: 0, membersFail: 0, membersDelay: 0,
     groups: [], // {id, name, code, members:[{key,nick,avatar,role,reported,xp,days,lastXp,lastDays,me}]}
+    // One-time admin invites (worker/routes/adminInvites.ts). Pass the same array to two pages to share them (the owner makes a link, a learner opens it).
+    invites,
   }
   const reply = (req, status, body) => req.respond({ status, contentType: 'application/json', headers: { 'Cache-Control': 'no-store' }, body: JSON.stringify(body) })
   const joinClass = () => {
@@ -191,6 +193,37 @@ export function installFake(page, { leaderboard = true, signedIn = true, customN
         s.decisions.push({ id: r.id, what: d[2] })
         if (d[2] === 'approve') s.admins.push({ email: r.email, signedUp: true, since: Date.now() })
         return reply(req, 200, { ok: true, status: d[2] === 'approve' ? 'approved' : 'declined' })
+      }
+      return reply(req, 404, { error: 'not_found' })
+    }
+    // One-time admin invites: the owner creates (link once), lists (never the token) and revokes; any signed-in account redeems once.
+    if (p === '/api/super/admin-invites' || p.startsWith('/api/super/admin-invites/') || p === '/api/admin-invites/redeem') {
+      if (!s.signedIn) return reply(req, 401, { error: 'unauthorized' })
+      if (m !== 'GET' && h['x-tct'] !== '1') return reply(req, 403, { error: 'forbidden' })
+      const pub = (x) => ({ id: x.id, created: x.created, expires: x.expires, status: x.status, usedAt: x.usedAt ?? null, revokedAt: x.revokedAt ?? null, usedBy: x.usedBy ?? null })
+      if (p === '/api/admin-invites/redeem' && m === 'POST') {
+        if (s.role !== 'user') return reply(req, 200, { ok: true, status: 'already', role: s.role })
+        const inv = s.invites.find((x) => x.token === body.token && x.status === 'unused')
+        if (!inv) return reply(req, 400, { error: 'bad_code', message: 'This invite link does not work' })
+        inv.status = 'used'; inv.usedAt = Date.now(); inv.usedBy = { email: 'teacher@school.example', nickname: nickOf() }
+        s.role = 'admin'
+        return reply(req, 200, { ok: true, status: 'granted', role: 'admin' })
+      }
+      if (s.role !== 'super') return reply(req, 403, { error: 'forbidden', message: 'Only the owner can change who is an admin' })
+      if (p === '/api/super/admin-invites' && m === 'GET') return reply(req, 200, { ttlDays: 7, invites: [...s.invites].reverse().map(pub) })
+      if (p === '/api/super/admin-invites' && m === 'POST') {
+        const token = createHash('sha256').update('invite-' + s.invites.length + '-' + Math.random()).digest('base64url').slice(0, 43)
+        const inv = { id: 'inv-' + (s.invites.length + 1), token, created: Date.now(), expires: Date.now() + 7 * 86_400_000, status: 'unused' }
+        s.invites.push(inv)
+        return reply(req, 201, { invite: pub(inv), link: `${url.origin}/#admin-invite=${token}` })
+      }
+      const rv = /^\/api\/super\/admin-invites\/([^/]+)$/.exec(p)
+      if (rv && m === 'DELETE') {
+        const inv = s.invites.find((x) => x.id === rv[1])
+        if (!inv) return reply(req, 404, { error: 'not_found' })
+        if (inv.status === 'used') return reply(req, 409, { error: 'conflict', message: 'This invite was already used' })
+        inv.status = 'revoked'; inv.revokedAt = Date.now()
+        return reply(req, 200, { ok: true, status: 'revoked' })
       }
       return reply(req, 404, { error: 'not_found' })
     }
@@ -392,7 +425,7 @@ async function open(page, opts) {
   await page.evaluateOnNewDocument(() => { try { localStorage.setItem('tctrainer.landing', 'skipped'); localStorage.setItem('tctrainer.intro', '{"v":1,"at":1}') } catch { /* ignore */ } })
   if (opts?.uiLang) await zhInterface(page)
   const s = installFake(page, opts)
-  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.goto(env.base + (opts?.path ?? '/'), { waitUntil: 'networkidle0' })
   return s
 }
 
@@ -1570,14 +1603,14 @@ export async function boardAdminPages() {
     await waitText(p, /Super admin tools/)
     check('owner: Friends has both "Admin tools" and "Super admin tools"', !!(await p.$('[data-admin-row=admin-tools]')) && !!(await p.$('[data-admin-row=super-tools]')))
     check('owner: no list of people is fetched until Super admin tools opens', !f.calls.some((c) => c.path === '/api/admin/users'))
-    check('owner: the Super admin tools row on Friends sums up the whole set', (await p.$eval('#lb-row-sum-super-tools', (e) => e.textContent)) === 'People, feedback, admins and teacher requests')
+    check('owner: the Super admin tools tile on Friends sums up the whole set for screen readers', (await p.$eval('#lb-row-sum-super-tools', (e) => e.textContent)) === 'People, feedback, admins, invites and teacher requests' && (await p.$eval('[data-admin-row=super-tools]', (b) => b.getAttribute('aria-describedby'))) === 'lb-row-sum-super-tools')
     await openRow(p, 'super-tools')
     await p.waitForSelector('#lb-super-h', { timeout: 6000 })
     await waitFor(p, () => /1 unread/.test(document.querySelector('#lb-row-sum-feedback')?.textContent ?? ''))
     check('Super admin tools: a list page with focus on the heading, Back to Friends, the privacy note, one history entry', (await focusedId(p)) === 'lb-super-h' && /Back to Friends/.test(await p.$eval('.lb-page > button', (b) => b.getAttribute('aria-label'))) && /Only you can see this page/.test(await p.$eval('.lb-page', (e) => e.innerText)) && (await histLevel(p)) === 1)
     const superRows = await p.$$eval('.lb-page [data-admin-row]', (rs) => rs.map((r) => ({ id: r.dataset.adminRow, title: r.querySelector('.settings-row-title')?.textContent, sub: r.querySelector('.settings-row-sub')?.textContent, h: r.getBoundingClientRect().height, cls: r.className })))
-    check('the list has three rows in order with summaries: People, Feedback ("1 unread"), Admins and teacher requests',
-      JSON.stringify(superRows.map((r) => [r.id, r.title, r.sub])) === JSON.stringify([['people', 'People', 'Everyone who has registered, read-only'], ['feedback', 'Feedback', '1 unread'], ['admins', 'Admins and teacher requests', 'Who can manage groups, and requests for teacher access']]), JSON.stringify(superRows))
+    check('the list has four rows in order with summaries: People, Feedback ("1 unread"), Admins and teacher requests, Admin invites',
+      JSON.stringify(superRows.map((r) => [r.id, r.title, r.sub])) === JSON.stringify([['people', 'People', 'Everyone who has registered, read-only'], ['feedback', 'Feedback', '1 unread'], ['admins', 'Admins and teacher requests', 'Who can manage groups, and requests for teacher access'], ['invites', 'Admin invites', 'One-time links that make someone an admin']]), JSON.stringify(superRows))
     check('the rows are settings-style rows like Admin tools, each at least 44px tall', superRows.every((r) => r.cls === 'settings-row' && r.h >= 43.5))
     check('the list page fetches no people and has no people list, inbox or admins section', !f.calls.some((c) => c.path === '/api/admin/users') && !(await p.$('.lb-people, .fb-inbox, .acct-admins')))
     await openRow(p, 'people')
@@ -1747,12 +1780,12 @@ export async function boardAdminPages() {
       members: document.querySelector('.lb-members')?.textContent,
       asof: document.querySelector('.lb-asof')?.textContent?.trim(),
       refresh: document.querySelector('.lb-foot button')?.textContent,
-      rows: [...document.querySelectorAll('[data-admin-row]')].map((r) => r.querySelector('.settings-row-title')?.textContent + ' / ' + r.querySelector('.settings-row-sub')?.textContent),
+      rows: [...document.querySelectorAll('[data-admin-row]')].map((r) => r.querySelector('.lb-tile-title')?.textContent + ' / ' + document.getElementById('lb-row-sum-' + r.dataset.adminRow)?.textContent),
     }))
     check('中文 board: 朋友設定, 每週 XP / 穩定學習 / 本週課程, 排名 學習者 XP 天數, （你）, "7 天中 N 天", "15 位成員", "更新時間：剛剛", 重新整理, the admin rows',
       zb.gear === '朋友設定' && JSON.stringify(zb.views) === '["每週 XP","穩定學習","本週課程"]' && JSON.stringify(zb.head.slice(0, 4)) === '["排名","學習者","XP","天數"]' && zb.you === '（你）' &&
       /^7 天中 \d 天$/.test(zb.days ?? '') && zb.members === '15 位成員' && zb.asof === '更新時間：剛剛' && zb.refresh === '重新整理' &&
-      JSON.stringify(zb.rows) === '["管理工具 / 成員、每週課程和邀請連結","超級管理工具 / 使用者、意見回饋、管理員和老師權限申請"]', JSON.stringify(zb))
+      JSON.stringify(zb.rows) === '["管理工具 / 成員、每週課程和邀請連結","超級管理工具 / 使用者、意見回饋、管理員、邀請和老師權限申請"]', JSON.stringify(zb))
     await zhCheck('Friends board')
     await snap(p, 'zh-board-320')
     await p.evaluate(() => [...document.querySelectorAll('.lb-seg button')][2]?.click())
@@ -1803,8 +1836,8 @@ export async function boardAdminPages() {
     await p.waitForSelector('#lb-super-h', { timeout: 6000 })
     await waitFor(p, () => /則未讀/.test(document.querySelector('#lb-row-sum-feedback')?.textContent ?? ''))
     const zr = await p.$$eval('.lb-page [data-admin-row]', (rs) => rs.map((r) => r.querySelector('.settings-row-title')?.textContent + ' / ' + r.querySelector('.settings-row-sub')?.textContent))
-    check('中文 Super admin tools list: 使用者, 意見回饋 (1 則未讀), 管理員和老師權限申請, with Chinese summaries',
-      JSON.stringify(zr) === '["使用者 / 所有註冊的人，唯讀","意見回饋 / 1 則未讀","管理員和老師權限申請 / 誰可以管理群組，以及老師權限的申請"]', JSON.stringify(zr))
+    check('中文 Super admin tools list: 使用者, 意見回饋 (1 則未讀), 管理員和老師權限申請, 管理員邀請, with Chinese summaries',
+      JSON.stringify(zr) === '["使用者 / 所有註冊的人，唯讀","意見回饋 / 1 則未讀","管理員和老師權限申請 / 誰可以管理群組，以及老師權限的申請","管理員邀請 / 讓人成為管理員的一次性連結"]', JSON.stringify(zr))
     await zhCheck('Super admin tools list', '.lb-page')
     await snap(p, 'zh-super-list-320')
     await openRow(p, 'people')
@@ -1849,3 +1882,6 @@ export async function boardAdminPages() {
   check('admin pages suite: no page errors', errors.length === errors0, errors.slice(errors0).join(' | '))
   await ctx.close()
 }
+
+/** For lib/adminInvites.mjs (the admin invite links and the one-row admin tiles run against this same fake). */
+export const boardHelpers = { open, click, waitFor, noOverflow, openRow, focusedId, snap, goFriendsTab, histLevel, TAG }

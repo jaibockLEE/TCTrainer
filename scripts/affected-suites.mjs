@@ -72,6 +72,12 @@ export const RULES = [
   ['app/src/lib/labels*', ['teacher', 'board', 'home', 'help', 'intro', 'tools', 'a11y']],
   ['app/src/components/Focus*', ['board', 'invite', 'home']],
   ['app/src/components/Invite*', ['board', 'invite', 'home']],
+  // One-time admin invite links (Super admin tools > Admin invites, and the "Become an admin?" dialog anywhere in the app).
+  ['app/src/components/AdminInvite*', ['board', 'invite', 'canary']],
+  ['app/src/components/adminInvite.css', ['board', 'invite']],
+  ['app/src/lib/adminInvite*', ['board', 'invite', 'canary']],
+  ['app/src/lib/l10n/adminInvites*', ['board']],
+  ['e2e/lib/adminInvites.mjs', ['board']],
   ['guides/**', []], // the guide generator is run by hand, never by CI
   ['app/public/help/**', ['help']],
   ['app/src/components/Feedback*', ['feedback', 'board']],

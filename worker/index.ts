@@ -5,6 +5,7 @@
 //   /api/translate         machine translation for the Camera and Handwriting tools (worker/translate.ts)
 //   /api/feedback          learners' feedback, signed in or not (worker/feedback.ts; needs only D1). The owner reads it
 //                          through /api/admin/feedback (an account route, super admin only)
+//   /api/super/admin-invites, /api/admin-invites/redeem   one-time admin invite links (worker/routes/adminInvites.ts)
 //   /api/{auth,sync,account}/*, /api/board*   accounts, sync, leaderboard: dark unless the
 //                          flag is '1' AND the D1 database is bound (otherwise 404)
 import type { ConfigResponse } from '../shared'
@@ -17,6 +18,7 @@ import { moveNow, moveResponse } from './moveRedirect'
 import { handlePush, runScheduled } from './push'
 import { accountRoutes } from './routes/account'
 import { adminRoutes } from './routes/admin'
+import { adminInviteRoutes } from './routes/adminInvites'
 import { authRoutes } from './routes/auth'
 import { runRetention, RETENTION_CRON } from './retentionJob'
 import './board/register'
@@ -34,8 +36,8 @@ export const accountsEnabled = (env: Env) => env.FEATURE_ACCOUNTS === '1' && has
 /** The leaderboard needs accounts, so it is off whenever accounts are. */
 export const leaderboardEnabled = (env: Env) => accountsEnabled(env) && env.FEATURE_LEADERBOARD === '1'
 
-const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes, adminRoutes, teacherRoutes, feedbackAdminRoutes]
-const isAccountPath = (p: string) => /^\/api\/(auth|sync|account|admin|teacher)(\/|$)/.test(p)
+const ACCOUNT_ROUTES: RouteHandler[] = [authRoutes, syncRoutes, accountRoutes, adminRoutes, teacherRoutes, feedbackAdminRoutes, adminInviteRoutes]
+const isAccountPath = (p: string) => /^\/api\/(auth|sync|account|admin|teacher|super|admin-invites)(\/|$)/.test(p)
 const isBoardPath = (p: string) => p === '/api/board' || p.startsWith('/api/board/')
 
 /** "Error: D1_ERROR: no such column: last_active" style text for the log: a name and a short message, never an address. */

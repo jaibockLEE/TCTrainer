@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-11-22",
+    "title": "Admin tools take less room",
+    "items": [
+      "On the Friends tab, Admin tools and Super admin tools now sit side by side in one row, so there is less to scroll.",
+      "Teachers can now be invited with a one-time link from the site owner."
+    ],
+    "zh": {
+      "title": "管理工具更精簡",
+      "items": [
+        "在「朋友」分頁，管理工具和超級管理工具現在並排在同一列，不用捲那麼多。",
+        "老師現在可以透過網站擁有者提供的一次性連結受邀成為管理員。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-21",
     "title": "Review mixes up your words",
     "items": [

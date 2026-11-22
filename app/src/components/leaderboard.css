@@ -198,6 +198,20 @@
 .lb-admin-group { margin: 4px 0 10px; overflow-wrap: anywhere; }
 .lb-admin-rows { margin: 8px 0 12px; }
 .lb-manage .settings-rows { margin: 0; }
+/* Friends: Admin tools and Super admin tools as two tiles in one row (one tile spans the row). Fits 320px side by side. */
+.lb-card.lb-manage { padding: 8px; }
+.lb-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.lb-tiles[data-count='1'] { grid-template-columns: minmax(0, 1fr); }
+.lb-tiles li { min-width: 0; display: flex; }
+.lb .lb-tile {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 6px 10px;
+  background: var(--surface-2); color: var(--text); border: var(--border-w) solid var(--border); border-radius: var(--radius-row);
+  font: inherit; font-weight: 700; font-size: 0.95rem; line-height: 1.2; text-align: left;
+}
+.lb-tile:hover { border-color: var(--muted); }
+.lb-tile-icon { flex: none; color: var(--accent); }
+.lb-tile-title { min-width: 0; text-wrap: balance; }
+@media (max-width: 359px) { .lb .lb-tile { gap: 6px; padding: 6px 8px; font-size: 0.9rem; } .lb-tile-icon { width: 18px; height: 18px; } }
 .lb-members-page .lb-members-list { margin-top: 4px; }
 
 .lb-super-controls { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
