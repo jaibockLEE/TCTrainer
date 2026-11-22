@@ -32,7 +32,11 @@ export function useFit(ref: RefObject<HTMLElement | null>, pick: (root: HTMLElem
     }
     fit()
     ro.observe(root)
-    const mo = new MutationObserver(later)
+    // A content change is fitted at once, in the observer's microtask right after the change (a React commit), not on the
+    // next frame: until then the new content would sit at the OLD level (e.g. a new question at the feedback sheet's
+    // level) and a tap handled in between (a slow phone, a quick tapper, a test) would hit where nothing was ever drawn,
+    // then the tiles would jump. Size changes (rotation) still wait for a frame (ResizeObserver: no layout loop).
+    const mo = new MutationObserver(() => { cancelAnimationFrame(raf); fit() })
     // Classes and hidden/open change what shows (a result panel, an opened details); inline styles (meters) are left out.
     mo.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'open'] })
     return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(raf) }

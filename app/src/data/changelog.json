@@ -32,6 +32,19 @@
     }
   },
   {
+    "date": "2026-11-22",
+    "title": "Quick taps always count",
+    "items": [
+      "When a new question or result appears, the screen now settles at once, so a quick tap right away lands on the word you see."
+    ],
+    "zh": {
+      "title": "快速點選一定算數",
+      "items": [
+        "新題目或結果出現時，畫面會立刻排好，所以馬上點下去也會點到你看到的詞語。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-21",
     "title": "Review mixes up your words",
     "items": [

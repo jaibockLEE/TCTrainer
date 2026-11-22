@@ -290,6 +290,54 @@ function gapOk(seen, before, at, dragged) {
 const layoutNow = (page) => page.evaluate(() => ({ rowH: document.querySelector('.st-answer-row').getBoundingClientRect().height, bankTop: document.querySelector('[aria-label="Word bank"]').getBoundingClientRect().top, scrollY: window.scrollY }))
 const status = (page) => page.$eval('[data-testid=wo-status]', (e) => e.textContent)
 
+/**
+ * The one-screen fit (lib/useFit.ts) must follow every content change before anything else runs: a question shown at the
+ * previous screen's level (the feedback sheet's) grows or shrinks a frame later, and a tap in between lands where no tile
+ * was ever drawn (the lost first tap of a ship run). Records, after every change the app's observer sees, whether the
+ * area's data-fit is the level lib/fit.ts would pick (FIT_LEVELS 5; recomputed and put back synchronously, nothing is
+ * painted). Watches what the app's observer watches (FitMain's <main>) and is created after it, so it runs after it.
+ */
+const watchFit = (page) => page.evaluate(() => {
+  window.__fitWatch = { checks: 0, stale: [] }
+  const over = (el) => el.scrollHeight > el.clientHeight + 1
+  new MutationObserver(() => {
+    const el = document.querySelector('.guided > .gl-body')
+    if (!el) return
+    const had = el.dataset.fit
+    let level = 0
+    el.dataset.fit = '0'
+    while (over(el) && level < 5) { level++; el.dataset.fit = String(level) }
+    el.dataset.fit = had
+    window.__fitWatch.checks++
+    if (String(level) !== had && window.__fitWatch.stale.length < 5) window.__fitWatch.stale.push({ had, want: level, step: document.querySelector('.gl-step')?.dataset.stepId ?? '' })
+  }).observe(document.querySelector('main.guided-app'), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'open'] })
+})
+const fitWatch = (page) => page.evaluate(() => window.__fitWatch)
+/** Adds (then removes) a tall block in the fitted area and reads data-fit in the next microtask, before any frame. */
+const fitFollows = (page) => page.evaluate(async () => {
+  const body = document.querySelector('.guided > .gl-body')
+  const before = body.dataset.fit
+  const tall = document.createElement('div')
+  tall.style.height = '3000px'
+  tall.style.flex = 'none' // the area is a flex column: a shrinkable child would not make it overflow
+  body.appendChild(tall)
+  await Promise.resolve()
+  const grown = body.dataset.fit
+  tall.remove()
+  await Promise.resolve()
+  return { before, grown, after: body.dataset.fit }
+})
+/** Taps bank tiles one after another, `gap` ms apart, each where it is drawn now (like a quick tapper looking at them). */
+async function quickTaps(page, indexes, gap, touch) {
+  for (const i of indexes) {
+    const c = await centreOf(page, bankSel(i))
+    if (touch) await page.touchscreen.tap(c.x, c.y)
+    else await page.mouse.click(c.x, c.y)
+    await wait(gap)
+  }
+  await wait(300)
+}
+
 /** Opens Practice by skill -> Sentences on a fresh page and moves on until a sentence of 3+ answer tiles with distinct texts. */
 async function openBuild(ctx, { width, scheme, tag, touch = false, motion = false }) {
   const page = await newPage(ctx, { width, scheme, tag, ...(motion ? { reduceMotion: false } : {}) })
@@ -303,6 +351,7 @@ async function openBuild(ctx, { width, scheme, tag, touch = false, motion = fals
   await page.waitForSelector('.exercise-list')
   await clickText(page, 'Sentences', '.exercise')
   await page.waitForSelector('.sb .gl-step .st', { timeout: 15000 })
+  await watchFit(page)
   for (let k = 0; k < 8; k++) {
     const s = await readStep(page)
     const texts = s?.answer.map((a) => a.h) ?? []
@@ -336,6 +385,12 @@ async function dragDrop(ctx) {
       const w = (i) => step.bank[i].h
       await placeTiles(page, [a0, a2])
       check('Sentences drag: taps still add to the end of the line', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a2)]))
+      // A quick double tap (two words 50 ms apart) places both, in order.
+      while ((await lineWords(page)).length) { await page.keyboard.press('Backspace'); await wait(60) }
+      await quickTaps(page, [a2, a0], 50, false)
+      check('Sentences quick taps (mouse): two words clicked 50 ms apart are both added, in order', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a2), w(a0)]), JSON.stringify(await lineWords(page)))
+      while ((await lineWords(page)).length) { await page.keyboard.press('Backspace'); await wait(60) }
+      await placeTiles(page, [a0, a2])
       // A press that barely moves is still a tap.
       const c = await centreOf(page, lineSel(1))
       await page.mouse.move(c.x, c.y); await page.mouse.down(); await page.mouse.move(c.x + 2, c.y + 1); await page.mouse.up()
@@ -430,6 +485,18 @@ async function dragDrop(ctx) {
       await wait(800)
       const c = await centreOf(page, lineSel(1)); await page.touchscreen.tap(c.x, c.y); await wait(150)
       check('Sentences touch: tapping a placed word still removes it', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a1), w(a0)]), JSON.stringify(await lineWords(page)))
+      // A quick tapper on a slow phone: three words tapped 60 ms apart with the CPU slowed 6x are all placed, in order.
+      while ((await lineWords(page)).length) { await page.keyboard.press('Backspace'); await wait(60) }
+      const cdp = await page.createCDPSession()
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 })
+      try { await quickTaps(page, [a0, a1, a2], 60, true) } finally { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await cdp.detach() }
+      check('Sentences quick taps (touch, CPU 6x slower): three words tapped 60 ms apart are all added, in order', JSON.stringify(await lineWords(page)) === JSON.stringify([w(a0), w(a1), w(a2)]), JSON.stringify(await lineWords(page)))
+      const follows = await fitFollows(page)
+      check('Sentences touch: the one-screen fit follows a content change at once (before the next frame, so a tap never hits an unfitted layout)',
+        follows.grown === '5' && follows.after === follows.before, JSON.stringify(follows))
+      const fw = await fitWatch(page)
+      check('Sentences touch: after every change in the session (questions, sheets, taps, drags) the fit level was already right',
+        !!fw && fw.checks > 0 && fw.stale.length === 0, JSON.stringify(fw))
     }
     await page.close()
   }
