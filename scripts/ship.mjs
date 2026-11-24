@@ -5,6 +5,7 @@
 //                              TRIES (3) times; a suite that fails more than twice triggers the FULL run below. Then
 //                              git push origin main, then deploy the tested app/dist with wrangler.
 //   npm run ship -- --full     check + EVERY browser suite with coverage (also refreshes the local suite map the gate uses)
+//   npm run ship -- --suites=lesson,sentences   check + exactly these suites (when the automatic choice is far too broad)
 //   npm run ship -- --no-deploy    either of the above, but stop after pushing
 //
 // The owner's rule (2026-11-24): the minimal tests to push a feature; the full run only when a test fails more than twice.
@@ -72,7 +73,10 @@ const tryRun = (cmd, a, opts = {}) => {
 }
 let full = forceFull
 if (!full) {
-  const suites = currentSuites('origin/main', true)
+  // --suites=a,b overrides the automatic choice (e.g. a shared e2e helper changed for one feature only, which the rules
+  // count as core and would turn into every suite).
+  const override = args.find((a) => a.startsWith('--suites='))?.slice(9)
+  const suites = override ? override.split(',').map((s) => s.trim()).filter(Boolean) : currentSuites('origin/main', true)
   if (!suites.length) console.log('\nship: no browser suites affected (docs/tooling only).')
   else {
     if (!existsSync(join(ROOT, 'e2e/node_modules/puppeteer'))) run('npm', ['ci', '--prefix', 'e2e'])

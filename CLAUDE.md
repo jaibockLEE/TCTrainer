@@ -22,7 +22,8 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   other than main or one behind origin/main; checks `wrangler` is signed in to Cloudflare first (owner runs `npx wrangler login`
   once, or sets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`); then `check` + only the AFFECTED suites (the gate's choice,
   changes since origin/main), each retried up to 3 tries; a suite failing 3 times escalates to the full run (`suite-map generate`:
-  EVERY suite with coverage, ~30 min, which also refreshes the local suite map). `npm run ship -- --full` forces the full run.
+  EVERY suite with coverage, ~30 min, which also refreshes the local suite map). `npm run ship -- --full` forces the full run;
+  `npm run ship -- --suites=a,b` runs exactly those suites when the automatic choice is far too broad (e.g. a shared e2e helper).
   Then `git push origin main`, guide media from release `guides-latest` into `app/dist/help`, removes `.map` files and
   `npx wrangler deploy` of that tested `app/dist`. `npm run ship -- --no-deploy` stops after pushing. Nothing is pushed or
   deployed unless the tests passed. Tests run only on Windows (no Linux CI), so keep line endings and fonts in mind.
