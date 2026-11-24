@@ -65,7 +65,7 @@ async function streakRun({ width, height, scheme, tag, reduceMotion, plan, onShe
     if (await exists(page, '.gl-sheet-almost')) {
       await wait(300); await page.click('.gl-sheet-almost .gl-try-again')
       await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
-      await placeTiles(page, answer)
+      await retryLine(page, answer)
       await tap(page, '.gl-footer .primary')
     }
     await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
@@ -178,6 +178,23 @@ async function placeTiles(page, indexes) {
     await tap(page, sel)
     await wait(80)
   }
+}
+
+/**
+ * After "So close!" -> Try again the answer line keeps that try, and Check with the very same line is not taken
+ * ("You already tried this answer."). Builds `indexes` afresh; when that is exactly the line already tried, moves its first
+ * word to the end (Alt+End; a one-word line gets the first free bank word added), so the second try is another line.
+ */
+async function retryLine(page, indexes) {
+  const kept = await lineWords(page)
+  while ((await lineWords(page)).length) { await tap(page, '.st-answer-row .st-tiles > .st-tile:first-child'); await wait(60) }
+  await placeTiles(page, indexes)
+  if (JSON.stringify(await lineWords(page)) !== JSON.stringify(kept)) return
+  if (kept.length >= 2) {
+    await page.focus('.st-answer-row .st-tiles > .st-tile:first-child')
+    await page.keyboard.down('Alt'); await page.keyboard.press('End'); await page.keyboard.up('Alt')
+  } else await tap(page, '[aria-label="Word bank"] button.st-tile:not([disabled])')
+  await wait(100)
 }
 
 // ---- drag and drop in the word-order line (WordOrder.tsx, lib/lesson/tileMove.ts) ------------------------------------
@@ -364,7 +381,9 @@ async function openBuild(ctx, { width, scheme, tag, touch = false, motion = fals
     if (await exists(page, '.gl-sheet-almost')) {
       await wait(300); await page.click('.gl-sheet-almost .gl-try-again')
       await page.waitForFunction(() => !document.querySelector('.gl-sheet') && document.querySelector('.gl-footer .primary'), { timeout: 8000 })
-      continue
+      await retryLine(page, answerOrder(s))
+      await tap(page, '.gl-footer .primary')
+      await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
     }
     await wait(300)
     await clickText(page, 'Continue', '.gl-sheet .gl-continue')
@@ -685,13 +704,30 @@ async function sentenceBuild(ctx) {
       await snap(page, `build-${scheme}-${width}-so-close`)
       await page.keyboard.press('Enter')
       await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
-      const fresh = await page.evaluate(() => ({ placed: document.querySelectorAll('.st-answer-row .st-tile').length, free: document.querySelectorAll('[aria-label="Word bank"] button.st-tile:not([disabled])').length, all: document.querySelectorAll('[aria-label="Word bank"] .st-tile').length }))
-      check('Sentences: Try again (Enter) asks the same sentence afresh, with an empty answer line', fresh.placed === 0 && fresh.free === fresh.all && fresh.all > 0 && (await readStep(page))?.id === step.id, JSON.stringify(fresh))
-      // Nearly right again: now it counts as a wrong answer (the checks below see the "Not quite" sheet and its sound).
-      await placeTiles(page, nearly)
+      // Try again keeps the submitted line (same words, same order; the rest in the bank) so only a few words need moving.
+      const want = nearly.map((i) => step.bank[i].h)
+      const kept = await page.evaluate(() => ({ free: document.querySelectorAll('[aria-label="Word bank"] button.st-tile:not([disabled])').length, all: document.querySelectorAll('[aria-label="Word bank"] .st-tile').length, repeat: document.querySelector('[data-testid=wo-repeat]')?.textContent ?? null, ready: !document.querySelector('.gl-footer .primary')?.disabled }))
+      const line0 = await lineWords(page)
+      check('Sentences: Try again (Enter) asks the same sentence with the submitted words still in the answer line, in order (the rest in the bank)',
+        JSON.stringify(line0) === JSON.stringify(want) && kept.free === kept.all - want.length && kept.ready && kept.repeat === '' && (await readStep(page))?.id === step.id, JSON.stringify([line0, want, kept]))
+      // Check with the very same line: not taken, a polite note instead (no sheet, no sound, nothing recorded).
+      const sfxSame = await page.evaluate(() => window.__sfx.length)
+      await tap(page, '.gl-footer .primary')
+      await wait(400)
+      const same = await page.evaluate(() => ({ note: document.querySelector('[data-testid=wo-repeat]')?.textContent ?? '', role: document.querySelector('[data-testid=wo-repeat]')?.getAttribute('role'), sheet: !!document.querySelector('.gl-sheet'), check: !!document.querySelector('.gl-footer .primary:not(:disabled)'), sfx: window.__sfx.length }))
+      const answersSame = ((await dbDump(page)).days ?? []).reduce((n, d) => n + (d.answers?.lesson ?? 0), 0)
+      check('Sentences: Check with the same line again is not graded: "You already tried this answer. Move some words first." (status), no sheet, no sound, nothing recorded, still on the question',
+        same.note === 'You already tried this answer. Move some words first.' && same.role === 'status' && !same.sheet && same.check && same.sfx === sfxSame && answersSame === answersBefore && JSON.stringify(await lineWords(page)) === JSON.stringify(want), JSON.stringify([same, sfxSame, answersBefore, answersSame]))
+      await snap(page, `build-${scheme}-${width}-same-answer`)
+      // Change the line (the last word back to the bank): the note goes, and Check grades the new line.
+      await tap(page, '.st-answer-row .st-tiles > .st-tile:last-child')
+      await wait(250)
+      const changed = await page.evaluate(() => document.querySelector('[data-testid=wo-repeat]')?.textContent ?? null)
+      check('Sentences: changing the line clears the "already tried" note', changed === '' && (await lineWords(page)).length === want.length - 1, JSON.stringify(changed))
+      // A different line after "So close!" counts as usual: wrong here (the checks below see the "Not quite" sheet and its sound).
       await tap(page, '.gl-footer .primary')
       await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
-      check('Sentences: the second nearly right try is graded wrong ("Not quite")', /Not quite/.test((await text(page, '.gl-sheet-title')) ?? ''))
+      check('Sentences: the changed second try is graded wrong ("Not quite")', /Not quite/.test((await text(page, '.gl-sheet-title')) ?? ''))
       closeDone = true
     }
     if (!closeDone) {
@@ -711,6 +747,9 @@ async function sentenceBuild(ctx) {
         await wait(300)
         await page.click('.gl-sheet-almost .gl-try-again')
         await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
+        // The line keeps that try, and the same line is not taken twice: move its first word to the end, then Check.
+        await tap(page, '.st-answer-row .st-tiles > .st-tile:first-child')
+        await wait(150)
         await tapAll()
       }
     }
@@ -835,7 +874,7 @@ async function freeOrderRun(ctx) {
       await placeTiles(page, swap)
       const placed = (await lineWords(page)).join('')
       free = { hanzi: step.answer.map((s) => s.h).join(''), placed, ...(await check1()) }
-      if (free.almost) { await page.click('.gl-sheet-almost .gl-try-again'); await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost')); await placeTiles(page, answerOrder(step)); await check1() }
+      if (free.almost) { await page.click('.gl-sheet-almost .gl-try-again'); await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost')); await retryLine(page, answerOrder(step)); await check1() }
       await snap(page, 'build-free-order')
     } else if (shuffle) {
       await placeTiles(page, shuffle)
@@ -844,14 +883,14 @@ async function freeOrderRun(ctx) {
       if (first.almost) {
         await page.click('.gl-sheet-almost .gl-try-again')
         await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
-        await placeTiles(page, shuffle)
+        await retryLine(page, shuffle) // the same swap again is refused: another wrong line
         second = await check1()
       }
       fixed = { hanzi: step.answer.map((s) => s.h).join(''), placed: '', first, second }
     } else {
       await placeTiles(page, answerOrder(step))
       const v = await check1()
-      if (v.almost) { await page.click('.gl-sheet-almost .gl-try-again'); await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost')); await placeTiles(page, answerOrder(step)); await check1() }
+      if (v.almost) { await page.click('.gl-sheet-almost .gl-try-again'); await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost')); await retryLine(page, answerOrder(step)); await check1() }
     }
   }
   check('Sentences: a list in another order that means the same (two hobbies swapped) is graded Correct at once, with no "So close!"',

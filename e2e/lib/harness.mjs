@@ -393,6 +393,45 @@ export async function tryAgain(page, { key = false } = {}) {
   await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost') && document.querySelector('.gl-step[data-again] .st'), { timeout: 5000 })
 }
 
+/** Taps every word in a word-order answer line back to the bank (after "So close!" -> Try again the line keeps the last try). */
+async function clearLine(page) {
+  for (let n = 0; n < 40; n++) {
+    const t = await page.$('.st-answer-row .st-tiles > button.st-tile:not([disabled])')
+    if (!t) return
+    await t.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await t.click()
+    await nap(page, 5, 30)
+  }
+}
+
+/**
+ * The second try of a word-order step after "So close!": the line still holds the first try (WordOrder `tried`), and the very
+ * same line is not taken again ("You already tried this answer."). Changes it into another wrong line (the last word back to
+ * the bank, or the first if that would be right; a one-word line gets a word added) and presses Check, so a deliberate miss
+ * still ends as a counted wrong answer.
+ */
+export async function missAgain(page, step) {
+  const line = await page.$$eval('.st-answer-row .st-tiles > .st-tile', (els) => els.map((e) => e.querySelector('.st-hanzi')?.textContent ?? ''))
+  const right = step.answer.map((a) => a.h).join('')
+  const tapLine = async (i) => {
+    const t = (await page.$$('.st-answer-row .st-tiles > button.st-tile'))[i]
+    await t.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await t.click()
+  }
+  if (line.length >= 2) {
+    await tapLine(line.slice(0, -1).join('') !== right ? line.length - 1 : 0)
+  } else {
+    const free = await page.$$eval('.st-wo-bank .st-tiles > .st-tile', (els) => els.map((e) => (e.disabled ? null : e.querySelector('.st-hanzi')?.textContent ?? '')))
+    const i = free.findIndex((h) => h !== null && line.join('') + h !== right)
+    if (i < 0) throw new Error(`missAgain: no other wrong line for ${step.id}`)
+    const t = (await page.$$('.st-wo-bank .st-tiles > .st-tile'))[i]
+    await t.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    await t.click()
+  }
+  await nap(page, 20, 80)
+  await clickText(page, ['Check', '檢查'], '.gl-continue')
+}
+
 /** Answer (or deliberately miss) one exercise step. */
 async function act(page, step, how) {
   const t = step.type
@@ -407,6 +446,7 @@ async function act(page, step, how) {
     return
   }
   if (t === 'word-order') {
+    await clearLine(page) // a line kept from the try before "So close!" (an answer is built from an empty line)
     const groups = await page.$$('.st-tiles')
     const bankEl = groups[1]
     const kids = await bankEl.$$(':scope > *')
@@ -423,6 +463,9 @@ async function act(page, step, how) {
     if (how === 'wrong' && step.answer.length === 1) throw new Error('cannot miss a 1-tile word-order')
     await nap(page, 20, 80)
     await clickText(page, ['Check', '檢查'], '.gl-continue')
+    // The line already tried before "So close!" is not taken twice: change it into another (wrong) line.
+    await page.waitForFunction(() => document.querySelector('.gl-sheet') || document.querySelector('[data-testid=wo-repeat]')?.textContent, { timeout: 3000 }).catch(() => {})
+    if (!(await page.$('.gl-sheet')) && (await page.$eval('[data-testid=wo-repeat]', (e) => e.textContent).catch(() => ''))) await missAgain(page, step)
     return
   }
   if (t === 'match-pairs') {
@@ -592,7 +635,7 @@ export async function playRun(page, opts) {
       log.almost.push({ step: step.id, how, before: hBefore, after: await heartsNow(page), title: await text(page, '.gl-sheet-almost .gl-sheet-title') })
       await tryAgain(page)
       const again = (await readStep(page)) ?? step
-      try { await act(page, again, how) } catch (e) { await shot(page, `${opts.prefix}-FAIL-again-${step.type}`); throw e }
+      try { if (again.type === 'word-order') await missAgain(page, again); else await act(page, again, how) } catch (e) { await shot(page, `${opts.prefix}-FAIL-again-${step.type}`); throw e }
       await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 6000 })
     }
     // The answer is spoken ~350 ms after the sheet opens. Only the runs that count word playbacks (opts.trackSaid) sit through it,

@@ -122,6 +122,10 @@
 }
 .st-check { min-height: 52px; width: 100%; }
 .st-near-miss { color: var(--hard); font-weight: 600; margin: 0; text-align: center; }
+/* Check pressed with the line already tried after "So close!": a short note (no room taken while empty). */
+.st-wo-repeat { color: var(--hard); font-weight: 600; margin: 0; text-align: center; }
+/* Kept in the tree (a live region must exist before it speaks) but out of the flow while empty. */
+.st-wo-repeat:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* match pairs */
 /* Both columns share the same grid rows (subgrid), so row i holds left[i] and right[i] and each
