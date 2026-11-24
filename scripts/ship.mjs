@@ -1,23 +1,30 @@
-// Local release: test everything on this PC, push, and deploy to Cloudflare. Replaces GitHub Actions (which now only runs
-// when started by hand, to save Actions minutes) and does what its check, e2e and deploy jobs did:
+// Local release: test on this PC, push, and deploy to Cloudflare (GitHub Actions only runs when started by hand).
 //
-//   npm run ship               check + EVERY browser suite (with coverage, which also refreshes the local suite map),
-//                              then git push origin main, then deploy the tested app/dist with wrangler
-//   npm run ship -- --no-deploy    the same, but stop after pushing
+//   npm run ship               check + ONLY the browser suites the change can affect (the same choice as `npm run gate`:
+//                              scripts/affected-suites.mjs, changes since origin/main). A failing suite runs again, up to
+//                              TRIES (3) times; a suite that fails more than twice triggers the FULL run below. Then
+//                              git push origin main, then deploy the tested app/dist with wrangler.
+//   npm run ship -- --full     check + EVERY browser suite with coverage (also refreshes the local suite map the gate uses)
+//   npm run ship -- --no-deploy    either of the above, but stop after pushing
 //
+// The owner's rule (2026-11-24): the minimal tests to push a feature; the full run only when a test fails more than twice.
 // Refuses to start with uncommitted changes (it deploys exactly the committed code) or when main is behind origin/main.
-// Before the ~30 minutes of tests it checks that wrangler is signed in to Cloudflare (`npx wrangler login` once, or the
-// CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID environment variables). Stops at the first failure; nothing is pushed or
-// deployed unless every test passed. D1 migrations are still applied by hand (see CLAUDE.md).
+// Before testing it checks that wrangler is signed in to Cloudflare (`npx wrangler login` once, or the CLOUDFLARE_API_TOKEN
+// and CLOUDFLARE_ACCOUNT_ID environment variables). Nothing is pushed or deployed unless the tests passed. D1 migrations
+// are still applied by hand (see CLAUDE.md).
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { currentSuites } from './affected-suites.mjs'
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..')
 const DIST = join(ROOT, 'app/dist')
 const args = process.argv.slice(2)
 const deploy = !args.includes('--no-deploy')
+const forceFull = args.includes('--full')
+/** Tries per affected suite before the full run takes over (the owner: full run only when a test fails more than twice). */
+const TRIES = 3
 // Files the Windows build rewrites with other line endings; restored so the tree stays clean.
 const GENERATED = ['app/public/books.json', 'app/public/lessons/index.json', 'app/src/data/strokeChars.json']
 
@@ -54,14 +61,39 @@ if (deploy && !process.env.CLOUDFLARE_API_TOKEN) {
   }
 }
 
-// 3. Every test: check (lint, unit tests, lessons, build), then every browser suite on a build with source maps, recording
-//    which files each suite runs (scripts/suite-map.mjs generate writes the local suite map the gate uses).
+// 3. Tests. check (lint, unit tests, lessons, build) always; then the affected browser suites, each up to TRIES times. The
+//    full run (every suite on a build with source maps, recording the suite map the gate uses) only with --full or when a
+//    suite failed more than twice.
 run('npm', ['run', 'check'])
 restoreGenerated()
-run('node', ['scripts/suite-map.mjs', 'generate'])
-restoreGenerated()
+const tryRun = (cmd, a, opts = {}) => {
+  console.log(`\n$ ${cmd} ${a.join(' ')}`)
+  return spawnSync(cmd, a, { stdio: 'inherit', shell: true, cwd: ROOT, ...opts }).status === 0
+}
+let full = forceFull
+if (!full) {
+  const suites = currentSuites('origin/main', true)
+  if (!suites.length) console.log('\nship: no browser suites affected (docs/tooling only).')
+  else {
+    if (!existsSync(join(ROOT, 'e2e/node_modules/puppeteer'))) run('npm', ['ci', '--prefix', 'e2e'])
+    console.log(`\nship: affected suites: ${suites.join(', ')}`)
+    for (const suite of suites) {
+      let ok = false
+      for (let t = 1; t <= TRIES && !ok; t++) {
+        if (t > 1) console.log(`\nship: suite "${suite}" failed; try ${t} of ${TRIES}.`)
+        ok = tryRun('node', ['smoke.mjs', `--only=${suite}`], { cwd: join(ROOT, 'e2e') })
+        restoreGenerated()
+      }
+      if (!ok) { console.log(`\nship: suite "${suite}" failed ${TRIES} times; running the FULL suite set.`); full = true; break }
+    }
+  }
+}
+if (full) {
+  run('node', ['scripts/suite-map.mjs', 'generate'])
+  restoreGenerated()
+}
 if (git(['rev-parse', 'HEAD']) !== sha || git(['status', '--porcelain'])) fail('the code changed while testing; run ship again.')
-console.log(`\nship: every test passed (${minutes()}).`)
+console.log(`\nship: tests passed (${full ? 'full run' : 'affected suites'}, ${minutes()}).`)
 
 // 4. Push (the pre-push hook skips `check`: this exact tree was stamped by it).
 if (git(['rev-list', '--count', 'origin/main..HEAD']) !== '0') run('git', ['push', 'origin', 'main'])

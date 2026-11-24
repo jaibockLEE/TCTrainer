@@ -21,9 +21,11 @@ so never start an Actions run unless the owner asks.
    (credentials, content judgement, real hardware), stop and report to the owner instead.
 4. **Commit** in logical pieces with clear messages ending with the attribution line the session
    specifies. Use `git commit -F <file>` for multi-line messages on Windows PowerShell.
-5. **Release** with `npm run ship` in the background (~30 min; work on `main`, or fast-forward it from a feature branch
-   with `git merge --ff-only`). It refuses uncommitted changes, runs `check` + EVERY browser suite (with coverage, which
-   refreshes the suite map), then pushes and deploys the tested `app/dist` with wrangler. Nothing is pushed or deployed
-   if a test fails: fix, commit, and run it again (step 3). If it says wrangler is not signed in, that needs the owner
+5. **Release** with `npm run ship` in the background (work on `main`, or fast-forward it from a feature branch
+   with `git merge --ff-only`). It refuses uncommitted changes, runs `check` + only the AFFECTED browser suites (each retried
+   up to 3 tries; a suite failing 3 times escalates to the full ~30 min run with coverage, which refreshes the suite map),
+   then pushes and deploys the tested `app/dist` with wrangler. The owner's rule: minimal tests; the full run only when a
+   test fails more than twice (`npm run ship -- --full` forces it). Skip step 2 when shipping right away: ship runs the same
+   affected suites. Nothing is pushed or deployed if a test fails: fix, commit, and run it again (step 3). If it says wrangler is not signed in, that needs the owner
    (`npx wrangler login`); meanwhile `npm run ship -- --no-deploy` still tests and pushes.
 6. **Report briefly** what shipped and whether it deployed. Mention only items that need the owner.

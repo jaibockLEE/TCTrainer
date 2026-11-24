@@ -21,8 +21,8 @@ export const MAP_RELEASE = 'suite-map-latest'
 export const MAP_ASSET = 'suite-map.json'
 /** A cached map is re-downloaded when older than this. */
 const REFRESH_HOURS = 6
-/** A map older than this is not used at all (the gate falls back). The workflow refreshes it several times a week. */
-export const MAX_AGE_DAYS = 7
+/** A map older than this is not used at all (the gate falls back). Refreshed by `npm run ship -- --full` (or any ship that escalates to the full run); full runs are rare since 2026-11-24, hence 30 days. */
+export const MAX_AGE_DAYS = 30
 
 const git = (args) => execFileSync('git', args, { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
 

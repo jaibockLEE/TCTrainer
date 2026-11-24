@@ -17,7 +17,7 @@
 //     Reaching a core file that way, or finding nothing, runs ALL. A hand-written rule for the file is added on top.
 //  3. Otherwise the hand-written RULES, top to bottom, first match wins; a path that matches no rule runs ALL.
 //  The CANARY suite (~2 min, main paths) is added to every selection that touches the app, so a dependency the map
-//  misses still cannot break the app unnoticed. Without a map (none, older than 7 days, gh missing) only 1 and 3 apply.
+//  misses still cannot break the app unnoticed. Without a map (none, older than 30 days, gh missing) only 1 and 3 apply.
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { importGraph, loadSuiteMap } from './suite-map.mjs'

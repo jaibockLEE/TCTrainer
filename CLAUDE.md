@@ -16,13 +16,16 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
 - `npm run check` (repo root) = Worker typecheck + tests, app lint + unit tests + lesson validation + build. On success it
   writes a stamp (`.git/tct-check-stamp`, a tree hash of the exact working-directory content); `.githooks/pre-push` skips
   re-running check only when every pushed commit's tree equals a stamped tree, otherwise it runs it. `scripts/check.mjs`.
-- **Release = `npm run ship`** (`scripts/ship.mjs`, ~30 min; run it in the background): refuses uncommitted changes, a branch
+- **Minimal testing (owner's rule, 2026-11-24):** push features through with the minimal tests: `check` plus only the
+  affected browser suites. Run the FULL suite set only when a test fails more than twice. Don't run extra suites "to be safe".
+- **Release = `npm run ship`** (`scripts/ship.mjs`; run it in the background): refuses uncommitted changes, a branch
   other than main or one behind origin/main; checks `wrangler` is signed in to Cloudflare first (owner runs `npx wrangler login`
-  once, or sets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`); then `check` + EVERY suite with coverage (`suite-map generate`,
-  which refreshes the local suite map), `git push origin main`, guide media from release `guides-latest` into `app/dist/help`,
-  removes `.map` files and `npx wrangler deploy` of that tested `app/dist`. `npm run ship -- --no-deploy` stops after pushing.
-  Nothing is pushed or deployed unless every test passed. Tests now run only on Windows (no Linux CI), so keep line endings
-  and fonts in mind.
+  once, or sets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`); then `check` + only the AFFECTED suites (the gate's choice,
+  changes since origin/main), each retried up to 3 tries; a suite failing 3 times escalates to the full run (`suite-map generate`:
+  EVERY suite with coverage, ~30 min, which also refreshes the local suite map). `npm run ship -- --full` forces the full run.
+  Then `git push origin main`, guide media from release `guides-latest` into `app/dist/help`, removes `.map` files and
+  `npx wrangler deploy` of that tested `app/dist`. `npm run ship -- --no-deploy` stops after pushing. Nothing is pushed or
+  deployed unless the tests passed. Tests run only on Windows (no Linux CI), so keep line endings and fonts in mind.
 - **Local gate = `npm run gate`** (quick feedback while working, before `ship`): `check`, then only the browser suites the change can affect
   (`scripts/affected-suites.mjs`, changed paths vs `origin/main` + uncommitted files; `node scripts/affected-suites.mjs --explain`
   shows why). Selection: **core files** (`CORE`: App/main, db, sync, settings, sw, index.css/html, build and e2e plumbing,
@@ -35,10 +38,10 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   Add a rule in `scripts/affected-suites.mjs` for non-source files (CSS, lesson JSON, e2e libs) when adding a feature/suite.
 - **Suite map** (`scripts/suite-map.mjs`, format in `scripts/coverage-map.mjs`): which app source files each e2e suite runs,
   recorded by `e2e/lib/coverage.mjs` (V8 function coverage mapped through hidden source maps; module top-level code does not
-  count). `npm run ship` records it locally into `.git/tct-suite-map.json` (build with `TCT_SOURCEMAP=1`, `E2E_COVERAGE`)
+  count). The FULL ship run (`npm run ship -- --full`, or a ship that escalates) records it locally into `.git/tct-suite-map.json` (build with `TCT_SOURCEMAP=1`, `E2E_COVERAGE`)
   and deletes the `.map` files before deploying so the site never serves them. A CI run (manual now) publishes it to the GitHub
   release `suite-map-latest`; the gate refreshes from there every 6 h but keeps a newer local map, and ignores a map missing
-  or older than 7 days (then the hand-written rules apply). `npm run suite-map -- show | fetch | generate` (generate = local full run with
+  or older than 30 days (then the hand-written rules apply). `npm run suite-map -- show | fetch | generate` (generate = local full run with
   coverage, ~30 min).
 - **GitHub Actions** (`.github/workflows/ci.yml`): **manual only** now (Actions -> CI -> Run workflow; on main it also deploys).
   `e2e-full.yml` (every lesson) is manual too. When run, CI runs the full suite in parallel: `check` and `build` (app/dist artifact)
