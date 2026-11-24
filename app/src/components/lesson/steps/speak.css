@@ -10,7 +10,7 @@
 .sl-status { min-height: 1.4em; margin: 0; text-align: center; }
 .sl-record { min-height: 56px; width: 100%; }
 .sl-recording { display: flex; flex-direction: column; gap: 10px; }
-.sl-recording .mic-level { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.sl-recording .mic-level { align-self: center; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
 .sl-recording .mic-level span { display: block; height: 100%; background: var(--accent); transition: width 60ms linear; }
 .sl-review, .sl-self, .sl-recognize { display: flex; flex-direction: column; gap: 10px; }
 .sl-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }

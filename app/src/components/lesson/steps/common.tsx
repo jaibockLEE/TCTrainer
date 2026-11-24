@@ -53,6 +53,7 @@ import { MarkedReading } from '../MarkedReading'
 import type { TileStatus } from '../../../lib/lesson/tiles'
 import { isPunctTile, MISSING_LABEL, PUNCT_TILE_LABEL, TILE_LABEL } from '../../../lib/lesson/tiles'
 import { LESSON_STEP as T } from '../../../lib/l10n/lesson'
+import { segsReading } from './reading'
 import './steps.css'
 
 export type { StepResponse, Verdict }
@@ -219,7 +220,7 @@ export function SegLine({ segs, blank, fill, fillState, showReading = true, read
   /** Syllable ordinals of the reading to mark (the gap word after grading). */
   marked?: readonly number[] | null
 }) {
-  const reading = readingText ?? segs.map((s, i) => (i === blank ? '___' : s.p)).filter(Boolean).join(' ')
+  const reading = readingText ?? segsReading(segs, blank)
   return (
     <div className="st-seg-line">
       <p className="st-sentence" lang="zh-TW">

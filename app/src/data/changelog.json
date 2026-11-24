@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-11-24",
+    "title": "Tidier pinyin and microphone bar",
+    "items": [
+      "Fill-in-the-blank questions show the pinyin with its commas, full stops and capitals, like the rest of the lesson.",
+      "The microphone level bar is centred while you record a line."
+    ],
+    "zh": {
+      "title": "拼音和麥克風音量條更整齊",
+      "items": [
+        "填空題的拼音現在有逗號、句號和大寫，跟課程其他地方一樣。",
+        "錄一句話時，麥克風音量條會置中。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-24",
     "title": "So close? Your words stay put",
     "items": [
       "When a sentence answer is nearly right and you tap Try again, your words now stay in the answer line, so you only need to move a few.",

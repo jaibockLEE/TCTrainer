@@ -138,6 +138,7 @@ function feedbackProbe(prefix) {
           gap: document.querySelector('.st-blank')?.textContent ?? '',
           picked: document.querySelector('[data-testid=cloze-picked]')?.textContent ?? '',
           sheet: document.querySelector('.gl-sheet-answer')?.textContent ?? '',
+          sentence: document.querySelector('.st-seg-line .st-sentence')?.textContent ?? '',
         }))
         res.cloze.want = seg
         await shot(page, `${prefix}-cloze-reveal`)
@@ -166,7 +167,9 @@ function feedbackChecks(tag, res) {
     JSON.stringify(c))
   // Default setting shows pinyin; with zhuyin-only the pinyin is absent, so accept the marked run being non-empty.
   check(`${tag}: cloze reading is complete (gap word pinyin present and marked)`,
-    !!c && (!c.want.p || (c.reading.includes(c.want.p) && c.marked.length > 0)) && !c.reading.includes('___'), JSON.stringify(c))
+    !!c && (!c.want.p || (c.reading.toLowerCase().includes(c.want.p.toLowerCase()) && c.marked.length > 0)) && !c.reading.includes('___'), JSON.stringify(c))
+  // The reading line keeps the sentence punctuation and capitals, like the lesson pinyin ("Shuākǎ. Zhè shì …").
+  check(`${tag}: cloze reading keeps the punctuation of the sentence`, !!c && (!/[，。？！]/.test(c.sentence ?? '') || /[,.?!]/.test(c.reading)), JSON.stringify(c))
 }
 
 /**

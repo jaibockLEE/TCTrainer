@@ -16,6 +16,32 @@ export interface ClozeView {
 
 const countSyllables = (p: string) => parsePinyin(p).filter((t) => t.kind === 'syllable').length
 
+/** Chinese punctuation as it is written in the lessons' pinyin lines ("Shuā kǎ. Zhè shì wǒ de xìnyòngkǎ."). */
+const PUNCT: Record<string, string> = { '。': '.', '，': ',', '、': ',', '！': '!', '？': '?', '：': ':', '；': ';', '…': '…', '……': '…', '「': '"', '」': '"', '『': '"', '』': '"' }
+
+/**
+ * The reading line of a segmented sentence, like the dialogue's own pinyin line: each word's pinyin, the punctuation kept
+ * (attached to the word before it; an opening quote to the word after it), and each sentence starting with a capital.
+ * `blank`: the seg shown as '___' (a cloze gap before grading).
+ */
+export function segsReading(segs: readonly Seg[], blank?: number): string {
+  const out: string[] = []
+  let open = ''
+  segs.forEach((s, i) => {
+    if (i !== blank && !s.p) {
+      const m = PUNCT[s.h.trim()] ?? (/^[\p{P}]+$/u.test(s.h.trim()) ? s.h.trim() : '')
+      if (!m) return
+      if (/^[「『]$/.test(s.h.trim())) { open += m; return }
+      if (out.length) out[out.length - 1] += m
+      return
+    }
+    out.push(open + (i === blank ? '___' : s.p))
+    open = ''
+  })
+  // Capitals at the start and after a sentence end, as in the lesson pinyin.
+  return out.join(' ').replace(/(^|[.!?…]\s+"?)(\p{Ll})/gu, (_, a: string, c: string) => a + c.toUpperCase())
+}
+
 /**
  * What a cloze step shows. Before grading the gap holds the picked word and the reading hides the gap word.
  * After grading the gap always holds the CORRECT word (a wrong pick is told separately) and the reading is
@@ -23,7 +49,7 @@ const countSyllables = (p: string) => parsePinyin(p).filter((t) => t.kind === 's
  */
 export function clozeView(segs: readonly Seg[], blank: number, picked: string | null, graded: boolean): ClozeView {
   if (!graded) {
-    return { fill: picked, fillState: 'selected', reading: segs.map((s, i) => (i === blank ? '___' : s.p)).filter(Boolean).join(' '), marked: null }
+    return { fill: picked, fillState: 'selected', reading: segsReading(segs, blank), marked: null }
   }
   let start = 0
   for (let i = 0; i < blank; i++) start += countSyllables(segs[i].p)
@@ -31,7 +57,7 @@ export function clozeView(segs: readonly Seg[], blank: number, picked: string | 
   return {
     fill: segs[blank].h,
     fillState: 'right',
-    reading: segs.map((s) => s.p).filter(Boolean).join(' '),
+    reading: segsReading(segs),
     marked: n > 0 ? Array.from({ length: n }, (_, k) => start + k) : null,
   }
 }

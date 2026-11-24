@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { clozeView, showReading } from './reading'
+import { clozeView, segsReading, showReading } from './reading'
+import type { Seg } from '../../../lib/lesson/types'
 
 describe('clozeView', () => {
   const segs = [{ h: '我', p: 'wǒ' }, { h: '很', p: 'hěn' }, { h: '學生', p: 'xuésheng' }, { h: '。', p: '' }]
   it('before grading: picked word in the gap, gap reading left out', () => {
-    expect(clozeView(segs, 2, '老師', false)).toEqual({ fill: '老師', fillState: 'selected', reading: 'wǒ hěn ___', marked: null })
+    expect(clozeView(segs, 2, '老師', false)).toEqual({ fill: '老師', fillState: 'selected', reading: 'Wǒ hěn ___.', marked: null })
     expect(clozeView(segs, 2, null, false).fill).toBeNull()
   })
   it('after grading: correct word, full reading, gap syllables marked (wrong pick too)', () => {
     for (const picked of ['學生', '老師']) {
-      expect(clozeView(segs, 2, picked, true)).toEqual({ fill: '學生', fillState: 'right', reading: 'wǒ hěn xuésheng', marked: [2, 3] })
+      expect(clozeView(segs, 2, picked, true)).toEqual({ fill: '學生', fillState: 'right', reading: 'Wǒ hěn xuésheng.', marked: [2, 3] })
     }
     expect(clozeView(segs, 0, null, true).marked).toEqual([0])
   })
@@ -36,5 +37,25 @@ describe('showReading', () => {
       expect(showReading({ type: 'vocab-choice', mode }, false)).toBe(false)
     }
     expect(showReading({ type: 'match-pairs', rightKind: 'english' }, false)).toBe(false)
+  })
+})
+
+describe('segsReading (keeps punctuation and capitals like the lesson pinyin)', () => {
+  const segs = [
+    { h: '刷卡', p: 'shuākǎ' }, { h: '。', p: '' }, { h: '這', p: 'zhè' }, { h: '是', p: 'shì' }, { h: '我', p: 'wǒ' },
+    { h: '的', p: 'de' }, { h: '信用卡', p: 'xìnyòngkǎ' }, { h: '。', p: '' },
+  ] as Seg[]
+  it('attaches 。，！？ to the word before and capitalises each sentence', () => {
+    expect(segsReading(segs)).toBe('Shuākǎ. Zhè shì wǒ de xìnyòngkǎ.')
+    expect(segsReading([{ h: '很', p: 'hěn' }, { h: '好看', p: 'hǎokàn' }, { h: '，', p: '' }, { h: '妳', p: 'nǐ' }, { h: '試', p: 'shì' }, { h: '吧', p: 'ba' }, { h: '！', p: '' }] as Seg[])).toBe('Hěn hǎokàn, nǐ shì ba!')
+  })
+  it('a gap stays ___ and keeps the punctuation around it', () => {
+    expect(segsReading(segs, 0)).toBe('___. Zhè shì wǒ de xìnyòngkǎ.')
+    expect(segsReading(segs, 6)).toBe('Shuākǎ. Zhè shì wǒ de ___.')
+  })
+  it('the gap word still gets the right syllables marked after grading', () => {
+    const v = clozeView(segs, 6, '信用卡', true)
+    expect(v.reading).toBe('Shuākǎ. Zhè shì wǒ de xìnyòngkǎ.')
+    expect(v.marked).toEqual([6, 7, 8])
   })
 })
