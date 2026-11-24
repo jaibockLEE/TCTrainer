@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-11-24",
+    "title": "So close? Your words stay put",
+    "items": [
+      "When a sentence answer is nearly right and you tap Try again, your words now stay in the answer line, so you only need to move a few.",
+      "If you check the very same answer again, it is not counted. A short note asks you to move some words first."
+    ],
+    "zh": {
+      "title": "差一點？詞語留在原位",
+      "items": [
+        "句子答案差一點就對、按下「再試一次」後，你排好的詞語會留在答案列上，只要移動幾個就好。",
+        "如果再次檢查一模一樣的答案，這次不會計分，會有一句簡短提醒請你先調整詞的位置。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-22",
     "title": "Admin tools take less room",
     "items": [

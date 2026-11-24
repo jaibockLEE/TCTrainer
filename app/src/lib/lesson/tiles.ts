@@ -1,5 +1,6 @@
 // Wordle-style feedback for a wrong word-order answer. Pure, no DOM.
-// Exports: TileStatus, tileFeedback, missingTiles, missingBankKeys, isPunctTile, answerPinyin, TILE_LABEL, MISSING_LABEL.
+// Exports: TileStatus, tileFeedback, missingTiles, missingBankKeys, isPunctTile, answerPinyin, TILE_LABEL, MISSING_LABEL,
+// keysForPlaced, sameArrangement (the "So close!" retry: keep the submitted line, refuse the same line twice).
 import { gradesPunctuation, isPunctText, normalizeZh, normalizeZhPunct } from './grade.ts'
 import type { Seg } from './types.ts'
 import { LESSON_TILES } from '../l10n/lesson.ts'
@@ -90,6 +91,35 @@ export function missingBankKeys(bank: readonly { key: string; seg: Seg }[], plac
     if (k && n > 0) { need.set(k, n - 1); out.add(b.key) }
   }
   return out
+}
+
+/**
+ * The bank keys (index strings, as WordOrder uses them) that rebuild an answer line `placed` from `bank`, in line order:
+ * each placed tile takes the first unused bank tile with the same text and reading (so a word the bank has twice keeps
+ * both copies apart). A placed tile the bank does not hold is skipped. Used after "So close!" -> Try again, so the
+ * answer line starts as it was submitted and the rest stays in the bank.
+ */
+/** A submitted answer line: tiles from the bank (the response keeps at least their text). */
+export type PlacedLine = readonly { h: string; p?: string }[]
+
+export function keysForPlaced(bank: readonly Seg[], placed: PlacedLine): string[] {
+  const used = new Set<number>()
+  const out: string[] = []
+  for (const seg of placed) {
+    const i = bank.findIndex((b, j) => !used.has(j) && b.h === seg.h && b.p === (seg.p ?? b.p))
+    if (i < 0) continue
+    used.add(i)
+    out.push(String(i))
+  }
+  return out
+}
+
+/**
+ * True when two answer lines are the same arrangement: the same tiles (text and reading) in the same order. Two copies of
+ * one word swapped are still the same line (grading could not tell them apart either).
+ */
+export function sameArrangement(a: PlacedLine, b: PlacedLine): boolean {
+  return a.length === b.length && a.every((s, i) => s.h === b[i].h && (s.p ?? '') === (b[i].p ?? ''))
 }
 
 /** How each Chinese mark is written in pinyin: closing marks stick to the word before, opening ones to the word after. */

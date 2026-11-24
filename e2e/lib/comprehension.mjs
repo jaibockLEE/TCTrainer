@@ -379,11 +379,33 @@ export async function wordOrderChecks(ctx, template) {
     check('word order: ...costs no heart and makes no wrong sound', (await heartsNow(page)) === h0 && sfxClose.length === 0, JSON.stringify([h0, await heartsNow(page), sfxClose]))
     await shot(page, 'wordorder-shuffled-so-close')
     await tryAgain(page)
-    await place(page, credit, swapped)
+    // Try again keeps the submitted line, so only a few words need moving.
+    const lineNow = () => page.$$eval('.st-answer-row .st-tiles > .st-tile', (els) => els.map((e) => e.querySelector('.st-hanzi')?.textContent ?? ''))
+    const kept = await lineNow()
+    check('word order: after "So close!" -> Try again the answer line still holds the submitted words, in order',
+      JSON.stringify(kept) === JSON.stringify(swapped) && (await page.$$('.st-wo-bank button.st-tile:not([disabled])')).length === credit.bank.length - swapped.length, JSON.stringify(kept))
+    // The same line again: not graded, a polite note instead (no heart, no sound, no sheet), still on the question.
+    const at3 = await page.evaluate(() => window.__sfx.length)
+    await page.click('.gl-footer .gl-continue')
+    await wait(400)
+    const same = await page.evaluate(() => ({ note: document.querySelector('.gl-step [data-testid=wo-repeat]')?.textContent ?? '', sheet: !!document.querySelector('.gl-sheet'), step: document.querySelector('.gl-step')?.dataset.stepId }))
+    check('word order: Check with the same line again is not graded ("You already tried this answer. Move some words first."), no heart, no sound',
+      same.note === 'You already tried this answer. Move some words first.' && !same.sheet && same.step === credit.id && (await heartsNow(page)) === h0 && (await page.evaluate(() => window.__sfx.length)) === at3, JSON.stringify([same, h0, await heartsNow(page)]))
+    await shot(page, 'wordorder-same-answer')
+    // Move one word (信用卡 to the end): the note goes; the new line (still the right words in the wrong order) is graded wrong.
+    await page.click('.st-answer-row .st-tiles > .st-tile:first-child')
+    await nap(page, 120, 250)
+    const cleared = await page.$eval('.gl-step [data-testid=wo-repeat]', (e) => e.textContent).catch(() => null)
+    const free = await page.$$('.st-wo-bank .st-tiles > .st-tile')
+    const back = credit.bank.findIndex((b) => b.h === '信用卡')
+    await free[back].click()
+    await nap(page, 120, 250)
+    check('word order: changing the line clears the note', cleared === '' && JSON.stringify(await lineNow()) === JSON.stringify([...swapped.slice(1), '信用卡']), JSON.stringify([cleared, await lineNow()]))
+    await page.click('.gl-footer .gl-continue')
     await page.waitForSelector('.gl-sheet:not(.gl-sheet-almost)', { timeout: 5000 })
     await wait(250)
     const wrong = await page.$eval('.gl-sheet', (e) => e.textContent).catch(() => '')
-    check('word order: the same answer the second time counts as wrong ("Not quite", heart cracked)',
+    check('word order: a changed but still wrong second try counts as wrong ("Not quite", heart cracked)',
       /Not quite/.test(wrong) && /Right words, wrong order/.test(wrong) && (await heartsNow(page)) === h0 - 1, JSON.stringify([wrong, h0, await heartsNow(page)]))
   } catch (e) { check('word order: steps run', false, e.message) } finally { await page.close() }
 

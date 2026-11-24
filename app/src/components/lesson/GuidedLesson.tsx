@@ -11,6 +11,7 @@ import {
   type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type ResumeInfo, type RunState, type StepResponse,
   type WriteStep,
 } from '../../lib/lesson'
+import type { PlacedLine } from '../../lib/lesson/tiles'
 import { finishCharacter, loadWriteCandidates, rateCompletedWords, writeXpPaidChars } from '../../lib/lesson/writeResult'
 import { clearResumeIntent, getResumeIntent } from '../../lib/lesson/resume'
 import { syncNotifications } from '../../lib/notifications'
@@ -211,6 +212,11 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   const savedSeq = useRef(0)
   const writtenSeq = useRef(0)
   const answeredKey = useRef('')
+  /**
+   * The word-order line held back by "So close!" on a showing (`restarts:id#attempt`): after Try again the step starts with
+   * it and refuses the same line twice. UI state only (a resumed run asks again with an empty line, as before).
+   */
+  const [tried, setTried] = useState<{ showing: string; placed: PlacedLine } | null>(null)
   const finalized = useRef(false)
   /** Words whose writing card was already rated in this run, and the rep last reported (a double report is ignored). */
   const rated = useRef(new Set<string>())
@@ -266,6 +272,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     dispatch(action)
     // Nearly right, first time on this showing: "So close!" and one more try. Nothing is recorded, rated or paid yet.
     if (next.status === 'almost') {
+      setTried('placed' in response ? { showing: `${s.restarts}:${cur.id}#${cur.attempt}`, placed: response.placed } : null)
       setAnnounce(almostAnnouncement(verdict.almost ?? 'order'))
       return
     }
@@ -555,6 +562,7 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
             feedback={feedback}
             setCheckable={setCheckable}
             autoPlay={interacted}
+            tried={state.almostUsed && tried?.showing === `${state.restarts}:${exercise.id}#${exercise.attempt}` ? tried.placed : null}
             onSkip={() => dispatch({ type: 'SKIP', now: Date.now() })}
           />
         </div>
@@ -563,14 +571,14 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
   )
 }
 
-type HostProps = Omit<StepProps, 'step'> & { step: ExerciseStep; onSkip: () => void }
+type HostProps = Omit<StepProps, 'step'> & { step: ExerciseStep; onSkip: () => void; tried: PlacedLine | null }
 
-function StepView({ step, onSkip, ...rest }: HostProps) {
+function StepView({ step, onSkip, tried, ...rest }: HostProps) {
   switch (step.type) {
     case 'vocab-choice': return <VocabChoice {...rest} step={step} />
     case 'match-pairs': return <MatchPairs {...rest} step={step} />
     case 'cloze': return <Cloze {...rest} step={step} />
-    case 'word-order': return <WordOrder {...rest} step={step} />
+    case 'word-order': return <WordOrder {...rest} step={step} tried={tried} />
     case 'listen-pick': return <ListenPick {...rest} step={step} />
     case 'translate-choice': return <TranslateChoice {...rest} step={step} />
     case 'comprehension': return <Comprehension {...rest} step={step} />

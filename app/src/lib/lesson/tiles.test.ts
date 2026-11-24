@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { answerPinyin, isPunctTile, missingBankKeys, missingTiles, tileFeedback } from './tiles'
+import { answerPinyin, isPunctTile, keysForPlaced, missingBankKeys, missingTiles, sameArrangement, tileFeedback } from './tiles'
 
 const s = (...hs: string[]) => hs.map((h) => ({ h, p: '' }))
 
@@ -104,5 +104,38 @@ describe('answerPinyin', () => {
     expect(answerPinyin(g(['北部', 'běibù'], ['─', ''], ['淡水', 'dànshuǐ']))).toBe('Běibù - dànshuǐ')
     expect(answerPinyin(g(['像', 'xiàng'], ['「', ''], ['ㄇ', ''], ['」', ''], ['的', 'de']))).toBe('Xiàng de')
     expect(answerPinyin(g(['嗯', 'en'], ['⋯⋯', ''], ['，', ''], ['好', 'hǎo']))).toBe('En..., hǎo')
+  })
+})
+
+describe('keysForPlaced (the "So close!" line kept for Try again)', () => {
+  const bank = [{ h: '你', p: 'nǐ' }, { h: '好', p: 'hǎo' }, { h: '我', p: 'wǒ' }, { h: '我', p: 'wǒ' }, { h: '。', p: '' }]
+  it('rebuilds the line in its order; the rest stays in the bank', () => {
+    expect(keysForPlaced(bank, [{ h: '好', p: 'hǎo' }, { h: '你', p: 'nǐ' }])).toEqual(['1', '0'])
+  })
+  it('a word the bank has twice takes both copies, in turn', () => {
+    expect(keysForPlaced(bank, [{ h: '我', p: 'wǒ' }, { h: '。', p: '' }, { h: '我', p: 'wǒ' }])).toEqual(['2', '4', '3'])
+  })
+  it('a tile the bank does not hold (or holds no more of) is skipped', () => {
+    expect(keysForPlaced(bank, [{ h: '他', p: 'tā' }, { h: '你', p: 'nǐ' }, { h: '你', p: 'nǐ' }])).toEqual(['0'])
+    expect(keysForPlaced(bank, [{ h: '你', p: 'nì' }])).toEqual([])
+  })
+  it('an empty line stays empty', () => expect(keysForPlaced(bank, [])).toEqual([]))
+  it('a line given by text only (as grading sees it) matches on the text', () => {
+    expect(keysForPlaced(bank, [{ h: '我' }, { h: '好' }, { h: '我' }])).toEqual(['2', '1', '3'])
+  })
+})
+
+describe('sameArrangement', () => {
+  const a = [{ h: '你', p: 'nǐ' }, { h: '好', p: 'hǎo' }]
+  it('the same tiles in the same order', () => expect(sameArrangement(a, a.map((x) => ({ ...x })))).toBe(true))
+  it('another order, a tile more or less, or another tile is different', () => {
+    expect(sameArrangement(a, [a[1], a[0]])).toBe(false)
+    expect(sameArrangement(a, [a[0]])).toBe(false)
+    expect(sameArrangement(a, [...a, { h: '。', p: '' }])).toBe(false)
+    expect(sameArrangement(a, [a[0], { h: '好', p: 'hào' }])).toBe(false)
+  })
+  it('two copies of one word swapped are the same line', () => {
+    const w = { h: '我', p: 'wǒ' }
+    expect(sameArrangement([w, a[0], { ...w }], [{ ...w }, a[0], w])).toBe(true)
   })
 })

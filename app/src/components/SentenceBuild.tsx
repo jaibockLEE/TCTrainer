@@ -9,6 +9,7 @@ import { almostAnnouncement, verdictAnnouncement } from '../lib/lesson/announce'
 import { getClipPlayer, type ClipPlayer } from '../lib/lesson/clips'
 import { gradeStep, type AlmostKind, type StepResponse, type Verdict } from '../lib/lesson/grade'
 import { syncNotifications } from '../lib/notifications'
+import type { PlacedLine } from '../lib/lesson/tiles'
 import { buildSession, finishBuild, type BuildItem } from '../lib/sentenceBuild'
 import { getSettings } from '../lib/settings'
 import { playSfx } from '../lib/sfx'
@@ -52,6 +53,8 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
   /** "So close!": the first nearly right answer on a sentence, waiting for Try again; `tries` is 1 once it was used. */
   const [almost, setAlmost] = useState<AlmostKind | null>(null)
   const [tries, setTries] = useState(0)
+  /** The line "So close!" held back: Try again starts with it, and the same line is not taken twice. */
+  const [tried, setTried] = useState<PlacedLine | null>(null)
   /** Right answers in a row, and the latest celebration of five (ComboBadge). */
   const comboCount = useRef(0)
   const comboSeq = useRef(0)
@@ -102,6 +105,7 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
     // Nearly right on the first try: "So close!" and one more go. Nothing is recorded yet.
     if (!v.correct && v.almost && tries === 0) {
       setAlmost(v.almost)
+      setTried('placed' in response ? response.placed : null)
       setAnnounce(almostAnnouncement(v.almost))
       return
     }
@@ -128,6 +132,7 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
     setVerdict(null)
     setAlmost(null)
     setTries(0)
+    setTried(null)
     setCheck({ ready: false, check: () => {} })
     setAt((n) => n + 1)
   }
@@ -190,7 +195,7 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
           <span className="skill skill-speaking">{STUDY.sentenceTag}</span>
           <span>{STUDY.bookLesson(item.lesson.book, item.lesson.lesson)}</span>
         </div>
-        <Question key={`${item.key}#${tries}`} item={item} verdict={verdict} held={almost !== null} onAnswer={onAnswer} setCheckable={setCheckable} />
+        <Question key={`${item.key}#${tries}`} item={item} verdict={verdict} held={almost !== null} tried={tries > 0 ? tried : null} onAnswer={onAnswer} setCheckable={setCheckable} />
         {verdict && (
           <div className="sb-answer" data-testid="sb-answer">
             <p className="sb-answer-hanzi" lang="zh-TW">{item.line.hanzi}</p>
@@ -220,18 +225,20 @@ function usePlayer(item: BuildItem): ClipPlayer {
   return player
 }
 
-function Question({ item, verdict, held, onAnswer, setCheckable }: {
+function Question({ item, verdict, held, tried, onAnswer, setCheckable }: {
   item: BuildItem
   verdict: Verdict | null
   /** "So close!" is showing: the answer stays on screen but cannot be changed. */
   held: boolean
+  /** The line submitted before "So close!" -> Try again (WordOrder starts with it and refuses it twice). */
+  tried: PlacedLine | null
   onAnswer: (r: StepResponse, m: AnswerMeta) => void
   setCheckable: (ready: boolean, fn: () => void) => void
 }) {
   const player = usePlayer(item)
   return (
     <div className="gl-step" data-step-id={item.step.id} inert={held}>
-      <WordOrder step={item.step} lesson={item.lesson} player={player} onAnswer={onAnswer} feedback={verdict} setCheckable={setCheckable} autoPlay={false} />
+      <WordOrder step={item.step} lesson={item.lesson} player={player} onAnswer={onAnswer} feedback={verdict} setCheckable={setCheckable} autoPlay={false} tried={tried} />
     </div>
   )
 }

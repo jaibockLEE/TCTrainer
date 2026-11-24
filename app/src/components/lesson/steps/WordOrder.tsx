@@ -18,13 +18,18 @@
 //     Focus stays on the moved tile. Every move, drag insert and drag removal is announced in a polite status region.
 // The pointer is followed imperatively (refs + window listeners; the copy moves by transform). The step re-renders only
 // when the gap moves (`preview` state); the line is rendered from it (placeholder in, a dragged placed tile out).
+//
+// "So close!" -> Try again: the host remounts the step with `tried` (the answer line it just held back). The line starts
+// as it was submitted (lib/lesson/tiles.ts keysForPlaced), so the learner only moves a few words. Check with exactly that
+// line again (sameArrangement) is not answered: a polite note under the bank says so (no grading, nothing counted) and
+// goes as soon as the line changes. Any other line is answered as usual.
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { tr } from '../../../lib/i18n'
 import { gradesPunctuation } from '../../../lib/lesson/grade'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { dropAt, gapAt, gapSlot, isOver, moveKey, passedThreshold, removeKey, type Box } from '../../../lib/lesson/tileMove'
 import type { Seg } from '../../../lib/lesson/types'
-import { isPunctTile, missingBankKeys, missingTiles, MISSING_LABEL, tileFeedback } from '../../../lib/lesson/tiles'
+import { isPunctTile, keysForPlaced, missingBankKeys, missingTiles, MISSING_LABEL, sameArrangement, type PlacedLine, tileFeedback } from '../../../lib/lesson/tiles'
 import { showReading } from './reading'
 import {
   ClipControls, Mixed, Prompt, TextHint, TileBank, useCheckable, useClip, useStopwatch, usePromptFocus,
@@ -93,12 +98,23 @@ function slideFrom(el: HTMLElement, dx: number, dy: number, lift = false) {
   setTimeout(done, SLIDE_MS + 80)
 }
 
-export function WordOrder({ step, player, onAnswer, feedback, setCheckable, autoPlay = true }: StepProps<Step>) {
+export interface WordOrderProps extends StepProps<Step> {
+  /**
+   * The answer line already submitted on this showing ("So close!", then Try again): the line starts with it, and Check
+   * with exactly that line is refused with a note instead of being answered. Read at mount only.
+   */
+  tried?: PlacedLine | null
+}
+
+export function WordOrder({ step, player, onAnswer, feedback, setCheckable, autoPlay = true, tried = null }: WordOrderProps) {
   const elapsed = useStopwatch()
   const focusRef = usePromptFocus()
   const graded = feedback !== null
   const bank = useMemo<Tile[]>(() => step.bank.map((seg, i) => ({ key: String(i), seg })), [step.bank])
-  const [order, setOrder] = useState<string[]>([]) // bank keys in placed order
+  const [order, setOrder] = useState<string[]>(() => (tried ? keysForPlaced(step.bank, tried) : [])) // bank keys in placed order
+  /** The line (by identity) on which Check was refused as already tried: the note shows until the line changes. */
+  const [refused, setRefused] = useState<string[] | null>(null)
+  const repeat = refused !== null && refused === order && !graded
   const [said, setSaid] = useState('')
   const root = useRef<HTMLDivElement>(null)
   const lineRef = useRef<HTMLDivElement>(null)
@@ -398,6 +414,7 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
   const bySeg = (keys: string[]): Seg[] => keys.map((k) => bank[Number(k)].seg)
   const check = () => {
     if (graded || order.length === 0) return
+    if (tried && sameArrangement(bySeg(order), tried)) { setRefused(order); return }
     onAnswer({ placed: bySeg(order) }, { ms: elapsed(), hintsUsed: hint.hintsUsed })
   }
   const { inline, check: stableCheck } = useCheckable(setCheckable, order.length > 0 && !graded, check)
@@ -469,6 +486,9 @@ export function WordOrder({ step, player, onAnswer, feedback, setCheckable, auto
       <div className="st-wo-bank" ref={bankRef}>
         <TileBank tiles={bankTiles} onTap={tapPlace} disabled={graded} label={tr('Word bank', '詞語庫')} showReading={reading} />
       </div>
+      <p className="st-wo-repeat" role="status" aria-live="polite" data-testid="wo-repeat">
+        {repeat ? tr('You already tried this answer. Move some words first.', '這個答案已經試過了，先調整一下詞的位置吧。') : ''}
+      </p>
       {inline && !graded && (
         <button type="button" className="primary st-check" disabled={order.length === 0} onClick={stableCheck}>{tr('Check', '檢查')}</button>
       )}
