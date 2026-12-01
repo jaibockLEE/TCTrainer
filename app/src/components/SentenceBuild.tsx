@@ -44,6 +44,10 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
   const [announce, setAnnounce] = useState('')
   const [check, setCheck] = useState<{ ready: boolean; check: () => void }>({ ready: false, check: () => {} })
   const [celebration, setCelebration] = useState<Completion | null>(null)
+  // The daily-goal celebration waits for the end of the session (the "All done" screen), never mid-session; leaving early
+  // with ✕ shows it on the way out, so it is never lost (checkDayComplete records the day once).
+  const [leaving, setLeaving] = useState(false)
+  const exit = () => { if (celebration) setLeaving(true); else onDone() }
   const [recap, setRecap] = useState<DailyProgress | null>(null)
   const [loadingMore, setLoadingMore] = useState(false)
   const [noMore, setNoMore] = useState(false)
@@ -182,9 +186,9 @@ export function SentenceBuild({ onDone }: { onDone: () => void }) {
   const pct = Math.round((at / items.length) * 100)
   return (
     <div className="guided sb">
-      {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
+      {celebration && leaving && <Celebration completion={celebration} onClose={() => { setCelebration(null); onDone() }} />}
       <header className="gl-top">
-        <button type="button" className="ghost gl-exit" onClick={onDone} aria-label={STUDY.endSession}>✕</button>
+        <button type="button" className="ghost gl-exit" onClick={exit} aria-label={STUDY.endSession}>✕</button>
         <FireBar pct={pct} streak={streak} label={tr('Sentences progress', '句子練習的進度')} />
         <span className="count sb-count">{STUDY.left(items.length - at)}</span>
       </header>

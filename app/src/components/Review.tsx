@@ -105,6 +105,10 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
   /** Cards already graded (by object: a card that comes back later in the session is a new object). */
   const graded = useRef(new WeakSet<StudyCard>())
   const [celebration, setCelebration] = useState<Completion | null>(null)
+  // The daily-goal celebration waits for the end of the session (the "All done" screen), never mid-session; leaving early
+  // with ✕ shows it on the way out, so it is never lost (checkDayComplete records the day once).
+  const [leaving, setLeaving] = useState(false)
+  const exit = () => { if (celebration) setLeaving(true); else onDone() }
   /** Today's goal after the set, shown on the "All done" screen. */
   const [recap, setRecap] = useState<DailyProgress | null>(null)
   /** Right answers in a row in this session, and the latest celebration of five (ComboBadge). */
@@ -219,9 +223,9 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
     const lessonWord = STUDY.bookLesson(sentence.lesson.book, sentence.lesson.lesson)
     return (
       <section className="review">
-        {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
+        {celebration && leaving && <Celebration completion={celebration} onClose={() => { setCelebration(null); onDone() }} />}
         <header className="review-head">
-          <button className="ghost" onClick={onDone} aria-label={STUDY.endSession}>✕</button>
+          <button className="ghost" onClick={exit} aria-label={STUDY.endSession}>✕</button>
           <h1 className="review-title">{title}</h1>
           <span className="count">{STUDY.left(sentences.length)}</span>
         </header>
@@ -274,9 +278,9 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
 
   return (
     <section className="review">
-      {celebration && <Celebration completion={celebration} onClose={() => setCelebration(null)} />}
+      {celebration && leaving && <Celebration completion={celebration} onClose={() => { setCelebration(null); onDone() }} />}
       <header className="review-head">
-        <button className="ghost" onClick={onDone} aria-label={STUDY.endSession}>✕</button>
+        <button className="ghost" onClick={exit} aria-label={STUDY.endSession}>✕</button>
         <h1 className="review-title">{title}</h1>
         <span className="count">{STUDY.left(queue.length + sentences.length)}</span>
       </header>

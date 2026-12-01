@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-11-30",
+    "title": "Goal celebrations wait for the end",
+    "items": [
+      "Reaching your daily goal in the middle of a practice session no longer interrupts you: the celebration shows when the session ends.",
+      "If you leave a session early, it shows as you leave, so you never miss it."
+    ],
+    "zh": {
+      "title": "達成目標的慶祝等到最後",
+      "items": [
+        "在練習途中達成每日目標，不會再打斷你；慶祝畫面會在練習結束時出現。",
+        "如果提早離開練習，會在離開時出現，不會錯過。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-24",
     "title": "Tidier pinyin and microphone bar",
     "items": [
