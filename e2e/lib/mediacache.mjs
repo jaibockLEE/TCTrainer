@@ -48,9 +48,11 @@ export async function mediaCache() {
     check('lesson opens: its recording is fetched in the background and kept', keys.includes(track), `${keys.length} kept`)
     check('lesson opens: recordings of the words it teaches are kept too', keys.some((p) => warmWordRe.test(p)), keys.filter((p) => warmWordRe.test(p)).length + ' words')
     check(`lesson opens: the lesson file is kept after its first use (lessons/${T.id}.json)`, keys.includes(`/lessons/${T.id}.json`))
+    // The player's own byte-range request of a big file goes to the network meanwhile (no slower first play; mediaCache.ts
+    // waitForDownload), but the whole file is downloaded exactly once although the player and the warm-up both asked.
     const trackHits = log.filter((l) => l.path === track)
-    check('the recording is downloaded once, whole (no byte range), though the player and the warm-up both asked',
-      trackHits.length === 1 && !trackHits[0].range, JSON.stringify(trackHits))
+    check('the recording is downloaded whole exactly once (any other request for it is the player\'s byte range)',
+      trackHits.filter((l) => !l.range).length === 1 && trackHits.every((l) => !l.range || /^bytes=/.test(l.range)), JSON.stringify(trackHits))
     check('a lesson opened once does not count as a saved book', !(await page.evaluate((name) => {
       const d = [...document.querySelectorAll('details.book')].find((x) => x.querySelector('.book-name')?.textContent.trim() === name)
       return !!d?.querySelector('.offline-chip.done')

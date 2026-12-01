@@ -39,17 +39,33 @@ export function mediaKey(url: string, base?: string): string {
   return u.origin + u.pathname
 }
 
-/** Revision of every file listed in books.json, keyed by absolute URL (`absolute` turns 'audio/x.mp3' into one). */
-export function bookRevisions(books: unknown, absolute: (path: string) => string): Map<string, string> {
-  const out = new Map<string, string>()
+export interface BookFileInfo { rev: string; bytes: number }
+
+/** Revision and size of every file listed in books.json, keyed by absolute URL (`absolute` turns 'audio/x.mp3' into one). */
+export function bookRevisions(books: unknown, absolute: (path: string) => string): Map<string, BookFileInfo> {
+  const out = new Map<string, BookFileInfo>()
   const list = (books as { books?: { files?: unknown[] }[] } | null)?.books
   if (!Array.isArray(list)) return out
   for (const pack of list) {
     for (const f of Array.isArray(pack?.files) ? pack.files : []) {
-      if (Array.isArray(f) && typeof f[0] === 'string' && typeof f[1] === 'string') out.set(absolute(f[0]), f[1])
+      if (Array.isArray(f) && typeof f[0] === 'string' && typeof f[1] === 'string') {
+        out.set(absolute(f[0]), { rev: f[1], bytes: typeof f[2] === 'number' ? f[2] : 0 })
+      }
     }
   }
   return out
+}
+
+/**
+ * Files up to this size are worth waiting for on a first request (the whole file, then the answer: a word clip is
+ * ~11 KB). A byte range of a bigger file (a lesson recording, 0.1-1 MB) goes to the network at once while the whole
+ * file is stored in the background, so the first play is never slower than without the cache.
+ */
+export const WAIT_MAX_BYTES = 128 * 1024
+
+/** Whether a first request should wait for the whole-file download (true) or go to the network meanwhile (false). */
+export function waitForDownload(ranged: boolean, bytes: number | undefined): boolean {
+  return !ranged || (bytes !== undefined && bytes > 0 && bytes <= WAIT_MAX_BYTES)
 }
 
 /** A byte range resolved against the file size; 'unsatisfiable' answers 416; null means the whole file. */

@@ -10,8 +10,8 @@ import type { SwMessage } from './lib/sw-messages'
 import { db } from './lib/db'
 import { dailyReminder, weeklySummary, type NotificationText } from './lib/digest'
 import {
-  bookRevisions, evictions, isBookFile, mediaKey, parseRange, REV_HEADER, RUNTIME_INDEX, RUNTIME_MAX_BYTES, RUNTIME_MEDIA, WARM_MAX,
-  type RuntimeEntry,
+  bookRevisions, evictions, waitForDownload, isBookFile, mediaKey, parseRange, REV_HEADER, RUNTIME_INDEX, RUNTIME_MAX_BYTES, RUNTIME_MEDIA, WARM_MAX,
+  type BookFileInfo, type RuntimeEntry,
 } from './lib/mediaCache'
 
 declare const self: ServiceWorkerGlobalScope & {
@@ -211,14 +211,14 @@ const serve = async (request: Request, response: Response) =>
 // --- Book files kept after their first use (the design is in lib/mediaCache.ts) ---
 
 /** Revision of every book file, from the books.json this version installed (empty while unknown: nothing is stored then). */
-let revisions: Promise<Map<string, string>> | null = null
-function bookRevs(): Promise<Map<string, string>> {
+let revisions: Promise<Map<string, BookFileInfo>> | null = null
+function bookRevs(): Promise<Map<string, BookFileInfo>> {
   revisions ??= (async () => {
     const r = await (await caches.open(CACHE)).match(absolute('books.json'))
-    const map = r ? bookRevisions(await r.json(), absolute) : new Map<string, string>()
+    const map = r ? bookRevisions(await r.json(), absolute) : new Map<string, BookFileInfo>()
     if (!map.size) revisions = null // try again next time
     return map
-  })().catch(() => { revisions = null; return new Map<string, string>() })
+  })().catch(() => { revisions = null; return new Map<string, BookFileInfo>() })
   return revisions
 }
 
@@ -282,9 +282,11 @@ function download(key: string, low = false): Promise<boolean> {
   let running = downloads.get(key)
   if (!running) {
     running = (async () => {
-      const rev = (await bookRevs()).get(key)
+      const rev = (await bookRevs()).get(key)?.rev
       if (!rev) return false
-      const init: RequestInit & { priority?: string } = { credentials: 'same-origin' }
+      // no-store: this cache keeps the file; writing the browser's HTTP cache too would only lock the entry, so the
+      // player's own byte-range request for the same file (sent to the network meanwhile) would wait for this download.
+      const init: RequestInit & { priority?: string } = { credentials: 'same-origin', cache: 'no-store' }
       if (low) init.priority = 'low'
       const response = await fetch(key, init)
       // Only a complete, ordinary answer is kept (no 206 part, error page or opaque response).
@@ -310,7 +312,7 @@ function download(key: string, low = false): Promise<boolean> {
 async function stored(key: string): Promise<{ fresh?: Response; stale?: Response }> {
   const hit = await (await caches.open(RUNTIME_MEDIA)).match(key)
   if (!hit) return {}
-  const rev = (await bookRevs()).get(key)
+  const rev = (await bookRevs()).get(key)?.rev
   return !rev || hit.headers.get(REV_HEADER) === rev ? { fresh: hit } : { stale: hit }
 }
 
@@ -331,7 +333,9 @@ async function bookFile(event: FetchEvent, key: string): Promise<Response> {
   }
   const done = download(key)
   event.waitUntil(done)
-  const ok = await Promise.race([done, new Promise<'slow'>((r) => setTimeout(() => r('slow'), DOWNLOAD_WAIT_MS))])
+  // A byte range of a big file (a lesson recording) goes to the network at once; the whole file is stored meanwhile.
+  const wait = waitForDownload(request.headers.has('range'), (await bookRevs()).get(key)?.bytes)
+  const ok = wait ? await Promise.race([done, new Promise<'slow'>((r) => setTimeout(() => r('slow'), DOWNLOAD_WAIT_MS))]) : 'slow'
   if (ok === true) {
     const hit = await (await caches.open(RUNTIME_MEDIA)).match(key)
     if (hit) return serve(request, hit)

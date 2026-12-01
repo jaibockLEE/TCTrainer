@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { bookRevisions, evictions, isBookFile, Lru, mediaKey, parseRange, RUNTIME_MAX_BYTES, RUNTIME_MEDIA, warmAllowed } from './mediaCache'
+import { bookRevisions, evictions, isBookFile, Lru, mediaKey, parseRange, RUNTIME_MAX_BYTES, RUNTIME_MEDIA, WAIT_MAX_BYTES, waitForDownload, warmAllowed } from './mediaCache'
 
 describe('mediaKey', () => {
   it('drops query and fragment and resolves relative paths', () => {
@@ -30,9 +30,9 @@ describe('bookRevisions', () => {
       { book: 1, files: [['audio/a.mp3', 'r1', 10], ['hanzi/好.json', 'r2', 5]] },
       { book: 2, files: [['lessons/2-1.json', 'r3', 7]] },
     ] }, abs)
-    expect(map.get('https://x.test/audio/a.mp3')).toBe('r1')
-    expect(map.get('https://x.test/hanzi/%E5%A5%BD.json')).toBe('r2')
-    expect(map.get('https://x.test/lessons/2-1.json')).toBe('r3')
+    expect(map.get('https://x.test/audio/a.mp3')).toEqual({ rev: 'r1', bytes: 10 })
+    expect(map.get('https://x.test/hanzi/%E5%A5%BD.json')?.rev).toBe('r2')
+    expect(map.get('https://x.test/lessons/2-1.json')).toEqual({ rev: 'r3', bytes: 7 })
     expect(map.size).toBe(3)
   })
   it('ignores malformed input', () => {
@@ -119,5 +119,19 @@ describe('Lru', () => {
     expect(lru.delete('b')).toBe(true)
     expect(lru.has('b')).toBe(false)
     expect(lru.get('missing')).toBeUndefined()
+  })
+})
+
+describe('waitForDownload', () => {
+  it('a whole-file request waits for the one download', () => {
+    expect(waitForDownload(false, 800_000)).toBe(true)
+    expect(waitForDownload(false, undefined)).toBe(true)
+  })
+  it('a byte range of a small file (word clip) waits; of a big or unknown file goes to the network meanwhile', () => {
+    expect(waitForDownload(true, 11_232)).toBe(true)
+    expect(waitForDownload(true, WAIT_MAX_BYTES)).toBe(true)
+    expect(waitForDownload(true, WAIT_MAX_BYTES + 1)).toBe(false)
+    expect(waitForDownload(true, 807_037)).toBe(false)
+    expect(waitForDownload(true, undefined)).toBe(false)
   })
 })
