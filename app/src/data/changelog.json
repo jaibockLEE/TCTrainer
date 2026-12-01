@@ -1,6 +1,31 @@
 [
   {
     "date": "2026-11-30",
+    "title": "Hear the answer, right or wrong",
+    "items": [
+      "Every answer now plays its right or wrong sound, then says the Chinese, whether you got it right or not.",
+      "Questions about a dialogue now say the lines they asked about after you answer.",
+      "The speech waits until the sound has finished, so the two never overlap.",
+      "Tapping Continue or Next stops the speech, so it never runs into the next question.",
+      "A speaking answer that only earns part of the points now plays the soft \"not quite\" sound instead of nothing.",
+      "Translation and word order questions have a play button on the answer to hear the sentence again.",
+      "Writing practice says the word after you finish when \"Say the word or sentence after you answer\" is on."
+    ],
+    "zh": {
+      "title": "不論答對答錯，都會聽到答案",
+      "items": [
+        "每次作答都會先播放答對或答錯的音效，再唸出中文，不論你答對還是答錯。",
+        "對話理解題作答後，會唸出題目問到的那幾句。",
+        "唸讀會等音效播完才開始，兩者不會重疊。",
+        "點「繼續」或「下一題」會停止唸讀，不會跟下一題的聲音混在一起。",
+        "口說只拿到部分分數時，現在會播放輕柔的「差一點」音效，而不是沒有聲音。",
+        "翻譯題和排列句子題的答案旁有播放按鈕，可以再聽一次句子。",
+        "開啟「作答後唸出單字或句子」時，寫字練習寫完後會唸出這個字。"
+      ]
+    }
+  },
+  {
+    "date": "2026-11-30",
     "title": "Goal celebrations wait for the end",
     "items": [
       "Reaching your daily goal in the middle of a practice session no longer interrupts you: the celebration shows when the session ends.",

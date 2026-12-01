@@ -5,7 +5,7 @@ import { gradeSpeakLine, type SpeakResponse, type Verdict } from '../../lib/less
 import type { ExerciseStep } from '../../lib/lesson/steps'
 import type { SentenceItem } from '../../lib/sentences'
 import { SpeakLine } from '../lesson/steps/SpeakLine'
-import { speakAnswer } from '../../lib/lesson/answerAudio'
+import { SPEAK_AFTER_SFX_MS, speakAnswer } from '../../lib/lesson/answerAudio'
 import { ContinueButton } from './common'
 import { tr } from '../../lib/i18n'
 import { STUDY } from '../../lib/l10n/study'
@@ -50,10 +50,10 @@ export function SpeakSentence({ item, onFinish, onSkip }: {
     sounded.current = verdict
     playSfx(verdict.correct ? 'correct' : 'wrong')
   }, [verdict])
-  // Once graded, say the line again (after the verdict), like every other exercise.
+  // Once graded, say the line again after the verdict sound (right, partial or wrong), like every other exercise; Next stops it.
   useEffect(() => {
     if (!verdict || !player) return
-    const t = setTimeout(() => speakAnswer(step, lesson, player), 450)
+    const t = setTimeout(() => speakAnswer(step, lesson, player), SPEAK_AFTER_SFX_MS)
     return () => { clearTimeout(t); player.stop() }
   }, [verdict, player, step, lesson])
 

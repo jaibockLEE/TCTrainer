@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { playWord } from '../../lib/audio'
 import { playSfx } from '../../lib/sfx'
 import { displayPinyin, meaningOptions, pinyinTilesFor } from '../../lib/distractors'
 import { gradeChoice } from '../../lib/grading'
@@ -7,7 +6,7 @@ import { gradePinyinBuild, PICK_FAULT_NOTE, type Built, type PickFault } from '.
 import { useChoiceKeys } from '../lesson/steps/common'
 import { PinyinBuild } from '../PinyinBuild'
 import { ALMOST } from '../../lib/labels'
-import { ContinueButton, NextButton, WordAnswer, type ExerciseProps } from './common'
+import { ContinueButton, NextButton, useSayWordAfterVerdict, WordAnswer, type ExerciseProps } from './common'
 import { tr } from '../../lib/i18n'
 import { PINYIN_PICK_ZH } from '../../lib/l10n/study'
 
@@ -24,11 +23,12 @@ export function Choice({ card, word, onGrade }: ExerciseProps) {
   const [shownAt] = useState(() => Date.now())
   const [answerMs, setAnswerMs] = useState(0)
 
-  /** The right/wrong sound at once (as in a lesson), then the word said once the chime is over. */
+  /** The right/wrong sound at once (as in a lesson), then the word said once the sound is over (right or wrong). */
+  const sayWord = useSayWordAfterVerdict(word)
   const announce = useCallback((ok: boolean) => {
     playSfx(ok ? 'correct' : 'wrong')
-    setTimeout(() => playWord(word), 450)
-  }, [word])
+    sayWord()
+  }, [sayWord])
 
   const pick = useCallback((i: number) => {
     if (picked !== null) return

@@ -16,7 +16,7 @@ import { SpeechResult } from '../SpeechResult'
 import { WordCheckNotice } from '../WordCheckNotice'
 import { useSpeechDenied } from '../../lib/wordCheck'
 import { ToneChart } from '../ToneChart'
-import { AnswerButtons, ContinueButton, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
+import { AnswerButtons, ContinueButton, NextButton, useSayWordAfterVerdict, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
 import { tr } from '../../lib/i18n'
 import { STUDY } from '../../lib/l10n/study'
 
@@ -117,7 +117,6 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
       setClip(url)
       setPhase('review')
       setTones({ status: 'analyzing' })
-      playWord(word)
       const modelUrl = await recordingUrl(word).catch(() => null)
       const [learner, model] = await Promise.all([
         analyzeLearner(blob, word.pinyin, toneStrictness).catch(() => null),
@@ -189,8 +188,19 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const give = (g: Grade) => onGrade(g, partial ? { partialCredit: true } : undefined)
   const judgedWrong = autoGrade === Rating.Again
   const checking = tones.status === 'analyzing' || heard === 'listening'
-  // The verdict sound when the app's grade is known (partial credit is calm: no sound).
-  useVerdictSound(checking ? undefined : grade, partial)
+  // The verdict sound when the app's grade is known. Partial credit is not a pass: the soft "not quite" (as the lesson's
+  // partial-credit sheet), never silence, so every checked recording is answered by a sound.
+  useVerdictSound(checking ? undefined : grade, partial ? 'wrong' : undefined)
+  // Then the model word, once per recording: after the verdict sound when the app could judge it (right or wrong alike),
+  // at once when only the learner can say how it went (nothing to wait for). Next stops it.
+  const sayWord = useSayWordAfterVerdict(word)
+  const saidFor = useRef(0)
+  useEffect(() => {
+    if (phase !== 'review' || !clip || checking || saidFor.current === attempts) return
+    saidFor.current = attempts
+    if (autoGrade !== undefined) sayWord()
+    else playWord(word)
+  }, [phase, clip, checking, attempts, autoGrade, sayWord, word])
   const gradedSyllables = expected.filter((e) => e.tone !== 5).length
 
   return (

@@ -2,8 +2,8 @@
 // and the feedback sheet that follows each graded answer.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useFit } from '../../lib/useFit'
-import { playWord, stopAudio } from '../../lib/audio'
-import { speakAnswer } from '../../lib/lesson/answerAudio'
+import { stopAudio } from '../../lib/audio'
+import { replayAnswer, SPEAK_AFTER_SFX_MS, speakAnswer } from '../../lib/lesson/answerAudio'
 import { getSettings } from '../../lib/settings'
 import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
@@ -14,14 +14,11 @@ import type { ExerciseStep } from '../../lib/lesson/steps'
 import { repeatsAtOnce } from '../../lib/lesson/runner'
 import { answerPinyin } from '../../lib/lesson/tiles'
 import type { LessonFile } from '../../lib/lesson/types'
-import { WORDS_BY_ID } from '../../lib/vocab'
 import { FireBar } from '../FireBar'
 import { Reading } from '../Reading'
 import { Hearts } from './Hearts'
-import { findLine, Mixed, segsText } from './steps/common'
+import { findLine, Mixed } from './steps/common'
 
-/** Let the chime finish before the answer is spoken. */
-const CHIME_MS = 350
 /** Match-pairs: the last word was spoken at the tap; delay the verdict sound until it is done. */
 const AFTER_WORD_MS = 700
 
@@ -110,23 +107,6 @@ export function StepFrame({ progress, streak = 0, mistakes, maxHearts, showHeart
 
 // ---- feedback ----------------------------------------------------------------
 
-/** What to play again on the feedback sheet, or null when the step has no sound. */
-function replayFor(step: ExerciseStep, lesson: LessonFile, player: ClipPlayer): (() => void) | null {
-  const line = 'lineId' in step ? findLine(lesson, step.lineId) : undefined
-  const say = (ref: Parameters<ClipPlayer['play']>[0], text: string) => () => { player.play(ref, text).catch(() => {}) }
-  switch (step.type) {
-    case 'listen-pick': return say(step.audio ?? line?.audio, step.tts ?? line?.tts ?? step.options[step.answerIndex].hanzi)
-    case 'cloze': return say(step.audio ?? line?.audio, step.tts ?? line?.tts ?? segsText(step.segs))
-    case 'speak-line': return say(step.audio ?? line?.audio, step.tts ?? line?.tts ?? step.hanzi)
-    case 'word-order': return 'audio' in step.prompt ? say(step.prompt.audio, step.prompt.tts ?? segsText(step.answer)) : null
-    case 'vocab-choice': {
-      const w = WORDS_BY_ID.get(step.wordId)
-      return w ? () => { playWord(w) } : null
-    }
-    default: return null
-  }
-}
-
 function Expected({ step, verdict, lesson }: { step: ExerciseStep; verdict: Verdict; lesson: LessonFile }) {
   if (step.type === 'vocab-choice' && step.mode.endsWith('pinyin')) return <Reading pinyin={verdict.expected} />
   if (step.type === 'cloze') {
@@ -191,7 +171,7 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
 }) {
   const button = useRef<HTMLButtonElement>(null)
   const shownAt = useRef(0)
-  const replay = replayFor(step, lesson, player)
+  const replay = replayAnswer(step, lesson, player)
 
   useEffect(() => {
     shownAt.current = Date.now()
@@ -211,10 +191,10 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // After the short chime, say the word / sentence (right or wrong answer). Leaving the sheet
-  // (Continue, Escape, a new step) cancels it and silences anything still playing.
+  // Once the verdict sound is over, say the word / sentence (right or wrong answer alike: lib/lesson/answerAudio.ts).
+  // Leaving the sheet (Continue, Escape, a new step) cancels it and silences anything still playing.
   useEffect(() => {
-    const t = setTimeout(() => speakAnswer(step, lesson, player), CHIME_MS)
+    const t = setTimeout(() => speakAnswer(step, lesson, player), SPEAK_AFTER_SFX_MS)
     return () => { clearTimeout(t); player.stop(); stopAudio() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

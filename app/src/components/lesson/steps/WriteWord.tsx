@@ -8,6 +8,7 @@
 import type HanziWriter from 'hanzi-writer'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { playWord, stopAudio } from '../../../lib/audio'
+import { SPEAK_AFTER_SFX_MS } from '../../../lib/lesson/answerAudio'
 import type { WriteCharResult } from '../../../lib/lesson/runner'
 import type { WriteStep } from '../../../lib/lesson/steps'
 import { getSettings, useSettings } from '../../../lib/settings'
@@ -270,11 +271,11 @@ const mistakesLine = (r: WriteCharResult) => { const m = mistakesOf(r); return m
 export function WriteSheet({ results, onContinue }: { results: WriteCharResult[]; onContinue: () => void }) {
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => { button.current?.focus({ preventScroll: true }) }, [])
-  // Say the word once the sheet shows (the lesson's "say the word after you answer" setting).
+  // Say the word once the sheet's verdict sound is over (the "say the word after you answer" setting), qualified or not.
   useEffect(() => {
     const w = WORDS_BY_ID.get(results[0]?.wordId ?? '')
     if (!w || !getSettings().speakCorrect) return
-    const t = setTimeout(() => { playWord(w)?.catch?.(() => {}) }, 300)
+    const t = setTimeout(() => { playWord(w)?.catch?.(() => {}) }, SPEAK_AFTER_SFX_MS)
     return () => { clearTimeout(t); stopAudio() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

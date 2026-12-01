@@ -4,7 +4,7 @@ import { playSfx } from '../../lib/sfx'
 import { hanziOptions, meaningOptions } from '../../lib/distractors'
 import { gradeChoice } from '../../lib/grading'
 import { useChoiceKeys } from '../lesson/steps/common'
-import { NextButton, WordAnswer, type ExerciseProps } from './common'
+import { NextButton, useSayWordAfterVerdict, WordAnswer, type ExerciseProps } from './common'
 import { tr } from '../../lib/i18n'
 import { STUDY } from '../../lib/l10n/study'
 
@@ -25,6 +25,8 @@ export function CheckedCard({ card, word, onGrade }: ExerciseProps) {
   const [shownAt] = useState(() => Date.now())
   const [answerMs, setAnswerMs] = useState(0)
   const correct = picked === answer
+  // After the right/wrong sound the word is said (right or wrong), stopped by Next.
+  const sayWord = useSayWordAfterVerdict(word)
 
   useEffect(() => {
     if (listening) playWord(word)
@@ -36,8 +38,8 @@ export function CheckedCard({ card, word, onGrade }: ExerciseProps) {
     setAnswerMs(Date.now() - shownAt)
     const ok = options[i] === answer
     playSfx(ok ? 'correct' : 'wrong')
-    setTimeout(() => playWord(word), 450)
-  }, [picked, options, answer, shownAt, word])
+    sayWord()
+  }, [picked, options, answer, shownAt, sayWord])
   useChoiceKeys(options.length, picked === null, pick)
 
   const prompt = recall

@@ -1,11 +1,12 @@
-import { useCallback, useEffect, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, type ReactNode } from 'react'
 import type { Grade } from 'ts-fsrs'
-import { playWord } from '../../lib/audio'
+import { playWord, stopAudio } from '../../lib/audio'
+import { speakWordAfterSfx } from '../../lib/lesson/answerAudio'
 import type { StudyCard } from '../../lib/db'
 import { describeInterval } from '../../lib/grading'
 import { sfxForGrade } from '../../lib/practiceSfx'
 import { getSettings } from '../../lib/settings'
-import { playSfx } from '../../lib/sfx'
+import { playSfx, type Sfx } from '../../lib/sfx'
 import { nextReviewIn, type RateOptions } from '../../lib/srs'
 import type { Word } from '../../lib/vocab'
 import { Reading } from '../Reading'
@@ -19,11 +20,27 @@ export interface ExerciseProps {
   onGrade: (grade: Grade, opts?: RateOptions) => void
 }
 
-/** Plays the right/wrong sound once the app's grade for the answer is known (the verdict is on screen), like the lesson's feedback sheet. */
-export function useVerdictSound(grade: Grade | undefined, silent = false) {
+/**
+ * Plays the right/wrong sound once the app's grade for the answer is known (the verdict is on screen), like the lesson's
+ * feedback sheet. `as` replaces the grade's own sound (partial credit on a speaking answer: 'wrong', it is not a pass).
+ */
+export function useVerdictSound(grade: Grade | undefined, as?: Sfx) {
   useEffect(() => {
-    if (grade !== undefined && !silent) playSfx(sfxForGrade(grade))
-  }, [grade, silent])
+    if (grade !== undefined) playSfx(as ?? sfxForGrade(grade))
+  }, [grade, as])
+}
+
+/**
+ * Says the word once an answer's right/wrong sound is over, right or wrong alike ("Say the word or sentence after you
+ * answer" setting; rule in lib/lesson/answerAudio.ts). Next (the exercise unmounts) cancels it and stops it if it plays.
+ */
+export function useSayWordAfterVerdict(word: Word): () => void {
+  const cancel = useRef<() => void>(() => {})
+  useEffect(() => () => { cancel.current(); stopAudio() }, [])
+  return useCallback(() => {
+    cancel.current()
+    cancel.current = speakWordAfterSfx(word)
+  }, [word])
 }
 
 /** When the word comes back, in words, for the grade the app gave. */

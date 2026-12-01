@@ -29,7 +29,7 @@ function steps(lesson) {
 }
 
 /** A saved run of lesson 1-1 about to ask `queue` (built on the shape of a real saved run). */
-function seededRow(template, queue) {
+export function seededRow(template, queue) {
   const bytes = env.index.find((l) => l.id === LESSON)?.bytes
   const state = {
     ...template.snapshot.state, phase: 'practice', plan: queue, queue, current: queue[0], status: 'asking', verdict: null, almostUsed: false,
@@ -74,13 +74,17 @@ const playLine = (page, lineId) => page.evaluate((lineId) => new Promise((res) =
   }, 25)
 }), lineId)
 
-/** Answers with choice i; returns the sound effects heard (first tone of each, window.__sfx) from the tap on. */
-async function answer(page, i) {
+/**
+ * Answers with choice i; returns the sound effects heard (first tone of each, window.__sfx) from the tap on. `onSheet` runs as
+ * soon as the feedback sheet shows (before the answer's own speech starts, SPEAK_AFTER_SFX_MS later).
+ */
+async function answer(page, i, onSheet = async () => {}) {
   const at = await page.evaluate(() => window.__sfx.length)
   const b = (await page.$$('.st-choices .choice'))[i]
   await b.evaluate((e) => e.scrollIntoView({ block: 'center' }))
   await b.click()
   await page.waitForSelector('.gl-sheet', { timeout: 5000 })
+  await onSheet()
   await wait(250) // the sound may wait for the audio context to resume (lib/sfx.ts)
   return page.evaluate((n) => window.__sfx.slice(n), at)
 }
@@ -126,7 +130,7 @@ async function shots(page, name) {
 }
 
 /** Opens lesson 1-1 from its saved run (Resume) in the given page; Chinese UI finds the rows by their numbers. */
-async function resume(page, ready = '[data-testid=snippet]') {
+export async function resume(page, ready = '[data-testid=snippet]') {
   await page.evaluate(() => { const t = document.getElementById('study-tab-lessons'); if (t && t.getAttribute('aria-selected') !== 'true') t.click() })
   await page.waitForSelector('details.book')
   await page.evaluate(() => {
@@ -141,7 +145,7 @@ async function resume(page, ready = '[data-testid=snippet]') {
   await nap(page, 100, 300)
 }
 
-async function seed(page, row, { zh = false } = {}) {
+export async function seed(page, row, { zh = false } = {}) {
   await page.goto(env.base + '/', { waitUntil: 'load' })
   await page.waitForSelector('details.book')
   // The browser context is shared: a page before this one may have left the Chinese interface set.
@@ -248,8 +252,9 @@ export async function comprehensionSnippetChecks(ctx, template) {
     await page.click('.st-snip-playall')
     await page.waitForFunction(() => !!document.querySelector('.st-snip-line.st-snip-active') && [...(window.__media ?? [])].some((m) => String(m.src).includes('lessons/audio') && !m.paused), { timeout: 8000 }).catch(() => {})
     const before = await snippetPlaying(page)
-    const heardWho = await answer(page, who.answerIndex)
-    const after = await snippetPlaying(page)
+    // (read the moment the sheet shows: half a second later the sheet says the asked line again, on purpose)
+    let after = null
+    const heardWho = await answer(page, who.answerIndex, async () => { after = await snippetPlaying(page) })
     check('comprehension: answering while the lines play stops them (no line marked, recording paused)',
       !!before.active && before.audio && !after.active && !after.audio && after.pressed === 'false', JSON.stringify({ before, after }))
     check('comprehension: answering mid-play still makes the answer sound', heardWho[0] === CORRECT, JSON.stringify(heardWho))
@@ -286,7 +291,7 @@ export async function comprehensionSnippetChecks(ctx, template) {
 // ---- word order: "Show text (no XP)" on the listening one, and "right words, wrong order" ----------------------------
 
 /** A listening word-order step of lesson 1-1 (as generate.ts orderAudio makes it) and the reported 刷卡 / 信用卡 sentence. */
-function orderSteps(lesson) {
+export function orderSteps(lesson) {
   const lines = lesson.dialogues.flatMap((d) => d.lines)
   const l = lines.find((x) => x.audio && (x.segs ?? []).filter((s) => s.p).length >= 3 && x.segs.some((s) => !s.p))
   const answer = l.segs.map((s) => ({ h: s.h, p: s.p }))
@@ -305,7 +310,7 @@ function orderSteps(lesson) {
 }
 
 /** Taps the bank tiles giving the texts `seq` in order, then Check. */
-async function place(page, step, seq) {
+export async function place(page, step, seq) {
   const bank = (await page.$$('.st-tiles'))[1]
   const kids = await bank.$$(':scope > *')
   const used = new Set()

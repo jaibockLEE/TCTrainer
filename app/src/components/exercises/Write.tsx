@@ -10,8 +10,7 @@ import { Reading } from '../Reading'
 import { createWriter, loadStrokes, writerSize } from './hanziWriter'
 import { strokeLeniency } from '../../lib/strokeAllowance'
 import { hiddenCharLabel, mistakesText, perCharMistakes, revealChar, type WriteView } from './writeReveal'
-import { useSettings } from '../../lib/settings'
-import { AnswerButtons, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
+import { AnswerButtons, NextButton, useSayWordAfterVerdict, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
 import { tr } from '../../lib/i18n'
 import { STUDY } from '../../lib/l10n/study'
 
@@ -158,16 +157,15 @@ export function Write({ card, word, onGrade }: ExerciseProps) {
   const anyHelped = first.some((r) => r.helped)
   const perChar = perCharMistakes(results)
 
-  // Once the word is written, say it (after the verdict chime), like every other exercise.
-  const { autoplay } = useSettings()
+  // Once the word is written, say it after the verdict sound, right or wrong, like every other exercise (the "Say the
+  // word or sentence after you answer" setting, lib/lesson/answerAudio.ts); Next stops it.
+  const sayWord = useSayWordAfterVerdict(word)
   const saidFor = useRef(-1)
   useEffect(() => {
     if (!done || saidFor.current === rep) return
     saidFor.current = rep
-    if (!autoplay) return
-    const t = setTimeout(() => { playWord(word)?.catch?.(() => {}) }, 450)
-    return () => clearTimeout(t)
-  }, [done, rep, autoplay, word])
+    sayWord()
+  }, [done, rep, sayWord])
 
   const reason = (c: string): string => {
     if (modes[c] === 'guided') return chosen[c] ? tr('You chose the guide. That is always a good way to practice.', '你選了描字格。這一直都是很好的練習方式。') : tr('The guide is on while this character settles in.', '在你熟悉這個字之前，會先顯示描字的筆畫。')

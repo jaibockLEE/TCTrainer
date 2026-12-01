@@ -9,6 +9,7 @@ import { practiceSounds } from './practicesfx.mjs'
 import { pinyinPick } from './pinyinpick.mjs'
 import { lessonChinese } from './lessonzh.mjs'
 import { comprehensionSnippetChecks, wordOrderChecks } from './comprehension.mjs'
+import { answerAudioChecks } from './answeraudio.mjs'
 import { badgePlaced, tierOf } from './streak.mjs'
 
 // ---- dialogue + audio checks -----------------------------------------------------
@@ -626,6 +627,8 @@ await page.click('.guided-card .primary')
   await comprehensionSnippetChecks(ctx, speakRow)
   // The listening word order's "Show text (no XP)", and right words in the wrong order getting "So close!".
   await wordOrderChecks(ctx, speakRow)
+  // After every graded answer: one right/wrong sound, then the line / word said (right or wrong), stopped by Continue.
+  await answerAudioChecks(ctx, speakRow)
   // A fresh browser context: in this one the lesson's words are already known, so there would be no new-word drills.
   const fresh = await browser.createBrowserContext()
   await pinyinPick(fresh)
