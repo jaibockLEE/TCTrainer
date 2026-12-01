@@ -14,5 +14,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src/sw.ts", "src/lib/sw-messages.ts", "src/lib/db.ts", "src/lib/digest.ts", "src/lib/streak.ts"]
+  "include": ["src/sw.ts", "src/lib/sw-messages.ts", "src/lib/db.ts", "src/lib/digest.ts", "src/lib/streak.ts", "src/lib/mediaCache.ts"]
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Rating, type Grade } from 'ts-fsrs'
+import { preloadWord, warmWords } from '../lib/audio'
 import type { Skill, StudyCard } from '../lib/db'
 import type { Exercise } from '../lib/exercises'
 import { checkDayComplete, dailyProgress, type Completion, type DailyProgress } from '../lib/goal'
@@ -29,6 +30,8 @@ import { Write } from './exercises/Write'
 import { tr } from '../lib/i18n'
 import { STUDY } from '../lib/l10n/study'
 
+/** Words whose recordings are fetched ahead in a practice session: the current one and the next few. */
+const WARM_AHEAD = 5
 /** Skills whose flip card is graded by the student (a self-mark). */
 const SELF_MARKED = new Set(['recognition', 'recall', 'listening'])
 const EXERCISE: Record<Skill, (p: ExerciseProps) => ReactNode> = {
@@ -128,6 +131,16 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
   const word = card && WORDS_BY_ID.get(card.wordId)!
 
   useEffect(() => { shownAt.current = Date.now() }, [card])
+
+  // Audio ready before it is needed: the current word loaded (said after the verdict), the next few fetched in the
+  // background and kept on the device (lib/audio.ts, lib/mediaCache.ts). Asked once per word; never blocks.
+  const upcoming = queue.slice(0, WARM_AHEAD).map((c) => c.wordId).join(' ')
+  useEffect(() => {
+    if (!upcoming) return
+    const ids = upcoming.split(' ')
+    void preloadWord(ids[0])
+    void warmWords(ids)
+  }, [upcoming])
 
   /** Picks the sentences that go with a batch of word cards (speaking only; never fails the session). */
   const loadSentences = useCallback(async (batch: StudyCard[]) => {

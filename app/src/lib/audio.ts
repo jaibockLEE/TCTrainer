@@ -1,9 +1,18 @@
 // Plays a word's audio: a pre-generated recording when one exists
 // (public/audio/<wordId>.mp3, listed in public/audio/manifest.json),
 // otherwise the device's built-in Chinese voice.
+//
+// Speed: the service worker keeps every clip after its first play (lib/mediaCache.ts), and this page keeps the last
+// CLIP_ELEMENTS clip elements loaded, so a word heard again (its answer after the question, a replay) starts at once.
+// `preloadWord` loads the current question's word before the verdict asks for it; `warmWords` fetches the next few.
 import { preparePlayback } from './audioSession'
+import { Lru } from './mediaCache'
+import { warmMedia } from './prefetch'
 import { getSettings } from './settings'
 import { speakableText, WORDS_BY_ID, type Word } from './vocab'
+
+/** Loaded word-clip elements kept for replays (each ~10 KB of audio). */
+export const CLIP_ELEMENTS = 30
 
 let recorded: Set<string> | null = null
 const manifestReady = fetch(`${import.meta.env.BASE_URL}audio/manifest.json`)
@@ -13,6 +22,25 @@ const manifestReady = fetch(`${import.meta.env.BASE_URL}audio/manifest.json`)
   .catch(() => { recorded = null })
 
 let current: HTMLAudioElement | null = null
+
+/** Recently used clip elements by URL (least recently used dropped and unloaded). */
+const clips = new Lru<string, HTMLAudioElement>(CLIP_ELEMENTS, (_url, el) => {
+  if (el === current) return
+  try { el.removeAttribute('src'); el.load() } catch { /* ignore */ }
+})
+
+function clipElement(url: string): HTMLAudioElement {
+  let el = clips.get(url)
+  if (!el) {
+    el = new Audio()
+    el.preload = 'auto'
+    el.src = url
+    clips.set(url, el)
+  }
+  return el
+}
+
+const clipUrl = (id: string) => `${import.meta.env.BASE_URL}audio/${id}.mp3`
 
 export function chineseVoices(): SpeechSynthesisVoice[] {
   if (!('speechSynthesis' in window)) return []
@@ -61,7 +89,7 @@ export function hasRecording(wordId: string): boolean {
 export async function recordingUrl(word: Word): Promise<string | null> {
   await manifestReady
   const id = word.repeatOf ?? word.id
-  return hasRecording(id) ? `${import.meta.env.BASE_URL}audio/${id}.mp3` : null
+  return hasRecording(id) ? clipUrl(id) : null
 }
 
 export function speakText(text: string) {
@@ -99,8 +127,10 @@ export function speakTextAsync(text: string, rate = 0.85): Promise<void> {
 /** Plays one clip; false when it could not start, errored, or never advanced (so the caller can use the device voice). */
 function playClip(url: string): Promise<boolean> {
   return new Promise((resolve) => {
-    const a = new Audio(url)
+    // The element kept from an earlier play or preload (already loaded: starts at once), from the beginning.
+    const a = clipElement(url)
     current = a
+    try { a.currentTime = 0 } catch { /* not loaded yet: it starts at 0 anyway */ }
     let settled = false
     const finish = (ok: boolean) => {
       if (settled) return
@@ -109,6 +139,8 @@ function playClip(url: string): Promise<boolean> {
       a.removeEventListener('error', onError)
       a.removeEventListener('timeupdate', onTime)
       a.removeEventListener('ended', onEnded)
+      // A clip that failed is loaded afresh next time.
+      if (!ok && clips.get(url) === a) clips.delete(url)
       resolve(ok)
     }
     const onError = () => finish(false)
@@ -138,10 +170,36 @@ export async function playWord(word: Word | string) {
   if ('speechSynthesis' in window) speechSynthesis.cancel()
   // When the manifest could not be loaded, try the file anyway; the device voice is the fallback either way.
   if (recorded === null || hasRecording(id)) {
-    const ok = await playClip(`${import.meta.env.BASE_URL}audio/${id}.mp3`)
+    const ok = await playClip(clipUrl(id))
     if (token !== playToken || ok) return
   }
   speakText(speakableText(w))
+}
+
+/**
+ * Gets a word's recording ready to play without delay (the question on screen: its answer is said after the verdict).
+ * Loads its element (kept with the recent ones) and asks the service worker to keep the file. Never throws.
+ */
+export async function preloadWord(word: Word | string | undefined) {
+  try {
+    const w = typeof word === 'string' ? WORDS_BY_ID.get(word) : word
+    if (!w || typeof Audio === 'undefined') return
+    const id = w.repeatOf ?? w.id
+    await manifestReady
+    if (!hasRecording(id)) return
+    const url = clipUrl(id)
+    if (clips.get(url) === undefined) clipElement(url)
+    warmMedia([url])
+  } catch { /* best effort */ }
+}
+
+/** Fetches the recordings of words coming up soon in the background (no elements, no playback). Never throws. */
+export async function warmWords(wordIds: readonly string[]) {
+  try {
+    await manifestReady
+    const ids = [...new Set(wordIds.map((x) => WORDS_BY_ID.get(x)?.repeatOf ?? x))].filter(hasRecording)
+    warmMedia(ids.map(clipUrl))
+  } catch { /* best effort */ }
 }
 
 // Some browsers load voices asynchronously.

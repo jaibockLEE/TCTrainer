@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { DIST, ROOT, check, clickText, dbDump, env, errors, exists, guidedUp, nap, newPage, openLessonPage, openSettings, playRun, shot, text, wait } from './harness.mjs'
 import { startServer } from './server.mjs'
+import { mediaCache } from './mediacache.mjs'
 
 // ------------------------------------------------------------------------------------
 export async function dexie() {
@@ -226,6 +227,10 @@ export async function offline() {
     noise(before)
     await ctx.close()
   }
+  await server.close()
+
+  // --- not saved, but used once online: kept on the device (lib/mediacache.mjs) -------------------------------------
+  await mediaCache()
 }
 
 /** Offline mode makes unrelated background requests fail; report those, don't count them. */

@@ -9,6 +9,10 @@
 import type { SwMessage } from './lib/sw-messages'
 import { db } from './lib/db'
 import { dailyReminder, weeklySummary, type NotificationText } from './lib/digest'
+import {
+  bookRevisions, evictions, isBookFile, mediaKey, parseRange, REV_HEADER, RUNTIME_INDEX, RUNTIME_MAX_BYTES, RUNTIME_MEDIA, WARM_MAX,
+  type RuntimeEntry,
+} from './lib/mediaCache'
 
 declare const self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: { url: string; revision: string | null }[]
@@ -24,7 +28,6 @@ const MEDIA_INDEX = '/__media-index__'
 /** The Camera and Handwriting tools' reader, dictionary and character shapes: cached on first use, kept across app updates (lib/ocr/reader.ts prunes old versions). */
 const TOOLS_MEDIA = 'tools-media-v1'
 const isToolFile = (path: string) => /\/(ocr|cedict|handwriting)\//.test(path)
-const isBookFile = (url: string) => /\/(audio\/[^/]+\.mp3|hanzi\/[^/]+\.json|lessons\/[^/]+\.json)$/.test(url)
 
 /** Short hash of the file list, so each version gets its own cache. */
 function hash(text: string): string {
@@ -179,19 +182,18 @@ self.addEventListener('message', (event) => {
   // waitUntil keeps a waiting worker that was woken just for this message
   // alive until the switch has happened.
   if (event.data?.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting())
+  // The page asks for a few book files in the background (lib/prefetch.ts).
+  if (event.data?.type === 'WARM' && Array.isArray(event.data.urls)) event.waitUntil(warm(event.data.urls))
 })
 
 /** Safari asks for audio in byte ranges; answer from the cached file. */
 async function partial(request: Request, response: Response): Promise<Response> {
-  const match = /bytes=(\d*)-(\d*)/.exec(request.headers.get('range') ?? '')
   const body = await response.arrayBuffer()
   const size = body.byteLength
-  if (!match || (!match[1] && !match[2])) return new Response(body, response)
-  let start = match[1] ? Number(match[1]) : size - Number(match[2])
-  let end = match[1] && match[2] ? Number(match[2]) : size - 1
-  start = Math.max(0, start)
-  end = Math.min(end, size - 1)
-  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } })
+  const range = parseRange(request.headers.get('range'), size)
+  if (!range) return new Response(body, response)
+  if (range === 'unsatisfiable') return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } })
+  const { start, end } = range
   return new Response(body.slice(start, end + 1), {
     status: 206,
     headers: {
@@ -201,6 +203,165 @@ async function partial(request: Request, response: Response): Promise<Response> 
       'Accept-Ranges': 'bytes',
     },
   })
+}
+
+const serve = async (request: Request, response: Response) =>
+  request.headers.has('range') ? partial(request, response) : await unredirected(response)
+
+// --- Book files kept after their first use (the design is in lib/mediaCache.ts) ---
+
+/** Revision of every book file, from the books.json this version installed (empty while unknown: nothing is stored then). */
+let revisions: Promise<Map<string, string>> | null = null
+function bookRevs(): Promise<Map<string, string>> {
+  revisions ??= (async () => {
+    const r = await (await caches.open(CACHE)).match(absolute('books.json'))
+    const map = r ? bookRevisions(await r.json(), absolute) : new Map<string, string>()
+    if (!map.size) revisions = null // try again next time
+    return map
+  })().catch(() => { revisions = null; return new Map<string, string>() })
+  return revisions
+}
+
+type RuntimeIndex = Record<string, RuntimeEntry>
+let runtimeIndex: Promise<RuntimeIndex> | null = null
+const loadIndex = () => (runtimeIndex ??= (async () => {
+  const stored = await (await caches.open(RUNTIME_MEDIA)).match(RUNTIME_INDEX)
+  return ((await stored?.json()) ?? {}) as RuntimeIndex
+})().catch((): RuntimeIndex => ({})))
+let lastSave = 0
+/** One change to the runtime cache at a time (store, evict, save the index). */
+let lock: Promise<unknown> = Promise.resolve()
+function locked<T>(fn: () => Promise<T>): Promise<T> {
+  const run = lock.then(fn, fn)
+  lock = run.catch(() => {})
+  return run
+}
+
+async function saveIndex() {
+  const index = await loadIndex()
+  lastSave = Date.now()
+  await (await caches.open(RUNTIME_MEDIA)).put(RUNTIME_INDEX, new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } }))
+}
+
+/** Marks a stored file as just used; the index is written at most once a minute for this (and always on a store). */
+async function touch(key: string) {
+  const index = await loadIndex()
+  if (index[key]) index[key].used = Date.now()
+  if (Date.now() - lastSave > 60_000) await locked(saveIndex)
+}
+
+/** Brings the index in line with the cache (files removed by lib/books.ts, a lost index), then keeps within the limit. */
+async function trim() {
+  const cache = await caches.open(RUNTIME_MEDIA)
+  const index = await loadIndex()
+  // The index can only over-count (files deleted elsewhere), so it is checked against the cache only when it says "full".
+  if (!evictions(index, RUNTIME_MAX_BYTES).length) return saveIndex()
+  const present = new Set<string>()
+  for (const request of await cache.keys()) {
+    const key = request.url
+    if (new URL(key).pathname === RUNTIME_INDEX) continue
+    present.add(key)
+    if (!index[key]) {
+      const r = await cache.match(request)
+      index[key] = { bytes: Number(r?.headers.get('Content-Length')) || 0, used: 0 }
+    }
+  }
+  for (const key of Object.keys(index)) if (!present.has(key)) delete index[key]
+  for (const key of evictions(index, RUNTIME_MAX_BYTES)) {
+    await cache.delete(key)
+    delete index[key]
+  }
+  await saveIndex()
+}
+
+/** Downloads in progress, by key: requests for the same file share one download. */
+const downloads = new Map<string, Promise<boolean>>()
+
+/** Downloads a whole book file (never a byte range) into the runtime cache. True once it is stored. */
+function download(key: string, low = false): Promise<boolean> {
+  let running = downloads.get(key)
+  if (!running) {
+    running = (async () => {
+      const rev = (await bookRevs()).get(key)
+      if (!rev) return false
+      const init: RequestInit & { priority?: string } = { credentials: 'same-origin' }
+      if (low) init.priority = 'low'
+      const response = await fetch(key, init)
+      // Only a complete, ordinary answer is kept (no 206 part, error page or opaque response).
+      if (response.status !== 200 || (response.type !== 'basic' && response.type !== 'default')) return false
+      const body = await response.arrayBuffer()
+      const headers = new Headers(response.headers)
+      headers.set(REV_HEADER, rev)
+      headers.set('Content-Length', String(body.byteLength))
+      headers.delete('Content-Encoding')
+      await locked(async () => {
+        await (await caches.open(RUNTIME_MEDIA)).put(key, new Response(body, { status: 200, statusText: 'OK', headers }))
+        ;(await loadIndex())[key] = { bytes: body.byteLength, used: Date.now() }
+        await trim()
+      })
+      return true
+    })().catch(() => false).finally(() => downloads.delete(key))
+    downloads.set(key, running)
+  }
+  return running
+}
+
+/** The stored copy of a book file: `fresh` when it matches this version's revision, else `stale` (still fine offline). */
+async function stored(key: string): Promise<{ fresh?: Response; stale?: Response }> {
+  const hit = await (await caches.open(RUNTIME_MEDIA)).match(key)
+  if (!hit) return {}
+  const rev = (await bookRevs()).get(key)
+  return !rev || hit.headers.get(REV_HEADER) === rev ? { fresh: hit } : { stale: hit }
+}
+
+/** How long a request waits for a first download before it also goes to the network itself (slow connections). */
+const DOWNLOAD_WAIT_MS = 1500
+
+/** A book file: from a saved book, else from the runtime cache, else downloaded once and stored. */
+async function bookFile(event: FetchEvent, key: string): Promise<Response> {
+  const request = event.request
+  // Saving a book for offline use (lib/books.ts) asks for the current file itself and keeps its own copy.
+  if (request.cache === 'no-cache' || request.cache === 'reload' || request.cache === 'no-store') return fetch(request)
+  const saved = await (await caches.open(MEDIA)).match(key)
+  if (saved) return serve(request, saved)
+  const { fresh, stale } = await stored(key)
+  if (fresh) {
+    event.waitUntil(touch(key).catch(() => {}))
+    return serve(request, fresh)
+  }
+  const done = download(key)
+  event.waitUntil(done)
+  const ok = await Promise.race([done, new Promise<'slow'>((r) => setTimeout(() => r('slow'), DOWNLOAD_WAIT_MS))])
+  if (ok === true) {
+    const hit = await (await caches.open(RUNTIME_MEDIA)).match(key)
+    if (hit) return serve(request, hit)
+  }
+  if (ok === 'slow') {
+    // Still downloading on a slow connection: this request goes to the network as before; the stored copy lands later.
+    try { return await fetch(request) } catch { /* the stale copy or the plain network below */ }
+  }
+  if (stale) return serve(request, stale)
+  return fetch(request)
+}
+
+/** Background warm-up of a few book files (lib/prefetch.ts), two at a time, skipping what is already here. */
+async function warm(urls: unknown[]) {
+  const keys = [...new Set(urls.filter((u): u is string => typeof u === 'string').slice(0, WARM_MAX).map((u) => {
+    try { return mediaKey(u, self.registration.scope) } catch { return '' }
+  }))].filter((k) => k.startsWith(self.location.origin + '/') && isBookFile(k))
+  const media = await caches.open(MEDIA)
+  let next = 0
+  const worker = async () => {
+    while (next < keys.length) {
+      const key = keys[next++]
+      try {
+        if (await media.match(key)) continue
+        if ((await stored(key)).fresh) continue
+        await download(key, true)
+      } catch { /* best effort */ }
+    }
+  }
+  await Promise.all([worker(), worker()])
 }
 
 self.addEventListener('fetch', (event) => {
@@ -216,8 +377,9 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(CACHE)
       // Pages: always the cached app shell, so the app opens offline.
       const key = request.mode === 'navigate' ? absolute('index.html') : url.origin + url.pathname
-      const cached = (await cache.match(key)) ?? (isBookFile(key) ? await (await caches.open(MEDIA)).match(key) : undefined)
-      if (cached) return request.headers.has('range') ? partial(request, cached) : await unredirected(cached)
+      const cached = await cache.match(key)
+      if (cached) return await serve(request, cached)
+      if (isBookFile(key)) return await bookFile(event, key)
       if (isToolFile(url.pathname)) {
         const tools = await caches.open(TOOLS_MEDIA)
         const hit = await tools.match(key)

@@ -2,11 +2,12 @@
 // components. Steps only report what the student did; this file grades, records and paces.
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { State } from 'ts-fsrs'
+import { preloadWord } from '../../lib/audio'
 import { db } from '../../lib/db'
 import { dailyProgress, type Completion, type DailyProgress } from '../../lib/goal'
 import {
   buildPlan, discardRun, exitLesson, finishLesson, fixLeft, freshSeed, getClipPlayer, getLessonProgress, gradeStep, hasProgressed, initRun,
-  isExerciseStep, isTeachStep, isWriteStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32,
+  isExerciseStep, isTeachStep, isWriteStep, LessonLoadError, applyRepeatDiscount, lastUsedLines, lessonBytes, loadLesson, loadRun, mulberry32, warmLesson,
   heartAnnouncement, heartCostFor, heartEventFor, priorRunsToday, restoreState, resumeLabel, runReducer, saveRun, settledWithin, snapshotOf, summarize, writePosition, xpFor,
   type ClipPlayer, type ExerciseStep, type LessonFile, type PlanStep, type ResumeInfo, type RunState, type StepResponse,
   type WriteStep,
@@ -231,10 +232,11 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     }).catch(() => {})
   }, [resume])
 
-  // The clip player: created, preloaded and disposed with the run.
+  // The clip player: created, preloaded and disposed with the run. The lesson's recordings and the words it teaches are
+  // fetched in the background and kept on the device (warmLesson), so answers are not kept waiting for the network.
   useEffect(() => {
     const p = getClipPlayer(lesson)
-    p.preload(lesson)
+    warmLesson(lesson, findLesson(lesson.book, lesson.lesson)?.words.map((w) => w.id))
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPlayer(p)
     return () => p.dispose()
@@ -253,6 +255,9 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
 
   const step = state.current
   const exercise = step && isExerciseStep(step) ? step : null
+  // The question's word is loaded while it is on screen, ready for the verdict's "say it" (lib/audio.ts preloadWord).
+  const answerWordId = exercise && 'wordId' in exercise ? exercise.wordId : undefined
+  useEffect(() => { if (answerWordId) void preloadWord(answerWordId) }, [answerWordId])
 
   const onAnswer = useCallback((response: StepResponse, meta: AnswerMeta) => {
     const s = latest.current

@@ -4,6 +4,7 @@
 // files with a content hash so changed files can be refreshed.
 import { useSyncExternalStore } from 'react'
 import { tr } from './i18n'
+import { REV_HEADER, RUNTIME_MEDIA } from './mediaCache'
 
 const MEDIA = 'books-media-v1'
 const MEDIA_INDEX = '/__media-index__'
@@ -100,6 +101,7 @@ export async function saveBook(book: number) {
   setSaved([...loadSaved(), book])
   running.add(book)
   const cache = await caches.open(MEDIA)
+  const runtime = await caches.open(RUNTIME_MEDIA).catch(() => undefined)
   const todo = pack.files.filter(([url, rev]) => index[absolute(url)] !== rev)
   let done = pack.files.length - todo.length
   emit({ [book]: { progress: done / pack.files.length, error: undefined } })
@@ -109,9 +111,18 @@ export async function saveBook(book: number) {
     const worker = async () => {
       while (next < todo.length) {
         const [url, rev] = todo[next++]
-        const response = await fetch(absolute(url), { cache: 'no-cache' })
-        if (!response.ok) throw new Error(`${response.status} ${url}`)
-        await cache.put(absolute(url), await unredirected(response))
+        const key = absolute(url)
+        // Kept from an earlier play (the service worker's copy, src/sw.ts) and still current: moved over, not downloaded.
+        const played = await runtime?.match(key)
+        if (played && played.headers.get(REV_HEADER) === rev) {
+          await cache.put(key, played)
+        } else {
+          // 'no-cache' also tells the service worker to go to the network and not keep a second copy.
+          const response = await fetch(key, { cache: 'no-cache' })
+          if (!response.ok) throw new Error(`${response.status} ${url}`)
+          await cache.put(key, await unredirected(response))
+        }
+        await runtime?.delete(key)
         index[absolute(url)] = rev
         done++
         if (++sinceWrite >= 25) { sinceWrite = 0; await writeIndex(cache) }
@@ -136,9 +147,12 @@ export async function removeBook(book: number) {
   setSaved(saved)
   const keep = new Set(packs.filter((p) => saved.includes(p.book)).flatMap((p) => p.files.map(([url]) => absolute(url))))
   const cache = await caches.open(MEDIA)
+  // Also the copies kept after playing them once (src/sw.ts), so removing a book frees all of its space.
+  const runtime = await caches.open(RUNTIME_MEDIA).catch(() => undefined)
   const pack = packs.find((p) => p.book === book)
   for (const [url] of pack?.files ?? []) {
     const key = absolute(url)
+    await runtime?.delete(key)
     if (keep.has(key)) continue
     await cache.delete(key)
     delete index[key]

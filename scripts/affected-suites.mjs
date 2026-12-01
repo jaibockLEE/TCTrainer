@@ -183,6 +183,7 @@ export const RULES = [
   ['e2e/lib/mic.mjs', ['mic']],
   ['e2e/lib/a11y.mjs', ['a11y']],
   ['e2e/lib/data.mjs', ['dexie', 'offline']],
+  ['e2e/lib/mediacache.mjs', ['offline']], // run by the offline suite (book files kept after their first use, warm-up)
   ['e2e/lib/realworker.mjs', ['realworker']],
   ['e2e/lib/twodevice.mjs', ['realworker']],
   // Anything else (harness.mjs, server.mjs, smoke.mjs, fixtures, lockfiles, other app/src/**, package.json, ...) falls through to ALL.

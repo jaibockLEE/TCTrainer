@@ -31,11 +31,15 @@ function fileFor(root, pathname) {
   try { return statSync(full).isFile() ? { full, size: statSync(full).size } : null } catch { return null }
 }
 
-/** @returns {Promise<{url: string, port: number, close: () => Promise<void>}>} port 0 picks a free port. */
-export function startServer(dir, port = 0) {
+/**
+ * @param {{ log?: { path: string, range: string | undefined }[] }} [opts] `log` collects every request (path and Range header).
+ * @returns {Promise<{url: string, port: number, close: () => Promise<void>}>} port 0 picks a free port.
+ */
+export function startServer(dir, port = 0, { log } = {}) {
   const root = resolve(dir)
   const server = createServer((req, res) => {
     const url = new URL(req.url, 'http://x')
+    log?.push({ path: url.pathname, range: req.headers.range })
     let f
     try { f = fileFor(root, url.pathname) } catch { res.writeHead(400); res.end(); return }
     // SPA fallback only for extension-less routes; a missing asset must stay a 404.

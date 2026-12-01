@@ -4,13 +4,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // a manifest that could not be loaded does not disable recordings; a call replaced by a newer one stays quiet.
 const spoken: string[] = []
 const played: string[] = []
+let created = 0
 let clip: 'ok' | 'reject' | 'error' | 'stall' = 'ok'
 
 class FakeAudio extends EventTarget {
   currentTime = 0
   duration = 1.8
-  src: string
-  constructor(src: string) { super(); this.src = src; played.push(src) }
+  preload = ''
+  error = null
+  private url = ''
+  // The app creates the element first and sets its source after (it keeps loaded elements for replays).
+  constructor(src?: string) { super(); created++; if (src) this.src = src }
+  get src() { return this.url }
+  set src(v: string) { this.url = v; played.push(v) }
+  removeAttribute() {}
+  load() {}
   pause() {}
   play(): Promise<void> {
     if (clip === 'reject') return Promise.reject(new Error('NotSupportedError'))
@@ -33,7 +41,7 @@ async function load(manifest: string[] | 'fail') {
   return import('./audio')
 }
 
-beforeEach(() => { spoken.length = 0; played.length = 0; clip = 'ok' })
+beforeEach(() => { spoken.length = 0; played.length = 0; created = 0; clip = 'ok' })
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers() })
 
 describe('playWord', () => {
@@ -72,6 +80,39 @@ describe('playWord', () => {
     const { playWord } = await load(['b2-2-3'])
     await Promise.all([playWord('b2-2-3'), playWord('b2-2-3')])
     expect(spoken).toEqual(['帽子'])
+  })
+
+  it('a word heard again reuses its loaded element (starts at once, no new download)', async () => {
+    const { playWord } = await load(['b2-2-3'])
+    await playWord('b2-2-3')
+    await playWord('b2-2-3')
+    expect(created).toBe(1)
+    expect(played.map((p) => p.split('/').pop())).toEqual(['b2-2-3.mp3'])
+    expect(spoken).toEqual([])
+  })
+
+  it('preloadWord loads the element before the verdict; playing it then reuses it', async () => {
+    const { playWord, preloadWord } = await load(['b2-2-3'])
+    await preloadWord('b2-2-3')
+    expect(created).toBe(1)
+    await playWord('b2-2-3')
+    expect(created).toBe(1)
+    expect(spoken).toEqual([])
+  })
+
+  it('preloadWord does nothing for a word without a recording', async () => {
+    const { preloadWord } = await load([])
+    await preloadWord('b2-2-3')
+    expect(created).toBe(0)
+  })
+
+  it('a clip that failed gets a fresh element next time', async () => {
+    clip = 'reject'
+    const { playWord } = await load(['b2-2-3'])
+    await playWord('b2-2-3')
+    clip = 'ok'
+    await playWord('b2-2-3')
+    expect(created).toBe(2)
   })
 
   it('falls back when the clip starts but never advances', async () => {

@@ -1,8 +1,11 @@
 // Lesson audio-clip player: one MP3 per named track, played by {start,end} offsets.
 // Falls back to the computer voice (speakTextAsync) when a clip is missing or fails.
-// Exports: ClipResult, ClipPlayer, getClipPlayer, preloadTracks, clearClipCache.
-import { registerStopHook, speakTextAsync } from '../audio'
+// Exports: ClipResult, ClipPlayer, getClipPlayer, preloadTracks, warmLesson, clearClipCache.
+// Speed: one loaded element per track file, reused by every line of it; the service worker keeps the file after its first
+// use and warms it when the lesson opens (lib/mediaCache.ts), so a line's answer audio does not wait for the network.
+import { registerStopHook, speakTextAsync, warmWords } from '../audio'
 import { preparePlayback } from '../audioSession'
+import { warmMedia } from '../prefetch'
 import type { AudioTrack, ClipRef, LessonFile } from './types'
 
 export type ClipResult = 'clip' | 'tts' | 'stopped'
@@ -54,7 +57,23 @@ function elementFor(url: string): HTMLAudioElement {
 
 /** Starts loading every track of the lesson (call when the lesson opens). */
 export function preloadTracks(lesson: LessonFile) {
-  for (const track of Object.values(lesson.audio?.tracks ?? {})) elementFor(trackUrl(track))
+  const urls = Object.values(lesson.audio?.tracks ?? {}).map(trackUrl)
+  for (const url of urls) elementFor(url)
+  // iPhones ignore preload="auto": the service worker fetches and keeps the whole file instead.
+  warmMedia(urls)
+}
+
+/** Most words fetched in the background when a guided lesson opens. */
+export const WARM_LESSON_WORDS = 40
+
+/**
+ * When a guided lesson opens: its recordings (preloadTracks) and those of the words it teaches (`wordIds`, the book
+ * lesson's words, plus any vocabulary cards), in the background.
+ */
+export function warmLesson(lesson: LessonFile, wordIds: readonly string[] = []) {
+  preloadTracks(lesson)
+  const ids = [...wordIds, ...lesson.intro.flatMap((c) => (c.kind === 'vocab' ? c.wordIds : []))]
+  void warmWords([...new Set(ids)].slice(0, WARM_LESSON_WORDS))
 }
 
 /** Drops the cached audio elements (frees memory; next play reloads). */

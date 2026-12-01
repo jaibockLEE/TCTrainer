@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "Audio plays faster",
+    "items": [
+      "Audio plays faster: words and lesson recordings are kept on your device after the first time.",
+      "When you open a lesson, its recordings and new words start loading in the background, so answers are not kept waiting.",
+      "Practice gets the next few words ready while you answer the current one.",
+      "On a slow or data-saving connection nothing extra is downloaded ahead of time.",
+      "Removing a book in Settings also removes the audio of it that was kept from playing it."
+    ],
+    "zh": {
+      "title": "聲音播放更快了",
+      "items": [
+        "聲音播放更快了：單字和課文錄音第一次播放後，就會留在你的裝置上。",
+        "打開一課時，課文錄音和生詞會在背景先載入，作答後不用再等。",
+        "練習時，會在你回答這一題的同時，先準備好接下來幾個字的聲音。",
+        "連線很慢或開啟節省數據時，不會預先下載額外的內容。",
+        "在設定裡移除一本書時，播放時留下的這本書的聲音也會一起移除。"
+      ]
+    }
+  },
+  {
     "date": "2026-11-30",
     "title": "Hear the answer, right or wrong",
     "items": [
