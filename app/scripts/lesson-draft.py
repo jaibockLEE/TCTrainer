@@ -1287,7 +1287,7 @@ def build_lesson_decoded(book, lesson, report):
     out = {
         'schema': 1, 'id': f'{book}-{lesson}', 'book': book, 'lesson': lesson, 'title': title, 'estMinutes': est,
         'intro': [{'kind': 'text', 'title': 'In this lesson you will learn to', 'body': goals}] if goals else [],
-        'dialogues': [dlg], 'grammar': grammar, 'generate': {'speakLines': 3, 'maxExercises': 36},
+        'dialogues': [dlg], 'grammar': grammar, 'generate': {'speakLines': 6, 'maxExercises': 36},
     }
     steps = build_comprehension(ov, lines, warn)
     if steps:
@@ -1513,7 +1513,7 @@ def build_lesson(book, lesson, report):
         'estMinutes': est,
         'intro': [{'kind': 'text', 'title': 'In this lesson you will learn to', 'body': goals}] if goals else [],
         'dialogues': [dlg], 'grammar': grammar,
-        'generate': {'speakLines': 3, 'maxExercises': 36},
+        'generate': {'speakLines': 6, 'maxExercises': 36},
     }
     if book >= 5:
         out['intro'] = [{'kind': 'text', 'title': ov.get('intro_title', 'About this reading'), 'body': ov['intro_body']}] if ov.get('intro_body') else []

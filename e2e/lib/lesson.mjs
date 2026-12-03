@@ -300,6 +300,17 @@ export async function guidedRun() {
   }
   check('new words: instruction shown, Continue locked until each word is tapped, then unlocked', (logA.vocabGate ?? []).length > 0 && logA.vocabGate.every((g) => g.hasLead && g.cards > 0 && g.lockedBefore && !g.lockedAfter), JSON.stringify(logA.vocabGate))
   check('R1 covered several step types', logA.types.length >= 5, logA.types.join(','))
+  // Speaking sentences come through the dialogue and grammar work (each after a step that used its line), not all at the end.
+  {
+    const reg = logA.seq.filter((e) => e.id && e.attempt === 0 && !e.fix)
+    const at = reg.flatMap((e, k) => (e.type === 'speak-line' ? [k] : []))
+    const sentence = reg.flatMap((e, k) => (['cloze', 'word-order', 'translate-choice', 'listen-pick', 'comprehension'].includes(e.type) ? [k] : []))
+    const start = sentence[0] ?? 0
+    check('speak-line: several speaking sentences in the run (up to 6), never two in a row', at.length >= 2 && at.length <= 6 && at.every((k, i) => i === 0 || k - at[i - 1] > 1), JSON.stringify(at))
+    check('speak-line: spread through the run (the first in the first half of the sentence work, one near the end, some sentence work after the first)',
+      at.length >= 2 && at[0] > start && at[0] < (start + reg.length) / 2 && at.at(-1) >= reg.length - 3 && sentence.some((k) => k > at[0]),
+      JSON.stringify({ at, start, n: reg.length }))
+  }
   check('R1 data-step-id/data-attempt match step data', !logA.attrMismatch, logA.attrMismatch)
   const h = logA.hearts[0]
   check('wrong answer: the first mistake cracks a heart (10 tries -> 9)', h && h.before === 10 && h.after === 9, JSON.stringify(h))
@@ -375,7 +386,7 @@ export async function guidedRun() {
   check('lost all hearts again -> Out of hearts (2nd)', (logB.ooh?.length ?? 0) === 2)
   check('Continue without hearts hides hearts and run proceeds', logB.afterNoHearts && !logB.afterNoHearts.heartsShown && await exists(page, '.gl-summary'), JSON.stringify(logB.afterNoHearts))
   const sum2 = await text(page, '.gl-summary')
-  check('speak-line: Skip works (step passes, summary says skipped)', /speaking step skipped/.test(sum2), sum2.slice(0, 200))
+  check('speak-line: Skip works (step passes, summary says skipped)', /\d+ speaking steps? skipped/.test(sum2), sum2.slice(0, 200))
   check('Summary notes no bonus XP after continuing without hearts', /No bonus XP/.test(sum2), sum2)
   dump = await dbDump(page)
   const row2 = dump.lessons.find((l) => l.lessonId === T.id)

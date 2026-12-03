@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { readdirSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { WORDS } from '../vocab'
 import type { Word } from '../vocab'
 import mini from './__fixtures__/mini.json'
 import { syllablesOf } from '../pinyinPick'
-import { buildPlan, reshuffle, type PlanContext } from './generate'
+import { buildPlan, reshuffle, SPEAK_LINES, type PlanContext } from './generate'
 import { gradeStep } from './grade'
 import { hashSeed, mulberry32 } from './rng'
 import type { AuthoredStep, ExerciseStep, PlanStep } from './steps'
@@ -72,7 +74,7 @@ describe('buildPlan: fixture lesson', () => {
     expect(JSON.parse(JSON.stringify(plan))).toEqual(plan)
   })
 
-  it('starts with the goals card and the whole dialogue, then vocab, dialogue exercises, grammar, speak', () => {
+  it('starts with the goals card and the whole dialogue, then vocab, dialogue exercises, grammar (speak-lines spread through)', () => {
     const plan = buildPlan(base, ctx(3))
     const firstIntro = plan.findIndex((s) => s.type === 'intro-vocab')
     expect(firstIntro).toBeGreaterThan(0)
@@ -80,21 +82,19 @@ describe('buildPlan: fixture lesson', () => {
     expect(lead.every((s) => s.type === 'intro-text' || s.type === 'dialogue')).toBe(true)
     expect(lead[lead.length - 1].type).toBe('dialogue')
     expect(lead.some((s) => s.type === 'dialogue' && s.again)).toBe(false)
-    // After the lead the blocks keep their order.
+    // After the lead the blocks keep their order (the speak-line steps sit between them, see "speak-lines through the lesson").
     const rank = { vocab: 0, write: 1, dialogue: 2, grammar: 3, speak: 4 }
-    const order = plan.slice(firstIntro).filter((s) => !(s.type === 'dialogue' && s.again)).map((s) => rank[s.phase])
+    const order = plan.slice(firstIntro).filter((s) => s.type !== 'speak-line').map((s) => rank[s.phase])
     expect(order).toEqual([...order].sort((a, b) => a - b))
     expect(new Set(plan.map((s) => s.phase)).size).toBe(4)
   })
 
-  it('plays the dialogue a second time (not gated) right before the speak-line steps', () => {
-    const plan = buildPlan(base, ctx(3))
-    const again = plan.findIndex((s) => s.type === 'dialogue' && s.again)
-    const firstSpeak = plan.findIndex((s) => s.type === 'speak-line')
-    expect(again).toBeGreaterThan(0)
-    expect(again).toBe(firstSpeak - 1)
-    expect(plan.filter((s) => s.type === 'dialogue')).toHaveLength(2)
-    expect(buildPlan(base, ctx(3, { speakAvailable: false })).some((s) => s.type === 'dialogue' && s.again)).toBe(false)
+  it('plays the dialogue once: no second listen-through (the speak-lines come right after the line was worked with)', () => {
+    for (const speakAvailable of [true, false]) {
+      const plan = buildPlan(base, ctx(3, { speakAvailable }))
+      expect(plan.some((s) => s.type === 'dialogue' && s.again)).toBe(false)
+      expect(plan.filter((s) => s.type === 'dialogue')).toHaveLength(1)
+    }
   })
 
   it('honors a custom flow', () => {
@@ -469,12 +469,13 @@ describe('buildPlan: dialogue and grammar generators', () => {
 })
 
 describe('buildPlan: speak block', () => {
-  it('picks the shortest practice-able lines of 2-8 syllables, shortest first', () => {
-    const lesson = bigLesson()
-    const lens = [9, 3, 2, 5, 1, 4]
+  it('takes practice-able lines of 2-10 hanzi (no one-character line, none marked practice:false), each once', () => {
+    const lesson = { ...bigLesson(), grammar: [], generate: undefined }
+    const lens = [9, 3, 2, 5, 1, 4, 17]
     lesson.dialogues[0].lines = lens.map((n, i) => line(`d1-${i + 1}`, [seg('字'.repeat(n), 'x')], i === 3 ? { practice: false } : {}))
+    lesson.dialogues[0].lines.push(line('d1-9', [seg('字字', 'x')]))
     const sp = buildPlan(lesson, ctx(1)).filter((s) => s.type === 'speak-line')
-    expect(sp.map((s) => (s.type === 'speak-line' ? s.hanzi.length : 0))).toEqual([2, 3, 4])
+    expect(sp.map((s) => (s.type === 'speak-line' ? s.hanzi.length : 0)).sort((a, b) => a - b)).toEqual([2, 3, 4, 9])
   })
 
   it('respects speakLines', () => {
@@ -487,6 +488,160 @@ describe('buildPlan: speak block', () => {
     lesson.dialogues[0].lines[0].tts = '你喜歡逛夜市嗎'
     const s = buildPlan(lesson, ctx(1)).find((x) => x.type === 'speak-line' && x.lineId === 'd1-1')
     expect(s).toMatchObject({ tts: '你喜歡逛夜市嗎', audio: { track: 'text' }, pinyin: 'Nǐ xǐhuān guàng yèshì ma?' })
+  })
+})
+
+type SpeakStep = Extract<PlanStep, { type: 'speak-line' }>
+const speakAt = (p: PlanStep[]) => p.flatMap((s, i) => (s.type === 'speak-line' ? [i] : []))
+/**
+ * The step a speak-line must come after: the first step that works with its line, or for a grammar example ("g1-ex0")
+ * its note's card (its drills come right after the card). -1: the line is used by no step.
+ */
+function anchorOf(p: PlanStep[], s: SpeakStep): number {
+  const g = /^(.+)-ex\d+$/.exec(s.lineId)
+  if (g) return p.findIndex((x) => x.type === 'intro-grammar' && x.grammarId === g[1])
+  return p.findIndex((x) => x.type !== 'speak-line' && !TEACH.includes(x.type)
+    && (('lineId' in x && x.lineId === s.lineId) || (x.type === 'comprehension' && !!x.lineRefs?.includes(s.lineId))))
+}
+const lessonDir = resolve(__dirname, '../../../public/lessons')
+const shipped = readdirSync(lessonDir).filter((f) => /^\d+-\d+\.json$/.test(f)).map((f) => JSON.parse(readFileSync(resolve(lessonDir, f), 'utf8')) as LessonFile)
+/** Every speak-line rule that holds for any lesson. */
+function expectSpeakRules(p: PlanStep[], label: string) {
+  const at = speakAt(p)
+  at.forEach((i, k) => {
+    if (k) expect(i - at[k - 1], `${label}: two speak-lines in a row at ${i}`).toBeGreaterThan(1)
+    const a = anchorOf(p, p[i] as SpeakStep)
+    // After the step that first works with the line; a line no step uses only in the wrap-up near the end.
+    if (a >= 0) expect(i, `${label}: ${p[i].id} before its line was worked with`).toBeGreaterThan(a)
+    else expect(i, `${label}: ${p[i].id} unanchored, not in the wrap-up`).toBeGreaterThanOrEqual(p.length * 0.75)
+  })
+  // Never before the whole dialogue was heard.
+  const firstDialogue = p.findIndex((s) => s.type === 'dialogue')
+  if (firstDialogue >= 0 && at.length) expect(at[0]).toBeGreaterThan(firstDialogue)
+}
+
+describe('buildPlan: speak-lines through the lesson', () => {
+  const big = (): LessonFile => ({ ...bigLesson(), generate: undefined })
+
+  it(`asks about ${SPEAK_LINES} when the lesson has enough short lines; speakLines overrides; none without recording or a speak block`, () => {
+    expect(SPEAK_LINES).toBe(6)
+    for (let seed = 1; seed <= 6; seed++) expect(speakAt(buildPlan(big(), ctx(seed)))).toHaveLength(6)
+    expect(speakAt(buildPlan({ ...big(), generate: { speakLines: 2 } }, ctx(1)))).toHaveLength(2)
+    expect(speakAt(buildPlan(big(), ctx(1, { speakAvailable: false })))).toHaveLength(0)
+    expect(speakAt(buildPlan({ ...big(), generate: { flow: ['vocab', 'dialogue', 'grammar'] } }, ctx(1)))).toHaveLength(0)
+  })
+
+  it('scales down for a lesson with few lines', () => {
+    const lesson = { ...big(), grammar: [] }
+    lesson.dialogues[0].lines = lesson.dialogues[0].lines.slice(0, 3)
+    expect(speakAt(buildPlan(lesson, ctx(1)))).toHaveLength(3)
+  })
+
+  it('later books: allows longer lines (up to 16 hanzi) only when too few short ones exist', () => {
+    const lesson = { ...big(), grammar: [] }
+    const lens = [3, 4, 12, 14, 15, 16, 18, 20]
+    lesson.dialogues[0].lines = lens.map((n, i) => line(`d1-${i + 1}`, [seg('字'.repeat(n), 'x')]))
+    const sp = buildPlan(lesson, ctx(1)).filter((s): s is SpeakStep => s.type === 'speak-line')
+    expect(sp.map((s) => s.hanzi.length).sort((a, b) => a - b)).toEqual([3, 4, 12, 14, 15, 16])
+    // With enough short lines the long ones stay out.
+    lesson.dialogues[0].lines.push(...[2, 3, 5, 6].map((n, i) => line(`d1-${20 + i}`, [seg('話'.repeat(n), 'x')])))
+    const short = buildPlan(lesson, ctx(1)).filter((s): s is SpeakStep => s.type === 'speak-line')
+    expect(short).toHaveLength(6)
+    expect(short.every((s) => s.hanzi.length <= 10)).toBe(true)
+  })
+
+  it('each comes after the step that first works with its line, never two in a row, spread out with a wrap-up at the end', () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const p = buildPlan(big(), ctx(seed))
+      expectSpeakRules(p, `seed ${seed}`)
+      const at = speakAt(p)
+      const start = p.findIndex((s) => (s.phase === 'dialogue' || s.phase === 'grammar') && !TEACH.includes(s.type))
+      expect(at[0], `seed ${seed}: first speak-line in the first half of the sentence work`).toBeLessThan((start + p.length) / 2)
+      expect(at[at.length - 1], `seed ${seed}: wrap-up near the end`).toBeGreaterThanOrEqual(p.length - 3)
+      // Most sit right after the step that worked with the line.
+      expect(at.filter((i) => anchorOf(p, p[i] as SpeakStep) === i - 1).length).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('holds for every shipped lesson, and books 1-3 get 6 with one in the first half of the sentence work', () => {
+    expect(shipped.length).toBeGreaterThan(0)
+    for (const l of shipped) {
+      for (let seed = 1; seed <= 3; seed++) {
+        const p = buildPlan(l, ctx(seed))
+        expectSpeakRules(p, `${l.id} seed ${seed}`)
+        const at = speakAt(p)
+        expect(at.length, l.id).toBeGreaterThanOrEqual(2)
+        expect(at[at.length - 1], `${l.id}: wrap-up`).toBeGreaterThanOrEqual(p.length - 3)
+        if (l.book <= 3) {
+          expect(at.length, l.id).toBe(6)
+          const start = p.findIndex((s) => (s.phase === 'dialogue' || s.phase === 'grammar') && !TEACH.includes(s.type))
+          expect(at[0], `${l.id} seed ${seed}: first half`).toBeLessThan((start + p.length) / 2)
+        }
+      }
+    }
+  }, 60_000)
+
+  it('takes grammar examples too (said with the computer voice), after their note', () => {
+    const lesson = big()
+    for (const l of lesson.dialogues[0].lines) l.practice = false
+    lesson.grammar = [{
+      id: 'g9', title: { en: 'Test' }, pattern: '很 + Adj', explanation: ['x'],
+      examples: [
+        { hanzi: '天氣很好。', pinyin: 'Tiānqì hěn hǎo.', english: 'The weather is nice.', segs: [seg('天氣', 'tiānqì'), seg('很', 'hěn'), seg('好', 'hǎo'), punct('。')] },
+        { hanzi: '他很忙。', pinyin: 'Tā hěn máng.', english: 'He is busy.', segs: [seg('他', 'tā'), seg('很', 'hěn'), seg('忙', 'máng'), punct('。')] },
+      ],
+    }]
+    const p = buildPlan(lesson, ctx(1))
+    const sp = p.filter((s): s is SpeakStep => s.type === 'speak-line')
+    expect(sp.map((s) => s.lineId).sort()).toEqual(['g9-ex0', 'g9-ex1'])
+    expect(sp.find((s) => s.lineId === 'g9-ex0')).toMatchObject({ hanzi: '天氣很好。', pinyin: 'Tiānqì hěn hǎo.', english: 'The weather is nice.' })
+    expect(sp[0].audio).toBeUndefined()
+    expectSpeakRules(p, 'grammar')
+    // One right after its example's first drill (the other is the wrap-up at the end).
+    const right = sp.filter((s) => {
+      const drill = p.findIndex((x) => x.id === `cloze:${s.lineId}` || x.id === `word-order:${s.lineId}`)
+      return drill >= 0 && p.indexOf(s) === drill + 1
+    })
+    expect(right).toHaveLength(1)
+    expect(speakAt(p)[1]).toBe(p.length - 1)
+  })
+
+  it('leaves a speak-line out rather than put two in a row (a lesson that ends on a grammar card)', () => {
+    const lesson = big()
+    for (const l of lesson.dialogues[0].lines) l.practice = false
+    lesson.grammar = [{
+      id: 'g9', title: { en: 'Test' }, pattern: '很 + Adj', explanation: ['x'],
+      examples: [{ hanzi: '天氣很好。', pinyin: 'Tiānqì hěn hǎo.', english: 'The weather is nice.' }, { hanzi: '他很忙。', pinyin: 'Tā hěn máng.', english: 'He is busy.' }],
+    }]
+    const p = buildPlan(lesson, ctx(1))
+    expect(p[p.length - 2].type).toBe('intro-grammar')
+    expect(speakAt(p)).toEqual([p.length - 1])
+  })
+
+  it('is deterministic for a seed and prefers lines the last run did not use', () => {
+    const a = buildPlan(big(), ctx(7)), b = buildPlan(big(), ctx(7))
+    expect(speakAt(a)).toEqual(speakAt(b))
+    expect(a.filter((s) => s.type === 'speak-line')).toEqual(b.filter((s) => s.type === 'speak-line'))
+    for (let seed = 1; seed <= 6; seed++) {
+      const first = buildPlan(big(), ctx(seed)).filter((s): s is SpeakStep => s.type === 'speak-line').map((s) => s.lineId)
+      const again = buildPlan(big(), ctx(seed + 50, { avoidLines: new Set(first) })).filter((s): s is SpeakStep => s.type === 'speak-line')
+      expect(again).toHaveLength(6)
+      expect(again.filter((s) => first.includes(s.lineId))).toEqual([])
+    }
+  })
+
+  it('keeps the exercise budget: speak-lines count toward maxExercises', () => {
+    for (const max of [20, 36]) {
+      const p = buildPlan(big(), ctx(1, { maxExercises: max }))
+      expect(exercises(p).length).toBe(max)
+      expect(speakAt(p)).toHaveLength(6)
+    }
+  })
+
+  it('without recording the plan has no speak-line and no second listen-through', () => {
+    const p = buildPlan(big(), ctx(4, { speakAvailable: false }))
+    expect(p.some((s) => s.type === 'speak-line' || s.phase === 'speak')).toBe(false)
+    expect(exercises(p).length).toBe(36)
   })
 })
 

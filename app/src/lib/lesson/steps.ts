@@ -25,7 +25,7 @@ export type TeachStep =
   | (StepBase & { type: 'intro-vocab'; wordIds: string[]; note?: string })
   | (StepBase & { type: 'intro-text'; title: string; body: string[]; image?: string })
   | (StepBase & { type: 'intro-grammar'; grammarId: string })
-  /** `again`: the second listen-through, placed before the speak-line steps (not gated, English hidden at first). */
+  /** `again`: the second listen-through that older plans put before their speak-line steps (not gated, English hidden at first). New plans no longer make it; saved runs still play it. */
   | (StepBase & { type: 'dialogue'; dialogueId: string; again?: boolean })
 
 // ---- Exercise steps ------------------------------------------------------

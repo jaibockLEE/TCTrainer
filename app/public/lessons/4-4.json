@@ -2943,7 +2943,7 @@
   }
  ],
  "generate": {
-  "speakLines": 3,
+  "speakLines": 6,
   "maxExercises": 36
  },
  "audio": {
