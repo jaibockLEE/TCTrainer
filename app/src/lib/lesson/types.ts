@@ -114,7 +114,7 @@ export interface GenerateConfig {
   maxExercises?: number
   /** Words per intro-vocab card. Default 4. */
   introBatch?: number
-  /** Speak-line steps to include (picks the shortest practice-able lines, max 8 syllables). Default 3. */
+  /** Speak-line steps to include (short practice-able lines and grammar examples, placed through the run; see generate.ts placeSpeak). Default SPEAK_LINES (6). */
   speakLines?: number
   /** Word ids that must never appear as a distractor (near-synonyms of an answer). */
   neverDistract?: string[]

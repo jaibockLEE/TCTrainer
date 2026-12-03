@@ -53,7 +53,7 @@ def convert(d):
         'title': {'zh': d['title']['zh'], 'pinyin': '', 'en': d['title']['en']},
         'intro': [{'kind': 'text', 'title': 'In this lesson you will learn to', 'body': d['objectives']}] if d['objectives'] else [],
         'dialogues': [{'id': 'd1', 'speakers': spk, 'lines': lines}], 'grammar': [],
-        'generate': {'speakLines': 3, 'maxExercises': 36},
+        'generate': {'speakLines': 6, 'maxExercises': 36},
         '_note': 'text part only: english empty, title.pinyin empty, grammar not structured (see grammar_lines in the source JSON), essay lines need regroup()',
     }
 

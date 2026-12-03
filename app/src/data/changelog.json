@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-03",
+    "title": "More speaking in lessons",
+    "items": [
+      "Guided lessons now ask you to say up to six sentences instead of three.",
+      "You say each sentence right after you have practised it, through the dialogue and grammar parts, instead of all at the end.",
+      "Some sentences come from the grammar examples, and one or two at the end sum up the lesson.",
+      "Later books may ask you to say slightly longer sentences when there are not enough short ones.",
+      "The lesson no longer plays the whole dialogue a second time before the speaking part."
+    ],
+    "zh": {
+      "title": "課程裡有更多開口說的練習",
+      "items": [
+        "引導課程現在最多會請你說六個句子，而不是三個。",
+        "每個句子會在你剛練習過之後就請你說，分布在對話和語法部分，而不是全部放在最後。",
+        "有些句子來自語法例句，最後還有一兩句幫你複習整課。",
+        "比較後面的書如果短句不夠，可能會請你說稍微長一點的句子。",
+        "課程在開口說之前，不會再把整段對話播放第二次。"
+      ]
+    }
+  },
+  {
     "date": "2026-12-01",
     "title": "Audio plays faster",
     "items": [

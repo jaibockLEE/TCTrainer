@@ -68,7 +68,18 @@ const DRILL_FALLBACK: VocabMode = 'hanzi-meaning'
 export const DRILL_MAX_PER_BLOCK = 8
 const lc = (x: string) => x.toLowerCase()
 const MAX_TILES = 12
+/** Speak-line steps in a run when the lesson has enough short lines (GenerateConfig.speakLines overrides). */
+export const SPEAK_LINES = 6
+/** Longest line (hanzi) to say in the first half of a run, and in the second half / the wrap-up. */
 const MAX_SPEAK_SYLLABLES = 8
+const MAX_SPEAK_SYLLABLES_LATE = 10
+/**
+ * A lesson with fewer than the wanted number of lines that short (later books) raises both limits in steps of 2, by at
+ * most this much (so 14 / 16 hanzi), before it settles for fewer speak-line steps.
+ */
+const SPEAK_STRETCH_MAX = 6
+/** A line or grammar example the learner may be asked to say (lineId of an example: "<noteId>-ex<i>"). */
+interface SpeakCand { lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string; note?: string }
 const TEACH = new Set<PlanStep['type']>(['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue'])
 const isTeach = (s: PlanStep) => TEACH.has(s.type)
 const isWrite = (s: PlanStep) => s.type === 'write-word'
@@ -509,26 +520,126 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   }
 
   // ----------------------------------------------------------------- speak
+  /** Authored speak steps only: the generated speak-line steps are placed through the lesson afterwards (placeSpeak). */
   function speakBlock(): PlanStep[] {
-    const out: PlanStep[] = []
-    if (ctx.speakAvailable) {
-      const cands = lesson.dialogues.flatMap((d) => d.lines)
-        .filter((l) => l.practice !== false && hanziLength(l.hanzi) >= 2 && hanziLength(l.hanzi) <= MAX_SPEAK_SYLLABLES)
-      const want = Math.max(0, cfg.speakLines ?? 3)
-      // Short lines come first, but which of the shorter ones is drawn changes each run (lines the last run used come last).
-      const byLength = [...shuffle(rng, cands.filter((l) => !avoid.has(l.id))), ...shuffle(rng, cands.filter((l) => avoid.has(l.id)))]
-        .map((l) => ({ l, k: hanziLength(l.hanzi) + (rng() - 0.5) * 3 }))
-        .sort((a, b) => a.k - b.k)
-        .map((x) => x.l)
-      const picked = byLength.slice(0, want).sort((a, b) => hanziLength(a.hanzi) - hanziLength(b.hanzi))
-      // A second listen-through of the dialogue the lines come from, right before the student has to say them.
-      const home = picked.length ? lesson.dialogues.find((d) => d.lines.some((x) => x.id === picked[0].id)) : undefined
-      if (home) out.push({ id: uid(`dialogue:${home.id}:again`), type: 'dialogue', phase: 'speak', attempt: 0, dialogueId: home.id, again: true })
-      for (const l of picked) {
-        out.push({ id: uid(`speak-line:${l.id}`), type: 'speak-line', phase: 'speak', attempt: 0, lineId: l.id, hanzi: l.hanzi, pinyin: l.pinyin, english: l.english, ...clip(l) })
+    return authoredIn('speak')
+  }
+
+  /**
+   * Lines the learner can be asked to say: practice-able dialogue lines and (when the grammar block runs) the first two
+   * examples of each grammar note (said with TTS, as on the grammar card), at least 2 hanzi. An example that is a
+   * dialogue line (lineRef, or the same words) is that line; two lines with the same words are one. Uses no rng.
+   */
+  function speakCands(): SpeakCand[] {
+    const out: SpeakCand[] = []
+    const said = new Set<string>()
+    for (const d of lesson.dialogues) {
+      for (const l of d.lines) {
+        if (l.practice === false || hanziLength(l.hanzi) < 2 || said.has(l.hanzi)) continue
+        said.add(l.hanzi)
+        out.push({ lineId: l.id, hanzi: l.hanzi, pinyin: l.pinyin, english: l.english, ...clip(l) })
       }
     }
-    out.push(...authoredIn('speak'))
+    if (flow.includes('grammar')) {
+      for (const d of lesson.dialogues) for (const l of d.lines) said.add(l.hanzi)
+      for (const note of lesson.grammar) {
+        note.examples.slice(0, 2).forEach((ex, i) => {
+          if (ex.lineRef || said.has(ex.hanzi) || !ex.pinyin || hanziLength(ex.hanzi) < 2) return
+          said.add(ex.hanzi)
+          out.push({ lineId: `${note.id}-ex${i}`, hanzi: ex.hanzi, pinyin: ex.pinyin, english: ex.english, ...clip(ex), note: note.id })
+        })
+      }
+    }
+    return out
+  }
+
+  /** How far both length limits are raised so `want` lines fit (0 when enough short ones exist; see SPEAK_STRETCH_MAX). */
+  function speakStretch(cands: SpeakCand[], want: number): number {
+    let extra = 0
+    while (extra < SPEAK_STRETCH_MAX && cands.filter((c) => hanziLength(c.hanzi) <= MAX_SPEAK_SYLLABLES_LATE + extra).length < want) extra += 2
+    return extra
+  }
+
+  /**
+   * Puts the speak-line steps through the finished plan (after trimming and reordering, so nothing moves them again):
+   * each right after the first step that works with its line (for a grammar example: its first drill, else its grammar
+   * card), spread over the run, plus one or two near the end as a wrap-up. Never two in a row, never before the line was
+   * heard (the whole dialogue plays first; a step that uses a line comes after it). Lines the last run used, and longer
+   * lines in the first half, are drawn last.
+   */
+  function placeSpeak(plan: PlanStep[], cands: SpeakCand[], n: number, extra: number): PlanStep[] {
+    if (n <= 0 || !cands.length) return plan
+    const isRef = (s: PlanStep, ref: string) => s.id === ref || s.id.startsWith(`${ref}~`)
+    const anchorOf = (c: SpeakCand): number => {
+      if (c.note) {
+        const ref = c.lineId
+        const drill = plan.findIndex((s) => isRef(s, `cloze:${ref}`) || isRef(s, `word-order:${ref}`))
+        return drill >= 0 ? drill : plan.findIndex((s) => s.type === 'intro-grammar' && s.grammarId === c.note)
+      }
+      return plan.findIndex((s) => !isTeach(s) && s.type !== 'speak-line'
+        && (('lineId' in s && s.lineId === c.lineId) || (s.type === 'comprehension' && !!s.lineRefs?.includes(c.lineId))))
+    }
+    // Shorter lines first; which of the short ones is drawn changes each run, and lines the last run used come last.
+    const ranked = [...shuffle(rng, cands.filter((c) => !avoid.has(c.lineId))), ...shuffle(rng, cands.filter((c) => avoid.has(c.lineId)))]
+      .map((c) => ({ c, a: anchorOf(c), len: hanziLength(c.hanzi), k: hanziLength(c.hanzi) + (rng() - 0.5) * 3 + (avoid.has(c.lineId) ? 100 : 0) }))
+      .sort((x, y) => x.k - y.k)
+    // The second half of the sentence work (from the first step that uses a line to the end) allows longer lines.
+    const used = ranked.filter((r) => r.a >= 0).map((r) => r.a)
+    const half = ((used.length ? Math.min(...used) : 0) + plan.length) / 2
+    type R = (typeof ranked)[number]
+    /** In the first half a line over the short limit is drawn only when its part of the lesson has nothing shorter. */
+    const cost = (r: R) => r.k + (r.a < half && r.len > MAX_SPEAK_SYLLABLES + extra ? 6 : 0)
+    const chosen = new Map<R, number>()
+    const free = (r: R) => !chosen.has(r)
+    const wrapN = n >= 5 ? 2 : n >= 2 ? 1 : 0
+    const spreadN = n - wrapN
+    // Spread: the run from the first to the last anchored line is cut into spreadN equal parts, one line from each.
+    const anchored = ranked.filter((r) => r.a >= 0).sort((x, y) => cost(x) - cost(y))
+    if (anchored.length && spreadN > 0) {
+      const lo = Math.min(...anchored.map((r) => r.a)), hi = Math.max(...anchored.map((r) => r.a)) + 1
+      for (let p = 0; p < spreadN; p++) {
+        const from = lo + ((hi - lo) * p) / spreadN, to = lo + ((hi - lo) * (p + 1)) / spreadN
+        const r = anchored.find((x) => free(x) && !avoid.has(x.c.lineId) && x.a >= from && x.a < to)
+        if (r) chosen.set(r, r.a)
+      }
+      // Parts with no line of their own: the best lines left, anywhere.
+      for (const r of anchored) if (chosen.size < spreadN && free(r)) chosen.set(r, r.a)
+    }
+    // Wrap-up near the end (the last one after the last step), from what is left: lines already worked with first.
+    const late = (r: R) => (avoid.has(r.c.lineId) ? 2 : 0) + (r.a < 0 ? 1 : 0)
+    const wraps = ranked.filter(free).sort((x, y) => late(x) - late(y))
+    wraps.slice(0, n - chosen.size).forEach((r, j, all) => chosen.set(r, Math.max(r.a, plan.length - 1 - 2 * (all.length - 1 - j))))
+    // Steps after their anchor, in plan order (ids are given in that order, so they do not depend on draw order).
+    const at = new Map<number, R[]>()
+    for (const [r, i] of [...chosen].sort((x, y) => x[1] - y[1])) at.set(i, [...(at.get(i) ?? []), r])
+    const out: PlanStep[] = []
+    const pending: R[] = []
+    const step = (c: SpeakCand): PlanStep => ({
+      id: uid(`speak-line:${c.lineId}`), type: 'speak-line', phase: 'speak', attempt: 0,
+      lineId: c.lineId, hanzi: c.hanzi, pinyin: c.pinyin, english: c.english, ...clip(c),
+    })
+    const isSpeak = (s: PlanStep | undefined) => s?.type === 'speak-line'
+    plan.forEach((s, i) => {
+      out.push(s)
+      pending.push(...(at.get(i) ?? []))
+      // One at a time, never next to another speak-line; the rest wait for the next step.
+      if (pending.length && !isSpeak(s) && !isSpeak(plan[i + 1])) out.push(step(pending.shift()!.c))
+    })
+    // Still waiting at the end: the latest gap between two other steps after the line's anchor, else after the line was
+    // first heard (its grammar card, the whole dialogue). With no such gap (a lesson that ends on that card) it is left out.
+    const heard = (c: SpeakCand) => (c.note
+      ? out.findIndex((s) => s.type === 'intro-grammar' && s.grammarId === c.note)
+      : out.findIndex((s) => s.type === 'dialogue' && lesson.dialogues.some((d) => d.id === s.dialogueId && d.lines.some((l) => l.id === c.lineId))))
+    const gap = (after: number) => {
+      let g = out.length
+      while (g >= after && (isSpeak(out[g - 1]) || isSpeak(out[g]))) g--
+      return g >= after ? g : -1
+    }
+    for (const r of pending) {
+      const h = heard(r.c)
+      const g = [gap(r.a >= 0 ? out.indexOf(plan[r.a]) + 1 : 0), h >= 0 ? gap(h + 1) : -1].find((x) => x >= 0)
+      if (g !== undefined) out.splice(g, 0, step(r.c))
+    }
     return out
   }
 
@@ -542,10 +653,16 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   // A repeated block name in flow must not repeat its steps (ids are unique within a plan).
   plan = plan.filter((s, i) => plan.findIndex((x) => x.id === s.id) === i)
 
-  plan = trim(plan, max, authored, rng)
+  // Speak-line steps are part of the exercise budget: room is kept for them, and they are placed last.
+  const want = ctx.speakAvailable && flow.includes('speak') ? Math.max(0, cfg.speakLines ?? SPEAK_LINES) : 0
+  const allCands = want ? speakCands() : []
+  const extra = speakStretch(allCands, want)
+  const cands = allCands.filter((c) => hanziLength(c.hanzi) <= MAX_SPEAK_SYLLABLES_LATE + extra)
+  const nSpeak = Math.min(want, cands.length)
+  plan = trim(plan, Math.max(0, max - nSpeak), authored, rng)
   plan = separate(plan)
   plan = spreadAudio(plan)
-  return plan
+  return placeSpeak(plan, cands, nSpeak, extra)
 }
 
 // ------------------------------------------------------------ post-processing
