@@ -66,8 +66,11 @@ export interface WriteRep {
  * Write a whole word `reps` times: each rep writes `chars` in order (a guide outline for each), then the next rep
  * starts. A one-character word has one char. The guide outline is always shown. No hearts, never requeued, may be
  * skipped. Id: `write-word:${wordId}`. (Runs saved before whole-word reps hold `write-char` steps; resume.ts converts them.)
+ * `chars` are positions, not distinct characters: 謝謝 has chars ['謝', '謝'] and each is written every rep.
+ * `form`/`fixed` (optional; absent when every character is written, and in runs saved before them): the whole word and
+ * the positions in it that have no stroke data, shown already filled (lib/lesson/writePos.ts writeSlots).
  */
-export type WriteStep = StepBase & { type: 'write-word'; wordId: string; chars: string[]; reps: number }
+export type WriteStep = StepBase & { type: 'write-word'; wordId: string; chars: string[]; reps: number; form?: string; fixed?: number[] }
 
 export type PlanStep = TeachStep | ExerciseStep | WriteStep
 /** What may appear in LessonFile.steps: authored exercises whose options are written out. */

@@ -17,8 +17,7 @@ import { freeTileGroups } from './freeOrder.ts'
 import { isPunctText } from './grade.ts'
 import { shuffle, type Rng } from './rng.ts'
 import type { ExerciseStep, PlanStep, VocabMode } from './steps.ts'
-import { WRITE_REPS } from './writeScore.ts'
-import { selectWriteChars, type WriteCandidates } from './writeSelect.ts'
+import { selectWriteChars, writeRepsFor, type WriteCandidates } from './writeSelect.ts'
 import type { Block, ClipRef, Dialogue, DialogueLine, FreeGroup, GrammarNote, LessonFile, Seg } from './types.ts'
 
 export interface PlanContext {
@@ -504,7 +503,8 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
     }).map((word) => ({ word, isNew: !isKnown(word) }))
     return selectWriteChars(items, ctx.writeCandidates).map((c) => ({
       id: uid(`write-word:${c.wordId}`), type: 'write-word' as const, phase: 'write' as const, attempt: 0,
-      wordId: c.wordId, chars: c.chars, reps: WRITE_REPS,
+      wordId: c.wordId, chars: c.chars, reps: writeRepsFor(c.chars.length),
+      ...(c.fixed?.length ? { form: c.form, fixed: c.fixed } : {}),
     }))
   }
 

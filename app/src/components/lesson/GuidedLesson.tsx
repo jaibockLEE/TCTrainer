@@ -13,7 +13,8 @@ import {
   type WriteStep,
 } from '../../lib/lesson'
 import type { PlacedLine } from '../../lib/lesson/tiles'
-import { finishCharacter, loadWriteCandidates, rateCompletedWords, writeXpPaidChars } from '../../lib/lesson/writeResult'
+import { writeSlots } from '../../lib/lesson/writePos'
+import { finishCharacter, groupWritesByChar, loadWriteCandidates, rateCompletedWords, writeXpPaidChars } from '../../lib/lesson/writeResult'
 import { clearResumeIntent, getResumeIntent } from '../../lib/lesson/resume'
 import { syncNotifications } from '../../lib/notifications'
 import { recordLessonAnswer } from '../../lib/progress'
@@ -128,7 +129,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
         reviewWordIds: reviewIds,
         refreshWordIds: new Set([...reviewIds].filter((w) => needsRefresh(w, review))),
       })
-      const chars = plan.filter(isWriteStep).flatMap((s) => s.chars)
+      const chars = [...new Set(plan.filter(isWriteStep).flatMap((s) => s.chars))]
       const writeXpPaid = chars.length ? await writeXpPaidChars(chars) : []
       return { status: 'ready', lesson: file, plan, seed, repeatToday: priorRunsToday(progress), sig, masteryBefore, writeXpPaid }
     })().then(
@@ -313,13 +314,14 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     const action = { type: 'WRITE_REP' as const, mistakes, assisted, strokes, now: Date.now() }
     const next = runReducer(s, action)
     dispatch(action)
-    for (const result of next.writes.slice(s.writes.length)) {
-      if (result.skipped) continue
-      const xp = result.xp > 0 ? applyRepeatDiscount(result.xp, repeatToday) : 0
+    // One entry per character: a character written at two positions (謝謝) is one profile update with all its writes.
+    for (const g of groupWritesByChar(next.writes.slice(s.writes.length))) {
+      const xp = next.writes.slice(s.writes.length).filter((r) => r.char === g.char && !r.skipped)
+        .reduce((t, r) => t + (r.xp > 0 ? applyRepeatDiscount(r.xp, repeatToday) : 0), 0)
       recordedXp.current += xp
       pending.current = pending.current.then(async () => {
-        const strokes = await loadStrokes(result.char).then((d) => d.strokes.length, () => undefined)
-        await finishCharacter(result.char, result.reps, { strokes, xpAwarded: result.xp > 0 })
+        const strokes = await loadStrokes(g.char).then((d) => d.strokes.length, () => undefined)
+        await finishCharacter(g.char, g.reps, { strokes, xpAwarded: g.xpAwarded })
         if (xp !== 0) await recordLessonAnswer('lesson', 0, xp, new Date(), lesson.id)
       }).catch(() => {})
     }
@@ -620,7 +622,7 @@ function WriteView({ step, state, frame, autoPlay, onRep, onSkip, onContinue }: 
     playSfx(qualified ? 'correct' : 'wrong')
   }, [graded, qualified, state.restarts, step.id, step.attempt])
   return (
-    <StepFrame {...frame} footer={finished && results.length > 0 && !results[0].skipped ? <WriteSheet key={step.id} results={results} onContinue={onContinue} /> : null}>
+    <StepFrame {...frame} footer={finished && results.length > 0 && !results[0].skipped ? <WriteSheet key={step.id} results={results} word={writeSlots(step).map((s) => s.char).join('')} onContinue={onContinue} /> : null}>
       <div key={`${state.restarts}:${step.id}`} className="gl-step" data-step-id={step.id} data-attempt={step.attempt}>
         <WriteWord
           step={step}

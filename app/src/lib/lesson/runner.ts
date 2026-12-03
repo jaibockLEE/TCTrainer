@@ -15,7 +15,7 @@
 // Writing (write-word) steps are graded by completed reps, not right/wrong. A word is written step.reps times, each
 // rep being its characters in order; WRITE_REP is ONE finished character write (the next one in that order), stored in
 // RunState.partial, and the step resolves when every character has its step.reps reps (one WriteCharResult per
-// character). They cost no hearts, are never requeued, can be skipped, and stay out of graded/accuracy/flawless
+// character POSITION: 謝謝 gives two 謝 results; write XP is still paid once per character). They cost no hearts, are never requeued, can be skipped, and stay out of graded/accuracy/flawless
 // (see RunSummary.writing).
 import { hashSeed, mulberry32, shuffle, type Rng } from './rng.ts'
 import type { ExerciseStep, PlanStep, TeachStep, WriteRep, WriteStep } from './steps.ts'

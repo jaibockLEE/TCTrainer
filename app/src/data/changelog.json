@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-03",
+    "title": "Write the whole word",
+    "items": [
+      "Writing asks for the whole word, every character, even ones you already wrote in the same lesson.",
+      "A word with the same character twice, like 謝謝, is written twice in each round.",
+      "Very long names, like 臺灣原住民族文化園區, are written whole on their own, three times instead of five.",
+      "A character we have no stroke order for yet is filled in for you, so the word still reads complete."
+    ],
+    "zh": {
+      "title": "寫出整個詞",
+      "items": [
+        "寫字練習會請你寫出整個詞的每一個字，就算同一課裡已經寫過也一樣。",
+        "像「謝謝」這樣有重複字的詞，每一輪都會寫兩次。",
+        "很長的名稱，例如「臺灣原住民族文化園區」，會單獨整個寫出來，寫三次而不是五次。",
+        "還沒有筆順資料的字會先幫你填好，讓整個詞看起來完整。"
+      ]
+    }
+  },
+  {
     "date": "2026-12-01",
     "title": "Audio plays faster",
     "items": [

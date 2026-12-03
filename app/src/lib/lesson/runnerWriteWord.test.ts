@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { hasProgressed, parseSnapshot, restoreState, snapshotOf } from './resume'
 import { initRun, runReducer, summarize, writePosition, type RunAction, type RunState } from './runner'
 import type { ExerciseStep, PlanStep, WriteStep } from './steps'
+import { writeSlots } from './writePos'
 import { XP_WRITE_CHAR } from './xp'
 
 const wr = (chars: string, wordId = 'w1'): WriteStep => ({ id: `write-word:${wordId}:${chars}`, type: 'write-word', phase: 'write', attempt: 0, wordId, chars: [...chars], reps: 5 })
@@ -111,6 +112,60 @@ describe('whole-word reps', () => {
     expect(s.resolved).toBe(3)
     expect(s.current?.id).toBe('vocab-choice:w1')
     expect(summarize(run(s, right, next)).writing).toMatchObject({ done: 0, skipped: 5 })
+  })
+})
+
+describe('repeated characters and long words (owner: write the whole word)', () => {
+  it('謝謝 is two positions: 謝 then 謝 every rep (10 writes), one result per position, XP paid once for 謝', () => {
+    let s = init([wr('謝謝', 'xx')])
+    const pos: [number, number][] = []
+    for (let k = 0; k < 9; k++) { s = run(s, rep(k)); pos.push([s.partial!.rep, s.partial!.ci]) }
+    expect(pos).toEqual([[0, 1], [1, 0], [1, 1], [2, 0], [2, 1], [3, 0], [3, 1], [4, 0], [4, 1]])
+    s = run(s, rep(9))
+    expect(s.status).toBe('feedback')
+    expect(s.writes.map((w) => [w.char, w.reps.map((r) => r.mistakes)])).toEqual([['謝', [0, 2, 4, 6, 8]], ['謝', [1, 3, 5, 7, 9]]])
+    const clean = run(init([wr('謝謝', 'xx')]), ...times(10, rep()))
+    expect(clean.writes.map((w) => [w.qualified, w.xp])).toEqual([[true, XP_WRITE_CHAR], [true, 0]])
+    expect(clean.writeXpPaid).toEqual(['謝'])
+  })
+
+  it('resumes 謝謝 between its two positions (the same character twice)', () => {
+    const s = run(init([wr('謝謝', 'xx')]), ...seq(3))
+    expect(s.partial).toMatchObject({ rep: 1, ci: 1 })
+    const back = restoreState(parseSnapshot(roundTrip(snapshotOf(s, { recordedXp: 0, startXp: null })))!, 5000, 9000)
+    expect(back.partial).toEqual(s.partial)
+    const done = run(back, ...seq(10).slice(3))
+    expect(done.writes.map((w) => w.reps.map((r) => r.mistakes))).toEqual([[0, 2, 4, 6, 8], [1, 3, 5, 7, 9]])
+  })
+
+  it('a saved run from before (deduplicated chars [謝]) still loads and finishes as it was planned', () => {
+    const old = run(init([wr('謝', 'xx')]), rep(), rep())
+    const back = restoreState(parseSnapshot(roundTrip(snapshotOf(old, { recordedXp: 0, startXp: null })))!, 5000, 9000)
+    expect(back.current).toMatchObject({ chars: ['謝'], reps: 5 })
+    expect((back.current as WriteStep).form).toBeUndefined()
+    const done = run(back, ...times(3, rep()))
+    expect(done.writes.map((w) => [w.char, w.reps.length])).toEqual([['謝', 5]])
+  })
+
+  it('a long word with 3 reps resolves after 3 passes; a filled-in character (form/fixed) is not written', () => {
+    const long: WriteStep = { ...wr('臺灣歷史博物館', 'L'), reps: 3 }
+    const s = run(init([long]), ...times(20, rep()))
+    expect(s.status).toBe('asking')
+    const done = run(s, rep())
+    expect(done.status).toBe('feedback')
+    expect(done.writes.map((w) => w.reps.length)).toEqual([3, 3, 3, 3, 3, 3, 3])
+    expect(done.writes.every((w) => w.qualified)).toBe(true)
+    const pin: WriteStep = { ...wr('品', 'p'), form: '品嚐', fixed: [1] }
+    const p = run(init([pin]), ...times(5, rep()))
+    expect(p.writes.map((w) => w.char)).toEqual(['品'])
+    expect(roundTrip(snapshotOf(p, { recordedXp: 0, startXp: null })).state.plan[0]).toMatchObject({ form: '品嚐', fixed: [1] })
+  })
+
+  it('writeSlots: the whole word box by box; old or inconsistent steps fall back to chars', () => {
+    expect(writeSlots({ chars: ['謝', '謝'] })).toEqual([{ char: '謝', write: 0 }, { char: '謝', write: 1 }])
+    expect(writeSlots({ chars: ['品'], form: '品嚐', fixed: [1] })).toEqual([{ char: '品', write: 0 }, { char: '嚐', write: null }])
+    expect(writeSlots({ chars: ['遶'], form: '遶境', fixed: [0] }).map((s) => s.write)).toEqual([0])   // mismatch: plain
+    expect(writeSlots({ chars: ['境'], form: '遶境', fixed: [0] })).toEqual([{ char: '遶', write: null }, { char: '境', write: 0 }])
   })
 })
 

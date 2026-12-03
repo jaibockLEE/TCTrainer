@@ -32,6 +32,16 @@ export const check = (name, ok, detail = '') => {
 }
 
 // ---- data-driven expectations (public/lessons/index.json) ---------------------------
+let WORDS_BY_ID_E2E = null
+/** A word's written form as a write step shows it: its CJK characters, in order, repeats included (app lib/vocab.ts writtenForm). */
+export function writtenFormOf(wordId) {
+  WORDS_BY_ID_E2E ??= new Map(JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8')).map((w) => [w.id, w]))
+  const w = WORDS_BY_ID_E2E.get(wordId)
+  if (!w) return ''
+  const variants = w.hanzi.split('/').map((v) => v.trim())
+  const v = variants.find((x) => /[㐀-鿿]/.test(x)) ?? variants[0]
+  return [...v.replace(/（.*?）|\(.*?\)/g, '')].filter((c) => /[㐀-鿿]/.test(c)).join('')
+}
 export function loadIndex() {
   const f = resolve(PUBLIC, 'lessons/index.json')
   if (!existsSync(f) || !existsSync(resolve(DIST, 'index.html'))) throw new Error('app/dist or public/lessons missing: run `cd app && npm ci && npm run build` first')
@@ -608,6 +618,13 @@ export async function playRun(page, opts) {
       // opts.onWrite(page, step, log) takes over the step when a suite really writes.
       log.write ??= { seen: 0, skipped: 0 }
       log.write.seen++
+      // Owner's rule: a write step shows the WHOLE written form (every character, repeats too), never part of it.
+      const shown = await page.evaluate(() => {
+        const slots = [...document.querySelectorAll('.wr .wr-word .wr-slot')].map((e) => e.textContent)
+        return slots.length ? slots.join('') : (document.querySelector('.wr .wr-char')?.textContent ?? '')
+      })
+      const expected = writtenFormOf(step.wordId)
+      check(`write step ${step.wordId}: its boxes are the whole written form ${expected}`, !!expected && shown === expected, JSON.stringify({ shown, expected, chars: step.chars }))
       if (opts.onWrite) { await opts.onWrite(page, step, log); continue }
       await clickText(page, ["I can't write right now", '現在不方便寫字'], 'button')
       log.write.skipped++

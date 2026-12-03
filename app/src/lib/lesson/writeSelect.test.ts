@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Word } from '../vocab'
 import { applyAttempt, emptyProfile, type WritingProfile } from '../writing'
-import { selectWriteChars, WRITE_CHARS_MAX_PER_RUN, WRITE_CHARS_PER_RUN, type WriteCandidates } from './writeSelect'
+import { selectWriteChars, writeChars, writeRepsFor, WRITE_CHARS_MAX_PER_RUN, WRITE_CHARS_PER_RUN, WRITE_REPS_LONG, type WriteCandidates } from './writeSelect'
+import { WRITE_REPS } from './writeScore'
 
 const word = (id: string, hanzi: string): Word => ({ id, book: 1, lesson: 1, order: 0, hanzi, pinyin: '', english: id })
 const items = (specs: [string, string, boolean?][]) => specs.map(([id, hanzi, isNew]) => ({ word: word(id, hanzi), isNew: !!isNew }))
@@ -47,9 +48,31 @@ describe('selectWriteChars', () => {
     expect(chars(selectWriteChars(l2, old, 1))).toBe('二')
   })
 
-  it('writes a shared character once', () => {
+  it('a character shared by two words is written in each picked word (owner: the whole word, every time)', () => {
     const list = items([['a', '一二'], ['b', '二三']])
-    expect(chars(selectWriteChars(list, cands('一二三')))).toBe('一二三')
+    expect(selectWriteChars(list, cands('一二三'))).toEqual([{ wordId: 'a', chars: ['一', '二'] }, { wordId: 'b', chars: ['二', '三'] }])
+  })
+
+  it('結婚了 after 畢業了 in the same run is written 結, 婚, 了 (the trigger case)', () => {
+    const list = items([['b1-3-a', '畢業了', true], ['b1-3-b', '結婚了', true]])
+    expect(selectWriteChars(list, cands('畢業了結婚'))).toEqual([
+      { wordId: 'b1-3-a', chars: ['畢', '業', '了'] }, { wordId: 'b1-3-b', chars: ['結', '婚', '了'] },
+    ])
+  })
+
+  it('a repeated character is written at each of its positions (謝謝 = 謝 then 謝), and both count', () => {
+    expect(writeChars(word('x', '謝謝'))).toEqual(['謝', '謝'])
+    expect(selectWriteChars(items([['x', '謝謝', true]]), cands('謝'))).toEqual([{ wordId: 'x', chars: ['謝', '謝'] }])
+    // 謝謝 (2) + 看看 (2) uses the budget of 4: a third word is not added.
+    const list = items([['x', '謝謝', true], ['y', '看看', true], ['z', '一', true]])
+    expect(selectWriteChars(list, cands('謝看一')).map((s) => s.wordId)).toEqual(['x', 'y'])
+  })
+
+  it('a character already covered does not pull in a second word, but a word picked for another character keeps it', () => {
+    // 一 is the weakest and is covered by a; b (一三) is not pulled in by 一 again, only by 三 when it ranks.
+    const list = items([['a', '一二', true], ['b', '一三'], ['c', '四']])
+    const c = cands('一二三四', { 三: prof(2), 四: prof(1) })
+    expect(selectWriteChars(list, c, 3)).toEqual([{ wordId: 'a', chars: ['一', '二'] }, { wordId: 'c', chars: ['四'] }])
   })
 
   it('writes a word of up to 4 characters whole, in word order, even its strongest characters', () => {
@@ -61,10 +84,28 @@ describe('selectWriteChars', () => {
     expect(selectWriteChars(two, cands('一二三四'), 4)).toEqual([{ wordId: 'p', chars: ['一', '二'] }, { wordId: 'q', chars: ['三', '四'] }])
   })
 
-  it('a word longer than 4 characters contributes its 2 weakest characters, in word order', () => {
+  it('a 5- or 6-character word is written whole, every character (no "weakest two" any more)', () => {
     const list = items([['w', '一二三四五', true]])
     const c = cands('一二三四五', { 一: prof(3), 二: prof(0), 三: prof(1), 四: prof(3), 五: prof(0, '2026-10-01', 1) })
-    expect(selectWriteChars(list, c)).toEqual([{ wordId: 'w', chars: ['二', '五'] }])
+    expect(selectWriteChars(list, c)).toEqual([{ wordId: 'w', chars: ['一', '二', '三', '四', '五'] }])
+    expect(writeRepsFor(5)).toBe(WRITE_REPS)
+    expect(writeRepsFor(6)).toBe(WRITE_REPS)
+  })
+
+  it('a word longer than 6 characters is only ever the run\'s single word, with fewer reps', () => {
+    const long = '臺灣原住民族文化園區'
+    const strokeAll = cands(`${long}一二`)
+    // Ranked first (new): written whole and alone, nothing else is added.
+    const first = selectWriteChars(items([['L', long, true], ['a', '一', true]]), strokeAll)
+    expect(first).toEqual([{ wordId: 'L', chars: [...long] }])
+    // Something was picked already: the long word is skipped for words that fit.
+    const later = selectWriteChars(items([['a', '一', true], ['L', long, true], ['b', '二']]), strokeAll)
+    expect(later.map((s) => s.wordId)).toEqual(['a', 'b'])
+    // 10 characters x 3 reps = 30 writes, the most a run of 6 characters x 5 reps has.
+    expect(WRITE_REPS_LONG).toBe(3)
+    expect(writeRepsFor(long.length)).toBe(3)
+    expect(writeRepsFor(7) * 10).toBeLessThanOrEqual(WRITE_CHARS_MAX_PER_RUN * WRITE_REPS)
+    expect(writeRepsFor(10) * 10).toBeLessThanOrEqual(WRITE_CHARS_MAX_PER_RUN * WRITE_REPS)
   })
 
   it('counts every character against the budget, may overshoot 4 with the last word, and never exceeds 6', () => {
@@ -83,15 +124,20 @@ describe('selectWriteChars', () => {
     expect(selectWriteChars(pairs, cands('一二三四五六')).map((x) => x.wordId)).toEqual(['a', 'b'])
   })
 
-  it('a character already taken by an earlier word is not written again; the later word keeps the rest', () => {
+  it('a character already written by an earlier word of the run is written again in the later word', () => {
     const list = items([['a', '一二', true], ['b', '二三', true]])
-    expect(selectWriteChars(list, cands('一二三'))).toEqual([{ wordId: 'a', chars: ['一', '二'] }, { wordId: 'b', chars: ['三'] }])
+    expect(selectWriteChars(list, cands('一二三'))).toEqual([{ wordId: 'a', chars: ['一', '二'] }, { wordId: 'b', chars: ['二', '三'] }])
   })
 
-  it('skips characters without stroke data', () => {
+  it('a character without stroke data stays in the word, filled in (form + fixed), and is not written or counted', () => {
     const list = items([['a', '嚐'], ['b', '一']])
     expect(chars(selectWriteChars(list, cands('一')))).toBe('一')
-    expect(selectWriteChars(items([['a', '嚐']]), cands('一'))).toEqual([])
+    expect(selectWriteChars(items([['a', '嚐']]), cands('一'))).toEqual([])   // nothing drawable: never picked
+    expect(selectWriteChars(items([['p', '品嚐', true]]), cands('品'))).toEqual([{ wordId: 'p', chars: ['品'], form: '品嚐', fixed: [1] }])
+    expect(selectWriteChars(items([['q', '潮溼', true]]), cands('潮'))).toEqual([{ wordId: 'q', chars: ['潮'], form: '潮溼', fixed: [1] }])
+    // Budget: 品嚐 costs 1 write, so 一二三 (3) still fits under 4.
+    const both = selectWriteChars(items([['p', '品嚐', true], ['w', '一二三', true]]), cands('品一二三'))
+    expect(both.map((s) => s.wordId)).toEqual(['p', 'w'])
   })
 
   it('skips graduated characters unless nothing else qualifies', () => {

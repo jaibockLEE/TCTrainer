@@ -5,10 +5,12 @@ import { db, today } from '../db'
 import { WORDS_BY_ID } from '../vocab'
 import { getWritingProfiles } from '../writing'
 import type { PlanStep, WriteRep } from './steps'
-import { finishCharacter, loadWriteCandidates, rateCompletedWords, rateWritingForRun, writeXpPaidChars } from './writeResult'
+import { finishCharacter, groupWritesByChar, loadWriteCandidates, rateCompletedWords, rateWritingForRun, writeXpPaidChars } from './writeResult'
 import { writeChars } from './writeSelect'
 import { gradeCharacter, summarizeReps } from './writeScore'
-import { WORDS } from '../vocab'
+import { WORDS, writtenForm, type Word } from '../vocab'
+
+const writtenFormIs = (w: Word, f: string) => writtenForm(w) === f
 
 Object.assign(globalThis, { window: new EventTarget() })
 
@@ -130,6 +132,25 @@ describe('rateCompletedWords', () => {
     expect(reviews.map((r) => r.rating)).toEqual([Rating.Good])
   })
 
+  it('a word with a repeated character (謝謝) needs both positions finished and takes the worse one', async () => {
+    const xx = WORDS.find((w) => !w.repeatOf && writtenFormIs(w, '謝謝'))!
+    const plan: PlanStep[] = [{ id: `write-word:${xx.id}`, type: 'write-word', phase: 'write', attempt: 0, wordId: xx.id, chars: ['謝', '謝'], reps: 5 }]
+    const first = { wordId: xx.id, char: '謝', reps: reps(0) }
+    const second = { wordId: xx.id, char: '謝', reps: reps(4) }
+    expect(await rateCompletedWords(plan, [first], new Set(), { now: NOW })).toEqual([])   // one position is not the word
+    expect(await rateCompletedWords(plan, [first, second], new Set(), { now: NOW })).toEqual([xx.id])
+    const reviews = await db.reviews.where('cardId').equals(`${xx.id}:writing`).toArray()
+    expect(reviews.map((r) => r.rating)).toEqual([gradeCharacter(reps(4))])
+  })
+
+  it('a long word rated with its step\'s 3 reps', async () => {
+    const long = WORDS.find((w) => !w.repeatOf && writeChars(w).length === 10)!
+    const cs = writeChars(long)
+    const plan: PlanStep[] = [{ id: `write-word:${long.id}`, type: 'write-word', phase: 'write', attempt: 0, wordId: long.id, chars: cs, reps: 3 }]
+    const writes = cs.map((c) => ({ wordId: long.id, char: c, reps: reps(0, false, 3) }))
+    expect(await rateCompletedWords(plan, writes, new Set(), { now: NOW })).toEqual([long.id])
+  })
+
   it('rates each finished word once and honours `already`', async () => {
     const plan = [step(char)]
     const writes = [{ wordId: word.id, char, reps: reps(0) }]
@@ -137,6 +158,22 @@ describe('rateCompletedWords', () => {
     expect(await rateCompletedWords(plan, writes, new Set(), { now: NOW })).toEqual([word.id])
     expect(await db.reviews.count()).toBe(1)
     expect(await rateCompletedWords(plan, [{ wordId: word.id, char, reps: [], skipped: true }], new Set(), { now: NOW })).toEqual([])
+  })
+})
+
+describe('groupWritesByChar', () => {
+  it('one entry per character of a step: 謝謝 gives 謝 with all 10 reps, XP if either position earned it; skipped ones are left out', () => {
+    const r = (char: string, m: number, xp = 0, skipped = false) => ({ char, reps: skipped ? [] : reps(m), skipped, xp })
+    expect(groupWritesByChar([r('謝', 0, 1), r('謝', 2)])).toEqual([{ char: '謝', reps: [...reps(0), ...reps(2)], xpAwarded: true }])
+    expect(groupWritesByChar([r('學', 0), r('校', 1, 1)]).map((g) => [g.char, g.reps.length, g.xpAwarded])).toEqual([['學', 5, false], ['校', 5, true]])
+    expect(groupWritesByChar([r('一', 0, 0, true)])).toEqual([])
+  })
+
+  it('a repeated character finished as one group records every write on the profile (10 attempts)', async () => {
+    const g = groupWritesByChar([{ char, reps: reps(0), skipped: false, xp: 0 }, { char, reps: reps(0), skipped: false, xp: 0 }])
+    const out = await finishCharacter(g[0].char, g[0].reps, { now: NOW })
+    expect(out.recorded).toBe(10)
+    expect((await getWritingProfiles([char])).get(char)!.guided).toBe(10)
   })
 })
 

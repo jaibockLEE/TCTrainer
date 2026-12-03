@@ -1,6 +1,6 @@
 // Pure scoring for guided-lesson handwriting (no DB, no DOM). Used by the runner (XP) and writeResult.ts (SRS, mastery).
 // Exports: WRITE_REPS, QUALIFY_UNASSISTED, QUALIFY_MEAN_MISTAKES, DEMO_REP_MISTAKES, repMistakes, summarizeReps,
-// qualifiedWrite, gradeCharacter, gradeWordWriting, WriteCharOutcome, repsStrokes, qualifyMeanMistakes.
+// qualifiedWrite, gradeCharacter, matchOutcomes, gradeWordWriting, WriteCharOutcome, repsStrokes, qualifyMeanMistakes.
 // Thresholds scale with the character's stroke count (carried on each rep, lib/strokeAllowance.ts).
 import { Rating, type Grade } from 'ts-fsrs'
 import type { WriteRep } from './steps.ts'
@@ -64,15 +64,26 @@ export function gradeCharacter(reps: readonly WriteRep[]): Grade {
 export interface WriteCharOutcome { char: string; reps: readonly WriteRep[]; skipped?: boolean }
 
 /**
- * The word's writing rating: its worst character. null when the word cannot be rated yet
- * (no characters, a skipped or unfinished character).
+ * The outcome of each selected position, matched in order: the k-th occurrence of a character in `selected` takes the
+ * k-th outcome for that character (謝謝: the first 謝 result, then the second). undefined where none is left.
+ */
+export function matchOutcomes<T extends WriteCharOutcome>(selected: readonly string[], outcomes: readonly T[]): (T | undefined)[] {
+  const used = new Map<string, number>()
+  return selected.map((c) => {
+    const k = used.get(c) ?? 0
+    used.set(c, k + 1)
+    return outcomes.filter((o) => o.char === c)[k]
+  })
+}
+
+/**
+ * The word's writing rating: its worst character position. null when the word cannot be rated yet
+ * (no characters, a skipped or unfinished character). `reps` is the step's reps (fewer for long words).
  */
 export function gradeWordWriting(selected: readonly string[], outcomes: readonly WriteCharOutcome[], reps = WRITE_REPS): Grade | null {
   if (!selected.length) return null
-  const byChar = new Map(outcomes.map((o) => [o.char, o]))
   let worst: Grade = Rating.Good
-  for (const c of selected) {
-    const o = byChar.get(c)
+  for (const o of matchOutcomes(selected, outcomes)) {
     if (!o || o.skipped || o.reps.length < reps) return null
     const g = gradeCharacter(o.reps)
     if (g < worst) worst = g

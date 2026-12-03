@@ -1,5 +1,5 @@
 // What a finished guided-lesson write does to the learner's data (thin DB wrappers over the pure rules in writeScore.ts).
-// Exports: FinishedCharacter, WordWritingResult, finishCharacter, rateWritingForRun, rateCompletedWords,
+// Exports: FinishedCharacter, WordWritingResult, groupWritesByChar, finishCharacter, rateWritingForRun, rateCompletedWords,
 // writeXpPaidChars, loadWriteCandidates.
 //  - finishCharacter: every completed rep is one guided attempt on the character's profile (lib/writing.ts), so
 //    guided-lesson practice counts toward "ready for a blank square"; plus character mastery evidence (recordCharEvidence).
@@ -19,10 +19,28 @@ import { XP_NEW_WORD } from '../xp/award.ts'
 import { recordXp } from '../xp/ledger.ts'
 import { getWritingProfiles, recordWritingAttempt, type WritingProfile } from '../writing.ts'
 import type { PlanStep, WriteRep } from './steps.ts'
-import { gradeWordWriting, qualifiedWrite, repsStrokes, summarizeReps, type WriteCharOutcome } from './writeScore.ts'
+import { gradeWordWriting, matchOutcomes, qualifiedWrite, repsStrokes, summarizeReps, type WriteCharOutcome } from './writeScore.ts'
 import { writeChars, type WriteCandidates } from './writeSelect.ts'
 
 export interface FinishedCharacter { qualified: boolean; assisted: boolean; recorded: number }
+
+/**
+ * The finished (not skipped) results of ONE write step, one entry per distinct character in first-appearance order.
+ * A character written at two positions (謝謝) has both positions' reps together: every write is a guided attempt on
+ * its profile (10 for 謝謝), but its mastery evidence is recorded once per step, and its XP is paid once (the runner
+ * already pays a character at most once). `xpAwarded`: any of its positions earned XP.
+ */
+export function groupWritesByChar(results: readonly { char: string; reps: readonly WriteRep[]; skipped: boolean; xp: number }[]): { char: string; reps: WriteRep[]; xpAwarded: boolean }[] {
+  const out = new Map<string, { char: string; reps: WriteRep[]; xpAwarded: boolean }>()
+  for (const r of results) {
+    if (r.skipped) continue
+    const g = out.get(r.char) ?? { char: r.char, reps: [], xpAwarded: false }
+    g.reps.push(...r.reps)
+    g.xpAwarded ||= r.xp > 0
+    out.set(r.char, g)
+  }
+  return [...out.values()]
+}
 
 /**
  * A character's five reps are done. Records each rep as a guided attempt (an assisted rep counts as a demo, so it is
@@ -57,17 +75,17 @@ export interface WordWritingResult { rated: boolean; grade: ReturnType<typeof gr
  * `outcomes` what happened to them; nothing happens unless all of them were finished (not skipped).
  */
 export async function rateWritingForRun(
-  wordId: string, selected: readonly string[], outcomes: readonly WriteCharOutcome[], opts: { now?: Date; ms?: number } = {},
+  wordId: string, selected: readonly string[], outcomes: readonly WriteCharOutcome[], opts: { now?: Date; ms?: number; reps?: number } = {},
 ): Promise<WordWritingResult> {
   const none: WordWritingResult = { rated: false, grade: null, evidence: false }
   try {
     const now = opts.now ?? new Date()
     const word = WORDS_BY_ID.get(wordId)
-    const grade = gradeWordWriting(selected, outcomes)
+    const grade = gradeWordWriting(selected, outcomes, opts.reps)
     if (!word || grade === null) return none
     const id = word.repeatOf ?? word.id
-    const byChar = new Map(outcomes.map((o) => [o.char, o]))
-    const evidence = selected.every((c) => qualifiedWrite(byChar.get(c)?.reps ?? []))
+    // Positions, not characters: 謝謝 needs both of its 謝 writes qualified.
+    const evidence = matchOutcomes(selected, outcomes).every((o) => qualifiedWrite(o?.reps ?? []))
     if (evidence) await recordEvidence(id, 'writing', true, now, { writtenLevelOk: true })
     const ms = opts.ms ?? 0
     const existing = await db.cards.get(`${id}:writing`)
@@ -95,12 +113,16 @@ export async function rateCompletedWords(
   plan: readonly PlanStep[], writes: readonly (WriteCharOutcome & { wordId: string })[], already: ReadonlySet<string> = new Set(),
   opts: { now?: Date } = {},
 ): Promise<string[]> {
-  const selected = new Map<string, string[]>()
-  for (const s of plan) if (s.type === 'write-word') selected.set(s.wordId, [...(selected.get(s.wordId) ?? []), ...s.chars])
+  const selected = new Map<string, { chars: string[]; reps: number }>()
+  for (const s of plan) {
+    if (s.type !== 'write-word') continue
+    const had = selected.get(s.wordId)
+    selected.set(s.wordId, { chars: [...(had?.chars ?? []), ...s.chars], reps: Math.min(had?.reps ?? Infinity, s.reps) })
+  }
   const done: string[] = []
-  for (const [wordId, chars] of selected) {
+  for (const [wordId, { chars, reps }] of selected) {
     if (already.has(wordId)) continue
-    const r = await rateWritingForRun(wordId, chars, writes.filter((w) => w.wordId === wordId), opts)
+    const r = await rateWritingForRun(wordId, chars, writes.filter((w) => w.wordId === wordId), { ...opts, reps })
     if (r.grade !== null) done.push(wordId)   // finished: never retried this run, whether or not the card was due
   }
   return done

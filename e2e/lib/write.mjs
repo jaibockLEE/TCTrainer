@@ -600,6 +600,64 @@ export async function write() {
     await ctx.close()
   }
 
+  // ---- R: the whole word, always (owner's rule). Book 1 lesson 3: 畢業了 and 結婚了 are both written whole (了 twice, once in
+  // each word); Book 1 lesson 6: 太太 is 太 then 太 every rep (10 writes), 390 light. -------------------------------------------
+  console.log('-- R: whole words: a character shared by two words, and a repeated character (太太)')
+  ctx = await env.browser.createBrowserContext()
+  page = await newPage(ctx, { tag: 'WR', width: 390, height: 844, scheme: 'light' })
+  await fresh(page, { lesson: [1, 3], targets: ['畢', '業', '了', '結', '婚'] })
+  await startLesson(page, [1, 3])
+  const obsR = { steps: [], boxes: [] }
+  try {
+    await playRun(page, {
+      prefix: 'write-r1', overflow: true, dialogueDone: false, decide,
+      onWrite: async (p, step) => {
+        obsR.steps.push(step)
+        obsR.boxes.push(await p.$$eval('.wr-word .wr-slot', (els) => els.map((e) => e.textContent).join('')))
+        obsR.header ??= await text(p, '.wr .st-prompt')
+        if (obsR.steps.length === 1) { await clickText(p, "I can't write right now", 'button'); await nap(p, 40, 150); return }
+        await leaveNow(p)
+        throw new Error('STOP-R')
+      },
+    })
+  } catch (e) { if (!String(e.message).includes('STOP-R')) check('suite R (畢業了 / 結婚了) ran', false, e?.stack?.split('\n').slice(0, 6).join(' | ')) }
+  check('R: 畢業了 then 結婚了 are planned whole: chars [畢,業,了] and [結,婚,了] (了 written again in the second word)', JSON.stringify(obsR.steps.map((s) => s.chars.join(''))) === JSON.stringify(['畢業了', '結婚了']), JSON.stringify(obsR.steps.map((s) => [s.id, s.chars])))
+  check('R: each step\'s boxes show its whole word', JSON.stringify(obsR.boxes) === JSON.stringify(['畢業了', '結婚了']), JSON.stringify(obsR.boxes))
+  check('R: the header names the whole word', /^Write 畢業了 · rep 1 of 5/.test(obsR.header ?? ''), obsR.header)
+  await page.close()
+  await ctx.close()
+
+  ctx = await env.browser.createBrowserContext()
+  page = await newPage(ctx, { tag: 'WR2', width: 390, height: 844, scheme: 'light' })
+  await fresh(page, { lesson: [1, 6], targets: ['太'] })
+  await startLesson(page, [1, 6])
+  const obsT = {}
+  try {
+    await playRun(page, {
+      prefix: 'write-r2', overflow: true, dialogueDone: false, decide,
+      onWrite: async (p, step) => {
+        obsT.step = step
+        obsT.seen = await writeReps(p, step, { shots: { 1: 'r-taitai-second-390-light' } })
+        obsT.info = await sheetInfo(p)
+        await clickText(p, 'Continue', '.gl-continue')
+        await nap(p, 60, 200)
+        await leaveNow(p)
+        throw new Error('STOP-R2')
+      },
+    })
+  } catch (e) { if (!String(e.message).includes('STOP-R2')) check('suite R (太太) ran', false, e?.stack?.split('\n').slice(0, 6).join(' | ')) }
+  const st = obsT.seen
+  check('R: 太太 is planned as two positions [太, 太], 5 reps', JSON.stringify(obsT.step?.chars) === JSON.stringify(['太', '太']) && obsT.step?.reps === 5, JSON.stringify(obsT.step))
+  check('R: the writes go 太 (1st box), 太 (2nd box), ... across 5 reps (10 writes)', JSON.stringify(st?.writes) === JSON.stringify(Array.from({ length: 10 }, (_, k) => ({ rep: Math.floor(k / 2) + 1, ci: k % 2, char: '太' }))), JSON.stringify(st?.writes))
+  check('R: the word row moves to the second 太 after the first', st?.slots.every((s, i) => s === (i % 2 === 0 ? 'now,todo' : 'done,now')), JSON.stringify(st?.slots))
+  check('R: the header reads "Write 太太 · rep r of 5"', st?.headers.length === 10 && st.headers.every((h, i) => new RegExp(`Write 太太 · rep ${Math.floor(i / 2) + 1} of 5`).test(h)), JSON.stringify(st?.headers))
+  check('R: the sheet lists both positions, 5 of 5 each, Qualified', (obsT.info?.text?.match(/太: 5 of 5 reps unassisted/g) ?? []).length === 2 && obsT.info.q === 'true', obsT.info?.text)
+  await page.waitForSelector('.gl-summary', { timeout: 8000 }).catch(() => {})
+  const rowT = await waitFor(async () => { const r = await readStore(page, 'mastery', 'c:太'); return r?.writing?.guided === 10 ? r : null })
+  check('R: every write counts on 太\'s profile: guided = 10 (two per rep)', rowT?.writing?.guided === 10, JSON.stringify((await readStore(page, 'mastery', 'c:太'))?.writing)?.slice(0, 200))
+  await page.close()
+  await ctx.close()
+
   // ---- F: the Settings toggle off removes write steps from the next plan ---------------------------------------------------
   console.log('-- F: Settings toggle')
   ctx = await env.browser.createBrowserContext()

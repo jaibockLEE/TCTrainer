@@ -1,5 +1,7 @@
-// write-word: write a whole word five times over guide outlines (the outline is never hidden). Each rep writes the
-// word's characters in order, one square each; then the next rep starts with the first character again.
+// write-word: write a whole word step.reps times (5; 3 for words over 6 characters) over guide outlines (the outline is
+// never hidden). Each rep writes the word's characters in order, one square each, a repeated character at each of its
+// positions (謝謝: 謝, then 謝 again); then the next rep starts with the first character again. The word row shows the
+// whole word; a character without stroke data is a box already filled in, with a short note (lib/lesson/writePos.ts).
 // Nothing animates on its own: the stroke-order demo plays only when the learner taps "Show me" (owner's choice). Reps 2-3
 // give a hint after 2 misses; reps 4-5 give less help. A character write is finished when Hanzi Writer's quiz completes; it
 // reports { mistakes, assisted } upward (the runner counts reps and decides what comes next). "Show me" and "Show next
@@ -13,6 +15,7 @@ import type { WriteCharResult } from '../../../lib/lesson/runner'
 import type { WriteStep } from '../../../lib/lesson/steps'
 import { getSettings, useSettings } from '../../../lib/settings'
 import { repMistakes } from '../../../lib/lesson/writeScore'
+import { writeSlots } from '../../../lib/lesson/writePos'
 import { WORDS_BY_ID } from '../../../lib/vocab'
 import { Reading } from '../../Reading'
 import { createWriter, css, loadStrokes, mixHex, writerSize } from '../../exercises/hanziWriter'
@@ -57,6 +60,10 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
   const n = step.chars.length
   const at = Math.min(Math.max(0, ci), Math.max(0, n - 1))
   const cur = step.chars[at] ?? ''
+  // The whole word, box by box: written characters (positions in step.chars) and ones without stroke data, filled in.
+  const slots = writeSlots(step)
+  const slotAt = Math.max(0, slots.findIndex((s) => s.write === at))
+  const given = slots.filter((s) => s.write === null).map((s) => s.char)
   const [loaded, setLoaded] = useState<{ char: string; strokes: number | 'missing' } | null>(null)
   const strokes = loaded && loaded.char === cur ? loaded.strokes : null
   const [status, setStatus] = useState('')
@@ -65,7 +72,8 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
   /** Key of the write whose quiz is running (cur|step|rep). The buttons and data-armed only go live once it matches: the first
    *  rep opens with a demo, and the render right after the stroke data loads must not look ready before the writer exists. */
   const [armed, setArmed] = useState('')
-  const key = `${cur}|${step.id}|${rep}`
+  // The position is part of the key: 謝謝 writes 謝 twice per rep, and each is its own write.
+  const key = `${cur}|${at}|${step.id}|${rep}`
   const latest = useRef({ onRep, rep })
   useEffect(() => { latest.current = { onRep, rep } })
 
@@ -111,7 +119,7 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       p.done = from
       p.seg = 0
       if (from >= count) { complete(p.base); return }
-      setArmed(`${cur}|${step.id}|${r}`)
+      setArmed(`${cur}|${at}|${step.id}|${r}`)
       w.quiz({
         leniency,
         showHintAfterMisses: hintAfter(r),
@@ -177,17 +185,22 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
       el.replaceChildren()
       ctl.current = null
     }
-    // A new rep, character or stroke data rebuilds the writer; callbacks are read through refs.
+    // A new rep, position, character or stroke data rebuilds the writer; callbacks are read through refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cur, step.id, strokes, rep])
+  }, [cur, at, step.id, strokes, rep])
 
   const showMe = useCallback(() => ctl.current?.showMe(), [])
   const nextStroke = useCallback(() => ctl.current?.nextStroke(), [])
 
   const total = step.reps
   const shown = finished ? total : rep
-  const whole = step.chars.join('')
-  const where = n > 1 ? T.where(at + 1, n) : ''
+  const whole = slots.map((s) => s.char).join('')
+  const where = slots.length > 1 ? T.where(slotAt + 1, slots.length) : ''
+  const givenNote = given.length > 0 && (
+    <p className="note small wr-given" data-given={given.join('')}>
+      {tr(<>No stroke data for <span lang="zh-TW">{given.join(' ')}</span> yet, so it is filled in for you.</>, <>還沒有「<span lang="zh-TW">{given.join(' ')}</span>」的筆順資料，所以已經幫你填好了。</>)}
+    </p>
+  )
   const label = typeof strokes === 'number' ? T.area(cur, where, strokes) : T.areaPlain(cur)
 
   if (strokes === 'missing') {
@@ -217,14 +230,15 @@ export function WriteWord({ step, rep, ci, finished, autoPlay = true, canSkipRes
         ))}
       </div>
 
-      {n > 1 && (
-        <div className="wr-word" role="img" aria-label={finished ? T.written(whole) : T.charOf(at + 1, n)} data-ci={finished ? n : at}>
-          {step.chars.map((c, i) => {
-            const state = finished || i < at ? 'done' : i === at ? 'now' : 'todo'
-            return <span key={i} lang="zh-TW" className={`wr-slot ${state}`} data-state={state}>{c}</span>
+      {slots.length > 1 && (
+        <div className="wr-word" role="img" aria-label={finished ? T.written(whole) : T.charOf(slotAt + 1, slots.length)} data-ci={finished ? n : at}>
+          {slots.map((s, i) => {
+            const state = s.write === null ? 'given' : finished || s.write < at ? 'done' : s.write === at ? 'now' : 'todo'
+            return <span key={i} lang="zh-TW" className={`wr-slot ${state}`} data-state={state}>{s.char}</span>
           })}
         </div>
       )}
+      {givenNote}
 
       {word && (
         <div className="wr-cue">
@@ -268,7 +282,7 @@ const mistakesOf = (r: WriteCharResult) => r.reps.reduce((n, x) => n + repMistak
 const mistakesLine = (r: WriteCharResult) => { const m = mistakesOf(r); return m === 0 ? T.noMistakes : T.mistakes(m) }
 
 /** Shown after the last rep: calm, no right/wrong. `results` are the word's characters, in order. */
-export function WriteSheet({ results, onContinue }: { results: WriteCharResult[]; onContinue: () => void }) {
+export function WriteSheet({ results, word: whole, onContinue }: { results: WriteCharResult[]; /** The whole word (with any filled-in characters); default: the results' characters. */ word?: string; onContinue: () => void }) {
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => { button.current?.focus({ preventScroll: true }) }, [])
   // Say the word once the sheet's verdict sound is over (the "say the word after you answer" setting), qualified or not.
@@ -283,13 +297,13 @@ export function WriteSheet({ results, onContinue }: { results: WriteCharResult[]
   const one = results.length === 1 ? results[0] : null
   return (
     <div className="gl-sheet gl-sheet-write" role="group" aria-label={one ? T.charDone : T.wordDone} data-qualified={all ? 'true' : 'false'}>
-      <p className="gl-sheet-title"><span lang="zh-TW">{results.map((r) => r.char).join('')}</span>{T.titleDone}</p>
+      <p className="gl-sheet-title"><span lang="zh-TW">{whole || results.map((r) => r.char).join('')}</span>{T.titleDone}</p>
       {one
         ? <p className="gl-sheet-note">{T.oneDone(T.reps(unassistedOf(one), one.reps.length, mistakesLine(one)))}</p>
         : (
           <ul className="gl-sheet-note wr-results">
-            {results.map((r) => (
-              <li key={r.char} data-qualified={r.qualified ? 'true' : 'false'}>
+            {results.map((r, i) => (
+              <li key={i} data-qualified={r.qualified ? 'true' : 'false'}>
                 <span lang="zh-TW">{r.char}</span>{tr(': ', '：')}{T.reps(unassistedOf(r), r.reps.length, mistakesLine(r))} · {r.qualified ? T.qualified : T.keepPractising}
               </li>
             ))}
