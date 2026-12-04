@@ -1,9 +1,9 @@
 // Loads the Handwriting tool's character shapes (public/handwriting/<HANDWRITING_FILE>, made by app/scripts/build-handwriting.mjs
-// from hanzi-writer-data, Arphic Public License). Fetched the first time the tool opens, then kept by the service worker
+// from hanzi-writer-data and AnimCJK, Arphic Public License). Fetched the first time the tool opens, then kept by the service worker
 // (cache "tools-media-v1", src/sw.ts) for offline use. Bumping it: update HANDWRITING_FILE and delete the old file.
 import { parseShapes, type Shape } from './match'
 
-export const HANDWRITING_FILE = 'strokes-2.0.1.txt'
+export const HANDWRITING_FILE = 'strokes-2.0.1-acjk1.txt'
 
 let shapes: Promise<Shape[]> | null = null
 

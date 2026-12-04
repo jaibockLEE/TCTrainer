@@ -122,6 +122,9 @@ export const RULES = [
   ['app/src/lib/translate*', ['tools']],
   ['app/public/handwriting/**', ['tools']],
   ['app/scripts/build-handwriting.mjs', []],
+  // Stroke files (Writing practice, guided-lesson write steps, Handwriting tool) and the script that adds the AnimCJK ones.
+  ['app/public/hanzi/**', ['write', 'tools']],
+  ['app/scripts/vendor-animcjk-strokes.mjs', []],
   ['e2e/fixtures/ocr/**', ['tools']],
   ['app/src/lib/helpGuides*', ['help']],
   ['app/src/components/UpdateModal*', ['update', 'settings']],

@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Write 嚐 and 溼 yourself",
+    "items": [
+      "You can now write 嚐 (in 品嚐) and 溼 (in 潮溼) stroke by stroke, in the Taiwan stroke order, instead of seeing them filled in.",
+      "The Handwriting tool recognises these two characters too."
+    ],
+    "zh": {
+      "title": "自己寫「嚐」和「溼」",
+      "items": [
+        "現在可以照台灣的筆順，一筆一筆寫出「嚐」（品嚐）和「溼」（潮溼），不再直接幫你填好。",
+        "手寫工具也認得這兩個字了。"
+      ]
+    }
+  },
+  {
     "date": "2026-12-03",
     "title": "Write the whole word",
     "items": [

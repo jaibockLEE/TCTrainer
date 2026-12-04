@@ -33,6 +33,12 @@ export const CREDITS: Credit[] = [
     licence: { name: 'Arphic Public License', href: '/hanzi/LICENSE-ARPHIC.txt' },
   },
   {
+    use: tr('Stroke order for 嚐 and 溼 (Taiwan forms)', '嚐和溼的筆順（台灣字形）'),
+    source: [{ name: 'AnimCJK', href: 'https://github.com/parsimonhi/animCJK' }],
+    licence: { name: 'Arphic Public License', href: '/hanzi/LICENSE-ARPHIC.txt' },
+    note: tr('Copyright 2016-2026 FM&SH. Used unchanged apart from the number format.', 'Copyright 2016-2026 FM&SH。除了數字格式之外未做修改。'),
+  },
+  {
     use: tr('Stroke order animations and tracing', '筆順動畫和描寫'),
     source: [{ name: 'Hanzi Writer', href: 'https://hanziwriter.org/' }],
     licence: { name: 'MIT License', href: 'https://github.com/chanind/hanzi-writer/blob/master/LICENSE' },

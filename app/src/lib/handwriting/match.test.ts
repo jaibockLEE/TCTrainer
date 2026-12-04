@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { normalise, parseShapes, recognise, resample, score, type Point } from './match'
@@ -10,7 +10,9 @@ const bookChars: string[] = JSON.parse(readFileSync(resolve(APP, 'src/data/strok
 
 /** A character "handwritten": its real stroke centre lines, moved, scaled, squashed a little and wobbly. */
 function written(ch: string, seed: number, opts: { order?: boolean } = {}): Point[][] {
-  const { medians } = JSON.parse(readFileSync(resolve(APP, 'node_modules/hanzi-writer-data', `${ch}.json`), 'utf8')) as { medians: [number, number][][] }
+  // hanzi-writer-data, or public/hanzi for the characters added from AnimCJK (嚐, 溼).
+  const upstream = resolve(APP, 'node_modules/hanzi-writer-data', `${ch}.json`)
+  const { medians } = JSON.parse(readFileSync(existsSync(upstream) ? upstream : resolve(APP, 'public/hanzi', `${ch}.json`), 'utf8')) as { medians: [number, number][][] }
   let s = seed
   const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648 }
   const scale = 0.2 + rnd() * 0.15, sx = scale * (0.9 + rnd() * 0.2), dx = rnd() * 60, dy = rnd() * 60
@@ -51,6 +53,10 @@ describe('recognise', () => {
     for (const ch of ['一', '人', '大', '好', '我', '你', '們', '學', '臺', '謝']) {
       expect(recognise(written(ch, 7), shapes, 3), ch).toContain(ch)
     }
+  })
+
+  it('finds the characters added from AnimCJK (嚐, 溼)', () => {
+    for (const ch of ['嚐', '溼']) expect(recognise(written(ch, 5), shapes, 3), ch).toContain(ch)
   })
 
   it('finds most book characters first and nearly all in the top 8', () => {

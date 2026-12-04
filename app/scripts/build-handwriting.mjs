@@ -1,6 +1,8 @@
-// Builds the Handwriting tool's character shapes: app/public/handwriting/strokes-<hanzi-writer-data version>.txt, from the
-// stroke medians (centre lines) in hanzi-writer-data (Make Me a Hanzi data, Arphic Public License: see LICENSE-ARPHIC.txt next
-// to the output). Run by hand after updating hanzi-writer-data or the dictionary:
+// Builds the Handwriting tool's character shapes: app/public/handwriting/strokes-<hanzi-writer-data version>-<EXTRA_TAG>.txt,
+// from the stroke medians (centre lines) in hanzi-writer-data (Make Me a Hanzi data, Arphic Public License: see
+// LICENSE-ARPHIC.txt next to the output) plus the AnimCJK zh-Hant characters in public/hanzi (ANIMCJK_CHARS in
+// vendor-animcjk-strokes.mjs, same licence). Run by hand after updating hanzi-writer-data, the AnimCJK characters or the
+// dictionary (bump EXTRA_TAG when the AnimCJK characters change):
 //   node app/scripts/build-handwriting.mjs
 // then update HANDWRITING_FILE in app/src/lib/handwriting/data.ts and delete the old file.
 //
@@ -12,11 +14,14 @@
 // One line per character: hanzi<TAB>stroke stroke ...; each stroke is POINTS points along its centre line, evenly spaced,
 // each point two letters of ALPHABET (x then y, 0..63 in a 1024-unit box, y downwards).
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ANIMCJK_CHARS } from './vendor-animcjk-strokes.mjs'
 
 const APP = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA = resolve(APP, 'node_modules/hanzi-writer-data')
+/** Names the AnimCJK additions in the file name, so a changed set gets a new URL (the service worker keeps files by URL). */
+const EXTRA_TAG = 'acjk1'
 const OUT_DIR = resolve(APP, 'public/handwriting')
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 const POINTS = 8
@@ -59,11 +64,15 @@ function resample(pts, n) {
 const q = (v) => ALPHABET[Math.max(0, Math.min(63, Math.round((v / 1024) * 63)))]
 
 const rows = []
-for (const file of readdirSync(DATA)) {
-  if (!file.endsWith('.json') || file === 'package.json') continue
-  const ch = file.slice(0, -5)
+const sources = [
+  ...readdirSync(DATA).filter((f) => f.endsWith('.json') && f !== 'package.json').map((f) => resolve(DATA, f)),
+  // Characters hanzi-writer-data lacks, from AnimCJK (app/scripts/vendor-animcjk-strokes.mjs).
+  ...ANIMCJK_CHARS.filter((c) => !existsSync(resolve(DATA, `${c}.json`))).map((c) => resolve(APP, 'public/hanzi', `${c}.json`)),
+]
+for (const path of sources) {
+  const ch = basename(path).slice(0, -5)
   if ([...ch].length !== 1 || !(headwords.has(ch) || bookChars.has(ch))) continue
-  const { medians } = JSON.parse(readFileSync(resolve(DATA, file), 'utf8'))
+  const { medians } = JSON.parse(readFileSync(path, 'utf8'))
   if (!medians?.length) continue
   const strokes = medians.map((m) => resample(m.map(([x, y]) => [x, 900 - y]), POINTS).map(([x, y]) => q(x) + q(y)).join(''))
   rows.push({ ch, rank: (bookChars.has(ch) ? 1e6 : 0) + (uses.get(ch) ?? 0), line: `${ch}\t${strokes.join(' ')}` })
@@ -71,10 +80,10 @@ for (const file of readdirSync(DATA)) {
 rows.sort((a, b) => b.rank - a.rank || (a.ch < b.ch ? -1 : 1))
 
 mkdirSync(OUT_DIR, { recursive: true })
-const name = `strokes-${version}.txt`
+const name = `strokes-${version}-${EXTRA_TAG}.txt`
 const header = [
   `# TC Trainer handwriting shapes, ${rows.length} characters, ${POINTS} points per stroke (see app/scripts/build-handwriting.mjs).`,
-  '# Made from hanzi-writer-data (Make Me a Hanzi), Arphic Public License: see LICENSE-ARPHIC.txt.',
+  '# Made from hanzi-writer-data (Make Me a Hanzi) and AnimCJK (zh-Hant), Arphic Public License: see LICENSE-ARPHIC.txt.',
 ]
 writeFileSync(resolve(OUT_DIR, name), [...header, ...rows.map((r) => r.line)].join('\n') + '\n')
 const lic = resolve(APP, 'public/hanzi/LICENSE-ARPHIC.txt')

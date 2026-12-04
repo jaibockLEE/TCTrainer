@@ -95,8 +95,10 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   The Camera marks each character on the photo (`lib/ocr/layout.ts`: keeps only Chinese words read with confidence >= 55
   plus nearby punctuation, so pinyin/English and shadow guesses are dropped; tidies Tesseract's unreliable CJK boxes) for
   brush/tap selection; `e2e/fixtures/ocr/textbook.jpg` is a photo-like textbook page for it. **Handwriting** (`components/HandwritingTool.tsx`, `lib/handwriting/`) recognises characters on the
-  device by comparing strokes with stroke centre lines from hanzi-writer-data (Arphic licence): `app/public/handwriting/strokes-<version>.txt`
-  made by `node app/scripts/build-handwriting.mjs` (bump `HANDWRITING_FILE`), cached like the above. Both tools show text through
+  device by comparing strokes with stroke centre lines from hanzi-writer-data (Arphic licence): `app/public/handwriting/strokes-<version>-<tag>.txt`
+  made by `node app/scripts/build-handwriting.mjs` (bump `HANDWRITING_FILE`), cached like the above. Study characters hanzi-writer-data
+  lacks come from AnimCJK's zh-Hant set (also Arphic licence; `app/scripts/vendor-animcjk-strokes.mjs`, `app/public/hanzi/README.md`):
+  嚐, 溼. Never substitute a variant; characters with no source stay in `app/src/data/noStrokes.ts` (遶). Both tools show text through
   `components/ReadOut.tsx`, whose English switch calls **`POST /api/translate`** (`worker/translate.ts`: Workers AI binding `AI`,
   model m2m100, per-address rate limit binding `TRANSLATE_LIMIT`, edge cache 30 days; without the binding it answers 503 and
   the app says translation is unavailable). Only text is sent. e2e fakes the endpoint in the page (`fakeTranslate` in `e2e/lib/tools.mjs`).
