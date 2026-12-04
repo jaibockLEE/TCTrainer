@@ -10,7 +10,7 @@ import { notifyActivity } from '../lib/sync'
 import { appSentences } from '../lib/sentenceApp'
 import { recordSentence, XP_SENTENCE, type SentenceItem } from '../lib/sentences'
 import { today } from '../lib/db'
-import { comesBackInSession, LEECH_LAPSES, MAX_CORRECT_PER_SESSION, rate, sessionRightStreak, type RateOptions } from '../lib/srs'
+import { comesBackInSession, hasWeakTag, MAX_CORRECT_PER_SESSION, rate, sessionRightStreak, type RateOptions } from '../lib/srs'
 import { playSfx } from '../lib/sfx'
 import { capSession, sentenceRoom } from '../lib/sessionSize'
 import { afterAnswer, notFirst, type MoreBatch } from '../lib/sessionMix'
@@ -131,6 +131,16 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
   const word = card && WORDS_BY_ID.get(card.wordId)!
 
   useEffect(() => { shownAt.current = Date.now() }, [card])
+
+  // The "weak word" tag: missed lately and not yet answered right on enough days since (lib/weak.ts), from the card's own
+  // review history. Kept per card id so it never shows on the wrong card while the next one is being checked.
+  const [tagged, setTagged] = useState<string | null>(null)
+  useEffect(() => {
+    if (!card) return
+    let live = true
+    hasWeakTag(card).then((on) => { if (live) setTagged(on ? card.id : null) }, () => {})
+    return () => { live = false }
+  }, [card])
 
   // Audio ready before it is needed: the current word loaded (said after the verdict), the next few fetched in the
   // background and kept on the device (lib/audio.ts, lib/mediaCache.ts). Asked once per word; never blocks.
@@ -302,7 +312,7 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
       <div className="card-tags" data-word={card.wordId}>
         <span className={`skill skill-${card.skill}`}>{SKILL_LABEL[card.skill]}</span>
         <span>{STUDY.bookLesson(word.book, word.lesson)}</span>
-        {card.lapses >= LEECH_LAPSES && <span className="leech" title={tr("You've missed this word many times", '這個字你已經答錯很多次了')}>{tr('weak word', '易錯字')}</span>}
+        {tagged === card.id && <span className="leech" title={tr("You've missed this word many times", '這個字你已經答錯很多次了')}>{tr('weak word', '易錯字')}</span>}
       </div>
       {/* Keyed by card and attempt so each showing starts fresh. */}
       <Exercise key={`${card.id}-${card.reps}-${+card.due}`} card={card} word={word} onGrade={grade} />

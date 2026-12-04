@@ -6,7 +6,7 @@ import type { SessionOptions } from '../App'
 import { EXERCISES, SENTENCE_DRILL, skillsFor, type Exercise } from '../lib/exercises'
 import { useMastery } from '../lib/mastery'
 import { dailyProgress, type DailyProgress } from '../lib/goal'
-import { dueAll, dueCards, exerciseSummary, LEECH_LAPSES, practiceMore, startExercise, weakCards, type ExerciseSummary } from '../lib/srs'
+import { dueAll, dueCards, exerciseSummary, practiceMore, startExercise, weakEntries, type ExerciseSummary } from '../lib/srs'
 import { sessionLimit, wordCardLimit } from '../lib/sessionSize'
 import { mixBatch, nextMixedBatch, wordCount } from '../lib/sessionMix'
 import { sentenceBudget } from '../lib/sentences'
@@ -56,6 +56,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
   const settings = useSettings()
   const [summaries, setSummaries] = useState<Partial<Record<Exercise, ExerciseSummary>>>({})
   const [weak, setWeak] = useState<StudyCard[]>([])
+  /** Weak cards showing the "weak word" tag (lib/weak.ts): the "you keep missing" note. */
+  const [leeches, setLeeches] = useState(0)
   /** How many words have a review due now (all of them, not one session's worth; a word with several due skills counts once). */
   const [dueCount, setDueCount] = useState(0)
   const [cards, setCards] = useState<StudyCard[]>([])
@@ -82,8 +84,8 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
     let canceled = false
     ;(async () => {
       const entries = await Promise.all(EXERCISES.map(async (e) => [e.id, await exerciseSummary(e.id)] as const))
-      const [w, all, p, due, finishedLessons] = await Promise.all([weakCards(), db.cards.toArray(), dailyProgress(), dueAll(new Date(), Infinity), db.lessons.count()])
-      if (!canceled) { setStage(studyStage({ finishedLessons, reviewedCards: all.filter((c) => c.reps > 0).length })); setSummaries(Object.fromEntries(entries)); setWeak(w); setDueCount(wordCount(due)); setCards(all); setProgress(p) }
+      const [w, all, p, due, finishedLessons] = await Promise.all([weakEntries(), db.cards.toArray(), dailyProgress(), dueAll(new Date(), Infinity), db.lessons.count()])
+      if (!canceled) { setStage(studyStage({ finishedLessons, reviewedCards: all.filter((c) => c.reps > 0).length })); setSummaries(Object.fromEntries(entries)); setWeak(w.map((e) => e.card)); setLeeches(w.filter((e) => e.tagged).length); setDueCount(wordCount(due)); setCards(all); setProgress(p) }
     })()
     return () => { canceled = true }
   }, [settings.newPerDay, settings.activeLessons, settings.dailyGoal])
@@ -96,7 +98,6 @@ export function Home({ onStart, onOpenLesson, onGuided, onSentences, onOpenProgr
     if (c.state === State.Review) learnedWords.add(c.wordId)
   }
   const sections = stage ? studySections(stage) : { review: false, practiceBySkill: false }
-  const leeches = weak.filter((c) => c.lapses >= LEECH_LAPSES).length
 
   /**
    * Today's planned cards (due reviews, most overdue first, then new words), or extra practice once those are done, at

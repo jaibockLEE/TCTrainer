@@ -1,6 +1,25 @@
 [
   {
     "date": "2026-12-04",
+    "title": "Weak words you have learned stop being weak",
+    "items": [
+      "A word now leaves your weak words once you get it right on two different days after missing it.",
+      "Words you have missed many times need three different days.",
+      "The red \"weak word\" tag goes away at the same time, and comes back only if you miss the word again.",
+      "Getting a word right several times on the same day still counts as one day."
+    ],
+    "zh": {
+      "title": "學會的易錯字不再算易錯",
+      "items": [
+        "答錯一個字之後，只要在兩個不同的日子答對，它就會離開你的易錯字。",
+        "答錯很多次的字需要三個不同的日子。",
+        "紅色的「易錯字」標籤也會同時消失，只有再答錯時才會回來。",
+        "同一天答對好幾次仍然只算一天。"
+      ]
+    }
+  },
+  {
+    "date": "2026-12-04",
     "title": "Write 嚐 and 溼 yourself",
     "items": [
       "You can now write 嚐 (in 品嚐) and 溼 (in 潮溼) stroke by stroke, in the Taiwan stroke order, instead of seeing them filled in.",

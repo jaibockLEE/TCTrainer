@@ -191,6 +191,7 @@ export async function sessionSize() {
   await zhCtx.close()
 
   await sessionMix()
+  await weakRule()
 }
 
 // ---- The word mix: one card per word per batch, random order, words end after two right in a row ---------------------
@@ -199,19 +200,25 @@ const MIX_WORDS = WORDS.filter((w) => w.book === 1 && w.lesson === 1 && !w.repea
 const MIX_SKILLS = ['recognition', 'recall', 'listening']
 const WORD_BY_ID = new Map(WORDS.map((w) => [w.id, w]))
 
-/** Six Book 1 Lesson 1 words learned in recognition, recall and listening, all due since yesterday (lapses 1: weak too). */
+/**
+ * Six Book 1 Lesson 1 words learned in recognition, recall and listening, all due since yesterday, each missed at its last
+ * review 4 days ago (lapses 1, an Again row): weak too, and still weak after being answered right on one day (today).
+ */
 async function seedMix(page) {
   await page.evaluate((ids, skills) => new Promise((res, rej) => {
     const r = indexedDB.open('tctrainer')
     r.onerror = () => rej(r.error)
     r.onsuccess = () => {
       const db = r.result
-      const tx = db.transaction(['cards', 'lessons'], 'readwrite')
+      const tx = db.transaction(['cards', 'lessons', 'reviews'], 'readwrite')
       const t0 = Date.now()
       // A word's skills due a minute apart (listening most overdue, then recall, then recognition), as when introduced together.
       ids.forEach((id, i) => skills.forEach((skill, k) => tx.objectStore('cards').put({
         id: `${id}:${skill}`, wordId: id, skill, introduced: '2026-10-01', due: new Date(t0 - 86400000 - (i * 3 + k) * 60000),
         stability: 5, difficulty: 5, elapsed_days: 3, scheduled_days: 3, learning_steps: 0, reps: 3, lapses: 1, state: 2, last_review: new Date(t0 - 4 * 86400000),
+      })))
+      ids.forEach((id) => skills.forEach((skill) => tx.objectStore('reviews').add({
+        cardId: `${id}:${skill}`, rating: 1, stateBefore: 2, reviewedAt: new Date(t0 - 4 * 86400000), durationMs: 3000,
       })))
       tx.objectStore('lessons').put({ lessonId: '99-99', completedAt: new Date(t0 - 86400000), runs: 1, bestAccuracy: 0.9, lastAccuracy: 0.9, xpTotal: 0, missed: {} })
       tx.oncomplete = () => { db.close(); res() }
@@ -314,7 +321,7 @@ export async function sessionMix() {
   check('their third skill is still due for the next session ("Review 6 due words", "6 left")', left === 'Review 6 due words' && (await count(page)) === '6 left', `${left} | ${await count(page)}`)
   await endSession(page)
 
-  // Weak words: the same mix (every seeded card has a lapse, so all 18 are weak cards of 6 words).
+  // Weak words: the same mix (every seeded card was missed 4 days ago and answered right on one day since at most, so all 18 are weak cards of 6 words).
   await studyTab(page, 'today')
   await page.waitForFunction(() => !document.querySelectorAll('.review-panel .practice-options button')[1]?.disabled, { timeout: 8000 })
   const weakLabel = await page.evaluate(() => document.querySelectorAll('.review-panel .practice-options button')[1].textContent)
@@ -348,4 +355,82 @@ export async function sessionMix() {
   check('Flashcards drill: one card per word in a batch (6 words with 3 due skills each: "6 left", 6 different words)', cf === '6 left' && seen.length === 6 && new Set(seen).size === 6, `${cf} | ${seen.join(' ')}`)
   await fp.close()
   await fctx.close()
+}
+
+// ---- Weak words are what the learner struggles with NOW (lib/weak.ts) -----------------------------------------------------
+// RECOVERED: forgotten 7 times long ago, then answered right on each of the last 3 days -> not weak, no "weak word" tag.
+// MISSED: forgotten 3 times, missed yesterday (then right the same day) -> weak, with the tag. Both are due today.
+const RECOVERED = MIX_WORDS[0]
+const MISSED = MIX_WORDS[1]
+
+async function seedWeakRule(page) {
+  await page.evaluate((recovered, missed) => new Promise((res, rej) => {
+    const r = indexedDB.open('tctrainer')
+    r.onerror = () => rej(r.error)
+    r.onsuccess = () => {
+      const db = r.result
+      const tx = db.transaction(['cards', 'lessons', 'reviews'], 'readwrite')
+      const t0 = Date.now()
+      const DAY = 86400000
+      const card = (id, lapses) => ({
+        id: `${id}:recognition`, wordId: id, skill: 'recognition', introduced: '2026-10-01', due: new Date(t0 - 3600000),
+        stability: 50, difficulty: 5, elapsed_days: 1, scheduled_days: 1, learning_steps: 0, reps: 12, lapses, state: 2, last_review: new Date(t0 - DAY),
+      })
+      tx.objectStore('cards').put(card(recovered, 7))
+      tx.objectStore('cards').put(card(missed, 3))
+      const add = (id, rating, ago) => tx.objectStore('reviews').add({ cardId: `${id}:recognition`, rating, stateBefore: 2, reviewedAt: new Date(t0 - ago), durationMs: 3000 })
+      add(recovered, 1, 10 * DAY); add(recovered, 3, 3 * DAY); add(recovered, 2, 2 * DAY); add(recovered, 3, DAY); add(recovered, 3, DAY - 60000)
+      add(missed, 3, 5 * DAY); add(missed, 1, DAY); add(missed, 3, DAY - 60000)
+      tx.objectStore('lessons').put({ lessonId: '99-99', completedAt: new Date(t0 - DAY), runs: 1, bestAccuracy: 0.9, lastAccuracy: 0.9, xpTotal: 0, missed: {} })
+      tx.oncomplete = () => { db.close(); res() }
+      tx.onerror = () => rej(tx.error)
+    }
+  }), RECOVERED, MISSED)
+}
+
+/** The card showing (its word) and its "weak word" tag text once the tag check has run (null: no tag). */
+async function tagOf(page) {
+  await page.waitForSelector('section.review [data-checked-skill] .choice', { timeout: 8000 })
+  const word = await page.$eval('section.review .card-tags', (e) => e.dataset.word)
+  const tag = await page.waitForSelector('section.review .card-tags .leech', { timeout: word === MISSED ? 5000 : 1200 }).then((h) => h.evaluate((e) => e.textContent), () => null)
+  return { word, tag }
+}
+
+export async function weakRule() {
+  console.log('\n== Weak words: missed lately and not yet right on enough days since; old lapses alone do not count ==')
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'WEAK' })
+  await page.evaluateOnNewDocument((s) => { try { localStorage.setItem('tctrainer.landing', 'skipped'); if (!localStorage.getItem('tctrainer.settings')) localStorage.setItem('tctrainer.settings', s) } catch { /* ignore */ } }, JSON.stringify({ activeLessons: ['1-1'], newPerDay: 0, sessionSize: 10 }))
+  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]', { timeout: 10000 })
+  await page.waitForFunction(async () => ((await indexedDB.databases()).find((d) => d.name === 'tctrainer')?.version ?? 0) >= 70, { timeout: 10000 })
+  await seedWeakRule(page)
+  await page.reload({ waitUntil: 'networkidle0' })
+  await page.waitForSelector('.home[data-ready] .review-panel', { timeout: 10000 })
+  await studyTab(page, 'today')
+  await page.waitForFunction(() => !document.querySelectorAll('.review-panel .practice-options button')[1]?.disabled, { timeout: 8000 })
+  const panel = await page.evaluate(() => ({ weak: document.querySelectorAll('.review-panel .practice-options button')[1].textContent, note: [...document.querySelectorAll('.review-panel .note')].map((n) => n.textContent).join(' | ') }))
+  check('Weak words: only the word missed yesterday is weak ("Practice 1 weak word"); the one right on the last 3 days is not', panel.weak === 'Practice 1 weak word', panel.weak)
+  check('Weak words: the "you keep missing" note counts the one tagged card', /1 card is in your weak words that you keep missing/.test(panel.note), panel.note)
+
+  // The weak-words session holds only the missed word, tagged "weak word".
+  await page.evaluate(() => document.querySelectorAll('.review-panel .practice-options button')[1].click())
+  await page.waitForSelector('section.review .review-head .count', { timeout: 8000 })
+  const weakCount = await count(page)
+  const inWeak = await tagOf(page)
+  check('Weak words session: one word, the one missed yesterday, with the red "weak word" tag', weakCount === '1 left' && inWeak.word === MISSED && inWeak.tag === 'weak word', `${weakCount} | ${JSON.stringify(inWeak)}`)
+  await endSession(page)
+
+  // Both are due: in the review session the recovered word has no tag, the missed one has it.
+  await startDue(page)
+  const shown = []
+  for (let i = 0; i < 2; i++) {
+    shown.push(await tagOf(page))
+    await answerChecked(page, true)
+  }
+  const rec = shown.find((s) => s.word === RECOVERED); const mis = shown.find((s) => s.word === MISSED)
+  check('Review session: the word right on the last 3 days (7 old lapses) shows no "weak word" tag', !!rec && rec.tag === null, JSON.stringify(shown))
+  check('Review session: the word missed yesterday shows the "weak word" tag', !!mis && mis.tag === 'weak word', JSON.stringify(shown))
+  await page.close()
+  await ctx.close()
 }

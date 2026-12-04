@@ -1,9 +1,9 @@
 import 'fake-indexeddb/auto'
-import { Rating, State } from 'ts-fsrs'
+import { Rating, State, type Grade } from 'ts-fsrs'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db, type StudyCard } from './db'
 import { updateSettings } from './settings'
-import { dueAll, dueCards, dueCutoff, isDue, newCard, rate, scheduler, weakCards } from './srs'
+import { dueAll, dueCards, dueCutoff, hasWeakTag, isDue, newCard, rate, scheduler, weakCards, weakEntries } from './srs'
 import { WORDS } from './vocab'
 
 Object.assign(globalThis, { window: new EventTarget() })
@@ -87,5 +87,51 @@ describe('isDue', () => {
     expect(isDue({ state: State.Review, due: later }, at(8))).toBe(true)
     expect(isDue({ state: State.New, due: later }, at(8))).toBe(false)
     expect(isDue({ state: State.Review, due: at(0, 2) }, at(8))).toBe(false)
+  })
+})
+
+describe('weakCards and weakEntries (lib/weak.ts rule over the review history)', () => {
+  const NOW = new Date(2026, 10, 20, 12)
+  const day = (d: number, h = 10) => new Date(2026, 10, d, h)
+  /** A learned card the learner is likely to remember now (long stability, reviewed yesterday). */
+  const known = (i: number, lapses: number): StudyCard => ({ ...reviewCard(i, day(30)), stability: 200, last_review: day(19), lapses })
+  const review = (i: number, rating: Grade, at: Date) => ({ cardId: `${words[i].id}:recognition`, rating, stateBefore: State.Review, reviewedAt: at, durationMs: 1000 })
+  const id = (i: number) => `${words[i].id}:recognition`
+
+  beforeEach(async () => { await db.reviews.clear() })
+
+  it('a leech answered right on the last 3 days is not weak; a card missed yesterday is, with the tag', async () => {
+    await db.cards.bulkPut([known(0, 7), known(1, 3), known(2, 0)])
+    await db.reviews.bulkAdd([
+      review(0, Rating.Again, day(10)), review(0, Rating.Good, day(17)), review(0, Rating.Hard, day(18)), review(0, Rating.Good, day(19)), review(0, Rating.Good, day(19, 15)),
+      review(1, Rating.Good, day(15)), review(1, Rating.Again, day(19)), review(1, Rating.Good, day(19, 11)),
+      review(2, Rating.Good, day(19)),
+    ])
+    const entries = await weakEntries(20, NOW)
+    expect(entries.map((e) => [e.card.id, e.reason, e.tagged])).toEqual([[id(1), 'missed', true]])
+    expect((await weakCards(20, NOW)).map((c) => c.id)).toEqual([id(1)])
+    expect(await hasWeakTag((await db.cards.get(id(0)))!, NOW)).toBe(false)
+    expect(await hasWeakTag((await db.cards.get(id(1)))!, NOW)).toBe(true)
+  })
+
+  it('a miss older than the history window counts as recovered; a likely-forgotten card is weak without a tag', async () => {
+    await db.cards.bulkPut([known(0, 4), { ...known(1, 0), stability: 1, last_review: day(1) }])
+    await db.reviews.bulkAdd([review(0, Rating.Again, new Date(+NOW - 100 * 86_400_000))])
+    const entries = await weakEntries(20, NOW)
+    expect(entries.map((e) => [e.card.id, e.reason, e.tagged])).toEqual([[id(1), 'forgetting', false]])
+  })
+
+  it('worst first (likely forgotten and often missed first) and at most `limit`', async () => {
+    await db.cards.bulkPut([known(0, 2), { ...known(1, 5), stability: 1, last_review: day(1) }, known(2, 0)])
+    await db.reviews.bulkAdd([review(0, Rating.Again, day(19)), review(1, Rating.Again, day(18)), review(2, Rating.Again, day(19))])
+    expect((await weakCards(20, NOW)).map((c) => c.id)).toEqual([id(1), id(0), id(2)])
+    expect((await weakCards(2, NOW)).map((c) => c.id)).toEqual([id(1), id(0)])
+  })
+
+  it('cards outside the ticked lessons are left out', async () => {
+    await db.cards.bulkPut([known(0, 3)])
+    await db.reviews.bulkAdd([review(0, Rating.Again, day(19))])
+    updateSettings({ activeLessons: [] })
+    expect(await weakCards(20, NOW)).toEqual([])
   })
 })

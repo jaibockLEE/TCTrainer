@@ -1,6 +1,7 @@
 import { lessonOfWordId } from '@shared/focus'
 import { createEmptyCard, fsrs, Rating, State, type Grade } from 'ts-fsrs'
-import { db, today, type Skill, type StudyCard } from './db'
+import { db, today, type ReviewEntry, type Skill, type StudyCard } from './db'
+import { HISTORY_DAYS, showsWeakTag, sinceLastMiss, TAG_MIN_LAPSES, weakReason, type WeakReason } from './weak'
 import { getSettings } from './settings'
 import { skillsFor, type Exercise } from './exercises'
 import { recordAnswer } from './progress'
@@ -36,8 +37,7 @@ export function xpLessonOfWordId(wordId: string): string | null {
   return lessonOfWordId(WORDS_BY_ID.get(wordId)?.repeatOf ?? wordId)
 }
 
-/** Cards forgotten this many times are flagged as leeches. */
-export const LEECH_LAPSES = 6
+export { LEECH_LAPSES } from './weak'
 /** Learning steps due within this window stay in the current session. */
 const SESSION_WINDOW_MS = 20 * 60 * 1000
 
@@ -255,25 +255,55 @@ export function retrievability(card: StudyCard, now = new Date()): number {
   return scheduler.get_retrievability(card, now, false)
 }
 
-/** How far back a missed answer still marks a card as weak. */
+/** Misses within this long push a weak card up the list (worst first). */
 const RECENT_MISS_MS = 14 * 24 * 60 * 60 * 1000
 
+export interface WeakEntry {
+  card: StudyCard
+  reason: WeakReason
+  /** The "weak word" tag shows on it (lib/weak.ts showsWeakTag). */
+  tagged: boolean
+}
+
 /**
- * The student's weakest cards in the ticked lessons: ones they've forgotten before, missed
- * recently, or are most likely to forget now. Worst first.
+ * The student's weak cards in the ticked lessons (lib/weak.ts: missed and not yet answered right on enough days since,
+ * or likely to be forgotten now), worst first, at most `limit`. One indexed read of the last HISTORY_DAYS of reviews.
  */
-export async function weakCards(limit = 20, now = new Date()): Promise<StudyCard[]> {
+export async function weakEntries(limit = 20, now = new Date()): Promise<WeakEntry[]> {
   const active = activeWordIds()
   const cards = (await db.cards.toArray()).filter((c) => c.state !== State.New && active.has(c.wordId))
-  const recent = await db.reviews.where('reviewedAt').above(new Date(+now - RECENT_MISS_MS)).toArray()
-  const misses = new Map<string, number>()
-  for (const r of recent) if (r.rating === Rating.Again) misses.set(r.cardId, (misses.get(r.cardId) ?? 0) + 1)
+  const ids = new Set(cards.map((c) => c.id))
+  const history = new Map<string, ReviewEntry[]>()
+  const recentMisses = new Map<string, number>()
+  const recentFrom = +now - RECENT_MISS_MS
+  await db.reviews.where('reviewedAt').between(new Date(+now - HISTORY_DAYS * 86_400_000), now, true, true).each((r) => {
+    if (!ids.has(r.cardId)) return
+    const list = history.get(r.cardId)
+    if (list) list.push(r)
+    else history.set(r.cardId, [r])
+    if (r.rating === Rating.Again && +new Date(r.reviewedAt) >= recentFrom) recentMisses.set(r.cardId, (recentMisses.get(r.cardId) ?? 0) + 1)
+  })
 
-  const score = (c: StudyCard) => retrievability(c, now) - 0.1 * (c.lapses + (misses.get(c.id) ?? 0))
-  return cards
-    .filter((c) => c.lapses > 0 || misses.has(c.id) || retrievability(c, now) < 0.85)
-    .sort((a, b) => score(a) - score(b))
-    .slice(0, limit)
+  const out: (WeakEntry & { score: number })[] = []
+  for (const card of cards) {
+    const r = retrievability(card, now)
+    const reason = weakReason(card, r, sinceLastMiss(history.get(card.id) ?? []))
+    if (!reason) continue
+    out.push({ card, reason, tagged: showsWeakTag(card, reason), score: r - 0.1 * (card.lapses + (recentMisses.get(card.id) ?? 0)) })
+  }
+  return out.sort((a, b) => a.score - b.score).slice(0, limit).map(({ card, reason, tagged }) => ({ card, reason, tagged }))
+}
+
+/** The weak cards only (see weakEntries). */
+export async function weakCards(limit = 20, now = new Date()): Promise<StudyCard[]> {
+  return (await weakEntries(limit, now)).map((e) => e.card)
+}
+
+/** Whether a card shows the "weak word" tag now (its own review history, read by the cardId index). */
+export async function hasWeakTag(card: StudyCard, now = new Date()): Promise<boolean> {
+  if (card.lapses < TAG_MIN_LAPSES) return false
+  const reviews = await db.reviews.where('cardId').equals(card.id).toArray()
+  return showsWeakTag(card, weakReason(card, retrievability(card, now), sinceLastMiss(reviews.filter((r) => +new Date(r.reviewedAt) >= +now - HISTORY_DAYS * 86_400_000))))
 }
 
 /** Which mastery evidence a correct answer on a card skill is. Writing advances through the write step instead. */
