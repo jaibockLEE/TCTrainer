@@ -16,7 +16,7 @@
 //  - a word longer than that cap (7-10 characters: 臺灣歷史博物館, 紅樹林自然保留區, 臺灣原住民族文化園區) can only be the
 //    run's single word: it is taken only when nothing is picked yet, and then the run stops. It gets WRITE_REPS_LONG (3)
 //    reps instead of 5 (writeRepsFor), so a run stays at most 30 character writes.
-// Characters without stroke data (嚐, 溼, 遶) cannot be drawn: they stay in the word as already-filled boxes
+// Characters without stroke data (data/noStrokes.ts) cannot be drawn: they stay in the word as already-filled boxes
 // (WriteSelection.form + fixed), are not written and do not count; a word with no drawable character is never picked.
 // Characters that already write from memory ('unguided') do not start a word, unless nothing else qualifies.
 import { isUnguided, requiredReliable, RELIABLE_MAX_MISTAKES, type WritingProfile } from '../writing.ts'

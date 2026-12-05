@@ -39,6 +39,12 @@ export const CREDITS: Credit[] = [
     note: tr('Copyright 2016-2026 FM&SH. Used unchanged apart from the number format.', 'Copyright 2016-2026 FM&SH。除了數字格式之外未做修改。'),
   },
   {
+    use: tr('Stroke order for 遶 (Taiwan form)', '遶的筆順（台灣字形）'),
+    source: [{ name: 'AnimCJK', href: 'https://github.com/parsimonhi/animCJK' }],
+    licence: { name: 'Arphic Public License', href: '/hanzi/LICENSE-ARPHIC.txt' },
+    note: tr('Copyright 2016-2026 FM&SH. Assembled from AnimCJK\'s 繞 and 遠: the 堯 of 繞, resized into the place of 袁 in 遠, then the 辶 of 遠.', 'Copyright 2016-2026 FM&SH。由 AnimCJK 的「繞」和「遠」組合而成：取「繞」的「堯」，縮放到「遠」中「袁」的位置，再加上「遠」的「辶」。'),
+  },
+  {
     use: tr('Stroke order animations and tracing', '筆順動畫和描寫'),
     source: [{ name: 'Hanzi Writer', href: 'https://hanziwriter.org/' }],
     licence: { name: 'MIT License', href: 'https://github.com/chanind/hanzi-writer/blob/master/LICENSE' },

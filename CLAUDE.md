@@ -98,7 +98,7 @@ proofreading of AI-written lesson content, real-device/microphone checks, licens
   device by comparing strokes with stroke centre lines from hanzi-writer-data (Arphic licence): `app/public/handwriting/strokes-<version>-<tag>.txt`
   made by `node app/scripts/build-handwriting.mjs` (bump `HANDWRITING_FILE`), cached like the above. Study characters hanzi-writer-data
   lacks come from AnimCJK's zh-Hant set (also Arphic licence; `app/scripts/vendor-animcjk-strokes.mjs`, `app/public/hanzi/README.md`):
-  嚐, 溼. Never substitute a variant; characters with no source stay in `app/src/data/noStrokes.ts` (遶). Both tools show text through
+  嚐, 溼, and 遶 assembled from AnimCJK 繞 + 遠 (`COMPOSED` in that script). Never substitute a variant; characters with no source stay in `app/src/data/noStrokes.ts`. Both tools show text through
   `components/ReadOut.tsx`, whose English switch calls **`POST /api/translate`** (`worker/translate.ts`: Workers AI binding `AI`,
   model m2m100, per-address rate limit binding `TRANSLATE_LIMIT`, edge cache 30 days; without the binding it answers 503 and
   the app says translation is unavailable). Only text is sent. e2e fakes the endpoint in the page (`fakeTranslate` in `e2e/lib/tools.mjs`).

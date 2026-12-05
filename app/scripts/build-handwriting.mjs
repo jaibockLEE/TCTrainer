@@ -21,7 +21,7 @@ import { ANIMCJK_CHARS } from './vendor-animcjk-strokes.mjs'
 const APP = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA = resolve(APP, 'node_modules/hanzi-writer-data')
 /** Names the AnimCJK additions in the file name, so a changed set gets a new URL (the service worker keeps files by URL). */
-const EXTRA_TAG = 'acjk1'
+const EXTRA_TAG = 'acjk2'
 const OUT_DIR = resolve(APP, 'public/handwriting')
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 const POINTS = 8

@@ -681,44 +681,51 @@ export async function write() {
   await page.close()
   await ctx.close()
 
-  // ---- T: 嚐 (b4-5-19) has its own stroke data now (AnimCJK zh-Hant, 17 strokes): a due writing card is written in the
-  // Writing practice, not skipped or filled in. ---------------------------------------------------------------------------------
-  console.log('-- T: 嚐 is writable in the Writing practice')
-  ctx = await env.browser.createBrowserContext()
-  page = await newPage(ctx, { tag: 'WT', width: 390, height: 844 })
-  await fresh(page, { seed: false, settings: { activeLessons: ['4-5'] } })
-  await page.evaluate(() => new Promise((res, rej) => {
-    const r = indexedDB.open('tctrainer')
-    r.onerror = () => rej(r.error)
-    r.onsuccess = () => {
-      const db = r.result
-      const tx = db.transaction(['cards', 'lessons'], 'readwrite')
-      const t0 = Date.now()
-      tx.objectStore('cards').put({
-        id: 'b4-5-19:writing', wordId: 'b4-5-19', skill: 'writing', introduced: '2026-10-01', due: new Date(t0 - 86400000),
-        stability: 5, difficulty: 5, elapsed_days: 3, scheduled_days: 3, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: new Date(t0 - 4 * 86400000),
-      })
-      tx.objectStore('lessons').put({ lessonId: '99-99', completedAt: new Date(t0 - 86400000), runs: 1, bestAccuracy: 0.9, lastAccuracy: 0.9, xpTotal: 0, missed: {} })
-      tx.oncomplete = () => { db.close(); res() }
-      tx.onerror = () => rej(tx.error)
+  // ---- T: 嚐 (b4-5-19, AnimCJK zh-Hant, 17 strokes) and 遶 in 遶境 (b5-5-48, assembled from AnimCJK 繞 and 遠, 16 strokes)
+  // have their own stroke data now: a due writing card is written in the Writing practice, not skipped or filled in. ----------
+  for (const [wordId, form, lesson, ch, n, tag] of [['b4-5-19', '嚐', '4-5', '嚐', 17, 'chang'], ['b5-5-48', '遶境', '5-5', '遶', 16, 'rao']]) {
+    console.log(`-- T: ${ch} is writable in the Writing practice`)
+    ctx = await env.browser.createBrowserContext()
+    page = await newPage(ctx, { tag: 'WT', width: 390, height: 844 })
+    await fresh(page, { seed: false, settings: { activeLessons: [lesson] } })
+    await page.evaluate((wordId) => new Promise((res, rej) => {
+      const r = indexedDB.open('tctrainer')
+      r.onerror = () => rej(r.error)
+      r.onsuccess = () => {
+        const db = r.result
+        const tx = db.transaction(['cards', 'lessons'], 'readwrite')
+        const t0 = Date.now()
+        tx.objectStore('cards').put({
+          id: `${wordId}:writing`, wordId, skill: 'writing', introduced: '2026-10-01', due: new Date(t0 - 86400000),
+          stability: 5, difficulty: 5, elapsed_days: 3, scheduled_days: 3, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: new Date(t0 - 4 * 86400000),
+        })
+        tx.objectStore('lessons').put({ lessonId: '99-99', completedAt: new Date(t0 - 86400000), runs: 1, bestAccuracy: 0.9, lastAccuracy: 0.9, xpTotal: 0, missed: {} })
+        tx.oncomplete = () => { db.close(); res() }
+        tx.onerror = () => rej(tx.error)
+      }
+    }), wordId)
+    await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
+    await page.waitForSelector('.home[data-ready] .review-panel', { timeout: 10000 })
+    await page.waitForFunction(() => !document.querySelector('.review-panel .practice-options button')?.disabled, { timeout: 8000 })
+    await page.click('.review-panel .practice-options button')
+    const svgT = await page.waitForSelector('section.review .write-box svg', { timeout: 15000 }).then(() => true, () => false)
+    await nap(page, 300, 800)
+    const slotsT = await page.$$eval('.write-progress .write-slot', (s) => s.map((x) => x.textContent))
+    const charsT = slotsT.length ? slotsT : [...form]
+    check(`T: the Writing practice opens a writing square for every character of ${form} (stroke data loads)`, svgT && charsT.join('') === form, JSON.stringify(slotsT))
+    check(`T: the ${ch} stroke file has ${n} strokes with matching medians`, strokesOf(ch) === n && JSON.parse(readFileSync(resolve(PUBLIC, `hanzi/${ch}.json`), 'utf8')).strokes.length === n)
+    for (const [i, c] of charsT.entries()) {
+      if (slotsT.length) await page.waitForFunction((i) => document.querySelectorAll('.write-progress .write-slot')[i]?.classList.contains('current'), { timeout: 8000 }, i).catch(() => {})
+      await nap(page, 200, 500)
+      await trace(page, c)
     }
-  }))
-  await page.goto(env.base + '/', { waitUntil: 'networkidle0' })
-  await page.waitForSelector('.home[data-ready] .review-panel', { timeout: 10000 })
-  await page.waitForFunction(() => !document.querySelector('.review-panel .practice-options button')?.disabled, { timeout: 8000 })
-  await page.click('.review-panel .practice-options button')
-  const svgT = await page.waitForSelector('section.review .write-box svg', { timeout: 15000 }).then(() => true, () => false)
-  await nap(page, 300, 800)
-  const slotsT = await page.$$eval('.write-progress .write-slot', (s) => s.map((x) => x.textContent))
-  check('T: the Writing practice opens a writing square for 嚐 (stroke data loads)', svgT && (slotsT.length === 0 || slotsT.join('') === '嚐'), JSON.stringify(slotsT))
-  check('T: the stroke file has 17 strokes with matching medians', strokesOf('嚐') === 17 && JSON.parse(readFileSync(resolve(PUBLIC, 'hanzi/嚐.json'), 'utf8')).strokes.length === 17)
-  await trace(page, '嚐')
-  const gradedT = await page.waitForSelector('section.review .verdict', { timeout: 15000 }).then(() => true, () => false)
-  const verdictT = await page.$eval('section.review .verdict', (e) => ({ cls: e.className, text: e.textContent })).catch(() => null)
-  check('T: tracing every stroke of 嚐 is accepted and graded right', gradedT && /\bright\b/.test(verdictT?.cls ?? ''), JSON.stringify(verdictT))
-  await snap(page, 't-chang-written')
-  await page.close()
-  await ctx.close()
+    const gradedT = await page.waitForSelector('section.review .verdict', { timeout: 15000 }).then(() => true, () => false)
+    const verdictT = await page.$eval('section.review .verdict', (e) => ({ cls: e.className, text: e.textContent })).catch(() => null)
+    check(`T: tracing every stroke of ${form} is accepted with no mistakes ("Perfect strokes!", graded right)`, gradedT && /\bright\b/.test(verdictT?.cls ?? '') && /Perfect strokes/.test(verdictT?.text ?? ''), JSON.stringify(verdictT))
+    await snap(page, `t-${tag}-written`)
+    await page.close()
+    await ctx.close()
+  }
 
   // ---- Y: Writing practice in blank squares, one deliberate mistake per character, is Good (stroke-count allowance) -----
   // Every character of Book 1 lesson 1 has 2+ strokes, so each may have one mistake (ceil(strokes / 5)) and still be Good.

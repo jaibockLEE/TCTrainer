@@ -10,7 +10,7 @@ const bookChars: string[] = JSON.parse(readFileSync(resolve(APP, 'src/data/strok
 
 /** A character "handwritten": its real stroke centre lines, moved, scaled, squashed a little and wobbly. */
 function written(ch: string, seed: number, opts: { order?: boolean } = {}): Point[][] {
-  // hanzi-writer-data, or public/hanzi for the characters added from AnimCJK (嚐, 溼).
+  // hanzi-writer-data, or public/hanzi for the characters added from AnimCJK (嚐, 溼, 遶).
   const upstream = resolve(APP, 'node_modules/hanzi-writer-data', `${ch}.json`)
   const { medians } = JSON.parse(readFileSync(existsSync(upstream) ? upstream : resolve(APP, 'public/hanzi', `${ch}.json`), 'utf8')) as { medians: [number, number][][] }
   let s = seed
@@ -28,6 +28,26 @@ describe('handwriting shapes file', () => {
     expect(bookChars.filter((c) => !have.has(c))).toEqual([])
     for (const c of ['們', '臺', '灣', '學', '謝', '說']) expect(have.has(c)).toBe(true)
     for (const c of ['们', '学', '谢', '说']) expect(have.has(c)).toBe(false)
+  })
+})
+
+describe('stroke files added from AnimCJK (public/hanzi, app/scripts/vendor-animcjk-strokes.mjs)', () => {
+  const load = (ch: string) => JSON.parse(readFileSync(resolve(APP, 'public/hanzi', `${ch}.json`), 'utf8')) as { strokes: string[]; medians: [number, number][][] }
+  it('have the Taiwan stroke counts, one centre line per outline, centre lines inside the 1024 box', () => {
+    for (const [ch, n] of [['嚐', 17], ['溼', 13], ['遶', 16]] as const) {
+      const { strokes, medians } = load(ch)
+      expect([strokes.length, medians.length], ch).toEqual([n, n])
+      for (const s of strokes) expect(s, ch).toMatch(/^M [-\d. MLQCZ]+Z$/)
+      // (outline control points may poke a little outside the box, as in the upstream 嚐)
+      for (const [x, y] of medians.flat()) expect(x >= 0 && x <= 1024 && y >= -124 && y <= 900, `${ch} ${x},${y}`).toBe(true)
+    }
+  })
+  it('遶: 堯 (12 strokes) sits where 袁 sits in 遠, then the 4-stroke Taiwan 辶 starting with its dot at the top left', () => {
+    const { medians } = load('遶')
+    const inner = medians.slice(0, 12).flat(), walk = medians.slice(12)
+    for (const [x, y] of inner) expect(x >= 344 && x <= 908 && y >= 74 && y <= 885, `${x},${y}`).toBe(true)
+    expect(walk[0][0]).toEqual([196, 755])   // the dot of 遠's 辶, unchanged
+    expect(walk.at(-1)!.at(-1)![0]).toBeGreaterThan(900)   // the long 捺 runs under the whole character
   })
 })
 
@@ -55,8 +75,8 @@ describe('recognise', () => {
     }
   })
 
-  it('finds the characters added from AnimCJK (嚐, 溼)', () => {
-    for (const ch of ['嚐', '溼']) expect(recognise(written(ch, 5), shapes, 3), ch).toContain(ch)
+  it('finds the characters added from AnimCJK (嚐, 溼, and 遶 assembled from 繞 and 遠)', () => {
+    for (const ch of ['嚐', '溼', '遶']) expect(recognise(written(ch, 5), shapes, 3), ch).toContain(ch)
   })
 
   it('finds most book characters first and nearly all in the top 8', () => {

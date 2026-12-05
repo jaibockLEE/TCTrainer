@@ -20,16 +20,18 @@
   },
   {
     "date": "2026-12-04",
-    "title": "Write 嚐 and 溼 yourself",
+    "title": "Write 嚐, 溼 and 遶 yourself",
     "items": [
       "You can now write 嚐 (in 品嚐) and 溼 (in 潮溼) stroke by stroke, in the Taiwan stroke order, instead of seeing them filled in.",
-      "The Handwriting tool recognises these two characters too."
+      "遶 (in 遶境) can now be written too, in 16 strokes: first the part inside, then the walking radical 辶.",
+      "The Handwriting tool recognises these characters too."
     ],
     "zh": {
-      "title": "自己寫「嚐」和「溼」",
+      "title": "自己寫「嚐」、「溼」和「遶」",
       "items": [
         "現在可以照台灣的筆順，一筆一筆寫出「嚐」（品嚐）和「溼」（潮溼），不再直接幫你填好。",
-        "手寫工具也認得這兩個字了。"
+        "「遶」（遶境）現在也可以寫了，共 16 筆：先寫裡面的部分，再寫「辶」。",
+        "手寫工具也認得這些字了。"
       ]
     }
   },

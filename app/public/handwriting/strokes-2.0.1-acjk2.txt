@@ -1,4 +1,4 @@
-# TC Trainer handwriting shapes, 7163 characters, 8 points per stroke (see app/scripts/build-handwriting.mjs).
+# TC Trainer handwriting shapes, 7164 characters, 8 points per stroke (see app/scripts/build-handwriting.mjs).
 # Made from hanzi-writer-data (Make Me a Hanzi) and AnimCJK (zh-Hant), Arphic Public License: see LICENSE-ARPHIC.txt.
 不	MOSPYOeNkMqLwL2M jOjTgZceXiSnNqHt cWfafffkfpfufzf4 nepfshujxkzm1o2r
 子	SMXNdLiKnJpNlRhU dTgYhfimishyc0Wy HeOfWeddkcsczb6d
@@ -1138,6 +1138,7 @@
 咦	FUGWHYHaIdIfIhJj IVLVNUQTSVRYRaPd KgLfMfOfPeQeSeTe ZPcPgOjOmNpNtMwM aWdWhWlVoUsUtXqa bdeegdjdmcocrcuc YcYjdllksizkxrrp gEjMjUjdimfvZ1Q4 knlqourxu0x21354
 您	VGWJUNSQPTNWKZHc STSWTYSbSdSgSjSl fFhHgKeMdOcQaSYU ePiPmOqNtMxNvQsT kRmUmYmbmeliiifg eYdZdbcccdbeafZg qYrZtaubvcxdxeyg QqPrPtPvOwNyMzM1 VrYwc0h2n2t2uyqt enfogpgphqirjsjs umvnxnyozp0q1r2t
 晒	GOJSJXJcJhImIrIw KPQOTRTXTeTkTqSw KeLdLdMdNdOcPcQd KtLsMsNsNrOrPrQr bPfQiPlOpOsNvMzN WcYfZiZlaoasavby Zdgdocwa1e0lzty0 gRiUiXibiehifleo nPpTpXpbpfpjsmwl cxfwivkvnuqutuwu
+遶	iMkMlMnLoLqLrLtK lDnEoGoInKnMnOnQ hSjSlRnRpRsQuQwQ dZeZgZhYiYjYkYlY gUhVhWhYhZhahbhd deefgeheidjckcmb nYpXqXsXtXuWwWxW qSrTsUsWsXsZsasc ncpcqcscucvcxczc ejhjjimiphrhuhwg ijimhofqdsbuYvWw ojpmprruvv0u2r2m MJNJPKQLRLSMTNUO GdJcLbOaRcQeOhMj MiNkOmPnQpQqQsPu GwOwWxdzl1t31290
 斯	ISMTPSSRWQZPcPgP NKQNQRQVQZQdQhPk YFbIbNbRaVaaaeZi RZSYTYTXUXVXWXXX RfSeSeTdUdVdWdXd DnHoLnPmTlXkcjgj SrQrPtNvMwKyIzH0 XoYpYpZqZqarasbs uHvJvLtMsNqPoQnR iQlVlakfjlhpeuax napZsZvYyX0X3X6X tavdvivnvsvwv1v6
 爾	XJaKdJgJjImHpHsH VRTRSTQUPWNXMYKZ rNsOuOwOyP0P1R3S cMfQfWecfifpfvf1 NaQdQhQmPqPuOyO2 QaaakYvYwhxsx2p2 ZeZfZhYiXkWlVmTn TgUhWhXiYjZkalbm ZpZqYsXtWuVwUxSy TrUsVtXtYuZvawax obpdoengmhlikkil jekelfmgngphpiqj ompoopnqmsltkujv jpkqmrnsotpuqvrw
 石	QOVPaPfOjNoMtMyM bQcVZaWfSkOoKsFv XhXkYmYpZrZuawaz Zhehjgnfsfuktoqs bxewhvjvmvpusuuv
