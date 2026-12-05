@@ -4,7 +4,7 @@
 // marks and a verdict render, the day's 'speaking' answers rise by one, the line history is stored, the setting
 // turns sentences off, layout at 390 and 320 in light and dark, and no console errors.
 import { resolve } from 'node:path'
-import { ARTIFACTS, check, clickText, dbDump, env, exists, newPage, readStep, seedReturning, text, wait } from './harness.mjs'
+import { ARTIFACTS, check, clickText, dbDump, env, exists, newPage, readStep, seedReturning, skipRound, text, wait } from './harness.mjs'
 import { installFakeSpeech } from './lesson.mjs'
 import { checkFits } from './overflow.mjs'
 import { badgePlaced, streakProbe, tierOf } from './streak.mjs'
@@ -543,11 +543,10 @@ async function throughWords(page) {
     if (await exists(page, '.sentence-card .sl') || await exists(page, '.review-done')) break
     // New words come as a "Say it in Chinese" round (speech recognition is on): skip through its cards, then Next.
     if (await exists(page, '.review .sw-summary')) { await clickText(page, 'Next', '.next-area button'); await wait(250); continue }
-    if (await exists(page, '.review .sw-skip')) {
-      const i = await page.$eval('.review .sw', (e) => e.dataset.index)
-      await page.$eval('.review .sw-skip', (b) => b.click())
-      await page.waitForFunction((i) => document.querySelector('.review .sw')?.dataset.index !== i || !!document.querySelector('.review .sw-summary'), { timeout: 5000 }, i).catch(() => {})
-      words++
+    if (await exists(page, '.review .sw')) {
+      // Skip every card (each goes to the back of the stack once, then counts as missed) until the summary.
+      words += await page.$$eval('.review .sw', () => 1)
+      await skipRound(page)
       continue
     }
     if (await exists(page, '.review .card-front')) {
@@ -588,8 +587,10 @@ export async function sentences() {
   const shown = await page.evaluate(() => ({
     hanzi: document.querySelector('.sl [lang="zh-TW"]')?.textContent ?? '', english: document.querySelector('.st-english')?.textContent ?? '',
     play: document.querySelectorAll('.sl-listen button').length, skip: !!document.querySelector('.sl-skip'), record: !!document.querySelector('.sl-record'),
+    mic: document.querySelector('.sl-record.mic-btn')?.getAttribute('aria-label') ?? '',
   }))
   check('sentence shows hanzi, English, normal + slow audio, Record and Skip', shown.hanzi.length >= 4 && shown.english.length > 0 && shown.play === 2 && shown.skip && shown.record, JSON.stringify(shown))
+  check('sentence: the shared microphone button, labelled "Record"', shown.mic === 'Record', JSON.stringify(shown))
   await checkFits(check, 'sentence screen fits at 390', page)
   await snap(page, 'light-390-ready')
 
@@ -715,7 +716,9 @@ async function sentenceBuild(ctx) {
       await page.waitForFunction(() => !document.querySelector('.gl-sheet-almost'), { timeout: 5000 })
       // Try again keeps the submitted line (same words, same order; the rest in the bank) so only a few words need moving.
       const want = nearly.map((i) => step.bank[i].h)
-      const kept = await page.evaluate(() => ({ free: document.querySelectorAll('[aria-label="Word bank"] button.st-tile:not([disabled])').length, all: document.querySelectorAll('[aria-label="Word bank"] .st-tile').length, repeat: document.querySelector('[data-testid=wo-repeat]')?.textContent ?? null, ready: !document.querySelector('.gl-footer .primary')?.disabled }))
+      // The footer's Check is re-armed by an effect once the question is live again: let it settle (the check below still requires it).
+      await page.waitForFunction(() => !document.querySelector('.gl-footer .primary')?.disabled, { timeout: 3000 }).catch(() => {})
+      const kept =await page.evaluate(() => ({ free: document.querySelectorAll('[aria-label="Word bank"] button.st-tile:not([disabled])').length, all: document.querySelectorAll('[aria-label="Word bank"] .st-tile').length, repeat: document.querySelector('[data-testid=wo-repeat]')?.textContent ?? null, ready: !document.querySelector('.gl-footer .primary')?.disabled }))
       const line0 = await lineWords(page)
       check('Sentences: Try again (Enter) asks the same sentence with the submitted words still in the answer line, in order (the rest in the bank)',
         JSON.stringify(line0) === JSON.stringify(want) && kept.free === kept.all - want.length && kept.ready && kept.repeat === '' && (await readStep(page))?.id === step.id, JSON.stringify([line0, want, kept]))

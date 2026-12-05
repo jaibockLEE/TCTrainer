@@ -81,6 +81,12 @@ export function stopAudio() {
   if ('speechSynthesis' in window) speechSynthesis.cancel()
 }
 
+/** A word's audio (its recording or the computer voice) is playing now (the "Say it in Chinese" round does not listen meanwhile). */
+export function wordPlaying(): boolean {
+  if (current && !current.paused && !current.ended) return true
+  return typeof window !== 'undefined' && 'speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)
+}
+
 export function hasRecording(wordId: string): boolean {
   return recorded?.has(wordId) ?? false
 }

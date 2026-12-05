@@ -338,15 +338,6 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 
 /* Speaking */
 .link { background: none; border: none; color: var(--easy); text-decoration: underline; padding: 4px; font-size: 0.9rem; min-height: 44px; }
-.record {
-  display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 999px;
-  border: 2px solid var(--again); background: var(--surface); color: var(--again); font-weight: 700; font-size: 1.1rem;
-}
-.record-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--again); }
-.record.recording { background: var(--accent-bg); color: var(--accent-text); }
-.record.recording .record-dot { background: var(--accent-text); border-radius: 3px; animation: pulse 1s infinite; }
-@keyframes pulse { 50% { opacity: 0.3; } }
-@media (prefers-reduced-motion: reduce) { .record.recording .record-dot { animation: none; } }
 .compare { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .recognize { display: flex; flex-direction: column; align-items: center; }
 .note.small { font-size: 0.75rem; margin: 0; }
@@ -546,9 +537,6 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 /* Recording with automatic stop */
 .recording-panel { display: flex; flex-direction: column; align-items: center; gap: 8px; align-self: stretch; }
 .recording-panel .listening { margin: 0; }
-.mic-level { width: min(240px, 80%); height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
-.mic-level span { display: block; height: 100%; background: var(--again); transition: width 0.06s linear; }
-@media (prefers-reduced-motion: reduce) { .mic-level span { transition: none; } }
 
 /* Day-complete celebration */
 .celebration {

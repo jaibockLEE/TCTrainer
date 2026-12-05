@@ -67,9 +67,17 @@ const sessionRestored = (seq, n) => {
 async function runAttempts(page, { record, stop, review, again, tag }) {
   const history = []
   for (let i = 0; i < ATTEMPTS; i++) {
-    if (i === 0) await page.$eval(record, (b) => b.click())
-    else await again()
+    if (i === 0) {
+      // The shared microphone button (components/MicButton.tsx): "Record", then "Stop recording" with level bars.
+      const idle = await page.$eval(record, (b) => ({ label: b.getAttribute('aria-label'), shared: b.classList.contains('mic-btn'), h: b.getBoundingClientRect().height, w: b.getBoundingClientRect().width }))
+      check(`${tag}: the shared microphone button, labelled "Record", at least 44 px`, idle.shared && idle.label === 'Record' && idle.h >= 44 && idle.w >= 44, JSON.stringify(idle))
+      await page.$eval(record, (b) => b.click())
+    } else await again()
     await page.waitForSelector(stop, { timeout: 8000 })
+    if (i === 0) {
+      const on = await page.$eval(stop, (b) => ({ label: b.getAttribute('aria-label'), shared: b.classList.contains('mic-btn'), bars: b.querySelectorAll('.mic-bars i').length, live: b.querySelector('.mic-bars')?.dataset.live }))
+      check(`${tag}: while recording the same button says "Stop recording" and shows level bars driven by the input level`, on.shared && on.label === 'Stop recording' && on.bars === 5 && on.live === 'level', JSON.stringify(on))
+    }
     await nap(page, 450, 900)
     await page.$eval(stop, (b) => b.click())
     await page.waitForSelector(review, { timeout: 15000 })
@@ -114,7 +122,7 @@ export async function mic() {
           const history = await runAttempts(p, {
             tag: 'guided speak-line',
             record: '.sl-record',
-            stop: '.sl-recording .record',
+            stop: '.sl-recording .mic-btn',
             review: '.sl-review',
             again: () => p.evaluate(() => [...document.querySelectorAll('.sl-review button')].find((x) => x.textContent.includes('Try again')).click()),
           })
@@ -164,11 +172,11 @@ export async function mic() {
     await page.waitForSelector('.exercise-list')
     await nap(page, 200, 800)
     await page.evaluate(() => [...document.querySelectorAll('button.exercise')].find((b) => b.textContent.includes('Speaking')).click())
-    await page.waitForSelector('button.record[aria-label="Start recording"]', { timeout: 15000 })
+    await page.waitForSelector('.speak-mic[aria-label="Record"]', { timeout: 15000 })
     await runAttempts(page, {
       tag: 'Speaking exercise',
-      record: 'button.record[aria-label="Start recording"]',
-      stop: 'button.record.recording',
+      record: '.speak-mic[aria-label="Record"]',
+      stop: '.speak-mic.mic-on',
       review: '.compare',
       again: () => page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('Try again')).click()),
     })
@@ -208,19 +216,19 @@ export async function mic() {
     await nap(page, 60, 200)
     const clickText2 = (t) => page.evaluate((t) => [...document.querySelectorAll('button')].find((x) => x.textContent.includes(t)).click(), t)
     await clickText2('Try again')
-    await page.waitForSelector('button.record[aria-label="Start recording"]', { timeout: 8000 })
+    await page.waitForSelector('.speak-mic[aria-label="Record"]', { timeout: 8000 })
     check('Speaking exercise: a failed attempt returns to Record (not stuck)', true)
     const denied = await page.evaluate(() => document.body.innerText)
     check('Speaking exercise: the denied-microphone message points to Settings', denied.includes('Settings'), denied.slice(0, 120))
     check('Speaking exercise: no Reset button after one failure', !(await exists(page, 'button.reset-mic')))
-    await page.$eval('button.record[aria-label="Start recording"]', (b) => b.click())
+    await page.$eval('.speak-mic[aria-label="Record"]', (b) => b.click())
     await page.waitForSelector('button.reset-mic', { timeout: 8000 })
     check('Speaking exercise: the Reset microphone button appears after two failures', true)
     await page.evaluate(() => { window.__mic.failWith = null })
     await page.$eval('button.reset-mic', (b) => b.click())
-    await page.waitForSelector('button.record.recording', { timeout: 8000 })
+    await page.waitForSelector('.speak-mic.mic-on', { timeout: 8000 })
     await nap(page, 450, 900)
-    await page.$eval('button.record.recording', (b) => b.click())
+    await page.$eval('.speak-mic.mic-on', (b) => b.click())
     await page.waitForSelector('.compare', { timeout: 15000 })
     check('Speaking exercise: Reset microphone recovers and a recording completes', !(await exists(page, 'button.reset-mic')))
 

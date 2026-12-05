@@ -149,6 +149,22 @@ export async function newPage(ctx, { width = 390, height = 844, scheme = 'light'
   return page
 }
 
+/** Skips every card of a "Say it in Chinese" round with its "↻ Skip" button until the summary is up (each card twice: it comes back once). */
+export async function skipRound(page) {
+  for (let k = 0; k < 30; k++) {
+    await page.waitForFunction(() => !document.querySelector('.sw') || document.querySelector('.sw-summary')
+      || (document.querySelector('.sw')?.dataset.phase === 'asking' && document.querySelector('.sw-skip')), { timeout: 6000 }).catch(() => {})
+    const clicked = await page.evaluate(() => {
+      if (!document.querySelector('.sw') || document.querySelector('.sw-summary')) return null
+      if (document.querySelector('.sw')?.dataset.phase !== 'asking') return false
+      document.querySelector('.sw-skip')?.click()
+      return true
+    })
+    if (clicked === null) return
+    await new Promise((r) => setTimeout(r, 40))
+  }
+}
+
 /** Colour scheme (and, on fast pages, reduced motion) for a page; emulateMediaFeatures replaces the whole set, so always go through here. */
 export const setScheme = (page, scheme) => {
   page.__scheme = scheme
@@ -638,8 +654,9 @@ export async function playRun(page, opts) {
       // The "Say it in Chinese" round (speaking, no hearts): generic runs skip it; suites that speak take it over (speakmore.mjs).
       log.spokeWords = (log.spokeWords ?? 0) + 1
       if (opts.onSpeakWords) { await opts.onSpeakWords(page, step, log); continue }
-      await clickText(page, ['Skip this one', '跳過這題'], 'button')
-      await nap(page, 50, 200)
+      // There is no whole-round skip (owner, 2026-12: one "↻ Skip" per card): skip every card. A skipped card goes to the
+      // back of the stack once, then its second skip counts as missed, so the round ends in its summary.
+      await skipRound(page)
       continue
     }
     if (step.type === 'speak-line') {

@@ -1,0 +1,29 @@
+/* The shared microphone button (components/MicButton.tsx). transform / opacity only; still under reduced motion. */
+.mic-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; align-self: center;
+  min-width: 120px; min-height: 56px; padding: 0 24px; border-radius: var(--radius-pill, 999px);
+  border: 2px solid var(--accent-bg); background: var(--accent-bg); color: var(--accent-text); font-size: 1.4rem; cursor: pointer;
+}
+.mic-btn:disabled { opacity: 0.5; cursor: default; }
+/* Listening: outlined, the bars in the accent colour, and a soft ring that breathes. */
+.mic-btn.mic-on { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+.mic-btn.mic-on::after {
+  content: ''; position: absolute; inset: -5px; border-radius: inherit; border: 2px solid var(--accent); opacity: 0;
+  animation: mic-breathe 1.4s ease-in-out infinite; pointer-events: none;
+}
+.mic-icon { display: block; }
+.mic-bars { display: inline-flex; gap: 4px; align-items: center; height: 26px; }
+.mic-bars i { display: block; width: 4px; height: 26px; border-radius: 2px; background: currentColor; transform: scaleY(0.3); transform-origin: center; }
+.mic-bars[data-live='level'] i { transition: transform 70ms linear; }
+/* No level to show (speech recognition only): the bars bounce on their own. */
+.mic-bounce .mic-bars i { animation: mic-bar 900ms ease-in-out infinite; }
+.mic-bounce .mic-bars i:nth-child(2) { animation-delay: 120ms; }
+.mic-bounce .mic-bars i:nth-child(3) { animation-delay: 240ms; }
+.mic-bounce .mic-bars i:nth-child(4) { animation-delay: 360ms; }
+.mic-bounce .mic-bars i:nth-child(5) { animation-delay: 480ms; }
+@keyframes mic-bar { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+@keyframes mic-breathe { 0%, 100% { opacity: 0; } 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) {
+  .mic-btn.mic-on::after { animation: none; opacity: 0.4; }
+  .mic-bars i, .mic-bars[data-live='level'] i { animation: none !important; transition: none; transform: scaleY(0.6) !important; }
+}

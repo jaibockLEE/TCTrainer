@@ -1,42 +1,53 @@
-/* "Say it in Chinese" round (components/SpeakWordsRound.tsx). The card turns over in 3D; under reduced motion the two
-   faces crossfade instead. transform / opacity only. */
+/* "Say it in Chinese" round (components/SpeakWordsRound.tsx): a stack of cards. The card on top turns over in 3D and keeps
+   EXACTLY its size (both faces fill one fixed-size card; long text wraps or gets smaller inside it); up to two cards peek out
+   behind it; a decided card slides away, a missed one slides to the back. Reduced motion: crossfades only.
+   transform / opacity only. */
 .sw { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; max-width: 100%; }
 .sw-count { margin: 0; }
-.sw-card { width: min(260px, 100%); height: 170px; perspective: 900px; }
+.sw-stack { --sw-h: 180px; position: relative; width: min(300px, 100%); height: calc(var(--sw-h) + 28px); }
+.sw-card, .sw-peek, .sw-gone { position: absolute; top: 0; left: 0; width: 100%; height: var(--sw-h); }
+.sw-card { z-index: 3; perspective: 900px; animation: sw-enter 280ms cubic-bezier(.3, .7, .3, 1); }
+.sw-peek {
+  border: 2px solid var(--border); border-radius: 18px; background: var(--surface); transform-origin: 50% 100%;
+  transition: transform 280ms cubic-bezier(.3, .7, .3, 1), opacity 280ms;
+}
+.sw-peek-1 { z-index: 2; transform: translateY(13px) scale(0.95); background: color-mix(in srgb, var(--border) 25%, var(--surface)); }
+.sw-peek-2 { z-index: 1; transform: translateY(26px) scale(0.9); background: color-mix(in srgb, var(--border) 45%, var(--surface)); }
 .sw-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 420ms cubic-bezier(.3, .7, .3, 1); }
 .sw-turned .sw-inner { transform: rotateY(180deg); }
-.sw-face {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  padding: 12px; border: 2px solid var(--border); border-radius: 18px; background: var(--surface); backface-visibility: hidden;
-  -webkit-backface-visibility: hidden; text-align: center; overflow-wrap: anywhere; min-width: 0;
+.sw-face, .sw-gone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
+  padding: 12px 16px; border: 2px solid var(--border); border-radius: 18px; background: var(--surface);
+  text-align: center; overflow: hidden; overflow-wrap: anywhere; min-width: 0;
 }
+.sw-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .sw-back { transform: rotateY(180deg); }
-.sw-english { font-size: 1.35rem; font-weight: 700; }
+.sw-english { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+.sw-english.sw-long { font-size: 1.1rem; }
+.sw-english.sw-xlong { font-size: 0.92rem; }
 .sw-hanzi { font-size: 2.2rem; font-weight: 600; line-height: 1.2; }
+.sw-hanzi.sw-long { font-size: 1.75rem; }
+.sw-hanzi.sw-xlong { font-size: 1.35rem; }
 .sw-mark { font-size: 0.85rem; font-weight: 700; }
-.sw-right .sw-face { border-color: var(--good); }
-.sw-right .sw-back { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--surface)); }
-.sw-miss .sw-face { border-color: var(--hard); }
-.sw-miss .sw-back { color: var(--hard); background: color-mix(in srgb, var(--hard) 10%, var(--surface)); }
-/* The soft second chance: amber edge and one small nudge, nothing red. */
-.sw-retry .sw-front { border-color: var(--hard); animation: ls-shake 360ms ease-in-out; }
+.sw-again-tag { position: absolute; top: 8px; right: 12px; font-size: 1rem; color: var(--hard); font-weight: 800; }
+.sw-right .sw-face, .sw-gone.sw-right { border-color: var(--good); }
+.sw-right .sw-back, .sw-gone.sw-right { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--surface)); }
+.sw-miss .sw-face, .sw-gone.sw-miss { border-color: var(--hard); }
+.sw-miss .sw-back, .sw-gone.sw-miss { color: var(--hard); background: color-mix(in srgb, var(--hard) 10%, var(--surface)); }
+/* A first miss: amber edge and one small nudge, nothing red; then the card goes to the back of the stack. */
+.sw-later .sw-front, .sw-gone.sw-later { border-color: var(--hard); }
+.sw-later .sw-front { animation: ls-shake 360ms ease-in-out; }
+/* The card that just left: away to the side, or down behind the stack. */
+.sw-gone { z-index: 4; pointer-events: none; }
+.sw-gone-away { animation: sw-away 420ms ease-in forwards; }
+.sw-gone-back { z-index: 0; animation: sw-back 420ms ease-in-out forwards; }
+@keyframes sw-enter { from { transform: translateY(13px) scale(0.95); } to { transform: none; } }
+@keyframes sw-away { to { transform: translateX(-115%) rotate(-10deg); opacity: 0; } }
+@keyframes sw-back { 0% { transform: none; z-index: 4; } 45% { transform: translateY(-30px) scale(0.96); z-index: 4; } 55% { z-index: 0; } 100% { transform: translateY(26px) scale(0.9); opacity: 0; z-index: 0; } }
 .sw-status { min-height: 2.8em; margin: 0; text-align: center; font-weight: 600; }
 .sw-heard { margin: 0; }
 .sw-controls { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; width: 100%; }
-.sw-mic {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 120px; min-height: 56px; padding: 0 24px;
-  border-radius: var(--radius-pill); border: 2px solid var(--accent); background: var(--accent-bg); color: var(--accent-text); font-size: 1.4rem;
-}
-.sw-mic.sw-on { background: var(--accent); }
 .sw-skip, .sw-show, .sw-self-yes, .sw-self-no { min-height: 48px; }
-/* Listening: bars that bounce while the recogniser is open (it gives no input level of its own). */
-.sw-bars { display: inline-flex; gap: 4px; align-items: center; height: 24px; }
-.sw-bars i { display: block; width: 4px; height: 24px; border-radius: 2px; background: currentColor; transform: scaleY(0.3); animation: sw-bar 900ms ease-in-out infinite; }
-.sw-bars i:nth-child(2) { animation-delay: 120ms; }
-.sw-bars i:nth-child(3) { animation-delay: 240ms; }
-.sw-bars i:nth-child(4) { animation-delay: 360ms; }
-.sw-bars i:nth-child(5) { animation-delay: 480ms; }
-@keyframes sw-bar { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
 
 /* Summary */
 .sw-summary { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; }
@@ -65,11 +76,15 @@
   .sw-row-status { grid-column: 1 / 2; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sw-card { animation: sw-fade-in 200ms linear; }
+  .sw-peek { transition: none; }
   .sw-inner { transition: none; transform: none !important; }
-  .sw-face { transition: opacity 200ms linear; backface-visibility: visible; }
+  .sw-face { transition: opacity 200ms linear; backface-visibility: visible; -webkit-backface-visibility: visible; }
   .sw-back { transform: none; opacity: 0; }
   .sw-turned .sw-back { opacity: 1; }
   .sw-turned .sw-front { opacity: 0; }
-  .sw-retry .sw-front { animation: none; }
-  .sw-bars i { animation: none; transform: scaleY(0.6); }
+  .sw-later .sw-front { animation: none; }
+  .sw-gone-away, .sw-gone-back { animation: sw-fade-out 200ms linear forwards; }
 }
+@keyframes sw-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sw-fade-out { to { opacity: 0; } }

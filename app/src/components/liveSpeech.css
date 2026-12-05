@@ -30,10 +30,6 @@
 }
 .ls-reveal { align-self: flex-end; min-height: 44px; padding: 0 8px; }
 
-/* Level bars inside the microphone button. */
-.ls-wave { display: inline-flex; align-items: center; gap: 3px; height: 22px; margin-right: 6px; vertical-align: middle; }
-.ls-wave span { display: block; width: 4px; height: 22px; border-radius: 2px; background: currentColor; transform-origin: center; transition: transform 70ms linear; }
-
 /* Perfect! */
 .ls-perfect { position: relative; align-self: center; margin: 4px 0; font-weight: 800; font-size: 1.25rem; color: var(--good); animation: ls-badge 520ms cubic-bezier(.2, 1.4, .4, 1); }
 .ls-perfect-text { position: relative; padding: 4px 14px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--good) 15%, transparent); border: 2px solid var(--good); }
@@ -49,14 +45,10 @@
 @keyframes ls-spark { 0% { opacity: 1; transform: translateY(-10px); } 100% { opacity: 0; transform: translateY(-46px); } }
 @keyframes ls-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
 
-/* With motion the bars replace the level line; under reduced motion the line stays and nothing moves. */
-.ls-has-wave .mic-level { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ls-ch.ls-lit, .ls-cell.ls-lit, .ls-perfect, .ls-burst i, .ls-shake { animation: none; }
   .ls-bubble.ls-on::before { animation: none; opacity: 0.4; }
-  .ls-wave { display: none; }
-  .ls-has-wave .mic-level { display: block; }
   .ls-burst { display: none; }
-  .ls-wave span, .ls-ch { transition: none; }
+  .ls-ch { transition: none; }
 }
 .tone-verdict .tip { color: var(--muted); font-style: italic; }

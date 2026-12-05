@@ -11,14 +11,16 @@ import { biasPhrases, matchSegments, speechVerdict, type HeardSegment } from '..
 import { speechScoreFor } from '../../lib/speech/adapt'
 import { capRating, isPartial, ratingFor, speechTier, type SpeakRating } from '../../lib/speech/score'
 import { LiveMatcher } from '../../lib/speech/live'
-import { LiveHanzi, MicWave, TierBadge } from '../LiveSpeech'
+import { LiveHanzi, TierBadge } from '../LiveSpeech'
+import { MicButton } from '../MicButton'
+import { useAttemptAudio } from '../../lib/speech/attemptAudio'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { SpeechResult } from '../SpeechResult'
 import { WordCheckNotice } from '../WordCheckNotice'
 import { useSpeechDenied } from '../../lib/wordCheck'
 import { ToneChart } from '../ToneChart'
-import { AnswerButtons, ContinueButton, NextButton, useSayWordAfterVerdict, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
+import { AnswerButtons, ContinueButton, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
 import { tr } from '../../lib/i18n'
 import { STUDY } from '../../lib/l10n/study'
 
@@ -62,6 +64,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const clipAudio = useRef<HTMLAudioElement | null>(null)
   const stopping = useRef(false)
   const alive = useRef(true)
+  /** The word after every recording (lib/speech/attemptAudio.ts); stopped before the microphone opens and on Next. */
+  const attemptAudio = useAttemptAudio(stopAudio)
 
   useEffect(() => {
     alive.current = true
@@ -83,7 +87,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const startRecording = async () => {
     setMicError(null)
     setNoSpeech(false)
-    // Silence the model voice and any replay so the microphone doesn't pick them up.
+    // Silence the model voice, a pending or playing word and any replay so the microphone doesn't pick them up.
+    attemptAudio.stop()
     stopAudio()
     clipAudio.current?.pause()
     stopping.current = false
@@ -149,6 +154,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
 
   const playClip = () => {
     if (!clip) return
+    attemptAudio.stop()
     stopAudio()
     preparePlayback()
     // One element for every replay: a new one each time is never released on iPhone.
@@ -168,6 +174,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
 
   /** The separate listen, for when the word could not be checked during the recording. */
   const checkWithRecognition = async () => {
+    attemptAudio.stop()
+    stopAudio()
     setHeard('listening')
     const job = listenOnce({ phrases })
     listener.current = job
@@ -201,16 +209,14 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   // The verdict sound when the app's grade is known. Partial credit is not a pass: the soft "not quite" (as the lesson's
   // partial-credit sheet), never silence, so every checked recording is answered by a sound.
   useVerdictSound(checking ? undefined : grade, partial ? 'wrong' : undefined)
-  // Then the model word, once per recording: after the verdict sound when the app could judge it (right or wrong alike),
-  // at once when only the learner can say how it went (nothing to wait for). Next stops it.
-  const sayWord = useSayWordAfterVerdict(word)
+  // Then the model word, after EVERY recording ("Try again" too): after the verdict sound when the app could judge it
+  // (right or wrong alike), after a short beat when only the learner can say how it went. Next stops it.
   const saidFor = useRef(0)
   useEffect(() => {
     if (phase !== 'review' || !clip || checking || saidFor.current === attempts) return
     saidFor.current = attempts
-    if (autoGrade !== undefined) sayWord()
-    else playWord(word)
-  }, [phase, clip, checking, attempts, autoGrade, sayWord, word])
+    attemptAudio.after(() => { void playWord(word)?.catch?.(() => {}) }, { sfx: autoGrade !== undefined })
+  }, [phase, clip, checking, attempts, autoGrade, attemptAudio, word])
   const gradedSyllables = expected.filter((e) => e.tone !== 5).length
 
   return (
@@ -226,9 +232,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
         </div>
 
         {phase === 'ready' && canRecord && (
-          <button className="record" onClick={startRecording} aria-label={tr('Start recording', '開始錄音')}>
-            <span className="record-dot" /> {tr('Record', '錄音')}
-          </button>
+          <MicButton className="speak-mic" listening={false} label={tr('Record', '錄音')} onClick={() => void startRecording()} />
         )}
         {phase === 'ready' && canRecord && micError && micFails >= 2 && (
           <button className="secondary reset-mic" onClick={resetMicrophone}>{tr('Reset microphone', '重設麥克風')}</button>
@@ -238,12 +242,9 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
           <p className="note">{tr("Didn't hear anything. Tap Record and say the word, a little closer to the microphone.", '沒有聽到聲音。點「錄音」再念一次，離麥克風近一點。')}</p>
         )}
         {phase === 'recording' && (
-          <div className="recording-panel ls-has-wave">
+          <div className="recording-panel">
             <p className="note listening">{tr('Listening… it stops by itself when you finish.', '正在聽…你說完就會自動停止。')}</p>
-            <div className="mic-level" aria-hidden="true"><span style={{ width: `${Math.round(level * 100)}%` }} /></div>
-            <button className="record recording" onClick={stopRecording} aria-label={tr('Stop recording', '停止錄音')}>
-              <MicWave level={level} /> {tr('Stop', '停止')}
-            </button>
+            <MicButton className="speak-mic" listening level={level} label={tr('Stop recording', '停止錄音')} onClick={() => void stopRecording()} />
           </div>
         )}
         {micError && <p className="note">{micError}</p>}

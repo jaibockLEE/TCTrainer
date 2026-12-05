@@ -2,25 +2,36 @@
 // Rules and state machine: lib/speech/wordRound.ts. Used by the guided lesson (steps/SpeakWords.tsx) and the practice
 // Speaking drill (Review.tsx).
 //
+// The words are a stack of cards: the card on top shows the English, up to two cards peek out behind it, and the stack
+// shrinks as words are done. A decided card turns over (3D, the SAME size front and back: both faces fill one fixed-size
+// card and long text wraps or gets smaller inside it), then slides away to show the next; a card missed the first time
+// slides to the back of the stack with "We'll come back to this one". Reduced motion: crossfades, nothing slides or turns.
+//
+// After every attempt (a first miss and its comeback included) the word is played (lib/speech/attemptAudio.ts: after the
+// right/wrong sound when there is one; the "Say the word or sentence after you answer" setting is the switch). The round
+// does not listen while it plays (`hearing`), so the recogniser never takes the app's own voice for the learner's.
+//
 // Listening: ONE speech-recognition session for the whole round, started by the first tap on the microphone and kept
 // across the cards (each card reads only what was heard after it appeared). On iPhone every start of recognition plays
-// the system dictation sound, which a web page cannot switch off, so the round starts it once instead of once per card
-// (and never again for a retry). Words come from the recogniser only (no recording, no tone chart): a right word is
-// accepted the moment it is heard; anything else is judged when the engine finalises it or after a short pause.
+// the system dictation sound, which a web page cannot switch off, so the round starts it once instead of once per card.
+// Words come from the recogniser only (no recording, no tone chart): a right word is accepted the moment it is heard;
+// anything else is judged when the engine finalises it or after a short pause.
 // Without recognition (Firefox, word checking off, permission refused) each card offers "Show answer" and the learner
 // says how it went.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { playWord } from '../lib/audio'
+import { playWord, speakText, stopAudio, wordPlaying } from '../lib/audio'
 import { beginRecordingSession } from '../lib/audioSession'
 import { playSfx } from '../lib/sfx'
 import type { HeardSegment } from '../lib/speechMatch'
 import { canRecognize, leaveSpeaking, probeOnDeviceRecognition, startRecognition, type RecognitionSession } from '../lib/voice'
 import { noteSpeechError, speechDenied, DENIED_ERRORS } from '../lib/wordCheck'
 import {
-  classifyHeard, initRound, roundPerfect, roundRight, roundStep, sfxOf,
+  cardsLeft, classifyHeard, initRound, isComeback, roundPerfect, roundRight, roundStep, sfxOf,
   type RoundAction, type RoundEvent, type RoundState, type RoundWord, type WordResult,
 } from '../lib/speech/wordRound'
+import { attemptAudioDelay, useAttemptAudio } from '../lib/speech/attemptAudio'
 import { WORDS_BY_ID } from '../lib/vocab'
+import { MicButton } from './MicButton'
 import { Reading } from './Reading'
 import { SPEAK_MORE as S, LESSON_SPEAK } from '../lib/l10n/lesson'
 import './liveSpeech.css'
@@ -30,18 +41,38 @@ import './speakWords.css'
 export const ROUND_IDLE_MS = 1200
 /** The turned card stays this long before the next one. */
 export const ROUND_SHOW_MS = 1300
+/** A card going to the back stays this long ("We'll come back to this one"). */
+export const ROUND_LATER_MS = 1100
 /** Listening stops after this long without any Chinese heard on a card (tap the microphone again). */
 export const ROUND_NO_SPEECH_MS = 9000
+/** The round stops waiting for the word's audio to end after this long (a voice that never says it has finished). */
+const DEAF_MAX_MS = 4000
+/** A card leaving the stack animates this long. */
+const LEAVE_MS = 420
+/** Cards peeking out behind the one on top. */
+const PEEKS = 2
 /** Per-card sounds are quieter than a whole question's. */
 const CARD_SFX_VOLUME = 0.55
 
 export interface SpeakWordsRoundProps {
   words: readonly RoundWord[]
-  /** Every transition that means something (a retry prompt, a card resolved, the summary). */
+  /** Every transition that means something (a card going to the back, a card decided, the summary). */
   onEvent?: (event: RoundEvent, state: RoundState) => void
   /** The summary is up: the results, one per word. */
   onDone: (results: WordResult[]) => void
 }
+
+/** Text-length classes, so long English or hanzi get smaller inside the fixed-size card instead of resizing it. */
+const englishSize = (t: string) => (t.length > 60 ? ' sw-xlong' : t.length > 28 ? ' sw-long' : '')
+const hanziSize = (t: string) => ([...t].length > 5 ? ' sw-xlong' : [...t].length > 3 ? ' sw-long' : '')
+
+/** The word's own recording, or the computer voice for a word not in the word list. */
+function sayWord(w: RoundWord) {
+  if (WORDS_BY_ID.has(w.wordId)) void playWord(w.wordId).catch(() => {})
+  else speakText(w.hanzi)
+}
+
+interface Leaving { key: number; word: RoundWord; turned: boolean; tone: string; back: boolean }
 
 export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps) {
   const [state, setState] = useState<RoundState>(() => initRound(words))
@@ -52,14 +83,22 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
   /** No recogniser, or it was refused: the learner shows the answer and says how it went. */
   const [selfMode, setSelfMode] = useState(() => !canRecognize || !!speechDenied())
   const [selfShown, setSelfShown] = useState(false)
+  /** The card that just left the stack (animating away or to the back). */
+  const [leaving, setLeaving] = useState<Leaving | null>(null)
+  /** False while the word of the last attempt is (about to be) played: nothing heard then counts. */
+  const [hearing, setHearing] = useState(true)
+  const deaf = useRef(false)
+  const deafTimer = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const session = useRef<RecognitionSession | null>(null)
   const endAudio = useRef<(() => void) | null>(null)
-  /** Segments heard before the current card (or its retry) began: they belong to earlier words. */
+  /** Segments heard before the current card began (or before its word stopped playing): they belong to earlier words. */
   const offset = useRef(0)
   const idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const quiet = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const alive = useRef(true)
   const done = useRef(false)
+  const audio = useAttemptAudio(stopAudio)
 
   const stopListening = useCallback(() => {
     clearTimeout(idle.current)
@@ -72,26 +111,67 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
     if (alive.current) setListening(false)
   }, [])
 
+  /** Listening again: what was heard so far (the app's own voice included) is not the learner's answer. */
+  const endDeaf = useCallback(() => {
+    clearInterval(deafTimer.current)
+    deaf.current = false
+    offset.current = session.current?.segments().length ?? offset.current
+    clearTimeout(idle.current)
+    if (alive.current) { setHearing(true); setInterim('') }
+  }, [])
+
+  /** Not listening until the word that is about to play (after `delay`) has finished. */
+  const deafUntilPlayed = useCallback((delay: number) => {
+    deaf.current = true
+    setHearing(false)
+    clearInterval(deafTimer.current)
+    const t0 = Date.now()
+    deafTimer.current = setInterval(() => {
+      const t = Date.now() - t0
+      if (t < delay + 250) return
+      if (wordPlaying() && t < delay + DEAF_MAX_MS) return
+      endDeaf()
+    }, 100)
+  }, [endDeaf])
+
   useEffect(() => {
     alive.current = true
     if (canRecognize) void probeOnDeviceRecognition()
     return () => {
       alive.current = false
+      clearInterval(deafTimer.current)
+      clearTimeout(leaveTimer.current)
       stopListening()
       leaveSpeaking()
     }
   }, [stopListening])
 
   const act = useCallback((action: RoundAction) => {
-    const r = roundStep(latest.current, action)
-    if (r.state === latest.current) return
+    const prev = latest.current
+    const r = roundStep(prev, action)
+    if (r.state === prev) return
     latest.current = r.state
     setState(r.state)
     setInterim('')
     const ev = r.event
     const sound = sfxOf(ev)
     if (sound) playSfx(sound, CARD_SFX_VOLUME)
-    // What was heard so far belongs to this try: the next try (or card) listens afresh.
+    // After every attempt (a card going to the back too) the word is played, after the sound; the round does not listen meanwhile.
+    if ((ev.kind === 'later' || ev.kind === 'resolved') && !selfMode) {
+      const w = prev.words[ev.index]
+      if (audio.after(() => sayWord(w), { sfx: !!sound })) deafUntilPlayed(attemptAudioDelay(!!sound))
+    }
+    // The card on top leaves the stack: away when decided, to the back when it comes back later.
+    if (action.type === 'next' && r.state.phase === 'asking') {
+      const result = prev.results[prev.index]
+      setLeaving({
+        key: prev.pos, word: prev.words[prev.index], turned: prev.phase === 'shown', back: prev.phase === 'later',
+        tone: prev.phase === 'later' ? 'later' : result === 'missed' ? 'miss' : 'right',
+      })
+      clearTimeout(leaveTimer.current)
+      leaveTimer.current = setTimeout(() => { if (alive.current) setLeaving(null) }, LEAVE_MS)
+    }
+    // What was heard so far belongs to this attempt: the next card listens afresh.
     offset.current = session.current?.segments().length ?? offset.current
     clearTimeout(idle.current)
     if (ev.kind === 'summary') {
@@ -101,7 +181,7 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
     }
     if (ev.kind !== 'none') onEvent?.(ev, r.state)
     if (ev.kind === 'none' && r.state.phase === 'asking') setSelfShown(false)
-  }, [onDone, onEvent, stopListening])
+  }, [onDone, onEvent, stopListening, audio, deafUntilPlayed, selfMode])
 
   /** Re-arms the "nothing heard" timeout for the current card. */
   const armQuiet = useCallback(() => {
@@ -115,7 +195,7 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
 
   const judge = useCallback((segs: HeardSegment[], final: boolean) => {
     const s = latest.current
-    if (s.phase !== 'asking' && s.phase !== 'retry') return
+    if (s.phase !== 'asking' || deaf.current) return
     const mine = segs.slice(offset.current)
     const word = s.words[s.index]
     const heard = classifyHeard(word.hanzi, mine)
@@ -126,6 +206,7 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
     // Right: at once. Otherwise wait for the engine's final text, or a short pause.
     if (heard === 'right' || final) { act({ type: 'heard', heard }); return }
     idle.current = setTimeout(() => {
+      if (deaf.current) return
       const again = classifyHeard(word.hanzi, (session.current?.segments() ?? segs).slice(offset.current))
       if (again && latest.current === s) act({ type: 'heard', heard: again })
     }, ROUND_IDLE_MS)
@@ -134,6 +215,9 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
   const startListening = () => {
     setNote(null)
     if (session.current) return
+    // Never listen over the app's own voice: stop the word first.
+    audio.stop()
+    if (deaf.current) endDeaf()
     endAudio.current = beginRecordingSession()
     offset.current = 0
     const s = startRecognition({
@@ -170,66 +254,76 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
     armQuiet()
   }
 
-  // The turned card stays a moment, then the next one comes.
+  // The turned card stays a moment (a card going to the back a little less), then the next one comes.
   useEffect(() => {
-    if (state.phase !== 'shown') return
-    const t = setTimeout(() => act({ type: 'next' }), ROUND_SHOW_MS)
+    if (state.phase !== 'shown' && state.phase !== 'later') return
+    const t = setTimeout(() => act({ type: 'next' }), state.phase === 'shown' ? ROUND_SHOW_MS : ROUND_LATER_MS)
     return () => clearTimeout(t)
-  }, [state.phase, state.index, act])
+  }, [state.phase, state.pos, act])
 
-  // A new card (or its retry) starts listening where the last one left off.
+  // A new card starts listening where the last one left off.
   useEffect(() => {
     offset.current = session.current?.segments().length ?? 0
     if (session.current) armQuiet()
-  }, [state.index, state.phase, armQuiet])
+  }, [state.pos, state.phase, armQuiet])
 
   const word = state.words[state.index] as RoundWord | undefined
   const phase = state.phase
   const result = word ? state.results[state.index] : null
   const turned = phase === 'shown' || (selfMode && selfShown)
-  const tone = result === 'missed' ? 'miss' : result ? 'right' : phase === 'retry' ? 'retry' : ''
+  const tone = result === 'missed' ? 'miss' : result ? 'right' : phase === 'later' ? 'later' : ''
+  const comeback = isComeback(state)
+  const peeks = Math.min(PEEKS, Math.max(0, cardsLeft(state) - 1))
 
   if (phase === 'summary') return <RoundSummary state={state} />
 
   return (
-    <div className="sw" data-phase={phase} data-index={state.index}>
-      <p className="sw-count note small">{S.wordOf(state.index + 1, state.words.length)}</p>
-      <div className={`sw-card ${turned ? 'sw-turned' : ''} ${tone ? `sw-${tone}` : ''}`} key={state.index}>
-        <div className="sw-inner">
-          <div className="sw-face sw-front" aria-hidden={turned}>
-            <span className="sw-english">{word?.english}</span>
-          </div>
-          <div className="sw-face sw-back" aria-hidden={!turned}>
-            <span className="sw-hanzi" lang="zh-TW">{word?.hanzi}</span>
-            {word && <Reading pinyin={word.pinyin} />}
-            {result && <span className="sw-mark">{result === 'right' ? S.right : result === 'second' ? `${S.right} ${S.secondTry}` : state.skipped[state.index] ? S.skipped : S.missed}</span>}
+    <div className="sw" data-phase={phase} data-index={state.index} data-pos={state.pos} data-comeback={comeback ? 'true' : 'false'}
+      data-hearing={phase === 'asking' && hearing ? 'true' : 'false'}>
+      <p className="sw-count note small">{comeback ? S.comingBack : S.wordOf(state.pos + 1, state.words.length)}</p>
+      <div className="sw-stack" data-left={cardsLeft(state)}>
+        {Array.from({ length: peeks }, (_, k) => peeks - k).map((d) => <div key={d} className={`sw-peek sw-peek-${d}`} aria-hidden="true" />)}
+        <div className={`sw-card ${turned ? 'sw-turned' : ''} ${tone ? `sw-${tone}` : ''}`} key={state.pos}>
+          <div className="sw-inner">
+            <div className="sw-face sw-front" aria-hidden={turned}>
+              {comeback && <span className="sw-again-tag" aria-hidden="true">↻</span>}
+              <span className={`sw-english${englishSize(word?.english ?? '')}`}>{word?.english}</span>
+            </div>
+            <div className="sw-face sw-back" aria-hidden={!turned}>
+              <span className={`sw-hanzi${hanziSize(word?.hanzi ?? '')}`} lang="zh-TW">{word?.hanzi}</span>
+              {word && <Reading pinyin={word.pinyin} />}
+              {result && <span className="sw-mark">{result === 'right' ? S.right : result === 'second' ? `${S.right} ${S.secondTry}` : state.skipped[state.index] ? S.skipped : S.missed}</span>}
+            </div>
           </div>
         </div>
+        {leaving && (
+          <div className={`sw-gone ${leaving.back ? 'sw-gone-back' : 'sw-gone-away'} sw-${leaving.tone}`} key={`gone-${leaving.key}`} aria-hidden="true">
+            {leaving.turned
+              ? <span className={`sw-hanzi${hanziSize(leaving.word.hanzi)}`} lang="zh-TW">{leaving.word.hanzi}</span>
+              : <span className={`sw-english${englishSize(leaving.word.english)}`}>{leaving.word.english}</span>}
+          </div>
+        )}
       </div>
       <p className="sw-status" role="status" aria-live="polite">
-        {phase === 'retry' ? (state.first === 'close' ? S.almost : S.notQuite)
+        {phase === 'later' ? (state.first === 'close' ? S.laterAlmost : S.later)
           : phase === 'shown' && word ? `${result === 'missed' ? (state.skipped[state.index] ? S.skipped : S.missed) : S.right} ${word.hanzi} ${word.pinyin}`
             : note ?? (selfMode ? S.noRecognition : listening ? S.listeningWord : S.tapMic)}
       </p>
-      {interim && (phase === 'asking' || phase === 'retry') && <p className="sw-heard note small" lang="zh-TW">{S.heard(interim)}</p>}
+      {interim && phase === 'asking' && <p className="sw-heard note small" lang="zh-TW">{S.heard(interim)}</p>}
 
-      {(phase === 'asking' || phase === 'retry') && !selfMode && (
+      {phase === 'asking' && !selfMode && (
         <div className="sw-controls">
-          <button
-            type="button"
-            className={`sw-mic ${listening ? 'sw-on' : ''}`}
-            aria-pressed={listening}
-            aria-label={listening ? S.stopMic : S.startMic}
+          <MicButton
+            className="sw-mic"
+            listening={listening}
+            pressed={listening}
+            label={listening ? S.stopMic : S.startMic}
             onClick={() => (listening ? stopListening() : startListening())}
-          >
-            {listening
-              ? <span className="sw-bars" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-              : <span className="sw-mic-icon" aria-hidden="true">🎤</span>}
-          </button>
+          />
           <button type="button" className="secondary sw-skip" aria-label={S.skipLabel} onClick={() => act({ type: 'skip' })}>↻ {S.skip}</button>
         </div>
       )}
-      {(phase === 'asking' || phase === 'retry') && selfMode && (
+      {phase === 'asking' && selfMode && (
         selfShown
           ? (
             <div className="sw-controls">
@@ -239,7 +333,7 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
           )
           : (
             <div className="sw-controls">
-              <button type="button" className="primary sw-show" onClick={() => { setSelfShown(true); if (word) void playWord(word.wordId).catch(() => {}) }}>{S.showAnswer}</button>
+              <button type="button" className="primary sw-show" onClick={() => { setSelfShown(true); if (word) sayWord(word) }}>{S.showAnswer}</button>
               <button type="button" className="secondary sw-skip" aria-label={S.skipLabel} onClick={() => act({ type: 'skip' })}>↻ {S.skip}</button>
             </div>
           )

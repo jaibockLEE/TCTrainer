@@ -9,6 +9,9 @@
 // Live words (owner, 2026-12): while recording, the recogniser's interim results light up the characters already heard
 // (lib/speech/live.ts; never "missed" before the end). `step.hidden` = "Repeat after me": the text is hidden as word blanks
 // that fill in as they are heard; "Show text (no XP)" reveals it (hintsUsed), and the review always reveals it.
+// The microphone is the shared MicButton (its bars follow the real input level). After EVERY recording ("Try again" too)
+// the line is played once it is judged (lib/speech/attemptAudio.ts, "Say the word or sentence after you answer"); it is
+// stopped before the microphone opens again.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSettings } from '../../../lib/settings'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
@@ -16,7 +19,10 @@ import { SENTENCE_TONE_PASS, type SpeakResponse } from '../../../lib/lesson/grad
 import { speechScoreFor } from '../../../lib/speech/adapt'
 import { isPartial, speechTier } from '../../../lib/speech/score'
 import { LiveMatcher } from '../../../lib/speech/live'
-import { HiddenLine, LiveHanzi, MicWave, TierBadge } from '../../LiveSpeech'
+import { HiddenLine, LiveHanzi, TierBadge } from '../../LiveSpeech'
+import { MicButton } from '../../MicButton'
+import { answerSpeech } from '../../../lib/lesson/answerAudio'
+import { useAttemptAudio } from '../../../lib/speech/attemptAudio'
 import { Reading } from '../../Reading'
 import { biasPhrases, matchSegments, speechVerdict, summarize, type HeardSegment } from '../../../lib/speechMatch'
 import { analyzeLearner, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../../lib/tones/analyze'
@@ -77,6 +83,9 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   const stopping = useRef(false)
   const alive = useRef(true)
   const sent = useRef(false)
+  const attemptAudio = useAttemptAudio(() => player.stop())
+  /** The recording whose line was played (one playback per attempt). */
+  const playedFor = useRef(0)
 
   useEffect(() => {
     alive.current = true
@@ -93,6 +102,14 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
     }
   }, [])
   useEffect(() => () => { if (clipUrl) URL.revokeObjectURL(clipUrl) }, [clipUrl])
+
+  // Once a recording is judged (the review is up), the line is played: after every attempt, right or wrong.
+  useEffect(() => {
+    if (phase !== 'review' || attempts === 0 || playedFor.current === attempts) return
+    playedFor.current = attempts
+    const speech = answerSpeech(step, lesson)
+    if (speech?.kind === 'line') attemptAudio.after(() => { player.play(speech.ref, speech.text).catch(() => {}) })
+  }, [phase, attempts, step, lesson, player, attemptAudio])
 
   const graded = feedback !== null
   const checked = learner?.syllables.filter((s) => s.correct !== null) ?? []
@@ -151,6 +168,8 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
     setHeard(null)
     matcher.reset()
     setLit(new Set())
+    // Never record over playback: the line (or a pending one) stops before the microphone opens.
+    attemptAudio.stop()
     player.stop()
     playback.current?.pause()
     stopping.current = false
@@ -176,6 +195,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
 
   const playMine = () => {
     if (!clipUrl) return
+    attemptAudio.stop()
     player.stop()
     preparePlayback()
     // One element for every replay: a new one each time is never released on iPhone.
@@ -195,6 +215,8 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
 
   /** The separate listen, for when the words could not be checked during the recording. */
   const checkWords = async () => {
+    attemptAudio.stop()
+    player.stop()
     setHeard('listening')
     const job = listenOnce({ phrases })
     listener.current = job
@@ -242,10 +264,16 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
 
       <p className="sl-status note" role="status" aria-live="polite">{status}</p>
 
-      {!graded && phase === 'ready' && canRecord && !micError && (
-        <button type="button" className="record sl-record" aria-label={attempts ? T.startAgain : T.start} onClick={() => void startRecording()}>
-          <span className="record-dot" aria-hidden="true" /> {attempts ? T.recordAgain : T.record}
-        </button>
+      {((!graded && phase === 'ready' && canRecord && !micError) || phase === 'recording') && (
+        <div className={`sl-mic${phase === 'recording' ? ' sl-recording' : ''}`}>
+          <MicButton
+            className="sl-record"
+            listening={phase === 'recording'}
+            level={level}
+            label={phase === 'recording' ? T.stopRecording : T.record}
+            onClick={() => void (phase === 'recording' ? stopRecording() : startRecording())}
+          />
+        </div>
       )}
       {!graded && phase === 'ready' && canRecord && micError && (
         <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>{T.micAgain}</button>
@@ -254,14 +282,6 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
         <button type="button" className="secondary sl-btn sl-reset-mic" onClick={resetMicrophone}>{T.resetMic}</button>
       )}
       {!graded && phase === 'ready' && <WordCheckNotice quietIfUnsupported />}
-      {phase === 'recording' && (
-        <div className="sl-recording ls-has-wave">
-          <div className="mic-level" aria-hidden="true"><span style={{ width: `${Math.round(level * 100)}%` }} /></div>
-          <button type="button" className="record recording sl-record" aria-label={T.stopRecording} onClick={() => void stopRecording()}>
-            <MicWave level={level} /> {T.stop}
-          </button>
-        </div>
-      )}
 
       {phase === 'review' && (
         <div className={`sl-review${tier === 'not-quite' ? ' ls-shake' : ''}`} data-tier={tier ?? undefined}>
