@@ -1,6 +1,8 @@
 import type { ToneAnalysis } from '../lib/tones/analyze'
 import type { ExpectedSyllable } from '../lib/tones/classify'
 import { tr } from '../lib/i18n'
+import { SPEAK_MORE } from '../lib/l10n/lesson'
+import './liveSpeech.css'
 
 const TONE_NAMES: Record<number, string> = tr(
   { 1: 'high', 2: 'rising', 3: 'low', 4: 'falling', 5: 'neutral' },
@@ -31,13 +33,18 @@ interface Props {
   expected: ExpectedSyllable[]
   learner: ToneAnalysis | null
   model: ToneAnalysis | null
+  /**
+   * Per syllable: the pitch check disagreed but the recogniser heard the character itself, so the tone counts
+   * (lib/speech/adapt.ts toneCalls). Shown as a neutral tip, never a cross.
+   */
+  hints?: readonly boolean[]
 }
 
 /**
  * The learner's pitch (solid) over the model voice's (dashed), one column per
  * syllable, on a semitone scale centered on each speaker's own mid pitch.
  */
-export function ToneChart({ expected, learner, model }: Props) {
+export function ToneChart({ expected, learner, model, hints }: Props) {
   const n = expected.length
   const width = n * COL
   return (
@@ -59,6 +66,7 @@ export function ToneChart({ expected, learner, model }: Props) {
               <span className={`tone-${e.tone} syl`}>{e.text}</span>
               {e.written && <small className="sandhi" title={tr('Said with tone 2 before another tone 3', '在另一個第三聲前面念成第二聲')}>{tr('said as tone 2', '念成第二聲')}</small>}
               {!learner ? null
+                : s?.correct === false && hints?.[i] ? <span className="tip">{tr('tip:', '提示：')} {SPEAK_MORE.toneHint(e.tone)}</span>
                 : s?.correct === true ? <span className="ok">✓ {TONE_NAMES[e.tone]}</span>
                   : s?.correct === false ? <span className="bad">✗ {tr(`sounded ${TONE_NAMES[s.heard!]}`, `聽起來像${TONE_NAMES[s.heard!]}`)}</span>
                     : <span className="skip">{e.tone === 5 ? tr('not checked', '不檢查') : tr('unclear', '不清楚')}</span>}

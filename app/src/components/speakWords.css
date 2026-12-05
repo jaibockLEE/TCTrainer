@@ -1,0 +1,75 @@
+/* "Say it in Chinese" round (components/SpeakWordsRound.tsx). The card turns over in 3D; under reduced motion the two
+   faces crossfade instead. transform / opacity only. */
+.sw { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; max-width: 100%; }
+.sw-count { margin: 0; }
+.sw-card { width: min(260px, 100%); height: 170px; perspective: 900px; }
+.sw-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 420ms cubic-bezier(.3, .7, .3, 1); }
+.sw-turned .sw-inner { transform: rotateY(180deg); }
+.sw-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 12px; border: 2px solid var(--border); border-radius: 18px; background: var(--surface); backface-visibility: hidden;
+  -webkit-backface-visibility: hidden; text-align: center; overflow-wrap: anywhere; min-width: 0;
+}
+.sw-back { transform: rotateY(180deg); }
+.sw-english { font-size: 1.35rem; font-weight: 700; }
+.sw-hanzi { font-size: 2.2rem; font-weight: 600; line-height: 1.2; }
+.sw-mark { font-size: 0.85rem; font-weight: 700; }
+.sw-right .sw-face { border-color: var(--good); }
+.sw-right .sw-back { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--surface)); }
+.sw-miss .sw-face { border-color: var(--hard); }
+.sw-miss .sw-back { color: var(--hard); background: color-mix(in srgb, var(--hard) 10%, var(--surface)); }
+/* The soft second chance: amber edge and one small nudge, nothing red. */
+.sw-retry .sw-front { border-color: var(--hard); animation: ls-shake 360ms ease-in-out; }
+.sw-status { min-height: 2.8em; margin: 0; text-align: center; font-weight: 600; }
+.sw-heard { margin: 0; }
+.sw-controls { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; width: 100%; }
+.sw-mic {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 120px; min-height: 56px; padding: 0 24px;
+  border-radius: var(--radius-pill); border: 2px solid var(--accent); background: var(--accent-bg); color: var(--accent-text); font-size: 1.4rem;
+}
+.sw-mic.sw-on { background: var(--accent); }
+.sw-skip, .sw-show, .sw-self-yes, .sw-self-no { min-height: 48px; }
+/* Listening: bars that bounce while the recogniser is open (it gives no input level of its own). */
+.sw-bars { display: inline-flex; gap: 4px; align-items: center; height: 24px; }
+.sw-bars i { display: block; width: 4px; height: 24px; border-radius: 2px; background: currentColor; transform: scaleY(0.3); animation: sw-bar 900ms ease-in-out infinite; }
+.sw-bars i:nth-child(2) { animation-delay: 120ms; }
+.sw-bars i:nth-child(3) { animation-delay: 240ms; }
+.sw-bars i:nth-child(4) { animation-delay: 360ms; }
+.sw-bars i:nth-child(5) { animation-delay: 480ms; }
+@keyframes sw-bar { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+
+/* Summary */
+.sw-summary { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; }
+.sw-summary-title { margin: 0; font-size: 1rem; }
+.sw-summary-score { margin: 0; text-align: center; font-weight: 700; }
+.sw-perfect-badge { font-size: 1.4rem; }
+.sw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sw-row {
+  display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: 4px 10px; padding: 8px 10px;
+  border: 2px solid var(--border); border-radius: 12px; min-width: 0;
+}
+.sw-row > * { min-width: 0; overflow-wrap: anywhere; }
+.sw-row-right, .sw-row-second { border-color: color-mix(in srgb, var(--good) 60%, var(--border)); }
+.sw-row-missed { border-color: color-mix(in srgb, var(--hard) 60%, var(--border)); }
+.sw-row-mark { font-weight: 800; }
+.sw-row-right .sw-row-mark, .sw-row-second .sw-row-mark { color: var(--good); }
+.sw-row-missed .sw-row-mark { color: var(--hard); }
+.sw-row-word { display: inline-flex; flex-direction: column; align-items: center; }
+.sw-row-hanzi { font-size: 1.3rem; font-weight: 600; }
+.sw-row-english { font-size: 0.9rem; }
+.sw-row-status { font-size: 0.75rem; color: var(--muted); }
+.sw-row-play { min-width: 44px; min-height: 44px; }
+@media (max-width: 360px) {
+  .sw-row { grid-template-columns: auto 1fr auto; }
+  .sw-row-english { grid-column: 2 / 3; }
+  .sw-row-status { grid-column: 1 / 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-inner { transition: none; transform: none !important; }
+  .sw-face { transition: opacity 200ms linear; backface-visibility: visible; }
+  .sw-back { transform: none; opacity: 0; }
+  .sw-turned .sw-back { opacity: 1; }
+  .sw-turned .sw-front { opacity: 0; }
+  .sw-retry .sw-front { animation: none; }
+  .sw-bars i { animation: none; transform: scaleY(0.6); }
+}

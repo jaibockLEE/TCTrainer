@@ -27,9 +27,10 @@ import { lessonToAutoTick, tickedLabel } from '../../lib/lesson/autoTick'
 import { loadLessonIndex } from '../../lib/lesson/load'
 import { getLifetimeXp } from '../../lib/xp'
 import { WORDS, WORDS_BY_ID, findLesson, lessonKey } from '../../lib/vocab'
-import { canRecord } from '../../lib/voice'
+import { canRecognize, canRecord } from '../../lib/voice'
+import { speechDenied } from '../../lib/wordCheck'
 import { OutOfHearts } from './OutOfHearts'
-import { rateVocabAttempt } from './rateWord'
+import { rateSpeakWords, rateVocabAttempt } from './rateWord'
 import { getMastery, needsRefresh, recordSeen, type MasteryRecord } from '../../lib/mastery'
 import strokeCharList from '../../data/strokeChars.json'
 import { loadStrokes } from '../exercises/hanziWriter'
@@ -40,6 +41,7 @@ import { Comprehension } from './steps/Comprehension'
 import { ListenPick } from './steps/ListenPick'
 import { MatchPairs } from './steps/MatchPairs'
 import { SpeakLine } from './steps/SpeakLine'
+import { SpeakWords } from './steps/SpeakWords'
 import { TranslateChoice } from './steps/TranslateChoice'
 import { VocabChoice } from './steps/VocabChoice'
 import { WordOrder } from './steps/WordOrder'
@@ -122,6 +124,7 @@ export default function GuidedLesson({ book, lesson, onDone }: Props) {
         words: WORDS,
         rng: mulberry32(seed),
         speakAvailable: canRecord,
+        recognizeAvailable: canRecognize && !speechDenied(),
         knownWordIds: reviewIds,
         avoidLines,
         writeCandidates,
@@ -290,10 +293,12 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     // The runner's own hint flag: it also counts a hint taken on this showing's "almost" try.
     const xp = verdict.correct || verdict.partial ? applyRepeatDiscount(xpFor(cur, cur.attempt, newest?.hintsUsed ?? hinted, verdict.score), repeatToday) : 0
     recordedXp.current += xp
-    const kind = cur.type === 'speak-line' ? 'speaking' : 'lesson'
+    const kind = cur.type === 'speak-line' || cur.type === 'speak-words' ? 'speaking' : 'lesson'
     pending.current = pending.current.then(async () => {
       // rate() counts a rated answer itself; everything else is counted here.
-      const rated = cur.type === 'vocab-choice' ? await rateVocabAttempt(cur, verdict.correct, meta.ms).catch(() => false) : false
+      const rated = cur.type === 'vocab-choice' ? await rateVocabAttempt(cur, verdict.correct, meta.ms).catch(() => false)
+        : cur.type === 'speak-words' && 'words' in response ? (await rateSpeakWords(cur, response.words, meta.ms).catch(() => 0)) > 0
+          : false
       await recordLessonAnswer(kind, rated ? 0 : 1, xp, new Date(), lesson.id)
     }).catch(() => {})
     // The feedback sheet is only read when navigated to: say the verdict, the right answer and any lost heart here.
@@ -590,6 +595,7 @@ function StepView({ step, onSkip, tried, ...rest }: HostProps) {
     case 'translate-choice': return <TranslateChoice {...rest} step={step} />
     case 'comprehension': return <Comprehension {...rest} step={step} />
     case 'speak-line': return <SpeakLine {...rest} step={step} onSkip={onSkip} />
+    case 'speak-words': return <SpeakWords {...rest} step={step} onSkip={onSkip} />
   }
 }
 

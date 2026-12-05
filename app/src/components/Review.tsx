@@ -13,8 +13,14 @@ import { today } from '../lib/db'
 import { comesBackInSession, hasWeakTag, MAX_CORRECT_PER_SESSION, rate, sessionRightStreak, type RateOptions } from '../lib/srs'
 import { playSfx } from '../lib/sfx'
 import { capSession, sentenceRoom } from '../lib/sessionSize'
-import { afterAnswer, notFirst, type MoreBatch } from '../lib/sessionMix'
-import { WORDS_BY_ID } from '../lib/vocab'
+import { afterAnswer, afterRound, notFirst, roundFromQueue, type MoreBatch, type RoundOutcome } from '../lib/sessionMix'
+import { WORDS_BY_ID, writtenForm, type Word } from '../lib/vocab'
+import { canRecognize } from '../lib/voice'
+import { speechDenied } from '../lib/wordCheck'
+import { comboOutcomeOf, ratingOf, type RoundEvent, type RoundState, type RoundWord } from '../lib/speech/wordRound'
+import { SpeakWordsRound } from './SpeakWordsRound'
+import { ContinueButton } from './exercises/common'
+import { SPEAK_MORE } from '../lib/l10n/lesson'
 import { nextCombo, type ComboOutcome } from '../lib/combo'
 import { Celebration } from './Celebration'
 import { ComboBadge } from './ComboBadge'
@@ -29,6 +35,11 @@ import { SpeakSentence } from './exercises/SpeakSentence'
 import { Write } from './exercises/Write'
 import { tr } from '../lib/i18n'
 import { STUDY } from '../lib/l10n/study'
+
+/** A word the "Say it in Chinese" round can ask: its written form is hanzi only, at most 4 characters. */
+const ROUND_WORD = /^\p{Script=Han}{1,4}$/u
+const roundWord = (w: Word): RoundWord => ({ wordId: w.id, hanzi: writtenForm(w), pinyin: w.pinyin.split('/')[0].trim(), english: w.english })
+const ROUND_GRADE = { good: Rating.Good, hard: Rating.Hard, again: Rating.Again } as const
 
 /** Words whose recordings are fetched ahead in a practice session: the current one and the next few. */
 const WARM_AHEAD = 5
@@ -126,8 +137,32 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
     setStreak(c.count)
     if (c.celebrate) setCombo({ n: c.count, key: ++comboSeq.current })
   }, [])
+  /**
+   * Speaking drill with speech recognition: the speaking cards at the head of the queue that are new to this run are asked
+   * together as a "Say it in Chinese" round (3-5 words, lib/sessionMix.ts roundFromQueue); each card is rated as its word
+   * is resolved (right at once Good, on the second try Hard, missed or skipped Again) and the queue moves on when the round
+   * ends (afterRound). A card that comes back later in the run is asked on its own with the full Speak exercise (tone
+   * chart), and so is everything when recognition is not available.
+   */
+  const roundSeen = useRef(new Set<string>())
+  const [round, setRound] = useState<StudyCard[] | null>(null)
+  const roundOutcomes = useRef<RoundOutcome<StudyCard>[]>([])
+  const [roundOver, setRoundOver] = useState(false)
+  const roundClock = useRef(0)
   const card = queue[0]
   const sentence = !card ? sentences[0] : undefined
+  const roundReady = exercise === 'speaking' && canRecognize && !speechDenied()
+  useEffect(() => {
+    if (!roundReady || round || !card) return
+    const next = roundFromQueue(queue, roundSeen.current, (c) => { const w = WORDS_BY_ID.get(c.wordId); return !!w && ROUND_WORD.test(writtenForm(w)) && !!w.english.trim() })
+    if (!next.length) return
+    next.forEach((c) => roundSeen.current.add(c.id))
+    roundOutcomes.current = []
+    roundClock.current = Date.now()
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setRoundOver(false)
+    setRound(next)
+  }, [roundReady, round, card, queue])
   const word = card && WORDS_BY_ID.get(card.wordId)!
 
   useEffect(() => { shownAt.current = Date.now() }, [card])
@@ -206,13 +241,46 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
   }
 
   /** A sentence was finished (passed or not yet): one speaking answer for today, no flashcard involved. */
-  const finishSentence = async (item: SentenceItem, passed: boolean) => {
+  const finishSentence = async (item: SentenceItem, passed: boolean, hinted = false) => {
     bumpCombo(passed ? 'right' : 'wrong')
     setSentences((q) => q.filter((x) => x.key !== item.key))
     setSentencesDone((n) => n + 1)
     const { xp } = recordSentence(item.key, passed, today())
-    try { await recordLessonAnswer('speaking', 1, xp ? XP_SENTENCE : 0, new Date(), item.lessonId) } catch { /* progress is best effort */ }
+    // A hidden line whose text was shown ("Show text (no XP)") still counts, without XP.
+    try { await recordLessonAnswer('speaking', 1, xp && !hinted ? XP_SENTENCE : 0, new Date(), item.lessonId) } catch { /* progress is best effort */ }
     celebrateIfComplete()
+  }
+
+  /** One word of the round resolved (or a soft retry): rate its card at once and count it for the streak. */
+  const onRoundEvent = useCallback((ev: RoundEvent, _state: RoundState) => {
+    const outcome = comboOutcomeOf(ev)
+    if (outcome) bumpCombo(outcome)
+    if (ev.kind !== 'resolved' || !round) return
+    const c = round[ev.index]
+    if (!c || graded.current.has(c)) return
+    graded.current.add(c)
+    const g = ROUND_GRADE[ratingOf(ev.result)]
+    const ms = Date.now() - roundClock.current
+    roundClock.current = Date.now()
+    void (async () => {
+      const updated = await rate(c, g, ms, undefined, true)
+      const streak = sessionRightStreak(correct.current.get(c.wordId) ?? 0, g)
+      correct.current.set(c.wordId, streak)
+      lastWord.current = c.wordId
+      const wordFinished = streak >= MAX_CORRECT_PER_SESSION
+      if (wordFinished) finishedWords.current.add(c.wordId)
+      roundOutcomes.current[ev.index] = { comesBack: comesBackInSession(updated, streak) ? updated : null, wordFinished }
+      celebrateIfComplete()
+    })().catch(() => {})
+  }, [round, bumpCombo, celebrateIfComplete])
+
+  /** The round's summary was read: its cards leave the queue (the ones that come back are put back later). */
+  const endRound = () => {
+    if (!round) return
+    const outcomes = round.map((_, i) => roundOutcomes.current[i] ?? { comesBack: null, wordFinished: false })
+    setQueue((q) => afterRound(q, round, outcomes))
+    setDone((d) => d + outcomes.filter((o) => !o.comesBack).length)
+    setRound(null)
   }
 
   const grade = useCallback(async (g: Grade, opts?: RateOptions) => {
@@ -261,7 +329,8 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
         <SpeakSentence
           key={sentence.key}
           item={sentence}
-          onFinish={(r) => { void finishSentence(sentence, r.passed) }}
+          hidden={sentencesDone % 2 === 1}
+          onFinish={(r) => { void finishSentence(sentence, r.passed, r.hinted) }}
           onSkip={() => setSentences((q) => q.filter((x) => x.key !== sentence.key))}
         />
       </section>
@@ -291,6 +360,34 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
           )}
           <button className={onMore ? 'secondary' : 'primary'} onClick={onDone}>{STUDY.backHome}</button>
         </div>
+      </section>
+    )
+  }
+
+  if (round && card) {
+    return (
+      <section className="review">
+        {celebration && leaving && <Celebration completion={celebration} onClose={() => { setCelebration(null); onDone() }} />}
+        <header className="review-head">
+          <button className="ghost" onClick={exit} aria-label={STUDY.endSession}>✕</button>
+          <h1 className="review-title">{title}</h1>
+          <span className="count">{STUDY.left(queue.length + sentences.length)}</span>
+        </header>
+        <SessionBar done={done + sentencesDone} left={queue.length + sentences.length} streak={streak} />
+        <ComboBadge combo={combo} />
+        <div className="card-tags" data-round={round.length}>
+          <span className="skill skill-speaking">{SPEAK_MORE.roundTag}</span>
+        </div>
+        <div className="card sw-practice">
+          <p className="prompt">{SPEAK_MORE.sayPrompt}</p>
+          <SpeakWordsRound
+            key={round[0].id}
+            words={round.map((c) => roundWord(WORDS_BY_ID.get(c.wordId)!))}
+            onEvent={onRoundEvent}
+            onDone={() => setRoundOver(true)}
+          />
+        </div>
+        {roundOver && <div className="next-area"><ContinueButton onClick={endRound} label={STUDY.next} /></div>}
       </section>
     )
   }

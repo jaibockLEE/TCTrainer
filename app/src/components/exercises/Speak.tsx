@@ -9,7 +9,9 @@ import { expectedSyllables } from '../../lib/tones/classify'
 import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, type RecognitionOutcome } from '../../lib/voice'
 import { biasPhrases, matchSegments, speechVerdict, type HeardSegment } from '../../lib/speechMatch'
 import { speechScoreFor } from '../../lib/speech/adapt'
-import { capRating, isPartial, ratingFor, type SpeakRating } from '../../lib/speech/score'
+import { capRating, isPartial, ratingFor, speechTier, type SpeakRating } from '../../lib/speech/score'
+import { LiveMatcher } from '../../lib/speech/live'
+import { LiveHanzi, MicWave, TierBadge } from '../LiveSpeech'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
 import { SpeechResult } from '../SpeechResult'
@@ -51,6 +53,9 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const [calibration, setCalibration] = useState(() => loadVoiceProfile()?.recordings ?? 0)
   const [level, setLevel] = useState(0)
   const [noSpeech, setNoSpeech] = useState(false)
+  /** Characters heard so far while recording (live, from interim results). */
+  const [lit, setLit] = useState<ReadonlySet<number>>(() => new Set())
+  const matcher = useMemo(() => new LiveMatcher(target), [target])
   const [attempts, setAttempts] = useState(0)
   /** The student's correction of the app's verdict: true = correct, false = wrong. */
   const [override, setOverride] = useState<boolean | null>(null)
@@ -82,6 +87,8 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
     stopAudio()
     clipAudio.current?.pause()
     stopping.current = false
+    matcher.reset()
+    setLit(new Set())
     try {
       await capture.current.start({
         onLevel: setLevel,
@@ -92,7 +99,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
           setNoSpeech(true)
           setPhase('ready')
         },
-      }, { recognize: canRecognize, phrases })
+      }, { recognize: canRecognize, phrases, onUpdate: (segs) => { if (alive.current) setLit(new Set(matcher.update(segs))) } })
       if (alive.current) { setMicFails(0); setPhase('recording') }
       else capture.current.cancel()
     } catch (e) {
@@ -178,7 +185,10 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   const tonesRight = checked.filter((s) => s.correct).length
   const verdict = speechVerdict(words ? words.pass : undefined, checked.length ? tonesRight / checked.length : undefined, 1)
   // Words (60%) and tones (40%) become one score; its rating replaces the old all-or-nothing rule (lib/speech/score.ts).
-  const score = useMemo(() => speechScoreFor(expected, words, learner), [expected, words, learner])
+  const model = tones.status === 'done' ? tones.model : null
+  // The model voice's own pitch helps decide close tone calls (lib/speech/adapt.ts toneCalls).
+  const score = useMemo(() => speechScoreFor(expected, words, learner, { model }), [expected, words, learner, model])
+  const tier = score.used === 'none' ? null : speechTier(score)
   const RATINGS: Record<SpeakRating, Grade> = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good }
   // Undefined when nothing could be measured (the learner says how it went). A hint or a second recording lowers Good to Hard, as before.
   const autoGrade: Grade | undefined = score.used === 'none' ? undefined : RATINGS[capRating(ratingFor(score.score), { usedHint: hint, attempts })]
@@ -208,7 +218,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
       <div className="card">
         <p className="prompt">{tr('Say this word out loud', '把這個字念出來')}</p>
         <div className="card-front compact">
-          <div className="hanzi" lang="zh-TW">{word.hanzi}</div>
+          {phase === 'recording' ? <div className="hanzi"><LiveHanzi hanzi={target} lit={lit} /></div> : <div className="hanzi" lang="zh-TW">{word.hanzi}</div>}
           {phase !== 'review' && (
             hint ? <Reading pinyin={word.pinyin} className="big" />
               : <button className="link" onClick={() => setHint(true)}>{tr('Not sure? Show the pronunciation', '不確定嗎？顯示發音')}</button>
@@ -228,11 +238,11 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
           <p className="note">{tr("Didn't hear anything. Tap Record and say the word, a little closer to the microphone.", '沒有聽到聲音。點「錄音」再念一次，離麥克風近一點。')}</p>
         )}
         {phase === 'recording' && (
-          <div className="recording-panel">
+          <div className="recording-panel ls-has-wave">
             <p className="note listening">{tr('Listening… it stops by itself when you finish.', '正在聽…你說完就會自動停止。')}</p>
             <div className="mic-level" aria-hidden="true"><span style={{ width: `${Math.round(level * 100)}%` }} /></div>
             <button className="record recording" onClick={stopRecording} aria-label={tr('Stop recording', '停止錄音')}>
-              <span className="record-dot" /> {tr('Stop', '停止')}
+              <MicWave level={level} /> {tr('Stop', '停止')}
             </button>
           </div>
         )}
@@ -247,7 +257,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
             {tones.status === 'done' && (
               tones.learner ? (
                 <>
-                  <ToneChart expected={expected} learner={tones.learner} model={tones.model} />
+                  <ToneChart expected={expected} learner={tones.learner} model={tones.model} hints={score.toneHints} />
                   {gradedSyllables === 0 && <p className="note">{tr("Neutral-tone words aren't tone-checked. Compare by ear.", '輕聲的字不檢查聲調，請用耳朵比較。')}</p>}
                   {calibration < CALIBRATION_RECORDINGS && (
                     <p className="note small">
@@ -267,6 +277,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
               <button className="secondary" onClick={tryAgain}>{tr('↺ Try again', '↺ 再試一次')}</button>
             </div>
 
+            {!checking && <TierBadge tier={tier} />}
             {words && <SpeechResult words={words} verdict={{ ...verdict, message: words.pass ? tr('The word came through.', '聽得出這個字。') : tr('The word was not recognised. Try again, speaking a bit slower.', '沒有認出這個字。請再試一次，說慢一點。') }} score={score} />}
             {!words && score.used === 'tones' && <SpeechResult words={null} verdict={verdict} score={score} />}
             {canRecognize && !denied && (
