@@ -352,6 +352,13 @@ export interface RecognitionOptions {
   onUpdate?: (segments: HeardSegment[]) => void
   /** Called once for an error after which recognition cannot continue. */
   onError?: (code: string) => void
+  /**
+   * How often an engine that ended by itself is started again (default MAX_RECOGNITION_RESTARTS). The "Say it in Chinese"
+   * round keeps ONE session for all its cards (on iPhone every start plays the system dictation sound), so it allows more.
+   */
+  maxRestarts?: number
+  /** Called once when the session is over (stopped, aborted, failed, or the engine ended for good). */
+  onEnd?: () => void
 }
 
 export interface RecognitionSession {
@@ -424,6 +431,7 @@ export function startRecognition(opts: RecognitionOptions = {}, Ctor: Recognitio
     if (finished) return
     finished = true
     waiter?.()
+    opts.onEnd?.()
   }
 
   try {
@@ -452,7 +460,7 @@ export function startRecognition(opts: RecognitionOptions = {}, Ctor: Recognitio
     }
     r.onend = () => {
       if (finished) return
-      if (stopping || error || restarts >= MAX_RECOGNITION_RESTARTS) { finish(); return }
+      if (stopping || error || restarts >= (opts.maxRestarts ?? MAX_RECOGNITION_RESTARTS)) { finish(); return }
       restarts++
       collector.restart()
       try { r.start() } catch { finish() }

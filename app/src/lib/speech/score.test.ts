@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   BAND_CLOSE, BAND_GREAT, CLOSE_TONE_CREDIT, LOW_CONFIDENCE, PARTIAL_MIN, PARTIAL_WORD_CREDIT, PASS_SCORE, RATING_HARD_FROM, TONE_WEIGHT, WORD_WEIGHT,
   bandFor, capRating, computeSpeechScore, countsForMastery, foldSyllable, isPartial, ratingFor, scoreAnnouncement, scoreCoach, scoreHeadline, scoreParts,
-  splitSyllable, toneless, wordCredit, xpForScore, type SyllableInput, type ToneVerdict,
+  speechTier, splitSyllable, toneless, TONE_FLOOR, wordCredit, WORDS_PASS_RATIO, xpForScore, type SyllableInput, type ToneVerdict,
 } from './score'
 
 const syl = (target: string, heard?: string | null, toneVerdict?: ToneVerdict, extra: Partial<SyllableInput> = {}): SyllableInput => ({ target, heard, toneVerdict, ...extra })
@@ -276,5 +276,45 @@ describe('words for the screens', () => {
     }
     expect(scoreCoach(r(62, 100, 0))).toMatch(/words came through/)
     expect(scoreCoach(r(40, 0, 100))).toMatch(/tones sound good/)
+  })
+})
+
+describe('forgiving pass and tiers (perfect / pass / not quite)', () => {
+  const syls = (heard: (string | null)[], tones: ToneVerdict[]) => computeSpeechScore({ syllables: heard.map((h, i) => syl('ma', h, tones[i])) })
+  it('constants: words 70%, tones floor 40%', () => {
+    expect([WORDS_PASS_RATIO, TONE_FLOOR]).toEqual([0.7, 0.4])
+  })
+  it('before 65 (words 75 + tones 50), now a pass lifted to exactly the pass mark', () => {
+    const r = syls(['ma', 'ma', 'ma', null], ['right', 'right', 'wrong', 'wrong'])
+    expect(r).toMatchObject({ score: PASS_SCORE, wordScore: 75, toneScore: 50, passed: true, forgiven: true, band: 'good' })
+    expect(speechTier(r)).toBe('pass')
+    expect(r.explanation).toMatch(/words came through/)
+  })
+  it('words 100 with tones at the floor (40%) pass; below the floor (all wrong) stays not quite', () => {
+    const atFloor = syls(['ma', 'ma', 'ma', 'ma', 'ma'], ['right', 'right', 'wrong', 'wrong', 'wrong'])
+    expect(atFloor).toMatchObject({ toneScore: 40, passed: true })
+    const none = syls(['ma', 'ma', 'ma', 'ma'], ['wrong', 'wrong', 'wrong', 'wrong'])
+    expect(none).toMatchObject({ score: 60, passed: false })
+    expect(none.forgiven).toBeUndefined()
+    expect(speechTier(none)).toBe('not-quite')
+  })
+  it('words under 70% never pass by the rule (tones alone do not carry missed words)', () => {
+    const r = syls(['ma', 'ma', null, null], ['right', 'right', 'close', 'close'])
+    expect(r.wordScore).toBe(50)
+    expect(r.forgiven).toBeUndefined()
+  })
+  it('a 1-2 syllable word needs all of its words for the rule', () => {
+    expect(syls(['ma', null], ['right', 'right']).forgiven).toBeUndefined()
+    expect(syls(['ma', 'ma'], ['right', 'wrong'])).toMatchObject({ score: 80, passed: true })
+  })
+  it('only words or only tones checked: no lift (the score already is that part)', () => {
+    expect(computeSpeechScore({ syllables: [syl('ma', 'ma'), syl('ma', 'ma'), syl('ma', null)] })).toMatchObject({ used: 'words', score: 67, passed: false })
+  })
+  it('perfect: a pass of 90+ with every word heard; a high score with a missed word is a pass', () => {
+    expect(speechTier(syls(['ma', 'ma', 'ma', 'ma'], ['right', 'right', 'right', 'wrong']))).toBe('perfect') // 90
+    expect(speechTier(syls(['ma', 'ma', 'ma', 'ma'], ['right', 'right', 'wrong', 'wrong']))).toBe('pass') // 80
+    expect(speechTier(syls(['ma', 'ma', 'ma', 'ma', 'ma', 'ma', 'ma', 'ma', 'ma', null], Array(10).fill('right')))).toBe('pass') // 94, a word missed
+    expect(speechTier(tonesOnly(10, 9))).toBe('perfect')
+    expect(speechTier(computeSpeechScore({ syllables: [] }))).toBe('not-quite')
   })
 })

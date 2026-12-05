@@ -9,7 +9,7 @@ import { playSfx } from '../../lib/sfx'
 import type { ClipPlayer } from '../../lib/lesson/clips'
 import type { AlmostKind, Verdict } from '../../lib/lesson/grade'
 import { ALMOST, HEADINGS } from '../../lib/labels'
-import { LESSON_FRAME as F, LESSON_PICK_FAULT } from '../../lib/l10n/lesson'
+import { LESSON_FRAME as F, LESSON_PICK_FAULT, SPEAK_MORE } from '../../lib/l10n/lesson'
 import type { ExerciseStep } from '../../lib/lesson/steps'
 import { repeatsAtOnce } from '../../lib/lesson/runner'
 import { answerPinyin } from '../../lib/lesson/tiles'
@@ -17,7 +17,7 @@ import type { LessonFile } from '../../lib/lesson/types'
 import { FireBar } from '../FireBar'
 import { Reading } from '../Reading'
 import { Hearts } from './Hearts'
-import { findLine, Mixed } from './steps/common'
+import { findLine, HanziReading, Mixed } from './steps/common'
 
 /** Match-pairs: the last word was spoken at the tap; delay the verdict sound until it is done. */
 const AFTER_WORD_MS = 700
@@ -157,6 +157,20 @@ export function AlmostSheet({ kind, onTryAgain }: { kind: AlmostKind; onTryAgain
   )
 }
 
+/**
+ * A speaking answer's sheet shows the line itself (always: a "Repeat after me" line was hidden until now): "Great job
+ * saying:" for a pass on a hidden line, "Nice! You said:" for a pass on a shown one, "The line was:" otherwise.
+ */
+function SaidLine({ step, ok }: { step: Extract<ExerciseStep, { type: 'speak-line' }>; ok: boolean }) {
+  return (
+    <div className="gl-said">
+      <p className="gl-sheet-note gl-said-title">{ok ? (step.hidden ? SPEAK_MORE.greatJobSaying : SPEAK_MORE.niceYouSaid) : SPEAK_MORE.youTried}</p>
+      <HanziReading hanzi={step.hanzi} pinyin={step.pinyin} />
+      <p className="gl-sheet-note gl-said-en"><Mixed text={step.english} /></p>
+    </div>
+  )
+}
+
 export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost, heartEvent, onContinue }: {
   step: ExerciseStep
   verdict: Verdict
@@ -184,6 +198,8 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
   useEffect(() => {
     if (sounded.current) return
     sounded.current = true
+    // The "Say it in Chinese" round already played a quiet sound per word (and its fanfare when perfect).
+    if (step.type === 'speak-words') return
     const name = verdict.correct ? 'correct' : heartLost ? (heartEvent === 'broken' ? 'heart-break' : 'heart-lost') : 'wrong'
     // Match-pairs already said the last word at the tap: let it finish before the sound.
     if (step.type === 'match-pairs' && getSettings().speakCorrect) setTimeout(() => playSfx(name), AFTER_WORD_MS)
@@ -225,7 +241,11 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
         <span aria-hidden="true">{ok ? '✓' : almost ? '≈' : '✗'}</span> {title}
         {replay && <button type="button" className="gl-mini" onClick={replay} aria-label={F.playAgain}>🔊</button>}
       </p>
-      {(!ok || step.type === 'word-order') && (
+      {step.type === 'speak-line' && <SaidLine step={step} ok={ok} />}
+      {step.type === 'speak-words' && verdict.wordsRight !== undefined && (
+        <p className="gl-sheet-note">{SPEAK_MORE.wordsRight(verdict.wordsRight ?? 0, step.words.length)}</p>
+      )}
+      {(!ok || step.type === 'word-order') && step.type !== 'speak-line' && step.type !== 'speak-words' && (
         <p className="gl-sheet-answer">
           {step.type === 'match-pairs' ? F.pairs : F.answer}
           <strong><Expected step={step} verdict={verdict} lesson={lesson} /></strong>

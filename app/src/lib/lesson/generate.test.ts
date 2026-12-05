@@ -5,7 +5,7 @@ import { WORDS } from '../vocab'
 import type { Word } from '../vocab'
 import mini from './__fixtures__/mini.json'
 import { syllablesOf } from '../pinyinPick'
-import { buildPlan, reshuffle, SPEAK_LINES, type PlanContext } from './generate'
+import { buildPlan, hiddenSpeakCount, reshuffle, SPEAK_LINES, SPEAK_ROUND_WORDS, type PlanContext } from './generate'
 import { gradeStep } from './grade'
 import { hashSeed, mulberry32 } from './rng'
 import type { AuthoredStep, ExerciseStep, PlanStep } from './steps'
@@ -797,5 +797,87 @@ describe('buildPlan: trim keeps each type', () => {
         for (const r of s.lineRefs ?? []) expect(d.lines.find((l) => l.id === r)!.practice).not.toBe(false)
       }
     }
+  })
+})
+
+describe('buildPlan: the speaking mix (Repeat after me, the "Say it in Chinese" round)', () => {
+  const big = (): LessonFile => ({ ...bigLesson(), generate: undefined })
+  const speaking = (p: PlanStep[]) => p.flatMap((s, i) => (s.type === 'speak-line' || s.type === 'speak-words' ? [i] : []))
+  const rec = (seed: number, over: Partial<PlanContext> = {}) => ctx(seed, { recognizeAvailable: true, ...over })
+
+  it('hidden lines: the last 2 of 4+ lines, 1 of 3, none of 1-2; never the first', () => {
+    expect([0, 1, 2, 3, 4, 6].map(hiddenSpeakCount)).toEqual([0, 0, 0, 1, 2, 2])
+    for (let seed = 1; seed <= 8; seed++) {
+      const lines = buildPlan(big(), ctx(seed)).filter((s): s is SpeakStep => s.type === 'speak-line')
+      expect(lines.map((s) => !!s.hidden), `seed ${seed}`).toEqual([false, false, false, false, true, true])
+      // A hidden line carries its words for the blanks (the line's segs spell it).
+      for (const s of lines.filter((x) => x.hidden)) expect(s.segs?.map((g) => g.h).join('')).toBe(s.hanzi)
+    }
+  })
+
+  it('the round: only with recording AND recognition; then 6 speaking questions in all (5 lines + 1 round)', () => {
+    const count = (p: PlanStep[]) => p.filter((s) => s.type === 'speak-words').length
+    for (let seed = 1; seed <= 6; seed++) {
+      expect(count(buildPlan(big(), ctx(seed)))).toBe(0)
+      expect(count(buildPlan(big(), rec(seed, { speakAvailable: false })))).toBe(0)
+      const p = buildPlan(big(), rec(seed))
+      expect(count(p)).toBe(1)
+      expect(speaking(p)).toHaveLength(SPEAK_LINES)
+      expect(speakAt(p)).toHaveLength(SPEAK_LINES - 1)
+    }
+    // No speak block, no round.
+    expect(count(buildPlan({ ...big(), generate: { flow: ['vocab', 'dialogue', 'grammar'] } }, rec(1)))).toBe(0)
+  })
+
+  it('the round sits right after the vocabulary part, holds up to 5 lesson words (new ones first), never next to a speak-line', () => {
+    for (let seed = 1; seed <= 10; seed++) {
+      const p = buildPlan(big(), rec(seed))
+      const i = p.findIndex((s) => s.type === 'speak-words')
+      const round = p[i] as Extract<PlanStep, { type: 'speak-words' }>
+      const lastVocab = p.map((s) => s.phase).lastIndexOf('vocab', i - 1)
+      expect(p[i - 1].phase, `seed ${seed}`).toBe('vocab')
+      expect(p.slice(i + 1).some((s) => s.phase === 'vocab' && s.type !== 'speak-words')).toBe(false)
+      expect(lastVocab).toBe(i - 1)
+      expect(round.words.length).toBeGreaterThanOrEqual(3)
+      expect(round.words.length).toBeLessThanOrEqual(SPEAK_ROUND_WORDS)
+      expect(new Set(round.words.map((w) => w.hanzi)).size).toBe(round.words.length)
+      for (const w of round.words) {
+        expect(w.hanzi).toMatch(/^\p{Script=Han}{1,4}$/u)
+        expect(w.english.length).toBeGreaterThan(0)
+        expect(WORDS.find((x) => x.id === w.wordId)?.lesson).toBe(big().lesson)
+      }
+      // Never two speaking questions in a row; the speak-line rules still hold.
+      const at = speaking(p)
+      at.forEach((x, k) => { if (k) expect(x - at[k - 1], `seed ${seed}`).toBeGreaterThan(1) })
+      expectSpeakRules(p, `seed ${seed}`)
+    }
+  })
+
+  it('never two speaking questions in a row as the learner meets them (a teaching card between does not count), with or without the round', () => {
+    const lesson = lesson45 as unknown as LessonFile
+    for (const recognize of [false, true]) {
+      for (let seed = 1; seed <= 120; seed++) {
+        const p = buildPlan(lesson, ctx(seed, { recognizeAvailable: recognize })).filter((s) => !TEACH.includes(s.type))
+        const at = p.flatMap((s, i) => (s.type === 'speak-line' || s.type === 'speak-words' ? [i] : []))
+        at.forEach((x, k) => { if (k) expect(x - at[k - 1], `seed ${seed} recognize ${recognize}`).toBeGreaterThan(1) })
+        expect(at.length, `seed ${seed}`).toBe(SPEAK_LINES)
+      }
+    }
+  })
+
+  it('every shipped lesson: at most one round, speaking questions never adjacent', () => {
+    for (const l of shipped) {
+      const p = buildPlan(l, rec(1))
+      expect(p.filter((s) => s.type === 'speak-words').length, l.id).toBeLessThanOrEqual(1)
+      const at = speaking(p)
+      at.forEach((x, k) => { if (k) expect(x - at[k - 1], l.id).toBeGreaterThan(1) })
+      if (l.book <= 3) expect(at.length, l.id).toBe(SPEAK_LINES)
+    }
+  })
+
+  it('a lesson with too few words gets no round', () => {
+    const lesson = big()
+    const p = buildPlan(lesson, rec(1, { words: WORDS.filter((w) => !(w.book === lesson.book && w.lesson === lesson.lesson)).concat(WORDS.filter((w) => w.book === lesson.book && w.lesson === lesson.lesson).slice(0, 2)) }))
+    expect(p.some((s) => s.type === 'speak-words')).toBe(false)
   })
 })

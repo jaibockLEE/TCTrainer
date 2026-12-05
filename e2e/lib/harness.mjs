@@ -634,6 +634,14 @@ export async function playRun(page, opts) {
     log.lastStep = step
     const how = opts.decide(step, i++, wrap)
     if (process.env.E2E_TRACE) console.log('TRACE', new Date().toISOString().slice(11,23), step.type, step.id, how)
+    if (step.type === 'speak-words') {
+      // The "Say it in Chinese" round (speaking, no hearts): generic runs skip it; suites that speak take it over (speakmore.mjs).
+      log.spokeWords = (log.spokeWords ?? 0) + 1
+      if (opts.onSpeakWords) { await opts.onSpeakWords(page, step, log); continue }
+      await clickText(page, ['Skip this one', '跳過這題'], 'button')
+      await nap(page, 50, 200)
+      continue
+    }
     if (step.type === 'speak-line') {
       await opts.beforeSpeak?.(page, step)
       if (opts.onSpeak) { await opts.onSpeak(page, step, log); continue } // custom driver (fake microphone checks)

@@ -541,6 +541,15 @@ async function throughWords(page) {
   let words = 0
   for (let i = 0; i < 60; i++) {
     if (await exists(page, '.sentence-card .sl') || await exists(page, '.review-done')) break
+    // New words come as a "Say it in Chinese" round (speech recognition is on): skip through its cards, then Next.
+    if (await exists(page, '.review .sw-summary')) { await clickText(page, 'Next', '.next-area button'); await wait(250); continue }
+    if (await exists(page, '.review .sw-skip')) {
+      const i = await page.$eval('.review .sw', (e) => e.dataset.index)
+      await page.$eval('.review .sw-skip', (b) => b.click())
+      await page.waitForFunction((i) => document.querySelector('.review .sw')?.dataset.index !== i || !!document.querySelector('.review .sw-summary'), { timeout: 5000 }, i).catch(() => {})
+      words++
+      continue
+    }
     if (await exists(page, '.review .card-front')) {
       if (await exists(page, '.continue .show')) { await clickText(page, 'Show answer', '.continue .show') }
       await page.waitForSelector('.answer-yes', { timeout: 8000 })

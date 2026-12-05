@@ -3,6 +3,8 @@
 import { lessonOfWordId } from '@shared/focus'
 import { db, type Skill } from '../../lib/db'
 import { gradeChoice } from '../../lib/grading'
+import { Rating, type Grade } from 'ts-fsrs'
+import { ratingOf, type RoundRating, type WordResult } from '../../lib/speech/wordRound'
 import { isDue, newCard, rate } from '../../lib/srs'
 import type { VocabMode } from '../../lib/lesson/steps'
 import { XP_NEW_WORD } from '../../lib/xp/award'
@@ -57,4 +59,35 @@ export async function rateVocabAttempt(
     return true
   }
   return false
+}
+
+/** The "Say it in Chinese" round's word ratings: right at once Good, on the second try Hard, missed Again (lib/speech/wordRound.ts). */
+const ROUND_GRADE: Record<RoundRating, Grade> = { good: Rating.Good, hard: Rating.Hard, again: Rating.Again }
+
+/**
+ * Rates each word's SPEAKING card from a finished round (first showing only): a missing card is created and rated; an
+ * existing one is rated when due, or when the word was not right at once (never early credit). Mastery: a word right at
+ * once is recall evidence (said from the English). Returns how many cards were rated (rate() counts those answers itself).
+ */
+export async function rateSpeakWords(
+  step: { words: readonly { wordId: string }[]; attempt: number },
+  results: readonly WordResult[],
+  ms: number,
+  now = new Date(),
+): Promise<number> {
+  if (step.attempt > 0) return 0
+  let rated = 0
+  const per = Math.max(1, Math.round(ms / Math.max(1, step.words.length)))
+  for (let i = 0; i < step.words.length; i++) {
+    const word = WORDS_BY_ID.get(step.words[i].wordId)
+    const result = results[i] ?? 'missed'
+    if (!word) continue
+    const wordId = word.repeatOf ?? word.id
+    const grade = ROUND_GRADE[ratingOf(result)]
+    await recordEvidence(wordId, 'recall', result === 'right', now)
+    const existing = await db.cards.get(`${wordId}:speaking`)
+    if (!existing) { await rate(newCard(wordId, 'speaking', now), grade, per, now, false); rated++ }
+    else if (isDue(existing, now) || result !== 'right') { await rate(existing, grade, per, now, false); rated++ }
+  }
+  return rated
 }

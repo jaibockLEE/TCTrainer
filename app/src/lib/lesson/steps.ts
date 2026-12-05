@@ -51,7 +51,13 @@ export type ExerciseStep =
       options: { hanzi: string; pinyin: string; english: string }[]; answerIndex: number })
   | (StepBase & { type: 'translate-choice'; lineId: string; hanzi: string; pinyin: string; options: string[]; answer: string })
   | (StepBase & { type: 'comprehension'; dialogueId: string; question: string; options: string[]; answerIndex: number; lineRefs?: string[] })
-  | (StepBase & { type: 'speak-line'; lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string })
+  /**
+   * `hidden: true` = "Repeat after me": the line is heard but its text is hidden as word blanks (one per seg of `segs`, or per
+   * character) that fill in as the words are heard; revealing it costs the XP (hintsUsed). Graded like any speak-line.
+   */
+  | (StepBase & { type: 'speak-line'; lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string; hidden?: true; segs?: Seg[] })
+  /** "Say it in Chinese": a round of 3-6 words (lib/speech/wordRound.ts), each card showing the English. Id: `speak-words:<first wordId>`. */
+  | (StepBase & { type: 'speak-words'; words: { wordId: string; hanzi: string; pinyin: string; english: string }[] })
 
 // ---- Writing practice: graded by completed reps, never right/wrong ---------
 /** One finished trace of a character: stroke mistakes made, and whether the learner ASKED for help ("Show me" / "Show next stroke"). "Show me" in rep 1 is not help (watching the stroke order once before the first trace). */

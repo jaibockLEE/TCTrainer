@@ -257,6 +257,7 @@ export function reshuffleForRetry(step: ExerciseStep, rng: Rng): ExerciseStep {
     case 'match-pairs':
       return { ...step, pairs: reorder(rng, step.pairs) }
     case 'speak-line':
+    case 'speak-words':
       return step
   }
 }
@@ -385,10 +386,11 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       const hintsUsed = (action.result.hintsUsed ?? false) || (!!state.almostUsed && !!state.almostHinted)
       const cap = heartCostFor(step)
       const cost = !correct && state.heartsEnabled ? Math.min(action.result.heartCost ?? cap, cap) : 0
-      const canRetry = !correct && step.type !== 'speak-line' && step.attempt < MAX_RETRIES
+      const speaking = step.type === 'speak-line' || step.type === 'speak-words'
+      const canRetry = !correct && !speaking && step.attempt < MAX_RETRIES
       const gaveUp = !correct && !canRetry
       // A partly credited speak-line is not correct (it is not a pass) but still pays proportional XP; it never costs a heart (cap is 0).
-      const partial = !correct && step.type === 'speak-line' && verdict.partial === true && verdict.score !== undefined
+      const partial = !correct && speaking && verdict.partial === true && verdict.score !== undefined
       const xp = correct || partial ? xpFor(step, step.attempt, hintsUsed, verdict.score) : 0
 
       // The at-once repeat of a missed drill, answered right: the word was missed, so it is asked once more in the section.
@@ -498,7 +500,7 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         }
         return advance(next, action.now)
       }
-      if (!step || step.type !== 'speak-line' || state.status !== 'asking' || state.phase !== 'practice') return state
+      if (!step || (step.type !== 'speak-line' && step.type !== 'speak-words') || state.status !== 'asking' || state.phase !== 'practice') return state
       const resolved = state.resolved + 1
       const skipped: RunState = {
         ...state, resolved, skipped: state.skipped + 1,

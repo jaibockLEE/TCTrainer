@@ -164,7 +164,7 @@ function waveFor(c: Ctx, harm: number[]): PeriodicWave | null {
   } catch { return null }
 }
 
-function schedule(c: Ctx, tones: Tone[]) {
+function schedule(c: Ctx, tones: Tone[], volume = 1) {
   const t0 = c.currentTime + 0.01
   const out = masterFor(c)
   for (const t of tones) {
@@ -178,7 +178,7 @@ function schedule(c: Ctx, tones: Tone[]) {
     osc.frequency.setValueAtTime(t.freq, start)
     if (t.to) osc.frequency.exponentialRampToValueAtTime(t.to, end)
     g.gain.setValueAtTime(0, start)
-    g.gain.linearRampToValueAtTime(t.gain, start + ATTACK)
+    g.gain.linearRampToValueAtTime(t.gain * volume, start + ATTACK)
     g.gain.exponentialRampToValueAtTime(FLOOR, end)
     g.gain.linearRampToValueAtTime(0, end + 0.01)
     osc.connect(g)
@@ -188,23 +188,27 @@ function schedule(c: Ctx, tones: Tone[]) {
   }
 }
 
-/** Plays a sound effect if enabled in settings. Never throws; does nothing without Web Audio. */
-export function playSfx(name: Sfx): void {
+/**
+ * Plays a sound effect if enabled in settings. Never throws; does nothing without Web Audio. `volume` (0-1) scales it: the
+ * "Say it in Chinese" round plays its per-card sounds quieter.
+ */
+export function playSfx(name: Sfx, volume = 1): void {
+  const v = Math.max(0, Math.min(1, volume))
   try {
     if (!getSettings().soundEffects) return
     const c = context()
     if (!c) return
     preparePlayback()
     const tones = SOUNDS[name]
-    if ((c.state as string) === 'running') { schedule(c, tones); return }
+    if ((c.state as string) === 'running') { schedule(c, tones, v); return }
     // Suspended or interrupted (iOS): schedule once it really runs again, so the sound is heard now rather than
     // frozen on a stopped clock and let out at some later tap; give up if that takes too long.
     const asked = Date.now()
     let p: Promise<void> | undefined
     try { p = c.resume() } catch { p = undefined }
-    if ((c.state as string) === 'running') { schedule(c, tones); return }
+    if ((c.state as string) === 'running') { schedule(c, tones, v); return }
     Promise.resolve(p).then(() => {
-      if ((c.state as string) === 'running' && Date.now() - asked <= STALE_MS) schedule(c, tones)
+      if ((c.state as string) === 'running' && Date.now() - asked <= STALE_MS) schedule(c, tones, v)
     }).catch(() => {})
   } catch { /* sound is optional */ }
 }

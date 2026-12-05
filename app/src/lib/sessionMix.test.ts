@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Rating } from 'ts-fsrs'
-import { afterAnswer, dropWord, mixBatch, nextMixedBatch, notFirst, requeue, requeueIndex, shuffle, wordCount, type WordCard } from './sessionMix'
+import { afterAnswer, afterRound, dropWord, mixBatch, roundFromQueue, nextMixedBatch, notFirst, requeue, requeueIndex, shuffle, wordCount, type WordCard } from './sessionMix'
 import { MAX_CORRECT_PER_SESSION, sessionRightStreak } from './srs'
 
 const card = (wordId: string, skill: string): WordCard => ({ id: `${wordId}:${skill}`, wordId })
@@ -180,5 +180,29 @@ describe('a word ends for the session after two right in a row (any of its skill
     expect(ids(afterAnswer(q, null, true))).toEqual(['b:r'])
     expect(ids(afterAnswer(q, null, false))).toEqual(['b:r', 'a:p'])
     expect(ids(dropWord(q, 'a'))).toEqual(['b:r'])
+  })
+})
+
+describe('afterRound / roundFromQueue (the "Say it in Chinese" round in practice)', () => {
+  const card = (id: string, wordId = id, skill = 'speaking') => ({ id, wordId, skill })
+  it('takes up to 5 consecutive speaking cards of different words not yet in a round; fewer than 3 = none', () => {
+    const q = ['a', 'b', 'c', 'd', 'e', 'f'].map((x) => card(x))
+    expect(roundFromQueue(q, new Set(), () => true).map((c) => c.id)).toEqual(['a', 'b', 'c', 'd', 'e'])
+    expect(roundFromQueue(q, new Set(['a']), () => true)).toEqual([])
+    expect(roundFromQueue([card('a'), card('b'), card('c', 'a')], new Set(), () => true)).toEqual([])
+    expect(roundFromQueue([card('a'), card('b'), card('x', 'x', 'pinyin'), card('c')], new Set(), () => true)).toEqual([])
+    expect(roundFromQueue(q, new Set(), (c) => c.id !== 'd').map((c) => c.id)).toEqual(['a', 'b', 'c'])
+  })
+  it('removes the round, drops finished words, and puts back the cards that come back, spaced from their word', () => {
+    const q = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((x) => card(x))
+    const round = q.slice(0, 3)
+    const again = { ...q[1] }
+    const out = afterRound(q, round, [{ comesBack: null, wordFinished: true }, { comesBack: again, wordFinished: false }, { comesBack: null, wordFinished: false }], () => 0)
+    expect(out.map((c) => c.id)).toEqual(['d', 'e', 'f', 'b', 'g'])
+    expect(out.includes(again)).toBe(true)
+  })
+  it('a finished word takes its other cards out of the queue', () => {
+    const q = [card('a'), card('b'), card('c'), card('a2', 'a', 'pinyin'), card('d')]
+    expect(afterRound(q, q.slice(0, 3), [{ comesBack: null, wordFinished: true }, { comesBack: null, wordFinished: false }, { comesBack: null, wordFinished: false }]).map((c) => c.id)).toEqual(['d'])
   })
 })

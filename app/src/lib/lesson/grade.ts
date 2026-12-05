@@ -8,6 +8,7 @@ import { gradePinyinBuild, type Built, type PickFault, type SlotState } from '..
 import { speechVerdict } from '../speechMatch.ts'
 import { PASS_SCORE, isPartial } from '../speech/score.ts'
 import { freeOrders } from './freeOrder.ts'
+import type { WordResult } from '../speech/wordRound.ts'
 import type { ExerciseStep } from './steps.ts'
 
 export interface Verdict {
@@ -28,6 +29,8 @@ export interface Verdict {
   needsSelfReport?: boolean
   /** speak-line: the speech score 0-100 (lib/speech/score.ts) that decided `correct`, when one was computed. */
   score?: number
+  /** speak-words: how many words of the round were said right (at once or on the second try). */
+  wordsRight?: number
   /** speak-line: below the pass score but earning partial credit (score >= PARTIAL_MIN). `correct` is false. */
   partial?: boolean
   /**
@@ -55,6 +58,9 @@ export interface SpeakResponse extends SpeakResult {
   selfReport?: boolean
 }
 
+/** speak-words: how each card of the round ended (lib/speech/wordRound.ts), in order. */
+export interface SpeakWordsResponse { words: readonly WordResult[] }
+
 export type StepResponse =
   | { picked: string }                         // vocab-choice, translate-choice, cloze
   | { index: number }                          // listen-pick, comprehension
@@ -62,6 +68,7 @@ export type StepResponse =
   | { placed: readonly { h: string }[] }       // word-order, in the order placed
   | { mistakes: number; matched: number }      // match-pairs
   | SpeakResponse                              // speak-line
+  | SpeakWordsResponse                         // speak-words
 
 /** Chinese and ASCII punctuation marks (the lesson texts use the full-width ones, the dashes ─ and －, and the ellipsis ⋯). */
 const PUNCT = /[，,。.？?！!、；;：:「」『』“”"‘’'（）()…⋯—─－\-～~·‧《》〈〉【】]/g
@@ -226,6 +233,23 @@ export function gradeSpeakLine(step: Extract<ExerciseStep, { type: 'speak-line' 
   return { correct: grade !== Rating.Again, expected }
 }
 
+/**
+ * The "Say it in Chinese" round. Correct when no word was missed (a word right on its second try counts: owner's rule).
+ * `score` (0-100) is the round's credit: a word right at once 1, on the second try 0.5, missed 0; it sets the XP
+ * (lib/lesson/xp.ts). Some credit without a perfect round is `partial` (calm wording, XP for what was right, no heart).
+ */
+export function gradeSpeakWords(step: Extract<ExerciseStep, { type: 'speak-words' }>, r: SpeakWordsResponse): Verdict {
+  const expected = step.words.map((w) => w.hanzi).join('、')
+  const n = step.words.length
+  if (!n) return { correct: false, expected }
+  const results = step.words.map((_, i) => r.words[i] ?? 'missed')
+  const credit = results.reduce((t, x) => t + (x === 'right' ? 1 : x === 'second' ? 0.5 : 0), 0)
+  const score = Math.round((100 * credit) / n)
+  const correct = results.every((x) => x === 'right' || x === 'second')
+  const wordsRight = results.filter((x) => x !== 'missed').length
+  return { correct, expected, score, wordsRight, ...(!correct && score > 0 ? { partial: true } : {}) }
+}
+
 const has = <K extends string>(r: StepResponse, k: K): r is Extract<StepResponse, Record<K, unknown>> => k in r
 
 /** Grades one answer. A response of the wrong shape for the step is wrong, never an exception. */
@@ -256,5 +280,7 @@ export function gradeStep(step: ExerciseStep, r: StepResponse): Verdict {
       return has(r, 'matched') && has(r, 'mistakes') ? gradeMatchPairs(step, r.mistakes, r.matched) : gradeMatchPairs(step, 99, 0)
     case 'speak-line':
       return has(r, 'tonesChecked') ? gradeSpeakLine(step, r) : { correct: false, expected: step.hanzi, needsSelfReport: true }
+    case 'speak-words':
+      return gradeSpeakWords(step, has(r, 'words') && Array.isArray(r.words) ? r : { words: [] })
   }
 }

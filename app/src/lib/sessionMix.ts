@@ -124,3 +124,37 @@ export function nextMixedBatch<T extends WordCard>(items: readonly T[], offered:
   for (const c of batch) offered.add(c.id)
   return batch
 }
+
+/** How one card of a "Say it in Chinese" round ended for the queue (see afterRound). */
+export interface RoundOutcome<T> { comesBack: T | null; wordFinished: boolean }
+
+/**
+ * The queue after a "Say it in Chinese" round (components/Review.tsx): the round's cards (taken from the head of the
+ * queue, asked together) leave it; a word whose right-in-a-row count reached MAX_CORRECT_PER_SESSION takes its other cards
+ * with it; a card that comes back in this session is put back a few cards later, spaced from its word, one after the
+ * other in the round's order (the same rules as afterAnswer, card by card).
+ */
+export function afterRound<T extends WordCard>(queue: readonly T[], round: readonly T[], outcomes: readonly RoundOutcome<T>[], rng: () => number = Math.random): T[] {
+  const asked = new Set<T>(round)
+  let rest = queue.filter((c) => !asked.has(c))
+  round.forEach((c, i) => { if (outcomes[i]?.wordFinished) rest = dropWord(rest, c.wordId) })
+  for (const o of outcomes) if (o?.comesBack) rest = requeue(rest, o.comesBack, rng)
+  return rest
+}
+
+/**
+ * The cards at the head of the queue that make the next "Say it in Chinese" round: consecutive speaking cards of different
+ * words that have not been in a round yet and that `fits` (a word the round can ask), at most `max`; none (an empty list)
+ * when fewer than `min` qualify, so the single-card exercise is used.
+ */
+export function roundFromQueue<T extends WordCard & { skill: string }>(queue: readonly T[], seen: ReadonlySet<string>, fits: (c: T) => boolean, min = 3, max = 5): T[] {
+  const out: T[] = []
+  const words = new Set<string>()
+  for (const c of queue) {
+    if (out.length >= max) break
+    if (c.skill !== 'speaking' || seen.has(c.id) || words.has(c.wordId) || !fits(c)) break
+    words.add(c.wordId)
+    out.push(c)
+  }
+  return out.length >= min ? out : []
+}

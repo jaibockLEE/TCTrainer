@@ -115,8 +115,9 @@ export async function practiceSounds(ctx) {
   check('Practice > Flashcards: a double tap on "Knew it" records one answer, not two', before >= 0 && after - before === 1, JSON.stringify({ before, after, progress: await left() }))
   await page.close()
 
-  // Speaking: no microphone here, so the learner says how it went (Show answer, then Yes / Not quite).
-  page = await open(ctx, 'Speaking')
+  // Speaking: no microphone here, so the learner says how it went (Show answer, then Yes / Not quite). Word checking off:
+  // with it on, new words come as a "Say it in Chinese" round instead of this single card (checked in speakmore.mjs).
+  page = await open(ctx, 'Speaking', { settings: { voiceWordCheck: false } })
   await page.waitForSelector('button.show')
   await clickText(page, 'Show answer', 'button.show').catch(() => {})
   await page.waitForSelector('.answer-yes', { timeout: 4000 }).catch(() => {})

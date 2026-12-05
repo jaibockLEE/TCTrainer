@@ -1,6 +1,6 @@
 // What a screen reader hears when a guided-lesson answer is graded (A14). The feedback sheet is a plain group that
 // is read only when the user navigates to it, so the same facts go through the polite live region as well.
-import { LESSON_ANNOUNCE as A, LESSON_PICK_FAULT } from '../l10n/lesson.ts'
+import { LESSON_ANNOUNCE as A, LESSON_PICK_FAULT, SPEAK_MORE } from '../l10n/lesson.ts'
 import { ALMOST } from '../labels.ts'
 import type { AlmostKind, Verdict } from './grade.ts'
 import type { ExerciseStep } from './steps.ts'
@@ -16,6 +16,8 @@ export function almostAnnouncement(kind: AlmostKind): string {
  */
 export function verdictAnnouncement(step: ExerciseStep, verdict: Verdict, heartNote?: string): string {
   if (verdict.needsSelfReport) return ''
+  // The "Say it in Chinese" round: how many of its words were right.
+  if (step.type === 'speak-words') return `${verdict.correct ? A.correct : A.notQuite}${A.join}${SPEAK_MORE.wordsRight(verdict.wordsRight ?? 0, step.words.length)}`
   if (verdict.partial) return A.partial(verdict.score)
   if (verdict.correct) return verdict.score !== undefined ? A.correctScore(verdict.score) : A.correct
   const parts: string[] = [A.notQuite]

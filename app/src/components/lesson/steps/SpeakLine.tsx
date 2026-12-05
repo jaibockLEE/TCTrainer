@@ -6,12 +6,18 @@
 // Response: SpeakResponse. When nothing can be measured (no mic, denied, no clear voice, neutral
 // tones only, no recognition) the student answers "Got it" / "Not yet" and that is sent as selfReport.
 // A visible Skip is shown when the host passes `onSkip` (maps to the runner's SKIP action).
+// Live words (owner, 2026-12): while recording, the recogniser's interim results light up the characters already heard
+// (lib/speech/live.ts; never "missed" before the end). `step.hidden` = "Repeat after me": the text is hidden as word blanks
+// that fill in as they are heard; "Show text (no XP)" reveals it (hintsUsed), and the review always reveals it.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSettings } from '../../../lib/settings'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { SENTENCE_TONE_PASS, type SpeakResponse } from '../../../lib/lesson/grade'
 import { speechScoreFor } from '../../../lib/speech/adapt'
-import { isPartial } from '../../../lib/speech/score'
+import { isPartial, speechTier } from '../../../lib/speech/score'
+import { LiveMatcher } from '../../../lib/speech/live'
+import { HiddenLine, LiveHanzi, MicWave, TierBadge } from '../../LiveSpeech'
+import { Reading } from '../../Reading'
 import { biasPhrases, matchSegments, speechVerdict, summarize, type HeardSegment } from '../../../lib/speechMatch'
 import { analyzeLearner, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../../lib/tones/analyze'
 import { expectedSyllables } from '../../../lib/tones/classify'
@@ -25,7 +31,7 @@ import { ToneChart } from '../../ToneChart'
 import {
   findLine, HanziReading, Mixed, PlayButton, Prompt, useClip, useStopwatch, usePromptFocus, type StepProps,
 } from './common'
-import { LESSON_SPEAK as T } from '../../../lib/l10n/lesson'
+import { LESSON_SPEAK as T, LESSON_STEP, SPEAK_MORE as S } from '../../../lib/l10n/lesson'
 import './speak.css'
 
 type Step = Extract<ExerciseStep, { type: 'speak-line' }>
@@ -58,6 +64,12 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   const [heard, setHeard] = useState<{ segments: HeardSegment[]; outcome: RecognitionOutcome | 'separate' } | 'listening' | null>(null)
   const [clipUrl, setClipUrl] = useState<string | null>(null)
   const [calibration, setCalibration] = useState(() => loadVoiceProfile()?.recordings ?? 0)
+  /** Characters heard so far in this recording (live, from interim results). */
+  const [lit, setLit] = useState<ReadonlySet<number>>(() => new Set())
+  /** "Repeat after me": the learner showed the text (the answer then earns no XP). */
+  const [revealed, setRevealed] = useState(false)
+  const hidden = step.hidden === true
+  const matcher = useMemo(() => new LiveMatcher(step.hanzi), [step.hanzi])
 
   const capture = useRef(new Capture())
   const listener = useRef<{ cancel: () => void } | null>(null)
@@ -94,6 +106,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   const verdict = speechVerdict(recognized, checked.length ? tonesRight / checked.length : undefined, SENTENCE_TONE_PASS)
   // Words (60%) and tones (40%) become one score with partial credit (lib/speech/score.ts); 'none' = nothing measured.
   const score = useMemo(() => speechScoreFor(expected, words, learner), [expected, words, learner])
+  const tier = score.used === 'none' ? null : speechTier(score)
   const measurable = score.used !== 'none'
   const partial = measurable && isPartial(score.score)
   const micUnavailable = !canRecord || micError !== null
@@ -104,9 +117,9 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
     sent.current = true
     const response: SpeakResponse = {
       tonesRight, tonesChecked: checked.length, recognized, ...(words ? { chars: summarize(words) } : {}),
-      ...(measurable ? { score: score.score } : {}), attempts, usedHint: false, ...extra,
+      ...(measurable ? { score: score.score } : {}), attempts, usedHint: revealed, ...extra,
     }
-    onAnswer(response, { ms: elapsed(), hintsUsed: 0 })
+    onAnswer(response, { ms: elapsed(), hintsUsed: revealed ? 1 : 0 })
   }
 
   const stopRecording = async () => {
@@ -136,6 +149,8 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
     setNoSpeech(false)
     setLearner(null)
     setHeard(null)
+    matcher.reset()
+    setLit(new Set())
     player.stop()
     playback.current?.pause()
     stopping.current = false
@@ -149,7 +164,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
           setNoSpeech(true)
           setPhase('ready')
         },
-      }, { recognize: canRecognize, phrases })
+      }, { recognize: canRecognize, phrases, onUpdate: (segs) => { if (alive.current) setLit(new Set(matcher.update(segs))) } })
       if (alive.current) { setMicFails(0); setPhase('recording') }
       else capture.current.cancel()
     } catch (e) {
@@ -194,12 +209,31 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
           : noSpeech ? T.noSpeech
             : micError ?? (!canRecord ? T.cannotRecord : '')
 
+  // "Repeat after me" shows its text once the answer is in (the review), or when the learner asks for it.
+  const showText = !hidden || revealed || phase === 'review' || graded
   return (
-    <div className="st sl">
-      <Prompt focusRef={focusRef}>{T.prompt}</Prompt>
+    <div className={`st sl${hidden ? ' sl-hidden' : ''}`}>
+      <Prompt focusRef={focusRef}>{hidden ? S.repeatPrompt : T.prompt}</Prompt>
       <div className="st-stimulus">
-        <HanziReading hanzi={step.hanzi} pinyin={step.pinyin} size="lg" />
-        <p className="st-english"><Mixed text={step.english} /></p>
+        {hidden && !(phase === 'review' || graded)
+          ? (
+            <>
+              <div className={`ls-bubble${phase === 'recording' ? ' ls-on' : ''}`}>
+                <HiddenLine hanzi={step.hanzi} segs={step.segs} lit={lit} revealed={revealed} listening={phase === 'recording'} />
+              </div>
+              {revealed
+                ? <><Reading pinyin={step.pinyin} /><p className="note small sl-revealed">{S.revealedNote}</p></>
+                : (
+                  <button type="button" className="link ls-reveal" data-testid="show-text" onClick={() => setRevealed(true)}>
+                    {LESSON_STEP.showText} <span className="st-remind-sub">{LESSON_STEP.showTextSub}</span>
+                  </button>
+                )}
+            </>
+          )
+          : phase === 'recording'
+            ? <span className="st-hr st-hr-lg"><LiveHanzi hanzi={step.hanzi} lit={lit} /><Reading pinyin={step.pinyin} /></span>
+            : <HanziReading hanzi={step.hanzi} pinyin={step.pinyin} size="lg" />}
+        {showText && <p className="st-english"><Mixed text={step.english} /></p>}
       </div>
       <div className="st-clip-controls sl-listen">
         <PlayButton large busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label={clip.replays === 0 ? T.listen : T.listenAgain} />
@@ -221,20 +255,20 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
       )}
       {!graded && phase === 'ready' && <WordCheckNotice quietIfUnsupported />}
       {phase === 'recording' && (
-        <div className="sl-recording">
+        <div className="sl-recording ls-has-wave">
           <div className="mic-level" aria-hidden="true"><span style={{ width: `${Math.round(level * 100)}%` }} /></div>
           <button type="button" className="record recording sl-record" aria-label={T.stopRecording} onClick={() => void stopRecording()}>
-            <span className="record-dot" aria-hidden="true" /> {T.stop}
+            <MicWave level={level} /> {T.stop}
           </button>
         </div>
       )}
 
       {phase === 'review' && (
-        <div className="sl-review">
+        <div className={`sl-review${tier === 'not-quite' ? ' ls-shake' : ''}`} data-tier={tier ?? undefined}>
           {learner
             ? (
               <>
-                <ToneChart expected={expected} learner={learner} model={null} />
+                <ToneChart expected={expected} learner={learner} model={null} hints={score.toneHints} />
                 {checked.length === 0 && <p className="note">{T.neutral}</p>}
                 {calibration < CALIBRATION_RECORDINGS && (
                   <p className="note small">{T.calibrating(calibration, CALIBRATION_RECORDINGS)}</p>
@@ -248,6 +282,7 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
             {!graded && <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>{T.tryAgain}</button>}
           </div>
 
+          <TierBadge tier={tier} />
           <SpeechResult words={words} verdict={verdict} score={score} />
 
           {canRecognize && !denied && !graded && (

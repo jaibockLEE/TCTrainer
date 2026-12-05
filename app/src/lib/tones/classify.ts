@@ -110,6 +110,26 @@ export function toneDistance(shape: Shape, tone: 1 | 2 | 3 | 4, position: Positi
   }))
 }
 
+/**
+ * A low, level (or dipping) start that rises only at the end: how a tone 3 at the end of a word is very often said
+ * (half-low then rising, or the full dip-and-rise). It looks a lot like a final tone 2, whose template also dips first,
+ * so for an expected tone 3 that the closest-template rule calls "rising" this shape is accepted (owner, 2026-12: a
+ * learner's 好 hǎo that followed the model's dip-then-rise was marked "sounded rising"). `shape` is normalised to the
+ * speaker (template units: 0 = their mid pitch). A true tone 2 rises from early on and does not pass.
+ */
+export function lateLowRise(shape: Shape): boolean {
+  if (shape.length < BINS) return false
+  const head = shape.slice(0, 3)
+  const low = Math.min(...head)
+  return shape[0] <= 0.5 // starts at or below the middle of the voice
+    && Math.max(...head) - low <= 1.5 // level or dipping first...
+    && shape[2] - shape[0] <= 0.5 // ...not yet rising by the middle
+    && shape[4] - low >= 1 // and the rise comes at the end
+}
+
+/** How far over the accepted fit an expected tone 3 heard as tone 2 may be and still pass (the two are easily confused). */
+export const TONE23_MARGIN = 1
+
 export interface SyllableResult {
   text: string
   expected: Tone
@@ -161,7 +181,10 @@ export function classifyTones(
     const d = GRADED_TONES.map((t) => toneDistance(shape, t, position(i), best.shift, best.scale, slopeWeight))
     const heard = GRADED_TONES[d.indexOf(Math.min(...d))]
     const over = d[e.tone - 1] - (Math.min(...d) + margin)
-    return { text: e.text, expected: e.tone, written: e.written, heard, correct: over <= 0, shape, over }
+    // Tone 3 vs tone 2 is decided leniently (see lateLowRise): a late, low rise, or a fit just past the margin, is a tone 3.
+    const normal = shape.map((v) => (v - best.shift) / best.scale)
+    const lenient = e.tone === 3 && heard === 2 && (over <= TONE23_MARGIN || (position(i) === 'final' && lateLowRise(normal)))
+    return { text: e.text, expected: e.tone, written: e.written, heard: lenient ? 3 : heard, correct: over <= 0 || lenient, shape, over: lenient ? Math.min(over, 0) : over }
   })
   return { syllables, shift: best.shift }
 }
