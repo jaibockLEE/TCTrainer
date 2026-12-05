@@ -853,6 +853,18 @@ describe('buildPlan: the speaking mix (Repeat after me, the "Say it in Chinese" 
     }
   })
 
+  it('never two speaking questions in a row as the learner meets them (a teaching card between does not count), with or without the round', () => {
+    const lesson = lesson45 as unknown as LessonFile
+    for (const recognize of [false, true]) {
+      for (let seed = 1; seed <= 120; seed++) {
+        const p = buildPlan(lesson, ctx(seed, { recognizeAvailable: recognize })).filter((s) => !TEACH.includes(s.type))
+        const at = p.flatMap((s, i) => (s.type === 'speak-line' || s.type === 'speak-words' ? [i] : []))
+        at.forEach((x, k) => { if (k) expect(x - at[k - 1], `seed ${seed} recognize ${recognize}`).toBeGreaterThan(1) })
+        expect(at.length, `seed ${seed}`).toBe(SPEAK_LINES)
+      }
+    }
+  })
+
   it('every shipped lesson: at most one round, speaking questions never adjacent', () => {
     for (const l of shipped) {
       const p = buildPlan(l, rec(1))

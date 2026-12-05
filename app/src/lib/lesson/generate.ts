@@ -636,25 +636,31 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       lineId: c.lineId, hanzi: c.hanzi, pinyin: c.pinyin, english: c.english, ...clip(c),
     })
     const isSpeak = (s: PlanStep | undefined) => s?.type === 'speak-line' || s?.type === 'speak-words'
+    // Neighbours as the learner meets questions: a teaching card between two speaking questions does not separate them.
+    const prevEx = (list: PlanStep[], at: number) => { for (let k = at; k >= 0; k--) if (!isTeach(list[k])) return list[k]; return undefined }
+    const nextEx = (list: PlanStep[], at: number) => { for (let k = at; k < list.length; k++) if (!isTeach(list[k])) return list[k]; return undefined }
     plan.forEach((s, i) => {
       out.push(s)
       pending.push(...(at.get(i) ?? []))
-      // One at a time, never next to another speak-line; the rest wait for the next step.
-      if (pending.length && !isSpeak(s) && !isSpeak(plan[i + 1])) out.push(step(pending.shift()!.c))
+      // One at a time, never next to another speaking question; the rest wait for the next step.
+      if (pending.length && !isSpeak(prevEx(out, out.length - 1)) && !isSpeak(nextEx(plan, i + 1))) out.push(step(pending.shift()!.c))
     })
     // Still waiting at the end: the latest gap between two other steps after the line's anchor, else after the line was
     // first heard (its grammar card, the whole dialogue). With no such gap (a lesson that ends on that card) it is left out.
     const heard = (c: SpeakCand) => (c.note
       ? out.findIndex((s) => s.type === 'intro-grammar' && s.grammarId === c.note)
       : out.findIndex((s) => s.type === 'dialogue' && lesson.dialogues.some((d) => d.id === s.dialogueId && d.lines.some((l) => l.id === c.lineId))))
-    const gap = (after: number) => {
+    // Strict: no speaking question on either side even across a teaching card; loose (only when strict finds nothing): not
+    // right next to one.
+    const gap = (after: number, strict: boolean) => {
       let g = out.length
-      while (g >= after && (isSpeak(out[g - 1]) || isSpeak(out[g]))) g--
+      while (g >= after && (strict ? isSpeak(prevEx(out, g - 1)) || isSpeak(nextEx(out, g)) : isSpeak(out[g - 1]) || isSpeak(out[g]))) g--
       return g >= after ? g : -1
     }
     for (const r of pending) {
       const h = heard(r.c)
-      const g = [gap(r.a >= 0 ? out.indexOf(plan[r.a]) + 1 : 0), h >= 0 ? gap(h + 1) : -1].find((x) => x >= 0)
+      const from = r.a >= 0 ? out.indexOf(plan[r.a]) + 1 : 0
+      const g = [gap(from, true), h >= 0 ? gap(h + 1, true) : -1, gap(from, false), h >= 0 ? gap(h + 1, false) : -1].find((x) => x >= 0)
       if (g !== undefined) out.splice(g, 0, step(r.c))
     }
     // The last few become "Repeat after me" (hidden text), never the first: by then the line has been worked with.
