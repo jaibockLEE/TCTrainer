@@ -15,6 +15,20 @@
 // matches characters, folds only the first five; n/l/r is added here at the owner's request and
 // applies to this calculator only.)
 //
+// Forgiving pass and verdict tiers (owner, 2026-12: "accept close enough, like Duolingo", which passes a line once most
+// of its words came through and fails only clearly wrong speech):
+//   - PERFECT: a pass with score >= BAND_GREAT (90) and every word-checked syllable heard (words 100, or words not
+//     checked). A homophone / sound-alike the recogniser wrote counts as heard (lib/speech/adapt.ts). E.g. words 100 and
+//     tones 75 = 90 is perfect.
+//   - PASS: score >= PASS_SCORE (70), OR the "words came through" rule: words and tones were both checked, the words part
+//     reaches WORDS_PASS_RATIO (70%; all of it for a 1-2 syllable word, the same rule as lib/speechMatch.ts PASS_RATIO) and
+//     the tones part reaches TONE_FLOOR (40%). Such an answer is lifted to exactly PASS_SCORE (`forgiven: true`), so the
+//     rating, XP and mastery mappings below need no special case. Reason: a recogniser only writes the right characters
+//     when the speech was understandable (it uses the tones itself), while our pitch check on a whole sentence is noisy.
+//     Before: words 100 + tones 25 passed (70) but words 75 + tones 50 did not (65). After: both pass.
+//   - NOT QUITE: everything else; partial credit from PARTIAL_MIN as before. Words alone never pass with tones below the
+//     floor (words 100 + tones 0 stays 60: clearly wrong tones), and tones alone never pass with the words missed.
+//
 // Everything the owner may want to tune is exported from this file: the weights, PASS_SCORE,
 // PARTIAL_MIN, the band thresholds, the rating cut-offs, and the partial-XP rule.
 
@@ -38,6 +52,9 @@ export const PARTIAL_WORD_CREDIT = 0.5
 export const CLOSE_TONE_CREDIT = 0.5
 /** An engine confidence below this lowers a full word match to PARTIAL_WORD_CREDIT. */
 export const LOW_CONFIDENCE = 0.4
+/** Forgiving pass (see the header): share of the words part, and of the tones part, that lifts an answer to the pass mark. */
+export const WORDS_PASS_RATIO = 0.7
+export const TONE_FLOOR = 0.4
 /** Speaking-card rating: below this score is Again; from here to just under the pass mark is Hard; the pass mark and up is Good. */
 export const RATING_HARD_FROM = 50
 
@@ -50,6 +67,8 @@ export type ScoreUse = 'both' | 'words' | 'tones' | 'none'
 /** How one syllable's word part was decided. */
 export type WordMatch = 'match' | 'final' | 'close' | 'miss'
 export type SpeakRating = 'again' | 'hard' | 'good'
+/** How a measured answer is shown: perfect, a pass, or not quite (see the header). */
+export type SpeechTier = 'perfect' | 'pass' | 'not-quite'
 
 export interface SyllableInput {
   /** The pinyin syllable the learner should say (tone marks or digits are ignored for the word part). */
@@ -96,6 +115,8 @@ export interface SpeechScore {
   perSyllable: SyllableScore[]
   /** One plain sentence saying how the score came about. */
   explanation: string
+  /** True when the "words came through" rule lifted the score to the pass mark (see the header). */
+  forgiven?: true
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -222,10 +243,21 @@ export function computeSpeechScore(input: SpeechScoreInput): SpeechScore {
   } else if (wordRaw !== null) { used = 'words'; raw = wordRaw }
   else if (toneRaw !== null) { used = 'tones'; raw = toneRaw }
 
-  const score = used === 'none' ? 0 : pct(raw)
+  const measured = used === 'none' ? 0 : pct(raw)
+  // The "words came through" rule (see the header): most of the words heard and the tones not clearly wrong.
+  const forgiven = used === 'both' && measured < passScore && wordRaw !== null && toneRaw !== null
+    && wordRaw >= (words.length <= 2 ? 1 : WORDS_PASS_RATIO) - 1e-9 && toneRaw >= TONE_FLOOR - 1e-9
+  const score = forgiven ? passScore : measured
   const passed = used !== 'none' && score >= passScore
   const band = used === 'none' ? 'keep-trying' : bandFor(score, passScore)
-  return { score, wordScore, toneScore, used, passed, band, perSyllable, explanation: explain(used, score, wordScore, toneScore, w, t) }
+  const explanation = explain(used, measured, wordScore, toneScore, w, t) + (forgiven ? ` The words came through, so it counts as a pass (${passScore}).` : '')
+  return { score, wordScore, toneScore, used, passed, band, perSyllable, explanation, ...(forgiven ? { forgiven: true as const } : {}) }
+}
+
+/** Perfect / pass / not quite for a measured answer (see the header). Nothing measured is 'not-quite' (callers ask the learner then). */
+export function speechTier(r: Pick<SpeechScore, 'score' | 'passed' | 'wordScore' | 'used'>): SpeechTier {
+  if (r.used === 'none' || !r.passed) return 'not-quite'
+  return r.score >= BAND_GREAT && (r.wordScore === null || r.wordScore === 100) ? 'perfect' : 'pass'
 }
 
 function explain(used: ScoreUse, score: number, wordScore: number | null, toneScore: number | null, w: number, t: number): string {

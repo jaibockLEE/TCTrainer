@@ -4,7 +4,7 @@
 // function that fills `heard` / `wordConfidence` from its own output and nothing else changes.
 // Pure: no DOM.
 import type { SpeechMatch } from '../speechMatch'
-import type { ExpectedSyllable, SyllableResult } from '../tones/classify'
+import type { ExpectedSyllable, Shape, SyllableResult } from '../tones/classify'
 import { computeSpeechScore, type SpeechScore, type SyllableInput, type ToneVerdict } from './score'
 
 /** A tone miss within this much of being accepted (see SyllableResult.over) counts as 'close'. Tunable. */
@@ -34,20 +34,95 @@ export function syllablesFromChars(targets: readonly string[], words: SpeechMatc
   })
 }
 
-/** Builds the calculator input from the expected syllables, the (optional) character check and the (optional) tone analysis. */
+/** Per syllable, the character check's status (the same pairing as syllablesFromChars); undefined without a check. */
+export function charStatusOf(targets: readonly string[], words: SpeechMatch | null): ('heard' | 'sound-alike' | 'missed' | undefined)[] {
+  const scored = words ? words.chars.filter((c) => c.status !== null) : []
+  if (!scored.length) return targets.map(() => undefined)
+  return targets.map((_, i) => {
+    const at = scored.length === targets.length ? i : Math.min(scored.length - 1, Math.floor((i * scored.length) / targets.length))
+    return scored[at].status ?? undefined
+  })
+}
+
+/** Correlation the learner's pitch shape must reach with the model voice's (same syllable) to count as the same tone. */
+export const MODEL_AGREE = 0.8
+
+/**
+ * Whether the learner's pitch moves like the model voice's on one syllable: the five-point shapes correlate at
+ * MODEL_AGREE or more (shape, not height, so a lower or narrower voice still agrees), or both are flat (under 1 semitone).
+ */
+export function modelAgrees(learner: Shape | null | undefined, model: Shape | null | undefined): boolean {
+  if (!learner || !model || learner.length !== model.length || learner.length < 3) return false
+  const range = (s: Shape) => Math.max(...s) - Math.min(...s)
+  if (range(learner) < 1 && range(model) < 1) return true
+  if (range(learner) < 1 || range(model) < 1) return false
+  const mean = (s: Shape) => s.reduce((a, b) => a + b, 0) / s.length
+  const ml = mean(learner), mm = mean(model)
+  let num = 0, dl = 0, dm = 0
+  for (let i = 0; i < learner.length; i++) {
+    num += (learner[i] - ml) * (model[i] - mm)
+    dl += (learner[i] - ml) ** 2
+    dm += (model[i] - mm) ** 2
+  }
+  return dl > 0 && dm > 0 && num / Math.sqrt(dl * dm) >= MODEL_AGREE
+}
+
+export interface ToneCall {
+  /** What the score uses. */
+  verdict: ToneVerdict
+  /**
+   * The pitch check disagreed but is overruled: show a soft hint (no cross) instead of "sounded ...". Set when the
+   * recogniser wrote exactly the target character (or an exact homophone with the same tone), which it rarely does for
+   * a clearly wrong tone; the pitch check alone is the noisier of the two.
+   */
+  hint: boolean
+}
+
+/**
+ * The tone call per syllable, combining the pitch check with the other evidence (owner, 2026-12):
+ * 1. the recogniser heard the character itself (speechMatch 'heard': the same character or an exact homophone WITH the
+ *    same tone): the tone counts as right, at most with a hint; never a cross, never a lower verdict;
+ * 2. the learner's pitch moves like the model voice's on that syllable (modelAgrees): right;
+ * 3. otherwise the pitch check (toneVerdictOf). A sound-alike (another tone) keeps the pitch check's verdict.
+ */
+export function toneCalls(
+  expected: readonly ExpectedSyllable[],
+  words: SpeechMatch | null,
+  tones: { syllables: readonly SyllableResult[] } | null,
+  model?: { syllables: readonly SyllableResult[] } | null,
+): ToneCall[] {
+  const status = charStatusOf(expected.map((e) => e.text), words)
+  return expected.map((e, i) => {
+    if (e.tone === 5) return { verdict: 'unchecked', hint: false }
+    const pitch = toneVerdictOf(tones?.syllables[i])
+    if (pitch === 'unchecked' || pitch === 'right') return { verdict: pitch, hint: false }
+    if (status[i] === 'heard') return { verdict: 'right', hint: true }
+    if (modelAgrees(tones?.syllables[i]?.shape, model?.syllables[i]?.shape)) return { verdict: 'right', hint: false }
+    return { verdict: pitch, hint: false }
+  })
+}
+
+/** The score plus, per syllable, whether its tone shows as a soft hint instead of a cross (see toneCalls). */
+export type ScoredSpeech = SpeechScore & { toneHints: boolean[] }
+
+/**
+ * Builds the calculator input from the expected syllables, the (optional) character check, the (optional) tone analysis
+ * and (optional) the model voice's analysis of the same word, then scores it.
+ */
 export function speechScoreFor(
   expected: readonly ExpectedSyllable[],
   words: SpeechMatch | null,
   tones: { syllables: readonly SyllableResult[] } | null,
-  opts: { passScore?: number } = {},
-): SpeechScore {
+  opts: { passScore?: number; model?: { syllables: readonly SyllableResult[] } | null } = {},
+): ScoredSpeech {
   const targets = expected.map((e) => e.text)
   const heard = syllablesFromChars(targets, words)
+  const calls = toneCalls(expected, words, tones, opts.model)
   const syllables: SyllableInput[] = expected.map((e, i) => ({
     target: e.text,
     heard: heard[i],
     // A neutral-tone syllable is never tone-checked.
-    toneVerdict: e.tone === 5 ? 'unchecked' : toneVerdictOf(tones?.syllables[i]),
+    toneVerdict: calls[i].verdict,
   }))
-  return computeSpeechScore({ syllables, ...opts })
+  return { ...computeSpeechScore({ syllables, passScore: opts.passScore }), toneHints: calls.map((c) => c.hint) }
 }
