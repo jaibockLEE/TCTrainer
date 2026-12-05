@@ -12,6 +12,8 @@ export const MAX_RETRIES = 2
 export const XP_CORRECT = 10
 /** XP for a first-try pass on a speak-line step. */
 export const XP_SPEAK = 15
+/** XP per word said right at once in the "Say it in Chinese" round (half for a word right on its second try). */
+export const XP_SPEAK_WORD = 5
 /** XP for a first-try correct answer in a new word's drill (two short questions per word, so each pays less than a regular step). */
 export const XP_DRILL = 5
 /** XP for a correct answer on a requeued retry. */
@@ -26,7 +28,7 @@ export const XP_WRITE_CHAR = 6
 
 /** Hearts a wrong answer costs: speak-line and write-word never cost one, everything else (match-pairs included) at most one. */
 export function heartCostFor(step: { type: ExerciseStep['type'] | PlanStep['type'] }): 0 | 1 {
-  return step.type === 'speak-line' || step.type === 'write-word' ? 0 : 1
+  return step.type === 'speak-line' || step.type === 'speak-words' || step.type === 'write-word' ? 0 : 1
 }
 
 /** XP for finishing a character: XP_WRITE_CHAR when it qualified and has not paid today, else 0. */
@@ -38,8 +40,10 @@ export function writeXpFor(qualified: boolean, alreadyPaidToday: boolean): numbe
  * XP for a correct answer (or, for a scored speak-line, a partly credited one). A hinted answer (text revealed in a listening step) earns nothing,
  * as if it were wrong, but is not penalised otherwise.
  */
-export function xpFor(step: { type: ExerciseStep['type']; drill?: boolean }, attempt: number, hintsUsed = false, speechScore?: number): number {
+export function xpFor(step: { type: ExerciseStep['type']; drill?: boolean; words?: readonly unknown[] }, attempt: number, hintsUsed = false, speechScore?: number): number {
   if (hintsUsed) return 0
+  // The "Say it in Chinese" round: XP_SPEAK_WORD per word, scaled by the round's credit (grade.ts gradeSpeakWords).
+  if (step.type === 'speak-words') return Math.round(((step.words?.length ?? 0) * XP_SPEAK_WORD * (speechScore ?? 0)) / 100)
   // A scored speak-line: full XP at a pass, proportional partial XP from PARTIAL_MIN, none below (lib/speech/score.ts xpForScore).
   if (step.type === 'speak-line' && speechScore !== undefined) return xpForScore(speechScore, XP_SPEAK)
   if (attempt > 0) return step.drill ? Math.min(XP_RETRY, XP_DRILL) : XP_RETRY

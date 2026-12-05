@@ -21,6 +21,7 @@ export function identity(s: ExerciseStep): string {
     case 'translate-choice': return `tc|${s.lineId}|${s.answer}`
     case 'comprehension': return `co|${s.question}|${s.options[s.answerIndex]}`
     case 'speak-line': return `sp|${s.lineId}`
+    case 'speak-words': return `sw|${s.words.map((w) => w.wordId).join(',')}`
   }
 }
 const optionOrder = (s: ExerciseStep): string => {

@@ -26,6 +26,11 @@ export interface PlanContext {
   rng: Rng
   /** The browser can record; false leaves out speak-line steps. */
   speakAvailable: boolean
+  /**
+   * Speech recognition can run (the browser has it and word checking is on). With speakAvailable it adds the one
+   * "Say it in Chinese" round (speak-words) after the vocabulary part, in place of one speak-line.
+   */
+  recognizeAvailable?: boolean
   /** Overrides lesson.generate.maxExercises. */
   maxExercises?: number
   /** Word ids already in review: they get quiz steps but no intro card. */
@@ -78,7 +83,19 @@ const MAX_SPEAK_SYLLABLES_LATE = 10
  */
 const SPEAK_STRETCH_MAX = 6
 /** A line or grammar example the learner may be asked to say (lineId of an example: "<noteId>-ex<i>"). */
-interface SpeakCand { lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string; note?: string }
+interface SpeakCand { lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string; note?: string; segs?: Seg[] }
+/** Words in the "Say it in Chinese" round, and the fewest that make one (lib/speech/wordRound.ts). */
+export const SPEAK_ROUND_WORDS = 5
+const SPEAK_ROUND_MIN = 3
+/** A word the round can ask: hanzi only (no Latin, no marks), at most 4 characters. */
+const ROUND_WORD = /^\p{Script=Han}{1,4}$/u
+/**
+ * Of the speak-line steps placed, how many are "Repeat after me" (hidden text): the last ones, so the line has been
+ * worked with first; never the first speak-line. 2 with 4 or more lines, 1 with 3, none with fewer.
+ */
+export function hiddenSpeakCount(lines: number): number {
+  return lines >= 4 ? 2 : lines === 3 ? 1 : 0
+}
 const TEACH = new Set<PlanStep['type']>(['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue'])
 const isTeach = (s: PlanStep) => TEACH.has(s.type)
 const isWrite = (s: PlanStep) => s.type === 'write-word'
@@ -92,7 +109,7 @@ const clip = (l: { audio?: ClipRef; tts?: string }) => ({
 
 /** Spoken, so it breaks up a run of silent questions. */
 function isAudioStep(s: PlanStep): boolean {
-  if (s.type === 'listen-pick' || s.type === 'speak-line') return true
+  if (s.type === 'listen-pick' || s.type === 'speak-line' || s.type === 'speak-words') return true
   if (s.type === 'vocab-choice') return s.mode.startsWith('audio-')
   if (s.type === 'word-order') return 'audio' in s.prompt
   return false
@@ -537,7 +554,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       for (const l of d.lines) {
         if (l.practice === false || hanziLength(l.hanzi) < 2 || said.has(l.hanzi)) continue
         said.add(l.hanzi)
-        out.push({ lineId: l.id, hanzi: l.hanzi, pinyin: l.pinyin, english: l.english, ...clip(l) })
+        out.push({ lineId: l.id, hanzi: l.hanzi, pinyin: l.pinyin, english: l.english, ...clip(l), ...(l.segs?.length ? { segs: l.segs } : {}) })
       }
     }
     if (flow.includes('grammar')) {
@@ -546,7 +563,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
         note.examples.slice(0, 2).forEach((ex, i) => {
           if (ex.lineRef || said.has(ex.hanzi) || !ex.pinyin || hanziLength(ex.hanzi) < 2) return
           said.add(ex.hanzi)
-          out.push({ lineId: `${note.id}-ex${i}`, hanzi: ex.hanzi, pinyin: ex.pinyin, english: ex.english, ...clip(ex), note: note.id })
+          out.push({ lineId: `${note.id}-ex${i}`, hanzi: ex.hanzi, pinyin: ex.pinyin, english: ex.english, ...clip(ex), note: note.id, ...(ex.segs?.length ? { segs: ex.segs } : {}) })
         })
       }
     }
@@ -618,7 +635,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       id: uid(`speak-line:${c.lineId}`), type: 'speak-line', phase: 'speak', attempt: 0,
       lineId: c.lineId, hanzi: c.hanzi, pinyin: c.pinyin, english: c.english, ...clip(c),
     })
-    const isSpeak = (s: PlanStep | undefined) => s?.type === 'speak-line'
+    const isSpeak = (s: PlanStep | undefined) => s?.type === 'speak-line' || s?.type === 'speak-words'
     plan.forEach((s, i) => {
       out.push(s)
       pending.push(...(at.get(i) ?? []))
@@ -640,7 +657,44 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       const g = [gap(r.a >= 0 ? out.indexOf(plan[r.a]) + 1 : 0), h >= 0 ? gap(h + 1) : -1].find((x) => x >= 0)
       if (g !== undefined) out.splice(g, 0, step(r.c))
     }
+    // The last few become "Repeat after me" (hidden text), never the first: by then the line has been worked with.
+    const lines = out.filter((s): s is Ex<'speak-line'> => s.type === 'speak-line' && !authored.has(s))
+    for (const s of lines.slice(lines.length - hiddenSpeakCount(lines.length))) {
+      const c = cands.find((x) => x.lineId === s.lineId)
+      s.hidden = true
+      if (c?.segs) s.segs = copySegs(c.segs)
+    }
     return out
+  }
+
+  /**
+   * The "Say it in Chinese" round: up to SPEAK_ROUND_WORDS of the lesson's words, the ones introduced in this run first
+   * (then the lesson's other words), one per written form; null with fewer than SPEAK_ROUND_MIN.
+   */
+  function speakRound(): Ex<'speak-words'> | null {
+    const seen = new Set<string>()
+    const ok = lessonWords.filter((w) => {
+      const h = hanziText(w)
+      if (!ROUND_WORD.test(h) || !w.english.trim() || seen.has(h)) return false
+      seen.add(h)
+      return true
+    })
+    const fresh = ok.filter((w) => introduced.has(wordKey(w)))
+    const pick = [...shuffle(rng, fresh), ...shuffle(rng, ok.filter((w) => !introduced.has(wordKey(w))))].slice(0, SPEAK_ROUND_WORDS)
+    if (pick.length < SPEAK_ROUND_MIN) return null
+    return {
+      id: uid(`speak-words:${pick[0].id}`), type: 'speak-words', phase: 'vocab', attempt: 0,
+      words: pick.map((w) => ({ wordId: w.id, hanzi: hanziText(w), pinyin: displayPinyin(w), english: w.english })),
+    }
+  }
+
+  /** Puts the round right after the vocabulary part (its last step); left out when the plan has none. */
+  function placeRound(plan: PlanStep[], round: Ex<'speak-words'> | null): PlanStep[] {
+    if (!round) return plan
+    let last = -1
+    plan.forEach((s, i) => { if (s.phase === 'vocab') last = i })
+    if (last < 0) return plan
+    return [...plan.slice(0, last + 1), round, ...plan.slice(last + 1)]
   }
 
   const builders: Record<Block, () => PlanStep[]> = { vocab: vocabBlock, write: writeBlock, dialogue: dialogueBlock, grammar: grammarBlock, speak: speakBlock }
@@ -654,15 +708,18 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   plan = plan.filter((s, i) => plan.findIndex((x) => x.id === s.id) === i)
 
   // Speak-line steps are part of the exercise budget: room is kept for them, and they are placed last.
-  const want = ctx.speakAvailable && flow.includes('speak') ? Math.max(0, cfg.speakLines ?? SPEAK_LINES) : 0
+  const wantAll = ctx.speakAvailable && flow.includes('speak') ? Math.max(0, cfg.speakLines ?? SPEAK_LINES) : 0
+  // One of the speaking questions is the "Say it in Chinese" round (only with speech recognition and a vocabulary part).
+  const round = wantAll > 0 && ctx.recognizeAvailable && flow.includes('vocab') && plan.some((s) => s.phase === 'vocab') ? speakRound() : null
+  const want = Math.max(0, wantAll - (round ? 1 : 0))
   const allCands = want ? speakCands() : []
   const extra = speakStretch(allCands, want)
   const cands = allCands.filter((c) => hanziLength(c.hanzi) <= MAX_SPEAK_SYLLABLES_LATE + extra)
   const nSpeak = Math.min(want, cands.length)
-  plan = trim(plan, Math.max(0, max - nSpeak), authored, rng)
+  plan = trim(plan, Math.max(0, max - nSpeak - (round ? 1 : 0)), authored, rng)
   plan = separate(plan)
   plan = spreadAudio(plan)
-  return placeSpeak(plan, cands, nSpeak, extra)
+  return placeSpeak(placeRound(plan, round), cands, nSpeak, extra)
 }
 
 // ------------------------------------------------------------ post-processing
@@ -818,6 +875,7 @@ export function reshuffle(step: ExerciseStep, rng: Rng): ExerciseStep {
       return { ...step, options, answerIndex: options.indexOf(correct) }
     }
     case 'speak-line':
+    case 'speak-words':
       return { ...step }
   }
 }
