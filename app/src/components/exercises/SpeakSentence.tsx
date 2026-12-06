@@ -6,6 +6,7 @@ import type { ExerciseStep } from '../../lib/lesson/steps'
 import type { SentenceItem } from '../../lib/sentences'
 import { SpeakLine } from '../lesson/steps/SpeakLine'
 import { SPEAK_AFTER_SFX_MS, speakAnswer } from '../../lib/lesson/answerAudio'
+import type { SentenceMode } from '../../lib/speech/speakMix'
 import { ContinueButton } from './common'
 import { tr } from '../../lib/i18n'
 import { STUDY } from '../../lib/l10n/study'
@@ -20,19 +21,24 @@ export interface SentenceResult { passed: boolean; /** The hidden text was shown
  * can be measured) in a standalone host: it grades with the lesson's rule (characters AND tones)
  * and reports once; sentences never create or rate flashcards.
  */
-export function SpeakSentence({ item, onFinish, onSkip, hidden = false }: {
+export function SpeakSentence({ item, onFinish, onSkip, mode = 'classic' }: {
   item: SentenceItem
   onFinish: (r: SentenceResult) => void
   onSkip: () => void
-  /** "Repeat after me": the line is heard, its text hidden as word blanks until it is said (or shown, which earns no XP). */
-  hidden?: boolean
+  /**
+   * The kind of question (lib/speech/speakMix.ts practiceSentenceMode): 'repeat' = "Repeat after me" (the line is heard,
+   * its text hidden as word blanks until it is said, or shown, which earns no XP); 'read' = "Read this sentence aloud"
+   * (hanzi only, pinyin on request, nothing plays by itself); 'classic' = hanzi, pinyin and English, the line plays.
+   */
+  mode?: SentenceMode
 }) {
   const { line, lesson } = item
   const step = useMemo<Step>(() => ({
     id: `speak-line:${item.key}`, phase: 'speak', attempt: 0, type: 'speak-line', lineId: line.id,
     hanzi: line.hanzi, pinyin: line.pinyin, english: line.english, audio: line.audio, tts: line.tts,
-    ...(hidden ? { hidden: true as const, ...(line.segs?.length ? { segs: line.segs } : {}) } : {}),
-  }), [item.key, line, hidden])
+    ...(mode === 'repeat' ? { hidden: true as const, ...(line.segs?.length ? { segs: line.segs } : {}) } : {}),
+    ...(mode === 'read' ? { read: true as const } : {}),
+  }), [item.key, line, mode])
   const [player, setPlayer] = useState<ClipPlayer | null>(null)
   const [verdict, setVerdict] = useState<Verdict | null>(null)
 
@@ -58,10 +64,11 @@ export function SpeakSentence({ item, onFinish, onSkip, hidden = false }: {
     sounded.current = verdict
     playSfx(verdict.correct ? 'correct' : 'wrong')
   }, [verdict])
-  // Once graded, say the line again after the verdict sound (right, partial or wrong), like every other exercise; Next stops it.
+  // Once graded, say the line again after the verdict sound when it was not a pass (partial or wrong; a pass plays only
+  // the right sound: lib/lesson/answerAudio.ts speaksAfter); Next stops it.
   useEffect(() => {
     if (!verdict || !player) return
-    const t = setTimeout(() => speakAnswer(step, lesson, player), SPEAK_AFTER_SFX_MS)
+    const t = setTimeout(() => speakAnswer(step, lesson, player, undefined, undefined, verdict.correct), SPEAK_AFTER_SFX_MS)
     return () => { clearTimeout(t); player.stop() }
   }, [verdict, player, step, lesson])
 

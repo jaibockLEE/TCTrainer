@@ -36,12 +36,14 @@ export function LiveHanzi({ hanzi, lit, className = '' }: { hanzi: string; lit: 
  * shows each character once it is heard (the rest stay empty); `revealed` shows everything. Screen readers get a short
  * description instead of the blanks.
  */
-export function HiddenLine({ hanzi, segs, lit, revealed, listening }: {
+export function HiddenLine({ hanzi, segs, lit, revealed, listening, word = false }: {
   hanzi: string
   segs?: readonly { h: string }[]
   lit: ReadonlySet<number>
   revealed: boolean
   listening: boolean
+  /** A single word ("Repeat after me" for a word): one blank per character, described as a word. */
+  word?: boolean
 }) {
   const units = useUnits(hanzi)
   const tokens = useMemo(() => blankLayout(hanzi, segs), [hanzi, segs])
@@ -49,7 +51,7 @@ export function HiddenLine({ hanzi, segs, lit, revealed, listening }: {
   const full = blanks.filter((b) => blankFill(b, lit) === 'full').length
   if (revealed) return <LiveHanzi hanzi={hanzi} lit={lit} className="ls-revealed" />
   return (
-    <span className={`ls-hidden${listening ? ' ls-listening' : ''}`} data-blanks={blanks.length} data-full={full}>
+    <span className={`ls-hidden${listening ? ' ls-listening' : ''}${word ? ' ls-word' : ''}`} data-blanks={blanks.length} data-full={full}>
       <span className="ls-blanks" aria-hidden="true" lang="zh-TW">
         {tokens.map((t, k) => t.kind === 'text'
           ? <span key={k} className="ls-punct">{t.text}</span>
@@ -64,7 +66,7 @@ export function HiddenLine({ hanzi, segs, lit, revealed, listening }: {
             </span>
           ))}
       </span>
-      <span className="sp-sr" role="status">{S.hiddenLine(blanks.length, full)}</span>
+      <span className="sp-sr" role="status">{word ? S.hiddenWord(blanks.length, full) : S.hiddenLine(blanks.length, full)}</span>
     </span>
   )
 }

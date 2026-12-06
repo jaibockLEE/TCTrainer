@@ -54,8 +54,11 @@ export type ExerciseStep =
   /**
    * `hidden: true` = "Repeat after me": the line is heard but its text is hidden as word blanks (one per seg of `segs`, or per
    * character) that fill in as the words are heard; revealing it costs the XP (hintsUsed). Graded like any speak-line.
+   * `wordId` = "Repeat after me" for a WORD (always with `hidden`): its audio is the word's recording (lib/audio.ts playWord),
+   * one blank per character; `lineId` is `word:<wordId>`. `read: true` = "Read this sentence aloud": the hanzi only (the
+   * pinyin behind a free "Show pinyin", the English after the answer), nothing plays by itself (the learner may play it).
    */
-  | (StepBase & { type: 'speak-line'; lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string; hidden?: true; segs?: Seg[] })
+  | (StepBase & { type: 'speak-line'; lineId: string; hanzi: string; pinyin: string; english: string; audio?: ClipRef; tts?: string; hidden?: true; segs?: Seg[]; wordId?: string; read?: true })
   /** "Say it in Chinese": a round of 3-6 words (lib/speech/wordRound.ts), each card showing the English. Id: `speak-words:<first wordId>`. */
   | (StepBase & { type: 'speak-words'; words: { wordId: string; hanzi: string; pinyin: string; english: string }[] })
 

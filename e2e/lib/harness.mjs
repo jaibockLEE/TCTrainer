@@ -78,10 +78,15 @@ export async function launchBrowser() {
  * intro (default: false): true leaves the first-launch intro (tctrainer.intro) unseeded so a brand-new visitor sees it (landing.mjs, intro.mjs). Every other suite gets it seeded as seen, or a blank browser would open on the intro.
  * activePrompt (default: false): true lets the Friday "most active learners" feedback prompt (components/ActivePrompt.tsx) open; every other page sets window.__TCT_ACTIVE_PROMPT__ = false so suites that sign in for other reasons are not interrupted (feedback.mjs tests the prompt).
  * fastTimers (default: same as fast): shorten two of the app's fixed timers (the 10 s "dialogue Continue unlocks anyway" and the 650 ms pause after a written rep). Pass reduceMotion:false / fastTimers:false for a page whose job is to see the real thing.
+ * speakMix (default: false): true keeps Practice -> Speaking's mix of question kinds (lib/speech/speakMix.ts); otherwise window.__TCT_SPEAK_MODE__ fixes them (new words as a round, sentences classic).
  */
-export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '', fast = !DEEP, reduceMotion = fast, fastTimers = fast, intro = false, activePrompt = false } = {}) {
+export async function newPage(ctx, { width = 390, height = 844, scheme = 'light', tag = '', fast = !DEEP, reduceMotion = fast, fastTimers = fast, intro = false, activePrompt = false, speakMix = false } = {}) {
   const page = await ctx.newPage()
   if (!activePrompt) await page.evaluateOnNewDocument(() => { window.__TCT_ACTIVE_PROMPT__ = false })
+  // The speaking mix (app/src/lib/speech/speakMix.ts) picks each practice card's kind of question by a hash; every suite
+  // but the one that tests it (speakMix: true, or its own window.__TCT_SPEAK_MODE__) gets the fixed kinds it was written
+  // for: new words as a round (else "Say this word out loud"), sentences classic.
+  if (!speakMix) await page.evaluateOnNewDocument(() => { if (!window.__TCT_SPEAK_MODE__) window.__TCT_SPEAK_MODE__ = { word: 'round', sentence: 'classic' } })
   page.__fast = fast
   page.__reduced = reduceMotion
   page.__scheme = scheme
@@ -663,6 +668,9 @@ export async function playRun(page, opts) {
       await opts.beforeSpeak?.(page, step)
       if (opts.onSpeak) { await opts.onSpeak(page, step, log); continue } // custom driver (fake microphone checks)
       await speak(page, how, log, opts)
+      // A word's "Repeat after me" says the WORD after an answer that is not a pass (~550 ms after its sheet opens): let it
+      // play here, so the runs that count word playbacks do not put it on the next step.
+      if (opts.trackSaid) await wait(700)
       continue
     }
     const hBefore = await heartsNow(page)

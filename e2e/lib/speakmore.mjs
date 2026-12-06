@@ -3,12 +3,20 @@
 //   A. live words on a classic speak-line: the characters heard so far light up while recording (never "missed" before the end);
 //   B. "Repeat after me": the line hidden as word blanks that fill in live, the review/sheet reveal it ("Great job saying:"),
 //      and "Show text (no XP)" makes that answer earn no XP;
-//   C. "Say it in Chinese": a stack of five cards (two peeking behind, shrinking; the card keeps its exact size when it turns
-//      over): right; close, skip and wrong each go to the back ("We'll come back to this one"); right; then the three come
+//   D. "Repeat after me" for a WORD: the word hidden as one blank per character that fills in (green) while speaking; the
+//      review reveals hanzi + pinyin + English; a right attempt plays nothing after it;
+//   E. "Read this sentence aloud": hanzi only (no pinyin, no English, nothing plays by itself), a free "Show pinyin", a ▶;
+//      a wrong attempt plays the line after it, the review shows the English; showing the pinyin costs no XP;
+//   C. "Say it in Chinese": a stack of five cards (two peeking behind, shrinking): right; close, skip and wrong each TURN
+//      OVER amber to the Chinese + pinyin, then go to the back ("We'll come back to this one"); right; then the three come
 //      back: right (2nd try), skip (missed), wrong (missed); the summary, one recognition session for the whole round, no
-//      heart lost, and the word played after EVERY attempt (first misses and comebacks included); then a perfect round of three.
-//   The shared microphone button (components/MicButton.tsx) on the speak-lines, "Record" / "Stop recording", and the line
-//   played after every recording.
+//      heart lost; the word played after EVERY attempt that is not right (first misses, skips and comebacks included) and
+//      NOT after a right one; the card a fixed box in every state (idle, listening, flipped right / amber / missed,
+//      comeback) at 390 and at 320; then a perfect round of three.
+//   The shared microphone button (components/MicButton.tsx) on the speak-lines, "Record" / "Stop recording"; the characters
+//   heard so far are GREEN (the app's "right" colour) in every speaking view; a right recording plays nothing after it.
+//   Practice -> Speaking: the round, "Repeat after me" for a word and "Read this sentence aloud" are each reachable
+//   (window.__TCT_SPEAK_MODE__ picks the kind; the mix itself is unit-tested in app/src/lib/speech/speakMix.test.ts).
 // Plus the Chinese interface (prompts), 320 px without horizontal overflow, and screenshots at 390 dark into e2e/artifacts.
 // The steps are put in front of a real saved run of the target lesson (the resume path), so no long lesson is played.
 import { readFileSync } from 'node:fs'
@@ -160,13 +168,19 @@ async function speakLine(page, interim, final) {
     wave: !!document.querySelector('.sl-recording .mic-btn.mic-on .mic-bars'),
     status: document.querySelector('.sp-sr[role=status]')?.textContent ?? '',
   }))
+  await wait(200) // the colour change is a short transition
+  const colour = await litColour(page, '.st-stimulus .ls-lit')
   return {
-    live, button: { idle, on },
-    /** Says the final words, waits for the review, and returns the line's audio played after the attempt (or null). */
-    finish: async () => {
+    live, colour, button: { idle, on },
+    /**
+     * Says the final words, waits for the review, and returns the audio played after the attempt (or null). `expectNone`
+     * (a right attempt): waits a while and returns the first speech heard anyway (null = silent, as it should be).
+     */
+    finish: async (expectNone = false) => {
       const from = await page.evaluate(() => window.__tl.length)
       await say(page, [final], true)
       await page.waitForSelector('.sl-review', { timeout: 20000 })
+      if (expectNone) return (await heardSince(page, from, 1800))[0] ?? null
       return played(page, from)
     },
   }
@@ -177,6 +191,48 @@ async function played(page, from) {
   await page.waitForFunction((i) => window.__tl.slice(i).some((e) => e.k === 'clip' || e.k === 'word' || e.k === 'tts'), { timeout: 4000 }, from).catch(() => {})
   return page.evaluate((i) => window.__tl.slice(i).find((e) => e.k === 'clip' || e.k === 'word' || e.k === 'tts') ?? null, from)
 }
+
+/**
+ * The round's boxes (width x height): the stack, the card on top, the face on show (front before it turns, back once
+ * turned) and the peeking card right behind it. Rounded to 0.1 px.
+ */
+const cardBox = (page) => page.evaluate(() => {
+  const r = (el) => { const b = el?.getBoundingClientRect(); return b ? [Math.round(b.width * 10) / 10, Math.round(b.height * 10) / 10] : null }
+  const cardEl = document.querySelector('.sw-card')
+  const turned = cardEl?.classList.contains('sw-turned')
+  return {
+    stack: r(document.querySelector('.sw-stack')), card: r(cardEl), face: r(cardEl?.querySelector(turned ? '.sw-back' : '.sw-front')),
+    turned: !!turned, phase: document.querySelector('.sw')?.dataset.phase ?? '',
+  }
+})
+
+/** Every recorded state has the same stack, card and face box as the first, and the card is min(300, viewport - 72) x 180. */
+function sameBoxes(boxes, viewport) {
+  const near = (a, b) => !!a && !!b && Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1
+  const want = [Math.min(300, viewport - 72), 180]
+  const first = boxes[0]
+  const bad = boxes.filter((b) => !near(b.card, want) || !near(b.face, want) || !near(b.stack, first?.stack) || !near(b.card, first?.card))
+  return { ok: boxes.length > 0 && bad.length === 0, want, states: boxes.length, bad: bad.length ? bad : undefined, first }
+}
+
+/** Waits `ms` and returns the speech logged since `from` (none expected after a right attempt). */
+async function heardSince(page, from, ms = 1600) {
+  await wait(ms)
+  return page.evaluate((i) => window.__tl.slice(i).filter((e) => e.k === 'clip' || e.k === 'word' || e.k === 'tts'), from)
+}
+
+/** The computed colour of the first element matching `sel`, and of the app's "right" colour (var(--good)) in the same place. */
+const litColour = (page, sel) => page.evaluate((sel) => {
+  const el = document.querySelector(sel)
+  if (!el) return null
+  const probe = document.createElement('span')
+  probe.style.color = 'var(--good)'
+  el.parentElement.appendChild(probe)
+  const good = getComputedStyle(probe).color
+  probe.remove()
+  const accent = (() => { const p = document.createElement('span'); p.style.color = 'var(--accent)'; el.parentElement.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return c })()
+  return { lit: getComputedStyle(el).color, good, accent }
+}, sel)
 
 export async function speakMore() {
   const T = env.target
@@ -204,6 +260,9 @@ export async function speakMore() {
   const round = { id: 'speak-words:e2e', type: 'speak-words', phase: 'vocab', attempt: 0, words: words.slice(0, 5) }
   const perfectRound = { id: 'speak-words:e2e-perfect', type: 'speak-words', phase: 'vocab', attempt: 0, words: words.slice(5, 8).length === 3 ? words.slice(5, 8) : words.slice(0, 3) }
   for (const s of [classic, hidden, reveal]) s.type = 'speak-line'
+  const ww = words[words.length > 8 ? 8 : words.length - 1]
+  const wordStep = { id: 'speak-line:e2e-word', type: 'speak-line', phase: 'speak', attempt: 0, lineId: `word:${ww.wordId}`, wordId: ww.wordId, hanzi: ww.hanzi, pinyin: ww.pinyin, english: ww.english, hidden: true }
+  const readStep = { ...base, id: 'speak-line:e2e-read', type: 'speak-line', read: true }
   const hanziOf = (s) => [...s].filter((c) => HAN.test(c)).join('')
   const firstWord = line.segs.find((s) => !isPunct(s.h)).h
 
@@ -212,18 +271,19 @@ export async function speakMore() {
   await installSpeech(page)
   await recordTimeline(page)
   try {
-    await injectSteps(page, T, [classic, hidden, reveal, round, perfectRound])
+    await injectSteps(page, T, [classic, hidden, reveal, wordStep, readStep, round, perfectRound])
 
     // ---- A. live words on a classic speak-line ----
     const a = await speakLine(page, hanziOf(line.hanzi).slice(0, 2), line.hanzi)
     check('A live words: while recording, the characters heard so far light up (2), none is marked missed', a.live.recording && a.live.lit >= 2 && a.live.missed === 0, JSON.stringify(a.live))
+    check('A live words: the characters heard so far are GREEN (the app\'s "right" colour, not the red accent)', !!a.colour && a.colour.lit === a.colour.good && a.colour.lit !== a.colour.accent, JSON.stringify(a.colour))
     check('A live words: the microphone button shows moving level bars while recording', a.live.wave, JSON.stringify(a.live))
     check('A live words: screen readers hear how many characters were heard', /2 of \d+ characters heard/.test(a.live.status), a.live.status)
     check('A speak-line: the shared microphone button, "Record" then "Stop recording" with five level bars, 44 px+',
       a.button.idle.shared && a.button.idle.label === 'Record' && a.button.idle.h >= 44 && a.button.on.label === 'Stop recording' && a.button.on.bars === 5, JSON.stringify(a.button))
     await darkShot(page, 'speak-mic-button-390-dark')
-    const aPlayed = await a.finish()
-    check('A speak-line: the line is played once the attempt is judged', !!aPlayed, JSON.stringify(aPlayed))
+    const aPlayed = await a.finish(true)
+    check('A speak-line: a RIGHT attempt plays nothing after it (only the right sound)', !aPlayed, JSON.stringify(aPlayed))
     const aRev = await page.evaluate(() => ({ tier: document.querySelector('.sl-review')?.dataset.tier ?? '', heard: document.querySelectorAll('.sp-heard').length, perfect: document.querySelector('.ls-perfect')?.textContent ?? '' }))
     check('A live words: the final check is unchanged (every character heard) and the verdict is a pass or Perfect', aRev.heard >= 5 && /perfect|pass/.test(aRev.tier), JSON.stringify(aRev))
     await page.$eval('.sl-submit', (b) => b.click())
@@ -245,10 +305,11 @@ export async function speakMore() {
       bBefore.prompt === 'Repeat after me' && bBefore.blanks === wantBlanks && bBefore.leaks === 0 && !bBefore.english && /Show text\s*\(no XP\)/.test(bBefore.reveal), JSON.stringify({ ...bBefore, wantBlanks }))
     const b = await speakLine(page, firstWord, line.hanzi)
     check('B Repeat after me: the first word fills its blank live while speaking', b.live.full >= 1 && b.live.blanks === wantBlanks && b.live.missed === 0, JSON.stringify(b.live))
+    check('B Repeat after me: the characters filled in are green', !!b.colour && b.colour.lit === b.colour.good, JSON.stringify(b.colour))
     await darkShot(page, 'speak-repeat-mid-390-dark')
     check('B Repeat after me: the same shared microphone button', b.button.idle.shared && b.button.on.label === 'Stop recording', JSON.stringify(b.button))
-    const bPlayed = await b.finish()
-    check('B Repeat after me: the line is played once the attempt is judged', !!bPlayed, JSON.stringify(bPlayed))
+    const bPlayed = await b.finish(true)
+    check('B Repeat after me: a right attempt plays nothing after it', !bPlayed, JSON.stringify(bPlayed))
     const bRev = await page.evaluate(() => ({ english: !!document.querySelector('.st-stimulus .st-english'), hidden: !!document.querySelector('.ls-hidden'), line: document.querySelector('.st-stimulus .st-hanzi')?.textContent ?? '' }))
     check('B Repeat after me: the review reveals the line and its English', bRev.english && !bRev.hidden && bRev.line.length > 0, JSON.stringify(bRev))
     await page.$eval('.sl-submit', (x) => x.click())
@@ -266,12 +327,68 @@ export async function speakMore() {
     const shown = await page.evaluate(() => ({ text: document.querySelector('.st-stimulus .ls-revealed')?.textContent ?? '', note: document.querySelector('.sl-revealed')?.textContent ?? '' }))
     check('B Show text: the line is revealed with the "no XP" note', shown.text === line.hanzi && /no XP/.test(shown.note), JSON.stringify(shown))
     const b2 = await speakLine(page, firstWord, line.hanzi)
-    await b2.finish()
+    await b2.finish(true)
     await page.$eval('.sl-submit', (x) => x.click())
     await page.waitForSelector('.gl-sheet', { timeout: 6000 })
     await wait(300)
     const b2Res = await lastResult(page, T, reveal.id)
     check('B Show text: the answer is graded but earns no XP (hint used)', b2Res && b2Res.stepId === reveal.id && b2Res.xp === 0 && b2Res.hintsUsed === true, JSON.stringify(b2Res))
+    await page.$eval('.gl-sheet .gl-continue', (x) => x.click())
+
+    // ---- D. Repeat after me for a WORD ----
+    await page.waitForSelector('.sl-word .ls-hidden.ls-word', { timeout: 8000 })
+    const dBefore = await page.evaluate((h) => {
+      const st = document.querySelector('.sl-word .st-stimulus')
+      return { prompt: document.querySelector('.st-prompt')?.textContent ?? '', kind: document.querySelector('.sl')?.dataset.kind ?? '', blanks: st.querySelectorAll('.ls-blank').length,
+        leaks: [...h].filter((c) => st.innerText.includes(c)).length, english: !!st.querySelector('.st-english'), reveal: !!document.querySelector('[data-testid=show-text]') }
+    }, wordStep.hanzi)
+    check('D word Repeat after me: "Repeat after me", one blank per character, the word not on screen, "Show text (no XP)"',
+      dBefore.prompt === 'Repeat after me' && dBefore.kind === 'word' && dBefore.blanks === [...wordStep.hanzi].length && dBefore.leaks === 0 && !dBefore.english && dBefore.reveal, JSON.stringify({ ...dBefore, word: wordStep.hanzi }))
+    const d = await speakLine(page, wordStep.hanzi.slice(0, 1), wordStep.hanzi)
+    check('D word Repeat after me: the first character fills in live, green', d.live.full >= 1 && !!d.colour && d.colour.lit === d.colour.good, JSON.stringify({ live: d.live, colour: d.colour }))
+    await darkShot(page, 'speak-word-repeat-mid-390-dark')
+    const dPlayed = await d.finish(true)
+    check('D word Repeat after me: a right attempt plays nothing after it', !dPlayed, JSON.stringify(dPlayed))
+    const dRev = await page.evaluate(() => ({
+      hanzi: document.querySelector('.st-stimulus .st-hanzi')?.textContent ?? '', pinyin: !!document.querySelector('.st-stimulus [lang="zh-Latn-pinyin"], .st-stimulus [lang="zh-Bopo"]'),
+      english: document.querySelector('.st-stimulus .st-english')?.textContent ?? '', hidden: !!document.querySelector('.ls-hidden'),
+    }))
+    check('D word Repeat after me: the review reveals the hanzi, pinyin and English', dRev.hanzi === wordStep.hanzi && dRev.pinyin && dRev.english.length > 0 && !dRev.hidden, JSON.stringify(dRev))
+    await page.$eval('.sl-submit', (x) => x.click())
+    await page.waitForSelector('.gl-sheet', { timeout: 6000 })
+    const dRes = await lastResult(page, T, wordStep.id)
+    check('D word Repeat after me: graded like a speak-line, a pass earns XP', dRes && dRes.stepId === wordStep.id && dRes.xp > 0, JSON.stringify(dRes))
+    await wait(300)
+    await page.$eval('.gl-sheet .gl-continue', (x) => x.click())
+
+    // ---- E. Read this sentence aloud ----
+    await page.waitForSelector('.sl-read', { timeout: 8000 })
+    const eFrom = await page.evaluate(() => window.__tl.length)
+    const eBefore = await page.evaluate(() => {
+      const st = document.querySelector('.sl-read .st-stimulus')
+      return { prompt: document.querySelector('.st-prompt')?.textContent ?? '', kind: document.querySelector('.sl')?.dataset.kind ?? '', hanzi: st.querySelector('.ls-line')?.textContent ?? '',
+        pinyin: !!st.querySelector('[lang="zh-Latn-pinyin"], [lang="zh-Bopo"]'), english: !!st.querySelector('.st-english'),
+        toggle: document.querySelector('.sl-pinyin-toggle')?.textContent ?? '', play: document.querySelectorAll('.sl-listen button').length }
+    })
+    check('E Read aloud: "Read this sentence aloud", the hanzi only (no pinyin, no English), "Show pinyin", ▶ buttons',
+      eBefore.prompt === 'Read this sentence aloud' && eBefore.kind === 'read' && eBefore.hanzi === line.hanzi && !eBefore.pinyin && !eBefore.english && eBefore.toggle === 'Show pinyin' && eBefore.play === 2, JSON.stringify(eBefore))
+    const eAuto = await heardSince(page, eFrom, 1200)
+    check('E Read aloud: nothing plays by itself (the learner reads it)', eAuto.length === 0, JSON.stringify(eAuto))
+    await darkShot(page, 'speak-read-aloud-390-dark')
+    await page.$eval('.sl-pinyin-toggle', (x) => x.click())
+    const eShown = await page.evaluate(() => ({ pinyin: !!document.querySelector('.sl-read .st-stimulus [lang="zh-Latn-pinyin"], .sl-read .st-stimulus [lang="zh-Bopo"]'), pressed: document.querySelector('.sl-pinyin-toggle')?.getAttribute('aria-pressed') }))
+    check('E Read aloud: "Show pinyin" shows the reading (a toggle)', eShown.pinyin && eShown.pressed === 'true', JSON.stringify(eShown))
+    const e = await speakLine(page, hanziOf(line.hanzi).slice(0, 1), '蘋果香蕉西瓜')
+    check('E Read aloud: the characters heard so far are green', !!e.colour && e.colour.lit === e.colour.good, JSON.stringify(e.colour))
+    const ePlayed = await e.finish()
+    check('E Read aloud: a WRONG attempt plays the line after it', !!ePlayed, JSON.stringify(ePlayed))
+    const eRev = await page.evaluate(() => ({ english: document.querySelector('.st-stimulus .st-english')?.textContent ?? '', tier: document.querySelector('.sl-review')?.dataset.tier ?? '' }))
+    check('E Read aloud: the review shows the English, not a pass', eRev.english === line.english && eRev.tier !== 'perfect' && eRev.tier !== 'pass', JSON.stringify(eRev))
+    await page.$eval('.sl-submit', (x) => x.click())
+    await page.waitForSelector('.gl-sheet', { timeout: 6000 })
+    const eRes = await lastResult(page, T, readStep.id)
+    check('E Read aloud: showing the pinyin is free (no hint counted)', eRes && eRes.stepId === readStep.id && !eRes.hintsUsed, JSON.stringify(eRes))
+    await wait(300)
     await page.$eval('.gl-sheet .gl-continue', (x) => x.click())
 
     // ---- C. Say it in Chinese: a stack; right; close, skip, wrong -> back; right; comebacks: right, skip, wrong ----
@@ -297,40 +414,54 @@ export async function speakMore() {
       const e = await played(page, from)
       check(`C ${what}: the word is played after the attempt`, !!e, JSON.stringify(e))
     }
-    /** The card's and both faces' sizes (the faces measured when flat: the front before turning, the back once turned). */
-    const sizes = () => page.evaluate(() => {
-      const r = (sel) => { const b = document.querySelector(sel)?.getBoundingClientRect(); return b ? [Math.round(b.width * 10) / 10, Math.round(b.height * 10) / 10] : null }
-      return { card: r('.sw-card'), front: r('.sw-card .sw-front'), back: r('.sw-card .sw-back') }
-    })
+    const nothingPlayed = async (from, what) => {
+      const e = await heardSince(page, from, 1300)
+      check(`C ${what}: a RIGHT attempt plays nothing after it (only the right sound)`, e.length === 0, JSON.stringify(e))
+    }
+    // The card is a fixed box in EVERY state: the stack, the card and the face on show (the front before turning, the back once turned).
+    const boxes = []
+    const box = async (state) => {
+      await wait(500) // any turn is over
+      boxes.push({ state, ...(await cardBox(page)) })
+    }
+    const turnedFace = () => page.evaluate(() => ({
+      hanzi: document.querySelector('.sw-card .sw-back .sw-hanzi')?.textContent ?? '',
+      pinyin: !!document.querySelector('.sw-card .sw-back [lang="zh-Latn-pinyin"], .sw-card .sw-back [lang="zh-Bopo"]'),
+      mark: document.querySelector('.sw-card .sw-back .sw-mark')?.textContent ?? '',
+    }))
     const startsBefore = await page.evaluate(() => window.__speechStarts)
     const c0 = await card()
     check('C round: "Say it in Chinese", the first card shows the English, nothing turned', c0.prompt === 'Say it in Chinese' && c0.english === round.words[0].english && !c0.turned && c0.index === 0, JSON.stringify(c0))
     check('C stack: five cards, two peeking out behind the one on top', c0.left === 5 && c0.peeks === 2, JSON.stringify(c0))
     check('C round: one skip only (the "↻ Skip" next to the microphone, no "Skip this one" link)', c0.skips === 1 && c0.links === 0, JSON.stringify(c0))
-    const before = await sizes()
+    await box('idle')
     await page.$eval('.sw-mic', (x) => x.click())
     await page.waitForFunction(() => document.querySelector('.sw-mic')?.getAttribute('aria-pressed') === 'true', { timeout: 3000 })
     const micOn = await page.$eval('.sw-mic', (b) => ({ shared: b.classList.contains('mic-btn'), bars: b.querySelector('.mic-bars')?.dataset.live ?? '' }))
     check('C round: the microphone is the shared button, bouncing bars while listening', micOn.shared && micOn.bars === 'bounce', JSON.stringify(micOn))
+    await box('listening')
+    await darkShot(page, 'speak-words-listening-390-dark')
     let from = await mark()
     await say(page, round.words[0].hanzi)
     await page.waitForSelector('.sw-card.sw-turned.sw-right', { timeout: 3000 })
-    await wait(550) // the turn is over
-    const after = await sizes()
-    const same = (a, b) => !!a && !!b && Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1
-    check('C card size: identical before and after it turns over (card, front face = back face)', same(before.card, after.card) && same(before.front, after.back) && same(before.card, before.front), JSON.stringify({ before, after }))
+    await box('flipped right')
     const c1 = await card()
-    check('C card 1 (said right): turns over green, "Right!"', c1.right && c1.mark === 'Right!' && /Right!/.test(c1.status), JSON.stringify(c1))
-    await darkShot(page, 'speak-words-flipped-390-dark')
-    await wordPlayed(from, 'card 1 (right)')
+    const f1 = await turnedFace()
+    check('C card 1 (said right): turns over green to the Chinese + pinyin, "Right!"', c1.right && c1.mark === 'Right!' && /Right!/.test(c1.status) && f1.hanzi === round.words[0].hanzi && f1.pinyin, JSON.stringify({ c1, f1 }))
+    await darkShot(page, 'speak-words-flipped-right-390-dark')
+    await nothingPlayed(from, 'card 1 (right)')
 
     await nextCard(1)
     from = await mark()
     await say(page, near ?? 'mmm不對')
     await page.waitForFunction(() => document.querySelector('.sw')?.dataset.phase === 'later', { timeout: 3000 })
+    await box(near ? 'flipped near (comes back)' : 'flipped wrong (comes back)')
     const c2a = await card()
-    check(`C card 2 (${near ? 'sound-alike' : 'wrong'} first): amber, not turned, "${near ? 'Almost! ' : ''}We'll come back to this one", to the back of the stack`,
-      c2a.later && !c2a.turned && (near ? /^Almost! We'll come back to this one/.test(c2a.status) : /^We'll come back to this one/.test(c2a.status)) && c2a.left === 5, JSON.stringify(c2a))
+    const f2 = await turnedFace()
+    check(`C card 2 (${near ? 'sound-alike' : 'wrong'} first): TURNS OVER amber to the Chinese + pinyin, "${near ? 'Almost! ' : ''}We'll come back to this one", to the back of the stack`,
+      c2a.later && c2a.turned && f2.hanzi === round.words[1].hanzi && f2.pinyin && f2.mark === (near ? 'Almost!' : 'Not quite')
+      && (near ? /^Almost! We'll come back to this one/.test(c2a.status) : /^We'll come back to this one/.test(c2a.status)) && c2a.left === 5, JSON.stringify({ c2a, f2 }))
+    await darkShot(page, 'speak-words-flipped-wrong-390-dark')
     await wordPlayed(from, 'card 2 (first miss, goes to the back)')
 
     await nextCard(2)
@@ -338,8 +469,10 @@ export async function speakMore() {
     from = await mark()
     await page.$eval('.sw-skip', (x) => x.click())
     await page.waitForFunction(() => document.querySelector('.sw')?.dataset.phase === 'later', { timeout: 3000 })
+    await box('flipped skipped (comes back)')
     const c3 = await card()
-    check('C card 3 (skipped first): not turned, "We\'ll come back to this one"', c3.later && !c3.turned && /^We'll come back to this one/.test(c3.status), JSON.stringify(c3))
+    const f3 = await turnedFace()
+    check('C card 3 (skipped first): turns over amber with the answer, "Skipped", "We\'ll come back to this one"', c3.later && c3.turned && f3.hanzi === round.words[2].hanzi && f3.mark === 'Skipped' && /^We'll come back to this one/.test(c3.status), JSON.stringify({ c3, f3 }))
     await wordPlayed(from, 'card 3 (skipped, goes to the back)')
 
     await nextCard(3)
@@ -354,6 +487,7 @@ export async function speakMore() {
 
     // The three missed words come back, in the order they were missed; this attempt decides.
     await nextCard(1, true)
+    await box('comeback')
     const back1 = await card()
     check('C comeback: card 2 is back after the others ("Back for one more try"), the stack has shrunk to 3', back1.english === round.words[1].english && back1.count === 'Back for one more try' && back1.left === 3 && back1.peeks === 2, JSON.stringify(back1))
     from = await mark()
@@ -361,12 +495,13 @@ export async function speakMore() {
     await page.waitForSelector('.sw-card.sw-turned.sw-right', { timeout: 3000 })
     const cb1 = await card()
     check('C comeback card 2 (right): turns green with "2nd try"', cb1.right && /2nd try/.test(cb1.mark), JSON.stringify(cb1))
-    await wordPlayed(from, 'comeback card 2 (right)')
+    await nothingPlayed(from, 'comeback card 2 (right)')
 
     await nextCard(2, true)
     from = await mark()
     await page.$eval('.sw-skip', (x) => x.click())
     await page.waitForSelector('.sw-card.sw-turned.sw-miss', { timeout: 3000 })
+    await box('flipped missed (skipped again)')
     const cb2 = await card()
     check('C comeback card 3 (skipped again): turns over with the answer, "Skipped", one card peeking', cb2.miss && cb2.mark === 'Skipped' && cb2.peeks === 1, JSON.stringify(cb2))
     await wordPlayed(from, 'comeback card 3 (skipped)')
@@ -377,9 +512,12 @@ export async function speakMore() {
     from = await mark()
     await say(page, '蘋果香蕉')
     await page.waitForSelector('.sw-card.sw-turned.sw-miss', { timeout: 3000 })
+    await box('flipped missed (wrong again)')
     const cb3 = await card()
     check('C comeback card 4 (wrong again): missed', cb3.miss && cb3.mark === 'Missed', JSON.stringify(cb3))
     await wordPlayed(from, 'comeback card 4 (wrong)')
+    const sizeOk = sameBoxes(boxes, 390)
+    check('C card size at 390: the stack, the card and the face on show are the same fixed box in every state (300 x 180)', sizeOk.ok, JSON.stringify(sizeOk))
     await page.waitForSelector('.sw-summary', { timeout: 6000 })
     await page.waitForSelector('.gl-sheet', { timeout: 6000 })
     const sum = await page.evaluate(() => ({
@@ -432,8 +570,8 @@ export async function speakMore() {
   }
   await page.close()
 
-  // ---- Chinese interface, 320 px ----
-  const zh = await newPage(ctx, { width: 320, height: 640, tag: 'SPEAK+ZH' })
+  // ---- Chinese interface, 320 px (full motion: the card sizes are measured with the real 3D turn too) ----
+  const zh = await newPage(ctx, { width: 320, height: 640, tag: 'SPEAK+ZH', reduceMotion: false })
   await installSpeech(zh, { uiLang: 'zh-TW' })
   try {
     await injectSteps(zh, T, [hidden, round], { zh: true })
@@ -446,6 +584,29 @@ export async function speakMore() {
     const r = await zh.evaluate(() => ({ prompt: document.querySelector('.st-prompt')?.textContent ?? '', status: document.querySelector('.sw-status')?.textContent ?? '', skip: document.querySelector('.sw-skip')?.textContent ?? '', count: document.querySelector('.sw-count')?.textContent ?? '' }))
     const ro = await noOverflow(zh)
     check('ZH Say it in Chinese: "用中文說出來", status, skip and count in Chinese, no overflow at 320', r.prompt === '用中文說出來' && /麥克風/.test(r.status) && /跳過/.test(r.skip) && /第 1 個詞/.test(r.count) && !ro, JSON.stringify({ r, ro }))
+    // The card is the same fixed box at 320 too, in every state (idle, listening, flipped right, flipped amber: skipped / wrong).
+    const boxes = []
+    const box = async (state) => { await wait(500); boxes.push({ state, ...(await cardBox(zh)) }) }
+    const asking = (i) => zh.waitForFunction((i) => Number(document.querySelector('.sw')?.dataset.index) === i && document.querySelector('.sw')?.dataset.phase === 'asking' && document.querySelector('.sw')?.dataset.hearing === 'true', { timeout: 9000 }, i)
+    await box('idle')
+    await zh.$eval('.sw-mic', (x) => x.click())
+    await zh.waitForFunction(() => document.querySelector('.sw-mic')?.getAttribute('aria-pressed') === 'true', { timeout: 3000 })
+    await box('listening')
+    await say(zh, round.words[0].hanzi)
+    await zh.waitForSelector('.sw-card.sw-turned.sw-right', { timeout: 3000 })
+    await box('flipped right')
+    await asking(1)
+    await zh.$eval('.sw-skip', (x) => x.click())
+    await zh.waitForFunction(() => document.querySelector('.sw')?.dataset.phase === 'later', { timeout: 3000 })
+    await box('flipped skipped')
+    await asking(2)
+    await say(zh, '蘋果香蕉')
+    await zh.waitForFunction(() => document.querySelector('.sw')?.dataset.phase === 'later', { timeout: 3000 })
+    await box('flipped wrong')
+    const z = sameBoxes(boxes, 320)
+    check('C card size at 320: the same fixed box in every state (248 x 180)', z.ok, JSON.stringify(z))
+    const zo = await noOverflow(zh)
+    check('C round at 320: no horizontal overflow with the card turned', !zo, JSON.stringify(zo))
   } catch (e) {
     await zh.screenshot({ path: resolve(ARTIFACTS, 'speak-more-zh-FAIL.png') }).catch(() => {})
     check('speaking (Chinese): the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
@@ -456,6 +617,7 @@ export async function speakMore() {
   // (its own context: the Chinese page above switched this one's interface language)
   const pctx = await env.browser.createBrowserContext()
   await practiceRound(pctx)
+  await practiceKinds(pctx)
   await pctx.close()
   await ctx.close()
   const mine = errors.slice(errorsBefore)
@@ -499,6 +661,85 @@ async function practiceRound(ctx) {
   } catch (e) {
     await page.screenshot({ path: resolve(ARTIFACTS, 'speak-more-practice-FAIL.png') }).catch(() => {})
     check('practice Speaking round: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
+  }
+  await page.close()
+}
+
+/** Practice -> Speaking with the given kinds (window.__TCT_SPEAK_MODE__, lib/speech/speakMix.ts), on the target lesson. */
+async function openSpeaking(ctx, modes, tag) {
+  const page = await newPage(ctx, { tag, speakMix: true })
+  await page.evaluateOnNewDocument((m) => { window.__TCT_SPEAK_MODE__ = m }, modes)
+  await installSpeech(page)
+  await recordTimeline(page)
+  await page.goto(env.base + '/', { waitUntil: page.__fast ? 'load' : 'networkidle0' })
+  await page.waitForSelector('.home[data-ready]')
+  await page.evaluate((id) => {
+    const s = JSON.parse(localStorage.getItem('tctrainer.settings') || '{}')
+    localStorage.setItem('tctrainer.settings', JSON.stringify({ ...s, activeLessons: [id], autoplay: false }))
+  }, env.target.id)
+  await page.reload({ waitUntil: 'load' })
+  await page.waitForSelector('.home[data-ready]')
+  await seedReturning(page)
+  await page.waitForSelector('.exercise-list')
+  await page.waitForFunction(() => [...document.querySelectorAll('button.exercise')].some((b) => b.textContent.includes('Speaking') && !b.disabled), { timeout: 15000 })
+  await page.evaluate(() => [...document.querySelectorAll('button.exercise')].find((b) => b.textContent.includes('Speaking')).click())
+  await page.waitForSelector('.review', { timeout: 15000 })
+  return page
+}
+
+/** The new kinds are reachable in Practice -> Speaking: "Repeat after me" for a word, and "Read this sentence aloud". */
+async function practiceKinds(ctx) {
+  // A word card as "Repeat after me": its audio plays, one blank per character.
+  let page = await openSpeaking(ctx, { word: 'repeat', sentence: 'read' }, 'SPEAK+PW')
+  try {
+    await page.waitForSelector('.speak-repeat .sl-word', { timeout: 15000 })
+    const w = await page.evaluate(() => {
+      const st = document.querySelector('.speak-repeat .st-stimulus')
+      return { kind: document.querySelector('.speak-repeat .sl')?.dataset.kind ?? '', prompt: document.querySelector('.speak-repeat .st-prompt')?.textContent ?? '',
+        blanks: st?.querySelectorAll('.ls-blank').length ?? 0, hanzi: [...(st?.innerText ?? '')].filter((c) => /[㐀-鿿]/.test(c)).length,
+        word: document.querySelector('.card-tags')?.dataset.word ?? '', record: !!document.querySelector('.speak-repeat .sl-record.mic-btn'), show: !!document.querySelector('.speak-repeat [data-testid=show-text]') }
+    })
+    const word = WORDS().find((x) => x.id === w.word)
+    check('practice Speaking: a word card as "Repeat after me" (one blank per character, no hanzi on screen, the shared mic, Show text)',
+      w.kind === 'word' && w.prompt === 'Repeat after me' && !!word && w.blanks === [...written(word)].length && w.hanzi === 0 && w.record && w.show, JSON.stringify(w))
+    // Say it wrong: the word plays after the attempt, the review reveals it, Next rates the card.
+    const from = await page.evaluate(() => window.__tl.length)
+    await page.$eval('.speak-repeat .sl-record', (b) => b.click())
+    await page.waitForSelector('.speak-repeat .sl-recording', { timeout: 8000 })
+    await say(page, ['蘋果香蕉西瓜'], true)
+    await page.waitForSelector('.speak-repeat .sl-review', { timeout: 20000 })
+    const e = await played(page, from)
+    check('practice Speaking word Repeat after me: a wrong attempt plays the word after it', !!e && e.k !== 'clip', JSON.stringify(e))
+    const rev = await page.evaluate(() => ({ hanzi: document.querySelector('.speak-repeat .st-stimulus .st-hanzi')?.textContent ?? '', english: document.querySelector('.speak-repeat .st-english')?.textContent ?? '' }))
+    check('practice Speaking word Repeat after me: the review shows the word and its English', rev.hanzi.length > 0 && rev.english.length > 0, JSON.stringify(rev))
+  } catch (e) {
+    await page.screenshot({ path: resolve(ARTIFACTS, 'speak-more-practice-word-FAIL.png') }).catch(() => {})
+    check('practice Speaking word Repeat after me: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
+  }
+  await page.close()
+
+  // A sentence as "Read this sentence aloud" (after the word cards, answered here with "Show answer" + Yes).
+  page = await openSpeaking(ctx, { word: 'say', sentence: 'read' }, 'SPEAK+PR')
+  try {
+    for (let i = 0; i < 80; i++) {
+      if (await exists(page, '.sentence-card .sl') || await exists(page, '.review-done')) break
+      if (await exists(page, '.review .card-front')) {
+        await page.evaluate(() => [...document.querySelectorAll('.continue button, .next-area button, button')].find((b) => /Show answer/.test(b.textContent))?.click())
+        await page.waitForSelector('.answer-yes', { timeout: 8000 })
+        await page.click('.answer-yes')
+      }
+      await wait(250)
+    }
+    const r = await page.evaluate(() => {
+      const st = document.querySelector('.sentence-card .st-stimulus')
+      return { kind: document.querySelector('.sentence-card .sl')?.dataset.kind ?? '', prompt: document.querySelector('.sentence-card .st-prompt')?.textContent ?? '',
+        hanzi: st?.querySelector('.ls-line')?.textContent ?? '', pinyin: !!st?.querySelector('[lang="zh-Latn-pinyin"], [lang="zh-Bopo"]'), english: !!st?.querySelector('.st-english'),
+        toggle: !!document.querySelector('.sentence-card .sl-pinyin-toggle') }
+    })
+    check('practice Speaking: a sentence as "Read this sentence aloud" (hanzi only, "Show pinyin")', r.kind === 'read' && r.prompt === 'Read this sentence aloud' && r.hanzi.length >= 2 && !r.pinyin && !r.english && r.toggle, JSON.stringify(r))
+  } catch (e) {
+    await page.screenshot({ path: resolve(ARTIFACTS, 'speak-more-practice-read-FAIL.png') }).catch(() => {})
+    check('practice Speaking Read aloud: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
   }
   await page.close()
 }

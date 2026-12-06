@@ -615,6 +615,12 @@ export const SPEAK_MORE = L({
   micProblem: "Couldn't listen. Check that this site may use the microphone, or say the word and show the answer.",
   playWord: 'Play the word',
   roundTag: 'say it',
+  almost: 'Almost!',
+  notQuite: 'Not quite',
+  readPrompt: 'Read this sentence aloud',
+  showPinyin: 'Show pinyin',
+  hidePinyin: 'Hide pinyin',
+  hiddenWord: (chars: number, heard: number) => `Hidden word of ${chars} ${s(chars, 'character', 'characters')}. ${heard} heard so far.`,
 } as const, {
   repeatPrompt: '跟著我說',
   hiddenLine: (words: number, heard: number) => `隱藏的句子，共 ${words} 個詞，已經聽到 ${heard} 個。`,
@@ -652,4 +658,10 @@ export const SPEAK_MORE = L({
   micProblem: '無法收音。請確認這個網站可以使用麥克風，或把詞說出來再看答案。',
   playWord: '播放這個詞',
   roundTag: '說說看',
+  almost: '差一點！',
+  notQuite: '還不對',
+  readPrompt: '把這句話念出來',
+  showPinyin: '顯示拼音',
+  hidePinyin: '隱藏拼音',
+  hiddenWord: (chars: number, heard: number) => `隱藏的詞，共 ${chars} 個字，已經聽到 ${heard} 個。`,
 })

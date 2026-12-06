@@ -474,8 +474,13 @@ describe('buildPlan: speak block', () => {
     const lens = [9, 3, 2, 5, 1, 4, 17]
     lesson.dialogues[0].lines = lens.map((n, i) => line(`d1-${i + 1}`, [seg('字'.repeat(n), 'x')], i === 3 ? { practice: false } : {}))
     lesson.dialogues[0].lines.push(line('d1-9', [seg('字字', 'x')]))
-    const sp = buildPlan(lesson, ctx(1)).filter((s) => s.type === 'speak-line')
-    expect(sp.map((s) => (s.type === 'speak-line' ? s.hanzi.length : 0)).sort((a, b) => a - b)).toEqual([2, 3, 4, 9])
+    const sp = buildPlan(lesson, ctx(1)).filter((s): s is SpeakStep => s.type === 'speak-line')
+    // Four slots; one of them is a new word's "Repeat after me" (lib/speech/speakMix.ts speakVariants), the rest are lines.
+    const lines = sp.filter((s) => !s.wordId)
+    expect(sp).toHaveLength(4)
+    expect(lines).toHaveLength(3)
+    expect(new Set(lines.map((s) => s.lineId)).size).toBe(3)
+    for (const s of lines) expect([2, 3, 4, 9]).toContain(s.hanzi.length)
   })
 
   it('respects speakLines', () => {
@@ -498,6 +503,8 @@ const speakAt = (p: PlanStep[]) => p.flatMap((s, i) => (s.type === 'speak-line' 
  * its note's card (its drills come right after the card). -1: the line is used by no step.
  */
 function anchorOf(p: PlanStep[], s: SpeakStep): number {
+  // A word's "Repeat after me": after the card that introduced the word.
+  if (s.wordId) return p.findIndex((x) => x.type === 'intro-vocab' && x.wordIds.includes(s.wordId!))
   const g = /^(.+)-ex\d+$/.exec(s.lineId)
   if (g) return p.findIndex((x) => x.type === 'intro-grammar' && x.grammarId === g[1])
   return p.findIndex((x) => x.type !== 'speak-line' && !TEACH.includes(x.type)
@@ -805,13 +812,37 @@ describe('buildPlan: the speaking mix (Repeat after me, the "Say it in Chinese" 
   const speaking = (p: PlanStep[]) => p.flatMap((s, i) => (s.type === 'speak-line' || s.type === 'speak-words' ? [i] : []))
   const rec = (seed: number, over: Partial<PlanContext> = {}) => ctx(seed, { recognizeAvailable: true, ...over })
 
-  it('hidden lines: the last 2 of 4+ lines, 1 of 3, none of 1-2; never the first', () => {
-    expect([0, 1, 2, 3, 4, 6].map(hiddenSpeakCount)).toEqual([0, 0, 0, 1, 2, 2])
+  it('the kinds: classic first, then Read aloud, a new word\'s Repeat after me, classic, and the last 2 Repeat after me (sentences)', () => {
+    expect([0, 1, 2, 3, 4, 5, 6].map(hiddenSpeakCount)).toEqual([0, 0, 1, 1, 1, 2, 2])
+    const kind = (s: SpeakStep) => (s.wordId ? 'word' : s.hidden ? 'repeat' : s.read ? 'read' : 'classic')
     for (let seed = 1; seed <= 8; seed++) {
-      const lines = buildPlan(big(), ctx(seed)).filter((s): s is SpeakStep => s.type === 'speak-line')
-      expect(lines.map((s) => !!s.hidden), `seed ${seed}`).toEqual([false, false, false, false, true, true])
+      const p = buildPlan(big(), ctx(seed))
+      const lines = p.filter((s): s is SpeakStep => s.type === 'speak-line')
+      expect(lines.map(kind), `seed ${seed}`).toEqual(['classic', 'read', 'word', 'classic', 'repeat', 'repeat'])
       // A hidden line carries its words for the blanks (the line's segs spell it).
-      for (const s of lines.filter((x) => x.hidden)) expect(s.segs?.map((g) => g.h).join('')).toBe(s.hanzi)
+      for (const s of lines.filter((x) => x.hidden && !x.wordId)) expect(s.segs?.map((g) => g.h).join('')).toBe(s.hanzi)
+      // The word: one of this lesson's words, introduced before it, hidden (one blank per character), its own audio.
+      const w = lines.find((x) => x.wordId)!
+      const word = WORDS.find((x) => x.id === w.wordId)!
+      expect(word.lesson).toBe(big().lesson)
+      expect(w.hidden).toBe(true)
+      expect(w.segs).toBeUndefined()
+      expect(w.lineId).toBe(`word:${w.wordId}`)
+      expect(w.hanzi).toMatch(/^\p{Script=Han}{1,4}$/u)
+      const at = p.indexOf(w)
+      expect(p.slice(0, at).some((s) => s.type === 'intro-vocab' && s.wordIds.includes(w.wordId!)), `seed ${seed}`).toBe(true)
+      // "Read this sentence aloud" keeps its line (a real dialogue line).
+      expect(lines.find((x) => x.read)!.lineId).not.toMatch(/^word:/)
+    }
+  })
+
+  it('with the round: the word in "Repeat after me" is not one of the round\'s words', () => {
+    for (let seed = 1; seed <= 8; seed++) {
+      const p = buildPlan(big(), rec(seed))
+      const round = p.find((s): s is Extract<PlanStep, { type: 'speak-words' }> => s.type === 'speak-words')!
+      const lines = p.filter((s): s is SpeakStep => s.type === 'speak-line')
+      expect(lines).toHaveLength(SPEAK_LINES - 1)
+      for (const w of lines.filter((x) => x.wordId)) expect(round.words.map((x) => x.hanzi)).not.toContain(w.hanzi)
     }
   })
 

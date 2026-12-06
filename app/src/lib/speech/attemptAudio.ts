@@ -1,7 +1,9 @@
-// "Play it after every attempt" (owner, 2026-12): after EVERY speaking attempt (each card attempt of the "Say it in
-// Chinese" round, a first miss that goes to the back and its comeback included; each speak-line / Repeat after me /
-// practice Speak / sentence recording, "Try again" re-records included), once the attempt is judged, the target is played
-// (the word's clip, the line's recording, or the computer voice, through the players the screens already use).
+// "Play it after every attempt that is not right" (owner, 2026-12): after EVERY speaking attempt that is not a pass (each
+// card attempt of the "Say it in Chinese" round: close, wrong, Skip, a first miss that goes to the back and a failed
+// comeback; each speak-line / Repeat after me / Read aloud / practice Speak / sentence recording that is wrong, close or
+// only partly right, "Try again" re-records included), once the attempt is judged, the target is played (the word's clip,
+// the line's recording, or the computer voice, through the players the screens already use). A RIGHT attempt plays only
+// the right sound (and the Perfect moment): `after(play, { correct: true })` schedules nothing and cancels a pending one.
 //
 // Sequencing (this module, pure apart from the injected timers):
 //  - after a right/wrong sound the target waits SPEAK_AFTER_SFX_MS (lib/lesson/answerAudio.ts), so the two never overlap;
@@ -25,7 +27,7 @@ export interface AttemptAudio {
    * Plays the target once the attempt's sound (if any) is over. Replaces a pending one. Returns false when the setting is
    * off (nothing scheduled).
    */
-  after(play: () => void, opts?: { sfx?: boolean; enabled?: boolean }): boolean
+  after(play: () => void, opts?: { sfx?: boolean; enabled?: boolean; correct?: boolean; delay?: number }): boolean
   /** Cancels a pending playback and stops one that is playing (before the microphone opens, or on moving on). */
   stop(): void
   /** A playback is scheduled and has not started yet. */
@@ -51,14 +53,15 @@ export function createAttemptAudio(stopPlayback: () => void, timers: Timers = re
     timer = null
   }
   return {
-    after(play, { sfx = false, enabled = getSettings().speakCorrect } = {}) {
+    after(play, { sfx = false, enabled = getSettings().speakCorrect, correct = false, delay } = {}) {
       cancel()
-      if (!enabled) return false
+      // A right attempt: the right sound only, the target is not played again.
+      if (!enabled || correct) return false
       timer = timers.set(() => {
         timer = null
         started = true
         try { play() } catch { /* audio is best effort */ }
-      }, attemptAudioDelay(sfx))
+      }, delay ?? attemptAudioDelay(sfx))
       return true
     },
     stop() {

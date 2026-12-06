@@ -146,13 +146,22 @@ export function afterRound<T extends WordCard>(queue: readonly T[], round: reado
  * The cards at the head of the queue that make the next "Say it in Chinese" round: consecutive speaking cards of different
  * words that have not been in a round yet and that `fits` (a word the round can ask), at most `max`; none (an empty list)
  * when fewer than `min` qualify, so the single-card exercise is used.
+ * `scan` > 0 (Practice -> Speaking with the speaking mix, lib/speech/speakMix.ts): the card on top must qualify, then the
+ * round also gathers qualifying cards from the first `scan` cards, stepping over the ones that do not (those are asked
+ * on their own afterwards, in their order).
  */
-export function roundFromQueue<T extends WordCard & { skill: string }>(queue: readonly T[], seen: ReadonlySet<string>, fits: (c: T) => boolean, min = 3, max = 5): T[] {
+export function roundFromQueue<T extends WordCard & { skill: string }>(queue: readonly T[], seen: ReadonlySet<string>, fits: (c: T) => boolean, min = 3, max = 5, scan = 0): T[] {
   const out: T[] = []
   const words = new Set<string>()
-  for (const c of queue) {
+  for (let i = 0; i < queue.length; i++) {
+    const c = queue[i]
     if (out.length >= max) break
-    if (c.skill !== 'speaking' || seen.has(c.id) || words.has(c.wordId) || !fits(c)) break
+    if (scan > 0 && i >= scan) break
+    const ok = c.skill === 'speaking' && !seen.has(c.id) && !words.has(c.wordId) && fits(c)
+    if (!ok) {
+      if (scan > 0 && i > 0) continue
+      break
+    }
     words.add(c.wordId)
     out.push(c)
   }

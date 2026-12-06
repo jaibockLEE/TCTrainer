@@ -1,20 +1,34 @@
-/* "Say it in Chinese" round (components/SpeakWordsRound.tsx): a stack of cards. The card on top turns over in 3D and keeps
-   EXACTLY its size (both faces fill one fixed-size card; long text wraps or gets smaller inside it); up to two cards peek out
-   behind it; a decided card slides away, a missed one slides to the back. Reduced motion: crossfades only.
-   transform / opacity only. */
-.sw { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; max-width: 100%; }
+/* "Say it in Chinese" round (components/SpeakWordsRound.tsx): a stack of cards. The card on top turns over in 3D after
+   every attempt (green right, amber close / wrong / skipped) and keeps EXACTLY its size; up to two cards peek out behind it;
+   a decided card slides away, a missed one slides to the back. Reduced motion: crossfades only. transform / opacity only.
+
+   A FIXED box in every state (owner, 2026-12, iPhone): the stack's width and height are explicit lengths that never depend
+   on the text around them. (Before, `.sw` was a column flex item sized to its content and the stack was `100%` of it, so
+   when the controls disappeared the card shrank to the status line: a narrow, tall "他" card, a wide "好看" one.) The card,
+   the peeks and the leaving card all use the same --sw-w / --sw-h; both faces are absolutely positioned with inset: 0; no
+   flex sizing on any of them; transforms are only for the animations. No aspect-ratio. */
+.sw { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; min-width: 0; max-width: 100%; align-self: stretch; box-sizing: border-box; }
 .sw-count { margin: 0; }
-.sw-stack { --sw-h: 180px; position: relative; width: min(300px, 100%); height: calc(var(--sw-h) + 28px); }
-.sw-card, .sw-peek, .sw-gone { position: absolute; top: 0; left: 0; width: 100%; height: var(--sw-h); }
-.sw-card { z-index: 3; perspective: 900px; animation: sw-enter 280ms cubic-bezier(.3, .7, .3, 1); }
+.sw-stack {
+  --sw-w: min(300px, calc(100vw - 72px)); --sw-h: 180px;
+  position: relative; flex: 0 0 auto; box-sizing: content-box;
+  width: var(--sw-w); min-width: var(--sw-w); max-width: var(--sw-w); height: calc(var(--sw-h) + 28px); min-height: calc(var(--sw-h) + 28px);
+}
+.sw-card, .sw-peek, .sw-gone { position: absolute; top: 0; left: 0; width: var(--sw-w); height: var(--sw-h); box-sizing: border-box; margin: 0; }
+.sw-card { z-index: 3; -webkit-perspective: 900px; perspective: 900px; animation: sw-enter 280ms cubic-bezier(.3, .7, .3, 1); }
 .sw-peek {
   border: 2px solid var(--border); border-radius: 18px; background: var(--surface); transform-origin: 50% 100%;
   transition: transform 280ms cubic-bezier(.3, .7, .3, 1), opacity 280ms;
 }
 .sw-peek-1 { z-index: 2; transform: translateY(13px) scale(0.95); background: color-mix(in srgb, var(--border) 25%, var(--surface)); }
 .sw-peek-2 { z-index: 1; transform: translateY(26px) scale(0.9); background: color-mix(in srgb, var(--border) 45%, var(--surface)); }
-.sw-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 420ms cubic-bezier(.3, .7, .3, 1); }
+.sw-inner {
+  position: absolute; inset: 0; -webkit-transform-style: preserve-3d; transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(.3, .7, .3, 1);
+}
 .sw-turned .sw-inner { transform: rotateY(180deg); }
+/* Safari hides a back face reliably only on a face with its own 3D transform. */
+.sw-front { transform: rotateY(0deg); }
 .sw-face, .sw-gone {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
   padding: 12px 16px; border: 2px solid var(--border); border-radius: 18px; background: var(--surface);
@@ -34,9 +48,10 @@
 .sw-right .sw-back, .sw-gone.sw-right { color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--surface)); }
 .sw-miss .sw-face, .sw-gone.sw-miss { border-color: var(--hard); }
 .sw-miss .sw-back, .sw-gone.sw-miss { color: var(--hard); background: color-mix(in srgb, var(--hard) 10%, var(--surface)); }
-/* A first miss: amber edge and one small nudge, nothing red; then the card goes to the back of the stack. */
-.sw-later .sw-front, .sw-gone.sw-later { border-color: var(--hard); }
-.sw-later .sw-front { animation: ls-shake 360ms ease-in-out; }
+/* A first miss: the card turns amber to the answer with one small nudge, nothing red; then it goes to the back of the stack. */
+.sw-later .sw-face, .sw-gone.sw-later { border-color: var(--hard); }
+.sw-later .sw-back, .sw-gone.sw-later { color: var(--hard); background: color-mix(in srgb, var(--hard) 10%, var(--surface)); }
+.sw-card.sw-later { animation: ls-shake 360ms ease-in-out 420ms; }
 /* The card that just left: away to the side, or down behind the stack. */
 .sw-gone { z-index: 4; pointer-events: none; }
 .sw-gone-away { animation: sw-away 420ms ease-in forwards; }
@@ -83,7 +98,7 @@
   .sw-back { transform: none; opacity: 0; }
   .sw-turned .sw-back { opacity: 1; }
   .sw-turned .sw-front { opacity: 0; }
-  .sw-later .sw-front { animation: none; }
+  .sw-card.sw-later { animation: none; }
   .sw-gone-away, .sw-gone-back { animation: sw-fade-out 200ms linear forwards; }
 }
 @keyframes sw-fade-in { from { opacity: 0; } to { opacity: 1; } }

@@ -209,14 +209,15 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
   // The verdict sound when the app's grade is known. Partial credit is not a pass: the soft "not quite" (as the lesson's
   // partial-credit sheet), never silence, so every checked recording is answered by a sound.
   useVerdictSound(checking ? undefined : grade, partial ? 'wrong' : undefined)
-  // Then the model word, after EVERY recording ("Try again" too): after the verdict sound when the app could judge it
-  // (right or wrong alike), after a short beat when only the learner can say how it went. Next stops it.
+  // Then the model word after every recording that is NOT a pass ("Try again" too): after the verdict sound when the app
+  // could judge it, after a short beat when only the learner can say how it went. A pass plays only the right sound. Next stops it.
   const saidFor = useRef(0)
+  const passed = score.used !== 'none' && score.passed
   useEffect(() => {
     if (phase !== 'review' || !clip || checking || saidFor.current === attempts) return
     saidFor.current = attempts
-    attemptAudio.after(() => { void playWord(word)?.catch?.(() => {}) }, { sfx: autoGrade !== undefined })
-  }, [phase, clip, checking, attempts, autoGrade, attemptAudio, word])
+    attemptAudio.after(() => { void playWord(word)?.catch?.(() => {}) }, { sfx: autoGrade !== undefined, correct: passed })
+  }, [phase, clip, checking, attempts, autoGrade, attemptAudio, word, passed])
   const gradedSyllables = expected.filter((e) => e.tone !== 5).length
 
   return (

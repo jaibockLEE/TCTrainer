@@ -4,7 +4,7 @@ vi.mock('../audio', () => ({ playWord: vi.fn(async () => {}), stopAudio: vi.fn()
 vi.mock('../settings', () => ({ getSettings: () => ({ speakCorrect: true }), subscribeSettings: () => () => {} }))
 vi.mock('../vocab', () => ({ WORDS_BY_ID: new Map() }))
 
-import { SPEAK_AFTER_SFX_MS } from '../lesson/answerAudio'
+import { SPEAK_AFTER_SFX_MS, speaksAfter } from '../lesson/answerAudio'
 import { ATTEMPT_BEAT_MS, attemptAudioDelay, createAttemptAudio } from './attemptAudio'
 
 describe('attempt audio: the target after every speaking attempt', () => {
@@ -77,6 +77,30 @@ describe('attempt audio: the target after every speaking attempt', () => {
     vi.advanceTimersByTime(SPEAK_AFTER_SFX_MS * 2)
     expect(play).not.toHaveBeenCalled()
     expect(a.pending()).toBe(false)
+  })
+
+  it('a RIGHT attempt plays nothing (only the right sound), and cancels a pending playback; a miss after it plays', () => {
+    const a = createAttemptAudio(() => {})
+    const play = vi.fn()
+    a.after(play, { enabled: true })
+    expect(a.after(play, { sfx: true, enabled: true, correct: true })).toBe(false)
+    expect(a.pending()).toBe(false)
+    vi.advanceTimersByTime(SPEAK_AFTER_SFX_MS * 2)
+    expect(play).not.toHaveBeenCalled()
+    expect(a.after(play, { sfx: true, enabled: true, correct: false })).toBe(true)
+    vi.advanceTimersByTime(SPEAK_AFTER_SFX_MS)
+    expect(play).toHaveBeenCalledTimes(1)
+  })
+
+  it('the lesson sheet: a passed speaking question stays quiet, every other question type speaks right or wrong', () => {
+    for (const type of ['speak-line', 'speak-words'] as const) {
+      expect(speaksAfter({ type }, true)).toBe(false)
+      expect(speaksAfter({ type }, false)).toBe(true)
+    }
+    for (const type of ['vocab-choice', 'cloze', 'word-order', 'listen-pick', 'translate-choice', 'comprehension'] as const) {
+      expect(speaksAfter({ type }, true)).toBe(true)
+      expect(speaksAfter({ type }, false)).toBe(true)
+    }
   })
 
   it('a player that throws does not break the screen', () => {

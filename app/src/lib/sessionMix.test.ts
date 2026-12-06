@@ -192,6 +192,11 @@ describe('afterRound / roundFromQueue (the "Say it in Chinese" round in practice
     expect(roundFromQueue([card('a'), card('b'), card('c', 'a')], new Set(), () => true)).toEqual([])
     expect(roundFromQueue([card('a'), card('b'), card('x', 'x', 'pinyin'), card('c')], new Set(), () => true)).toEqual([])
     expect(roundFromQueue(q, new Set(), (c) => c.id !== 'd').map((c) => c.id)).toEqual(['a', 'b', 'c'])
+    // With `scan` (the speaking mix): the top card must qualify, then qualifying cards are gathered from the first `scan`.
+    expect(roundFromQueue(q, new Set(), (c) => c.id !== 'b', 3, 5, 4).map((c) => c.id)).toEqual(['a', 'c', 'd'])
+    expect(roundFromQueue(q, new Set(), (c) => c.id !== 'b' && c.id !== 'c', 3, 5, 4)).toEqual([])
+    expect(roundFromQueue(q, new Set(), (c) => c.id !== 'a', 3, 5, 5)).toEqual([])
+    expect(roundFromQueue([card('a'), card('x', 'x', 'pinyin'), card('b'), card('c')], new Set(), () => true, 3, 5, 6).map((c) => c.id)).toEqual(['a', 'b', 'c'])
   })
   it('removes the round, drops finished words, and puts back the cards that come back, spaced from their word', () => {
     const q = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((x) => card(x))

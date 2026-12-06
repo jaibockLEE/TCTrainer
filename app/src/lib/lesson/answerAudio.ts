@@ -73,6 +73,8 @@ export function answerSpeech(step: ExerciseStep, lesson: LessonFile): AnswerSpee
       return text ? { kind: 'line', ref: step.audio ?? line?.audio, text } : null
     }
     case 'speak-line': {
+      // "Repeat after me" for a word: the word's own recording.
+      if (step.wordId) return { kind: 'word', wordId: step.wordId }
       const line = lineOf(lesson, step.lineId)
       return { kind: 'line', ref: step.audio ?? line?.audio, text: step.tts ?? line?.tts ?? step.hanzi }
     }
@@ -101,15 +103,28 @@ function say(speech: AnswerSpeech, player: ClipPlayer, getWord: (id: string) => 
   } catch { /* audio is best effort */ }
 }
 
-/** Plays `answerSpeech` after any answer (right or wrong) when the setting is on. Never throws. */
+/**
+ * Speaking questions (speak-line in all its kinds, the "Say it in Chinese" round) play the target only after an answer
+ * that is NOT a pass (owner, 2026-12): a pass gets just the right sound (and the Perfect moment). Every other question
+ * type says its Chinese after right and wrong answers alike.
+ */
+export function speaksAfter(step: Pick<ExerciseStep, 'type'>, correct: boolean): boolean {
+  return !(correct && (step.type === 'speak-line' || step.type === 'speak-words'))
+}
+
+/**
+ * Plays `answerSpeech` after an answer when the setting is on (for a speaking question only when it was not a pass:
+ * `speaksAfter`). Never throws.
+ */
 export function speakAnswer(
   step: ExerciseStep,
   lesson: LessonFile,
   player: ClipPlayer,
   enabled: boolean = getSettings().speakCorrect,
   getWord: (id: string) => Word | undefined = (id) => WORDS_BY_ID.get(id),
+  correct = false,
 ): void {
-  if (!enabled) return
+  if (!enabled || !speaksAfter(step, correct)) return
   const speech = answerSpeech(step, lesson)
   if (speech) say(speech, player, getWord)
 }

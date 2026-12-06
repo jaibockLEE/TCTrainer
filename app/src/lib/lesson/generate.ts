@@ -16,6 +16,7 @@ import { MAX_LINE_SYLLABLES, syllablesOf } from '../pinyinPick.ts'
 import { freeTileGroups } from './freeOrder.ts'
 import { isPunctText } from './grade.ts'
 import { shuffle, type Rng } from './rng.ts'
+import { hiddenSpeakCount, speakVariants } from '../speech/speakMix.ts'
 import type { ExerciseStep, PlanStep, VocabMode } from './steps.ts'
 import { selectWriteChars, writeRepsFor, type WriteCandidates } from './writeSelect.ts'
 import type { Block, ClipRef, Dialogue, DialogueLine, FreeGroup, GrammarNote, LessonFile, Seg } from './types.ts'
@@ -89,13 +90,8 @@ export const SPEAK_ROUND_WORDS = 5
 const SPEAK_ROUND_MIN = 3
 /** A word the round can ask: hanzi only (no Latin, no marks), at most 4 characters. */
 const ROUND_WORD = /^\p{Script=Han}{1,4}$/u
-/**
- * Of the speak-line steps placed, how many are "Repeat after me" (hidden text): the last ones, so the line has been
- * worked with first; never the first speak-line. 2 with 4 or more lines, 1 with 3, none with fewer.
- */
-export function hiddenSpeakCount(lines: number): number {
-  return lines >= 4 ? 2 : lines === 3 ? 1 : 0
-}
+/** Of the speak-line steps placed, how many are "Repeat after me" sentences (lib/speech/speakMix.ts). */
+export { hiddenSpeakCount }
 const TEACH = new Set<PlanStep['type']>(['intro-vocab', 'intro-text', 'intro-grammar', 'dialogue'])
 const isTeach = (s: PlanStep) => TEACH.has(s.type)
 const isWrite = (s: PlanStep) => s.type === 'write-word'
@@ -584,7 +580,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
    * heard (the whole dialogue plays first; a step that uses a line comes after it). Lines the last run used, and longer
    * lines in the first half, are drawn last.
    */
-  function placeSpeak(plan: PlanStep[], cands: SpeakCand[], n: number, extra: number): PlanStep[] {
+  function placeSpeak(plan: PlanStep[], cands: SpeakCand[], n: number, extra: number, round: Ex<'speak-words'> | null = null): PlanStep[] {
     if (n <= 0 || !cands.length) return plan
     const isRef = (s: PlanStep, ref: string) => s.id === ref || s.id.startsWith(`${ref}~`)
     const anchorOf = (c: SpeakCand): number => {
@@ -663,14 +659,52 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
       const g = [gap(from, true), h >= 0 ? gap(h + 1, true) : -1, gap(from, false), h >= 0 ? gap(h + 1, false) : -1].find((x) => x >= 0)
       if (g !== undefined) out.splice(g, 0, step(r.c))
     }
-    // The last few become "Repeat after me" (hidden text), never the first: by then the line has been worked with.
+    // The kinds of speaking question (lib/speech/speakMix.ts speakVariants): classic first, "Repeat after me" last, and
+    // between them "Read this sentence aloud" (hanzi only), "Repeat after me" for a word introduced earlier in the run, classic.
     const lines = out.filter((s): s is Ex<'speak-line'> => s.type === 'speak-line' && !authored.has(s))
-    for (const s of lines.slice(lines.length - hiddenSpeakCount(lines.length))) {
-      const c = cands.find((x) => x.lineId === s.lineId)
-      s.hidden = true
-      if (c?.segs) s.segs = copySegs(c.segs)
-    }
+    const variants = speakVariants(lines.length)
+    const taken = new Set<string>(round?.words.map((w) => w.hanzi) ?? [])
+    lines.forEach((s, k) => {
+      const v = variants[k]
+      if (v === 'repeat') {
+        const c = cands.find((x) => x.lineId === s.lineId)
+        s.hidden = true
+        if (c?.segs) s.segs = copySegs(c.segs)
+      } else if (v === 'read') {
+        s.read = true
+      } else if (v === 'word') {
+        const at = out.indexOf(s)
+        const w = wordBefore(out, at, taken)
+        if (!w) { s.read = true; return }
+        taken.add(hanziText(w))
+        out[at] = {
+          id: uid(`speak-line:word-${w.id}`), type: 'speak-line', phase: 'speak', attempt: 0, lineId: `word:${w.id}`,
+          wordId: w.id, hanzi: hanziText(w), pinyin: displayPinyin(w), english: w.english, hidden: true,
+        }
+      }
+    })
     return out
+  }
+
+  /**
+   * A word for "Repeat after me" (word) at plan position `at`: the latest word introduced by an intro card before it
+   * that the round can ask too (hanzi only, 1-4 characters) and is not already used (`taken`: hanzi); a word the last run
+   * asked (avoidLines holds its `word:<id>`) only when there is no other. null when none.
+   */
+  function wordBefore(plan: PlanStep[], at: number, taken: ReadonlySet<string>): Word | null {
+    for (const fresh of [true, false]) {
+      for (let k = at - 1; k >= 0; k--) {
+        const s = plan[k]
+        if (s.type !== 'intro-vocab') continue
+        for (const id of [...s.wordIds].reverse()) {
+          const w = wordById.get(id)
+          if (!w || !ROUND_WORD.test(hanziText(w)) || !w.english.trim() || taken.has(hanziText(w))) continue
+          if (fresh && avoid.has(`word:${w.id}`)) continue
+          return w
+        }
+      }
+    }
+    return null
   }
 
   /**
@@ -725,7 +759,7 @@ export function buildPlan(lesson: LessonFile, ctx: PlanContext): PlanStep[] {
   plan = trim(plan, Math.max(0, max - nSpeak - (round ? 1 : 0)), authored, rng)
   plan = separate(plan)
   plan = spreadAudio(plan)
-  return placeSpeak(placeRound(plan, round), cands, nSpeak, extra)
+  return placeSpeak(placeRound(plan, round), cands, nSpeak, extra, round)
 }
 
 // ------------------------------------------------------------ post-processing

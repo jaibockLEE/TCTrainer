@@ -207,10 +207,11 @@ export function FeedbackSheet({ step, verdict, lesson, player, retry, heartLost,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Once the verdict sound is over, say the word / sentence (right or wrong answer alike: lib/lesson/answerAudio.ts).
+  // Once the verdict sound is over, say the word / sentence (right or wrong answer alike, but a passed speaking question
+  // stays quiet: lib/lesson/answerAudio.ts speaksAfter).
   // Leaving the sheet (Continue, Escape, a new step) cancels it and silences anything still playing.
   useEffect(() => {
-    const t = setTimeout(() => speakAnswer(step, lesson, player), SPEAK_AFTER_SFX_MS)
+    const t = setTimeout(() => speakAnswer(step, lesson, player, undefined, undefined, verdict.correct), SPEAK_AFTER_SFX_MS)
     return () => { clearTimeout(t); player.stop(); stopAudio() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

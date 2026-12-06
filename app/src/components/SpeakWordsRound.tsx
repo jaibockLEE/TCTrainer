@@ -3,13 +3,18 @@
 // Speaking drill (Review.tsx).
 //
 // The words are a stack of cards: the card on top shows the English, up to two cards peek out behind it, and the stack
-// shrinks as words are done. A decided card turns over (3D, the SAME size front and back: both faces fill one fixed-size
-// card and long text wraps or gets smaller inside it), then slides away to show the next; a card missed the first time
-// slides to the back of the stack with "We'll come back to this one". Reduced motion: crossfades, nothing slides or turns.
+// shrinks as words are done. EVERY attempt turns the card over (3D) to the Chinese and its pinyin: green when right, amber
+// when close, wrong or skipped (Duolingo-like); it holds ~1.2 s, then a decided card slides away and a card missed the
+// first time slides to the back of the stack ("We'll come back to this one"). Reduced motion: crossfades, nothing slides
+// or turns. The card is a FIXED box in every state (speakWords.css: the stack has an explicit width and height that do
+// not depend on the text around it; both faces are absolutely positioned and fill it; long text gets smaller inside).
 //
-// After every attempt (a first miss and its comeback included) the word is played (lib/speech/attemptAudio.ts: after the
-// right/wrong sound when there is one; the "Say the word or sentence after you answer" setting is the switch). The round
-// does not listen while it plays (`hearing`), so the recogniser never takes the app's own voice for the learner's.
+// After every attempt that is NOT right (close, wrong, Skip, a first miss going to the back, a failed comeback) the word
+// is played (lib/speech/attemptAudio.ts: after the wrong sound when there is one, after the turn otherwise; the "Say the
+// word or sentence after you answer" setting is the switch); a right attempt plays only the right sound. The round does
+// not listen while it plays (`hearing`), so the recogniser never takes the app's own voice for the learner's, and a tap
+// on the microphone meanwhile waits for the word to finish instead of cutting it off (on iPhone, opening the microphone
+// interrupts playback).
 //
 // Listening: ONE speech-recognition session for the whole round, started by the first tap on the microphone and kept
 // across the cards (each card reads only what was heard after it appeared). On iPhone every start of recognition plays
@@ -39,10 +44,16 @@ import './speakWords.css'
 
 /** A word that is not clearly right is judged after this much quiet following the last interim result. */
 export const ROUND_IDLE_MS = 1200
-/** The turned card stays this long before the next one. */
-export const ROUND_SHOW_MS = 1300
-/** A card going to the back stays this long ("We'll come back to this one"). */
-export const ROUND_LATER_MS = 1100
+/** The turn takes this long (speakWords.css .sw-inner transition). */
+const TURN_MS = 420
+/** The turned card stays this long before the next one: the turn, then ~1.2 s to read it. */
+export const ROUND_SHOW_MS = TURN_MS + 1200
+/** A card missed the first time stays turned this long, then goes to the back ("We'll come back to this one"). */
+export const ROUND_LATER_MS = TURN_MS + 1200
+/** After a first miss (no sound) the word plays once the card has turned. */
+const LATER_AUDIO_MS = TURN_MS + 80
+/** A tap on the microphone while the word plays waits at most this long for it to end. */
+const MIC_WAIT_MAX_MS = 4500
 /** Listening stops after this long without any Chinese heard on a card (tap the microphone again). */
 export const ROUND_NO_SPEECH_MS = 9000
 /** The round stops waiting for the word's audio to end after this long (a voice that never says it has finished). */
@@ -90,6 +101,8 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
   const deaf = useRef(false)
   const deafTimer = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  /** A microphone tap waiting for the word to finish (startListening). */
+  const micWait = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
   const session = useRef<RecognitionSession | null>(null)
   const endAudio = useRef<(() => void) | null>(null)
   /** Segments heard before the current card began (or before its word stopped playing): they belong to earlier words. */
@@ -103,6 +116,8 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
   const stopListening = useCallback(() => {
     clearTimeout(idle.current)
     clearTimeout(quiet.current)
+    clearInterval(micWait.current)
+    micWait.current = undefined
     const s = session.current
     session.current = null
     s?.abort()
@@ -156,16 +171,19 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
     const ev = r.event
     const sound = sfxOf(ev)
     if (sound) playSfx(sound, CARD_SFX_VOLUME)
-    // After every attempt (a card going to the back too) the word is played, after the sound; the round does not listen meanwhile.
+    // After every attempt that is not right (a card going to the back too) the word is played, after the sound or the
+    // turn; a right one plays only the right sound. The round does not listen meanwhile.
     if ((ev.kind === 'later' || ev.kind === 'resolved') && !selfMode) {
       const w = prev.words[ev.index]
-      if (audio.after(() => sayWord(w), { sfx: !!sound })) deafUntilPlayed(attemptAudioDelay(!!sound))
+      const correct = ev.kind === 'resolved' && ev.result !== 'missed'
+      const delay = sound ? attemptAudioDelay(true) : LATER_AUDIO_MS
+      if (audio.after(() => sayWord(w), { sfx: !!sound, delay, correct })) deafUntilPlayed(delay)
     }
     // The card on top leaves the stack: away when decided, to the back when it comes back later.
     if (action.type === 'next' && r.state.phase === 'asking') {
       const result = prev.results[prev.index]
       setLeaving({
-        key: prev.pos, word: prev.words[prev.index], turned: prev.phase === 'shown', back: prev.phase === 'later',
+        key: prev.pos, word: prev.words[prev.index], turned: prev.phase === 'shown' || prev.phase === 'later', back: prev.phase === 'later',
         tone: prev.phase === 'later' ? 'later' : result === 'missed' ? 'miss' : 'right',
       })
       clearTimeout(leaveTimer.current)
@@ -212,10 +230,32 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
     }, ROUND_IDLE_MS)
   }, [act, armQuiet])
 
+  /**
+   * The microphone tapped: listen. While the last attempt's word is still due or playing it is NOT cut off (that was the
+   * missing sound after a miss when listening had stopped by itself and the learner tapped again at once): the microphone
+   * opens once the word has finished (at most MIC_WAIT_MAX_MS), the button already showing that it is on.
+   */
   const startListening = () => {
     setNote(null)
+    if (session.current || micWait.current) return
+    if (audio.pending() || wordPlaying()) {
+      setListening(true)
+      let waited = 0
+      micWait.current = setInterval(() => {
+        waited += 100
+        if ((audio.pending() || wordPlaying()) && waited < MIC_WAIT_MAX_MS) return
+        clearInterval(micWait.current)
+        micWait.current = undefined
+        if (alive.current) openMic()
+      }, 100)
+      return
+    }
+    openMic()
+  }
+
+  const openMic = () => {
     if (session.current) return
-    // Never listen over the app's own voice: stop the word first.
+    // Never listen over the app's own voice (startListening waited for it; this silences anything left).
     audio.stop()
     if (deaf.current) endDeaf()
     endAudio.current = beginRecordingSession()
@@ -246,6 +286,7 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
       endAudio.current = null
       setSelfMode(true)
       setNote(S.micProblem)
+      setListening(false)
       return
     }
     session.current = s
@@ -270,7 +311,9 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
   const word = state.words[state.index] as RoundWord | undefined
   const phase = state.phase
   const result = word ? state.results[state.index] : null
-  const turned = phase === 'shown' || (selfMode && selfShown)
+  // Every attempt turns the card: decided ('shown') and a first miss going to the back ('later') alike.
+  const turned = phase === 'shown' || phase === 'later' || (selfMode && selfShown)
+  const laterMark = state.first === 'skip' ? S.skipped : state.first === 'close' ? S.almost : S.notQuite
   const tone = result === 'missed' ? 'miss' : result ? 'right' : phase === 'later' ? 'later' : ''
   const comeback = isComeback(state)
   const peeks = Math.min(PEEKS, Math.max(0, cardsLeft(state) - 1))
@@ -293,13 +336,14 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
               <span className={`sw-hanzi${hanziSize(word?.hanzi ?? '')}`} lang="zh-TW">{word?.hanzi}</span>
               {word && <Reading pinyin={word.pinyin} />}
               {result && <span className="sw-mark">{result === 'right' ? S.right : result === 'second' ? `${S.right} ${S.secondTry}` : state.skipped[state.index] ? S.skipped : S.missed}</span>}
+              {!result && phase === 'later' && <span className="sw-mark">{laterMark}</span>}
             </div>
           </div>
         </div>
         {leaving && (
           <div className={`sw-gone ${leaving.back ? 'sw-gone-back' : 'sw-gone-away'} sw-${leaving.tone}`} key={`gone-${leaving.key}`} aria-hidden="true">
             {leaving.turned
-              ? <span className={`sw-hanzi${hanziSize(leaving.word.hanzi)}`} lang="zh-TW">{leaving.word.hanzi}</span>
+              ? <><span className={`sw-hanzi${hanziSize(leaving.word.hanzi)}`} lang="zh-TW">{leaving.word.hanzi}</span><Reading pinyin={leaving.word.pinyin} /></>
               : <span className={`sw-english${englishSize(leaving.word.english)}`}>{leaving.word.english}</span>}
           </div>
         )}

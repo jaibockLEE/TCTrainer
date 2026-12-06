@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-05",
+    "title": "Speaking: more kinds of questions, steadier cards",
+    "items": [
+      "New \"Repeat after me\" for single words: hear the word, then say it and watch its blanks fill in.",
+      "New \"Read this sentence aloud\": only the Chinese is shown, and you can show the pinyin for free or play it first.",
+      "The Speaking practice now mixes word rounds, \"Say this word out loud\", \"Repeat after me\" and reading sentences aloud, and so do lessons.",
+      "In \"Say it in Chinese\" rounds the card now turns over to show the Chinese and pinyin after every try, amber when it was not right.",
+      "The word cards keep exactly the same size whatever they show.",
+      "After a try that was not right you always hear the word or sentence again; after a right one you only hear the happy sound.",
+      "Tapping the microphone while the word is playing no longer cuts it off.",
+      "Words you have already said light up in green while you speak."
+    ],
+    "zh": {
+      "title": "口說：題型更多，詞卡更穩",
+      "items": [
+        "新的單詞「跟著我說」：先聽這個詞，再說出來，看空格填滿。",
+        "新的「把這句話念出來」：只顯示中文，可以免費顯示拼音，也可以先聽一次。",
+        "口說練習現在會混合詞卡小回合、「把這個字念出來」、「跟著我說」和念句子，課程裡也一樣。",
+        "「用中文說出來」小回合裡，每次說完卡片都會翻面，顯示中文和拼音；沒說對時是琥珀色。",
+        "詞卡不管顯示什麼，大小都完全一樣。",
+        "沒說對的時候，一定會再聽到這個詞或這句話；說對了就只有答對的音效。",
+        "詞還在播放時點麥克風，不會再把它打斷。",
+        "你說話時，已經聽到的字會亮成綠色。"
+      ]
+    }
+  },
+  {
     "date": "2026-12-04",
     "title": "New ways to practise speaking",
     "items": [

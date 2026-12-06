@@ -9,9 +9,12 @@
 // Live words (owner, 2026-12): while recording, the recogniser's interim results light up the characters already heard
 // (lib/speech/live.ts; never "missed" before the end). `step.hidden` = "Repeat after me": the text is hidden as word blanks
 // that fill in as they are heard; "Show text (no XP)" reveals it (hintsUsed), and the review always reveals it.
-// The microphone is the shared MicButton (its bars follow the real input level). After EVERY recording ("Try again" too)
-// the line is played once it is judged (lib/speech/attemptAudio.ts, "Say the word or sentence after you answer"); it is
-// stopped before the microphone opens again.
+// `step.wordId` = "Repeat after me" for a WORD: the word's recording plays (lib/speech/wordPlayer.ts), one blank per
+// character. `step.read` = "Read this sentence aloud": the hanzi only, the pinyin behind a free "Show pinyin", the English
+// once answered; nothing plays by itself (the ▶ buttons are there if the learner wants to hear it first).
+// The microphone is the shared MicButton (its bars follow the real input level). After every recording that is NOT a pass
+// ("Try again" too) the line is played once it is judged (lib/speech/attemptAudio.ts, "Say the word or sentence after you
+// answer"); a pass plays only the right sound. It is stopped before the microphone opens again.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSettings } from '../../../lib/settings'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
@@ -23,6 +26,7 @@ import { HiddenLine, LiveHanzi, TierBadge } from '../../LiveSpeech'
 import { MicButton } from '../../MicButton'
 import { answerSpeech } from '../../../lib/lesson/answerAudio'
 import { useAttemptAudio } from '../../../lib/speech/attemptAudio'
+import { wordClipPlayer } from '../../../lib/speech/wordPlayer'
 import { Reading } from '../../Reading'
 import { biasPhrases, matchSegments, speechVerdict, summarize, type HeardSegment } from '../../../lib/speechMatch'
 import { analyzeLearner, CALIBRATION_RECORDINGS, loadVoiceProfile, type ToneAnalysis } from '../../../lib/tones/analyze'
@@ -49,13 +53,19 @@ export interface SpeakLineProps extends StepProps<Step> {
 
 type Phase = 'ready' | 'recording' | 'analyzing' | 'review'
 
-export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay = true, onSkip }: SpeakLineProps) {
+export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback, autoPlay = true, onSkip }: SpeakLineProps) {
   const { toneStrictness } = useSettings()
   const denied = useSpeechDenied()
   const line = findLine(lesson, step.lineId)
   const elapsed = useStopwatch()
   const focusRef = usePromptFocus()
-  const clip = useClip(player, step.audio ?? line?.audio, step.tts ?? line?.tts ?? step.hanzi, autoPlay)
+  // A word's "Repeat after me" plays the word's own recording instead of a lesson clip.
+  const player = useMemo(() => (step.wordId ? wordClipPlayer(step.wordId, step.hanzi) : linePlayer), [step.wordId, step.hanzi, linePlayer])
+  useEffect(() => () => { if (player !== linePlayer) player.dispose() }, [player, linePlayer])
+  const reading = step.read === true
+  /** "Read this sentence aloud": the pinyin is shown on request (free). */
+  const [pinyinShown, setPinyinShown] = useState(false)
+  const clip = useClip(player, step.audio ?? line?.audio, step.tts ?? line?.tts ?? step.hanzi, autoPlay && !reading)
   const expected = useMemo(() => expectedSyllables(step.pinyin), [step.pinyin])
 
   const [phase, setPhase] = useState<Phase>('ready')
@@ -103,14 +113,6 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   }, [])
   useEffect(() => () => { if (clipUrl) URL.revokeObjectURL(clipUrl) }, [clipUrl])
 
-  // Once a recording is judged (the review is up), the line is played: after every attempt, right or wrong.
-  useEffect(() => {
-    if (phase !== 'review' || attempts === 0 || playedFor.current === attempts) return
-    playedFor.current = attempts
-    const speech = answerSpeech(step, lesson)
-    if (speech?.kind === 'line') attemptAudio.after(() => { player.play(speech.ref, speech.text).catch(() => {}) })
-  }, [phase, attempts, step, lesson, player, attemptAudio])
-
   const graded = feedback !== null
   const checked = learner?.syllables.filter((s) => s.correct !== null) ?? []
   const tonesRight = checked.filter((s) => s.correct).length
@@ -128,6 +130,18 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
   const partial = measurable && isPartial(score.score)
   const micUnavailable = !canRecord || micError !== null
   const needSelfReport = !graded && (micUnavailable || (phase === 'review' && !measurable)) && !(phase === 'recording' || phase === 'analyzing')
+
+  // Once a recording is judged (the review is up), the line (or word) is played when the attempt is NOT a pass; a pass
+  // gets only the right sound.
+  const passed = measurable && score.passed
+  useEffect(() => {
+    if (phase !== 'review' || attempts === 0 || playedFor.current === attempts) return
+    playedFor.current = attempts
+    const speech = answerSpeech(step, lesson)
+    if (speech?.kind === 'line' || speech?.kind === 'word') {
+      attemptAudio.after(() => { player.play(speech.kind === 'line' ? speech.ref : undefined, speech.kind === 'line' ? speech.text : step.hanzi).catch(() => {}) }, { correct: passed })
+    }
+  }, [phase, attempts, step, lesson, player, attemptAudio, passed])
 
   const commit = (extra: Partial<SpeakResponse>) => {
     if (sent.current || graded) return
@@ -232,16 +246,31 @@ export function SpeakLine({ step, lesson, player, onAnswer, feedback, autoPlay =
             : micError ?? (!canRecord ? T.cannotRecord : '')
 
   // "Repeat after me" shows its text once the answer is in (the review), or when the learner asks for it.
-  const showText = !hidden || revealed || phase === 'review' || graded
+  // "Read this sentence aloud" keeps its English for after the answer.
+  const answered = phase === 'review' || graded
+  const showText = (!hidden && !reading) || (hidden && revealed) || answered
+  const kind = step.wordId ? 'word' : hidden ? 'repeat' : reading ? 'read' : 'classic'
   return (
-    <div className={`st sl${hidden ? ' sl-hidden' : ''}`}>
-      <Prompt focusRef={focusRef}>{hidden ? S.repeatPrompt : T.prompt}</Prompt>
+    <div className={`st sl${hidden ? ' sl-hidden' : ''}${reading ? ' sl-read' : ''}${step.wordId ? ' sl-word' : ''}`} data-kind={kind}>
+      <Prompt focusRef={focusRef}>{hidden ? S.repeatPrompt : reading ? S.readPrompt : T.prompt}</Prompt>
       <div className="st-stimulus">
-        {hidden && !(phase === 'review' || graded)
+        {reading && !answered
+          ? (
+            <>
+              <span className="st-hr st-hr-lg">
+                <LiveHanzi hanzi={step.hanzi} lit={lit} />
+                {pinyinShown && <Reading pinyin={step.pinyin} />}
+              </span>
+              <button type="button" className="link sl-pinyin-toggle" aria-pressed={pinyinShown} onClick={() => setPinyinShown((x) => !x)}>
+                {pinyinShown ? S.hidePinyin : S.showPinyin}
+              </button>
+            </>
+          )
+          : hidden && !answered
           ? (
             <>
               <div className={`ls-bubble${phase === 'recording' ? ' ls-on' : ''}`}>
-                <HiddenLine hanzi={step.hanzi} segs={step.segs} lit={lit} revealed={revealed} listening={phase === 'recording'} />
+                <HiddenLine hanzi={step.hanzi} segs={step.segs} lit={lit} revealed={revealed} listening={phase === 'recording'} word={!!step.wordId} />
               </div>
               {revealed
                 ? <><Reading pinyin={step.pinyin} /><p className="note small sl-revealed">{S.revealedNote}</p></>

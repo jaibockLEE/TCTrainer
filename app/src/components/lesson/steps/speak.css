@@ -16,3 +16,5 @@
 .sl-btn, .sl-submit { min-height: 48px; }
 .sl-submit { width: 100%; }
 .sl-skip { align-self: center; min-height: 44px; padding: 0 16px; }
+/* "Read this sentence aloud": the free pinyin switch under the hanzi. */
+.sl-pinyin-toggle { align-self: center; min-height: 44px; padding: 0 8px; }

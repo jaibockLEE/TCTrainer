@@ -18,6 +18,7 @@ import { WORDS_BY_ID, writtenForm, type Word } from '../lib/vocab'
 import { canRecognize } from '../lib/voice'
 import { speechDenied } from '../lib/wordCheck'
 import { comboOutcomeOf, ratingOf, type RoundEvent, type RoundState, type RoundWord } from '../lib/speech/wordRound'
+import { practiceSentenceMode, practiceWordMode } from '../lib/speech/speakMix'
 import { SpeakWordsRound } from './SpeakWordsRound'
 import { ContinueButton } from './exercises/common'
 import { SPEAK_MORE } from '../lib/l10n/lesson'
@@ -32,6 +33,7 @@ import { Flashcard } from './exercises/Flashcard'
 import { CheckedCard } from './exercises/CheckedCard'
 import { Speak } from './exercises/Speak'
 import { SpeakSentence } from './exercises/SpeakSentence'
+import { SpeakRepeat } from './exercises/SpeakRepeat'
 import { Write } from './exercises/Write'
 import { tr } from '../lib/i18n'
 import { STUDY } from '../lib/l10n/study'
@@ -40,6 +42,10 @@ import { STUDY } from '../lib/l10n/study'
 const ROUND_WORD = /^\p{Script=Han}{1,4}$/u
 const roundWord = (w: Word): RoundWord => ({ wordId: w.id, hanzi: writtenForm(w), pinyin: w.pinyin.split('/')[0].trim(), english: w.english })
 const ROUND_GRADE = { good: Rating.Good, hard: Rating.Hard, again: Rating.Again } as const
+/** How far down the queue a round gathers its cards (lib/sessionMix.ts roundFromQueue `scan`). */
+const ROUND_SCAN = 12
+/** The speaking mix's key for a card: stable while it is asked, different after each review (lib/speech/speakMix.ts). */
+const mixKey = (c: StudyCard) => `${c.id}:${c.reps}`
 
 /** Words whose recordings are fetched ahead in a practice session: the current one and the next few. */
 const WARM_AHEAD = 5
@@ -154,7 +160,12 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
   const roundReady = exercise === 'speaking' && canRecognize && !speechDenied()
   useEffect(() => {
     if (!roundReady || round || !card) return
-    const next = roundFromQueue(queue, roundSeen.current, (c) => { const w = WORDS_BY_ID.get(c.wordId); return !!w && ROUND_WORD.test(writtenForm(w)) && !!w.english.trim() })
+    // The speaking mix (lib/speech/speakMix.ts): only the cards whose turn it is to be a round card; the others are asked
+    // on their own ("Say this word out loud" or "Repeat after me").
+    const next = roundFromQueue(queue, roundSeen.current, (c) => {
+      const w = WORDS_BY_ID.get(c.wordId)
+      return !!w && ROUND_WORD.test(writtenForm(w)) && !!w.english.trim() && practiceWordMode(mixKey(c), { round: true }) === 'round'
+    }, 3, 5, ROUND_SCAN)
     if (!next.length) return
     next.forEach((c) => roundSeen.current.add(c.id))
     roundOutcomes.current = []
@@ -329,7 +340,7 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
         <SpeakSentence
           key={sentence.key}
           item={sentence}
-          hidden={sentencesDone % 2 === 1}
+          mode={practiceSentenceMode(sentence.key)}
           onFinish={(r) => { void finishSentence(sentence, r.passed, r.hinted) }}
           onSkip={() => setSentences((q) => q.filter((x) => x.key !== sentence.key))}
         />
@@ -394,7 +405,9 @@ export function Review({ title, cards, exercise, onMore, limit, onDone }: Props)
 
   // Mixed sessions (Review, Weak words) check the flashcard skills with a question instead of a self-mark; only the
   // Flashcards drill keeps the flip card.
-  const Exercise = !exercise && SELF_MARKED.has(card.skill) ? CheckedCard : EXERCISE[card.skill]
+  // A speaking card asked on its own: "Say this word out loud" or "Repeat after me" (the speaking mix, lib/speech/speakMix.ts).
+  const repeat = card.skill === 'speaking' && practiceWordMode(mixKey(card), { round: roundReady }) === 'repeat'
+  const Exercise = !exercise && SELF_MARKED.has(card.skill) ? CheckedCard : repeat ? SpeakRepeat : EXERCISE[card.skill]
 
   return (
     <section className="review">

@@ -1,16 +1,20 @@
 /* Live speaking feedback (components/LiveSpeech.tsx). transform / opacity only; no motion under reduced motion. */
 .ls-line { display: inline-flex; flex-wrap: wrap; justify-content: center; }
 .ls-ch { display: inline-block; transition: color 120ms ease-out; }
-.ls-ch.ls-lit, .ls-cell.ls-lit { color: var(--accent); animation: ls-pop 260ms ease-out; }
+/* Heard so far: the app's "right" colour (green), in every speaking view. */
+.ls-ch.ls-lit, .ls-cell.ls-lit { color: var(--good); animation: ls-pop 260ms ease-out; }
 
 /* "Repeat after me": the speech bubble's word blanks. */
 .ls-hidden { display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; }
 .ls-blanks { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 8px 10px; font-size: 1.6rem; line-height: 1.4; }
 .ls-blank { display: inline-flex; padding: 0 2px 2px; border-bottom: 3px solid var(--border); border-radius: 2px; }
-.ls-blank.ls-part { border-bottom-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
-.ls-blank.ls-full { border-bottom-color: var(--accent); }
+.ls-blank.ls-part { border-bottom-color: color-mix(in srgb, var(--good) 55%, var(--border)); }
+.ls-blank.ls-full { border-bottom-color: var(--good); }
 .ls-cell { display: inline-block; min-width: 1em; text-align: center; }
 .ls-punct { color: var(--muted); }
+/* "Repeat after me" for a word: one bigger blank per character. */
+.ls-hidden.ls-word .ls-blanks { font-size: 2.4rem; gap: 8px 12px; }
+.ls-hidden.ls-word .ls-cell { min-width: 1.1em; }
 
 .ls-bubble {
   position: relative; display: flex; align-items: center; gap: 12px; max-width: 100%; min-width: 0;
