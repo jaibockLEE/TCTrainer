@@ -185,6 +185,7 @@ export const RULES = [
   ['e2e/lib/settings.mjs', ['settings']],
   ['e2e/lib/mic.mjs', ['mic']],
   ['e2e/lib/speakmore.mjs', ['mic']],
+  ['e2e/lib/micresume.mjs', ['mic']],
   ['e2e/lib/a11y.mjs', ['a11y']],
   ['e2e/lib/data.mjs', ['dexie', 'offline']],
   ['e2e/lib/mediacache.mjs', ['offline']], // run by the offline suite (book files kept after their first use, warm-up)

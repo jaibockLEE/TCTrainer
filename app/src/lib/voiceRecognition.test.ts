@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { matchSegments } from './speechMatch'
-import { clearSpeechDenied } from './wordCheck'
+import { clearSpeechDenied, noteSpeechError, speechDenied } from './wordCheck'
+import { resetPageLifecycle, simulatePageHide, simulatePageShow } from './pageLifecycle'
 import {
-  Capture, LISTEN_IDLE_MS, MAX_RECOGNITION_RESTARTS, RECOGNITION_GRACE_MS, TranscriptCollector, listenOnce, probeOnDeviceRecognition,
+  Capture, concurrentCaptureUnreliable, INTERRUPTED, liveRecognitionSessions, LISTEN_IDLE_MS, MAX_RECOGNITION_RESTARTS, RECOGNITION_GRACE_MS, TranscriptCollector, listenOnce, probeOnDeviceRecognition,
   resetOnDeviceProbe, setConcurrentCaptureUnreliable, startRecognition, type RecognitionLike, type RecognitionSession, type RecorderLike,
 } from './voice'
 
@@ -54,6 +55,7 @@ beforeEach(() => {
   setConcurrentCaptureUnreliable(false)
   clearSpeechDenied()
   resetOnDeviceProbe()
+  resetPageLifecycle()
 })
 afterEach(() => {
   vi.useRealTimers()
@@ -301,11 +303,14 @@ describe('listenOnce', () => {
 
 class FakeRecorder implements RecorderLike {
   recording = false
+  levelVerified = true
+  callbacks: { onError?: () => void; onNoSpeech?: () => void } = {}
   started = 0
   cancelled = 0
   failStart: Error | null = null
-  async start() {
+  async start(cb: { onError?: () => void; onNoSpeech?: () => void } = {}) {
     if (this.failStart) throw this.failStart
+    this.callbacks = cb
     this.started++
     this.recording = true
   }
@@ -433,5 +438,79 @@ describe('Capture (one utterance, two checks)', () => {
     cap.cancel()
     expect(last().aborted).toBe(true)
     expect(recorder.cancelled).toBe(1)
+  })
+})
+
+describe('after an app switch (owner, 2026-12, iPhone home-screen app)', () => {
+  it('the page going to the background ends every recognition session (INTERRUPTED, then onEnd): none is left dangling', () => {
+    const onError = vi.fn()
+    const onEnd = vi.fn()
+    const running = liveRecognitionSessions() // earlier tests may leave sessions open; the hide ends those too
+    const s = start({ onError, onEnd, maxRestarts: 30 })
+    expect(liveRecognitionSessions()).toBe(running + 1)
+    simulatePageHide()
+    expect(s.finished).toBe(true)
+    expect(s.error).toBe(INTERRUPTED)
+    expect(onError).toHaveBeenCalledWith(INTERRUPTED)
+    expect(onEnd).toHaveBeenCalledTimes(1)
+    expect(last().aborted).toBe(true)
+    expect(liveRecognitionSessions()).toBe(0)
+    // Back in the app: the next session is a NEW recogniser object.
+    simulatePageShow()
+    const before = FakeRec.instances.length
+    const s2 = start()
+    expect(FakeRec.instances.length).toBe(before + 1)
+    expect(s2.finished).toBe(false)
+  })
+
+  it('a "not allowed" error around the switch is an interruption, not a refusal: word checking is not switched off', () => {
+    const s = start()
+    simulatePageHide()
+    simulatePageShow()
+    const s2 = start()
+    last().fail('not-allowed')
+    expect(s2.error).toBe(INTERRUPTED)
+    expect(s.error).toBe(INTERRUPTED)
+    noteSpeechError('not-allowed') // what a screen would pass on
+    expect(speechDenied()).toBeNull()
+  })
+
+  it('the same error long after any switch is still a refusal', () => {
+    const s = start()
+    last().fail('not-allowed')
+    expect(s.error).toBe('not-allowed')
+    noteSpeechError('not-allowed')
+    expect(speechDenied()).toBe('not-allowed')
+  })
+
+  it('a recording that breaks (page hidden) ends recognition with it and the screen gets its callback', async () => {
+    const recorder = new FakeRecorder()
+    const cap = new Capture(recorder, session())
+    const onNoSpeech = vi.fn()
+    await cap.start({ onNoSpeech }, { recognize: true })
+    last().say(res(true, '你好'))
+    recorder.callbacks.onError?.()
+    expect(onNoSpeech).toHaveBeenCalledTimes(1)
+    expect(last().aborted).toBe(true)
+    // The screen's no-speech handling then cannot blame the device for recording and listening at once.
+    cap.noSpeech()
+    expect(concurrentCaptureUnreliable()).toBe(false)
+  })
+
+  it('"no speech" from a meter that never measured anything (stale audio) does not switch word checking to the separate check', async () => {
+    const recorder = new FakeRecorder()
+    recorder.levelVerified = false
+    const cap = new Capture(recorder, session())
+    await cap.start({}, { recognize: true })
+    last().say(res(true, '你好'))
+    cap.noSpeech()
+    expect(concurrentCaptureUnreliable()).toBe(false)
+    // With a working meter the old rule stands: recognition heard words the recording did not, so they fought.
+    const r2 = new FakeRecorder()
+    const cap2 = new Capture(r2, session())
+    await cap2.start({}, { recognize: true })
+    last().say(res(true, '你好'))
+    cap2.noSpeech()
+    expect(concurrentCaptureUnreliable()).toBe(true)
   })
 })

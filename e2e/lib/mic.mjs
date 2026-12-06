@@ -249,4 +249,6 @@ export async function mic() {
   check('mic: no console errors or page errors', mine.length === 0, mine.slice(0, 3).join(' | '))
   // The newer speaking questions (live words, Repeat after me, Say it in Chinese) with a test-driven recogniser.
   await (await import('./speakmore.mjs')).speakMore()
+  // After an app switch: hidden/visible, a lost track, stuck audio contexts, without a reload.
+  await (await import('./micresume.mjs')).micResume()
 }

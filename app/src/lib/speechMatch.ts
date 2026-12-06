@@ -22,6 +22,7 @@
 //   1-2 characters: all of them;   3+ characters: ceil(0.7 x length).
 import charSounds from '../data/charSounds.json'
 import { L } from './i18n'
+import { latinSoundsLike, latinWords, markedSyllable } from './speech/latinSound'
 
 export type CharStatus = 'heard' | 'sound-alike' | 'missed'
 
@@ -54,7 +55,15 @@ export interface SpeechMatch {
   pass: boolean
   /** The recognised text that scored best, as the engine wrote it ('' when nothing was heard). */
   recognized: string
+  /**
+   * English words in `recognized` that sounded like target characters the recogniser did not write in Chinese ("Zero"
+   * for 雞肉): those characters count as sound-alike. `chars` are positions in `chars`, `pinyin` their reading. Only
+   * present when there is one.
+   */
+  latin?: LatinNote[]
 }
+
+export interface LatinNote { heard: string; chars: number[]; pinyin: string }
 
 /** Share of a line's characters that must be heard (or sound-alike) for lines of 3+ characters. */
 export const PASS_RATIO = 0.7
@@ -282,6 +291,8 @@ function targetUnits(target: string): TargetUnit[] {
 interface Aligned {
   /** Status per target character in `t`. */
   status: CharStatus[]
+  /** Per target character, the index in `h` it was aligned with (-1: skipped). */
+  pairs: number[]
   heard: number
   soundAlike: number
 }
@@ -312,12 +323,14 @@ export function alignChars(t: string[], h: string[]): Aligned {
   let j = 0
   for (let k = 1; k <= m; k++) if (dp[n][k] < dp[n][j] - 1e-9) j = k
   const status: CharStatus[] = new Array<CharStatus>(n).fill('missed')
+  const pairs: number[] = new Array<number>(n).fill(-1)
   let i = n
   while (i > 0) {
     if (j > 0) {
       const c = costOf(t[i - 1], h[j - 1])
       if (Math.abs(dp[i][j] - (dp[i - 1][j - 1] + c)) < 1e-9) {
         status[i - 1] = c === 0 ? 'heard' : c === 0.5 ? 'sound-alike' : 'missed'
+        pairs[i - 1] = j - 1
         i--; j--
         continue
       }
@@ -328,7 +341,53 @@ export function alignChars(t: string[], h: string[]): Aligned {
     i--
   }
   const heard = status.filter((s) => s === 'heard').length
-  return { status, heard, soundAlike: status.filter((s) => s === 'sound-alike').length }
+  return { status, pairs, heard, soundAlike: status.filter((s) => s === 'sound-alike').length }
+}
+
+/** An English word in the heard text and how many heard characters came before it. */
+interface LatinAt { word: string; before: number }
+
+/**
+ * Upgrades missed target characters to 'sound-alike' where an English word in the heard text sounds like them
+ * (lib/speech/latinSound.ts). Conservative: the word must sit where those characters belong (after the heard character
+ * matched before them, not after the one matched after them), at most 4 characters per word, each word used once,
+ * digit runs never. Returns the new statuses and, per word used, which positions of `t` it stood for.
+ */
+export function latinCredit(t: readonly string[], aligned: Pick<Aligned, 'status' | 'pairs'>, words: readonly LatinAt[], scoreable: (k: number) => boolean = () => true):
+  { status: CharStatus[]; used: { word: string; at: number[] }[] } {
+  const status = aligned.status.slice()
+  const used: { word: string; at: number[] }[] = []
+  const matched = (k: number) => status[k] !== 'missed' && aligned.pairs[k] >= 0 && !used.some((u) => u.at.includes(k))
+  for (const w of words) {
+    let done = false
+    for (let s = 0; s < t.length && !done; s++) {
+      if (status[s] !== 'missed' || (s > 0 && status[s - 1] === 'missed')) continue
+      let e = s
+      while (e + 1 < t.length && status[e + 1] === 'missed') e++
+      let prevJ = -1
+      for (let k = s - 1; k >= 0; k--) if (matched(k)) { prevJ = aligned.pairs[k]; break }
+      let nextJ = Infinity
+      for (let k = e + 1; k < t.length; k++) if (matched(k)) { nextJ = aligned.pairs[k]; break }
+      if (!(prevJ < w.before && w.before <= nextJ)) continue
+      for (let len = Math.min(4, e - s + 1); len >= 1 && !done; len--) {
+        for (let k = s; k + len - 1 <= e && !done; k++) {
+          const at = Array.from({ length: len }, (_, x) => k + x)
+          if (!at.every(scoreable)) continue
+          if (!latinSoundsLike(w.word, at.map((x) => readingsOf(t[x])))) continue
+          for (const x of at) status[x] = 'sound-alike'
+          used.push({ word: w.word, at })
+          done = true
+        }
+      }
+    }
+  }
+  return { status, used }
+}
+
+/** The reading to show for a character: its first full-tone reading, with tone marks. */
+const shownReading = (c: string): string => {
+  const r = tonedReadingsOf(c)
+  return markedSyllable(r.find((x) => !x.endsWith('5')) ?? r[0] ?? '')
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -345,7 +404,7 @@ function combos(units: TargetUnit[]): number[][] {
 
 const empty = (units: TargetUnit[]): SpeechMatch => finish(units, units.map((u) => (u.readings ? 'missed' : null)), '')
 
-function finish(units: TargetUnit[], status: (CharStatus | null)[], recognized: string): SpeechMatch {
+function finish(units: TargetUnit[], status: (CharStatus | null)[], recognized: string, latin: LatinNote[] = []): SpeechMatch {
   let heard = 0, alike = 0, missed = 0
   for (const s of status) { if (s === 'heard') heard++; else if (s === 'sound-alike') alike++; else if (s === 'missed') missed++ }
   const total = heard + alike + missed
@@ -358,6 +417,7 @@ function finish(units: TargetUnit[], status: (CharStatus | null)[], recognized: 
     required,
     pass: total > 0 && heard + alike >= required,
     recognized,
+    ...(latin.length ? { latin } : {}),
   }
 }
 
@@ -371,6 +431,8 @@ function better(a: SpeechMatch, b: SpeechMatch | null): boolean {
 function scoreOne(units: TargetUnit[], text: string, keepFillers: boolean): SpeechMatch {
   let best: SpeechMatch | null = null
   const heardVariants = normalizeHeard(text, keepFillers)
+  const norm = text.normalize('NFKC')
+  const latin: LatinAt[] = latinWords(norm).map((w) => ({ word: w.word, before: normalizeHeard(norm.slice(0, w.at), keepFillers)[0].length }))
   for (const combo of combos(units)) {
     // Flatten the target for this choice of numeral readings.
     const t: string[] = []
@@ -382,15 +444,21 @@ function scoreOne(units: TargetUnit[], text: string, keepFillers: boolean): Spee
     if (!t.length) continue
     for (const h of heardVariants) {
       const a = alignChars(t, h)
+      // English words standing in for characters ("Zero" for 雞肉): sound-alike at best. Never inside a digit run.
+      const single = (k: number) => units[owner[k]].readings?.length === 1 && units[owner[k]].readings![0].length === 1
+      const credit = latin.length && a.status.includes('missed') ? latinCredit(t, a, latin, single) : { status: a.status, used: [] }
       // A unit's status: its single character, or for a digit run all of its characters (heard, else sound-alike if all matched).
       const status: (CharStatus | null)[] = units.map((u) => (u.readings ? 'missed' : null))
       const per = new Map<number, CharStatus[]>()
-      a.status.forEach((s, k) => per.set(owner[k], [...(per.get(owner[k]) ?? []), s]))
+      credit.status.forEach((s, k) => per.set(owner[k], [...(per.get(owner[k]) ?? []), s]))
       for (const [ui, list] of per) {
         const good = list.filter((s) => s !== 'missed').length
         status[ui] = list.every((s) => s === 'heard') ? 'heard' : good === list.length ? 'sound-alike' : 'missed'
       }
-      const m = finish(units, status, text)
+      const notes: LatinNote[] = credit.used.map((u) => ({
+        heard: u.word, chars: u.at.map((k) => owner[k]), pinyin: u.at.map((k) => shownReading(t[k])).join(''),
+      }))
+      const m = finish(units, status, text, notes)
       if (better(m, best)) best = m
     }
   }
@@ -443,6 +511,11 @@ export function matchSegments(target: string, segments: readonly HeardSegment[])
     if (!changed) break
   }
   return best
+}
+
+/** "Zero ≈ jīròu" for each English word that stood in for characters (see SpeechMatch.latin); '' when none. */
+export function latinNoteText(m: SpeechMatch): string {
+  return (m.latin ?? []).map((n) => `${n.heard} ≈ ${n.pinyin || n.chars.map((i) => m.chars[i]?.ch ?? '').join('')}`).join(', ')
 }
 
 /** Phrases that can bias a recogniser toward this line: the whole line and each clause. */

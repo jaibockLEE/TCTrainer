@@ -1,6 +1,7 @@
 // Short synthesized sound effects (Web Audio; no asset files). Independent of the speech and
 // clip players: stopAudio()/stop hooks never touch this context, and nothing here stops speech.
 import { preparePlayback } from './audioSession'
+import { onPageHide } from './pageLifecycle'
 import { getSettings } from './settings'
 
 export type Sfx = 'correct' | 'wrong' | 'complete' | 'heart-lost' | 'heart-break' | 'level-up'
@@ -63,9 +64,14 @@ function ctor(): (new () => Ctx) | undefined {
   return g.AudioContext ?? g.webkitAudioContext
 }
 
+/** When making a context last threw (iOS refuses while interrupted, or with too many open): try again after a moment. */
+let failedAt = -Infinity
+const RETRY_MS = 3000
+
 function context(): Ctx | null {
-  if (ctx) return ctx
-  if (failed) return null
+  if (ctx && (ctx.state as string) !== 'closed') return ctx
+  ctx = null
+  if (failed || Date.now() - failedAt < RETRY_MS) return null
   try {
     const C = ctor()
     if (!C) { failed = true; return null }
@@ -74,9 +80,18 @@ function context(): Ctx | null {
     waves.clear()
     return ctx
   } catch {
-    failed = true
+    failedAt = Date.now()
     return null
   }
+}
+
+/** Closes the context; the next sound (or tap) makes a fresh one. */
+function dispose() {
+  const c = ctx
+  ctx = null
+  master = null
+  waves.clear()
+  try { void c?.close().catch(() => {}) } catch { /* ignore */ }
 }
 
 function resume(c: Ctx) {
@@ -115,15 +130,10 @@ const STALE_MS = 1500
 unlockOnGesture()
 
 // Release the context when the page goes away (iOS keeps the audio hardware open until it is closed).
-if (typeof window !== 'undefined') {
-  window.addEventListener('pagehide', () => {
-    const c = ctx
-    ctx = null
-    master = null
-    waves.clear()
-    try { void c?.close().catch(() => {}) } catch { /* ignore */ }
-  })
-}
+if (typeof window !== 'undefined') window.addEventListener('pagehide', dispose)
+// Going to the background (an app switch on iPhone): iOS can bring an old context back 'interrupted' for good, so close
+// it now; the first tap or sound after coming back makes a fresh one (owner, 2026-12).
+onPageHide(dispose)
 
 interface Master { input: AudioNode }
 let master: Master | null = null
@@ -207,8 +217,13 @@ export function playSfx(name: Sfx, volume = 1): void {
     let p: Promise<void> | undefined
     try { p = c.resume() } catch { p = undefined }
     if ((c.state as string) === 'running') { schedule(c, tones, v); return }
+    let settled = false
     Promise.resolve(p).then(() => {
+      settled = true
       if ((c.state as string) === 'running' && Date.now() - asked <= STALE_MS) schedule(c, tones, v)
-    }).catch(() => {})
+      else if ((c.state as string) === 'interrupted' && ctx === c) dispose()
+    }).catch(() => { settled = true; if (ctx === c) dispose() })
+    // iOS can leave resume() pending forever on an interrupted context: replace it so the next sound works.
+    setTimeout(() => { if (!settled && ctx === c && (c.state as string) !== 'running') dispose() }, STALE_MS)
   } catch { /* sound is optional */ }
 }

@@ -1,8 +1,10 @@
 // Microphone recording and (where the browser offers it) speech recognition.
 // One utterance feeds both: Capture records (for the tone analysis) and listens (for the characters) at once.
-import { resumeAnalysisContext, suspendAnalysisContext } from './audioContext'
+import { renewAnalysisContext, resumeAnalysisContext, suspendAnalysisContext, tryResume } from './audioContext'
 import { beginRecordingSession } from './audioSession'
 import { acquireMic, idleMic, MIC_LEAVE_MS, micFailures, MicAborted, resetMic } from './mic'
+import { LevelWatchdog } from './micHealth'
+import { noteForeground, onPageHide, recentlyInterrupted } from './pageLifecycle'
 import { getSettings, subscribeSettings } from './settings'
 import type { HeardSegment } from './speechMatch'
 import { noteSpeechError, shouldRecognize, speechDenied } from './wordCheck'
@@ -70,11 +72,23 @@ export interface RecordingCallbacks {
 /** How long stop() waits for MediaRecorder's final 'stop' event before using what it has. */
 export const RECORDER_STOP_TIMEOUT_MS = 3000
 
+/** How long a muted microphone track (iOS: another app took the microphone) may stay muted mid-recording. */
+export const TRACK_MUTE_MS = 1500
+
+/** Every Recorder that is recording now, so going to the background can stop them all (lib/pageLifecycle.ts). */
+const activeRecorders = new Set<Recorder>()
+onPageHide(() => { for (const r of [...activeRecorders]) r.interrupt() })
+
 /**
  * Records one clip at a time from the shared microphone stream (lib/mic.ts) and watches its loudness
  * on the shared analysis AudioContext (lib/audioContext.ts). Safe to start twice (the second call
  * joins the first), to start while recording (the old recording is dropped first), and to cancel at
  * any moment: every callback is tied to a token, so late events from a dropped recording are ignored.
+ *
+ * Recovery (owner, 2026-12, iPhone after an app switch): the page going to the background ends a recording (onError);
+ * the analysis context is renewed when stale or stuck (lib/audioContext.ts); a level that reads exactly 0 on a live track
+ * rebuilds the meter (lib/micHealth.ts); a microphone track that ends or stays muted before any speech is re-acquired
+ * once, otherwise the recording ends with onError so the screen can recover.
  */
 export class Recorder {
   private recorder: MediaRecorder | null = null
@@ -85,18 +99,33 @@ export class Recorder {
   private starting: Promise<void> | null = null
   private endSession: (() => void) | null = null
   private lastUrl: string | null = null
+  private callbacks: RecordingCallbacks = {}
+  private cleanups: (() => void)[] = []
+  /** The current recording already re-acquired the microphone once. */
+  private recovered = false
+  /** The voice detector heard speech in the current recording. */
+  private spoke = false
+  /** Counts cancel() calls (a recovery in flight must not call back after one). */
+  private cancels = 0
+  /** Whether a "no speech" from the current/last recording can be trusted (the level meter was working). */
+  private verified = true
 
   start(callbacks: RecordingCallbacks = {}): Promise<void> {
     if (this.starting) return this.starting
-    const p = this.doStart(callbacks).finally(() => { if (this.starting === p) this.starting = null })
+    const p = this.doStart(callbacks, false).finally(() => { if (this.starting === p) this.starting = null })
     this.starting = p
     return p
   }
 
-  private async doStart(callbacks: RecordingCallbacks): Promise<void> {
+  private async doStart(callbacks: RecordingCallbacks, recovering: boolean): Promise<void> {
+    noteForeground()
     this.drop()
     if (this.lastUrl) { URL.revokeObjectURL(this.lastUrl); this.lastUrl = null }
     const my = ++this.token
+    this.recovered = recovering
+    this.callbacks = callbacks
+    this.verified = true
+    this.spoke = false
     const endSession = beginRecordingSession()
     this.endSession = endSession
     const giveUp = () => {
@@ -120,44 +149,120 @@ export class Recorder {
       this.chunks = []
       rec = new MediaRecorder(stream)
       rec.ondataavailable = (e) => { if (my === this.token && e.data.size) this.chunks.push(e.data) }
-      rec.onerror = () => { if (my === this.token) this.failed(callbacks) }
+      rec.onerror = () => { if (my === this.token) this.failed() }
       rec.start()
     } catch (e) {
       giveUp()
       throw e
     }
     this.recorder = rec
+    activeRecorders.add(this)
+    this.watchTrack(stream, my)
     void this.listen(stream, my, callbacks)
   }
 
   /** The recorder broke mid-recording: free everything and let the screen recover. */
-  private failed({ onError, onNoSpeech }: RecordingCallbacks) {
+  private failed() {
+    const { onError, onNoSpeech } = this.callbacks
     this.drop()
     idleMic()
     if (onError) onError(); else onNoSpeech?.()
   }
 
+  /** The page went to the background: end the recording now (the microphone is released anyway); the screen recovers. */
+  interrupt(): void {
+    if (this.recorder) this.failed()
+  }
+
+  /**
+   * The microphone track ended (or stayed muted) under us. Before any speech: get a fresh microphone once and carry on.
+   * Otherwise, or a second time: end with onError.
+   */
+  private lostTrack(my: number) {
+    if (my !== this.token || !this.recorder) return
+    if (this.recovered || this.spoke) { this.failed(); return }
+    const callbacks = this.callbacks
+    const gen = this.cancels
+    resetMic()
+    const p = this.doStart(callbacks, true).catch(() => {}).finally(() => {
+      if (this.starting === p) this.starting = null
+      // Could not get the microphone back (and nobody cancelled meanwhile): end so the screen can recover.
+      if (!this.recorder && gen === this.cancels) { idleMic(); if (callbacks.onError) callbacks.onError(); else callbacks.onNoSpeech?.() }
+    })
+    this.starting = p
+  }
+
+  /** Listens for the track ending or being muted by the system while this recording runs. */
+  private watchTrack(stream: MediaStream, my: number) {
+    const track = stream.getAudioTracks()[0] as MediaStreamTrack | undefined
+    if (!track || typeof track.addEventListener !== 'function') return
+    let muteTimer: ReturnType<typeof setTimeout> | undefined
+    const onEnded = () => this.lostTrack(my)
+    const onMute = () => { clearTimeout(muteTimer); muteTimer = setTimeout(() => { if (track.muted) this.lostTrack(my) }, TRACK_MUTE_MS) }
+    const onUnmute = () => clearTimeout(muteTimer)
+    track.addEventListener('ended', onEnded)
+    track.addEventListener('mute', onMute)
+    track.addEventListener('unmute', onUnmute)
+    this.cleanups.push(() => {
+      clearTimeout(muteTimer)
+      track.removeEventListener('ended', onEnded)
+      track.removeEventListener('mute', onMute)
+      track.removeEventListener('unmute', onUnmute)
+    })
+  }
+
   /** Watches the microphone level to stop automatically when the speaker finishes. */
   private async listen(stream: MediaStream, my: number, { onLevel, onSpeechEnd, onNoSpeech }: RecordingCallbacks) {
     try {
-      const ctx = await resumeAnalysisContext()
+      let ctx = await resumeAnalysisContext()
       if (!ctx || my !== this.token) return
-      const analyser = ctx.createAnalyser()
-      analyser.fftSize = 1024
-      const source = ctx.createMediaStreamSource(stream)
-      source.connect(analyser)
-      this.nodes = [source, analyser]
-      const samples = new Float32Array(analyser.fftSize)
+      let analyser: AnalyserNode | null = null
+      const attach = (c: AudioContext) => {
+        for (const n of this.nodes) { try { n.disconnect() } catch { /* ignore */ } }
+        const a = c.createAnalyser()
+        a.fftSize = 1024
+        const source = c.createMediaStreamSource(stream)
+        source.connect(a)
+        this.nodes = [source, a]
+        analyser = a
+      }
+      // iOS interrupts a running context (a call, Siri): ask it to run again at once; the watchdog replaces it if it won't.
+      const watchState = (c: AudioContext) => {
+        if (typeof c.addEventListener !== 'function') return
+        const onState = () => {
+          const s = c.state as string
+          if (my === this.token && ctx === c && (s === 'suspended' || s === 'interrupted')) void tryResume(c)
+        }
+        c.addEventListener('statechange', onState)
+        this.cleanups.push(() => { try { c.removeEventListener('statechange', onState) } catch { /* ignore */ } })
+      }
+      attach(ctx)
+      watchState(ctx)
+      const samples = new Float32Array(1024)
       const vad = new VoiceActivity()
+      const watchdog = new LevelWatchdog()
+      const track = stream.getAudioTracks()[0] as MediaStreamTrack | undefined
       const started = performance.now()
       this.timer = setInterval(() => {
-        if (my !== this.token) return
+        if (my !== this.token || !analyser || !ctx) return
         analyser.getFloatTimeDomainData(samples)
         let sum = 0
         for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i]
         const rms = Math.sqrt(sum / samples.length)
+        const elapsed = performance.now() - started
+        const action = watchdog.update({
+          rms, elapsedMs: elapsed, running: (ctx.state as string) === 'running',
+          trackLive: !track || (track.readyState === 'live' && track.enabled !== false && track.muted !== true),
+        })
+        if (action === 'rebuild-nodes') attach(ctx)
+        else if (action === 'new-context') {
+          const fresh = renewAnalysisContext()
+          if (fresh) { ctx = fresh; attach(fresh); watchState(fresh); void tryResume(fresh) }
+        }
+        this.verified = watchdog.verified
         onLevel?.(Math.min(1, rms / 0.15))
-        const event = vad.update(rms, performance.now() - started)
+        const event = vad.update(rms, elapsed)
+        if (event === 'speaking') this.spoke = true
         if (event === 'done') { this.stopListening(); onSpeechEnd?.() }
         else if (event === 'no-speech') { this.stopListening(); onNoSpeech?.() }
       }, 30)
@@ -166,9 +271,15 @@ export class Recorder {
     }
   }
 
+  /** Whether the last "no speech" can be trusted: the level meter measured a real signal (or every rebuild was tried). */
+  get levelVerified(): boolean {
+    return this.verified
+  }
+
   private stopListening() {
     clearInterval(this.timer)
     this.timer = undefined
+    for (const c of this.cleanups.splice(0)) c()
     for (const n of this.nodes) { try { n.disconnect() } catch { /* ignore */ } }
     this.nodes = []
     suspendAnalysisContext()
@@ -178,6 +289,7 @@ export class Recorder {
   private drop() {
     this.token++
     this.stopListening()
+    activeRecorders.delete(this)
     const rec = this.recorder
     this.recorder = null
     if (rec) {
@@ -202,6 +314,7 @@ export class Recorder {
     if (!rec) return Promise.reject(new Error('Not recording'))
     const my = this.token
     this.stopListening()
+    activeRecorders.delete(this)
     this.recorder = null
     return new Promise((resolve) => {
       let done = false
@@ -233,6 +346,7 @@ export class Recorder {
   }
 
   cancel() {
+    this.cancels++
     this.drop()
     idleMic()
   }
@@ -405,14 +519,27 @@ function applyBias(rec: RecognitionLike, phrases: readonly string[] | undefined,
   }
 }
 
+/** The error a session ends with when the page went to the background (not a refusal: never remembered as one). */
+export const INTERRUPTED = 'interrupted'
+
+/** Every recognition session still running, so going to the background can end them all (lib/pageLifecycle.ts). */
+const liveSessions = new Set<{ interrupt(): void }>()
+onPageHide(() => { for (const s of [...liveSessions]) s.interrupt() })
+/** How many recognition sessions are running (tests and e2e). */
+export const liveRecognitionSessions = (): number => liveSessions.size
+
 /**
  * Starts listening (continuous, interim results, several guesses per stretch of speech). Returns
  * null where the browser has no recogniser. Never throws: a failure shows up as `error`.
  * An engine that ends by itself (Chrome does after a quiet spell) is restarted while we are
- * still listening, and what it had heard before is kept.
+ * still listening, and what it had heard before is kept. Every session makes a NEW recogniser object (one used before
+ * an app switch can stay silent for good on iPhone, so none outlives the page going to the background).
+ * The page going to the background ends the session (error INTERRUPTED, then onEnd); an error that
+ * arrives around an app switch is reported as INTERRUPTED too, never as "not allowed".
  */
 export function startRecognition(opts: RecognitionOptions = {}, Ctor: RecognitionCtor | undefined = recognitionCtor()): RecognitionSession | null {
   if (!Ctor) return null
+  noteForeground()
   const collector = new TranscriptCollector()
   let error: string | null = null
   let stopping = false
@@ -421,6 +548,7 @@ export function startRecognition(opts: RecognitionOptions = {}, Ctor: Recognitio
   let local = false
   let waiter: (() => void) | null = null
   let rec: RecognitionLike | null = null
+  const handle = { interrupt: () => { if (finished) return; fail(INTERRUPTED); abort() } }
 
   const fail = (code: string) => {
     if (error) return
@@ -430,24 +558,40 @@ export function startRecognition(opts: RecognitionOptions = {}, Ctor: Recognitio
   const finish = () => {
     if (finished) return
     finished = true
+    liveSessions.delete(handle)
     waiter?.()
     opts.onEnd?.()
   }
+  const detach = (r: RecognitionLike | null) => {
+    if (!r) return
+    r.onresult = null
+    r.onerror = null
+    r.onend = null
+  }
+  const abort = () => {
+    stopping = true
+    const r = rec
+    try { r?.abort() } catch { /* ignore */ }
+    detach(r)
+    finish()
+  }
 
-  try {
+  /** The recogniser object with our handlers, started. Throws if the browser refuses to make or start one. */
+  const spawn = () => {
     const r = new Ctor()
     r.lang = opts.lang ?? 'zh-TW'
     r.continuous = true
     r.interimResults = true
+    // Several guesses per stretch: one may have the Chinese where another has Latin letters ("Zero" for 雞肉).
     r.maxAlternatives = 5
     local = applyBias(r, opts.phrases, speechWindow()?.SpeechRecognitionPhrase)
     r.onresult = (e) => {
-      if (finished) return // a late result from a session that was already stopped or aborted
+      if (finished || rec !== r) return // a late result from a session that was already stopped or aborted
       collector.ingest(e.results)
       opts.onUpdate?.(collector.segments())
     }
     r.onerror = (e) => {
-      if (finished) return
+      if (finished || rec !== r) return
       if (e.error === 'language-not-supported' && local && !stopping) {
         // No on-device model after all: carry on online without biasing (onend restarts it).
         onDevice = 'no'
@@ -455,11 +599,13 @@ export function startRecognition(opts: RecognitionOptions = {}, Ctor: Recognitio
         r.processLocally = false
         return
       }
+      // iOS reports 'audio-capture' / 'not-allowed' when an app switch takes the microphone away: not a refusal.
+      if (FATAL_ERRORS.has(e.error) && recentlyInterrupted()) { fail(INTERRUPTED); return }
       if (FATAL_ERRORS.has(e.error)) fail(e.error)
       // 'no-speech' and 'aborted' are normal; onend follows.
     }
     r.onend = () => {
-      if (finished) return
+      if (finished || rec !== r) return
       if (stopping || error || restarts >= (opts.maxRestarts ?? MAX_RECOGNITION_RESTARTS)) { finish(); return }
       restarts++
       collector.restart()
@@ -467,6 +613,11 @@ export function startRecognition(opts: RecognitionOptions = {}, Ctor: Recognitio
     }
     rec = r
     r.start()
+  }
+
+  try {
+    spawn()
+    if (!finished) liveSessions.add(handle)
   } catch {
     fail('start-failed')
     finished = true
@@ -485,11 +636,7 @@ export function startRecognition(opts: RecognitionOptions = {}, Ctor: Recognitio
         try { rec?.stop() } catch { try { rec?.abort() } catch { /* ignore */ } finish() }
       })
     },
-    abort() {
-      stopping = true
-      try { rec?.abort() } catch { /* ignore */ }
-      finish()
-    },
+    abort,
   }
 }
 
@@ -550,6 +697,8 @@ export interface RecorderLike {
   stop(): Promise<{ blob: Blob; url: string }>
   cancel(): void
   readonly recording: boolean
+  /** False when the level meter never measured a real signal (a stale audio context): its "no speech" proves nothing. */
+  readonly levelVerified?: boolean
 }
 
 /**
@@ -617,8 +766,15 @@ export class Capture {
       try { this.session = this.makeSession({ phrases: opts.phrases, onUpdate: opts.onUpdate }) } catch { this.session = null }
     }
     const mine = this.session
+    // The recording broke (the page went to the background, the microphone was taken): end recognition with it, so
+    // the screen's "no speech" handling can never blame the device for recording and listening at once.
+    const onError = () => {
+      if (this.session === mine) this.session = null
+      mine?.abort()
+      if (callbacks.onError) callbacks.onError(); else callbacks.onNoSpeech?.()
+    }
     try {
-      await this.recorder.start(callbacks)
+      await this.recorder.start({ ...callbacks, onError })
     } catch (e) {
       mine?.abort()
       if (this.session === mine) this.session = null
@@ -630,7 +786,8 @@ export class Capture {
   noSpeech(): void {
     const s = this.session
     this.session = null
-    if (s?.segments().length) concurrentUnreliable = true
+    // Only when the level meter really worked: a stale audio context after an app switch also "hears nothing".
+    if (s?.segments().length && this.recorder.levelVerified !== false) concurrentUnreliable = true
     s?.abort()
     this.recorder.cancel()
   }

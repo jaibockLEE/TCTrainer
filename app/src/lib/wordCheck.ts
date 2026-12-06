@@ -3,6 +3,7 @@
 // "permission was refused" store lets a refused recogniser fall back to tones-only without
 // breaking the recording.
 import { useSyncExternalStore } from 'react'
+import { recentlyInterrupted } from './pageLifecycle'
 import { getSettings, updateSettings } from './settings'
 import { tr } from './i18n'
 
@@ -78,6 +79,9 @@ export const speechDenied = (): string | null => denied
 /** Records a recogniser error; only "not allowed" kinds are kept. */
 export function noteSpeechError(code: string | null) {
   if (!code || !DENIED_ERRORS.has(code) || denied === code) return
+  // Around an app switch iOS ends recognition with these errors: not a refusal, so it must not switch word checking off
+  // until the app is restarted (owner, 2026-12).
+  if (recentlyInterrupted()) return
   denied = code
   emit()
 }

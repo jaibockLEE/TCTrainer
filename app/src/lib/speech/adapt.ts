@@ -44,6 +44,21 @@ export function charStatusOf(targets: readonly string[], words: SpeechMatch | nu
   })
 }
 
+/**
+ * Per syllable, whether its character only "sounded like it" through an English word the recogniser wrote in its place
+ * (SpeechMatch.latin, e.g. "Zero" for 雞肉). Such a syllable gets partial word credit, never full (same pairing as above).
+ */
+export function latinStandIns(targets: readonly string[], words: SpeechMatch | null): boolean[] {
+  const latin = new Set((words?.latin ?? []).flatMap((n) => n.chars))
+  if (!words || !latin.size) return targets.map(() => false)
+  const scoredIdx = words.chars.map((c, i) => (c.status !== null ? i : -1)).filter((i) => i >= 0)
+  if (!scoredIdx.length) return targets.map(() => false)
+  return targets.map((_, i) => {
+    const at = scoredIdx.length === targets.length ? i : Math.min(scoredIdx.length - 1, Math.floor((i * scoredIdx.length) / targets.length))
+    return latin.has(scoredIdx[at])
+  })
+}
+
 /** Correlation the learner's pitch shape must reach with the model voice's (same syllable) to count as the same tone. */
 export const MODEL_AGREE = 0.8
 
@@ -118,9 +133,12 @@ export function speechScoreFor(
   const targets = expected.map((e) => e.text)
   const heard = syllablesFromChars(targets, words)
   const calls = toneCalls(expected, words, tones, opts.model)
+  const standIn = latinStandIns(targets, words)
   const syllables: SyllableInput[] = expected.map((e, i) => ({
     target: e.text,
     heard: heard[i],
+    // Heard only as an English sound-alike ("Zero" for 雞肉): half the word credit (score.ts LOW_CONFIDENCE).
+    ...(standIn[i] && heard[i] ? { wordConfidence: 0 } : {}),
     // A neutral-tone syllable is never tone-checked.
     toneVerdict: calls[i].verdict,
   }))

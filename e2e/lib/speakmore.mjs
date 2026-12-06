@@ -19,7 +19,7 @@ import { recordTimeline } from './answeraudio.mjs'
 const HAN = /[㐀-鿿]/
 
 /** Fake microphone (a tone that "speaks" ~1.3 s every 4 s, so the app's voice detection ends a recording) and a recogniser driven by the test. */
-function installSpeech(page, settings = {}) {
+export function installSpeech(page, settings = {}) {
   return page.evaluateOnNewDocument((settings) => {
     try { localStorage.setItem('tctrainer.settings', JSON.stringify({ ...JSON.parse(localStorage.getItem('tctrainer.settings') || '{}'), voiceWordCheck: true, ...settings })) } catch { /* ignore */ }
     navigator.mediaDevices.getUserMedia = async () => {
@@ -84,7 +84,7 @@ function soundAlikeOf(hanzi, sounds) {
 }
 
 /** Puts `steps` in front of the run in progress (a real saved run of the lesson), then resumes it. */
-async function injectSteps(page, T, steps, { zh = false } = {}) {
+export async function injectSteps(page, T, steps, { zh = false } = {}) {
   if (zh) await openLessonZh(page, T)
   else await openLessonPage(page, T.book, T.lesson)
   await page.click('.guided-card .primary')
