@@ -45,7 +45,18 @@ function harness(extra: Partial<Env> = {}) {
     return res
   }
   interface U { cookie: string; id: string; email: string }
+  // Generated nicknames come from the random user id, so two accounts in one test can share one (a small but real
+  // chance). Tests find members by that nickname, so an account whose nickname is already taken is replaced by another.
+  const nicknamesTaken = new Set<string>()
   async function user(name: string): Promise<U> {
+    for (let i = 0; i < 20; i++) {
+      const u = await signUp(i === 0 ? name : `${name}-${i}`)
+      const nick = generateNickname(u.id)
+      if (!nicknamesTaken.has(nick)) { nicknamesTaken.add(nick); return u }
+    }
+    throw new Error('could not make a test account with a unique nickname')
+  }
+  async function signUp(name: string): Promise<U> {
     const email = `${name}@example.test`
     const s = await raw('POST', '/api/auth/start', { email, confirm13: true })
     const code = s.headers.get('X-Dev-Code')!
