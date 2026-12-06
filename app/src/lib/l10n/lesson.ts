@@ -430,6 +430,7 @@ export const LESSON_TILES = L({
 export const LESSON_SPEAK = L({
   micFallback: 'Could not use the microphone. Check that this site is allowed to use it, or say the line out loud and tell us how it went.',
   listening: 'Listening. Say the whole line. It stops by itself when you finish.',
+  listeningWord: 'Listening. Say the word. It stops by itself when you finish.',
   checkingBoth: 'Checking your tones and words.',
   checkingTones: 'Checking your tones.',
   listeningWords: 'Listening for the words. Say the whole line now.',
@@ -472,6 +473,7 @@ export const LESSON_SPEAK = L({
 } as const, {
   micFallback: '無法使用麥克風。請確認這個網站可以使用麥克風，或把這句話大聲說出來，再告訴我們說得怎麼樣。',
   listening: '正在聽。請說完整句話，說完會自動停止。',
+  listeningWord: '正在聽。請說出這個詞，說完會自動停止。',
   checkingBoth: '正在檢查你的聲調和用詞。',
   checkingTones: '正在檢查你的聲調。',
   listeningWords: '正在聽你說的詞。現在請說完整句話。',

@@ -239,7 +239,7 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
   }
 
   const status =
-    phase === 'recording' ? T.listening
+    phase === 'recording' ? (step.wordId ? T.listeningWord : T.listening)
       : phase === 'analyzing' ? (canRecognize ? T.checkingBoth : T.checkingTones)
         : heard === 'listening' ? T.listeningWords
           : noSpeech ? T.noSpeech
