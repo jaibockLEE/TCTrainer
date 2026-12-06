@@ -27,6 +27,27 @@
     }
   },
   {
+    "date": "2026-12-05",
+    "title": "The microphone after switching apps",
+    "items": [
+      "The microphone works again after you switch to another app and come back, without closing TC Trainer.",
+      "Recording stops by itself again when you finish speaking, even after a phone call or another app used the microphone.",
+      "Word checking no longer turns itself off after an app switch.",
+      "Speaking understands more answers: when the phone writes a Chinese word as an English word that sounds like it, the word counts as \"sounded like it\".",
+      "The result then shows what was heard and what it sounded like, for example \"Zero ≈ jīròu\"."
+    ],
+    "zh": {
+      "title": "切換 App 後的麥克風",
+      "items": [
+        "切換到別的 App 再回來後，不用關掉 TC Trainer，麥克風也能正常使用。",
+        "就算接過電話或別的 App 用過麥克風，你說完話後錄音也會再自動停止。",
+        "切換 App 後，檢查字詞不會再自己關掉。",
+        "口說能聽懂更多答案：手機把中文詞寫成聽起來很像的英文字時，這個詞會算「聽起來很像」。",
+        "結果會顯示聽到的內容和它聽起來像什麼，例如「Zero ≈ jīròu」。"
+      ]
+    }
+  },
+  {
     "date": "2026-12-04",
     "title": "New ways to practise speaking",
     "items": [

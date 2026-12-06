@@ -2,9 +2,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { closeAnalysisContext, getAnalysisContext } from './audioContext'
 import { resetAudioSessionState } from './audioSession'
 import { MIC_IDLE_MS, micAcquisitions, micStreamAlive, releaseMic, resetMicState } from './mic'
+import { RESUME_TIMEOUT_MS } from './audioContext'
+import { LEVEL_STALL_MS } from './micHealth'
+import { resetPageLifecycle, simulatePageHide, simulatePageShow } from './pageLifecycle'
 import { Recorder } from './voice'
 
-class FakeTrack { readyState = 'live'; enabled = true; onended = null; stop() { this.readyState = 'ended' } }
+class FakeTrack {
+  readyState = 'live'; enabled = true; muted = false; onended = null
+  private ls = new Map<string, Set<() => void>>()
+  stop() { this.readyState = 'ended' }
+  addEventListener(e: string, f: () => void) { if (!this.ls.has(e)) this.ls.set(e, new Set()); this.ls.get(e)!.add(f) }
+  removeEventListener(e: string, f: () => void) { this.ls.get(e)?.delete(f) }
+  /** The system ends the capture (another app took the microphone). */
+  systemEnd() { this.readyState = 'ended'; for (const f of [...(this.ls.get('ended') ?? [])]) f() }
+}
 class FakeStream { t = new FakeTrack(); getAudioTracks() { return [this.t] } getTracks() { return [this.t] } }
 
 class FakeRecorder {
@@ -24,12 +35,21 @@ class FakeRecorder {
   }
 }
 
+/** The microphone level the fake analysers report. */
+let level = 0.2
+/** This many analysers (from the first) read exactly 0, like a stale source node after an app switch. */
+let deadAnalysers = 0
+let analysersMade = 0
+
 class FakeContext {
   static created = 0
   static closed = 0
   state = 'running'
   constructor() { FakeContext.created++ }
-  createAnalyser() { return { fftSize: 0, connect() {}, disconnect() {}, getFloatTimeDomainData(a: Float32Array) { a.fill(0.2) } } }
+  createAnalyser() {
+    const dead = analysersMade++ < deadAnalysers
+    return { fftSize: 0, connect() {}, disconnect() {}, getFloatTimeDomainData: (a: Float32Array) => { a.fill(dead || this.state !== 'running' ? 0 : level) } }
+  }
   createMediaStreamSource() { return { connect() {}, disconnect() {} } }
   async resume() { this.state = 'running' }
   async suspend() { this.state = 'suspended' }
@@ -44,6 +64,10 @@ beforeEach(() => {
   FakeRecorder.all = []
   FakeContext.created = 0
   FakeContext.closed = 0
+  level = 0.2
+  deadAnalysers = 0
+  analysersMade = 0
+  resetPageLifecycle()
   resetMicState()
   resetAudioSessionState()
   closeAnalysisContext()
@@ -200,5 +224,104 @@ describe('shared analysis context', () => {
     const b = getAnalysisContext()
     expect(b).not.toBe(a)
     expect(FakeContext.created).toBe(2)
+  })
+})
+
+/** Speech for a moment, then quiet: the voice detector ends the recording by itself (onSpeechEnd). */
+async function speakThenPause(ms = 400) {
+  level = 0.2
+  await vi.advanceTimersByTimeAsync(ms)
+  level = 0.001
+  await vi.advanceTimersByTimeAsync(1500)
+}
+
+describe('after an app switch (owner, 2026-12, iPhone home-screen app)', () => {
+  it('the page going to the background ends a recording (onError), releases the microphone and restores the audio session', async () => {
+    const rec = new Recorder()
+    const onError = vi.fn()
+    await rec.start({ onError })
+    simulatePageHide()
+    expect(onError).toHaveBeenCalledTimes(1)
+    expect(rec.recording).toBe(false)
+    expect(sessionLog.at(-1)).toBe('ambient')
+  })
+
+  it('the analysis context from before the switch is replaced at the next recording, and auto-stop works', async () => {
+    const rec = new Recorder()
+    await attempt(rec)
+    expect(FakeContext.created).toBe(1)
+    simulatePageHide()
+    simulatePageShow()
+    const onSpeechEnd = vi.fn()
+    await rec.start({ onSpeechEnd })
+    await speakThenPause()
+    expect(FakeContext.created).toBe(2)
+    expect(FakeContext.closed).toBe(1)
+    expect(onSpeechEnd).toHaveBeenCalledTimes(1)
+  })
+
+  it('a context whose resume() never settles (iOS interrupted) is replaced after a time limit, and auto-stop works', async () => {
+    let first = true
+    class Stuck extends FakeContext {
+      constructor() { super(); if (first) { first = false; this.state = 'interrupted'; this.resume = () => new Promise<void>(() => {}) } }
+    }
+    vi.stubGlobal('AudioContext', Stuck)
+    const rec = new Recorder()
+    const onSpeechEnd = vi.fn()
+    await rec.start({ onSpeechEnd })
+    await vi.advanceTimersByTimeAsync(RESUME_TIMEOUT_MS + 10)
+    expect(FakeContext.created).toBe(2)
+    await speakThenPause()
+    expect(onSpeechEnd).toHaveBeenCalledTimes(1)
+  })
+
+  it('a meter that reads exactly 0 on a live track is rebuilt, then speech is heard and the recording stops by itself', async () => {
+    deadAnalysers = 1
+    const rec = new Recorder()
+    const onSpeechEnd = vi.fn()
+    const onNoSpeech = vi.fn()
+    await rec.start({ onSpeechEnd, onNoSpeech })
+    await vi.advanceTimersByTimeAsync(LEVEL_STALL_MS + 100)
+    expect(analysersMade).toBe(2)
+    await speakThenPause()
+    expect(onSpeechEnd).toHaveBeenCalledTimes(1)
+    expect(onNoSpeech).not.toHaveBeenCalled()
+    expect(rec.levelVerified).toBe(true)
+  })
+
+  it('a meter that never works says so: its "no speech" is not trusted (levelVerified false) until every rebuild was tried', async () => {
+    deadAnalysers = 1
+    const rec = new Recorder()
+    await rec.start({})
+    await vi.advanceTimersByTimeAsync(100)
+    expect(rec.levelVerified).toBe(false)
+    rec.cancel()
+  })
+
+  it('a microphone track the system ends before any speech is re-acquired once and the recording carries on', async () => {
+    const rec = new Recorder()
+    const onError = vi.fn()
+    const onSpeechEnd = vi.fn()
+    await rec.start({ onError, onSpeechEnd })
+    ;(FakeRecorder.all[0].stream.t as FakeTrack).systemEnd()
+    await vi.advanceTimersByTimeAsync(10)
+    expect(gum).toHaveBeenCalledTimes(2)
+    expect(rec.recording).toBe(true)
+    expect(onError).not.toHaveBeenCalled()
+    // A second loss in the same recording ends it, so the screen can offer another try.
+    ;(FakeRecorder.all[1].stream.t as FakeTrack).systemEnd()
+    expect(onError).toHaveBeenCalledTimes(1)
+    expect(rec.recording).toBe(false)
+    expect(sessionLog.at(-1)).toBe('ambient')
+  })
+
+  it('a track lost after speech ends the recording at once (no silent restart that would drop what was said)', async () => {
+    const rec = new Recorder()
+    const onError = vi.fn()
+    await rec.start({ onError })
+    await vi.advanceTimersByTimeAsync(300)
+    ;(FakeRecorder.all[0].stream.t as FakeTrack).systemEnd()
+    expect(onError).toHaveBeenCalledTimes(1)
+    expect(gum).toHaveBeenCalledTimes(1)
   })
 })

@@ -1,4 +1,4 @@
-import type { SpeechMatch, SpeechVerdict } from '../lib/speechMatch'
+import { latinNoteText, type SpeechMatch, type SpeechVerdict } from '../lib/speechMatch'
 import { PARTIAL_MIN, type SpeechScore } from '../lib/speech/score'
 import { SCORE_TEXT } from '../lib/l10n/study'
 import { L, tr } from '../lib/i18n'
@@ -40,7 +40,9 @@ export function SpeechResult({ words, verdict, score }: { words: SpeechMatch | n
           <SpokenChars match={words} />
           <p className="sp-key" aria-hidden="true"><span>✓ {LABEL.heard}</span><span>≈ {LABEL['sound-alike']}</span><span>✗ {LABEL.missed}</span></p>
           <p className="sp-heard-text">
-            {/[\p{Script=Han}\d]/u.test(words.recognized) ? <>{tr('Heard:', '聽到：')} <span lang="zh-TW">{words.recognized}</span></> : tr('No Chinese words were recognised.', '沒有認出任何中文字。')}
+            {/[\p{Script=Han}\d]/u.test(words.recognized) || words.latin?.length
+              ? <>{tr('Heard:', '聽到：')} <span lang="zh-TW">{words.recognized}</span>{words.latin?.length ? <span className="sp-latin"> ({latinNoteText(words)})</span> : null}</>
+              : tr('No Chinese words were recognised.', '沒有認出任何中文字。')}
           </p>
         </>
       )}

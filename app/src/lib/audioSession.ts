@@ -2,6 +2,7 @@
 // shares the phone with other apps. 'ambient' mixes with music/podcasts (and follows the
 // silent switch); 'play-and-record' is needed while the microphone is open; 'auto' is the
 // browser's own choice. Everywhere it is missing this module does nothing.
+import { onPageShow } from './pageLifecycle'
 import { getSettings, subscribeSettings } from './settings'
 
 export type AudioSessionType = 'auto' | 'ambient' | 'playback' | 'play-and-record' | 'transient' | 'transient-solo'
@@ -75,3 +76,9 @@ export function resetAudioSessionState(): void {
 
 // Re-apply when the learner flips the setting (not while recording).
 subscribeSettings(() => { if (recordingDepth === 0 && applied !== undefined) setAudioSession(playbackType()) })
+// Back from another app: iOS may have changed the session meanwhile; ask for ours again (the recorder's own lease, if one
+// is still open, keeps 'play-and-record').
+onPageShow(() => {
+  if (applied === undefined) return
+  setAudioSession(recordingDepth > 0 ? 'play-and-record' : playbackType())
+})

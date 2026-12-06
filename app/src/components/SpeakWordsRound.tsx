@@ -27,7 +27,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { playWord, speakText, stopAudio, wordPlaying } from '../lib/audio'
 import { beginRecordingSession } from '../lib/audioSession'
 import { playSfx } from '../lib/sfx'
-import type { HeardSegment } from '../lib/speechMatch'
+import { latinNoteText, matchSegments, type HeardSegment } from '../lib/speechMatch'
 import { canRecognize, leaveSpeaking, probeOnDeviceRecognition, startRecognition, type RecognitionSession } from '../lib/voice'
 import { noteSpeechError, speechDenied, DENIED_ERRORS } from '../lib/wordCheck'
 import {
@@ -219,7 +219,10 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
     const heard = classifyHeard(word.hanzi, mine)
     if (heard === null) return
     armQuiet()
-    setInterim(mine.map((x) => x.alternatives[0] ?? '').join(''))
+    // What was heard, with what an English word sounded like ("Zero ≈ jīròu") when the recogniser wrote one.
+    const said = mine.map((x) => x.alternatives[0] ?? '').join('')
+    const note = latinNoteText(matchSegments(word.hanzi, mine))
+    setInterim(note ? `${said} (${note})` : said)
     clearTimeout(idle.current)
     // Right: at once. Otherwise wait for the engine's final text, or a short pause.
     if (heard === 'right' || final) { act({ type: 'heard', heard }); return }

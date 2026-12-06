@@ -171,4 +171,38 @@ describe('sfx', () => {
     expect(instances).toHaveLength(1)
     expect(instances[0].resume).toHaveBeenCalled()
   })
+  it('going to the background closes the context; the next sound after coming back uses a fresh one (iOS app switch)', async () => {
+    g.AudioContext = class extends FakeCtx { close = vi.fn(() => Promise.resolve()) }
+    const { playSfx } = await load()
+    const lc = await import('./pageLifecycle')
+    playSfx('correct')
+    expect(instances).toHaveLength(1)
+    lc.simulatePageHide()
+    lc.simulatePageShow()
+    playSfx('correct')
+    expect(instances).toHaveLength(2)
+    expect(instances[1].oscillators.length).toBeGreaterThan(0)
+  })
+
+  it('a context stuck interrupted (resume never settles) is replaced, so a later sound plays', async () => {
+    vi.useFakeTimers()
+    try {
+      let first = true
+      g.AudioContext = class extends FakeCtx {
+        close = vi.fn(() => Promise.resolve())
+        constructor() {
+          super()
+          if (first) { first = false; this.state = 'interrupted'; this.resume = vi.fn(() => new Promise<void>(() => {})) }
+        }
+      }
+      const { playSfx } = await load()
+      playSfx('wrong')
+      expect(instances[0].oscillators).toHaveLength(0)
+      await vi.advanceTimersByTimeAsync(2000)
+      playSfx('correct')
+      expect(instances).toHaveLength(2)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(instances[1].oscillators.length).toBeGreaterThan(0)
+    } finally { vi.useRealTimers() }
+  })
 })

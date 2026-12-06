@@ -128,14 +128,19 @@ export const roundPerfect = (results: readonly (WordResult | null)[]): boolean =
 export const roundRight = (results: readonly (WordResult | null)[]): number => results.filter((r) => r === 'right' || r === 'second').length
 
 /**
- * What was heard, against the word. null when nothing with Chinese characters was heard yet (keep listening).
+ * What was heard, against the word. null when nothing with Chinese characters was heard yet (keep listening); English
+ * letters alone count only when they sound like the whole word (lib/speech/latinSound.ts), and then as 'close' at best.
  * right: every character heard (exact or exact homophone); close: every character heard or sound-alike, or the line's
  * pass rule (lib/speechMatch.ts) met; wrong: anything else.
  */
 export function classifyHeard(hanzi: string, segments: readonly HeardSegment[]): Heard | null {
-  if (!segments.some((s) => s.alternatives.some((a) => /[\p{Script=Han}\d]/u.test(a)))) return null
+  const chinese = segments.some((s) => s.alternatives.some((a) => /[\p{Script=Han}\d]/u.test(a)))
+  const latin = segments.some((s) => s.alternatives.some((a) => /[A-Za-z]{2}/.test(a)))
+  if (!chinese && !latin) return null
   const m = matchSegments(hanzi, segments)
   if (m.total === 0) return null
+  // Only English letters so far ("Zero" for 雞肉): 'close' when every character sounded like it, else keep listening.
+  if (!chinese) return m.heard + m.soundAlike === m.total ? 'close' : null
   if (m.heard === m.total) return 'right'
   if (m.heard + m.soundAlike === m.total || m.pass) return 'close'
   return 'wrong'
