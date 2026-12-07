@@ -321,6 +321,14 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
   const comeback = isComeback(state)
   const peeks = Math.min(PEEKS, Math.max(0, cardsLeft(state) - 1))
 
+  const resultLine = phase === 'later' ? (state.first === 'close' ? S.laterAlmost : S.later)
+    : phase === 'shown' && word ? `${result === 'missed' ? (state.skipped[state.index] ? S.skipped : S.missed) : S.right} ${word.hanzi} ${word.pinyin}`
+      : null
+  /** "Heard: …" while a card is asked: under the buttons, never above the microphone. */
+  const heardLine = interim && phase === 'asking' ? S.heard(interim) : null
+  const status = resultLine ?? note ?? (selfMode ? S.noRecognition : listening ? S.listeningWord : S.tapMic)
+  const visible = resultLine ?? note ?? heardLine ?? (selfMode ? S.noRecognition : null)
+
   if (phase === 'summary') return <RoundSummary state={state} />
 
   return (
@@ -351,14 +359,12 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
           </div>
         )}
       </div>
-      <p className="sw-status" role="status" aria-live="polite">
-        {phase === 'later' ? (state.first === 'close' ? S.laterAlmost : S.later)
-          : phase === 'shown' && word ? `${result === 'missed' ? (state.skipped[state.index] ? S.skipped : S.missed) : S.right} ${word.hanzi} ${word.pinyin}`
-            : note ?? (selfMode ? S.noRecognition : listening ? S.listeningWord : S.tapMic)}
-      </p>
-      {interim && phase === 'asking' && <p className="sw-heard note small" lang="zh-TW">{S.heard(interim)}</p>}
+      {/* What is going on, for screen readers (owner, 2026-12: no text between the card and the microphone, which never
+          moves). What the learner must SEE (the result of the flip, a problem) shows in the slot under the buttons. */}
+      <p className="sw-status sr-only" role="status" aria-live="polite">{status}</p>
 
-      {phase === 'asking' && !selfMode && (
+      {/* The microphone stays while a turned card is shown (listening carries on across the cards), so it never moves. */}
+      {(phase === 'asking' || phase === 'shown' || phase === 'later') && !selfMode && (
         <div className="sw-controls">
           <MicButton
             className="sw-mic"
@@ -367,7 +373,7 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
             label={listening ? S.stopMic : S.startMic}
             onClick={() => (listening ? stopListening() : startListening())}
           />
-          <button type="button" className="secondary sw-skip" aria-label={S.skipLabel} onClick={() => act({ type: 'skip' })}>↻ {S.skip}</button>
+          <button type="button" className="secondary sw-skip" aria-label={S.skipLabel} disabled={phase !== 'asking'} onClick={() => act({ type: 'skip' })}>↻ {S.skip}</button>
         </div>
       )}
       {phase === 'asking' && selfMode && (
@@ -385,6 +391,7 @@ export function SpeakWordsRound({ words, onEvent, onDone }: SpeakWordsRoundProps
             </div>
           )
       )}
+      <p className={`sw-msg note${visible && visible === heardLine ? ' sw-heard small' : ''}`} aria-hidden="true" lang={visible && visible === heardLine ? 'zh-TW' : undefined}>{visible}</p>
     </div>
   )
 }

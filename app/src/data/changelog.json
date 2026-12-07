@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-07",
+    "title": "Speaking: a steadier, livelier microphone button",
+    "items": [
+      "The microphone button no longer jumps when you start or stop speaking: no text appears above it any more.",
+      "Messages such as \"Did not hear anything\" or the result of a word now show under the microphone instead.",
+      "The microphone button now squashes when you press it, ripples when it starts listening and gently glows while it listens.",
+      "If your device is set to reduce motion, the button only changes colour instead of moving."
+    ],
+    "zh": {
+      "title": "口說：麥克風按鈕更穩、更有感覺",
+      "items": [
+        "開始或停止說話時，麥克風按鈕不會再跳動：上面不會再出現文字。",
+        "「沒有聽到聲音」之類的訊息和每個詞的結果，現在會顯示在麥克風下面。",
+        "按下麥克風按鈕時它會縮一下，開始聽的時候會泛起一圈波紋，聽的時候會輕輕發光。",
+        "如果你的裝置設定了減少動態效果，按鈕只會變色，不會移動。"
+      ]
+    }
+  },
+  {
     "date": "2026-12-05",
     "title": "Speaking: more kinds of questions, steadier cards",
     "items": [

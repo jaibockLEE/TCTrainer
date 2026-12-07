@@ -9,6 +9,7 @@
 // This proves the resource handling in Chrome. It cannot prove anything about iOS Safari itself.
 import puppeteer from 'puppeteer'
 import { ARTIFACTS, check, clickText, env, errors, exists, guidedUp, nap, newPage, openLessonPage, playRun, seedReturning, wait } from './harness.mjs'
+import { micPlace, srText } from './speakmore.mjs'
 
 const ATTEMPTS = 10
 
@@ -64,19 +65,31 @@ const sessionRestored = (seq, n) => {
   return rec.length === n && rec.every((i) => seq[i + 1] === 'ambient') && seq.at(-1) === 'ambient' && seq.every((v) => v === 'ambient' || v === 'play-and-record')
 }
 
-async function runAttempts(page, { record, stop, review, again, tag }) {
+async function runAttempts(page, { record, stop, review, again, tag, place }) {
   const history = []
+  /** The microphone's box (relative to the question) and any visible text above it: idle, recording, recording again after a result. */
+  const places = []
   for (let i = 0; i < ATTEMPTS; i++) {
     if (i === 0) {
       // The shared microphone button (components/MicButton.tsx): "Record", then "Stop recording" with level bars.
       const idle = await page.$eval(record, (b) => ({ label: b.getAttribute('aria-label'), shared: b.classList.contains('mic-btn'), h: b.getBoundingClientRect().height, w: b.getBoundingClientRect().width }))
       check(`${tag}: the shared microphone button, labelled "Record", at least 44 px`, idle.shared && idle.label === 'Record' && idle.h >= 44 && idle.w >= 44, JSON.stringify(idle))
+      places.push({ state: 'idle', ...(await micPlace(page, record, place.container, place.above)) })
       await page.$eval(record, (b) => b.click())
     } else await again()
     await page.waitForSelector(stop, { timeout: 8000 })
     if (i === 0) {
       const on = await page.$eval(stop, (b) => ({ label: b.getAttribute('aria-label'), shared: b.classList.contains('mic-btn'), bars: b.querySelectorAll('.mic-bars i').length, live: b.querySelector('.mic-bars')?.dataset.live }))
       check(`${tag}: while recording the same button says "Stop recording" and shows level bars driven by the input level`, on.shared && on.label === 'Stop recording' && on.bars === 5 && on.live === 'level', JSON.stringify(on))
+      const sr = await srText(page, place.sr)
+      check(`${tag}: "Listening…" is said to screen readers only (a polite .sr-only live region), not shown above the microphone`, !!sr?.srOnly && sr.live === 'polite' && /^Listening/.test(sr.text), JSON.stringify(sr))
+    }
+    if (i < 2) places.push({ state: i === 0 ? 'recording' : 'recording again after a result', ...(await micPlace(page, stop, place.container, place.above)) })
+    if (i === 1) {
+      const same = (a, b) => !!a && !!b && a.rel.every((v, k) => Math.abs(v - b.rel[k]) <= 0.5)
+      const bad = places.filter((p) => !same(places[0], p) || p.between.length > 0)
+      check(`${tag}: the microphone keeps its place and size idle, recording and recording again after a result; no visible text between the word and it`,
+        places.length === 3 && bad.length === 0, JSON.stringify({ first: places[0], bad }))
     }
     await nap(page, 450, 900)
     await page.$eval(stop, (b) => b.click())
@@ -124,6 +137,7 @@ export async function mic() {
             record: '.sl-record',
             stop: '.sl-recording .mic-btn',
             review: '.sl-review',
+            place: { container: '.sl', above: '.sl-listen', sr: '.sl-status' },
             again: () => p.evaluate(() => [...document.querySelectorAll('.sl-review button')].find((x) => x.textContent.includes('Try again')).click()),
           })
           // Tones only (word check is off in this run): the score shows the tones part alone, announced in full.
@@ -178,6 +192,7 @@ export async function mic() {
       record: '.speak-mic[aria-label="Record"]',
       stop: '.speak-mic.mic-on',
       review: '.compare',
+      place: { container: '.review .card', above: '.card-front', sr: '.speak-status' },
       again: () => page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('Try again')).click()),
     })
     // The Speaking exercise shows the same score (tones only here), and the Next button says Keep going below a pass.

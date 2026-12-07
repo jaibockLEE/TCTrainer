@@ -59,8 +59,10 @@
 @keyframes sw-enter { from { transform: translateY(13px) scale(0.95); } to { transform: none; } }
 @keyframes sw-away { to { transform: translateX(-115%) rotate(-10deg); opacity: 0; } }
 @keyframes sw-back { 0% { transform: none; z-index: 4; } 45% { transform: translateY(-30px) scale(0.96); z-index: 4; } 55% { z-index: 0; } 100% { transform: translateY(26px) scale(0.9); opacity: 0; z-index: 0; } }
-.sw-status { min-height: 2.8em; margin: 0; text-align: center; font-weight: 600; }
-.sw-heard { margin: 0; }
+/* .sw-status is for screen readers (.sr-only). What the learner must see (the flip's result, a problem, "Heard: …") shows in
+   this slot UNDER the microphone and Skip, two lines kept free, so the microphone never moves between states. */
+.sw-msg { min-height: 2.8em; margin: 0; text-align: center; font-weight: 600; }
+.sw-msg.sw-heard { font-weight: 400; }
 .sw-controls { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; width: 100%; }
 .sw-skip, .sw-show, .sw-self-yes, .sw-self-no { min-height: 48px; }
 

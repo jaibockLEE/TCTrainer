@@ -4,6 +4,12 @@
 // recording), bouncing on their own when it has none (speech recognition gives no level). Under reduced motion the bars
 // stand still. The accessible name comes from the caller ("Record" / "Stop recording", or the round's own); at least 56 px
 // tall and 120 px wide.
+// It feels pressed (owner, 2026-12): pointer down (or Enter / Space held) squashes it (`mic-down`, scale 0.92) and it
+// springs back on release; when listening starts a ring ripples out of it (`mic-ripple`) and a soft glow breathes around it
+// while it listens; when listening stops it pops once (a Web Animation on the button). A tap gives a 10 ms vibration where
+// the device has one. transform / opacity only. Reduced motion: no scale, ripple, breathing or pop, only a colour / outline
+// change while pressed. The button never changes size or position.
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import './micButton.css'
 
 export interface MicButtonProps {
@@ -23,17 +29,65 @@ export interface MicButtonProps {
 const SHAPE = [0.45, 0.75, 1, 0.8, 0.55]
 const barScale = (level: number, k: number): number => 0.18 + 0.82 * Math.min(1, Math.max(0, Math.min(1, level)) * 1.6 * k)
 
+const reducedMotion = (): boolean => {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
+}
+
+/** A gentle tick on phones that can vibrate (no-op on iPhone). Only during a real tap: a call without one is blocked and logged. */
+function haptic() {
+  try {
+    const nav = navigator as Navigator & { userActivation?: { isActive: boolean } }
+    if (nav.userActivation && !nav.userActivation.isActive) return
+    nav.vibrate?.(10)
+  } catch { /* no vibration here */ }
+}
+
+/** The release pop when listening stops: a quick overshoot, then rest. */
+const POP: Keyframe[] = [{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }]
+
 export function MicButton({ listening, level, onClick, label, pressed, className = '', disabled }: MicButtonProps) {
   const live = listening && level !== undefined
+  const ref = useRef<HTMLButtonElement>(null)
+  /** Held down (pointer, Enter or Space): the squash. */
+  const [down, setDown] = useState(false)
+  /** Each start of listening ripples once (the key restarts the animation). */
+  const [ripples, setRipples] = useState(0)
+  const [was, setWas] = useState(listening)
+  if (was !== listening) {
+    setWas(listening)
+    if (listening) setRipples((n) => n + 1)
+  }
+  // Listening stopped (not on the first render): the pop.
+  const listened = useRef(listening)
+  useEffect(() => {
+    const before = listened.current
+    listened.current = listening
+    if (before && !listening && !reducedMotion()) ref.current?.animate?.(POP, { duration: 220, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' })
+  }, [listening])
+
+  const press = () => { if (!disabled) setDown(true) }
+  const release = () => setDown(false)
+  const keyDown = (e: KeyboardEvent<HTMLButtonElement>) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) press() }
+  const keyUp = (e: KeyboardEvent<HTMLButtonElement>) => { if (e.key === 'Enter' || e.key === ' ') release() }
+
   return (
     <button
+      ref={ref}
       type="button"
-      className={`mic-btn${listening ? ' mic-on' : ''}${listening && !live ? ' mic-bounce' : ''}${className ? ` ${className}` : ''}`}
+      className={`mic-btn${listening ? ' mic-on' : ''}${listening && !live ? ' mic-bounce' : ''}${down ? ' mic-down' : ''}${className ? ` ${className}` : ''}`}
       aria-label={label}
       aria-pressed={pressed}
       disabled={disabled}
-      onClick={onClick}
+      onClick={() => { haptic(); onClick() }}
+      onPointerDown={(e) => { if (e.button === 0) press() }}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
+      onKeyDown={keyDown}
+      onKeyUp={keyUp}
+      onBlur={release}
     >
+      {listening && ripples > 0 && <span key={ripples} className="mic-ripple" aria-hidden="true" />}
       {listening
         ? (
           <span className="mic-bars" aria-hidden="true" data-live={live ? 'level' : 'bounce'}>

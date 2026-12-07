@@ -244,6 +244,9 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
         : heard === 'listening' ? T.listeningWords
           : noSpeech ? T.noSpeech
             : micError ?? (!canRecord ? T.cannotRecord : '')
+  // Only a message the learner must SEE shows on screen, in the slot under the microphone (it never pushes the button
+  // down); "Listening…" / "Checking…" are for screen readers only (owner, 2026-12: no text between ▶ and the microphone).
+  const visibleMsg = phase === 'ready' && !graded ? (noSpeech ? T.noSpeech : micError ?? (!canRecord ? T.cannotRecord : null)) : null
 
   // "Repeat after me" shows its text once the answer is in (the review), or when the learner asks for it.
   // "Read this sentence aloud" keeps its English for after the answer.
@@ -291,18 +294,23 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
         <PlayButton busy={clip.playing === 'slow'} slow onClick={() => clip.replay(true)} label={T.listenSlowly} />
       </div>
 
-      <p className="sl-status note" role="status" aria-live="polite">{status}</p>
+      <p className="sl-status sr-only" role="status" aria-live="polite">{status}</p>
 
-      {((!graded && phase === 'ready' && canRecord && !micError) || phase === 'recording') && (
+      {((!graded && phase === 'ready' && canRecord && !micError) || phase === 'recording' || phase === 'analyzing') && (
         <div className={`sl-mic${phase === 'recording' ? ' sl-recording' : ''}`}>
+          {/* Stays (disabled) while the recording is checked, so it pops where it was instead of vanishing at once. */}
           <MicButton
             className="sl-record"
             listening={phase === 'recording'}
             level={level}
             label={phase === 'recording' ? T.stopRecording : T.record}
+            disabled={phase === 'analyzing'}
             onClick={() => void (phase === 'recording' ? stopRecording() : startRecording())}
           />
         </div>
+      )}
+      {(phase === 'ready' || phase === 'recording') && !graded && (
+        <p className="sl-msg note" aria-hidden="true">{visibleMsg}</p>
       )}
       {!graded && phase === 'ready' && canRecord && micError && (
         <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>{T.micAgain}</button>

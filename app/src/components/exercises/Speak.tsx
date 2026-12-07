@@ -219,6 +219,10 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
     attemptAudio.after(() => { void playWord(word)?.catch?.(() => {}) }, { sfx: autoGrade !== undefined, correct: passed })
   }, [phase, clip, checking, attempts, autoGrade, attemptAudio, word, passed])
   const gradedSyllables = expected.filter((e) => e.tone !== 5).length
+  /** What the learner must see while not recording (no voice heard, the microphone blocked, no recording here). */
+  const noticeText = micError
+    ?? (noSpeech ? tr("Didn't hear anything. Tap Record and say the word, a little closer to the microphone.", '沒有聽到聲音。點「錄音」再念一次，離麥克風近一點。')
+      : !canRecord ? tr("This browser can't record audio. Say the word out loud, then show the answer.", '這個瀏覽器不能錄音。把字念出來，再看答案。') : null)
 
   return (
     <>
@@ -232,24 +236,25 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
           )}
         </div>
 
-        {phase === 'ready' && canRecord && (
-          <MicButton className="speak-mic" listening={false} label={tr('Record', '錄音')} onClick={() => void startRecording()} />
+        {/* One microphone in the same place idle and listening; nothing appears between the word and it (owner, 2026-12).
+            "Listening…" is for screen readers; what the learner must see shows in the slot under it. */}
+        {(phase === 'ready' || phase === 'recording') && canRecord && (
+          <MicButton
+            className="speak-mic"
+            listening={phase === 'recording'}
+            level={level}
+            label={phase === 'recording' ? tr('Stop recording', '停止錄音') : tr('Record', '錄音')}
+            onClick={() => void (phase === 'recording' ? stopRecording() : startRecording())}
+          />
         )}
+        <p className="sr-only speak-status" role="status" aria-live="polite">
+          {phase === 'recording' ? tr('Listening… it stops by itself when you finish.', '正在聽…你說完就會自動停止。') : phase === 'ready' ? (noticeText ?? '') : ''}
+        </p>
+        {phase !== 'review' && <p className="note speak-msg" aria-hidden="true">{phase === 'ready' ? noticeText : null}</p>}
         {phase === 'ready' && canRecord && micError && micFails >= 2 && (
           <button className="secondary reset-mic" onClick={resetMicrophone}>{tr('Reset microphone', '重設麥克風')}</button>
         )}
         {phase === 'ready' && <WordCheckNotice quietIfUnsupported />}
-        {noSpeech && phase === 'ready' && (
-          <p className="note">{tr("Didn't hear anything. Tap Record and say the word, a little closer to the microphone.", '沒有聽到聲音。點「錄音」再念一次，離麥克風近一點。')}</p>
-        )}
-        {phase === 'recording' && (
-          <div className="recording-panel">
-            <p className="note listening">{tr('Listening… it stops by itself when you finish.', '正在聽…你說完就會自動停止。')}</p>
-            <MicButton className="speak-mic" listening level={level} label={tr('Stop recording', '停止錄音')} onClick={() => void stopRecording()} />
-          </div>
-        )}
-        {micError && <p className="note">{micError}</p>}
-        {!canRecord && phase === 'ready' && <p className="note">{tr("This browser can't record audio. Say the word out loud, then show the answer.", '這個瀏覽器不能錄音。把字念出來，再看答案。')}</p>}
 
         {phase === 'review' && (
           <>

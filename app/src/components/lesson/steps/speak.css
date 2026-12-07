@@ -7,7 +7,9 @@
 }
 .sl .sl-listen .st-play-lg { min-width: 64px; min-height: 64px; font-size: 1.6rem; }
 .sl .sl-listen .st-busy { border-color: var(--muted); box-shadow: 0 0 0 4px color-mix(in srgb, var(--muted) 30%, transparent); }
-.sl-status { min-height: 1.4em; margin: 0; text-align: center; }
+/* The status is for screen readers (.sr-only); what the learner must see (no voice heard, the microphone blocked) shows in
+   this fixed slot UNDER the microphone, so the button never moves between states. */
+.sl-msg { min-height: 1.4em; margin: 0; text-align: center; }
 /* The shared microphone button (components/MicButton.tsx), centred. */
 .sl-mic { display: flex; justify-content: center; }
 .sl-review, .sl-self, .sl-recognize { display: flex; flex-direction: column; gap: 10px; }

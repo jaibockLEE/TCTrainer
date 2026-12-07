@@ -534,9 +534,9 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .restore-confirm p { margin: 6px 0; }
 .restore-confirm h3 { margin: 0 0 6px; font-size: 1rem; }
 
-/* Recording with automatic stop */
-.recording-panel { display: flex; flex-direction: column; align-items: center; gap: 8px; align-self: stretch; }
-.recording-panel .listening { margin: 0; }
+/* Practice Speak (exercises/Speak.tsx): the slot under the microphone for what the learner must see (no voice heard, the
+   microphone blocked). It keeps its line when empty, so nothing below jumps; nothing sits between the word and the button. */
+.speak-msg { min-height: 1.4em; margin: 0; text-align: center; }
 
 /* Day-complete celebration */
 .celebration {

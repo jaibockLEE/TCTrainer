@@ -153,12 +153,16 @@ const noOverflow = async (page) => { const o = await overflow(page); return o.sw
 async function speakLine(page, interim, final) {
   await page.waitForSelector('.sl-record', { timeout: 10000 })
   const idle = await page.$eval('.sl-record', (b) => ({ shared: b.classList.contains('mic-btn'), label: b.getAttribute('aria-label'), h: b.getBoundingClientRect().height }))
+  const placeIdle = await micPlace(page, '.sl-record', '.sl', '.sl-listen')
   await page.$eval('.sl-record', (b) => b.click())
   await page.waitForSelector('.sl-recording', { timeout: 8000 })
   await nap(page, 100, 200)
   const on = await page.$eval('.sl-recording .mic-btn', (b) => ({ label: b.getAttribute('aria-label'), bars: b.querySelectorAll('.mic-bars i').length }))
+  const placeOn = await micPlace(page, '.sl-record', '.sl', '.sl-listen')
+  const srOn = await srText(page, '.sl-status')
   await say(page, [interim], false)
   await page.waitForFunction(() => document.querySelectorAll('.st-stimulus .ls-lit').length > 0, { timeout: 4000 }).catch(() => {})
+  const placeHeard = await micPlace(page, '.sl-record', '.sl', '.sl-listen')
   const live = await page.evaluate(() => ({
     recording: !!document.querySelector('.sl-recording'),
     lit: document.querySelectorAll('.st-stimulus .ls-lit').length,
@@ -171,7 +175,7 @@ async function speakLine(page, interim, final) {
   await wait(200) // the colour change is a short transition
   const colour = await litColour(page, '.st-stimulus .ls-lit')
   return {
-    live, colour, button: { idle, on },
+    live, colour, button: { idle, on }, place: { idle: placeIdle, on: placeOn, heard: placeHeard, sr: srOn },
     /**
      * Says the final words, waits for the review, and returns the audio played after the attempt (or null). `expectNone`
      * (a right attempt): waits a while and returns the first speech heard anyway (null = silent, as it should be).
@@ -184,6 +188,66 @@ async function speakLine(page, interim, final) {
       return played(page, from)
     },
   }
+}
+
+/**
+ * Where the microphone is (owner, 2026-12: it never moves between idle, listening and after a result): its box relative to
+ * the question's container (so a scrolled page does not count as a move), rounded to 0.5 px, and every VISIBLE piece of
+ * text between `aboveSel` (the ▶ buttons, the card) and the button (there must be none; .sr-only live regions don't count).
+ */
+export const micPlace = (page, micSel, containerSel, aboveSel) => page.evaluate((micSel, containerSel, aboveSel) => {
+  const mic = document.querySelector(micSel)
+  const box = document.querySelector(containerSel)
+  const above = document.querySelector(aboveSel)
+  if (!mic || !box) return null
+  const m = mic.getBoundingClientRect()
+  const c = box.getBoundingClientRect()
+  const h = (v) => Math.round(v * 2) / 2
+  const between = []
+  if (above) {
+    const a = above.getBoundingClientRect()
+    for (const el of box.querySelectorAll('*')) {
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue
+      if (el.closest('.sr-only') || mic.contains(el)) continue
+      const st = getComputedStyle(el)
+      const r = el.getBoundingClientRect()
+      if (st.visibility !== 'visible' || Number(st.opacity) === 0 || r.width < 2 || r.height < 2) continue
+      if (r.top >= a.bottom - 0.5 && r.bottom <= m.top + 0.5) between.push(el.textContent.trim().slice(0, 60))
+    }
+  }
+  return { rel: [h(m.left - c.left + box.scrollLeft), h(m.top - c.top + box.scrollTop), h(m.width), h(m.height)], between }
+}, micSel, containerSel, aboveSel)
+/** The text of a live region and whether it is visually hidden (.sr-only, 1 px). */
+export const srText = (page, sel) => page.evaluate((sel) => {
+  const el = document.querySelector(sel)
+  if (!el) return null
+  const r = el.getBoundingClientRect()
+  return { text: el.textContent.trim(), srOnly: el.classList.contains('sr-only') && r.width <= 1 && r.height <= 1, live: el.getAttribute('aria-live') ?? '' }
+}, sel)
+/** The microphone button's pressed look: class, transform scale, outline, and its ripple / glow / pop animations. */
+export const micLook = (page, sel) => page.evaluate((sel) => {
+  const b = document.querySelector(sel)
+  if (!b) return null
+  const st = getComputedStyle(b)
+  const ripple = b.querySelector('.mic-ripple')
+  const m = /matrix\(([^,]+),/.exec(st.transform)
+  return {
+    down: b.classList.contains('mic-down'), scale: m ? Math.round(Number(m[1]) * 100) / 100 : 1, outline: st.outlineStyle,
+    ripple: ripple ? { display: getComputedStyle(ripple).display, anim: getComputedStyle(ripple).animationName } : null,
+    glow: getComputedStyle(b, '::before').animationName, ring: getComputedStyle(b, '::after').animationName,
+    // The release pop is a Web Animation on the button itself (not a CSS animation or transition).
+    pops: b.getAnimations().filter((a) => !(a instanceof CSSTransition) && !(a instanceof CSSAnimation)).length,
+  }
+}, sel)
+/** Pointer down on the centre of `sel` (the real mouse), returning the look while held; `up()` releases it (a click). */
+export async function pressMic(page, sel, holdMs = 250) {
+  await page.$eval(sel, (b) => b.scrollIntoView({ block: 'center' }))
+  const at = await page.$eval(sel, (b) => { const r = b.getBoundingClientRect(); const v = window.visualViewport; return { x: r.x + r.width / 2 - (v?.offsetLeft ?? 0), y: r.y + r.height / 2 - (v?.offsetTop ?? 0) } })
+  await page.mouse.move(at.x, at.y)
+  await page.mouse.down()
+  await wait(holdMs)
+  const held = await micLook(page, sel)
+  return { held, up: () => page.mouse.up() }
 }
 
 /** The first speech (a word recording, a lesson clip or the computer voice) logged since `from`, waiting up to 4 s. */
@@ -213,6 +277,18 @@ function sameBoxes(boxes, viewport) {
   const first = boxes[0]
   const bad = boxes.filter((b) => !near(b.card, want) || !near(b.face, want) || !near(b.stack, first?.stack) || !near(b.card, first?.card))
   return { ok: boxes.length > 0 && bad.length === 0, want, states: boxes.length, bad: bad.length ? bad : undefined, first }
+}
+
+/** Two micPlace boxes are the same (to half a pixel). */
+const samePlace = (a, b) => !!a && !!b && a.rel.every((v, i) => Math.abs(v - b.rel[i]) <= 0.5)
+/**
+ * A speak-line's microphone (speakLine().place): the same box idle, listening and while words are heard; no visible text
+ * between the ▶ buttons and it; "Listening…" only in the polite .sr-only live region.
+ */
+function micStays(tag, p, listenRe = /^Listening\. Say the (whole line|word)\./) {
+  check(`${tag}: the microphone keeps its place and size idle, listening and while words are heard`, samePlace(p.idle, p.on) && samePlace(p.idle, p.heard), JSON.stringify(p))
+  check(`${tag}: no visible text between the ▶ buttons and the microphone (idle, listening, words heard)`, [p.idle, p.on, p.heard].every((x) => x && x.between.length === 0), JSON.stringify(p))
+  check(`${tag}: "Listening…" is said to screen readers only (a polite .sr-only live region)`, !!p.sr?.srOnly && p.sr.live === 'polite' && listenRe.test(p.sr.text), JSON.stringify(p.sr))
 }
 
 /** Waits `ms` and returns the speech logged since `from` (none expected after a right attempt). */
@@ -281,7 +357,9 @@ export async function speakMore() {
     check('A live words: screen readers hear how many characters were heard', /2 of \d+ characters heard/.test(a.live.status), a.live.status)
     check('A speak-line: the shared microphone button, "Record" then "Stop recording" with five level bars, 44 px+',
       a.button.idle.shared && a.button.idle.label === 'Record' && a.button.idle.h >= 44 && a.button.on.label === 'Stop recording' && a.button.on.bars === 5, JSON.stringify(a.button))
+    micStays('A speak-line at 390', a.place)
     await darkShot(page, 'speak-mic-button-390-dark')
+    await darkShot(page, 'speak-line-listening-390-dark')
     const aPlayed = await a.finish(true)
     check('A speak-line: a RIGHT attempt plays nothing after it (only the right sound)', !aPlayed, JSON.stringify(aPlayed))
     const aRev = await page.evaluate(() => ({ tier: document.querySelector('.sl-review')?.dataset.tier ?? '', heard: document.querySelectorAll('.sp-heard').length, perfect: document.querySelector('.ls-perfect')?.textContent ?? '' }))
@@ -308,6 +386,7 @@ export async function speakMore() {
     check('B Repeat after me: the characters filled in are green', !!b.colour && b.colour.lit === b.colour.good, JSON.stringify(b.colour))
     await darkShot(page, 'speak-repeat-mid-390-dark')
     check('B Repeat after me: the same shared microphone button', b.button.idle.shared && b.button.on.label === 'Stop recording', JSON.stringify(b.button))
+    micStays('B Repeat after me at 390', b.place)
     const bPlayed = await b.finish(true)
     check('B Repeat after me: a right attempt plays nothing after it', !bPlayed, JSON.stringify(bPlayed))
     const bRev = await page.evaluate(() => ({ english: !!document.querySelector('.st-stimulus .st-english'), hidden: !!document.querySelector('.ls-hidden'), line: document.querySelector('.st-stimulus .st-hanzi')?.textContent ?? '' }))
@@ -346,6 +425,7 @@ export async function speakMore() {
       dBefore.prompt === 'Repeat after me' && dBefore.kind === 'word' && dBefore.blanks === [...wordStep.hanzi].length && dBefore.leaks === 0 && !dBefore.english && dBefore.reveal, JSON.stringify({ ...dBefore, word: wordStep.hanzi }))
     const d = await speakLine(page, wordStep.hanzi.slice(0, 1), wordStep.hanzi)
     check('D word Repeat after me: the first character fills in live, green', d.live.full >= 1 && !!d.colour && d.colour.lit === d.colour.good, JSON.stringify({ live: d.live, colour: d.colour }))
+    micStays('D word Repeat after me at 390', d.place, /^Listening\. Say the word\./)
     await darkShot(page, 'speak-word-repeat-mid-390-dark')
     const dPlayed = await d.finish(true)
     check('D word Repeat after me: a right attempt plays nothing after it', !dPlayed, JSON.stringify(dPlayed))
@@ -382,6 +462,16 @@ export async function speakMore() {
     check('E Read aloud: the characters heard so far are green', !!e.colour && e.colour.lit === e.colour.good, JSON.stringify(e.colour))
     const ePlayed = await e.finish()
     check('E Read aloud: a WRONG attempt plays the line after it', !!ePlayed, JSON.stringify(ePlayed))
+    micStays('E Read aloud at 390', e.place)
+    // After a result: "Try again" records at once, and the microphone is back exactly where it was before.
+    await page.evaluate(() => [...document.querySelectorAll('.sl-review button')].find((x) => x.textContent.includes('Try again')).click())
+    await page.waitForSelector('.sl-recording', { timeout: 8000 })
+    await nap(page, 100, 200)
+    const eAgain = await micPlace(page, '.sl-record', '.sl', '.sl-listen')
+    check('E Read aloud: after a result, "Try again" listens with the microphone in the same place, nothing visible above it',
+      samePlace(e.place.idle, eAgain) && eAgain.between.length === 0, JSON.stringify({ idle: e.place.idle, again: eAgain }))
+    await say(page, ['蘋果香蕉西瓜'], true)
+    await page.waitForSelector('.sl-review', { timeout: 20000 })
     const eRev = await page.evaluate(() => ({ english: document.querySelector('.st-stimulus .st-english')?.textContent ?? '', tier: document.querySelector('.sl-review')?.dataset.tier ?? '' }))
     check('E Read aloud: the review shows the English, not a pass', eRev.english === line.english && eRev.tier !== 'perfect' && eRev.tier !== 'pass', JSON.stringify(eRev))
     await page.$eval('.sl-submit', (x) => x.click())
@@ -435,15 +525,37 @@ export async function speakMore() {
     check('C stack: five cards, two peeking out behind the one on top', c0.left === 5 && c0.peeks === 2, JSON.stringify(c0))
     check('C round: one skip only (the "↻ Skip" next to the microphone, no "Skip this one" link)', c0.skips === 1 && c0.links === 0, JSON.stringify(c0))
     await box('idle')
-    await page.$eval('.sw-mic', (x) => x.click())
+    // The microphone never moves (idle, listening, "Heard: …", every flip), nothing visible sits between the card and it.
+    const mics = []
+    const micAt = async (state) => mics.push({ state, ...(await micPlace(page, '.sw-mic', '.sw', '.sw-stack')), msg: await page.$eval('.sw-msg', (e) => e.textContent).catch(() => null) })
+    await micAt('idle')
+    const srIdle = await srText(page, '.sw-status')
+    check('C round: "Tap the microphone…" is for screen readers only (polite .sr-only live region), nothing shows under the card',
+      !!srIdle?.srOnly && srIdle.live === 'polite' && /^Tap the microphone/.test(srIdle.text) && mics[0].msg === '', JSON.stringify({ srIdle, msg: mics[0].msg }))
+    // Reduced motion: pressing only changes the colour / outline (no squash), and no ripple or breathing glow.
+    const wasReduced = page.__reduced
+    page.__reduced = true
+    await setScheme(page, page.__scheme)
+    const press = await pressMic(page, '.sw-mic')
+    check('C mic press (reduced motion): pressed class while held, no squash, an outline instead', !!press.held?.down && press.held.scale === 1 && press.held.outline === 'solid', JSON.stringify(press.held))
+    await press.up()
     await page.waitForFunction(() => document.querySelector('.sw-mic')?.getAttribute('aria-pressed') === 'true', { timeout: 3000 })
+    await nap(page, 100, 200)
+    const calm = await micLook(page, '.sw-mic')
+    check('C mic listening (reduced motion): released, no ripple shown, no breathing glow or ring', !calm.down && (!calm.ripple || calm.ripple.display === 'none') && calm.glow === 'none' && calm.ring === 'none', JSON.stringify(calm))
+    page.__reduced = wasReduced
+    await setScheme(page, page.__scheme)
     const micOn = await page.$eval('.sw-mic', (b) => ({ shared: b.classList.contains('mic-btn'), bars: b.querySelector('.mic-bars')?.dataset.live ?? '' }))
     check('C round: the microphone is the shared button, bouncing bars while listening', micOn.shared && micOn.bars === 'bounce', JSON.stringify(micOn))
+    await micAt('listening')
+    const srOn = await srText(page, '.sw-status')
+    check('C round: "Listening. Say the word." only in the live region while listening', !!srOn?.srOnly && /^Listening\. Say the word\./.test(srOn.text) && mics[1].msg === '', JSON.stringify({ srOn, msg: mics[1].msg }))
     await box('listening')
     await darkShot(page, 'speak-words-listening-390-dark')
     let from = await mark()
     await say(page, round.words[0].hanzi)
     await page.waitForSelector('.sw-card.sw-turned.sw-right', { timeout: 3000 })
+    await micAt('flipped right')
     await box('flipped right')
     const c1 = await card()
     const f1 = await turnedFace()
@@ -477,8 +589,13 @@ export async function speakMore() {
 
     await nextCard(3)
     from = await mark()
+    // An interim result first: "Heard: …" shows UNDER the microphone and Skip (it used to push the microphone down).
+    await say(page, '蘋果香蕉', false)
+    await page.waitForSelector('.sw-msg.sw-heard', { timeout: 3000 })
+    await micAt('heard (interim)')
     await say(page, '蘋果香蕉')
     await page.waitForFunction(() => document.querySelector('.sw')?.dataset.phase === 'later', { timeout: 3000 })
+    await micAt('flipped wrong (comes back)')
     await wordPlayed(from, 'card 4 (wrong first, goes to the back)')
 
     await nextCard(4)
@@ -516,6 +633,13 @@ export async function speakMore() {
     const cb3 = await card()
     check('C comeback card 4 (wrong again): missed', cb3.miss && cb3.mark === 'Missed', JSON.stringify(cb3))
     await wordPlayed(from, 'comeback card 4 (wrong)')
+    const m0 = mics[0]
+    const moved = mics.filter((m) => !samePlace(m0, m) || m.between.length > 0)
+    const msgOf = (s) => mics.find((m) => m.state === s)?.msg ?? ''
+    check('C round at 390: the microphone keeps its place and size (idle, listening, "Heard", flipped right, flipped wrong), nothing visible between the card and it',
+      mics.length === 5 && moved.length === 0, JSON.stringify({ first: m0, moved }))
+    check('C round at 390: the result and "Heard: …" show in the slot UNDER the microphone',
+      /^Right! /.test(msgOf('flipped right')) && /^Heard: 蘋果香蕉/.test(msgOf('heard (interim)')) && /^We'll come back to this one/.test(msgOf('flipped wrong (comes back)')), JSON.stringify(mics.map((m) => [m.state, m.msg])))
     const sizeOk = sameBoxes(boxes, 390)
     check('C card size at 390: the stack, the card and the face on show are the same fixed box in every state (300 x 180)', sizeOk.ok, JSON.stringify(sizeOk))
     await page.waitForSelector('.sw-summary', { timeout: 6000 })
@@ -588,25 +712,52 @@ export async function speakMore() {
     const boxes = []
     const box = async (state) => { await wait(500); boxes.push({ state, ...(await cardBox(zh)) }) }
     const asking = (i) => zh.waitForFunction((i) => Number(document.querySelector('.sw')?.dataset.index) === i && document.querySelector('.sw')?.dataset.phase === 'asking' && document.querySelector('.sw')?.dataset.hearing === 'true', { timeout: 9000 }, i)
+    const mics = []
+    const micAt = async (state) => mics.push({ state, ...(await micPlace(zh, '.sw-mic', '.sw', '.sw-stack')) })
+    await micAt('idle')
     await box('idle')
-    await zh.$eval('.sw-mic', (x) => x.click())
+    // Full motion: pointer down squashes the button (scale 0.92); listening starts with a ripple and a breathing glow.
+    const press = await pressMic(zh, '.sw-mic')
+    check('C mic press at 320 (full motion): pressed class while held and the button squashes to ~0.92', !!press.held?.down && press.held.scale >= 0.9 && press.held.scale <= 0.94, JSON.stringify(press.held))
+    await press.up()
     await zh.waitForFunction(() => document.querySelector('.sw-mic')?.getAttribute('aria-pressed') === 'true', { timeout: 3000 })
+    const live = await micLook(zh, '.sw-mic')
+    check('C mic listening at 320 (full motion): released, a ripple ring when listening starts, a breathing glow and ring',
+      !live.down && live.ripple?.anim === 'mic-ripple' && live.ripple.display !== 'none' && live.glow === 'mic-glow' && live.ring === 'mic-breathe', JSON.stringify(live))
+    await wait(350) // the spring back from the squash is over (getBoundingClientRect includes the transform)
+    await micAt('listening')
     await box('listening')
     await say(zh, round.words[0].hanzi)
     await zh.waitForSelector('.sw-card.sw-turned.sw-right', { timeout: 3000 })
+    await micAt('flipped right')
     await box('flipped right')
     await asking(1)
     await zh.$eval('.sw-skip', (x) => x.click())
     await zh.waitForFunction(() => document.querySelector('.sw')?.dataset.phase === 'later', { timeout: 3000 })
+    await micAt('flipped skipped')
     await box('flipped skipped')
     await asking(2)
     await say(zh, '蘋果香蕉')
     await zh.waitForFunction(() => document.querySelector('.sw')?.dataset.phase === 'later', { timeout: 3000 })
+    await micAt('flipped wrong')
     await box('flipped wrong')
     const z = sameBoxes(boxes, 320)
     check('C card size at 320: the same fixed box in every state (248 x 180)', z.ok, JSON.stringify(z))
+    const zMoved = mics.filter((m) => !samePlace(mics[0], m) || m.between.length > 0)
+    check('C round at 320: the microphone keeps its place and size (idle, listening, flipped right / skipped / wrong), nothing visible between the card and it',
+      mics.length === 5 && zMoved.length === 0, JSON.stringify({ first: mics[0], moved: zMoved }))
     const zo = await noOverflow(zh)
     check('C round at 320: no horizontal overflow with the card turned', !zo, JSON.stringify(zo))
+    // Keyboard: Enter held gives the same pressed state; stopping listening pops the button once.
+    await asking(3)
+    await zh.focus('.sw-mic')
+    await zh.keyboard.down('Enter')
+    await zh.waitForFunction(() => document.querySelector('.sw-mic')?.getAttribute('aria-pressed') === 'false', { timeout: 3000 })
+    const key = await micLook(zh, '.sw-mic')
+    await zh.keyboard.up('Enter')
+    const keyUp = await micLook(zh, '.sw-mic')
+    check('C mic keyboard at 320: Enter gives the pressed state (released on key up), and stopping listening pops the button',
+      key.down && key.pops >= 1 && !keyUp.down, JSON.stringify({ key, keyUp }))
   } catch (e) {
     await zh.screenshot({ path: resolve(ARTIFACTS, 'speak-more-zh-FAIL.png') }).catch(() => {})
     check('speaking (Chinese): the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
