@@ -304,7 +304,10 @@ export async function settings() {
       await page.waitForSelector(`.settings-page-${id}`, { timeout: 5000 })
       let sel = '.settings'
       // Not interface text: project and licence names (Credits), the trademark note, the fake server's device names and address.
-      const opts = { skip: ['.credit-link', '.acct-devices strong'], allow: ['DENSO WAVE INCORPORATED', 'iPhone, Safari', 'Windows, Chrome', 'example.com'] }
+      const opts = { skip: ['.credit-link', '.acct-devices strong'], allow: ['DENSO WAVE INCORPORATED', 'iPhone, Safari', 'Windows, Chrome', 'example.com',
+        // Proper names in Credits (the AnimCJK stroke data and its copyright line) and the English word the recogniser
+        // wrote in the What's new example ("Zero ≈ jīròu") are quoted on purpose, not untranslated interface text.
+        'Copyright 2016-2026 FM&SH', 'AnimCJK', 'Zero'] }
       if (id === 'account') {
         await page.waitForFunction((s) => (s ? /已登入/ : /電子郵件地址/).test(document.querySelector('section.account')?.innerText ?? ''), { timeout: 8000 }, signedIn).catch(() => {})
         if (signedIn) await page.waitForSelector('.acct-devices li', { timeout: 8000 }).catch(() => {})
