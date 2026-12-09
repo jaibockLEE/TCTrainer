@@ -2,11 +2,11 @@
 .sl { gap: 14px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .sl-review > *, .sl-recognize > *, .sl-self > * { min-width: 0; max-width: 100%; }
 .sl-review .wc-notice, .sl-review .sp-result { align-self: stretch; }
-.sl .sl-listen .st-play, .sl .sl-listen .st-play-lg {
+.sl .sl-listen .st-play, .sl .sl-listen .st-play-lg, .sl .sl-controls .st-play {
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
 }
 .sl .sl-listen .st-play-lg { min-width: 64px; min-height: 64px; font-size: 1.6rem; }
-.sl .sl-listen .st-busy { border-color: var(--muted); box-shadow: 0 0 0 4px color-mix(in srgb, var(--muted) 30%, transparent); }
+.sl .sl-listen .st-busy, .sl .sl-controls .st-busy { border-color: var(--muted); box-shadow: 0 0 0 4px color-mix(in srgb, var(--muted) 30%, transparent); }
 /* The status is for screen readers (.sr-only); what the learner must see (no voice heard, the microphone blocked) shows in
    this fixed slot UNDER the microphone, so the button never moves between states. */
 .sl-msg { min-height: 1.4em; margin: 0; text-align: center; }
@@ -20,3 +20,25 @@
 .sl-skip { align-self: center; min-height: 44px; padding: 0 16px; }
 /* "Read this sentence aloud": the free pinyin switch under the hanzi. */
 .sl-pinyin-toggle { align-self: center; min-height: 44px; padding: 0 8px; }
+
+/* The judged attempt on one screen (owner, 2026-12: one tap, no scrolling). The marked characters stand in for the
+   question's (smaller, still readable), the score sits in one row, the chart is short, and ▶ / 🐢 / ▶ You / ↺ Try again
+   share one row of 44 px buttons. Sizes follow the one-screen level --k (lesson body / practice card, lib/useFit.ts). */
+.st.sl.sl-reviewing { gap: calc(8px * var(--k, 1)); }
+.sl.sl-reviewing .st-prompt { font-size: 0.9rem; }
+.sl.sl-reviewing .st-stimulus { padding: 0; gap: calc(4px * var(--k, 1)); }
+.sl.sl-reviewing .st-stimulus .st-hr-md .st-hanzi { font-size: calc(1.7rem * var(--k, 1)); }
+.sl.sl-reviewing .st-english { font-size: calc(1.05rem * max(var(--k, 1), 0.8)); }
+.sl.sl-reviewing .st-stimulus .reading { font-size: calc(1rem * max(var(--k, 1), 0.8)); }
+.sl-said { gap: 0; }
+.sl-said .sp-line { font-size: calc(1.5rem * max(var(--k, 1), 0.75)); line-height: 1.3; }
+.sl-word .sl-said .sp-line, .sl-word.sl-reviewing .st-stimulus .st-hr-md .st-hanzi { font-size: calc(2rem * max(var(--k, 1), 0.7)); }
+.sl-said .sp-ch { min-width: 1em; }
+.sl-said .sp-heard, .sl-said .sp-sound-alike { text-underline-offset: 4px; }
+.sl-reviewing .sl-review { gap: calc(6px * var(--k, 1)); }
+.sl-controls { gap: 6px; flex-wrap: nowrap; }
+.sl-controls .sl-btn { flex: 1 1 auto; min-height: 44px; padding: 0 8px; white-space: nowrap; min-width: 0; }
+.sl-controls .st-play { flex: none; min-width: 44px; min-height: 44px; width: 44px; height: 44px; font-size: 1.15rem; padding: 0; }
+.sl-calibrating, .sl-review .sl-partial { text-align: center; }
+/* The step's own Continue (only when the host has no one-tap button). */
+.sl-review .sl-submit { margin-top: 4px; }

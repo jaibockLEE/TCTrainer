@@ -11,18 +11,19 @@ import { biasPhrases, matchSegments, speechVerdict, type HeardSegment } from '..
 import { speechScoreFor } from '../../lib/speech/adapt'
 import { capRating, isPartial, ratingFor, speechTier, type SpeakRating } from '../../lib/speech/score'
 import { LiveMatcher } from '../../lib/speech/live'
-import { LiveHanzi, TierBadge } from '../LiveSpeech'
+import { LiveHanzi } from '../LiveSpeech'
 import { MicButton } from '../MicButton'
 import { useAttemptAudio } from '../../lib/speech/attemptAudio'
 import { writtenForm } from '../../lib/vocab'
 import { Reading } from '../Reading'
-import { SpeechResult } from '../SpeechResult'
+import { SpeechResult, SpokenChars } from '../SpeechResult'
 import { WordCheckNotice } from '../WordCheckNotice'
 import { useSpeechDenied } from '../../lib/wordCheck'
 import { ToneChart } from '../ToneChart'
 import { AnswerButtons, ContinueButton, NextButton, useVerdictSound, WordAnswer, type ExerciseProps } from './common'
 import { tr } from '../../lib/i18n'
 import { STUDY } from '../../lib/l10n/study'
+import { LESSON_SPEAK } from '../../lib/l10n/lesson'
 
 type Phase = 'ready' | 'recording' | 'review'
 type ToneState =
@@ -35,6 +36,9 @@ type ToneState =
  * listens to both. Speech recognition listens during the same recording and
  * marks each character as heard or not. The app grades it from both checks;
  * the student can overrule it, since the checks aren't always right.
+ * One tap, one screen (owner, 2026-12): the judged recording shows the characters marked by what was heard (in place of
+ * the question's), the score in one row, a short chart and one row of ▶ Model / ▶ You / ↺ Try again; Next grades and
+ * moves on. No praise lines.
  */
 export function Speak({ card, word, onGrade }: ExerciseProps) {
   const { toneStrictness } = useSettings()
@@ -226,10 +230,13 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
 
   return (
     <>
-      <div className="card">
+      <div className={`card${phase === 'review' ? ' speak-review' : ''}`}>
         <p className="prompt">{tr('Say this word out loud', '把這個字念出來')}</p>
         <div className="card-front compact">
-          {phase === 'recording' ? <div className="hanzi"><LiveHanzi hanzi={target} lit={lit} /></div> : <div className="hanzi" lang="zh-TW">{word.hanzi}</div>}
+          {phase === 'recording' ? <div className="hanzi"><LiveHanzi hanzi={target} lit={lit} /></div>
+            // The judged recording: the characters marked by what was heard stand in for the question's (one display).
+            : phase === 'review' && words ? <SpokenChars match={words} className="speak-said" />
+              : <div className="hanzi" lang="zh-TW">{word.hanzi}</div>}
           {phase !== 'review' && (
             hint ? <Reading pinyin={word.pinyin} className="big" />
               : <button className="link" onClick={() => setHint(true)}>{tr('Not sure? Show the pronunciation', '不確定嗎？顯示發音')}</button>
@@ -260,21 +267,16 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
           <>
             <WordAnswer word={word} showHanzi={false} showPlay={false} />
 
-            {clip && tones.status === 'analyzing' && <p className="note">{tr('Checking your tones…', '正在檢查你的聲調…')}</p>}
+            {!checking && (words || score.used === 'tones') && <SpeechResult words={words} verdict={verdict} score={score} tier={tier} target={target} />}
+            {clip && tones.status === 'analyzing' && <p className="note small">{tr('Checking your tones…', '正在檢查你的聲調…')}</p>}
             {tones.status === 'done' && (
               tones.learner ? (
                 <>
                   <ToneChart expected={expected} learner={tones.learner} model={tones.model} hints={score.toneHints} />
-                  {gradedSyllables === 0 && <p className="note">{tr("Neutral-tone words aren't tone-checked. Compare by ear.", '輕聲的字不檢查聲調，請用耳朵比較。')}</p>}
-                  {calibration < CALIBRATION_RECORDINGS && (
-                    <p className="note small">
-                      {tr(`Getting to know your voice (${calibration}/${CALIBRATION_RECORDINGS} recordings). High and low tones get more accurate after a few more.`,
-                        `正在認識你的聲音（${calibration}/${CALIBRATION_RECORDINGS} 次錄音）。多錄幾次後，高音和低音會更準。`)}
-                    </p>
-                  )}
+                  {gradedSyllables === 0 && <p className="note small">{tr("Neutral-tone words aren't tone-checked. Compare by ear.", '輕聲的字不檢查聲調，請用耳朵比較。')}</p>}
                 </>
               ) : (
-                <p className="note">{tr("Couldn't hear a clear voice in that recording. Try again a little louder, closer to the microphone.", '這次錄音聽不清楚。請再試一次，大聲一點，離麥克風近一點。')}</p>
+                <p className="note small">{tr("Couldn't hear a clear voice in that recording. Try again a little louder, closer to the microphone.", '這次錄音聽不清楚。請再試一次，大聲一點，離麥克風近一點。')}</p>
               )
             )}
 
@@ -284,37 +286,29 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
               <button className="secondary" onClick={tryAgain}>{tr('↺ Try again', '↺ 再試一次')}</button>
             </div>
 
-            {!checking && <TierBadge tier={tier} />}
-            {words && <SpeechResult words={words} verdict={{ ...verdict, message: words.pass ? tr('The word came through.', '聽得出這個字。') : tr('The word was not recognised. Try again, speaking a bit slower.', '沒有認出這個字。請再試一次，說慢一點。') }} score={score} />}
-            {!words && score.used === 'tones' && <SpeechResult words={null} verdict={verdict} score={score} />}
-            {canRecognize && !denied && (
+            {/* Only when the word could not be checked with the recording (Try again re-checks it otherwise). */}
+            {canRecognize && !denied && (heard === 'listening' || !words) && (
               <div className="recognize">
-                {heard === 'listening' && <p className="note">{tr('Listening... say the word now.', '正在聽…現在把字念出來。')}</p>}
+                {heard === 'listening' && <p className="note small">{tr('Listening... say the word now.', '正在聽…現在把字念出來。')}</p>}
                 {heard !== 'listening' && !words && (
                   <>
                     {heard && <p className="note small">{heard.outcome === 'separate' ? tr('No words were recognised that time.', '這次沒有認出任何字。') : tr('The word was not checked while you were recording.', '錄音的時候沒有檢查這個字。')}</p>}
                     <button className="link" onClick={checkWithRecognition}>{tr('Check the word with speech recognition', '用語音辨識檢查這個字')}</button>
                   </>
                 )}
-                {heard !== 'listening' && words && !words.pass && (
-                  <button className="link" onClick={checkWithRecognition}>{tr('Check again by saying the word once more', '再念一次，重新檢查')}</button>
-                )}
-                <p className="note small">{tr("Speech recognition is done by your browser's online service.", '語音辨識是由瀏覽器的線上服務完成的。')}</p>
               </div>
             )}
             <WordCheckNotice />
-            {autoGrade !== undefined && (
-              <p className="note">{tr('The tone check is a guide. If it got you wrong, correct it below.', '聲調檢查只是參考。如果判斷錯了，可以在下面更正。')}</p>
+            {tones.status === 'done' && tones.learner && calibration < CALIBRATION_RECORDINGS && (
+              <p className="note small">{LESSON_SPEAK.calibrating(calibration, CALIBRATION_RECORDINGS)}</p>
             )}
           </>
         )}
       </div>
       {phase === 'review' && (checking || autoGrade !== undefined
         ? (
-          <NextButton card={card} grade={checking ? undefined : grade} onGrade={give} label={partial ? tr('Keep going →', '繼續 →') : STUDY.next}>
-            {!checking && partial && (
-              <p className="note small">{tr('Try again for a full pass, or keep going: this counts as partial credit.', '再試一次可以完全通過，或繼續下去：這次算部分分數。')}</p>
-            )}
+          <NextButton card={card} grade={checking ? undefined : grade} onGrade={give} label={STUDY.next}>
+            {!checking && partial && <p className="note small">{LESSON_SPEAK.partialPractice}</p>}
             {!checking && (
               override === null
                 ? <button className="link correction" onClick={() => setOverride(judgedWrong)}>

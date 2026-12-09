@@ -15,14 +15,19 @@
 // The microphone is the shared MicButton (its bars follow the real input level). After every recording that is NOT a pass
 // ("Try again" too) the line is played once it is judged (lib/speech/attemptAudio.ts, "Say the word or sentence after you
 // answer"); a pass plays only the right sound. It is stopped before the microphone opens again.
+// One tap, one screen (owner, 2026-12): once a recording is judged, the right/wrong sound plays and the review shows the
+// characters marked by what was heard (in place of the question's characters, not a second copy), the score in one
+// row, a short tone chart with chips, and one row of ▶ / 🐢 / ▶ You / ↺ Try again. The host's single primary button
+// ("Continue" in a lesson, "Next →" in practice, `onPending`) grades AND moves on; Try again re-records first.
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { playSfx } from '../../../lib/sfx'
 import { useSettings } from '../../../lib/settings'
 import type { ExerciseStep } from '../../../lib/lesson/steps'
 import { SENTENCE_TONE_PASS, type SpeakResponse } from '../../../lib/lesson/grade'
 import { speechScoreFor } from '../../../lib/speech/adapt'
 import { isPartial, speechTier } from '../../../lib/speech/score'
 import { LiveMatcher } from '../../../lib/speech/live'
-import { HiddenLine, LiveHanzi, TierBadge } from '../../LiveSpeech'
+import { HiddenLine, LiveHanzi } from '../../LiveSpeech'
 import { MicButton } from '../../MicButton'
 import { answerSpeech } from '../../../lib/lesson/answerAudio'
 import { useAttemptAudio } from '../../../lib/speech/attemptAudio'
@@ -34,7 +39,7 @@ import { expectedSyllables } from '../../../lib/tones/classify'
 import { preparePlayback } from '../../../lib/audioSession'
 import { micErrorMessage, resetMic } from '../../../lib/mic'
 import { Capture, canRecognize, canRecord, leaveSpeaking, listenOnce, probeOnDeviceRecognition, type RecognitionOutcome } from '../../../lib/voice'
-import { SpeechResult } from '../../SpeechResult'
+import { SpeechResult, SpokenChars } from '../../SpeechResult'
 import { WordCheckNotice } from '../../WordCheckNotice'
 import { useSpeechDenied } from '../../../lib/wordCheck'
 import { ToneChart } from '../../ToneChart'
@@ -46,14 +51,30 @@ import './speak.css'
 
 type Step = Extract<ExerciseStep, { type: 'speak-line' }>
 
+/** A judged attempt waiting for the host's one button: `commit()` sends it (with `advance`, so the host moves on). */
+export interface PendingSpeak {
+  response: SpeakResponse
+  hintsUsed: number
+  passed: boolean
+  commit: () => void
+}
+
 export interface SpeakLineProps extends StepProps<Step> {
   /** Host maps this to the runner's SKIP action. Renders the visible Skip button when given. */
   onSkip?: () => void
+  /**
+   * One tap: called with the pending answer whenever a measured review is up (null otherwise). The host shows the one
+   * primary button outside the scrolling area (always in view) and calls `commit()`. Without it the step shows its own
+   * "Continue" button.
+   */
+  onPending?: (p: PendingSpeak | null) => void
+  /** The guided lesson has hearts: the partial-credit note says none is lost (default true). */
+  hearts?: boolean
 }
 
 type Phase = 'ready' | 'recording' | 'analyzing' | 'review'
 
-export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback, autoPlay = true, onSkip }: SpeakLineProps) {
+export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback, autoPlay = true, onSkip, onPending, hearts = true }: SpeakLineProps) {
   const { toneStrictness } = useSettings()
   const denied = useSpeechDenied()
   const line = findLine(lesson, step.lineId)
@@ -137,21 +158,38 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
   useEffect(() => {
     if (phase !== 'review' || attempts === 0 || playedFor.current === attempts) return
     playedFor.current = attempts
+    // The verdict sound when the recording is judged (the one tap that follows moves on silently): the chime for a pass,
+    // the soft "not quite" otherwise. Nothing measured: no sound (the learner says how it went).
+    if (measurable) playSfx(passed ? 'correct' : 'wrong')
     const speech = answerSpeech(step, lesson)
     if (speech?.kind === 'line' || speech?.kind === 'word') {
-      attemptAudio.after(() => { player.play(speech.kind === 'line' ? speech.ref : undefined, speech.kind === 'line' ? speech.text : step.hanzi).catch(() => {}) }, { correct: passed })
+      attemptAudio.after(() => { player.play(speech.kind === 'line' ? speech.ref : undefined, speech.kind === 'line' ? speech.text : step.hanzi).catch(() => {}) }, { correct: passed, sfx: measurable })
     }
-  }, [phase, attempts, step, lesson, player, attemptAudio, passed])
+  }, [phase, attempts, step, lesson, player, attemptAudio, passed, measurable])
 
-  const commit = (extra: Partial<SpeakResponse>) => {
+  const responseOf = (extra: Partial<SpeakResponse>): SpeakResponse => ({
+    tonesRight, tonesChecked: checked.length, recognized, ...(words ? { chars: summarize(words) } : {}),
+    ...(measurable ? { score: score.score } : {}), attempts, usedHint: revealed, ...extra,
+  })
+  const commit = (extra: Partial<SpeakResponse>, advance = false) => {
     if (sent.current || graded) return
     sent.current = true
-    const response: SpeakResponse = {
-      tonesRight, tonesChecked: checked.length, recognized, ...(words ? { chars: summarize(words) } : {}),
-      ...(measurable ? { score: score.score } : {}), attempts, usedHint: revealed, ...extra,
-    }
-    onAnswer(response, { ms: elapsed(), hintsUsed: revealed ? 1 : 0 })
+    onAnswer(responseOf(extra), { ms: elapsed(), hintsUsed: revealed ? 1 : 0, ...(advance ? { advance: true } : {}) })
   }
+  // The pending answer for the host's one button: offered while a measured review is up, withdrawn otherwise (Try again,
+  // a separate word check). The latest state is read at the tap (commitRef).
+  const commitRef = useRef(() => {})
+  commitRef.current = () => commit({}, true)
+  const ready = phase === 'review' && measurable && !graded
+  const pendingKey = ready ? `${attempts}:${score.score}:${revealed}:${passed}` : ''
+  useEffect(() => {
+    if (!onPending) return
+    if (!pendingKey) { onPending(null); return }
+    onPending({ response: responseOf({}), hintsUsed: revealed ? 1 : 0, passed, commit: () => commitRef.current() })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingKey, onPending])
+  // Leaving the step withdraws it.
+  useEffect(() => () => onPending?.(null), [onPending])
 
   const stopRecording = async () => {
     if (stopping.current || !capture.current.recording) return
@@ -253,8 +291,16 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
   const answered = phase === 'review' || graded
   const showText = (!hidden && !reading) || (hidden && revealed) || answered
   const kind = step.wordId ? 'word' : hidden ? 'repeat' : reading ? 'read' : 'classic'
+  /** The judged attempt's screen (compact, one row of controls); a self-report review keeps the plain layout. */
+  const reviewing = phase === 'review' && !graded
+  const playRow = (
+    <>
+      <PlayButton large={!reviewing} busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label={clip.replays === 0 ? T.listen : T.listenAgain} />
+      <PlayButton busy={clip.playing === 'slow'} slow onClick={() => clip.replay(true)} label={T.listenSlowly} />
+    </>
+  )
   return (
-    <div className={`st sl${hidden ? ' sl-hidden' : ''}${reading ? ' sl-read' : ''}${step.wordId ? ' sl-word' : ''}`} data-kind={kind}>
+    <div className={`st sl${hidden ? ' sl-hidden' : ''}${reading ? ' sl-read' : ''}${step.wordId ? ' sl-word' : ''}${reviewing ? ' sl-reviewing' : ''}`} data-kind={kind}>
       <Prompt focusRef={focusRef}>{hidden ? S.repeatPrompt : reading ? S.readPrompt : T.prompt}</Prompt>
       <div className="st-stimulus">
         {reading && !answered
@@ -286,13 +332,13 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
           )
           : phase === 'recording'
             ? <span className="st-hr st-hr-lg"><LiveHanzi hanzi={step.hanzi} lit={lit} /><Reading pinyin={step.pinyin} /></span>
-            : <HanziReading hanzi={step.hanzi} pinyin={step.pinyin} size="lg" />}
+            // The judged attempt: the characters marked by what was heard stand in for the question's (one display, not two).
+            : reviewing && words
+              ? <span className="st-hr sl-said"><SpokenChars match={words} /><Reading pinyin={step.pinyin} /></span>
+              : <HanziReading hanzi={step.hanzi} pinyin={step.pinyin} size={reviewing ? 'md' : 'lg'} />}
         {showText && <p className="st-english"><Mixed text={step.english} /></p>}
       </div>
-      <div className="st-clip-controls sl-listen">
-        <PlayButton large busy={clip.playing === 'normal'} onClick={() => clip.replay(false)} label={clip.replays === 0 ? T.listen : T.listenAgain} />
-        <PlayButton busy={clip.playing === 'slow'} slow onClick={() => clip.replay(true)} label={T.listenSlowly} />
-      </div>
+      {!reviewing && <div className="st-clip-controls sl-listen">{playRow}</div>}
 
       <p className="sl-status sr-only" role="status" aria-live="polite">{status}</p>
 
@@ -322,29 +368,30 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
 
       {phase === 'review' && (
         <div className={`sl-review${tier === 'not-quite' ? ' ls-shake' : ''}`} data-tier={tier ?? undefined}>
+          <SpeechResult words={words} verdict={verdict} score={score} tier={tier} target={step.hanzi} />
           {learner
             ? (
               <>
                 <ToneChart expected={expected} learner={learner} model={null} hints={score.toneHints} />
-                {checked.length === 0 && <p className="note">{T.neutral}</p>}
-                {calibration < CALIBRATION_RECORDINGS && (
-                  <p className="note small">{T.calibrating(calibration, CALIBRATION_RECORDINGS)}</p>
-                )}
+                {checked.length === 0 && <p className="note small">{T.neutral}</p>}
               </>
             )
-            : <p className="note">{T.unclear}</p>}
+            : <p className="note small">{T.unclear}</p>}
 
-          <div className="sl-row">
+          {!graded && measurable && !score.passed && (
+            <p className="note small sl-partial">{partial ? (hearts ? T.partial : T.partialPractice) : T.noCredit}</p>
+          )}
+
+          <div className="sl-row sl-controls">
+            {reviewing && playRow}
             {clipUrl && <button type="button" className="secondary sl-btn" onClick={playMine} aria-label={T.playMine}>{T.you}</button>}
             {!graded && <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>{T.tryAgain}</button>}
           </div>
 
-          <TierBadge tier={tier} />
-          <SpeechResult words={words} verdict={verdict} score={score} />
-
-          {canRecognize && !denied && !graded && (
+          {/* Only when the words could not be checked with the recording (Try again re-checks them otherwise). */}
+          {canRecognize && !denied && !graded && (heard === 'listening' || !words) && (
             <div className="sl-recognize">
-              {heard === 'listening' && <p className="note">{T.listeningWords}</p>}
+              {heard === 'listening' && <p className="note small">{T.listeningWords}</p>}
               {heard !== 'listening' && !words && (
                 <>
                   <p className="note small">
@@ -356,23 +403,15 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
                   <button type="button" className="link" onClick={() => void checkWords()}>{T.checkWords}</button>
                 </>
               )}
-              {heard !== 'listening' && words && !words.pass && (
-                <button type="button" className="link" onClick={() => void checkWords()}>{T.checkAgain}</button>
-              )}
-              <p className="note small">{T.online}</p>
             </div>
           )}
           <WordCheckNotice />
-
-          {!graded && measurable && !score.passed && (
-            <p className="note small sl-partial">
-              {partial
-                ? T.partial
-                : T.noCredit}
-            </p>
+          {learner && calibration < CALIBRATION_RECORDINGS && (
+            <p className="note small sl-calibrating">{T.calibrating(calibration, CALIBRATION_RECORDINGS)}</p>
           )}
-          {!graded && measurable && (
-            <button type="button" className="primary sl-submit" onClick={() => commit({})}>{score.passed ? T.done : T.keepGoing}</button>
+
+          {!graded && measurable && !onPending && (
+            <button type="button" className="primary sl-submit" onClick={() => commit({}, true)}>{T.continue}</button>
           )}
         </div>
       )}
@@ -387,7 +426,8 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
         </div>
       )}
 
-      {!graded && onSkip && (
+      {/* A judged recording moves on with the one Continue / Next (no Skip next to it). */}
+      {!graded && onSkip && !(reviewing && measurable) && (
         <button type="button" className="link sl-skip" onClick={onSkip}>{T.skip}</button>
       )}
     </div>

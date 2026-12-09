@@ -368,20 +368,30 @@ nav.tabs.tabs-5 button { flex: 1 1 auto; min-width: 44px; padding: 10px 3px; fon
 .write-mistakes li[data-mistakes]:not([data-mistakes="0"]) { color: var(--again); }
 
 /* Tone chart */
-.tone-chart { margin: 0; align-self: stretch; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 6px; }
-.tone-chart svg { display: block; box-sizing: border-box; width: 100%; max-width: 100%; height: 130px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+/* Compact (owner, 2026-12: the speaking result fits one screen): a short chart that shrinks with the one-screen level --k
+   (practice card / lesson body, lib/useFit.ts), the verdicts as chips under their syllables. */
+.tone-chart { margin: 0; align-self: stretch; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: calc(4px * var(--k, 1)); }
+.tone-chart svg { display: block; box-sizing: border-box; width: 100%; max-width: 100%; height: max(64px, calc(100px * var(--k, 1))); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .tone-chart .band-high, .tone-chart .band-low { fill: var(--chart-band); }
 .tone-chart .divider { stroke: var(--border); stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
 .tone-chart .contour { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .tone-chart .contour.model { stroke: var(--chart-model); stroke-width: 2.5; stroke-dasharray: 5 4; }
 .tone-chart .contour.learner { stroke: var(--chart-learner); stroke-width: 3.5; }
-.tone-verdicts { display: grid; gap: 4px; min-width: 0; }
-.tone-verdict { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 0.85rem; gap: 1px; }
-.tone-verdict .syl { font-size: 1.05rem; font-weight: 600; }
-.tone-verdict .ok { color: var(--good); }
-.tone-verdict .bad { color: var(--again); font-weight: 600; }
+.tone-verdicts { display: grid; gap: 2px; min-width: 0; }
+.tone-verdict { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 0.8rem; gap: 2px; line-height: 1.2; }
+.tone-verdict .syl { font-size: 0.95rem; font-weight: 600; }
+.tone-verdict .chip { padding: 1px 8px; border-radius: var(--radius-pill, 999px); background: var(--surface-2); }
+.tone-verdict .ok { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+.tone-verdict .bad { color: var(--again); font-weight: 600; background: color-mix(in srgb, var(--again) 14%, transparent); }
 .tone-verdict .skip, .tone-verdict .sandhi { color: var(--muted); font-size: 0.75rem; }
-.tone-chart figcaption { display: flex; gap: 6px 12px; justify-content: center; align-items: center; font-size: 0.75rem; color: var(--muted); }
+.tone-verdict .sandhi { line-height: 1; }
+/* A sentence: small syllables and a one-mark chip each; the misses and tips once, under the chart. */
+.tone-wide .tone-verdict .syl { font-size: 0.7rem; font-weight: 500; }
+.tone-wide .tone-verdict .chip { padding: 0 4px; font-size: 0.75rem; font-weight: 700; font-style: normal; }
+.tone-dense .tone-verdict .syl { display: none; }
+.tone-notes { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; font-size: 0.8rem; color: var(--muted); text-align: center; }
+.tone-notes b { font-weight: 600; }
+.tone-chart figcaption { display: flex; gap: 6px 12px; justify-content: center; align-items: center; font-size: 0.7rem; color: var(--muted); }
 .tone-chart .key { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--chart-learner); margin-right: -6px; }
 .tone-chart .key.model { border-top: 2px dashed var(--chart-model); }
 .muted { color: var(--muted); }
@@ -646,6 +656,19 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .card[data-fit] .choices { gap: calc(8px * var(--k)); }
 .card[data-fit] .choice { min-height: max(44px, calc(52px * var(--k))); padding: calc(10px * var(--k)) 12px; font-size: calc(1.05rem * max(var(--k), 0.85)); }
 .card[data-fit] .card-back { padding-top: calc(16px * var(--k)); }
+/* Practice Speak's judged recording on one screen (owner, 2026-12): the marked characters in place of the big ones,
+   compact gaps, one row of 44 px playback / Try again buttons. */
+.card.speak-review { gap: calc(8px * var(--k, 1)); }
+.card.speak-review .prompt { margin: 0; font-size: 0.9rem; }
+.card.speak-review .card-front.compact { margin-top: 0; gap: 0; }
+.card.speak-review .speak-said { font-size: calc(2.2rem * max(var(--k, 1), 0.7)); line-height: 1.3; }
+.card.speak-review .speak-said .sp-heard, .card.speak-review .speak-said .sp-sound-alike { text-underline-offset: 4px; }
+.card.speak-review .card-back { padding-top: 0; border-top: none; gap: calc(4px * var(--k, 1)); }
+.card.speak-review .card-back .reading.big { font-size: calc(1.15rem * max(var(--k, 1), 0.8)); }
+.card.speak-review .card-back .english { font-size: calc(1.05rem * max(var(--k, 1), 0.8)); }
+.card.speak-review .compare { flex-wrap: nowrap; gap: 6px; }
+.card.speak-review .compare button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; white-space: nowrap; min-width: 0; }
+.card.speak-review .recognize .link { min-height: 44px; }
 
 /* ---- One screen for tab pages (App adds .fit): the page never scrolls; the open tool or Study part takes the space
    between the header and the tab bar and scrolls inside when its content is longer (.fit-scroll / .tool-scroll). */

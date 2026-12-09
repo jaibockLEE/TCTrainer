@@ -7,6 +7,7 @@ import { useAuth } from '../lib/auth'
 import { clearProgress, resetCloud, resetPlan, type ResetChoice } from '../lib/sync'
 import { DAILY_GOALS, DEFAULT_GOAL, REVIEW_CAP } from '../lib/goal'
 import { settingsTitle, type SettingsPage } from '../lib/labels'
+import { LESSON_SPEAK } from '../lib/l10n/lesson'
 import { DEFAULT_SESSION_SIZE, SESSION_SIZE_ALL, SESSION_SIZE_CHOICES } from '../lib/sessionSize'
 import { CALIBRATION_RECORDINGS, loadVoiceProfile, resetVoiceProfile } from '../lib/tones/analyze'
 import type { Strictness } from '../lib/tones/classify'
@@ -166,6 +167,10 @@ export function SoundPage() {
         </Check>
         <p className="note small">
           {tr("Your browser's speech recognition checks that you said the right words, on top of the tone check. On an iPhone, starting it can play the system dictation sound, and in a home-screen app it is often unavailable, so it is off there by default; you can also turn it on with one tap on a speaking screen. With it off, your tones are still checked from the recording.", "除了聲調檢查，瀏覽器的語音辨識也會檢查你說的字對不對。在 iPhone 上，開始辨識時可能會播放系統的聽寫聲音，而且在主畫面 App 裡常常無法使用，所以預設是關閉的；你也可以在口說畫面上點一下打開。關閉時，還是會從錄音檢查你的聲調。")}
+        </p>
+        {/* The privacy note (it used to sit under every speaking result; there it is now behind the result's "?"). */}
+        <p className="note small" data-testid="speech-privacy">
+          {LESSON_SPEAK.online}{' '}{tr("The tone check itself runs on this device.", "聲調檢查本身是在這台裝置上進行的。")}
         </p>
         <p className="note">
           {calibration >= CALIBRATION_RECORDINGS

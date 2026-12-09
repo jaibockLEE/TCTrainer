@@ -15,6 +15,11 @@ const BOTTOM = -8
 const HEIGHT = 110
 const y = (st: number) => ((TOP - Math.max(BOTTOM, Math.min(TOP, st))) / (TOP - BOTTOM)) * HEIGHT
 
+/** More syllables than this: each verdict is a mark under its syllable, and the misses and tips are spelled out once below. */
+const WIDE = 4
+/** More syllables than this: the columns are too narrow for the syllables, so only their marks show (the pinyin is above). */
+const DENSE = 10
+
 /** SVG path through a syllable's pitch points, broken where the voice drops out. */
 function path(points: { x: number; y: number }[], column: number): string {
   // Points are evenly spaced frames; a jump of several steps means unvoiced frames in between.
@@ -40,15 +45,35 @@ interface Props {
   hints?: readonly boolean[]
 }
 
+type Kind = 'ok' | 'bad' | 'tip' | 'skip'
+
 /**
- * The learner's pitch (solid) over the model voice's (dashed), one column per
- * syllable, on a semitone scale centered on each speaker's own mid pitch.
+ * The learner's pitch (solid) over the model voice's (dashed), one column per syllable, on a semitone scale centered on
+ * each speaker's own mid pitch. Compact (owner, 2026-12: one screen): a short chart and the verdicts as chips under their
+ * syllables. A word: "✓ high" / "✗ sounded rising" / "tip: …"; a sentence (more than WIDE syllables): a mark per syllable
+ * (the full verdict for screen readers and as a tooltip) and the misses and tips spelled out in one line under it. The
+ * You / Model key shows only when the model's line is drawn.
  */
 export function ToneChart({ expected, learner, model, hints }: Props) {
   const n = expected.length
   const width = n * COL
+  const wide = n > WIDE
+  const dense = n > DENSE
+  const verdicts = expected.map((e, i): { kind: Kind; mark: string; text: string } | null => {
+    const s = learner?.syllables[i]
+    if (!learner) return null
+    if (s?.correct === false && hints?.[i]) return { kind: 'tip', mark: '~', text: `${tr('tip:', '提示：')} ${SPEAK_MORE.toneHint(e.tone)}` }
+    if (s?.correct === true) return { kind: 'ok', mark: '✓', text: `✓ ${TONE_NAMES[e.tone]}` }
+    if (s?.correct === false) return { kind: 'bad', mark: '✗', text: `✗ ${tr(`sounded ${TONE_NAMES[s.heard!]}`, `聽起來像${TONE_NAMES[s.heard!]}`)}` }
+    return { kind: 'skip', mark: '·', text: e.tone === 5 ? tr('not checked', '不檢查') : tr('unclear', '不清楚') }
+  })
+  // At most two, the misses before the tips: one short line, never a list (the chips above carry every syllable).
+  const notes = wide ? (['bad', 'tip'] as const).flatMap((kind) => expected.flatMap((e, i) => {
+    const v = verdicts[i]
+    return v && v.kind === kind ? [{ e, v }] : []
+  })).slice(0, 2) : []
   return (
-    <figure className="tone-chart">
+    <figure className={`tone-chart${wide ? ' tone-wide' : ''}${dense ? ' tone-dense' : ''}`}>
       <svg viewBox={`0 0 ${width} ${HEIGHT}`} preserveAspectRatio="none" role="img" aria-label={tr('Your pitch compared with the model voice', '你的音高和示範聲音的比較')}>
         <rect className="band-high" x={0} y={0} width={width} height={y(2)} />
         <rect className="band-low" x={0} y={y(-2)} width={width} height={HEIGHT - y(-2)} />
@@ -58,25 +83,33 @@ export function ToneChart({ expected, learner, model, hints }: Props) {
         {model?.contours.map((pts, i) => <path key={`m${i}`} className="contour model" d={path(pts, i)} />)}
         {learner?.contours.map((pts, i) => <path key={`l${i}`} className="contour learner" d={path(pts, i)} />)}
       </svg>
-      <div className="tone-verdicts" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
+      <div className="tone-verdicts" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
         {expected.map((e, i) => {
-          const s = learner?.syllables[i]
+          const v = verdicts[i]
           return (
             <div key={i} className="tone-verdict">
-              <span className={`tone-${e.tone} syl`}>{e.text}</span>
-              {e.written && <small className="sandhi" title={tr('Said with tone 2 before another tone 3', '在另一個第三聲前面念成第二聲')}>{tr('said as tone 2', '念成第二聲')}</small>}
-              {!learner ? null
-                : s?.correct === false && hints?.[i] ? <span className="tip">{tr('tip:', '提示：')} {SPEAK_MORE.toneHint(e.tone)}</span>
-                : s?.correct === true ? <span className="ok">✓ {TONE_NAMES[e.tone]}</span>
-                  : s?.correct === false ? <span className="bad">✗ {tr(`sounded ${TONE_NAMES[s.heard!]}`, `聽起來像${TONE_NAMES[s.heard!]}`)}</span>
-                    : <span className="skip">{e.tone === 5 ? tr('not checked', '不檢查') : tr('unclear', '不清楚')}</span>}
+              <span className={`tone-${e.tone} syl`} aria-hidden={dense || undefined}>{e.text}</span>
+              {e.written && !wide && <small className="sandhi" title={tr('Said with tone 2 before another tone 3', '在另一個第三聲前面念成第二聲')}>{tr('said as tone 2', '念成第二聲')}</small>}
+              {v && (wide
+                ? <span className={`chip ${v.kind}`} title={v.text}><span aria-hidden="true">{v.mark}</span><span className="sr-only">{dense ? `${e.text}: ${v.text}` : v.text}</span></span>
+                : <span className={`chip ${v.kind}`}>{v.text}</span>)}
             </div>
           )
         })}
       </div>
-      <figcaption>
-        <span className="key learner" /> {tr('You', '你')} <span className="key model" /> {tr('Model', '示範')}
-      </figcaption>
+      {notes.length > 0 && (
+        // Already said per syllable to screen readers (the chips above).
+        <p className="tone-notes" aria-hidden="true">
+          {notes.map(({ e, v }, k) => (
+            <span key={k}><b className={`tone-${e.tone}`}>{e.text}</b> {v.kind === 'tip' ? v.text : v.text.replace(/^✗ /, '')}</span>
+          ))}
+        </p>
+      )}
+      {model && (
+        <figcaption>
+          <span className="key learner" /> {tr('You', '你')} <span className="key model" /> {tr('Model', '示範')}
+        </figcaption>
+      )}
     </figure>
   )
 }

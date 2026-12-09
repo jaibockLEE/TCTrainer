@@ -63,6 +63,11 @@ export interface AnswerMeta {
   ms: number
   /** Hints taken before answering (0 or 1 today). */
   hintsUsed: number
+  /**
+   * One tap (owner, 2026-12): the answer was sent by the button that also moves on (a judged speaking attempt's
+   * "Continue" / "Next →"). The host grades it and goes straight to the next question: no feedback sheet, no second tap.
+   */
+  advance?: boolean
 }
 
 export interface StepProps<S extends ExerciseStep = ExerciseStep> {

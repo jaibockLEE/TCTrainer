@@ -599,24 +599,23 @@ export async function sentences() {
   const marks = await page.evaluate(() => ({
     ch: document.querySelectorAll('.sp-ch').length, heard: document.querySelectorAll('.sp-ch.sp-heard').length,
     markers: [...document.querySelectorAll('.sp-ch')].filter((e) => e.querySelector('.sp-mark')?.textContent.trim()).length,
-    verdict: document.querySelector('.sp-message')?.textContent ?? '', parts: document.querySelector('.sp-parts')?.textContent ?? '',
+    // A perfect score shows the Perfect! badge instead of the "Score N · band" line (owner, 2026-12: no duplicate).
+    verdict: document.querySelector('.sp-message')?.textContent ?? (document.querySelector('.ls-perfect') ? 'Perfect!' : ''), parts: document.querySelector('.sp-parts')?.textContent ?? '',
     live: document.querySelector('.sp-score[role=status] .sp-sr')?.textContent ?? '', tones: !!document.querySelector('.sl-review svg, .sl-review canvas, .sl-review .tone-chart'),
   }))
   check('per-character marks render for every character', marks.ch === total && marks.markers === total && marks.heard === total, JSON.stringify(marks))
   check('combined verdict text renders', marks.verdict.length > 0, JSON.stringify(marks))
   check('the score renders as "Score N · Pass | Almost there | Keep practising" with "Words N · Tones N" and a spoken version',
-    /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(marks.verdict) && /^Words \d{1,3} · Tones \d{1,3}$/.test(marks.parts) && /^Score \d{1,3} out of 100\./.test(marks.live), JSON.stringify(marks))
-  const submitLabel = await text(page, '.sl-submit')
-  check('the commit button says Done at a pass and Keep going below it', submitLabel === (/Pass$/.test(marks.verdict) ? 'Done' : 'Keep going'), `${submitLabel} / ${marks.verdict}`)
+    (marks.verdict === 'Perfect!' || /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(marks.verdict)) && /^Words \d{1,3} · Tones \d{1,3}$/.test(marks.parts) && /^Score \d{1,3} out of 100\./.test(marks.live), JSON.stringify(marks))
+  // One tap (owner, 2026-12): the judged line's only primary button is "Next →" under the card; it grades and moves on.
+  const submitLabel = await text(page, '.next-area .sl-submit')
+  check('the judged line has one "Next →" under the card (no Done / Keep going step)', submitLabel === 'Next →' && !(await exists(page, '.sentence-card .sl-submit')), `${submitLabel} / ${marks.verdict}`)
   await checkFits(check, 'review fits at 390', page)
   await snap(page, 'light-390-review')
 
-  await tap(page, '.sl-submit')
-  await page.waitForSelector('.next-area .show', { timeout: 5000 })
-  check('after Done / Keep going the result and a Next button show', /pass|Almost there|Not yet/.test((await text(page, '.next-area')) ?? ''))
-  await snap(page, 'light-390-result')
-  await tap(page, '.next-area .show')
+  await tap(page, '.next-area .sl-submit')
   await wait(900)
+  check('one press of Next moved on from the judged line', !(await exists(page, '.sentence-card .sl-review')))
   const after = await speakingAnswers(page)
   check('the day\'s speaking answers rose by exactly one for the sentence', after === before + 1, `before=${before} after=${after}`)
   const hist = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '{}'), HISTORY_KEY)

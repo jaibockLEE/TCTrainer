@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-09",
+    "title": "Speaking: one tap to move on, everything on one screen",
+    "items": [
+      "After you record, one tap on Next (or Continue in a lesson) counts your answer and moves on: no more Done first.",
+      "Try again is still there if you want another go before moving on.",
+      "The result fits on one screen: your words are marked right where the Chinese is, with the score and a smaller tone chart.",
+      "Praise lines such as \"Nicely said.\" are gone, so only the useful parts stay.",
+      "The note that speech recognition uses your browser's online service is now behind the small ? next to your score and in Settings."
+    ],
+    "zh": {
+      "title": "口說：點一下就到下一題，全部在一個畫面",
+      "items": [
+        "錄音後，點一下「下一個」（課程裡是「繼續」）就會記下答案並前往下一題，不用先點「完成」。",
+        "如果想在繼續之前再試一次，「再試一次」按鈕還在。",
+        "結果現在放得進一個畫面：你說的字直接標在中文上，旁邊有分數和比較小的聲調圖。",
+        "像「說得很好」這類稱讚的話拿掉了，只留下有用的部分。",
+        "語音辨識使用瀏覽器線上服務的說明，現在放在分數旁邊的小「?」裡，設定裡也找得到。"
+      ]
+    }
+  },
+  {
     "date": "2026-12-07",
     "title": "Speaking: a steadier, livelier microphone button",
     "items": [

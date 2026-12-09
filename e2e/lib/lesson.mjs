@@ -530,30 +530,32 @@ await page.click('.guided-card .primary')
   check('speak-line (fake mic): spoken-correct sentence marks every character heard', good && good.total > 0 && good.heard === good.total, JSON.stringify(good))
   check('speak-line (fake mic): recognition started once, with the recording (one utterance)', good && good.starts === 1, JSON.stringify(good))
   check('speak-line (fake mic): result lists each character with a text status (not colour only)', good && good.sr === good.total && good.markers === good.total, JSON.stringify(good))
-  check('speak-line (fake mic): shows "Heard:" text and a combined verdict', good && /Heard:/.test(good.heardText) && good.verdict.length > 0, JSON.stringify(good))
+  // "Heard: …" only when it differs from the line (owner, 2026-12: one screen): not for the right line, yes for the half-wrong one.
+  check('speak-line (fake mic): "Heard:" only when it differs from the line, and a combined verdict', good && partly && good.heardText === '' && /Heard:/.test(partly.heardText) && good.verdict.length > 0, JSON.stringify([good, partly]))
   // The score display: 'Score 78 · Pass' / 'Score 62 · Almost there' with 'Words 85 · Tones 68' under it, announced in full in the live region.
   for (const [name, c] of [['spoken-correct', good], ['partly wrong', partly]]) {
-    check(`speak-line score (${name}): headline is "Score N · Pass | Almost there | Keep practising"`, c && /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(c.verdict), JSON.stringify(c))
+    check(`speak-line score (${name}): headline is "Score N · Pass | Almost there | Keep practising" (or the Perfect! badge in its place)`, c && (c.verdict === 'Perfect!' || /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(c.verdict)), JSON.stringify(c))
     check(`speak-line score (${name}): both parts shown ("Words N · Tones N")`, c && /^Words \d{1,3} · Tones \d{1,3}$/.test(c.parts), JSON.stringify(c))
     check(`speak-line score (${name}): the live region says the score and both parts in words (not colour or dots only)`, c && /^Score \d{1,3} out of 100\. (Pass|Almost there|Keep practising)\.( Words \d{1,3}\.)?( Tones \d{1,3}\.)?/.test(c.live) && /Words \d/.test(c.live) && /Tones \d/.test(c.live), JSON.stringify(c))
-    const score = c ? Number(/Score (\d+)/.exec(c.verdict)?.[1]) : NaN
+    const score = c ? Number(/Score (\d+)/.exec(c.live)?.[1]) : NaN
     const band = score >= 70 ? 'Pass' : score >= 40 ? 'Almost there' : 'Keep practising'
     check(`speak-line score (${name}): band, button and note agree with score ${score}`,
-      c && c.verdict.endsWith(band) && c.submit === (score >= 70 ? 'Done' : 'Keep going')
+      c && (c.verdict === 'Perfect!' ? score >= 70 : c.verdict.endsWith(band)) && c.submit === 'Continue'
         && (score >= 70 ? c.partialNote === '' : score >= 40 ? /partial credit/.test(c.partialNote) && /no heart/.test(c.partialNote) : /No credit/.test(c.partialNote)), JSON.stringify(c))
   }
   check('speak-line score: right words score at least 60 (words are 60% of the score), a half-wrong line scores lower in the words part', good && partly
-    && Number(/Score (\d+)/.exec(good.verdict)?.[1]) >= 60 && Number(/Words (\d+)/.exec(good.parts)?.[1]) === 100 && Number(/Words (\d+)/.exec(partly.parts)?.[1]) < 100, JSON.stringify([good?.parts, partly?.parts]))
+    && Number(/Score (\d+)/.exec(good.live)?.[1]) >= 60 && Number(/Words (\d+)/.exec(good.parts)?.[1]) === 100 && Number(/Words (\d+)/.exec(partly.parts)?.[1]) < 100, JSON.stringify([good?.parts, partly?.parts]))
   check('speak-line score: no horizontal overflow on the review', speakLog.overflow?.every((o) => o.sw <= o.iw + 1 && o.wide.length === 0), JSON.stringify(speakLog.overflow))
   {
-    // Keep going / Done commits: a pass is "Correct!", partial credit is "Almost there" with the score, and either way no heart is lost.
-    const s = Number(/Score (\d+)/.exec(partly?.verdict ?? '')?.[1])
-    check('speak-line: committing the last attempt shows a calm sheet matching its score band and loses no heart',
-      speakLog.sheet && (s >= 70 ? /Correct/.test(speakLog.sheet.title) : s >= 40 ? /Almost there/.test(speakLog.sheet.title) && /Partial credit, and no heart lost/.test(speakLog.sheet.notes) : /Not quite/.test(speakLog.sheet.title))
+    // One tap (owner, 2026-12): Continue grades AND moves on, no sheet. Screen readers still hear the verdict: a pass is
+    // "Correct", partial credit "Almost there" with the score; either way no heart is lost.
+    const s = Number(/Score (\d+)/.exec(partly?.live ?? '')?.[1])
+    check('speak-line: one tap on Continue grades the last attempt and moves on (no sheet), announced calmly by its band, no heart lost',
+      speakLog.sheet && !speakLog.sheet.shown && speakLog.sheet.moved && (s >= 70 ? /Correct/.test(speakLog.sheet.title) : s >= 40 ? /Almost there/.test(speakLog.sheet.title) && /Partial credit, and no heart lost/.test(speakLog.sheet.notes) : /Not quite/.test(speakLog.sheet.title))
         && !/Wrong|Incorrect|Fail/i.test(speakLog.sheet.title) && speakLog.heartsAfter === speakLog.heartsBefore, JSON.stringify([speakLog.sheet, speakLog.heartsBefore, speakLog.heartsAfter]))
   }
   check('speak-line (fake mic): partly wrong sentence shows missed characters', partly && partly.missed >= 1 && partly.heard + partly.missed + partly.soundAlike === partly.total, JSON.stringify(partly))
-  check('speak-line (fake mic): missed characters add the honest engine note', partly && /depends on your browser/.test(partly.note), JSON.stringify(partly))
+  check('speak-line (fake mic): the honest engine note is one tap away behind "?" (with the ✓ ≈ ✗ key and the online-service note)', partly && /depends on your browser/.test(partly.info) && /online service/.test(partly.info) && /not heard/.test(partly.info), JSON.stringify(partly))
   await page.close()
 
   // R8: word checking switched off (the iPhone home-screen default) while the browser has a recogniser.
@@ -631,8 +633,8 @@ await page.click('.guided-card .primary')
   } catch (e) { if (!/SPEAK_DONE/.test(String(e))) throw e }
   const nr = noRec.checks[0]
   check('speak-line (no recogniser): graded from tones, calm note, no character marks', nr && nr.total === 0 && /can.t be checked in this browser/.test(nr.noteText), JSON.stringify(nr))
-  check('speak-line (no recogniser): the score is the tones score alone ("Tones N", no "Words")', nr && /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(nr.verdict) && /^Tones \d{1,3}$/.test(nr.parts) && !/Words/.test(nr.live) && /Tones \d/.test(nr.live), JSON.stringify(nr))
-  check('speak-line (no recogniser): Keep going / Done still commits without losing a heart', noRec.sheet && noRec.heartsAfter === noRec.heartsBefore, JSON.stringify([noRec.sheet, noRec.heartsBefore, noRec.heartsAfter]))
+  check('speak-line (no recogniser): the score is the tones score alone ("Tones N", no "Words")', nr && (nr.verdict === 'Perfect!' || /^Score \d{1,3} · (Pass|Almost there|Keep practising)$/.test(nr.verdict)) && /^Tones \d{1,3}$/.test(nr.parts) && !/Words/.test(nr.live) && /Tones \d/.test(nr.live), JSON.stringify(nr))
+  check('speak-line (no recogniser): Continue still grades and moves on without losing a heart', noRec.sheet && noRec.sheet.moved && noRec.heartsAfter === noRec.heartsBefore, JSON.stringify([noRec.sheet, noRec.heartsBefore, noRec.heartsAfter]))
   await page.close()
   // Comprehension questions show the lines they ask about (a seeded run of Book 1 Lesson 1, built on the run R1 saved).
   await comprehensionSnippetChecks(ctx, speakRow)
@@ -740,7 +742,8 @@ async function fakeSpeakChecks(page, step, state) {
         markers: els.filter((e) => e.querySelector('.sp-mark')?.textContent.trim()).length,
         starts: window.__speechStarts,
         heardText: document.querySelector('.sp-heard-text')?.textContent ?? '',
-        verdict: document.querySelector('.sp-message')?.textContent ?? '',
+        // A perfect score shows the Perfect! badge in place of the "Score N · band" line.
+        verdict: document.querySelector('.sp-message')?.textContent ?? (document.querySelector('.ls-perfect') ? 'Perfect!' : ''),
         parts: document.querySelector('.sp-parts')?.textContent ?? '',
         // What a screen reader hears: the live region holds the hidden full sentence (score and both parts).
         live: document.querySelector('.sp-score[role=status] .sp-sr')?.textContent ?? '',
@@ -751,16 +754,24 @@ async function fakeSpeakChecks(page, step, state) {
         noteText: document.querySelector('.sl-review')?.innerText ?? '',
       }
     }))
+    // The engine note (and the online-service note) sit behind the result's "?" (owner, 2026-12: one screen): open it, read, close.
+    if (await exists(page, '.sl-review .sp-info')) {
+      await page.$eval('.sl-review .sp-info', (b) => b.click())
+      state.checks.at(-1).info = await page.evaluate(() => document.querySelector('.sl-review .sp-info-box')?.textContent ?? '')
+      await page.$eval('.sl-review .sp-info', (b) => b.click())
+    }
     await shot(page, `light-r6-speak-${state.mode ?? 'fake'}-${i}`)
     state.overflow = [...(state.overflow ?? []), await overflow(page)]
   }
-  // Keep going / Done: commit the last attempt, whatever its score band, and check the lesson semantics (no heart lost, calm sheet).
+  // Continue (one tap): grade the last attempt, whatever its score band, and move on; check the lesson semantics (no heart
+  // lost, no sheet, the verdict announced calmly).
   const heartsBefore = await heartsNow(page)
-  await page.evaluate(() => document.querySelector('.sl-submit')?.scrollIntoView({ block: 'center' }))
-  await wait(150)
-  await page.click('.sl-submit')
-  await page.waitForSelector('.gl-sheet', { timeout: 8000 })
-  state.sheet = await page.evaluate(() => ({ title: document.querySelector('.gl-sheet-title')?.textContent ?? '', notes: [...document.querySelectorAll('.gl-sheet-note')].map((e) => e.textContent).join(' | ') }))
+  const stepId = await page.evaluate(() => document.querySelector('.gl-step')?.dataset.stepId ?? '')
+  await page.click('.gl-footer .sl-submit')
+  const shown = await page.waitForSelector('.gl-sheet', { timeout: 1200 }).then(() => true, () => false)
+  const moved = await page.waitForFunction((id) => (document.querySelector('.gl-step')?.dataset.stepId ?? '') !== id || !!document.querySelector('.gl-summary, .gl-teach, .gl-fix-intro'), { timeout: 8000 }, stepId).then(() => true, () => false)
+  const said = await page.evaluate(() => document.querySelector('.gl-sr')?.textContent ?? '')
+  state.sheet = { shown, moved, title: said, notes: said }
   state.heartsBefore = heartsBefore
   state.heartsAfter = await heartsNow(page)
   throw new Error('SPEAK_DONE')

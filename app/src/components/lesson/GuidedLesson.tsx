@@ -40,7 +40,7 @@ import { Cloze } from './steps/Cloze'
 import { Comprehension } from './steps/Comprehension'
 import { ListenPick } from './steps/ListenPick'
 import { MatchPairs } from './steps/MatchPairs'
-import { SpeakLine } from './steps/SpeakLine'
+import { SpeakLine, type PendingSpeak } from './steps/SpeakLine'
 import { SpeakWords } from './steps/SpeakWords'
 import { TranslateChoice } from './steps/TranslateChoice'
 import { VocabChoice } from './steps/VocabChoice'
@@ -48,7 +48,7 @@ import { WordOrder } from './steps/WordOrder'
 import { Summary } from './Summary'
 import { Teach } from './Teach'
 import { WriteSheet, WriteWord } from './steps/WriteWord'
-import { LESSON_FIX as FIX, LESSON_LOAD as T } from '../../lib/l10n/lesson'
+import { LESSON_FIX as FIX, LESSON_LOAD as T, LESSON_SPEAK } from '../../lib/l10n/lesson'
 import { FixIntro } from './FixIntro'
 import './lesson.css'
 
@@ -303,6 +303,12 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
     }).catch(() => {})
     // The feedback sheet is only read when navigated to: say the verdict, the right answer and any lost heart here.
     setAnnounce(verdictAnnouncement(cur, verdict, !verdict.correct && s.heartsEnabled && heartCostFor(cur) > 0 ? heartAnnouncement(s.mistakes + 1, s.maxHearts) : undefined))
+    // One tap (owner, 2026-12): a judged speaking attempt's Continue grades AND moves on, no feedback sheet (the step's
+    // review already showed the verdict and played its sound). The announcement above still says the verdict.
+    if (meta.advance && next.status === 'feedback') {
+      setCheck({ ready: false, check: () => {} })
+      dispatch({ type: 'CONTINUE', now: Date.now() })
+    }
   }, [repeatToday, lesson.id, player])
 
   // One finished character write of the word being written. The last one resolves the step: the results of its
@@ -550,6 +556,9 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
       <div className="gl-footer">
         <button type="button" className="primary gl-continue" disabled={!check.ready} onClick={check.check}>{T.check}</button>
       </div>
+    ) : exercise.type === 'speak-line' && check.ready ? (
+      // The judged recording's one button, always in view under the step (SpeakLine onPending).
+      <SpeakContinue onClick={check.check} />
     ) : null
   )
 
@@ -585,7 +594,30 @@ function Run({ loaded, onDone }: { loaded: Loaded; onDone: () => void }) {
 
 type HostProps = Omit<StepProps, 'step'> & { step: ExerciseStep; onSkip: () => void; tried: PlacedLine | null }
 
+/** A judged speak-line's Continue: grades and moves on (Enter / Space too, unless another control has focus). */
+function SpeakContinue({ onClick }: { onClick: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      if (e.target instanceof HTMLElement && e.target.closest('button, a, input, dialog')) return
+      e.preventDefault()
+      onClick()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClick])
+  return (
+    <div className="gl-footer">
+      <button type="button" className="primary gl-continue sl-submit" onClick={onClick}>{LESSON_SPEAK.continue}</button>
+    </div>
+  )
+}
+
 function StepView({ step, onSkip, tried, ...rest }: HostProps) {
+  const { setCheckable } = rest
+  // A stable callback (SpeakLine offers its pending answer from an effect).
+  const onPending = useCallback((p: PendingSpeak | null) => setCheckable?.(!!p, p ? p.commit : () => {}), [setCheckable])
   switch (step.type) {
     case 'vocab-choice': return <VocabChoice {...rest} step={step} />
     case 'match-pairs': return <MatchPairs {...rest} step={step} />
@@ -594,7 +626,7 @@ function StepView({ step, onSkip, tried, ...rest }: HostProps) {
     case 'listen-pick': return <ListenPick {...rest} step={step} />
     case 'translate-choice': return <TranslateChoice {...rest} step={step} />
     case 'comprehension': return <Comprehension {...rest} step={step} />
-    case 'speak-line': return <SpeakLine {...rest} step={step} onSkip={onSkip} />
+    case 'speak-line': return <SpeakLine {...rest} step={step} onSkip={onSkip} onPending={onPending} />
     case 'speak-words': return <SpeakWords {...rest} step={step} onSkip={onSkip} />
   }
 }

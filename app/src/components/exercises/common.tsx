@@ -106,7 +106,7 @@ export function AnswerButtons({ question, no, yes, onAnswer: rawOnAnswer }: {
 }
 
 /** A single wide button that also responds to Enter / Space. */
-export function ContinueButton({ onClick, label = tr('Continue', '繼續'), disabled = false }: { onClick: () => void; label?: string; disabled?: boolean }) {
+export function ContinueButton({ onClick, label = tr('Continue', '繼續'), disabled = false, className = '' }: { onClick: () => void; label?: string; disabled?: boolean; className?: string }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // Leave Enter / Space to a focused button (e.g. "Try again") or link.
@@ -119,7 +119,7 @@ export function ContinueButton({ onClick, label = tr('Continue', '繼續'), disa
   }, [onClick, disabled])
   return (
     <div className="continue">
-      <button className="primary show" onClick={onClick} disabled={disabled}>{label}</button>
+      <button className={`primary show${className ? ` ${className}` : ''}`} onClick={onClick} disabled={disabled}>{label}</button>
     </div>
   )
 }

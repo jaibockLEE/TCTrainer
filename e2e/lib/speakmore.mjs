@@ -21,7 +21,7 @@
 // The steps are put in front of a real saved run of the target lesson (the resume path), so no long lesson is played.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { APP, ARTIFACTS, check, env, errors, exists, guidedUp, loadLessonJson, nap, newPage, openLessonPage, overflow, putStore, readStore, seedReturning, setScheme, studyTab, wait } from './harness.mjs'
+import { APP, ARTIFACTS, check, env, errors, exists, guidedUp, loadLessonJson, nap, newPage, openLessonPage, openSettings, overflow, putStore, readStore, seedReturning, setScheme, studyTab, wait } from './harness.mjs'
 import { recordTimeline } from './answeraudio.mjs'
 
 const HAN = /[㐀-鿿]/
@@ -148,6 +148,72 @@ const darkShot = async (page, name) => {
   await setScheme(page, 'light')
 }
 const noOverflow = async (page) => { const o = await overflow(page); return o.sw <= o.iw + 1 && o.wide.length === 0 ? null : o }
+
+// ---- One tap, one screen (owner, 2026-12) ----
+/** Praise and the online-service line no longer show under a speaking result (the privacy note is behind "?" and in Settings). */
+const FLAVOUR = /Nicely said|Well done|That counts as a pass|online service|Great job saying|Nice! You said/
+const flavour = (page) => page.evaluate((re) => (new RegExp(re).exec(document.body.innerText) ?? [])[0] ?? null, FLAVOUR.source)
+/** The scroll area (practice card / lesson body) and the page do not scroll, and the primary button is fully on screen. */
+const oneScreen = (page, area, button) => page.evaluate((area, button) => {
+  const a = document.querySelector(area)
+  const b = document.querySelector(button)
+  const se = document.scrollingElement
+  const r = b?.getBoundingClientRect()
+  return { area: a ? [a.scrollHeight, a.clientHeight] : null, page: [se.scrollHeight, se.clientHeight], button: r ? [Math.round(r.top), Math.round(r.bottom)] : null, vh: innerHeight, fit: a?.dataset.fit ?? '' }
+}, area, button)
+const fitsOk = (o) => !!o.area && o.area[0] <= o.area[1] + 1 && o.page[0] <= o.page[1] + 1 && !!o.button && o.button[0] >= 0 && o.button[1] <= o.vh + 1
+/** At 390x750 and 375x667 (an iPhone home-screen app without browser bars): nothing scrolls, the primary button in view. */
+async function fitsBoth(page, tag, area, button, shot) {
+  const vp = page.viewport()
+  const res = []
+  for (const [width, height] of [[390, 750], [375, 667]]) {
+    await page.setViewport({ ...vp, width, height })
+    await wait(300)
+    res.push({ width, height, ...(await oneScreen(page, area, button)) })
+    if (shot && width === 390) await darkShot(page, shot)
+  }
+  await page.setViewport(vp)
+  await wait(200)
+  check(`${tag}: one screen at 390x750 and 375x667 (no scrolling, the primary button in view)`, res.every(fitsOk), JSON.stringify(res))
+}
+/** The privacy note is one tap away behind the result's "?" (and hidden until then). */
+async function privacyBehindInfo(page, tag) {
+  const before = await page.evaluate(() => ({ info: !!document.querySelector('.sp-info'), expanded: document.querySelector('.sp-info')?.getAttribute('aria-expanded') ?? '', note: !!document.querySelector('.sp-privacy') }))
+  await page.$eval('.sp-info', (b) => b.click()).catch(() => {})
+  const after = await page.evaluate(() => ({ expanded: document.querySelector('.sp-info')?.getAttribute('aria-expanded') ?? '', note: document.querySelector('.sp-privacy')?.textContent ?? '', label: document.querySelector('.sp-info')?.getAttribute('aria-label') ?? '' }))
+  await page.$eval('.sp-info', (b) => b.click()).catch(() => {})
+  check(`${tag}: "?" (a labelled button) shows the online-service note, hidden until asked`, before.info && before.expanded === 'false' && !before.note && after.expanded === 'true' && /online service/.test(after.note) && after.label.length > 0, JSON.stringify({ before, after }))
+}
+/** A lesson speak-line: one "Continue" under the step grades it and shows the next question at once (no sheet, no Done). */
+async function oneTapLesson(page, T, stepId, nextSel, tag) {
+  const btn = await page.evaluate(() => ({
+    label: document.querySelector('.gl-footer .sl-submit')?.textContent.trim() ?? '', inCard: !!document.querySelector('.sl-review .sl-submit'),
+    done: [...document.querySelectorAll('button')].some((x) => x.textContent.trim() === 'Done'),
+  }))
+  check(`${tag}: one primary "Continue" under the step, no "Done"`, btn.label === 'Continue' && !btn.inCard && !btn.done, JSON.stringify(btn))
+  await page.$eval('.gl-footer .sl-submit', (b) => b.click())
+  const sheet = await page.waitForSelector('.gl-sheet', { timeout: 1200 }).then(() => true, () => false)
+  await page.waitForSelector(nextSel, { timeout: 8000 })
+  const res = await lastResult(page, T, stepId)
+  check(`${tag}: one tap grades the answer and shows the next question (no feedback sheet)`, !sheet && res?.stepId === stepId, JSON.stringify({ sheet, res }))
+  return res
+}
+/** Practice: the review's only primary button is "Next →" (no Done); one press moves to another question. */
+async function oneTapPractice(page, tag, currentSel) {
+  const btn = await page.evaluate(() => ({
+    next: [...document.querySelectorAll('.next-area button.primary')].map((b) => b.textContent.trim()),
+    done: [...document.querySelectorAll('button')].some((x) => x.textContent.trim() === 'Done'),
+    left: document.querySelector('.review-head .count')?.textContent ?? '', key: document.querySelector('.card-tags')?.dataset.word ?? '',
+  }))
+  check(`${tag}: a single "Next →", no "Done"`, btn.next.length === 1 && btn.next[0] === 'Next →' && !btn.done, JSON.stringify(btn))
+  await page.$eval('.next-area button.primary', (b) => b.click())
+  const moved = await page.waitForFunction((sel, key, left) => {
+    const cur = document.querySelector(sel)
+    return !cur || (document.querySelector('.card-tags')?.dataset.word ?? '') !== key || (document.querySelector('.review-head .count')?.textContent ?? '') !== left || !!document.querySelector('.review-done')
+  }, { timeout: 6000 }, currentSel, btn.key, btn.left).then(() => true, () => false)
+  const after = await page.evaluate(() => ({ review: !!document.querySelector('.sl-review, .compare'), next: document.querySelectorAll('.next-area button.primary').length }))
+  check(`${tag}: one press of Next moves on to the next question`, moved && !after.review, JSON.stringify(after))
+}
 
 /** Records, says `interim` then `final`, and waits for the review. Returns what showed while recording. */
 async function speakLine(page, interim, final) {
@@ -364,12 +430,13 @@ export async function speakMore() {
     check('A speak-line: a RIGHT attempt plays nothing after it (only the right sound)', !aPlayed, JSON.stringify(aPlayed))
     const aRev = await page.evaluate(() => ({ tier: document.querySelector('.sl-review')?.dataset.tier ?? '', heard: document.querySelectorAll('.sp-heard').length, perfect: document.querySelector('.ls-perfect')?.textContent ?? '' }))
     check('A live words: the final check is unchanged (every character heard) and the verdict is a pass or Perfect', aRev.heard >= 5 && /perfect|pass/.test(aRev.tier), JSON.stringify(aRev))
-    await page.$eval('.sl-submit', (b) => b.click())
-    await page.waitForSelector('.gl-sheet', { timeout: 6000 })
-    const aSheet = await page.evaluate(() => ({ title: document.querySelector('.gl-sheet-title')?.textContent ?? '', said: document.querySelector('.gl-said-title')?.textContent ?? '', line: document.querySelector('.gl-said .st-hanzi')?.textContent ?? '' }))
-    check('A: the sheet says "Nice! You said:" with the line', /Correct/.test(aSheet.title) && aSheet.said === 'Nice! You said:' && aSheet.line === line.hanzi, JSON.stringify(aSheet))
-    await wait(300)
-    await page.$eval('.gl-sheet .gl-continue', (b) => b.click())
+    // One screen (owner, 2026-12): the judged sentence fits at 390x750 and 375x667, its marked characters stand in for the line.
+    const aSaid = await page.evaluate(() => ({ said: [...document.querySelectorAll('.st-stimulus .sp-line .sp-ch')].map((e) => e.firstChild?.textContent ?? '').join(''), plain: !!document.querySelector('.st-stimulus .st-hanzi'), lines: document.querySelectorAll('.sp-line').length }))
+    check('A review: the line is shown once, its characters marked by what was heard (no second copy)', aSaid.said === hanziOf(line.hanzi) && !aSaid.plain && aSaid.lines === 1, JSON.stringify(aSaid))
+    await fitsBoth(page, 'A lesson speak-line review (sentence)', '.gl-body', '.gl-footer .sl-submit', 'speak-lesson-sentence-result-390-dark')
+    check('A review: no flavour text ("Nicely said", "Well done", the online-service line)', !(await flavour(page)), String(await flavour(page)))
+    await privacyBehindInfo(page, 'A lesson speak-line review')
+    await oneTapLesson(page, T, classic.id, '.sl-hidden .ls-hidden', 'A lesson speak-line')
 
     // ---- B. Repeat after me (hidden text) ----
     await page.waitForSelector('.sl-hidden .ls-hidden', { timeout: 8000 })
@@ -389,16 +456,10 @@ export async function speakMore() {
     micStays('B Repeat after me at 390', b.place)
     const bPlayed = await b.finish(true)
     check('B Repeat after me: a right attempt plays nothing after it', !bPlayed, JSON.stringify(bPlayed))
-    const bRev = await page.evaluate(() => ({ english: !!document.querySelector('.st-stimulus .st-english'), hidden: !!document.querySelector('.ls-hidden'), line: document.querySelector('.st-stimulus .st-hanzi')?.textContent ?? '' }))
+    const bRev = await page.evaluate(() => ({ english: !!document.querySelector('.st-stimulus .st-english'), hidden: !!document.querySelector('.ls-hidden'), line: document.querySelector('.st-stimulus .sp-line, .st-stimulus .st-hanzi')?.textContent ?? '' }))
     check('B Repeat after me: the review reveals the line and its English', bRev.english && !bRev.hidden && bRev.line.length > 0, JSON.stringify(bRev))
-    await page.$eval('.sl-submit', (x) => x.click())
-    await page.waitForSelector('.gl-sheet', { timeout: 6000 })
-    const bSheet = await page.evaluate(() => ({ title: document.querySelector('.gl-sheet-title')?.textContent ?? '', said: document.querySelector('.gl-said-title')?.textContent ?? '', en: document.querySelector('.gl-said-en')?.textContent ?? '', pinyin: !!document.querySelector('.gl-said .reading, .gl-said ruby, .gl-said .st-hr') }))
-    check('B Repeat after me: the sheet says "Great job saying:" with the line, its reading and English', /Correct/.test(bSheet.title) && bSheet.said === 'Great job saying:' && bSheet.en === line.english && bSheet.pinyin, JSON.stringify(bSheet))
-    const bRes = await lastResult(page, T, hidden.id)
+    const bRes = await oneTapLesson(page, T, hidden.id, '[data-testid=show-text]', 'B Repeat after me')
     check('B Repeat after me: a pass without showing the text earns XP', bRes && bRes.stepId === hidden.id && bRes.xp > 0 && !bRes.hintsUsed, JSON.stringify(bRes))
-    await wait(300)
-    await page.$eval('.gl-sheet .gl-continue', (x) => x.click())
 
     // ---- B2. Show text (no XP) ----
     await page.waitForSelector('[data-testid=show-text]', { timeout: 8000 })
@@ -407,12 +468,8 @@ export async function speakMore() {
     check('B Show text: the line is revealed with the "no XP" note', shown.text === line.hanzi && /no XP/.test(shown.note), JSON.stringify(shown))
     const b2 = await speakLine(page, firstWord, line.hanzi)
     await b2.finish(true)
-    await page.$eval('.sl-submit', (x) => x.click())
-    await page.waitForSelector('.gl-sheet', { timeout: 6000 })
-    await wait(300)
-    const b2Res = await lastResult(page, T, reveal.id)
+    const b2Res = await oneTapLesson(page, T, reveal.id, '.sl-word .ls-hidden.ls-word', 'B Show text')
     check('B Show text: the answer is graded but earns no XP (hint used)', b2Res && b2Res.stepId === reveal.id && b2Res.xp === 0 && b2Res.hintsUsed === true, JSON.stringify(b2Res))
-    await page.$eval('.gl-sheet .gl-continue', (x) => x.click())
 
     // ---- D. Repeat after me for a WORD ----
     await page.waitForSelector('.sl-word .ls-hidden.ls-word', { timeout: 8000 })
@@ -430,16 +487,13 @@ export async function speakMore() {
     const dPlayed = await d.finish(true)
     check('D word Repeat after me: a right attempt plays nothing after it', !dPlayed, JSON.stringify(dPlayed))
     const dRev = await page.evaluate(() => ({
-      hanzi: document.querySelector('.st-stimulus .st-hanzi')?.textContent ?? '', pinyin: !!document.querySelector('.st-stimulus [lang="zh-Latn-pinyin"], .st-stimulus [lang="zh-Bopo"]'),
+      hanzi: [...document.querySelectorAll('.st-stimulus .sp-line .sp-ch')].map((e) => e.firstChild?.textContent ?? '').join(''), pinyin: !!document.querySelector('.st-stimulus [lang="zh-Latn-pinyin"], .st-stimulus [lang="zh-Bopo"]'),
       english: document.querySelector('.st-stimulus .st-english')?.textContent ?? '', hidden: !!document.querySelector('.ls-hidden'),
     }))
     check('D word Repeat after me: the review reveals the hanzi, pinyin and English', dRev.hanzi === wordStep.hanzi && dRev.pinyin && dRev.english.length > 0 && !dRev.hidden, JSON.stringify(dRev))
-    await page.$eval('.sl-submit', (x) => x.click())
-    await page.waitForSelector('.gl-sheet', { timeout: 6000 })
-    const dRes = await lastResult(page, T, wordStep.id)
+    await fitsBoth(page, 'D lesson speak-line review (word)', '.gl-body', '.gl-footer .sl-submit')
+    const dRes = await oneTapLesson(page, T, wordStep.id, '.sl-read', 'D word Repeat after me')
     check('D word Repeat after me: graded like a speak-line, a pass earns XP', dRes && dRes.stepId === wordStep.id && dRes.xp > 0, JSON.stringify(dRes))
-    await wait(300)
-    await page.$eval('.gl-sheet .gl-continue', (x) => x.click())
 
     // ---- E. Read this sentence aloud ----
     await page.waitForSelector('.sl-read', { timeout: 8000 })
@@ -474,12 +528,10 @@ export async function speakMore() {
     await page.waitForSelector('.sl-review', { timeout: 20000 })
     const eRev = await page.evaluate(() => ({ english: document.querySelector('.st-stimulus .st-english')?.textContent ?? '', tier: document.querySelector('.sl-review')?.dataset.tier ?? '' }))
     check('E Read aloud: the review shows the English, not a pass', eRev.english === line.english && eRev.tier !== 'perfect' && eRev.tier !== 'pass', JSON.stringify(eRev))
-    await page.$eval('.sl-submit', (x) => x.click())
-    await page.waitForSelector('.gl-sheet', { timeout: 6000 })
-    const eRes = await lastResult(page, T, readStep.id)
+    // A wrong sentence (marks, key, "Heard: …", the partial / no-credit note) still fits on one screen.
+    await fitsBoth(page, 'E lesson speak-line review (wrong sentence)', '.gl-body', '.gl-footer .sl-submit')
+    const eRes = await oneTapLesson(page, T, readStep.id, '.sw', 'E Read aloud')
     check('E Read aloud: showing the pinyin is free (no hint counted)', eRes && eRes.stepId === readStep.id && !eRes.hintsUsed, JSON.stringify(eRes))
-    await wait(300)
-    await page.$eval('.gl-sheet .gl-continue', (x) => x.click())
 
     // ---- C. Say it in Chinese: a stack; right; close, skip, wrong -> back; right; comebacks: right, skip, wrong ----
     await page.waitForSelector('.sw [data-phase], .sw', { timeout: 8000 })
@@ -769,6 +821,7 @@ export async function speakMore() {
   const pctx = await env.browser.createBrowserContext()
   await practiceRound(pctx)
   await practiceKinds(pctx)
+  await practiceOneTap(pctx)
   await pctx.close()
   await ctx.close()
   const mine = errors.slice(errorsBefore)
@@ -861,8 +914,10 @@ async function practiceKinds(ctx) {
     await page.waitForSelector('.speak-repeat .sl-review', { timeout: 20000 })
     const e = await played(page, from)
     check('practice Speaking word Repeat after me: a wrong attempt plays the word after it', !!e && e.k !== 'clip', JSON.stringify(e))
-    const rev = await page.evaluate(() => ({ hanzi: document.querySelector('.speak-repeat .st-stimulus .st-hanzi')?.textContent ?? '', english: document.querySelector('.speak-repeat .st-english')?.textContent ?? '' }))
+    const rev = await page.evaluate(() => ({ hanzi: document.querySelector('.speak-repeat .st-stimulus .sp-line, .speak-repeat .st-stimulus .st-hanzi')?.textContent ?? '', english: document.querySelector('.speak-repeat .st-english')?.textContent ?? '' }))
     check('practice Speaking word Repeat after me: the review shows the word and its English', rev.hanzi.length > 0 && rev.english.length > 0, JSON.stringify(rev))
+    await fitsBoth(page, 'practice word Repeat after me review', '.review > .card', '.next-area .sl-submit')
+    await oneTapPractice(page, 'practice word Repeat after me', '.speak-repeat .sl-word')
   } catch (e) {
     await page.screenshot({ path: resolve(ARTIFACTS, 'speak-more-practice-word-FAIL.png') }).catch(() => {})
     check('practice Speaking word Repeat after me: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
@@ -891,6 +946,84 @@ async function practiceKinds(ctx) {
   } catch (e) {
     await page.screenshot({ path: resolve(ARTIFACTS, 'speak-more-practice-read-FAIL.png') }).catch(() => {})
     check('practice Speaking Read aloud: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
+  }
+  await page.close()
+}
+
+/**
+ * One tap, one screen (owner, 2026-12) in Practice -> Speaking: "Say this word out loud" (exercises/Speak.tsx) and a full
+ * sentence (exercises/SpeakSentence.tsx). After a recording is judged: the word / line shown once, marked by what was heard;
+ * no praise lines; the online-service note behind "?" (and in Settings -> Sound and speech); one screen at 390x750 and
+ * 375x667 with "Next →" in view; Try again records again first; ONE press of Next moves on (no Done step).
+ */
+async function practiceOneTap(ctx) {
+  const page = await openSpeaking(ctx, { word: 'say', sentence: 'classic' }, 'SPEAK+P1')
+  try {
+    // ---- "Say this word out loud" ----
+    await page.waitForSelector('.speak-mic[aria-label="Record"]', { timeout: 15000 })
+    const wordId = await page.$eval('.card-tags', (e) => e.dataset.word ?? '')
+    const w = WORDS().find((x) => x.id === wordId)
+    const target = w ? written(w) : ''
+    const record = async () => {
+      await page.waitForSelector('.speak-mic.mic-on', { timeout: 8000 })
+      await say(page, [target], true)
+      await page.waitForSelector('.compare', { timeout: 20000 })
+      await page.waitForSelector('.next-area .show:not([disabled]), .answer-yes', { timeout: 20000 })
+      await wait(300)
+    }
+    await page.$eval('.speak-mic', (b) => b.click())
+    await record()
+    const r = await page.evaluate(() => ({
+      said: [...document.querySelectorAll('.card .speak-said .sp-ch')].map((e) => e.firstChild?.textContent ?? '').join(''),
+      big: !!document.querySelector('.card .card-front .hanzi'), next: document.querySelector('.next-area .show')?.textContent.trim() ?? '',
+      result: document.querySelector('.card .sp-row')?.innerText ?? '',
+    }))
+    check('practice Speak (word): the word is shown once, marked by what was heard, and the score in one row', !!target && r.said === target && !r.big && r.result.length > 0, JSON.stringify({ target, ...r }))
+    check('practice Speak (word): no flavour text under the result', !(await flavour(page)), String(await flavour(page)))
+    await privacyBehindInfo(page, 'practice Speak (word)')
+    await fitsBoth(page, 'practice Speak result (word)', '.review > .card', '.next-area .show', 'speak-practice-word-result-390-dark')
+    // Try again records again before anything is graded.
+    await page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('Try again')).click())
+    const again = await page.waitForSelector('.speak-mic.mic-on', { timeout: 8000 }).then(() => true, () => false)
+    check('practice Speak (word): Try again records again (nothing graded yet)', again)
+    await record()
+    await oneTapPractice(page, 'practice Speak (word)', '.compare')
+
+    // ---- a full sentence after the word cards ----
+    for (let i = 0; i < 80; i++) {
+      if (await exists(page, '.sentence-card .sl') || await exists(page, '.review-done')) break
+      if (await exists(page, '.review .card-front') && !(await exists(page, '.compare'))) {
+        await page.evaluate(() => [...document.querySelectorAll('.continue button, .next-area button, button')].find((b) => /Show answer/.test(b.textContent))?.click())
+        await page.waitForSelector('.answer-yes', { timeout: 8000 })
+        await page.click('.answer-yes')
+      }
+      await wait(250)
+    }
+    await page.waitForSelector('.sentence-card .sl-record', { timeout: 10000 })
+    const lineText = await page.$eval('.sentence-card .st-stimulus .st-hanzi', (e) => e.textContent)
+    await page.$eval('.sentence-card .sl-record', (b) => b.click())
+    await page.waitForSelector('.sentence-card .sl-recording', { timeout: 8000 })
+    await say(page, [lineText], true)
+    await page.waitForSelector('.sentence-card .sl-review', { timeout: 20000 })
+    await wait(300)
+    const sr = await page.evaluate(() => ({
+      said: [...document.querySelectorAll('.sentence-card .st-stimulus .sp-ch')].length, inCard: !!document.querySelector('.sentence-card .sl-submit'),
+      next: document.querySelector('.next-area .sl-submit')?.textContent.trim() ?? '',
+    }))
+    check('practice sentence: the line marked by what was heard, "Next →" under the card (not in it)', sr.said >= 4 && !sr.inCard && sr.next === 'Next →', JSON.stringify({ lineText, ...sr }))
+    check('practice sentence: no flavour text under the result', !(await flavour(page)), String(await flavour(page)))
+    await fitsBoth(page, 'practice sentence result', '.review > .card', '.next-area .sl-submit', 'speak-practice-sentence-result-390-dark')
+    await oneTapPractice(page, 'practice sentence', '.sentence-card .sl-review')
+
+    // The privacy note stays discoverable in Settings -> Sound and speech.
+    await page.goto(env.base + '/', { waitUntil: 'load' })
+    await page.waitForSelector('.home[data-ready]', { timeout: 15000 })
+    await openSettings(page, 'Sound and speech')
+    const note = await page.$eval('[data-testid=speech-privacy]', (e) => e.textContent).catch(() => '')
+    check('Settings -> Sound and speech says speech recognition is done by the browser\'s online service', /online service/.test(note), note)
+  } catch (e) {
+    await page.screenshot({ path: resolve(ARTIFACTS, 'speak-more-practice-onetap-FAIL.png') }).catch(() => {})
+    check('practice Speaking one tap: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
   }
   await page.close()
 }

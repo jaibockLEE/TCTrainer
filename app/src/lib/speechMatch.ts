@@ -513,6 +513,9 @@ export function matchSegments(target: string, segments: readonly HeardSegment[])
   return best
 }
 
+/** Every scored character was heard (nothing sounded-alike or missed). */
+export const allHeard = (m: SpeechMatch): boolean => m.chars.every((c) => c.status === null || c.status === 'heard')
+
 /** "Zero ≈ jīròu" for each English word that stood in for characters (see SpeechMatch.latin); '' when none. */
 export function latinNoteText(m: SpeechMatch): string {
   return (m.latin ?? []).map((n) => `${n.heard} ≈ ${n.pinyin || n.chars.map((i) => m.chars[i]?.ch ?? '').join('')}`).join(', ')

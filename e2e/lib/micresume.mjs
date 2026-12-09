@@ -89,7 +89,8 @@ async function recordHandsFree(page, line, { start, during } = {}) {
   const reached = await page.waitForSelector('.sl-review', { timeout: 9000 }).then(() => true, () => false)
   return page.evaluate((reached) => ({
     reached,
-    heard: document.querySelectorAll('.sl-review .sp-ch.sp-heard').length,
+    // The judged line's marked characters stand in for the question's (in the stimulus, owner 2026-12), not in .sl-review.
+    heard: document.querySelectorAll('.sl .sp-ch.sp-heard').length,
     recording: !!document.querySelector('.sl-recording'),
     noSpeech: document.querySelector('.sl-status')?.textContent ?? '',
     gum: window.__res.gum,
@@ -152,10 +153,8 @@ export async function micResume() {
     await page.screenshot({ path: resolve(ARTIFACTS, 'mic-resume-review.png') })
 
     // ---- D. Say it in Chinese: hidden while listening ----
+    // One tap: Continue grades the line and moves straight on (no feedback sheet).
     await page.$eval('.sl-submit', (x) => x.click())
-    await page.waitForSelector('.gl-sheet', { timeout: 6000 })
-    await wait(300)
-    await page.$eval('.gl-sheet .gl-continue', (x) => x.click())
     await page.waitForSelector('.sw-mic', { timeout: 8000 })
     const listening = () => page.evaluate(() => document.querySelector('.sw-mic')?.getAttribute('aria-pressed') === 'true')
     if (!(await listening())) await page.$eval('.sw-mic', (x) => x.click())
