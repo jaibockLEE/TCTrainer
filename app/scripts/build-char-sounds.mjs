@@ -147,6 +147,14 @@ if (cedictFile) {
     for (const c of new Set(line.split('\t')[0])) if (CJK.test(c)) uses.set(c, (uses.get(c) ?? 0) + 1)
   }
   const common = new Set([...uses].sort((a, b) => b[1] - a[1]).slice(0, COMMON).map(([c]) => c))
+  // Variant spellings of characters the app knows ("唸: variant of 念[nian4]"): recognisers in Taiwan often write the
+  // variant (唸書 for the book's 念書), so it needs its readings even when it is rare in the dictionary.
+  for (const line of lines) {
+    if (!line || line.startsWith('#')) continue
+    const [h, , senses] = line.split('\t')
+    const m = /variant of ([^\s[|/]+)/.exec(senses ?? '')
+    if (h && [...h].length === 1 && m && [...m[1]].some((c) => out[c] || common.has(c))) common.add(h)
+  }
   for (const line of lines) {
     if (!line || line.startsWith('#')) continue
     const [h, p] = line.split('\t')

@@ -154,6 +154,11 @@ describe('character alignment', () => {
     expect(matchTexts('盒', ['禾']).chars[0].status).toBe('heard')
     expect(matchTexts('盒', ['河']).chars[0].status).toBe('heard')
   })
+  it('念書 heard as 唸書: 唸 is a variant of 念 (niàn), written by recognisers in Taiwan, so it is heard', () => {
+    const m = matchTexts('念書', ['唸書'])
+    expect(m.chars.map((c) => c.status)).toEqual(['heard', 'heard'])
+    expect(m.pass).toBe(true)
+  })
   it('碗 heard as 萬 (wàn, another tone) stays sound-alike', () => {
     const m = matchTexts('碗', ['萬'])
     expect(m.chars).toEqual([{ ch: '碗', status: 'sound-alike' }])
