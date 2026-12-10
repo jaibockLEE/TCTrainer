@@ -1,37 +1,59 @@
-import { useId, useState } from 'react'
-import { allHeard, latinNoteText, type SpeechMatch, type SpeechVerdict } from '../lib/speechMatch'
+import { useId, useMemo, useState } from 'react'
+import { latinNoteText, type SpeechMatch, type SpeechVerdict } from '../lib/speechMatch'
 import { PARTIAL_MIN, type SpeechScore, type SpeechTier } from '../lib/speech/score'
 import { SCORE_TEXT } from '../lib/l10n/study'
 import { L, tr } from '../lib/i18n'
 import { LESSON_SPEAK } from '../lib/l10n/lesson'
 import { TierBadge } from './LiveSpeech'
+import { allGood, charMarks, type MarkResult } from '../lib/speech/marks'
 import './SpeechResult.css'
 
-const MARK = { heard: '✓', 'sound-alike': '≈', missed: '✗' } as const
-const LABEL = L({ heard: 'heard', 'sound-alike': 'sounded like it', missed: 'not heard' } as const, { heard: '聽到了', 'sound-alike': '聽起來很像', missed: '沒聽到' })
+const SHAPE = { good: '✓', close: '≈', bad: '✗' } as const
+/** What a screen reader hears after each character (why it got its mark). */
+const REASON = L({
+  right: 'right', 'sound-alike': 'sounded like it', latin: 'sounded like it', 'tone-tip': 'tone a little off',
+  'tone-close': 'tone a little off', missed: 'not heard', 'tone-wrong': 'wrong tone',
+} as const, {
+  right: '正確', 'sound-alike': '聽起來很像', latin: '聽起來很像', 'tone-tip': '聲調差一點',
+  'tone-close': '聲調差一點', missed: '沒聽到', 'tone-wrong': '聲調不對',
+})
+/** The key: one entry per colour, each with its own shape. */
+const KEY = L({ good: 'right', close: 'close', bad: 'not heard or wrong tone' } as const, { good: '正確', close: '接近', bad: '沒聽到或聲調不對' })
+
+function Key() {
+  return (
+    <p className="sp-key" aria-hidden="true">
+      {(['good', 'close', 'bad'] as const).map((m) => <span key={m} className={`sp-key-${m}`}><b>{SHAPE[m]}</b> {KEY[m]}</span>)}
+    </p>
+  )
+}
 
 /**
- * The target text with every character marked by what speech recognition made of it (not by colour alone). On the
- * speaking reviews it stands in for the question's characters (one display, not two). The ✓ ≈ ✗ key shows under it only
- * when something was not fully heard (a line of ticks needs no key).
+ * The target text with every character marked (lib/speech/marks.ts): green ✓ right, amber ≈ close (a sound-alike, or a
+ * tone tip), red ✗ not heard or a wrong tone. The shape and the underline differ too, never colour alone. `marks` (from
+ * speechScoreFor) combine the word check with the tone calls; without them the word check alone decides. On the
+ * speaking reviews it stands in for the question's characters (one display, not two). The key shows under it only when
+ * something is not green (a line of ticks needs no key).
  */
-export function SpokenChars({ match, className = '' }: { match: SpeechMatch; className?: string }) {
+export function SpokenChars({ match, marks, className = '' }: { match: SpeechMatch; marks?: readonly (MarkResult | null)[] | null; className?: string }) {
+  const all = useMemo(() => (marks && marks.length === match.chars.length ? marks : charMarks(match, [])), [marks, match])
   return (
     <>
       <p className={`sp-line ${className}`} lang="zh-TW">
-        {match.chars.map((c, i) => c.status === null
-          ? <span key={i} className="sp-punct">{c.ch}</span>
-          : (
-            <span key={i} className={`sp-ch sp-${c.status}`}>
-              {c.ch}
-              <span className="sp-mark" aria-hidden="true">{MARK[c.status]}</span>
-              <span className="sp-sr"> ({LABEL[c.status]})</span>
-            </span>
-          ))}
+        {match.chars.map((c, i) => {
+          const m = all[i]
+          return c.status === null || !m
+            ? <span key={i} className="sp-punct">{c.ch}</span>
+            : (
+              <span key={i} className={`sp-ch sp-${c.status} sp-m-${m.mark}`} data-mark={m.mark} data-reason={m.reason}>
+                {c.ch}
+                <span className="sp-mark" aria-hidden="true">{SHAPE[m.mark]}</span>
+                <span className="sp-sr"> ({REASON[m.reason]})</span>
+              </span>
+            )
+        })}
       </p>
-      {!allHeard(match) && (
-        <p className="sp-key" aria-hidden="true"><span>✓ {LABEL.heard}</span><span>≈ {LABEL['sound-alike']}</span><span>✗ {LABEL.missed}</span></p>
-      )}
+      {!allGood(all) && <Key />}
     </>
   )
 }
@@ -91,7 +113,7 @@ export function SpeechResult({ words, verdict, score, tier = null, target }: {
       </div>
       {words && info && (
         <div className="sp-info-box" id={infoId}>
-          <p className="sp-key"><span>✓ {LABEL.heard}</span><span>≈ {LABEL['sound-alike']}</span><span>✗ {LABEL.missed}</span></p>
+          <Key />
           <p className="note small">{tr('Speech recognition depends on your browser and can miss words. A clear, steady pace helps.', '語音辨識要看瀏覽器，可能會漏掉字。說得清楚、穩定會比較好。')}</p>
           <p className="note small sp-privacy">{LESSON_SPEAK.online}</p>
         </div>

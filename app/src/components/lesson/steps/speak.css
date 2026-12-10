@@ -30,11 +30,13 @@
 .sl.sl-reviewing .st-stimulus .st-hr-md .st-hanzi { font-size: calc(1.7rem * var(--k, 1)); }
 .sl.sl-reviewing .st-english { font-size: calc(1.05rem * max(var(--k, 1), 0.8)); }
 .sl.sl-reviewing .st-stimulus .reading { font-size: calc(1rem * max(var(--k, 1), 0.8)); }
-.sl-said { gap: 0; }
+/* Clear room between the marked characters (and their key) and the pinyin under them (owner, 2026-12). */
+.sl .st-hr { gap: calc(6px * max(var(--k, 1), 0.75)); }
+.sl .sl-said { gap: calc(8px * max(var(--k, 1), 0.75)); }
 .sl-said .sp-line { font-size: calc(1.5rem * max(var(--k, 1), 0.75)); line-height: 1.3; }
 .sl-word .sl-said .sp-line, .sl-word.sl-reviewing .st-stimulus .st-hr-md .st-hanzi { font-size: calc(2rem * max(var(--k, 1), 0.7)); }
 .sl-said .sp-ch { min-width: 1em; }
-.sl-said .sp-heard, .sl-said .sp-sound-alike { text-underline-offset: 4px; }
+.sl-said .sp-ch { text-underline-offset: 4px; }
 .sl-reviewing .sl-review { gap: calc(6px * var(--k, 1)); }
 .sl-controls { gap: 6px; flex-wrap: nowrap; }
 .sl-controls .sl-btn { flex: 1 1 auto; min-height: 44px; padding: 0 8px; white-space: nowrap; min-width: 0; }

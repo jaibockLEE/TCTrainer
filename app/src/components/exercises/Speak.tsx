@@ -235,7 +235,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
         <div className="card-front compact">
           {phase === 'recording' ? <div className="hanzi"><LiveHanzi hanzi={target} lit={lit} /></div>
             // The judged recording: the characters marked by what was heard stand in for the question's (one display).
-            : phase === 'review' && words ? <SpokenChars match={words} className="speak-said" />
+            : phase === 'review' && words ? <SpokenChars match={words} marks={score.marks} className="speak-said" />
               : <div className="hanzi" lang="zh-TW">{word.hanzi}</div>}
           {phase !== 'review' && (
             hint ? <Reading pinyin={word.pinyin} className="big" />
@@ -272,7 +272,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
             {tones.status === 'done' && (
               tones.learner ? (
                 <>
-                  <ToneChart expected={expected} learner={tones.learner} model={tones.model} hints={score.toneHints} />
+                  <ToneChart expected={expected} learner={tones.learner} model={tones.model} hints={score.toneHints} verdicts={score.toneVerdicts} />
                   {gradedSyllables === 0 && <p className="note small">{tr("Neutral-tone words aren't tone-checked. Compare by ear.", '輕聲的字不檢查聲調，請用耳朵比較。')}</p>}
                 </>
               ) : (

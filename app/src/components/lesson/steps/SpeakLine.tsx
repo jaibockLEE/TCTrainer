@@ -334,7 +334,7 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
             ? <span className="st-hr st-hr-lg"><LiveHanzi hanzi={step.hanzi} lit={lit} /><Reading pinyin={step.pinyin} /></span>
             // The judged attempt: the characters marked by what was heard stand in for the question's (one display, not two).
             : reviewing && words
-              ? <span className="st-hr sl-said"><SpokenChars match={words} /><Reading pinyin={step.pinyin} /></span>
+              ? <span className="st-hr sl-said"><SpokenChars match={words} marks={score.marks} /><Reading pinyin={step.pinyin} /></span>
               : <HanziReading hanzi={step.hanzi} pinyin={step.pinyin} size={reviewing ? 'md' : 'lg'} />}
         {showText && <p className="st-english"><Mixed text={step.english} /></p>}
       </div>
@@ -372,7 +372,7 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
           {learner
             ? (
               <>
-                <ToneChart expected={expected} learner={learner} model={null} hints={score.toneHints} />
+                <ToneChart expected={expected} learner={learner} model={null} hints={score.toneHints} verdicts={score.toneVerdicts} />
                 {checked.length === 0 && <p className="note small">{T.neutral}</p>}
               </>
             )

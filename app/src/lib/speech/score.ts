@@ -254,10 +254,16 @@ export function computeSpeechScore(input: SpeechScoreInput): SpeechScore {
   return { score, wordScore, toneScore, used, passed, band, perSyllable, explanation, ...(forgiven ? { forgiven: true as const } : {}) }
 }
 
-/** Perfect / pass / not quite for a measured answer (see the header). Nothing measured is 'not-quite' (callers ask the learner then). */
-export function speechTier(r: Pick<SpeechScore, 'score' | 'passed' | 'wordScore' | 'used'>): SpeechTier {
+/**
+ * Perfect / pass / not quite for a measured answer (see the header). Nothing measured is 'not-quite' (callers ask the
+ * learner then). With the characters' marks (./marks.ts, from adapt.ts speechScoreFor), "perfect" also needs every
+ * character green: an amber tone tip or sound-alike next to a "Perfect!" badge would contradict it (owner, 2026-12).
+ */
+export function speechTier(r: Pick<SpeechScore, 'score' | 'passed' | 'wordScore' | 'used'> & { marks?: readonly ({ mark: string } | null)[] | null }): SpeechTier {
   if (r.used === 'none' || !r.passed) return 'not-quite'
-  return r.score >= BAND_GREAT && (r.wordScore === null || r.wordScore === 100) ? 'perfect' : 'pass'
+  const great = r.score >= BAND_GREAT && (r.wordScore === null || r.wordScore === 100)
+  // (Checked here rather than with marks.ts allGood: this file stays free of imports, the service worker's db types use it.)
+  return great && (!r.marks || r.marks.every((m) => m === null || m.mark === 'good')) ? 'perfect' : 'pass'
 }
 
 function explain(used: ScoreUse, score: number, wordScore: number | null, toneScore: number | null, w: number, t: number): string {

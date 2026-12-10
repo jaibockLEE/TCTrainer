@@ -55,4 +55,6 @@
   .ls-burst { display: none; }
   .ls-ch { transition: none; }
 }
-.tone-verdict .tip { color: var(--muted); font-style: italic; }
+/* The tone chips use the characters' colours (lib/speech/marks.ts): green ✓, amber ~ tip / ≈ near miss, red ✗, grey · unclear. */
+.tone-verdict .chip.tip, .tone-verdict .chip.close { color: var(--hard); font-weight: 600; background: color-mix(in srgb, var(--hard) 14%, transparent); }
+.tone-verdict .chip.tip { font-style: italic; }

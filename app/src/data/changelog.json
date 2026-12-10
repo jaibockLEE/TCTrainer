@@ -1,6 +1,29 @@
 [
   {
     "date": "2026-12-09",
+    "title": "Speaking: clearer marks under your words",
+    "items": [
+      "Each character gets one mark for sound and tone: a green tick if right, an amber ≈ if close, a red cross if not heard or the tone was wrong.",
+      "A character whose tone got a tip is now amber, not green, so the marks match the tone chips under the chart.",
+      "The tone chips use the same colours: green for right, amber for a tip or a near miss, red for a wrong tone, grey when the tone was unclear.",
+      "Perfect! now shows only when every character is green; otherwise you see your score and a pass.",
+      "There is a little more space between the Chinese characters and the pinyin under them.",
+      "Speaking now accepts variant spellings such as 唸 for 念, so 唸書 counts for 念書."
+    ],
+    "zh": {
+      "title": "口說：字下面的標記更清楚",
+      "items": [
+        "每個字現在用一個標記同時表示發音和聲調：正確是綠色的勾，接近是琥珀色的 ≈，沒聽到或聲調不對是紅色的叉。",
+        "聲調有提示的字現在是琥珀色，不是綠色，所以字的標記和聲調圖下面的小標籤一致。",
+        "聲調標籤也用一樣的顏色：正確是綠色，提示或差一點是琥珀色，聲調不對是紅色，聽不清楚是灰色。",
+        "只有每個字都是綠色時才會出現「完美！」；不然會顯示你的分數和「通過」。",
+        "中文字和下面的拼音之間多留了一點空間。",
+        "口說現在接受異體字，例如「唸」和「念」，所以說「唸書」也算「念書」。"
+      ]
+    }
+  },
+  {
+    "date": "2026-12-09",
     "title": "Speaking: one tap to move on, everything on one screen",
     "items": [
       "After you record, one tap on Next (or Continue in a lesson) counts your answer and moves on: no more Done first.",

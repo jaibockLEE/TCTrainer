@@ -6,6 +6,7 @@
 import type { SpeechMatch } from '../speechMatch'
 import type { ExpectedSyllable, Shape, SyllableResult } from '../tones/classify'
 import { computeSpeechScore, type SpeechScore, type SyllableInput, type ToneVerdict } from './score'
+import { charMarks, type MarkResult } from './marks'
 
 /** A tone miss within this much of being accepted (see SyllableResult.over) counts as 'close'. Tunable. */
 export const CLOSE_TONE_OVER = 1
@@ -95,9 +96,10 @@ export interface ToneCall {
 
 /**
  * The tone call per syllable, combining the pitch check with the other evidence (owner, 2026-12):
- * 1. the recogniser heard the character itself (speechMatch 'heard': the same character or an exact homophone WITH the
+ * 1. the learner's pitch moves like the model voice's on that syllable (modelAgrees): right, with no hint (checked
+ *    first: a hint makes the character amber and costs "Perfect!", lib/speech/marks.ts);
+ * 2. the recogniser heard the character itself (speechMatch 'heard': the same character or an exact homophone WITH the
  *    same tone): the tone counts as right, at most with a hint; never a cross, never a lower verdict;
- * 2. the learner's pitch moves like the model voice's on that syllable (modelAgrees): right;
  * 3. otherwise the pitch check (toneVerdictOf). A sound-alike (another tone) keeps the pitch check's verdict.
  */
 export function toneCalls(
@@ -111,14 +113,18 @@ export function toneCalls(
     if (e.tone === 5) return { verdict: 'unchecked', hint: false }
     const pitch = toneVerdictOf(tones?.syllables[i])
     if (pitch === 'unchecked' || pitch === 'right') return { verdict: pitch, hint: false }
-    if (status[i] === 'heard') return { verdict: 'right', hint: true }
     if (modelAgrees(tones?.syllables[i]?.shape, model?.syllables[i]?.shape)) return { verdict: 'right', hint: false }
+    if (status[i] === 'heard') return { verdict: 'right', hint: true }
     return { verdict: pitch, hint: false }
   })
 }
 
-/** The score plus, per syllable, whether its tone shows as a soft hint instead of a cross (see toneCalls). */
-export type ScoredSpeech = SpeechScore & { toneHints: boolean[] }
+/**
+ * The score plus, per syllable, whether its tone shows as a soft hint instead of a cross (see toneCalls), the tone call
+ * itself, and the mark of every character of `words.chars` (./marks.ts; null without a word check). speechTier gives
+ * "perfect" only when every mark is green.
+ */
+export type ScoredSpeech = SpeechScore & { toneHints: boolean[]; toneVerdicts: ToneVerdict[]; marks: (MarkResult | null)[] | null }
 
 /**
  * Builds the calculator input from the expected syllables, the (optional) character check, the (optional) tone analysis
@@ -142,5 +148,11 @@ export function speechScoreFor(
     // A neutral-tone syllable is never tone-checked.
     toneVerdict: calls[i].verdict,
   }))
-  return { ...computeSpeechScore({ syllables, passScore: opts.passScore }), toneHints: calls.map((c) => c.hint) }
+  // Without a pitch analysis there is no tone call to mark (every call is 'unchecked' then anyway).
+  return {
+    ...computeSpeechScore({ syllables, passScore: opts.passScore }),
+    toneHints: calls.map((c) => c.hint),
+    toneVerdicts: calls.map((c) => c.verdict),
+    marks: words ? charMarks(words, calls) : null,
+  }
 }

@@ -1,5 +1,6 @@
 import type { ToneAnalysis } from '../lib/tones/analyze'
 import type { ExpectedSyllable } from '../lib/tones/classify'
+import type { ToneVerdict } from '../lib/speech/score'
 import { tr } from '../lib/i18n'
 import { SPEAK_MORE } from '../lib/l10n/lesson'
 import './liveSpeech.css'
@@ -43,9 +44,15 @@ interface Props {
    * (lib/speech/adapt.ts toneCalls). Shown as a neutral tip, never a cross.
    */
   hints?: readonly boolean[]
+  /**
+   * Per syllable, the tone call the score used (lib/speech/adapt.ts toneCalls verdict). When given it decides the chip,
+   * so a call the model voice settled ("right") is never shown as a cross, and a near miss is amber, not red.
+   */
+  verdicts?: readonly ToneVerdict[]
 }
 
-type Kind = 'ok' | 'bad' | 'tip' | 'skip'
+/** ok = green ✓, tip / close = amber ~ / ≈, bad = red ✗, skip = grey · (the same colours as the characters' marks). */
+type Kind = 'ok' | 'bad' | 'close' | 'tip' | 'skip'
 
 /**
  * The learner's pitch (solid) over the model voice's (dashed), one column per syllable, on a semitone scale centered on
@@ -54,21 +61,24 @@ type Kind = 'ok' | 'bad' | 'tip' | 'skip'
  * (the full verdict for screen readers and as a tooltip) and the misses and tips spelled out in one line under it. The
  * You / Model key shows only when the model's line is drawn.
  */
-export function ToneChart({ expected, learner, model, hints }: Props) {
+export function ToneChart({ expected, learner, model, hints, verdicts: calls }: Props) {
   const n = expected.length
   const width = n * COL
   const wide = n > WIDE
   const dense = n > DENSE
+  const sounded = (heard: number | null | undefined) => heard ? tr(`sounded ${TONE_NAMES[heard]}`, `聽起來像${TONE_NAMES[heard]}`) : tr('a little off', '差一點')
   const verdicts = expected.map((e, i): { kind: Kind; mark: string; text: string } | null => {
     const s = learner?.syllables[i]
     if (!learner) return null
+    const call = calls?.[i]
     if (s?.correct === false && hints?.[i]) return { kind: 'tip', mark: '~', text: `${tr('tip:', '提示：')} ${SPEAK_MORE.toneHint(e.tone)}` }
-    if (s?.correct === true) return { kind: 'ok', mark: '✓', text: `✓ ${TONE_NAMES[e.tone]}` }
-    if (s?.correct === false) return { kind: 'bad', mark: '✗', text: `✗ ${tr(`sounded ${TONE_NAMES[s.heard!]}`, `聽起來像${TONE_NAMES[s.heard!]}`)}` }
+    if (s?.correct === true || (call === 'right' && s?.correct === false)) return { kind: 'ok', mark: '✓', text: `✓ ${TONE_NAMES[e.tone]}` }
+    if (s?.correct === false && call === 'close') return { kind: 'close', mark: '≈', text: `≈ ${sounded(s.heard)}` }
+    if (s?.correct === false) return { kind: 'bad', mark: '✗', text: `✗ ${sounded(s.heard)}` }
     return { kind: 'skip', mark: '·', text: e.tone === 5 ? tr('not checked', '不檢查') : tr('unclear', '不清楚') }
   })
-  // At most two, the misses before the tips: one short line, never a list (the chips above carry every syllable).
-  const notes = wide ? (['bad', 'tip'] as const).flatMap((kind) => expected.flatMap((e, i) => {
+  // At most two, the misses before the near misses and tips: one short line, never a list (the chips above carry every syllable).
+  const notes = wide ? (['bad', 'close', 'tip'] as const).flatMap((kind) => expected.flatMap((e, i) => {
     const v = verdicts[i]
     return v && v.kind === kind ? [{ e, v }] : []
   })).slice(0, 2) : []
@@ -101,7 +111,7 @@ export function ToneChart({ expected, learner, model, hints }: Props) {
         // Already said per syllable to screen readers (the chips above).
         <p className="tone-notes" aria-hidden="true">
           {notes.map(({ e, v }, k) => (
-            <span key={k}><b className={`tone-${e.tone}`}>{e.text}</b> {v.kind === 'tip' ? v.text : v.text.replace(/^✗ /, '')}</span>
+            <span key={k}><b className={`tone-${e.tone}`}>{e.text}</b> {v.kind === 'tip' ? v.text : v.text.replace(/^[✗≈] /, '')}</span>
           ))}
         </p>
       )}

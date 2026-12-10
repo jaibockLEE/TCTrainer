@@ -107,12 +107,19 @@ describe('tone 3 vs tone 2, and the model voice (owner, 2026-12: 好 hǎo marked
     expect(modelAgrees([0.1, 0, 0.2, 0.1, 0], [0, 0.1, 0, 0.2, 0.1])).toBe(true) // both level
     expect(modelAgrees(null, modelDip)).toBe(false)
   })
-  it('the screenshot case: 好 heard as 好, pitch said "rising" -> a pass (perfect), no cross, at most a hint', () => {
+  it('the screenshot case: 好 heard as 好, pitch said "rising" -> a pass, no cross, at most a hint (amber, so not "Perfect!")', () => {
     const pitchWrong = { syllables: [{ text: 'hǎo', expected: 3 as const, heard: 2 as const, correct: false, shape: lowLevelRise, over: 3 }] }
     const r = speechScoreFor(hao, matchTexts('好', ['好']), pitchWrong)
     expect(r).toMatchObject({ wordScore: 100, toneScore: 100, score: 100, passed: true })
-    expect(speechTier(r)).toBe('perfect')
+    // Owner, 2026-12: "Perfect!" only when every character is green; the tone tip makes 好 amber.
+    expect(r.marks?.map((m) => m?.mark)).toEqual(['close'])
+    expect(speechTier(r)).toBe('pass')
     expect(r.toneHints).toEqual([true])
+    // The model voice settles it (the pitch moves like the model's): no tip, green, perfect.
+    const settled = speechScoreFor(hao, matchTexts('好', ['好']), pitchWrong, { model: { syllables: [{ ...pitchWrong.syllables[0], heard: 3, correct: true, shape: lowLevelRise }] } })
+    expect(settled.toneHints).toEqual([false])
+    expect(settled.marks?.map((m) => m?.mark)).toEqual(['good'])
+    expect(speechTier(settled)).toBe('perfect')
     // With the model voice's contour as well, the pitch agrees with it: right, and not even a hint.
     expect(toneCalls(hao, null, pitchWrong, { syllables: [{ ...pitchWrong.syllables[0], heard: 3, correct: true, shape: modelDip }] })).toEqual([{ verdict: 'right', hint: false }])
   })

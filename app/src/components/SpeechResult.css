@@ -4,12 +4,17 @@
 .sp-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 1px; margin: 0; font-size: calc(1.6rem * var(--k, 1)); line-height: 1.4; }
 .sp-ch { position: relative; display: inline-flex; flex-direction: column; align-items: center; min-width: 1.1em; }
 .sp-ch .sp-mark { font-size: max(0.65rem, 0.4em); line-height: 1; font-weight: 700; margin-top: 1px; }
-.sp-heard { color: var(--good); text-decoration: underline solid 3px; text-underline-offset: 6px; }
-.sp-sound-alike { color: var(--hard); text-decoration: underline dashed 3px; text-underline-offset: 6px; }
-.sp-missed { color: var(--again); text-decoration: underline wavy 2px; text-underline-offset: 6px; }
+/* One mark per character (lib/speech/marks.ts): green ✓ right, amber ≈ close, red ✗ not heard / wrong tone. The shape
+   and the underline style (solid, dashed, wavy) differ too, so colour is never the only signal. */
+.sp-m-good { color: var(--good); text-decoration: underline solid 3px; text-underline-offset: 6px; }
+.sp-m-close { color: var(--hard); text-decoration: underline dashed 3px; text-underline-offset: 6px; }
+.sp-m-bad { color: var(--again); text-decoration: underline wavy 2px; text-underline-offset: 6px; }
+.sp-key-good b { color: var(--good); }
+.sp-key-close b { color: var(--hard); }
+.sp-key-bad b { color: var(--again); }
 .sp-punct { color: var(--muted); }
 .sp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.sp-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin: 0; font-size: 0.75rem; color: var(--muted); }
+.sp-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; margin: 0; font-size: calc(0.75rem * max(var(--k, 1), 0.9)); line-height: 1.3; color: var(--muted); }
 .sp-key span { white-space: nowrap; }
 .sp-heard-text { margin: 0; font-size: 0.9rem; }
 /* One row: the verdict (Perfect! badge or "Score N · band"), its parts, and the "?" about the check. */

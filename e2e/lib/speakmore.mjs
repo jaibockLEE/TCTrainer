@@ -27,8 +27,8 @@ import { recordTimeline } from './answeraudio.mjs'
 const HAN = /[㐀-鿿]/
 
 /** Fake microphone (a tone that "speaks" ~1.3 s every 4 s, so the app's voice detection ends a recording) and a recogniser driven by the test. */
-export function installSpeech(page, settings = {}) {
-  return page.evaluateOnNewDocument((settings) => {
+export function installSpeech(page, settings = {}, { pitch = false } = {}) {
+  return page.evaluateOnNewDocument((settings, pitch) => {
     try { localStorage.setItem('tctrainer.settings', JSON.stringify({ ...JSON.parse(localStorage.getItem('tctrainer.settings') || '{}'), voiceWordCheck: true, ...settings })) } catch { /* ignore */ }
     navigator.mediaDevices.getUserMedia = async () => {
       const ac = new AudioContext()
@@ -38,7 +38,18 @@ export function installSpeech(page, settings = {}) {
       osc.connect(gain); gain.connect(dest); osc.start()
       const t = ac.currentTime
       gain.gain.setValueAtTime(0, t)
-      for (let k = 0; k < 75; k++) { gain.gain.setValueAtTime(0.3, t + 0.3 + k * 4); gain.gain.setValueAtTime(0, t + 1.6 + k * 4) }
+      for (let k = 0; k < 75; k++) {
+        const at = t + 0.3 + k * 4
+        if (!pitch) { gain.gain.setValueAtTime(0.3, at); gain.gain.setValueAtTime(0, at + 1.3); continue }
+        // `pitch`: a "voice" of short syllables with a moving pitch (high level, rising, falling, high level, ...), so the
+        // tone check judges some syllables right and some not (tone tips on characters the recogniser heard).
+        const shapes = [[230, 230], [150, 260], [270, 140], [230, 230], [150, 260], [270, 140], [230, 230], [150, 260], [270, 140], [230, 230]]
+        shapes.forEach(([f0, f1], j) => {
+          const s = at + j * 0.24
+          gain.gain.setValueAtTime(0.3, s); osc.frequency.setValueAtTime(f0, s); osc.frequency.linearRampToValueAtTime(f1, s + 0.2)
+          gain.gain.setValueAtTime(0, s + 0.2)
+        })
+      }
       return dest.stream
     }
     window.__speechStarts = 0
@@ -61,7 +72,7 @@ export function installSpeech(page, settings = {}) {
       return true
     }
     window.SpeechRecognition = window.webkitSpeechRecognition = FakeRecognition
-  }, settings)
+  }, settings, pitch)
 }
 
 const WORDS = () => JSON.parse(readFileSync(resolve(APP, 'src/data/words.json'), 'utf8'))
@@ -823,6 +834,7 @@ export async function speakMore() {
   await practiceKinds(pctx)
   await practiceOneTap(pctx)
   await pctx.close()
+  await mixedMarks(T, line, readStep, sounds)
   await ctx.close()
   const mine = errors.slice(errorsBefore)
   check('speaking: no console errors or page errors', mine.length === 0, mine.slice(0, 3).join(' | '))
@@ -981,6 +993,13 @@ async function practiceOneTap(ctx) {
     check('practice Speak (word): the word is shown once, marked by what was heard, and the score in one row', !!target && r.said === target && !r.big && r.result.length > 0, JSON.stringify({ target, ...r }))
     check('practice Speak (word): no flavour text under the result', !(await flavour(page)), String(await flavour(page)))
     await privacyBehindInfo(page, 'practice Speak (word)')
+    // Clear room between the marked characters and the pinyin under them (owner, 2026-12).
+    const wordGap = await page.evaluate(() => {
+      const above = document.querySelector('.card .card-front')?.lastElementChild
+      const reading = document.querySelector('.card .card-back .reading, .card .card-back [lang="zh-Latn-pinyin"]')
+      return above && reading ? Math.round((reading.getBoundingClientRect().top - above.getBoundingClientRect().bottom) * 10) / 10 : null
+    })
+    check('practice Speak (word): at least 6 px between the marked characters and the pinyin', wordGap !== null && wordGap >= 6, String(wordGap))
     await fitsBoth(page, 'practice Speak result (word)', '.review > .card', '.next-area .show', 'speak-practice-word-result-390-dark')
     // Try again records again before anything is graded.
     await page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('Try again')).click())
@@ -1026,4 +1045,93 @@ async function practiceOneTap(ctx) {
     check('practice Speaking one tap: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
   }
   await page.close()
+}
+
+/** Probe: the colour of a CSS variable in the page (as computed for `color`). */
+const varColour = (page, name, sel) => page.evaluate((name, sel) => {
+  const host = document.querySelector(sel) ?? document.body
+  const p = document.createElement('span'); p.style.color = `var(${name})`; host.appendChild(p)
+  const c = getComputedStyle(p).color; p.remove(); return c
+}, name, sel)
+
+/**
+ * One mark per character for sound AND tone (owner, 2026-12; lib/speech/marks.ts): on "Read this sentence aloud" with a
+ * recognition that drops one character and writes a sound-alike for another, and a fake voice whose pitch moves (so some
+ * tones get tips): green ✓ / amber ≈ / red ✗ marks in the app's right / close / wrong colours, the tone chips in the
+ * same colours (a tip chip's character is amber), the key explains the three, no "Perfect!" next to amber marks, clear
+ * room between the marked characters and the pinyin, still one screen at 390x750 and 375x667; a dark screenshot.
+ */
+async function mixedMarks(T, line, readStep, sounds) {
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'SPEAK+MARKS' })
+  await installSpeech(page, {}, { pitch: true })
+  await recordTimeline(page)
+  try {
+    const han = [...line.hanzi].filter((c) => HAN.test(c))
+    const alike = soundAlikeOf(han.join(''), sounds)
+    const swapped = alike ? [...alike].findIndex((c, i) => c !== han[i]) : -1
+    const drop = swapped === 0 ? 1 : 0
+    const said = [...(alike ?? han.join(''))].filter((_, i) => i !== drop).join('')
+    check('marks setup: the line has a sound-alike to say', swapped >= 0, JSON.stringify({ line: line.hanzi, alike }))
+    const step = { ...readStep, id: 'speak-line:e2e-marks' }
+    await injectSteps(page, T, [step])
+    await page.waitForSelector('.sl-record', { timeout: 10000 })
+    await page.$eval('.sl-record', (b) => b.click())
+    await page.waitForSelector('.sl-recording', { timeout: 8000 })
+    await wait(2600) // let the fake voice say its syllables
+    await say(page, [said], true)
+    await page.waitForSelector('.sl-review', { timeout: 20000 })
+    await page.waitForFunction(() => !!document.querySelector('.sl-review .tone-chart, .sl-review .note'), { timeout: 15000 }).catch(() => {})
+    await wait(300)
+    const colours = {}
+    for (const [k, v] of [['good', '--good'], ['hard', '--hard'], ['again', '--again'], ['muted', '--muted']]) colours[k] = await varColour(page, v, '.sp-line')
+    const r = await page.evaluate(() => ({
+      chars: [...document.querySelectorAll('.st-stimulus .sp-line .sp-ch')].map((e) => ({ ch: e.firstChild?.textContent ?? '', mark: e.dataset.mark, reason: e.dataset.reason, shape: e.querySelector('.sp-mark')?.textContent ?? '', colour: getComputedStyle(e).color, line: getComputedStyle(e).textDecorationStyle })),
+      chips: [...document.querySelectorAll('.tone-verdict .chip')].map((c) => ({ kind: [...c.classList].find((k) => k !== 'chip'), text: c.querySelector('[aria-hidden]')?.textContent ?? c.textContent, colour: getComputedStyle(c).color })),
+      key: [...document.querySelectorAll('.st-stimulus .sp-key > span')].map((s) => ({ text: s.textContent, colour: getComputedStyle(s.querySelector('b')).color })),
+      perfect: !!document.querySelector('.ls-perfect'), tier: document.querySelector('.sl-review')?.dataset.tier ?? '',
+      score: document.querySelector('.sp-row')?.innerText ?? '',
+    }))
+    console.log('   marks:', JSON.stringify({ said, chars: r.chars.map((c) => c.ch + c.shape + (c.reason ?? '')).join(' '), chips: r.chips.map((c) => c.kind + c.text).join(' '), tier: r.tier }))
+    const by = (m) => r.chars.filter((c) => c.mark === m)
+    const shapeOf = { good: '✓', close: '≈', bad: '✗' }
+    const colourOf = { good: colours.good, close: colours.hard, bad: colours.again }
+    const lineOf = { good: 'solid', close: 'dashed', bad: 'wavy' }
+    check('marks: a mixed result has green, amber and red characters (the dropped one red, the sound-alike not green)',
+      by('good').length >= 1 && by('close').length >= 1 && by('bad').length >= 1 && r.chars[drop]?.mark === 'bad' && r.chars[swapped]?.mark !== 'good', JSON.stringify(r.chars))
+    check('marks: each mark has its own shape (✓ ≈ ✗), colour (right / close / wrong) and underline (solid / dashed / wavy)',
+      r.chars.length > 0 && r.chars.every((c) => c.shape === shapeOf[c.mark] && c.colour === colourOf[c.mark] && c.line === lineOf[c.mark]), JSON.stringify({ colours, chars: r.chars }))
+    const kindColour = { ok: colours.good, tip: colours.hard, close: colours.hard, bad: colours.again, skip: colours.muted }
+    check('marks: the tone chips use the same colours (✓ green, ~ / ≈ amber, ✗ red, · grey)', r.chips.length > 0 && r.chips.every((c) => c.colour === kindColour[c.kind]), JSON.stringify({ colours, chips: r.chips }))
+    const tips = r.chips.map((c, i) => (c.kind === 'tip' || c.kind === 'close' ? i : -1)).filter((i) => i >= 0)
+    check('marks: the moving fake voice gets some tone tips, and a character whose tone got a tip is never green',
+      tips.length >= 1 && (r.chips.length !== r.chars.length || tips.every((i) => r.chars[i].mark !== 'good')), JSON.stringify({ tips, chars: r.chars.map((c) => c.mark) }))
+    check('marks: the key explains green / amber / red with the same shapes and colours',
+      r.key.length === 3 && r.key[0].text === '✓ right' && r.key[1].text === '≈ close' && r.key[2].text === '✗ not heard or wrong tone'
+      && r.key[0].colour === colours.good && r.key[1].colour === colours.hard && r.key[2].colour === colours.again, JSON.stringify(r.key))
+    check('marks: no "Perfect!" next to amber or red marks', !r.perfect && r.tier !== 'perfect', JSON.stringify({ tier: r.tier, score: r.score }))
+    // Room between the marked characters (and their key) and the pinyin under them.
+    const vp = page.viewport()
+    for (const [width, height] of [[390, 750], [375, 667]]) {
+      await page.setViewport({ ...vp, width, height })
+      await wait(300)
+      const gap = await page.evaluate(() => {
+        const said = document.querySelector('.st-stimulus .sl-said')
+        const kids = said ? [...said.children] : []
+        const reading = kids.at(-1)
+        const above = kids.at(-2)
+        if (!reading || !above) return null
+        return Math.round((reading.getBoundingClientRect().top - above.getBoundingClientRect().bottom) * 10) / 10
+      })
+      check(`marks: at least 6 px between the marked characters (and their key) and the pinyin (${width}x${height})`, gap !== null && gap >= 6, String(gap))
+    }
+    await page.setViewport(vp)
+    await wait(200)
+    await fitsBoth(page, 'marks: "Read this sentence aloud" result with mixed marks', '.gl-body', '.gl-footer .sl-submit', 'speak-mixed-marks-390-dark')
+  } catch (e) {
+    await page.screenshot({ path: resolve(ARTIFACTS, 'speak-mixed-marks-FAIL.png') }).catch(() => {})
+    check('speaking marks: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
+  }
+  await page.close()
+  await ctx.close()
 }

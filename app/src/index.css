@@ -662,8 +662,9 @@ button.offline-chip { min-height: 44px; padding: 4px 14px; }
 .card.speak-review .prompt { margin: 0; font-size: 0.9rem; }
 .card.speak-review .card-front.compact { margin-top: 0; gap: 0; }
 .card.speak-review .speak-said { font-size: calc(2.2rem * max(var(--k, 1), 0.7)); line-height: 1.3; }
-.card.speak-review .speak-said .sp-heard, .card.speak-review .speak-said .sp-sound-alike { text-underline-offset: 4px; }
-.card.speak-review .card-back { padding-top: 0; border-top: none; gap: calc(4px * var(--k, 1)); }
+.card.speak-review .speak-said .sp-ch { text-underline-offset: 4px; }
+/* Clear room between the marked characters and the pinyin under them (owner, 2026-12). */
+.card.speak-review .card-back { padding-top: calc(4px * max(var(--k, 1), 0.75)); border-top: none; gap: calc(4px * var(--k, 1)); }
 .card.speak-review .card-back .reading.big { font-size: calc(1.15rem * max(var(--k, 1), 0.8)); }
 .card.speak-review .card-back .english { font-size: calc(1.05rem * max(var(--k, 1), 0.8)); }
 .card.speak-review .compare { flex-wrap: nowrap; gap: 6px; }
