@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "Speaking: a tidier result screen",
+    "items": [
+      "Perfect! or your score now sits on its own line, with the words and tones scores just below it.",
+      "The buttons that play the word or line again have their own row, above You and Try again.",
+      "If the app could not measure the tone of a character, that character is now amber, not green.",
+      "Perfect! now needs every tone to be measured and right; when tones are not checked at all, your words alone still count."
+    ],
+    "zh": {
+      "title": "口說：結果畫面更整齊",
+      "items": [
+        "「完美！」或你的分數現在自己一行，字詞和聲調的分數在它下面。",
+        "再播一次字詞或句子的按鈕有自己的一行，在「你的」和「再試一次」上面。",
+        "如果 App 沒辦法判斷某個字的聲調，這個字現在是琥珀色，不是綠色。",
+        "「完美！」現在需要每個聲調都判斷得到而且正確；完全沒有檢查聲調時，還是只看字詞。"
+      ]
+    }
+  },
+  {
     "date": "2026-12-09",
     "title": "Speaking: clearer marks under your words",
     "items": [

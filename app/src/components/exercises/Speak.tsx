@@ -24,6 +24,7 @@ import { AnswerButtons, ContinueButton, NextButton, useVerdictSound, WordAnswer,
 import { tr } from '../../lib/i18n'
 import { STUDY } from '../../lib/l10n/study'
 import { LESSON_SPEAK } from '../../lib/l10n/lesson'
+import './speak.css'
 
 type Phase = 'ready' | 'recording' | 'review'
 type ToneState =
@@ -37,8 +38,8 @@ type ToneState =
  * marks each character as heard or not. The app grades it from both checks;
  * the student can overrule it, since the checks aren't always right.
  * One tap, one screen (owner, 2026-12): the judged recording shows the characters marked by what was heard (in place of
- * the question's), the score in one row, a short chart and one row of ▶ Model / ▶ You / ↺ Try again; Next grades and
- * moves on. No praise lines.
+ * the question's), the verdict and its parts in two centred rows, a short chart, ▶ Model on its own row and then
+ * ▶ You / ↺ Try again; Next grades and moves on. No praise lines.
  */
 export function Speak({ card, word, onGrade }: ExerciseProps) {
   const { toneStrictness } = useSettings()
@@ -280,8 +281,11 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
               )
             )}
 
-            <div className="compare">
+            {/* The model's sound on its own centred row, then ▶ You / ↺ Try again (owner, 2026-12). */}
+            <div className="speak-sounds">
               <button className="secondary" onClick={() => playWord(word)}>{tr('▶ Model', '▶ 示範')}</button>
+            </div>
+            <div className="compare">
               {clip && <button className="secondary" onClick={playClip}>{tr('▶ You', '▶ 你的')}</button>}
               <button className="secondary" onClick={tryAgain}>{tr('↺ Try again', '↺ 再試一次')}</button>
             </div>
@@ -300,7 +304,7 @@ export function Speak({ card, word, onGrade }: ExerciseProps) {
             )}
             <WordCheckNotice />
             {tones.status === 'done' && tones.learner && calibration < CALIBRATION_RECORDINGS && (
-              <p className="note small">{LESSON_SPEAK.calibrating(calibration, CALIBRATION_RECORDINGS)}</p>
+              <p className="note small speak-calibrating">{LESSON_SPEAK.calibrating(calibration, CALIBRATION_RECORDINGS)}</p>
             )}
           </>
         )}

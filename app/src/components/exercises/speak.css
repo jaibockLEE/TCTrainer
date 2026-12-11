@@ -1,0 +1,7 @@
+/* Practice "Say this word out loud" (Speak.tsx): the model's sound on its own centred row above ▶ You / ↺ Try again
+   (owner, 2026-12), a 44 px button that keeps its own width. */.speak-sounds { display: flex; justify-content: center; }
+.speak-sounds button { min-height: 44px; padding: 0 18px; white-space: nowrap; }
+/* ▶ You / ↺ Try again share the card's width, as on the other speaking results. */
+.card.speak-review .compare { align-self: stretch; }
+/* "Learning your voice" makes way on the smallest screens (the deepest one-screen level), so the result still fits. */
+.card.speak-review[data-fit="5"] .speak-calibrating { display: none; }

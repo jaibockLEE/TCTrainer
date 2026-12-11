@@ -92,6 +92,12 @@ export interface ToneCall {
    * a clearly wrong tone; the pitch check alone is the noisier of the two.
    */
   hint: boolean
+  /**
+   * Set (true) when the pitch analysis ran but could not measure this (non-neutral) syllable's tone: the chip stays the
+   * grey "·", the character's mark is amber (lib/speech/marks.ts), so "Perfect!" needs every tone confirmed (owner,
+   * 2026-12). Never set when no pitch analysis ran for the attempt at all (then the marks judge the words only).
+   */
+  unclear?: true
 }
 
 /**
@@ -112,7 +118,8 @@ export function toneCalls(
   return expected.map((e, i) => {
     if (e.tone === 5) return { verdict: 'unchecked', hint: false }
     const pitch = toneVerdictOf(tones?.syllables[i])
-    if (pitch === 'unchecked' || pitch === 'right') return { verdict: pitch, hint: false }
+    if (pitch === 'unchecked') return tones ? { verdict: pitch, hint: false, unclear: true } : { verdict: pitch, hint: false }
+    if (pitch === 'right') return { verdict: pitch, hint: false }
     if (modelAgrees(tones?.syllables[i]?.shape, model?.syllables[i]?.shape)) return { verdict: 'right', hint: false }
     if (status[i] === 'heard') return { verdict: 'right', hint: true }
     return { verdict: pitch, hint: false }
@@ -148,7 +155,7 @@ export function speechScoreFor(
     // A neutral-tone syllable is never tone-checked.
     toneVerdict: calls[i].verdict,
   }))
-  // Without a pitch analysis there is no tone call to mark (every call is 'unchecked' then anyway).
+  // Without a pitch analysis every call is 'unchecked' and none 'unclear': the marks judge the words alone (green when heard).
   return {
     ...computeSpeechScore({ syllables, passScore: opts.passScore }),
     toneHints: calls.map((c) => c.hint),

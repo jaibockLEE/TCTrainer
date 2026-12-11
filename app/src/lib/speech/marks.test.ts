@@ -9,10 +9,19 @@ const tone = (correct: boolean | null, over?: number): SyllableResult =>
   ({ text: 'x', expected: 1, heard: 1, correct, shape: null, ...(over === undefined ? {} : { over }) })
 
 describe('charMark', () => {
-  it('heard with the tone right (or not judged): green', () => {
+  it('heard with the tone right (or not judged at all: neutral tone, no pitch analysis): green', () => {
     expect(charMark({ status: 'heard', tone: 'right' })).toEqual({ mark: 'good', reason: 'right' })
     expect(charMark({ status: 'heard', tone: 'unchecked' })).toEqual({ mark: 'good', reason: 'right' })
     expect(charMark({ status: 'heard' })).toEqual({ mark: 'good', reason: 'right' })
+  })
+  // Deliberate change (owner, 2026-12, "Amber is good"): a heard character whose pitch the analysis could not measure
+  // (the grey "·" chip) was green; it is amber now, so "Perfect!" needs every tone confirmed.
+  it('heard but the pitch could not be measured (unclear): amber, not green', () => {
+    expect(charMark({ status: 'heard', tone: 'unchecked', unclear: true })).toEqual({ mark: 'close', reason: 'tone-unclear' })
+    expect(charMark({ status: 'heard', unclear: true })).toEqual({ mark: 'close', reason: 'tone-unclear' })
+    // A sound-alike or a miss keeps its own reason.
+    expect(charMark({ status: 'sound-alike', tone: 'unchecked', unclear: true })).toEqual({ mark: 'close', reason: 'sound-alike' })
+    expect(charMark({ status: 'missed', tone: 'unchecked', unclear: true })).toEqual({ mark: 'bad', reason: 'missed' })
   })
   it('heard with a tone tip: amber', () => {
     expect(charMark({ status: 'heard', tone: 'right', hint: true })).toEqual({ mark: 'close', reason: 'tone-tip' })
@@ -84,6 +93,23 @@ describe('Perfect only when every character is green (owner, 2026-12)', () => {
     const r = speechScoreFor(expected, matchTexts('你好嗎', ['你好']), { syllables: [tone(true), tone(true), tone(true)] })
     expect(r.marks?.map((x) => x?.mark)).toEqual(['good', 'good', 'bad'])
     expect(speechTier(r)).not.toBe('perfect')
+  })
+  it('a tone the pitch analysis could not measure: its character amber (grey chip), not perfect', () => {
+    const r = speechScoreFor(expected, matchTexts('你好嗎', ['你好嗎']), { syllables: [tone(true), tone(null), tone(null)] })
+    // 好 (tone 3) unmeasured: amber; 嗎 (neutral tone) is never tone-checked: green.
+    expect(r.marks?.map((x) => x?.mark)).toEqual(['good', 'close', 'good'])
+    expect(r.marks?.[1]?.reason).toBe('tone-unclear')
+    expect(r.toneVerdicts[1]).toBe('unchecked')
+    expect(speechTier(r)).toBe('pass')
+  })
+  it('a pitch analysis with fewer syllables than expected: the missing ones count as unmeasured (amber)', () => {
+    const r = speechScoreFor(expected, matchTexts('你好嗎', ['你好嗎']), { syllables: [tone(true)] })
+    expect(r.marks?.map((x) => x?.mark)).toEqual(['good', 'close', 'good'])
+  })
+  it('no pitch analysis at all (word check only): marks judge the words only, all green and Perfect stays possible', () => {
+    const r = speechScoreFor(expected, matchTexts('你好嗎', ['你好嗎']), null)
+    expect(r.marks?.map((x) => x?.mark)).toEqual(['good', 'good', 'good'])
+    expect(speechTier(r)).toBe('perfect')
   })
   it('no word check: no marks, the tier is decided by the score as before', () => {
     const r = speechScoreFor(expected, null, { syllables: [tone(true), tone(true), tone(true)] })

@@ -40,6 +40,9 @@ export function installSpeech(page, settings = {}, { pitch = false } = {}) {
       gain.gain.setValueAtTime(0, t)
       for (let k = 0; k < 75; k++) {
         const at = t + 0.3 + k * 4
+        // 'blip': a voice far too short for the line's syllables (0.2 s), so the pitch analysis runs but cannot measure
+        // most of their tones (grey "·" chips: the characters heard are amber, owner 2026-12).
+        if (pitch === 'blip') { gain.gain.setValueAtTime(0.3, at); gain.gain.setValueAtTime(0, at + 0.2); continue }
         if (!pitch) { gain.gain.setValueAtTime(0.3, at); gain.gain.setValueAtTime(0, at + 1.3); continue }
         // `pitch`: a "voice" of short syllables with a moving pitch (high level, rising, falling, high level, ...), so the
         // tone check judges some syllables right and some not (tone tips on characters the recogniser heard).
@@ -186,6 +189,45 @@ async function fitsBoth(page, tag, area, button, shot) {
   await page.setViewport(vp)
   await wait(200)
   check(`${tag}: one screen at 390x750 and 375x667 (no scrolling, the primary button in view)`, res.every(fitsOk), JSON.stringify(res))
+}
+/**
+ * The result's rows (owner, 2026-12): the verdict (Perfect! badge or "Score N · band") alone and centred, above the
+ * "Words · Tones (?)" row; the sound buttons on their own centred row, above ▶ You / ↺ Try again. `scope` holds the
+ * result, `sounds` / `controls` the two button rows.
+ */
+async function resultRows(page, tag, scope, sounds, controls) {
+  const r = await page.evaluate((scope, sounds, controls) => {
+    const root = document.querySelector(scope)
+    const box = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, cx: b.left + b.width / 2 } }
+    const union = (els) => {
+      const bs = els.map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0)
+      if (!bs.length) return null
+      const left = Math.min(...bs.map((b) => b.left)), right = Math.max(...bs.map((b) => b.right))
+      return { top: Math.min(...bs.map((b) => b.top)), bottom: Math.max(...bs.map((b) => b.bottom)), cx: (left + right) / 2 }
+    }
+    const result = box(root?.querySelector('.sp-result'))
+    const head = union([...(root?.querySelectorAll('.sp-head > :not(.sp-sr)') ?? [])])
+    // The visible text of the second row (the "?" keeps a 44 px tap target that overlaps the gap above it on purpose).
+    const parts = union([...(root?.querySelectorAll('.sp-row .sp-parts, .sp-row .sp-info > span') ?? [])])
+    const soundRow = root?.querySelector(sounds)
+    const controlRow = root?.querySelector(controls)
+    const soundBtns = [...(soundRow?.querySelectorAll('button') ?? [])]
+    const controlBtns = [...(controlRow?.querySelectorAll('button') ?? [])]
+    const row = box(soundRow)
+    return {
+      result, head, parts, sounds: union(soundBtns), soundRow: row, controls: union(controlBtns),
+      soundLabels: soundBtns.map((b) => b.getAttribute('aria-label') || b.textContent.trim()), controlLabels: controlBtns.map((b) => b.textContent.trim()),
+      headText: root?.querySelector('.sp-head')?.textContent ?? '', partsText: root?.querySelector('.sp-row .sp-parts')?.textContent ?? '',
+    }
+  }, scope, sounds, controls)
+  const near = (a, b) => Math.abs(a - b) <= 3
+  check(`${tag}: the verdict alone on its own centred row, above "Words · Tones (?)"`,
+    !!r.result && !!r.head && !!r.parts && r.head.bottom <= r.parts.top + 1 && near(r.head.cx, r.result.cx) && !/Words|Tones/.test(r.headText) && /Tones \d/.test(r.partsText),
+    JSON.stringify(r))
+  check(`${tag}: the sound buttons on their own centred row, above ▶ You / ↺ Try again`,
+    !!r.sounds && !!r.controls && r.sounds.bottom <= r.controls.top + 1 && near(r.sounds.cx, r.soundRow.cx)
+    && !r.soundLabels.some((l) => /You|Try again/.test(l)) && r.controlLabels.some((l) => /You/.test(l)) && r.controlLabels.some((l) => /Try again/.test(l)),
+    JSON.stringify(r))
 }
 /** The privacy note is one tap away behind the result's "?" (and hidden until then). */
 async function privacyBehindInfo(page, tag) {
@@ -445,6 +487,7 @@ export async function speakMore() {
     const aSaid = await page.evaluate(() => ({ said: [...document.querySelectorAll('.st-stimulus .sp-line .sp-ch')].map((e) => e.firstChild?.textContent ?? '').join(''), plain: !!document.querySelector('.st-stimulus .st-hanzi'), lines: document.querySelectorAll('.sp-line').length }))
     check('A review: the line is shown once, its characters marked by what was heard (no second copy)', aSaid.said === hanziOf(line.hanzi) && !aSaid.plain && aSaid.lines === 1, JSON.stringify(aSaid))
     await fitsBoth(page, 'A lesson speak-line review (sentence)', '.gl-body', '.gl-footer .sl-submit', 'speak-lesson-sentence-result-390-dark')
+    await resultRows(page, 'A lesson speak-line review', '.sl-review', '.sl-sounds', '.sl-controls')
     check('A review: no flavour text ("Nicely said", "Well done", the online-service line)', !(await flavour(page)), String(await flavour(page)))
     await privacyBehindInfo(page, 'A lesson speak-line review')
     await oneTapLesson(page, T, classic.id, '.sl-hidden .ls-hidden', 'A lesson speak-line')
@@ -503,6 +546,7 @@ export async function speakMore() {
     }))
     check('D word Repeat after me: the review reveals the hanzi, pinyin and English', dRev.hanzi === wordStep.hanzi && dRev.pinyin && dRev.english.length > 0 && !dRev.hidden, JSON.stringify(dRev))
     await fitsBoth(page, 'D lesson speak-line review (word)', '.gl-body', '.gl-footer .sl-submit')
+    await resultRows(page, 'D lesson speak-line review (word)', '.sl-review', '.sl-sounds', '.sl-controls')
     const dRes = await oneTapLesson(page, T, wordStep.id, '.sl-read', 'D word Repeat after me')
     check('D word Repeat after me: graded like a speak-line, a pass earns XP', dRes && dRes.stepId === wordStep.id && dRes.xp > 0, JSON.stringify(dRes))
 
@@ -835,6 +879,7 @@ export async function speakMore() {
   await practiceOneTap(pctx)
   await pctx.close()
   await mixedMarks(T, line, readStep, sounds)
+  await unclearMarks(T, line, readStep)
   await ctx.close()
   const mine = errors.slice(errorsBefore)
   check('speaking: no console errors or page errors', mine.length === 0, mine.slice(0, 3).join(' | '))
@@ -928,7 +973,8 @@ async function practiceKinds(ctx) {
     check('practice Speaking word Repeat after me: a wrong attempt plays the word after it', !!e && e.k !== 'clip', JSON.stringify(e))
     const rev = await page.evaluate(() => ({ hanzi: document.querySelector('.speak-repeat .st-stimulus .sp-line, .speak-repeat .st-stimulus .st-hanzi')?.textContent ?? '', english: document.querySelector('.speak-repeat .st-english')?.textContent ?? '' }))
     check('practice Speaking word Repeat after me: the review shows the word and its English', rev.hanzi.length > 0 && rev.english.length > 0, JSON.stringify(rev))
-    await fitsBoth(page, 'practice word Repeat after me review', '.review > .card', '.next-area .sl-submit')
+    await fitsBoth(page, 'practice word Repeat after me review', '.review > .card', '.next-area .sl-submit', 'speak-repeat-word-result-390-dark')
+    await resultRows(page, 'practice word Repeat after me review', '.speak-repeat .sl-review', '.sl-sounds', '.sl-controls')
     await oneTapPractice(page, 'practice word Repeat after me', '.speak-repeat .sl-word')
   } catch (e) {
     await page.screenshot({ path: resolve(ARTIFACTS, 'speak-more-practice-word-FAIL.png') }).catch(() => {})
@@ -1001,6 +1047,7 @@ async function practiceOneTap(ctx) {
     })
     check('practice Speak (word): at least 6 px between the marked characters and the pinyin', wordGap !== null && wordGap >= 6, String(wordGap))
     await fitsBoth(page, 'practice Speak result (word)', '.review > .card', '.next-area .show', 'speak-practice-word-result-390-dark')
+    await resultRows(page, 'practice Speak result (word)', '.review > .card', '.speak-sounds', '.compare')
     // Try again records again before anything is graded.
     await page.evaluate(() => [...document.querySelectorAll('.compare button')].find((x) => x.textContent.includes('Try again')).click())
     const again = await page.waitForSelector('.speak-mic.mic-on', { timeout: 8000 }).then(() => true, () => false)
@@ -1032,6 +1079,7 @@ async function practiceOneTap(ctx) {
     check('practice sentence: the line marked by what was heard, "Next →" under the card (not in it)', sr.said >= 4 && !sr.inCard && sr.next === 'Next →', JSON.stringify({ lineText, ...sr }))
     check('practice sentence: no flavour text under the result', !(await flavour(page)), String(await flavour(page)))
     await fitsBoth(page, 'practice sentence result', '.review > .card', '.next-area .sl-submit', 'speak-practice-sentence-result-390-dark')
+    await resultRows(page, 'practice sentence result', '.sentence-card .sl-review', '.sl-sounds', '.sl-controls')
     await oneTapPractice(page, 'practice sentence', '.sentence-card .sl-review')
 
     // The privacy note stays discoverable in Settings -> Sound and speech.
@@ -1107,7 +1155,8 @@ async function mixedMarks(T, line, readStep, sounds) {
     check('marks: the moving fake voice gets some tone tips, and a character whose tone got a tip is never green',
       tips.length >= 1 && (r.chips.length !== r.chars.length || tips.every((i) => r.chars[i].mark !== 'good')), JSON.stringify({ tips, chars: r.chars.map((c) => c.mark) }))
     check('marks: the key explains green / amber / red with the same shapes and colours',
-      r.key.length === 3 && r.key[0].text === '✓ right' && r.key[1].text === '≈ close' && r.key[2].text === '✗ not heard or wrong tone'
+      // Amber also covers a tone the pitch check could not measure (owner, 2026-12): "≈ close or unclear" (was "≈ close").
+      r.key.length === 3 && r.key[0].text === '✓ right' && r.key[1].text === '≈ close or unclear' && r.key[2].text === '✗ not heard or wrong tone'
       && r.key[0].colour === colours.good && r.key[1].colour === colours.hard && r.key[2].colour === colours.again, JSON.stringify(r.key))
     check('marks: no "Perfect!" next to amber or red marks', !r.perfect && r.tier !== 'perfect', JSON.stringify({ tier: r.tier, score: r.score }))
     // Room between the marked characters (and their key) and the pinyin under them.
@@ -1124,6 +1173,9 @@ async function mixedMarks(T, line, readStep, sounds) {
         return Math.round((reading.getBoundingClientRect().top - above.getBoundingClientRect().bottom) * 10) / 10
       })
       check(`marks: at least 6 px between the marked characters (and their key) and the pinyin (${width}x${height})`, gap !== null && gap >= 6, String(gap))
+      // The key stays one line (its three entries share a top).
+      const keyTops = await page.evaluate(() => [...document.querySelectorAll('.st-stimulus .sp-key > span')].map((s) => Math.round(s.getBoundingClientRect().top)))
+      check(`marks: the key is one line (${width}x${height})`, keyTops.length === 3 && new Set(keyTops).size === 1, JSON.stringify(keyTops))
     }
     await page.setViewport(vp)
     await wait(200)
@@ -1131,6 +1183,48 @@ async function mixedMarks(T, line, readStep, sounds) {
   } catch (e) {
     await page.screenshot({ path: resolve(ARTIFACTS, 'speak-mixed-marks-FAIL.png') }).catch(() => {})
     check('speaking marks: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
+  }
+  await page.close()
+  await ctx.close()
+}
+
+/**
+ * A tone the pitch check could not measure (owner, 2026-12, "Amber is good"): the line said exactly as written, by a
+ * voice far too short for its syllables (installSpeech 'blip'), so the pitch analysis runs but leaves tones unmeasured
+ * (grey "·" chips). Each such character the recogniser heard is amber ≈ ("tone not measured"), never green, and the
+ * result is not "Perfect!".
+ */
+async function unclearMarks(T, line, readStep) {
+  const ctx = await env.browser.createBrowserContext()
+  const page = await newPage(ctx, { tag: 'SPEAK+UNCLEAR' })
+  await installSpeech(page, {}, { pitch: 'blip' })
+  try {
+    await injectSteps(page, T, [{ ...readStep, id: 'speak-line:e2e-unclear' }])
+    await page.waitForSelector('.sl-record', { timeout: 10000 })
+    await page.$eval('.sl-record', (b) => b.click())
+    await page.waitForSelector('.sl-recording', { timeout: 8000 })
+    await wait(300)
+    await say(page, [line.hanzi], true)
+    await page.waitForSelector('.sl-review', { timeout: 20000 })
+    await page.waitForFunction(() => !!document.querySelector('.sl-review .tone-chart, .sl-review .note'), { timeout: 15000 }).catch(() => {})
+    await wait(300)
+    const amber = await varColour(page, '--hard', '.sp-line')
+    const r = await page.evaluate(() => ({
+      chars: [...document.querySelectorAll('.st-stimulus .sp-line .sp-ch')].map((e) => ({ ch: e.firstChild?.textContent ?? '', status: [...e.classList].find((k) => /^sp-(heard|sound-alike|missed)$/.test(k)) ?? '', mark: e.dataset.mark, reason: e.dataset.reason, shape: e.querySelector('.sp-mark')?.textContent ?? '', sr: e.querySelector('.sp-sr')?.textContent ?? '', colour: getComputedStyle(e).color })),
+      chips: [...document.querySelectorAll('.tone-verdict .chip')].map((c) => ({ kind: [...c.classList].find((k) => k !== 'chip'), text: c.getAttribute('title') ?? c.textContent })),
+      perfect: !!document.querySelector('.ls-perfect'), tier: document.querySelector('.sl-review')?.dataset.tier ?? '',
+    }))
+    console.log('   unclear:', JSON.stringify({ chars: r.chars.map((c) => c.ch + c.shape + (c.reason ?? '')).join(' '), chips: r.chips.map((c) => c.kind + ':' + c.text).join(' '), tier: r.tier }))
+    // Characters and syllables pair one to one on this line (no digits), so chip i is character i's tone.
+    const unclear = r.chips.map((c, i) => (c.kind === 'skip' && /unclear/.test(c.text) ? i : -1)).filter((i) => i >= 0 && r.chars[i]?.status === 'sp-heard')
+    check('unclear tone: the short voice leaves some heard characters\' tones unmeasured (grey "·" chips)', r.chips.length === r.chars.length && unclear.length >= 1, JSON.stringify(r))
+    check('unclear tone: each such character is amber ≈ ("tone not measured"), never green',
+      unclear.length >= 1 && unclear.every((i) => r.chars[i].mark === 'close' && r.chars[i].reason === 'tone-unclear' && r.chars[i].shape === '≈' && r.chars[i].colour === amber && /tone not measured/.test(r.chars[i].sr)),
+      JSON.stringify({ amber, unclear, chars: r.chars }))
+    check('unclear tone: no "Perfect!" while a tone is unmeasured', !r.perfect && r.tier !== 'perfect', JSON.stringify({ tier: r.tier }))
+  } catch (e) {
+    await page.screenshot({ path: resolve(ARTIFACTS, 'speak-unclear-marks-FAIL.png') }).catch(() => {})
+    check('speaking unclear tone: the flow ran to the end', false, String(e?.stack ?? e).slice(0, 600))
   }
   await page.close()
   await ctx.close()

@@ -382,8 +382,9 @@ export function SpeakLine({ step, lesson, player: linePlayer, onAnswer, feedback
             <p className="note small sl-partial">{partial ? (hearts ? T.partial : T.partialPractice) : T.noCredit}</p>
           )}
 
+          {/* The sounds (▶ and 🐢) on their own centred row, then ▶ You / ↺ Try again (owner, 2026-12). */}
+          {reviewing && <div className="sl-row sl-sounds">{playRow}</div>}
           <div className="sl-row sl-controls">
-            {reviewing && playRow}
             {clipUrl && <button type="button" className="secondary sl-btn" onClick={playMine} aria-label={T.playMine}>{T.you}</button>}
             {!graded && <button type="button" className="secondary sl-btn" onClick={() => void startRecording()}>{T.tryAgain}</button>}
           </div>

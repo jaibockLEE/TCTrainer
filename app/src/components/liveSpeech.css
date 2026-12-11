@@ -58,3 +58,8 @@
 /* The tone chips use the characters' colours (lib/speech/marks.ts): green ✓, amber ~ tip / ≈ near miss, red ✗, grey · unclear. */
 .tone-verdict .chip.tip, .tone-verdict .chip.close { color: var(--hard); font-weight: 600; background: color-mix(in srgb, var(--hard) 14%, transparent); }
 .tone-verdict .chip.tip { font-style: italic; }
+/* The deepest one-screen levels (practice card 4-5, lesson body 3+; lib/useFit.ts) are reached on small phones, where
+   the result also has its own sound row and two score rows (owner, 2026-12): a shorter chart, and a word's syllable and
+   chip side by side. */
+:is(.card[data-fit="4"], .card[data-fit="5"], .gl-body[data-fit="3"], .gl-body[data-fit="4"], .gl-body[data-fit="5"]) .tone-chart svg { height: 44px; }
+:is(.card[data-fit="4"], .card[data-fit="5"], .gl-body[data-fit="3"], .gl-body[data-fit="4"], .gl-body[data-fit="5"]) .tone-chart:not(.tone-wide) .tone-verdict { flex-direction: row; justify-content: center; flex-wrap: wrap; column-gap: 6px; }
