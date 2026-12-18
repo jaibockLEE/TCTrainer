@@ -13,7 +13,7 @@
     "smoke:full": "node smoke.mjs --full"
   },
   "dependencies": {
-    "puppeteer": "^25.16.0"
+    "puppeteer": "^26.2.0"
   },
   "allowScripts": {
     "puppeteer@25.16.0": true
