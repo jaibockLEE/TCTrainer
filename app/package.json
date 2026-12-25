@@ -30,14 +30,14 @@
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^24.13.3",
-    "@types/react": "^19.2.18",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.7",
-    "@vitejs/plugin-react": "^6.1.2",
-    "fake-indexeddb": "^6.2.7",
-    "oxlint": "^1.90.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   }
 }
